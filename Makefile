@@ -52,6 +52,10 @@ perf: ## The bench of the plan's section 3 (E6) against the pinned Ghostty: spre
 	cargo xtask perf throughput
 	cargo xtask perf throughput ghostty
 
+perf-suite: ## The r/CLI comparison (E26) of the release app, the pinned Ghostty and Alacritty, RUNS times each (20), into target/perf/suite/table.md; APPS= overrides the terminals, GATE=1 fails on a missed goal of the plan's section 3, BASELINE=1 renews the baseline; meaningful only on an idle Mac
+	$(if $(APPS),,cargo xtask bundle --release)
+	cargo xtask perf suite --runs $(or $(RUNS),20) $(if $(GATE),--gate) $(if $(BASELINE),--baseline) $(or $(APPS),tapa ghostty alacritty)
+
 release: ## Dry run of the release with dictation: universal app, disk image, update feed and Cask in target/release-dry-run; sends nothing anywhere
 	cargo xtask release
 
@@ -62,7 +66,7 @@ deploy: ## Notarize the next version, commit it in Cargo.toml, upload the draft,
 	cargo xtask deploy $(ARGS)
 
 fuzz: ## The fuzz targets with cargo-fuzz and the nightly it needs, FUZZ_SECONDS each (60 by default), at most 2 GB each
-	cd fuzz && for target in scan procargs terminal; do PATH="$$(dirname $$(rustup which --toolchain nightly cargo)):$$PATH" CARGO_BUILD_JOBS=2 cargo fuzz run --fuzz-dir term-session $$target -- -max_total_time=$${FUZZ_SECONDS:-60} -rss_limit_mb=2048; done
+	cd fuzz && for target in scan procargs terminal graphics; do PATH="$$(dirname $$(rustup which --toolchain nightly cargo)):$$PATH" CARGO_BUILD_JOBS=2 cargo fuzz run --fuzz-dir term-session $$target -- -max_total_time=$${FUZZ_SECONDS:-60} -rss_limit_mb=2048; done
 
 fuzz-parser: ## The parser and screen fuzzed for FUZZ_SECONDS (600 by default) with at most 2 GB, for CI to call (F183)
 	cd fuzz && PATH="$$(dirname $$(rustup which --toolchain nightly cargo)):$$PATH" CARGO_BUILD_JOBS=2 cargo fuzz run --fuzz-dir term-session terminal -- -max_total_time=$${FUZZ_SECONDS:-600} -rss_limit_mb=2048 -timeout=10

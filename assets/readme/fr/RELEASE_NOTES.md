@@ -1,7 +1,15 @@
-## Codex Remote Control
+## Images
 
-Le bouton de téléphone dans un onglet Codex natif permet d’associer ton mobile et d’y poursuivre la même session à la fin du tour en cours. Disponible dans les espaces de travail locaux de confiance.
+Tapa affiche désormais les images des programmes en ligne de commande : le protocole graphique de kitty avec animations et caractères de substitution Unicode, Sixel et les images intégrées d’iTerm2. Des outils comme `kitten icat`, `timg`, `chafa` et `img2sixel` fonctionnent sans configuration. Les fichiers image sont décodés dans le décodeur isolé de Tapa.
+
+## Glyphes, objets 3D et vue 3D
+
+Les programmes peuvent enregistrer leurs propres icônes avec le Glyph Protocol et placer des modèles 3D (OBJ, STL, glTF) dans le terminal avec le Ratty Graphics Protocol. La nouvelle commande « Changer la vue 3D » affiche le terminal en 3D orthographique ou en perspective, ou sur un ruban de Möbius.
+
+## Notifications et état
+
+Les programmes peuvent envoyer des notifications macOS avec des boutons et afficher leur progression dans la barre latérale.
 
 ## Performances
 
-L’ouverture rapide indexe les espaces de travail en parallèle et annule les recherches dépassées au fil de la saisie. Lors de la restauration, Tapa affiche d’abord l’onglet actif, puis charge les onglets masqués. Le rendu évite des opérations répétées et la saisie du terminal passe en priorité quand la sortie est abondante.
+La sortie avec de nombreuses couleurs est bien plus rapide, un long historique conserve toutes ses couleurs et les nouvelles fenêtres s’ouvrent avec le nombre de lignes configuré.

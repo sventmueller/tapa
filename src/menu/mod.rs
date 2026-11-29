@@ -336,6 +336,7 @@ fn acts_on_session(action: Action) -> bool {
             | Action::PageUp
             | Action::PageDown
             | Action::ToggleInputField
+            | Action::Toggle3d
             | Action::CopyMode
     )
 }
@@ -510,6 +511,11 @@ fn on_view(view: Option<&term_ui::TerminalView>, action: Action) {
         Action::ToggleInputField => {
             if let Some(view) = view {
                 crate::window::toggle_field(view);
+            }
+        }
+        Action::Toggle3d => {
+            if let Some(view) = view {
+                view.cycle_3d();
             }
         }
         _ => {}

@@ -35,6 +35,8 @@ pub(crate) struct Session {
     pub(crate) progress: Option<Progress>,
     /// A notification the user has not seen, as the sidebar shows it.
     pub(crate) notice: Option<String>,
+    /// A program reports its status (OSC 7501), from which `status`, `progress` and `notice` come.
+    pub(crate) reports: bool,
 }
 
 impl Session {
@@ -219,7 +221,8 @@ impl Terminal {
             }
             Change::Input | Change::Focused | Change::Field => return false,
             // A banner for every `vite` would be noise in a terminal; Dango opens them in its browser tab.
-            Change::DevServer(_) => return false,
+            Change::DevServer(_) | Change::NotificationClose(_) | Change::NotificationsAlive(_) => return false,
+            Change::ProgramStatus(records) => crate::program_status::apply(session, records),
             Change::CommandStarted(command) => {
                 let line = command
                     .as_deref()
@@ -315,6 +318,7 @@ impl Terminal {
             .notice
             .clone()
             .or_else(|| sessions.values().find_map(|session| session.notice.clone()));
+        let reports = sessions.values().any(|session| session.reports);
         let last_command = match &main.running {
             Some((line, started)) if !line.is_empty() => Some((line.clone(), started.elapsed())),
             _ => main.last.clone(),
@@ -332,6 +336,7 @@ impl Terminal {
             status,
             progress,
             notice,
+            reports,
         }
     }
 

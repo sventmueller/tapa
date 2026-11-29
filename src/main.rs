@@ -18,6 +18,7 @@ mod open;
 mod palette;
 mod panels;
 mod preview_tab;
+mod program_status;
 mod quick;
 mod quit;
 mod recent;
@@ -54,6 +55,7 @@ fn main() {
     if let Some(code) = selftest::stand_in::run() {
         std::process::exit(code);
     }
+    term_base::startup::mark("main");
     splat_i18n::install(&localized_strings());
     let bundle_id = NSBundle::mainBundle()
         .bundleIdentifier()
@@ -69,6 +71,7 @@ fn main() {
     term_ui::install(&host::AppHost);
     let mtm = MainThreadMarker::new().expect("the app starts on the main thread");
     state::start(mtm);
+    term_base::startup::mark("state");
     restore::prepare();
     remote::start();
     agent::install();
@@ -84,6 +87,7 @@ fn main() {
     dictation::install();
     menu::install(&app, &delegate, mtm);
     quick::install();
+    term_base::startup::mark("menus");
     app.run();
 }
 

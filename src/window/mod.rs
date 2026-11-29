@@ -83,7 +83,7 @@ impl Window {
     pub(crate) fn open(folder: Option<PathBuf>, program: Option<Program>) -> Rc<Window> {
         let config = app().config();
         let asleep = app().windows.borrow().iter().find(|window| window.is_asleep()).cloned();
-        let window = asleep.unwrap_or_else(|| {
+        let window = asleep.clone().unwrap_or_else(|| {
             let window = Window::empty();
             window.add_scratch();
             window
@@ -99,6 +99,9 @@ impl Window {
         window.workspaces.borrow_mut().select(WorkspaceId::new(scratch.id));
         window.attach(&tab, scratch.id, None, None, Some(last::look(&config)));
         window.show_workspace(scratch.id, None);
+        if asleep.is_none() && last::frame(&config).is_none() {
+            window.fit_rows(&tab, &config);
+        }
         window.start_sessions(&tab);
         window.refresh();
         window
@@ -246,6 +249,17 @@ impl Window {
     fn make_tab(&self, folder: PathBuf, program: Option<Program>) -> Rc<Tab> {
         let (view, root) = session::make(self.mtm, self.id(), folder.clone(), program);
         Rc::new(Tab::new(app().next_id(), &view, root, folder))
+    }
+
+    /// Grows the new window of `tab` until its terminal shows the settings' rows, before its shell starts.
+    fn fit_rows(&self, tab: &Tab, config: &term_config::Config) {
+        let (Some(frame), Some(view)) = (self.frame_of(tab.id), tab.focused_view()) else {
+            return;
+        };
+        frame.ns.layoutIfNeeded();
+        if let Some((_, lines)) = view.grid() {
+            geometry::fit_rows(&frame.ns, config, lines);
+        }
     }
 
     /// Starts the shells of `tab` that have not started, once their views have their size in the tab's window.
@@ -422,10 +436,39 @@ impl Window {
             // A command may have changed the repository, which no watcher sees while the file list is closed.
             term_ui_git::changed(&workspace.base);
         }
-        let in_front =
-            self.selected_tab_id() == Some(tab.id) && self.front_ns_window().is_some_and(|window| window.isKeyWindow());
+        match &change {
+            Change::NotificationClose(id) => return crate::notify::close(view, id),
+            Change::NotificationsAlive(id) => return crate::notify::alive(view, id.clone()),
+            _ => {}
+        }
+        let selected = self.selected_tab_id() == Some(tab.id);
+        let mut in_front = selected && self.front_ns_window().is_some_and(|window| window.isKeyWindow());
+        if let Change::Notification(notification) = &change {
+            in_front = self.notice_unwanted(view, selected, notification.occasion);
+        }
         if tab.changed(view, &change, in_front) {
             self.refresh_soon();
+        }
+    }
+
+    /// Whether a notification of session `view` should stay away on `occasion`, as OSC 99 `o` says: never; while the
+    /// session has the keyboard (as OSC 9 and 777 always did, there per tab); or while its tab shows on screen.
+    fn notice_unwanted(&self, view: u64, selected: bool, occasion: term_session::event::Occasion) -> bool {
+        use term_session::event::Occasion;
+        let front = self.front_ns_window();
+        let app_active = objc2_app_kit::NSApplication::sharedApplication(self.mtm).isActive();
+        match occasion {
+            Occasion::Always => false,
+            Occasion::Unfocused => {
+                selected
+                    && app_active
+                    && front.is_some_and(|window| window.isKeyWindow())
+                    && self.focused_view().is_none_or(|focused| focused.id() == view)
+            }
+            Occasion::Invisible => {
+                let hidden = objc2_app_kit::NSApplication::sharedApplication(self.mtm).isHidden();
+                selected && !hidden && front.is_some_and(|window| window.isVisible() && !window.isMiniaturized())
+            }
         }
     }
 

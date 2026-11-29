@@ -87,6 +87,7 @@ pub(crate) fn title(action: Action) -> String {
         (Action::FontSmaller, t("Kleiner")),
         (Action::FontReset, t("Originalgröße")),
         (Action::ToggleInputField, t("Eingabefeld ein-/ausblenden")),
+        (Action::Toggle3d, t("3D-Ansicht wechseln")),
         (Action::ToggleSidebar, t("Seitenleiste ein-/ausblenden")),
         (Action::CopyMode, t("Auswahl mit der Tastatur")),
         (Action::CommandPalette, t("Befehlspalette …")),

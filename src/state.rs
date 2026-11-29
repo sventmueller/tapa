@@ -58,20 +58,20 @@ pub(crate) fn start(mtm: MainThreadMarker) {
     term_ui::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
     apply_appearance(mtm, config.window.appearance);
     term_ui::kit::ui_size::set(config.window.interface_font_size);
+    let themes = load_themes();
+    let history = term_suggest::History::open(&term_base::data_dir().join("history.sqlite"));
     let app = Rc::new(App {
         mtm,
         config_path,
         config: RefCell::new(Rc::new(config)),
-        themes: RefCell::new(Rc::new(load_themes())),
+        themes: RefCell::new(Rc::new(themes)),
         processes: Arc::new(term_process::Supervisor::global().clone()),
         views: Rc::new(term_ui::State::default()),
         windows: RefCell::new(Vec::new()),
         next_id: Cell::new(1),
         watcher: RefCell::new(None),
         warnings: RefCell::new(warnings),
-        history: RefCell::new(term_suggest::History::open(
-            &term_base::data_dir().join("history.sqlite"),
-        )),
+        history: RefCell::new(history),
     });
     APP.with(|cell| {
         let _ = cell.set(app);

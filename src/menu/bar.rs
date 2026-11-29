@@ -137,6 +137,7 @@ fn view() -> Vec<Entry> {
         A(Action::ToggleFiles),
         A(Action::ToggleGit),
         A(Action::ToggleInputField),
+        A(Action::Toggle3d),
         Item(term_ui_editor::preview_item),
         Separator,
         Hidden(sel!(toggleTabBar:)),

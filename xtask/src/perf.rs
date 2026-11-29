@@ -1,10 +1,12 @@
-//! The bench (E6, section 3 of the plan): throughput, latency, start, memory and idle of the app and of a pinned
-//! Ghostty, each 20 times, median and p99, written to `target/perf`. Meaningful only on an idle Mac on mains power.
+//! The bench (E6, section 3 of the plan): start and vtebench throughput of the app and of a pinned Ghostty, each 20
+//! times, median and p99, written to `target/perf`; `perf suite` adds the r/CLI comparison (E26). Meaningful only on
+//! an idle Mac on mains power.
 
 use std::path::PathBuf;
 use std::process::Command;
 use std::time::{Duration, Instant};
 
+use crate::perf_terminal::Terminal;
 use crate::run as execute;
 use crate::{root, target_dir};
 
@@ -17,17 +19,14 @@ pub(crate) const GHOSTTY_PINNED: &str = "1.4.0";
 pub(crate) fn main(args: &[String]) -> Result<(), String> {
     match args.first().map(String::as_str) {
         Some("crates") | None => crates(),
-        Some("start") => match args.get(1).map(String::as_str) {
-            Some("ghostty") => start(Some(ghostty()?)),
-            other => start(other.map(PathBuf::from)),
-        },
+        Some("start") => start(args.get(1).map_or("tapa", String::as_str)),
         Some("spread") => spread(),
-        Some("throughput") => match args.get(1).map(String::as_str) {
-            Some("ghostty") => throughput(&ghostty()?),
-            other => throughput(&other.map_or_else(|| target_dir().join("release/Tapa.app"), PathBuf::from)),
-        },
+        Some("trace-start") => trace_start(args.get(1).map_or("tapa", String::as_str)),
+        Some("suite") => crate::perf_suite::suite(&args[1..]),
+        Some("probe") => crate::perf_probe::probe(&args[1..]),
+        Some("throughput") => throughput(args.get(1).map_or("tapa", String::as_str)),
         Some(other) => Err(format!(
-            "unknown perf task {other}; crates | start [app|ghostty] | throughput [app|ghostty] | spread"
+            "unknown perf task {other}; crates | start <terminal> | trace-start <app> | throughput <terminal> | spread | suite [--runs n] [--gate] [--baseline] <terminal>…; a terminal is tapa, ghostty, alacritty or an app's path"
         )),
     }
 }
@@ -59,7 +58,7 @@ fn crates() -> Result<(), String> {
 }
 
 /// The Ghostty the gate measures against, which must be the pinned version.
-fn ghostty() -> Result<PathBuf, String> {
+pub(crate) fn ghostty() -> Result<PathBuf, String> {
     let app = PathBuf::from("/Applications/Sonstige Apps/Ghostty.app");
     let output = Command::new("defaults")
         .arg("read")
@@ -76,88 +75,65 @@ fn ghostty() -> Result<PathBuf, String> {
     Ok(app)
 }
 
-/// Start until the app's first window shows, for `app` or the release build, warm, `RUNS` times.
-fn start(app: Option<PathBuf>) -> Result<(), String> {
-    let app = app.unwrap_or_else(|| target_dir().join("release/Tapa.app"));
-    let name = app
-        .file_stem()
-        .and_then(|stem| stem.to_str())
-        .ok_or("no app name")?
-        .to_string();
-    let mut samples = Vec::new();
-    for _ in 0..RUNS {
-        let _ = Command::new("osascript")
-            .args(["-e", &format!("quit app \"{name}\"")])
-            .status();
-        std::thread::sleep(Duration::from_millis(600));
-        let started = Instant::now();
-        execute(&mut launch(&app, &[])?)?;
-        let deadline = started + Duration::from_secs(10);
-        loop {
-            let windows = Command::new("osascript")
-                .args([
-                    "-e",
-                    &format!("tell application \"System Events\" to count windows of process \"{name}\""),
-                ])
-                .output()
-                .map_err(|e| e.to_string())?;
-            let count: u32 = String::from_utf8_lossy(&windows.stdout).trim().parse().unwrap_or(0);
-            if count > 0 {
-                samples.push(started.elapsed());
-                break;
-            }
-            if Instant::now() > deadline {
-                return Err(format!("{name} showed no window within 10 s"));
-            }
-            std::thread::sleep(Duration::from_millis(5));
-        }
-    }
-    let _ = Command::new("osascript")
-        .args(["-e", &format!("quit app \"{name}\"")])
-        .status();
-    report(&format!("{name}: start to first window"), &samples)
+/// Start until the terminal's first window shows, warm, `RUNS` times.
+fn start(arg: &str) -> Result<(), String> {
+    let terminal = Terminal::resolve(arg)?;
+    let samples = terminal.starts(RUNS)?;
+    report(&format!("{}: start to first window", terminal.name), &samples)
 }
 
-/// The protocol's window and face (section 3): 200 × 60 cells of Menlo 13 in either app.
-const COLUMNS: u32 = 200;
-const ROWS: u32 = 60;
-const FONT: &str = "Menlo";
-const FONT_SIZE: u32 = 13;
-
-/// The command that opens a new instance of `app` with the protocol's window and face, running `script` if given:
-/// Ghostty takes them as arguments, Tapa as a settings file its `TAPA_CONFIG` names.
-fn launch(app: &std::path::Path, script: &[&std::ffi::OsStr]) -> Result<Command, String> {
-    let mut command = Command::new("open");
-    if app.to_string_lossy().contains("Ghostty") {
-        command.arg("-na").arg(app).arg("--args").args([
-            format!("--window-width={COLUMNS}"),
-            format!("--window-height={ROWS}"),
-            format!("--font-family={FONT}"),
-            format!("--font-size={FONT_SIZE}"),
-        ]);
-        if let Some(script) = script.first() {
-            command.arg("-e").arg(script);
-        }
-    } else {
-        let dir = target_dir().join("perf");
-        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-        let settings = dir.join("tapa.toml");
-        std::fs::write(
-            &settings,
-            format!(
-                "version = 1\n[font]\nfamily = \"{FONT}\"\nsize = {FONT_SIZE}\n[window]\ncolumns = {COLUMNS}\nrows = {ROWS}\nconfirm_close = false\n"
-            ),
-        )
-        .map_err(|e| e.to_string())?;
-        command
-            .arg("-n")
-            .arg("--env")
-            .arg(format!("TAPA_CONFIG={}", settings.display()))
-            .arg("-a")
-            .arg(app)
-            .args(script);
+/// Where Tapa's start goes, stage by stage, as the median of `RUNS` starts (P6d).
+fn trace_start(arg: &str) -> Result<(), String> {
+    let terminal = Terminal::resolve(arg)?;
+    let stages = terminal.trace_start(RUNS)?;
+    println!("{}: start, median of {RUNS} runs, ms after the launch", terminal.name);
+    let mut previous = 0.0;
+    for (stage, samples) in stages {
+        let median = median(&samples);
+        println!("  {stage:<16} {median:7.1}  (+{:.1})", median - previous);
+        previous = median;
     }
+    Ok(())
+}
+
+fn median(samples: &[f64]) -> f64 {
+    let mut sorted = samples.to_vec();
+    sorted.sort_by(f64::total_cmp);
+    sorted.get(sorted.len() / 2).copied().unwrap_or(f64::NAN)
+}
+
+/// The protocol's window, face and history (section 3): 200 × 60 cells of Menlo 13 in every terminal, 10,000 lines.
+pub(crate) const COLUMNS: u32 = 200;
+pub(crate) const ROWS: u32 = 60;
+pub(crate) const FONT: &str = "Menlo";
+pub(crate) const FONT_SIZE: u32 = 13;
+pub(crate) const HISTORY_LINES: u32 = 10_000;
+
+/// The command that has Launch Services open `script` in a new instance of Tapa with the bench's settings.
+pub(crate) fn open_tapa(app: &std::path::Path, script: &std::path::Path) -> Result<Command, String> {
+    let mut command = Command::new("open");
+    command.arg("-n");
+    for (name, value) in tapa_env()? {
+        command.arg("--env").arg(format!("{name}={}", value.display()));
+    }
+    command.arg("-a").arg(app).arg(script);
     Ok(command)
+}
+
+/// The environment that gives a bench instance of Tapa the protocol's settings and a folder of its own for the windows
+/// it keeps, so it never touches the owner's.
+pub(crate) fn tapa_env() -> Result<[(&'static str, PathBuf); 2], String> {
+    let dir = target_dir().join("perf");
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let settings = dir.join("tapa.toml");
+    std::fs::write(
+        &settings,
+        format!(
+            "version = 1\n[font]\nfamily = \"{FONT}\"\nsize = {FONT_SIZE}\n[window]\ncolumns = {COLUMNS}\nrows = {ROWS}\nconfirm_close = false\n[terminal]\nscrollback = {HISTORY_LINES}\n"
+        ),
+    )
+    .map_err(|e| e.to_string())?;
+    Ok([("TAPA_CONFIG", settings), ("TAPA_RESTORE_DIR", dir.join("restore"))])
 }
 
 /// Where `cargo xtask perf` finds vtebench and its benchmarks: built once from alacritty/vtebench.
@@ -177,17 +153,16 @@ fn vtebench() -> Result<(PathBuf, PathBuf), String> {
     }
 }
 
-/// vtebench's benchmarks inside `app`, which runs a script of ours: the median time per benchmark, written as a DAT
-/// file beside the other measurements. The app's window must stay in front and unobstructed while it runs.
-fn throughput(app: &std::path::Path) -> Result<(), String> {
+/// vtebench's benchmarks inside the terminal, which runs a script of ours: the median time per benchmark, written as
+/// a DAT file beside the other measurements. The terminal's window must stay in front and unobstructed while it runs.
+fn throughput(arg: &str) -> Result<(), String> {
+    let terminal = Terminal::resolve(arg)?;
     let (binary, benchmarks) = vtebench()?;
-    let name = app.file_stem().and_then(|s| s.to_str()).unwrap_or("app").to_string();
     let dir = target_dir().join("perf");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    let dat = dir.join(format!("vtebench-{}.dat", name.replace(' ', "-")));
+    let dat = dir.join(format!("vtebench-{}.dat", terminal.name.replace(' ', "-")));
     let done = dir.join("vtebench.done");
     let _ = std::fs::remove_file(&dat);
-    let _ = std::fs::remove_file(&done);
     let script = dir.join("vtebench.command");
     let text = format!(
         "#!/bin/sh\ncd {}\n{} -s -b {} --dat {} --max-secs 10\ntouch {}\nexit 0\n",
@@ -198,20 +173,9 @@ fn throughput(app: &std::path::Path) -> Result<(), String> {
         quoted(&done)
     );
     std::fs::write(&script, text).map_err(|e| e.to_string())?;
-    execute(Command::new("chmod").arg("+x").arg(&script))?;
-    execute(&mut launch(app, &[script.as_os_str()])?)?;
-    let started = Instant::now();
-    while !done.exists() {
-        if started.elapsed() > Duration::from_secs(900) {
-            return Err("vtebench took longer than 15 minutes".into());
-        }
-        std::thread::sleep(Duration::from_secs(1));
-    }
-    let _ = Command::new("osascript")
-        .args(["-e", &format!("quit app \"{name}\"")])
-        .status();
+    terminal.run_script(&script, &done, Duration::from_secs(900))?;
     let results = std::fs::read_to_string(&dat).map_err(|e| e.to_string())?;
-    println!("{name}: vtebench results in {}", dat.display());
+    println!("{}: vtebench results in {}", terminal.name, dat.display());
     for line in results.lines().take(1) {
         println!("{line}");
     }
@@ -235,7 +199,7 @@ fn throughput(app: &std::path::Path) -> Result<(), String> {
     Ok(())
 }
 
-fn quoted(path: &std::path::Path) -> String {
+pub(crate) fn quoted(path: &std::path::Path) -> String {
     format!("'{}'", path.to_string_lossy().replace('\'', r"'\''"))
 }
 

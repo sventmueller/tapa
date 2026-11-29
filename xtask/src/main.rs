@@ -7,6 +7,9 @@ mod esctest;
 mod ghostty_vt;
 mod icon;
 mod perf;
+mod perf_probe;
+mod perf_suite;
+mod perf_terminal;
 #[cfg(test)]
 mod readme;
 mod release;

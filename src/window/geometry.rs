@@ -4,7 +4,7 @@
 use objc2_app_kit::NSWindow;
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use term_config::Config;
-use term_render::render::{Fonts, INSET_X, INSET_Y};
+use term_render::render::{Fonts, INSET_X, INSET_Y, Metrics};
 use term_render::shape::Typography;
 
 /// How wide the sidebar opens.
@@ -16,9 +16,7 @@ pub(crate) const SIDEBAR_MAX: f64 = 360.0;
 
 /// The content size of a new window for `config`, with room for the sidebar when it shows.
 pub(crate) fn content_rect(config: &Config, sidebar: bool) -> NSRect {
-    let font = config.face();
-    let fonts = Fonts::styled(&font.family, font.size, 2.0, &Typography::of(&font));
-    let m = fonts.metrics;
+    let m = cell_metrics(config);
     let width = f64::from(config.window.columns) * m.cell_width + 2.0 * INSET_X;
     let height = f64::from(config.window.rows) * m.cell_height + 2.0 * INSET_Y;
     let extra = if sidebar { SIDEBAR_WIDTH + 1.0 } else { 0.0 };
@@ -26,6 +24,41 @@ pub(crate) fn content_rect(config: &Config, sidebar: bool) -> NSRect {
         NSPoint::new(200.0, 200.0),
         NSSize::new(width.ceil() + extra, height.ceil()),
     )
+}
+
+/// The cell size of the settings' font, made once per font, as a new window asks for it several times.
+fn cell_metrics(config: &Config) -> Metrics {
+    thread_local! {
+        static KNOWN: std::cell::RefCell<Option<(String, Metrics)>> = const { std::cell::RefCell::new(None) };
+    }
+    let font = config.face();
+    let typography = Typography::of(&font);
+    let key = format!("{}|{}|{typography:?}", font.family, font.size);
+    KNOWN.with(|known| {
+        if let Some((known_key, metrics)) = known.borrow().as_ref()
+            && *known_key == key
+        {
+            return *metrics;
+        }
+        let metrics = Fonts::styled(&font.family, font.size, 2.0, &typography).metrics;
+        *known.borrow_mut() = Some((key, metrics));
+        metrics
+    })
+}
+
+/// Grows a new `window` whose terminal shows `shown` rows by those the settings ask for beyond them: bars that show only
+/// once the window does, such as the tab bar, take their height from the terminal.
+pub(crate) fn fit_rows(window: &NSWindow, config: &Config, shown: u16) {
+    let missing = config.window.rows.saturating_sub(shown);
+    if missing == 0 {
+        return;
+    }
+    let grow = f64::from(missing) * cell_metrics(config).cell_height;
+    let mut frame = window.frame();
+    frame.origin.y -= grow;
+    frame.size.height += grow;
+    window.setFrame_display(frame, true);
+    fit_screen(window);
 }
 
 /// The smallest content a window keeps: a pane of a usable size, beside the sidebar when it shows.

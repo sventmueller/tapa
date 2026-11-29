@@ -122,6 +122,7 @@ impl Hosted {
             status: status(self.status()),
             progress: None,
             notice: None,
+            reports: false,
         }
     }
 

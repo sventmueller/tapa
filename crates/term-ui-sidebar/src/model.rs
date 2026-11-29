@@ -110,16 +110,22 @@ pub struct Entry {
     pub status: Status,
     /// The progress a program reports (OSC 9;4).
     pub progress: Option<Progress>,
-    /// The text of a notification the user has not seen yet (OSC 9, OSC 777).
+    /// The text of a notification the user has not seen yet (OSC 9, OSC 777), or what a program reports of itself
+    /// (OSC 7501).
     pub notice: Option<String>,
+    /// A program in it reports its status (OSC 7501), which makes it an agent to the dot.
+    pub reports: bool,
 }
 
 impl Entry {
-    /// The dot of the tab: an agent tab's while it works or waits for the user.
+    /// The dot of the tab: an agent's, or a program's that reports its status, while it works or waits for the user.
     pub fn mark(&self) -> Option<Mark> {
-        match (self.kind, self.status) {
-            (Kind::Agent, Status::Waiting) => Some(Mark::Waits),
-            (Kind::Agent, Status::Running) => Some(Mark::Works),
+        if self.kind != Kind::Agent && !self.reports {
+            return None;
+        }
+        match self.status {
+            Status::Waiting => Some(Mark::Waits),
+            Status::Running => Some(Mark::Works),
             _ => None,
         }
     }
@@ -456,6 +462,7 @@ mod tests {
             status: Status::Succeeded,
             progress: None,
             notice: None,
+            reports: false,
         }
     }
 

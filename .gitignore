@@ -22,3 +22,4 @@ CLAUDE.md
 
 # Coverage profiles of test children started with a cleared environment, which land in their working folder.
 *.profraw
+/fuzz/target/

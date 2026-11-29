@@ -1,7 +1,15 @@
-## Codex Remote Control
+## Bilder
 
-Med telefonknappen på en inbyggd Codex-flik kan du parkoppla telefonen och fortsätta samma session där när den pågående turen är klar. Funktionen finns i betrodda lokala arbetsytor.
+Tapa visar nu bilder från kommandoradsprogram: kittys grafikprotokoll med animationer och Unicode-platshållare, Sixel och infogade bilder från iTerm2. Verktyg som `kitten icat`, `timg`, `chafa` och `img2sixel` fungerar utan inställningar. Bildfiler avkodas i Tapas isolerade avkodare.
+
+## Glyfer, 3D-objekt och 3D-vy
+
+Program kan registrera egna symboler via Glyph Protocol och placera 3D-modeller (OBJ, STL, glTF) i terminalen via Ratty Graphics Protocol. Det nya kommandot ”Växla 3D-vy” visar terminalen ortografiskt eller i perspektiv i 3D eller på ett möbiusband.
+
+## Notiser och status
+
+Program kan skicka macOS-notiser med knappar och visa sina framsteg i sidofältet.
 
 ## Prestanda
 
-Snabböppning indexerar arbetsytor parallellt och avbryter inaktuella sökningar medan du skriver. Vid återställning visar Tapa den aktiva fliken först och läser in de dolda sedan. Renderingen upprepar färre moment, och terminalinmatning prioriteras när utmatningen är omfattande.
+Utdata med många färger går mycket snabbare, en lång historik behåller alla sina färger och nya fönster öppnas med det inställda antalet rader.

@@ -1,7 +1,15 @@
-## Codex Remote Control
+## Képek
 
-A Codex saját lapján lévő telefongombbal párosíthatod a telefonodat, majd az aktuális kör végén ugyanott folytathatod a munkamenetet. A funkció megbízható helyi munkaterületeken érhető el.
+A Tapa mostantól megjeleníti a parancssori programok képeit: a kitty grafikus protokollját animációkkal és Unicode-helyőrzőkkel, a Sixelt és az iTerm2 beágyazott képeit. Az olyan eszközök, mint a `kitten icat`, a `timg`, a `chafa` és az `img2sixel`, beállítás nélkül működnek. A képfájlokat a Tapa elkülönített dekódolója dekódolja.
+
+## Glifák, 3D-objektumok és 3D nézet
+
+A programok a Glyph Protocollal saját ikonokat regisztrálhatnak, a Ratty Graphics Protocollal pedig 3D-modelleket (OBJ, STL, glTF) helyezhetnek el a terminálban. Az új „3D nézet váltása” parancs a terminált ortografikus vagy perspektivikus 3D-ben, illetve Möbius-szalagon mutatja.
+
+## Értesítések és állapot
+
+A programok gombokkal ellátott macOS-értesítéseket küldhetnek, és az oldalsávon jelezhetik az előrehaladásukat.
 
 ## Teljesítmény
 
-A gyors megnyitás párhuzamosan indexeli a munkaterületeket, és gépelés közben megszakítja az elavult kereséseket. Visszaállításkor a Tapa először az aktív lapot jeleníti meg, majd betölti a rejtetteket. A megjelenítés kevesebb munkát ismétel meg, nagy kimenetnél pedig a terminálbevitel élvez elsőbbséget.
+A sok színt használó kimenet jóval gyorsabb, a hosszú előzmények megőrzik az összes színt, az új ablakok pedig a beállított sorszámmal nyílnak meg.

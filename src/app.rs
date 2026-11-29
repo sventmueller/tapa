@@ -37,14 +37,22 @@ define_class!(
         #[unsafe(method(applicationDidFinishLaunching:))]
         fn did_finish_launching(&self, _notification: &NSNotification) {
             guarded((), || {
+                term_base::startup::mark("launched");
                 crate::window::spoken_tab::install();
                 let restored = crate::restore::reopen();
+                term_base::startup::mark("restored");
                 if !restored && !self.ivars().opened_at_launch.get() {
                     Window::open(None, None);
                 }
+                term_base::startup::mark("window");
                 NSApplication::sharedApplication(self.mtm()).activate();
-                crate::editor_tab::offer_recovered();
+                // Not needed for the first frame, which it would hold up by about 10 ms.
+                term_base::main_after(std::time::Duration::from_millis(300), || {
+                    guarded((), crate::editor_tab::offer_recovered);
+                });
                 crate::dictation::launched();
+                // The start peaks at about twice what the app then holds.
+                term_base::memory::give_back_soon();
                 #[cfg(feature = "selftest")]
                 crate::selftest::start();
             });

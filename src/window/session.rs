@@ -63,16 +63,18 @@ pub(crate) fn make(
 ) -> (Retained<TerminalView>, Retained<NSView>) {
     let (view, root) = TerminalView::new(mtm, WindowId::new(window), folder.clone());
     let config = app().config();
-    let program = program
-        .or_else(|| crate::remote::terminal_program_for(&folder))
-        .or_else(|| {
-            let command = config.profile(&config.default_profile).ok()?.command?;
-            let (program, args) = command.split_first()?;
-            Some(Program::Command {
-                program: program.into(),
-                args: args.to_vec(),
-            })
-        });
+    let remote = crate::remote::terminal_program_for(&folder);
+    if remote.is_some() {
+        view.set_remote();
+    }
+    let program = program.or(remote).or_else(|| {
+        let command = config.profile(&config.default_profile).ok()?.command?;
+        let (program, args) = command.split_first()?;
+        Some(Program::Command {
+            program: program.into(),
+            args: args.to_vec(),
+        })
+    });
     if let Some(program) = program {
         view.set_program(program);
     }
