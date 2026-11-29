@@ -2,9 +2,11 @@
 //! the user last fetched it, what the question before an installation says, the progress meanwhile and what a
 //! refused or failed one says. Nothing here reaches the network unless the user asked for it (F179).
 
+use std::cell::Cell;
+use std::mem::{Discriminant, discriminant};
 use std::path::Path;
 use std::sync::Arc;
-use std::time::SystemTime;
+use std::time::{Duration, Instant, SystemTime};
 
 use dispatch2::MainThreadBound;
 use objc2::MainThreadMarker;
@@ -26,6 +28,9 @@ use crate::common::util::main_soon;
 /// How long an installation waits for the login shell's environment.
 #[cfg(not(feature = "selftest"))]
 const ENVIRONMENT: std::time::Duration = std::time::Duration::from_secs(15);
+
+/// The least time between two reports of the same stage; a download reports every read, thousands for one archive.
+const PROGRESS_EVERY: Duration = Duration::from_millis(200);
 
 /// The agents the app installed, in its data folder or, in the self-test, the folder it chose.
 pub fn installs() -> Installs {
@@ -191,6 +196,23 @@ pub fn confirm_install(mtm: MainThreadMarker, agent: &str, plan: &Plan) -> bool 
     )
 }
 
+/// The last stage reported and when.
+type Reported = Cell<Option<(Instant, Discriminant<Progress>)>>;
+
+/// Whether `step` at `now` is worth reporting after `last`, which it then becomes: a new stage always, the same one
+/// once `PROGRESS_EVERY` passed.
+fn due(last: &Reported, step: Progress, now: Instant) -> bool {
+    let stage = discriminant(&step);
+    if let Some((at, was)) = last.get()
+        && was == stage
+        && now.duration_since(at) < PROGRESS_EVERY
+    {
+        return false;
+    }
+    last.set(Some((now, stage)));
+    true
+}
+
 /// What hears an installation's progress, on the main thread.
 type Heard = Box<dyn Fn(String)>;
 
@@ -208,7 +230,11 @@ pub fn install_plan(
     let name = name.to_string();
     let work = move || {
         let installer = Installer::new(Supervisor::global(), helper_env(), installs(), net());
+        let last = Cell::new(None);
         let step = move |step: Progress| {
+            if !due(&last, step, Instant::now()) {
+                return;
+            }
             let text = progress_text(&name, step);
             let heard = Arc::clone(&progress);
             main_soon(move || {
@@ -278,6 +304,20 @@ mod tests {
             checksum,
             runtime: term_acp::install::Runtime::None,
         }
+    }
+
+    #[test]
+    fn a_download_reports_a_few_times_a_second_and_each_new_stage_at_once() {
+        let last = Cell::new(None);
+        let start = Instant::now();
+        let reported = (0..10_000u64)
+            .filter(|read| due(&last, Progress::Downloading(read * 16_384), start))
+            .count();
+        assert_eq!(reported, 1);
+        assert!(due(&last, Progress::Unpacking, start));
+        assert!(!due(&last, Progress::Unpacking, start + PROGRESS_EVERY / 2));
+        assert!(due(&last, Progress::Unpacking, start + PROGRESS_EVERY));
+        assert!(due(&last, Progress::Installing, start + PROGRESS_EVERY));
     }
 
     #[test]

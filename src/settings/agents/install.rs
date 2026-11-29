@@ -291,19 +291,30 @@ impl Target {
     }
 
     fn set_progress(&self, id: &str, text: Option<String>) {
-        {
+        let started_or_ended = {
             let mut progress = self.ivars().progress.borrow_mut();
             match text {
-                Some(text) => progress.insert(id.to_string(), text),
-                None => progress.remove(id),
-            };
+                Some(text) => progress.insert(id.to_string(), text).is_none(),
+                None => progress.remove(id).is_some(),
+            }
+        };
+        if started_or_ended {
+            self.refresh();
+        } else {
+            self.show_lines();
+            self.show_register();
         }
-        self.refresh();
     }
 
     /// Looks again for each agent's program, which the user may have installed since, and shows where it is and what
     /// the line offers; the registry's line and window follow.
     pub(crate) fn refresh(&self) {
+        self.show_lines();
+        self.show_register();
+        super::register::refresh(self);
+    }
+
+    fn show_lines(&self) {
         let agents: Vec<Agent> = self
             .ivars()
             .lines
@@ -331,8 +342,6 @@ impl Target {
                 }
             });
         });
-        self.show_register();
-        super::register::refresh(self);
     }
 
     fn show_states(&self, states: &[LineState]) {
