@@ -200,7 +200,9 @@ pub(crate) fn deploy(args: &[String]) -> Result<(), String> {
     publish(sh, &git, &dist, &deployment)?;
     files::remove_file(dist.join(MANIFEST))?;
     println!("published https://github.com/{REPOSITORY}/releases/tag/{tag}");
-    Ok(())
+    crate::tap::update(sh, &git.sibling(crate::tap::TAP), &dist, &deployment.version).map_err(|error| {
+        format!("{tag} is published, but its Cask did not reach the tap: {error}; `cargo xtask tap` tries again")
+    })
 }
 
 /// Writes `next` into `Cargo.toml` and notarizes the release of it, then checks that nothing but the version changed
