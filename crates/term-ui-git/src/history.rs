@@ -355,7 +355,8 @@ impl GitPanel {
             return;
         }
         let item = self.item_for(&RowKey::Commit(hash.clone()));
-        let outline = &self.ui().outline;
+        let Some(ui) = self.ui() else { return };
+        let outline = &ui.outline;
         // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
         let row = unsafe { outline.rowForItem(Some(&item)) };
         if row < 0 {

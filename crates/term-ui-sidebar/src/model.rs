@@ -333,6 +333,22 @@ impl Workspace {
         }
     }
 
+    /// Whether its row shows what `other`'s shows, which leaves out what no row shows, such as how long the commands
+    /// of its tabs have run, and the trust its menu reads.
+    pub fn looks_like(&self, other: &Workspace) -> bool {
+        let notice = |row: &Workspace| row.tabs.iter().find_map(|tab| tab.notice.clone());
+        self.id == other.id
+            && self.name == other.name
+            && self.base == other.base
+            && self.branch == other.branch
+            && self.fixed == other.fixed
+            && self.panels == other.panels
+            && self.changes == other.changes
+            && self.remote == other.remote
+            && self.mark() == other.mark()
+            && notice(self) == notice(other)
+    }
+
     /// What VoiceOver reads for the row.
     pub fn spoken(&self, home: &Path) -> String {
         let mut parts = vec![self.name.clone(), self.detail(home)];
@@ -585,6 +601,32 @@ mod tests {
         resting.tabs[0].kind = Kind::Agent;
         resting.tabs[1].kind = Kind::Agent;
         assert_eq!(resting.mark(), None);
+    }
+
+    #[test]
+    fn a_row_looks_the_same_while_only_what_it_does_not_show_changes() {
+        let row = workspace(&[Status::Running]);
+        let mut later = row.clone();
+        later.tabs[0].last_command = Some(("cargo build".into(), Duration::from_secs(9)));
+        later.tabs[0].title = Some("vim".into());
+        later.trusted = true;
+        assert_ne!(
+            later, row,
+            "what the rows were compared by before, which drew them again"
+        );
+        assert!(
+            later.looks_like(&row),
+            "a running command's time, a tab's title and the trust"
+        );
+        let mut noticed = row.clone();
+        noticed.tabs[0].notice = Some("Build done".into());
+        assert!(!noticed.looks_like(&row));
+        let mut marked = row.clone();
+        marked.tabs[0].kind = Kind::Agent;
+        assert!(!marked.looks_like(&row), "an agent at work shows its dot");
+        let mut counted = row.clone();
+        counted.changes = 3;
+        assert!(!counted.looks_like(&row));
     }
 
     #[test]

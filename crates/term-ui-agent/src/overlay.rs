@@ -2,7 +2,7 @@
 
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, sel};
-use objc2_app_kit::{NSColor, NSLayoutAttribute, NSStackView, NSTextAlignment, NSView};
+use objc2_app_kit::{NSColor, NSLayoutAttribute, NSStackView, NSTextAlignment, NSTextField, NSView};
 use splat_i18n::{t, tf};
 
 use super::source::Problem;
@@ -18,6 +18,9 @@ fn centered(mtm: MainThreadMarker, views: &[&NSView]) -> Retained<NSStackView> {
     stack
 }
 
+/// The overlay for a problem, and the line in it that says how far an installation got.
+pub(crate) type Shown = (Retained<NSStackView>, Option<Retained<NSTextField>>);
+
 /// The states only an agent beside Claude has: not there, being installed, waiting for a sign-in, ended on its own.
 fn acp_problem(
     mtm: MainThreadMarker,
@@ -25,7 +28,7 @@ fn acp_problem(
     problem: &Problem,
     agent: &str,
     methods: &[term_acp::AuthMethod],
-) -> Option<Retained<NSStackView>> {
+) -> Option<Shown> {
     let mut buttons: Vec<Retained<NSView>> = Vec::new();
     let (symbol, title, detail) = match problem {
         Problem::Missing(plan) => {
@@ -100,7 +103,8 @@ fn acp_problem(
     text.setAlignment(NSTextAlignment::Center);
     let refs: Vec<&NSView> = buttons.iter().map(|v| &**v).collect();
     let row = ui::row(mtm, 8.0, &refs);
-    Some(centered(mtm, &[&icon, &heading, &text, &row]))
+    let progress = matches!(problem, Problem::Installing(_)).then(|| text.clone());
+    Some((centered(mtm, &[&icon, &heading, &text, &row]), progress))
 }
 
 pub(crate) fn problem(
@@ -109,9 +113,9 @@ pub(crate) fn problem(
     problem: &Problem,
     agent: &str,
     methods: &[term_acp::AuthMethod],
-) -> Retained<NSStackView> {
-    if let Some(view) = acp_problem(mtm, target, problem, agent, methods) {
-        return view;
+) -> Shown {
+    if let Some(shown) = acp_problem(mtm, target, problem, agent, methods) {
+        return shown;
     }
     let (symbol, title, detail) = match problem {
         Problem::Untrusted(why) => (
@@ -141,7 +145,7 @@ pub(crate) fn problem(
             tf("Fehler: {}", &[why]),
         ),
         Problem::Missing(_) | Problem::Installing(_) | Problem::AcpSignIn | Problem::Exited(_) => {
-            return centered(mtm, &[]);
+            return (centered(mtm, &[]), None);
         }
     };
     let icon = ui::icon(mtm, symbol, &title, 30.0, &NSColor::tertiaryLabelColor());
@@ -151,7 +155,7 @@ pub(crate) fn problem(
     let buttons = buttons(mtm, target, problem);
     let refs: Vec<&NSView> = buttons.iter().map(|v| &**v).collect();
     let row = ui::row(mtm, 8.0, &refs);
-    centered(mtm, &[&icon, &heading, &text, &row])
+    (centered(mtm, &[&icon, &heading, &text, &row]), None)
 }
 
 /// What the user can do about `problem`: trust the workspace, sign in, or try again.

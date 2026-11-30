@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "Το {} έχει αντιστοιχιστεί περισσότερες από μία φορές: {}";
 "{} ist nicht gestartet" = "Το {} δεν έχει ξεκινήσει";
 "{} ist nicht installiert" = "Το {} δεν έχει εγκατασταθεί";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Το {} δεν μπορεί να διαβαστεί και μένει ως έχει, ώστε να μη χαθεί καμία εγκατεστημένη έκδοση.";
 "{} k" = "{} χιλ.";
 "{} konnte nicht zurückgesetzt werden" = "Δεν ήταν δυνατή η επαναφορά του {}";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "Το {} θα το διαβάσει μία φορά και το macOS θα ζητήσει επιβεβαίωση. Επιλέξτε «Να επιτρέπεται» και όχι «Να επιτρέπεται πάντα», ώστε το στοιχείο του Lowspeak να μείνει ως έχει. Το {} αποθηκεύει το κλειδί σε δικό του στοιχείο.";

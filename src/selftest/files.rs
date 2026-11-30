@@ -7,7 +7,8 @@
 //! workspace in place of the sidebar's list and `panel:back` the list again; `files:<name>` prints the
 //! file list's rows and whether its watcher runs, `filesclick:<path>` clicks a row, twice with a trailing `!`;
 //! `gitpanel:<name>` prints the Git panel's sections, `gitstage:<file>` stages a file, `gitcommit:<message>` commits;
-//! `branchmenu:<name>` prints the toolbar's branch pull-down; `worktree:<branch>` chooses "Neuer Worktree …" there and
+//! `gitviews:<name>` how many Git panels there are and how many have their views built; `branchmenu:<name>` prints
+//! the toolbar's branch pull-down; `worktree:<branch>` chooses "Neuer Worktree …" there and
 //! answers its sheet with `<branch>`.
 
 use std::path::{Path, PathBuf};
@@ -57,6 +58,10 @@ pub(super) fn run(step: &str) -> bool {
             _ => eprintln!("selftest: no panel {argument}"),
         },
         "files" => files(&window, argument),
+        "gitviews" => {
+            let (panels, built) = term_ui_git::selftest::views_built();
+            println!("gitviews {argument}: {panels} panels, {built} with views");
+        }
         "filesclick" => files_click(&window, argument),
         "gitpanel" => git_panel(&window, argument),
         "gitstage" => on_workspace(&window, |workspace| {

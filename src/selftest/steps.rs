@@ -13,7 +13,7 @@
 //! `fieldmenu:<steps>` opens the field's completion menu as Tab does, moves down that many and prints what it lists,
 //! `fieldparts:<name>` the parts of the field's command as its colours show them, `rawghost:<name>` the suggestion
 //! drawn without the field, `picture:<name>` draws the front window into `<name>.png` and `viewpicture:<name>` the
-//! terminal in front.
+//! terminal in front; `frames:<name>` prints how many frames of output each terminal's view took up on the main thread.
 
 use crate::state::app;
 
@@ -86,6 +86,8 @@ pub(super) fn run(step: &str) -> bool {
         if let Some(view) = app().front().and_then(|window| window.focused_view()) {
             println!("scrollbar {name}: {}", view.scrollbar_state());
         }
+    } else if let Some(name) = step.strip_prefix("frames:") {
+        frames(name);
     } else if let Some(name) = step.strip_prefix("appearance:") {
         appearance(name);
     } else if let Some(name) = step.strip_prefix("richclip:") {
@@ -101,6 +103,30 @@ pub(super) fn run(step: &str) -> bool {
         return false;
     }
     true
+}
+
+/// Prints for each terminal of the window in front, tab by tab, whether it shows and how many frames of output its view
+/// took up on the main thread.
+fn frames(name: &str) {
+    let Some(window) = app().front() else { return };
+    let views: Vec<String> = window
+        .tabs()
+        .iter()
+        .filter_map(|tab| tab.terminal().map(|terminal| terminal.panes.sessions()))
+        .flatten()
+        .filter_map(term_ui::find)
+        .map(|view| {
+            let shown = if view.isHiddenOrHasHiddenAncestor()
+                || !view.window().is_some_and(|w| term_ui::kit::window_in_front(&w))
+            {
+                "hidden"
+            } else {
+                "shown"
+            };
+            format!("{} {shown} {}", view.id(), view.frames_taken())
+        })
+        .collect();
+    println!("frames {name}: {}", views.join(", "));
 }
 
 /// Draws the app in the appearance `name`, `light`, `dark` or their `contrast` forms, or as the system has it.

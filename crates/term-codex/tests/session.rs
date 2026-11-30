@@ -815,3 +815,27 @@ fn a_child_thread_and_background_terminals_reach_the_thread_and_stop_one_by_one(
     );
     assert!(methods.iter().any(|m| m == "turn/interrupt"), "{methods:?}");
 }
+
+#[test]
+fn a_panic_on_the_reading_thread_still_ends_the_session() {
+    let (launch, _log) = launch("basic", "reader-panic");
+    let supervisor = Supervisor::new();
+    let events = Arc::new(Events::default());
+    let heard = events.clone();
+    let panicked = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let once = panicked.clone();
+    let thread = Thread::new(ThreadId::from("t"), term_codex::AGENT, launch.cwd.clone());
+    let session = Session::start(&supervisor, launch, thread, move |e| {
+        let reading = std::thread::current().name() == Some("codex-reader");
+        if reading && !once.swap(true, std::sync::atomic::Ordering::SeqCst) {
+            panic!("in what the reader hands on");
+        }
+        heard.0.lock().unwrap().push(e);
+    })
+    .unwrap();
+    wait("an open thread or the end", || session.is_ready() || session.is_ended());
+    let _ = session.send(message("list the files"));
+    wait("the end", || events.has(|e| matches!(e, Event::Ended { .. })));
+    assert!(panicked.load(std::sync::atomic::Ordering::SeqCst));
+    assert!(session.is_ended());
+}

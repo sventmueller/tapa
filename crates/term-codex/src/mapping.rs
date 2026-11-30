@@ -13,7 +13,7 @@ use serde::Deserialize;
 use serde_json::Value;
 use term_thread::{
     Activity, AgentMessage, EntryKind, ErrorKind, InfoLevel, Lane, Notice, Status, Thought, Todo, TodoStatus,
-    ToolOutput, ToolPatch, Update, UserMessage,
+    ToolPatch, Update, UserMessage,
 };
 
 use crate::capabilities::{Account, Capabilities};
@@ -32,8 +32,8 @@ enum Open {
     Text,
     /// Reasoning, streaming its summary or, until one comes, its raw text.
     Thought { summary: bool, raw: bool, parts: u64 },
-    /// A tool card, with the command output so far.
-    Tool { output: String },
+    /// A tool card, with the end of the command output so far, which a command that goes to the background starts with.
+    Tool { output: term_thread::Text },
 }
 
 /// Turns what the server reports into changes of the thread.
@@ -413,7 +413,7 @@ impl Mapper {
             Item::AgentMessage { text, .. } | Item::Plan { text, .. } => {
                 self.open.insert(key.clone(), Open::Text);
                 let entry = EntryKind::AgentMessage(AgentMessage {
-                    markdown: text.clone(),
+                    markdown: text.as_str().into(),
                     streaming: true,
                 });
                 vec![put(key, at, entry)]
@@ -441,7 +441,12 @@ impl Mapper {
             tool => match cards::card(tool) {
                 Some(card) => {
                     let ended = card.is_over();
-                    self.open.insert(key.clone(), Open::Tool { output: String::new() });
+                    self.open.insert(
+                        key.clone(),
+                        Open::Tool {
+                            output: term_thread::Text::new(),
+                        },
+                    );
                     vec![put(key, at, EntryKind::ToolCall(card.call(at, ended)))]
                 }
                 None => Vec::new(),
@@ -526,7 +531,7 @@ impl Mapper {
                 key.clone(),
                 at,
                 EntryKind::AgentMessage(AgentMessage {
-                    markdown: String::new(),
+                    markdown: Default::default(),
                     streaming: true,
                 }),
             ));
@@ -544,7 +549,7 @@ impl Mapper {
         };
         let thought = |text: &str| {
             EntryKind::Thought(Thought {
-                text: text.to_string(),
+                text: text.into(),
                 streaming: true,
                 ..Thought::default()
             })
@@ -611,20 +616,10 @@ impl Mapper {
         let Some(Open::Tool { output }) = self.open.get_mut(&key) else {
             return Vec::new();
         };
-        output.push_str(delta);
-        if output.len() > OUTPUT_LIMIT {
-            let mut cut = output.len() - OUTPUT_LIMIT;
-            while !output.is_char_boundary(cut) {
-                cut += 1;
-            }
-            output.drain(..cut);
-        }
+        output.push(delta);
+        output.keep_last(term_thread::STREAMED_OUTPUT);
         let patch = ToolPatch {
-            output: Some(ToolOutput::Terminal {
-                stdout: output.clone(),
-                stderr: String::new(),
-                interrupted: false,
-            }),
+            appended: Some(delta.to_string()),
             ..ToolPatch::default()
         };
         vec![Update::Tool { key, patch }]

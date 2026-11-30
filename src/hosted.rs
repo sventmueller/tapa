@@ -66,6 +66,11 @@ impl Hosted {
         self.dirty.replace(dirty) != dirty
     }
 
+    /// Whether its file has unsaved changes.
+    pub(crate) fn is_dirty(&self) -> bool {
+        self.dirty.get()
+    }
+
     pub(crate) fn title(&self) -> String {
         self.title.borrow().clone()
     }

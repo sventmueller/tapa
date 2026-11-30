@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "{} on varattu useammin kuin kerran: {}";
 "{} ist nicht gestartet" = "{} ei ole käynnistynyt";
 "{} ist nicht installiert" = "{} ei ole asennettuna";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Tiedostoa {} ei voi lukea, ja se jätetään ennalleen, jotta mikään asennettu versio ei katoa.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{}: palautus edelliseen versioon epäonnistui";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "{} lukee sen tätä varten kerran, ja macOS kysyy ensin luvan. Valitse siellä ”Salli”, älä ”Salli aina”: silloin Lowspeakin kohde pysyy ennallaan. {} tallentaa avaimen omaan kohteeseensa.";

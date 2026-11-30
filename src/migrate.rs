@@ -1,6 +1,6 @@
 //! Takes over what builds under `term_product::FORMER_BUNDLE_ID` kept (E19): data folders, defaults and keychain
-//! items, once, at the first start under the current identifier. Folders move; defaults and keychain items are
-//! copied, so the former ones stay until the user removes them.
+//! items, at the first start under the current identifier and at the next ones until the keychain items came along.
+//! Folders move; defaults and keychain items are copied, so the former ones stay until the user removes them.
 
 use std::path::{Path, PathBuf};
 
@@ -21,8 +21,8 @@ const PLACES: &[(&str, &str)] = &[
 /// The file in the data folder that says the takeover ran.
 const MARKER: &str = ".former-id-taken-over";
 
-/// Runs the takeover unless it ran before; a self-test moves folders and defaults but leaves the keychain alone and
-/// so does not count as the run.
+/// Runs the takeover unless it succeeded before; a self-test moves folders and defaults but leaves the keychain alone
+/// and so does not count as the run.
 pub(crate) fn run() {
     let current = term_base::identity().bundle_id.clone();
     let Some(former) = former_id(&current, term_product::BUNDLE_ID, term_product::FORMER_BUNDLE_ID) else {
@@ -44,13 +44,21 @@ pub(crate) fn run() {
     if std::env::var_os("TAPA_SELFTEST").is_some() {
         return;
     }
-    match term_seal::former::copy_from(&former) {
+    finish(&marker, &former, term_seal::former::copy_from(&former));
+}
+
+/// Writes `marker` once the keychain items were copied; until then every start tries again, as a key left behind
+/// leaves what it sealed unreadable.
+fn finish(marker: &Path, former: &str, copied: Result<Vec<String>, term_seal::secrets::SecretError>) {
+    match copied {
         Ok(copied) if !copied.is_empty() => term_base::diag::report("keychain items taken over", copied.join(", ")),
         Ok(_) => {}
-        Err(error) => term_base::diag::report("taking over former keychain items", &error),
+        Err(error) => return term_base::diag::report("taking over former keychain items", &error),
     }
-    let _ = std::fs::create_dir_all(term_base::data_dir());
-    let _ = std::fs::write(&marker, format!("{former}\n"));
+    if let Some(dir) = marker.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    let _ = std::fs::write(marker, format!("{former}\n"));
 }
 
 /// The former identifier that corresponds to `current`: the same suffix, such as `.debug`, after the former base.
@@ -176,6 +184,18 @@ mod tests {
         assert_eq!(std::fs::read_to_string(to.join("history.sqlite")).unwrap(), "new");
         assert_eq!(std::fs::read_to_string(to.join("config.toml")).unwrap(), "old");
         assert_eq!(std::fs::read_to_string(from.join("history.sqlite")).unwrap(), "old");
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn the_takeover_counts_as_done_only_once_the_keychain_items_came_along() {
+        let home = scratch("marker");
+        let marker = home.join("data").join(MARKER);
+        let refused = term_seal::secrets::SecretError("SecItemCopyMatching", -25308);
+        finish(&marker, "old", Err(refused));
+        assert!(!marker.exists(), "the next start tries again");
+        finish(&marker, "old", Ok(vec!["restore".into()]));
+        assert_eq!(std::fs::read_to_string(&marker).unwrap(), "old\n");
         let _ = std::fs::remove_dir_all(&home);
     }
 

@@ -5,10 +5,11 @@
 //! after version 1). The state is sealed on disk (E17) in
 //! the data folder of the product's identity and read once at start.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Condvar, Mutex};
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 use term_base::{IgnoringPoison, LockIgnoringPoison};
@@ -24,6 +25,10 @@ const MAX_SESSION_BYTES: usize = 512 * 1024;
 /// The most bytes of history kept for all sessions together.
 const MAX_TOTAL_BYTES: usize = 16 * 1024 * 1024;
 const FILE: &str = "restore.sealed";
+/// How many states that could not be read stay beside the file, the newest ones.
+const UNREADABLE_KEPT: usize = 3;
+/// How long after the last change of tabs or panes the windows are stored, at most what a crash loses of them.
+const SETTLE: Duration = Duration::from_secs(30);
 
 /// What is stored of all windows.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -205,6 +210,8 @@ thread_local! {
     static ROWS: RefCell<HashMap<u64, Vec<String>>> = RefCell::new(HashMap::new());
     /// Reads and decrypts the saved layout while AppKit builds the menus and installs the app delegate.
     static LOADING: RefCell<Option<std::thread::JoinHandle<Option<Saved>>>> = const { RefCell::new(None) };
+    /// When tabs or panes last changed since the windows were last stored.
+    static CHANGED: Cell<Option<Instant>> = const { Cell::new(None) };
 }
 
 /// Keeps `rows` for the session view `view` until its shell starts.
@@ -275,9 +282,46 @@ pub(crate) fn seal_key() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealErro
     key(&folder())
 }
 
-/// Stores every window but the quick terminal's, as the app quits; removes what was stored when the settings turn
-/// restoring off. The size new windows take is kept either way.
+/// Has the windows stored `SETTLE` after the last change of tabs or panes, which the next change puts off, so that a
+/// crash does not lose what changed since a workspace last did.
+pub(crate) fn changed() {
+    if CHANGED.with(|changed| changed.replace(Some(Instant::now()))).is_none() {
+        settle(SETTLE);
+    }
+}
+
+fn settle(delay: Duration) {
+    term_base::main_after(delay, || match due(CHANGED.with(Cell::get), Instant::now()) {
+        Due::Nothing => {}
+        Due::In(left) => settle(left),
+        Due::Now => save(),
+    });
+}
+
+/// What a waiting save does.
+#[derive(Debug, PartialEq, Eq)]
+enum Due {
+    /// Nothing changed since the windows were stored.
+    Nothing,
+    /// It waits this much longer.
+    In(Duration),
+    /// It stores them.
+    Now,
+}
+
+/// What a waiting save does at `now` after the last change at `changed`.
+fn due(changed: Option<Instant>, now: Instant) -> Due {
+    let Some(at) = changed else { return Due::Nothing };
+    match SETTLE.checked_sub(now.saturating_duration_since(at)) {
+        Some(left) if !left.is_zero() => Due::In(left),
+        _ => Due::Now,
+    }
+}
+
+/// Stores every window but the quick terminal's, as the app quits, a workspace changes or tabs and panes settled;
+/// removes what was stored when the settings turn restoring off. The size new windows take is kept either way.
 pub(crate) fn save() {
+    CHANGED.with(|changed| changed.set(None));
     if crate::quit::left() {
         return;
     }
@@ -411,19 +455,53 @@ pub(crate) fn reopen() -> bool {
 
 fn load() -> Option<Saved> {
     let folder = folder();
+    load_from(&folder, || key(&folder))
+}
+
+/// The state stored in `folder`, opened with `key`; one that does not open is set aside, as the next save would write
+/// over it and the key it needs, gone after a keychain reset, may come back.
+fn load_from(
+    folder: &Path,
+    key: impl FnOnce() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>,
+) -> Option<Saved> {
     let path = folder.join(FILE);
-    let sealed = std::fs::read(&path).ok()?;
-    let saved = key(&folder)
-        .map_err(|error| error.to_string())
-        .and_then(|key| term_seal::open(&key, &sealed).map_err(|error| error.to_string()))
-        .and_then(|plain| read(&plain));
-    match saved {
-        Ok(saved) => Some(saved),
-        Err(error) => {
-            term_base::diag::report("restoring the windows", &error);
-            None
-        }
+    let saved = match std::fs::read(&path) {
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return None,
+        Err(error) => Err(error.to_string()),
+        Ok(sealed) => key()
+            .map_err(|error| error.to_string())
+            .and_then(|key| term_seal::open(&key, &sealed).map_err(|error| error.to_string()))
+            .and_then(|plain| read(&plain)),
+    };
+    let error = match saved {
+        Ok(saved) => return Some(saved),
+        Err(error) => error,
+    };
+    let kept = match set_aside(folder) {
+        Ok(kept) => format!("kept as {}", kept.display()),
+        Err(why) => format!("it could not be set aside: {why}"),
+    };
+    term_base::diag::report("restoring the windows", format!("{error}; {kept}"));
+    None
+}
+
+/// Renames the stored state to the next `restore.sealed.unreadable-<n>`, keeping only the newest few of those.
+fn set_aside(folder: &Path) -> std::io::Result<PathBuf> {
+    let prefix = format!("{FILE}.unreadable-");
+    let mut kept: Vec<u32> = std::fs::read_dir(folder)?
+        .flatten()
+        .filter_map(|entry| entry.file_name().to_str()?.strip_prefix(&prefix)?.parse().ok())
+        .collect();
+    kept.sort_unstable();
+    let next = kept.last().map_or(1, |last| last + 1);
+    let target = folder.join(format!("{prefix}{next}"));
+    std::fs::rename(folder.join(FILE), &target)?;
+    kept.push(next);
+    let surplus = kept.len().saturating_sub(UNREADABLE_KEPT);
+    for old in &kept[..surplus] {
+        let _ = std::fs::remove_file(folder.join(format!("{prefix}{old}")));
     }
+    Ok(target)
 }
 
 fn read(plain: &[u8]) -> Result<Saved, String> {
@@ -654,6 +732,66 @@ mod tests {
     fn another_layout_is_not_read() {
         let plain = br#"{"version":99,"windows":[]}"#;
         assert!(read(plain).is_err());
+    }
+
+    #[test]
+    fn a_state_that_no_longer_opens_is_set_aside_before_anything_writes_over_it() {
+        let dir = term_base::testing::scratch("restore-unreadable");
+        let old_key = [1u8; term_seal::KEY_LEN];
+        let new_key = || Ok([2u8; term_seal::KEY_LEN]);
+        let saved = Saved {
+            version: VERSION,
+            windows: Vec::new(),
+        };
+        let sealed = term_seal::seal(&old_key, &serde_json::to_vec(&saved).unwrap()).unwrap();
+        let unreadable = |n: u32| dir.join(format!("{FILE}.unreadable-{n}"));
+
+        assert_eq!(load_from(&dir, new_key), None, "nothing stored yet");
+        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
+        std::fs::write(dir.join(FILE), &sealed).unwrap();
+        assert_eq!(load_from(&dir, || Ok(old_key)), Some(saved));
+        assert!(dir.join(FILE).exists(), "a state that opens stays");
+
+        for _ in 0..UNREADABLE_KEPT + 1 {
+            std::fs::write(dir.join(FILE), &sealed).unwrap();
+            assert_eq!(load_from(&dir, new_key), None);
+            assert!(!dir.join(FILE).exists(), "the next save finds no file to write over");
+        }
+        assert_eq!(std::fs::read(unreadable(4)).unwrap(), sealed);
+        assert!(unreadable(2).exists() && unreadable(3).exists());
+        assert!(!unreadable(1).exists(), "only the newest few are kept");
+        std::fs::write(dir.join(FILE), &sealed).unwrap();
+        assert_eq!(
+            load_from(&dir, || Err(term_seal::SealError::System(
+                "SecItemCopyMatching",
+                -25308
+            ))),
+            None
+        );
+        assert_eq!(
+            std::fs::read(unreadable(5)).unwrap(),
+            sealed,
+            "a keychain that refuses sets it aside too"
+        );
+    }
+
+    #[test]
+    fn a_save_waits_until_tabs_and_panes_settle() {
+        let start = Instant::now();
+        let seconds = Duration::from_secs;
+        assert_eq!(
+            due(None, start + SETTLE),
+            Due::Nothing,
+            "a save stored the change already"
+        );
+        assert_eq!(due(Some(start), start + seconds(10)), Due::In(SETTLE - seconds(10)));
+        assert_eq!(due(Some(start), start + SETTLE), Due::Now);
+        assert_eq!(due(Some(start), start + SETTLE + seconds(5)), Due::Now);
+        assert_eq!(
+            due(Some(start + seconds(25)), start + SETTLE),
+            Due::In(seconds(25)),
+            "a later change puts it off"
+        );
     }
 
     #[test]

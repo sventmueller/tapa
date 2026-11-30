@@ -34,7 +34,7 @@ pub fn stash_pill(controller: &(impl AsWorkspace + ?Sized)) -> Option<String> {
     let controller = &controller.as_workspace();
     let panel = panel::of(controller)?;
     let item = panel.item_for(&RowKey::Section(super::model::Section::Stashes));
-    let outline = &panel.ui().outline;
+    let outline = &panel.built_ui().outline;
     // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
     let row = unsafe { outline.rowForItem(Some(&item)) };
     let view = outline.viewAtColumn_row_makeIfNecessary(0, row, true)?;
@@ -51,7 +51,7 @@ pub fn stash_conflict(controller: &(impl AsWorkspace + ?Sized)) -> Option<bool> 
 pub fn banner(controller: &(impl AsWorkspace + ?Sized)) -> Option<[String; 4]> {
     let controller = &controller.as_workspace();
     let panel = panel::of(controller)?;
-    let banner = &panel.ui().banner;
+    let banner = &panel.built_ui().banner;
     (!banner.view.isHidden()).then(|| {
         [
             banner.title.stringValue().to_string(),
@@ -118,7 +118,7 @@ pub fn open_stash(controller: &(impl AsWorkspace + ?Sized), hash: &term_git::Com
     let Some(panel) = panel::of(controller) else { return };
     let item = panel.item_for(&RowKey::Stash(hash.clone()));
     // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
-    let row = unsafe { panel.ui().outline.rowForItem(Some(&item)) };
+    let row = unsafe { panel.built_ui().outline.rowForItem(Some(&item)) };
     panel.preview_row(row);
 }
 
@@ -126,7 +126,7 @@ pub fn open_stash(controller: &(impl AsWorkspace + ?Sized), hash: &term_git::Com
 pub fn select_stash(controller: &(impl AsWorkspace + ?Sized), hash: &term_git::CommitId) {
     let controller = &controller.as_workspace();
     let Some(panel) = panel::of(controller) else { return };
-    let outline = &panel.ui().outline;
+    let outline = &panel.built_ui().outline;
     // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
     let row = unsafe { outline.rowForItem(Some(&panel.item_for(&RowKey::Stash(hash.clone())))) };
     if let Ok(row) = usize::try_from(row) {
@@ -140,7 +140,7 @@ pub fn stash_rows(controller: &(impl AsWorkspace + ?Sized), hash: &term_git::Com
     let Some(panel) = panel::of(controller) else {
         return Vec::new();
     };
-    let outline = &panel.ui().outline;
+    let outline = &panel.built_ui().outline;
     (0..outline.numberOfRows())
         .filter_map(|row| outline.itemAtRow(row))
         .filter_map(|item| match panel::key_of(&item)? {

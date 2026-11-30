@@ -37,6 +37,7 @@ impl Window {
         if !self.restoring.get() {
             self.select(tab.id);
         }
+        self.tabs_changed();
         Some(tab.id)
     }
 
@@ -126,6 +127,7 @@ impl Window {
     pub(crate) fn rekey_hosted(&self, workspace: u64, tab: u64, key: Option<String>) {
         if let Some(hosted) = self.hosted_tab(workspace, tab).as_deref().and_then(Tab::as_hosted) {
             hosted.set_key(key);
+            self.tabs_changed();
         }
     }
 
@@ -152,9 +154,9 @@ impl Window {
         });
     }
 
-    /// Shows the sidebar and the tab bar again, as what a hosted tab runs changed.
+    /// Shows the sidebar and the tab bar again soon, as what a hosted tab runs changed.
     pub(crate) fn refresh_hosted(&self) {
-        self.refresh();
+        self.refresh_soon();
     }
 }
 

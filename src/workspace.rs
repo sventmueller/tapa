@@ -99,17 +99,20 @@ impl<T: Keyed> Ordered<T> {
     }
 
     /// Puts the items `ids` into that order at the places they hold among the others, as the user dragged them in a
-    /// window's tab bar; unknown ids leave the order as it is.
-    pub(crate) fn arrange(&mut self, ids: &[T::Id]) {
+    /// window's tab bar; unknown ids leave the order as it is. Whether the order changed.
+    pub(crate) fn arrange(&mut self, ids: &[T::Id]) -> bool {
         let mut places: Vec<usize> = ids.iter().filter_map(|id| self.position(*id)).collect();
         if places.len() != ids.len() {
-            return;
+            return false;
         }
         places.sort_unstable();
         let items: Vec<Rc<T>> = ids.iter().filter_map(|id| self.get(*id)).collect();
+        let mut changed = false;
         for (place, item) in places.into_iter().zip(items) {
+            changed |= !Rc::ptr_eq(&self.items[place], &item);
             self.items[place] = item;
         }
+        changed
     }
 
     /// The id of the item `step` places from the selected one, going round at either end.
@@ -369,16 +372,17 @@ mod tests {
     #[test]
     fn the_order_of_a_tab_bar_comes_back_at_the_places_its_tabs_hold() {
         let mut tabs = list(&[1, 2, 3, 4, 5], 1);
-        tabs.arrange(&[4, 2]);
+        assert!(tabs.arrange(&[4, 2]));
         assert_eq!(
             ids(&tabs),
             [1, 4, 3, 2, 5],
             "a tab dragged in one window leaves the others in place"
         );
-        tabs.arrange(&[5, 1, 3]);
+        assert!(tabs.arrange(&[5, 1, 3]));
         assert_eq!(ids(&tabs), [5, 4, 1, 2, 3]);
-        tabs.arrange(&[2, 9]);
+        assert!(!tabs.arrange(&[2, 9]));
         assert_eq!(ids(&tabs), [5, 4, 1, 2, 3], "an unknown tab changes nothing");
+        assert!(!tabs.arrange(&[4, 1, 3]), "the order it has already");
         assert_eq!(tabs.selected_id(), Some(1));
     }
 }

@@ -12,3 +12,4 @@
 "{} wird gebraucht" = "Serve {}";
 "Der Download ist fehlgeschlagen: {}" = "Download non riuscito: {}";
 "Der Download stimmt nicht mit seiner Prüfsumme überein und wurde verworfen" = "Il download non corrisponde al suo checksum ed è stato scartato";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} non è leggibile e resta invariato, così che nessuna versione installata vada persa.";

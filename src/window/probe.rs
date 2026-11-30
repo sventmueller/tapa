@@ -20,11 +20,25 @@ impl Window {
         )
     }
 
-    /// Every tab group of the window, on screen or off it: its workspace, frame, sidebar and tabs.
+    /// Every tab group of the window, on screen or off it: its workspace, frame, sidebar and tabs; and the tabs of each
+    /// workspace whose windows are not built, as they went off screen long ago or have not shown since the start.
     pub(crate) fn groups_state(&self) -> Vec<String> {
         let mut seen: Vec<u64> = Vec::new();
         let mut lines = Vec::new();
         for workspace in self.workspaces() {
+            let unbuilt: Vec<u64> = workspace
+                .tabs()
+                .iter()
+                .filter(|tab| self.restored_frames.borrow().contains_key(&tab.id))
+                .map(|tab| tab.id)
+                .collect();
+            if !unbuilt.is_empty() {
+                lines.push(format!(
+                    "{} without windows: {:?}",
+                    workspace.name(),
+                    self.titles(&unbuilt)
+                ));
+            }
             for tab in workspace.tabs() {
                 let Some(frame) = self.frame_of(tab.id).filter(|_| !seen.contains(&tab.id)) else {
                     continue;

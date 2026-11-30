@@ -22,6 +22,12 @@ const SETTLE: Duration = Duration::from_secs(3);
 
 /// The kinds of output whose throughput is measured, each a file the suite made.
 pub(crate) const KINDS: [&str; 5] = ["ascii", "sgr", "sgr256", "cjk", "cursor"];
+/// The ASCII file once more, each run after `IMAGE` was left in the history; measured last, so no other row runs
+/// after it.
+pub(crate) const AFTER_IMAGE: &str = "ascii_image";
+/// A 1 × 1 kitty image, sent directly as raw RGBA pixels (`f=32`) so no terminal needs a decoder, and placed at the
+/// cursor without an answer.
+const IMAGE: &[u8] = b"\x1b_Ga=T,f=32,s=1,v=1,q=2;/wAA/w==\x1b\\";
 /// The pause between two measurements, so the terminal has drawn the last one.
 const PAUSE: Duration = Duration::from_millis(500);
 
@@ -90,6 +96,13 @@ fn measure(program: &str, dir: &Path, runs: usize) -> Result<Value, String> {
         settle(&mut tty, PAUSE)?;
         cpu.push(trickle(&mut tty, pid)?);
     }
+    let mut samples = Vec::new();
+    for _ in 0..runs {
+        settle(&mut tty, PAUSE)?;
+        leave_image(&mut tty)?;
+        samples.push(millis(swallow(&mut tty, &ascii)?));
+    }
+    throughput.insert(AFTER_IMAGE.into(), json!({ "bytes": ascii.len(), "ms": samples }));
     settle(&mut tty, Duration::ZERO)?;
     Ok(json!({
         "pid": pid,
@@ -211,6 +224,15 @@ fn swallow(tty: &mut File, data: &[u8]) -> Result<Duration, String> {
     Ok(started.elapsed())
 }
 
+/// Places `IMAGE` on the screen's first row, which `settle` left the cursor on, and lets as many lines follow as the
+/// screen has, which push that row into the history.
+fn leave_image(tty: &mut File) -> Result<(), String> {
+    let rows = usize::try_from(crate::perf::ROWS).map_err(|e| e.to_string())?;
+    tty.write_all(&[IMAGE, &b"\n".repeat(rows)].concat())
+        .map_err(|e| e.to_string())?;
+    reply(tty).map(drop)
+}
+
 /// Answers timed while a second writer pours `FLOOD_BYTES` of `data` into the terminal.
 fn flood(tty: &mut File, data: &[u8]) -> Result<Vec<Duration>, String> {
     let mut writer = self::tty()?;
@@ -297,4 +319,23 @@ fn millis(duration: Duration) -> f64 {
 fn median(samples: &mut [Duration]) -> f64 {
     samples.sort();
     samples.get(samples.len() / 2).map_or(f64::NAN, |d| millis(*d))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_image_is_one_pixel_of_raw_rgba_placed_without_an_answer() {
+        let text = std::str::from_utf8(IMAGE).unwrap();
+        let command = text.strip_prefix("\x1b_G").and_then(|t| t.strip_suffix("\x1b\\"));
+        let (control, payload) = command.and_then(|t| t.split_once(';')).unwrap();
+        let keys: Vec<&str> = control.split(',').collect();
+        for key in ["a=T", "f=32", "s=1", "v=1", "q=2"] {
+            assert!(keys.contains(&key), "{key} in {control}");
+        }
+        let padding = payload.bytes().filter(|b| *b == b'=').count();
+        assert_eq!(payload.len() / 4 * 3 - padding, 4, "one pixel of four bytes");
+        assert!(!KINDS.contains(&AFTER_IMAGE), "it has no file of its own");
+    }
 }

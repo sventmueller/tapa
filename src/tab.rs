@@ -37,6 +37,9 @@ pub(crate) struct Session {
     pub(crate) notice: Option<String>,
     /// A program reports its status (OSC 7501), from which `status`, `progress` and `notice` come.
     pub(crate) reports: bool,
+    /// What ran in front when the sidebar last asked, until a command starts or ends, a prompt or a title comes, or the
+    /// program ends; a new program in front brings one of those.
+    pub(crate) foreground: Option<Foreground>,
 }
 
 impl Session {
@@ -196,109 +199,150 @@ impl Terminal {
 
     fn changed(&self, view: u64, change: &Change, in_front: bool) -> bool {
         let mut sessions = self.sessions.borrow_mut();
-        let Some(session) = sessions.get_mut(&view) else {
-            return false;
-        };
+        sessions
+            .get_mut(&view)
+            .is_some_and(|session| session.take(view, change, in_front))
+    }
+}
+
+impl Session {
+    /// Takes up what session view `view` reported, while its tab is `in_front` or not; whether the sidebar shows
+    /// something new.
+    fn take(&mut self, view: u64, change: &Change, in_front: bool) -> bool {
+        if matches!(
+            change,
+            Change::Title(_)
+                | Change::Prompt
+                | Change::CommandStarted(_)
+                | Change::CommandFinished(_)
+                | Change::Exited(_)
+        ) {
+            self.foreground = None;
+        }
         match change {
-            Change::Title(title) => session.title.clone_from(title),
-            Change::Directory(folder) => {
-                session.branch = term_ui_sidebar::git::branch(folder);
-                session.folder.clone_from(folder);
-                session.elsewhere = None;
-            }
-            Change::Elsewhere(folder) => {
-                if session.elsewhere.as_ref() == Some(folder) {
+            Change::Title(title) => {
+                if self.title == *title {
                     return false;
                 }
-                session.elsewhere = Some(folder.clone());
+                self.title.clone_from(title);
+            }
+            Change::Directory(folder) => {
+                self.branch = term_ui_sidebar::git::branch(folder);
+                self.folder.clone_from(folder);
+                self.elsewhere = None;
+            }
+            Change::Elsewhere(folder) => {
+                if self.elsewhere.as_ref() == Some(folder) {
+                    return false;
+                }
+                self.elsewhere = Some(folder.clone());
             }
             Change::Prompt => {
-                if session.status == Status::Running {
-                    session.status = Status::Idle;
+                if self.status == Status::Running {
+                    self.status = Status::Idle;
                 }
-                session.progress = None;
-                session.branch = term_ui_sidebar::git::branch(&session.folder);
+                self.progress = None;
+                self.branch = term_ui_sidebar::git::branch(&self.folder);
             }
             Change::Input | Change::Focused | Change::Field => return false,
             // A banner for every `vite` would be noise in a terminal; Dango opens them in its browser tab.
             Change::DevServer(_) | Change::NotificationClose(_) | Change::NotificationsAlive(_) => return false,
-            Change::ProgramStatus(records) => crate::program_status::apply(session, records),
+            Change::ProgramStatus(records) => crate::program_status::apply(self, records),
             Change::CommandStarted(command) => {
                 let line = command
                     .as_deref()
                     .map(term_ui_sidebar::model::short_command)
                     .unwrap_or_default();
-                session.running = Some((line, Instant::now()));
-                session.running_line.clone_from(command);
-                session.status = Status::Running;
+                self.running = Some((line, Instant::now()));
+                self.running_line.clone_from(command);
+                self.status = Status::Running;
             }
-            Change::CommandFinished(code) => {
-                if let Some(line) = session.running_line.take() {
-                    let line = line.trim().to_string();
-                    crate::state::app().history.borrow_mut().record(term_suggest::Entry {
-                        line: line.clone(),
-                        folder: session.folder.clone(),
-                        branch: session.branch.clone(),
-                        previous: session.previous_line.clone(),
-                        exit_code: *code,
-                        started: std::time::SystemTime::now()
-                            .duration_since(std::time::UNIX_EPOCH)
-                            .map_or(0, |d| d.as_secs()),
-                    });
-                    session.previous_line = Some(line);
-                    session.previous_exit = *code;
-                }
-                if let Some((line, started)) = session.running.take() {
-                    session.last = (!line.is_empty()).then(|| (line, started.elapsed()));
-                }
-                session.status = match code {
-                    Some(0) | None => Status::Succeeded,
-                    Some(_) => Status::Failed,
-                };
-                session.progress = None;
-            }
+            Change::CommandFinished(code) => self.finished(*code),
             Change::Progress(progress) => {
-                if session.progress == *progress {
+                if self.progress == *progress {
                     return false;
                 }
-                session.progress = *progress;
+                self.progress = *progress;
             }
             Change::Notification(notification) => {
                 if in_front {
                     return false;
                 }
-                session.status = Status::Attention;
-                session.notice = Some(crate::notify::summary(notification));
-                let heading = session
+                self.status = Status::Attention;
+                self.notice = Some(crate::notify::summary(notification));
+                let heading = self
                     .title
                     .clone()
-                    .filter(|title| worth_showing(title, &session.folder))
-                    .unwrap_or_else(|| session.short_folder(&term_base::home()));
+                    .filter(|title| worth_showing(title, &self.folder))
+                    .unwrap_or_else(|| self.short_folder(&term_base::home()));
                 crate::notify::post(view, notification, &heading);
             }
             Change::Bell => {
                 if in_front {
                     return false;
                 }
-                session.status = Status::Attention;
+                self.status = Status::Attention;
             }
             Change::Exited(_) => {
-                session.status = Status::Ended;
-                session.progress = None;
+                self.status = Status::Ended;
+                self.progress = None;
             }
         }
         true
     }
+}
+
+impl Session {
+    /// The command that ran ended with `code`: it goes into the history, and the sidebar shows how it went.
+    fn finished(&mut self, code: Option<i32>) {
+        if let Some(line) = self.running_line.take() {
+            let line = line.trim().to_string();
+            crate::state::app().history.borrow_mut().record(term_suggest::Entry {
+                line: line.clone(),
+                folder: self.folder.clone(),
+                branch: self.branch.clone(),
+                previous: self.previous_line.clone(),
+                exit_code: code,
+                started: std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_or(0, |d| d.as_secs()),
+            });
+            self.previous_line = Some(line);
+            self.previous_exit = code;
+        }
+        if let Some((line, started)) = self.running.take() {
+            self.last = (!line.is_empty()).then(|| (line, started.elapsed()));
+        }
+        self.status = match code {
+            Some(0) | None => Status::Succeeded,
+            Some(_) => Status::Failed,
+        };
+        self.progress = None;
+    }
+}
+
+impl Terminal {
+    /// What runs in front in session `view`, asked of the system once until it may have changed.
+    fn foreground(&self, view: u64) -> Option<Foreground> {
+        if let Some(known) = self
+            .sessions
+            .borrow()
+            .get(&view)
+            .and_then(|session| session.foreground.clone())
+        {
+            return Some(known);
+        }
+        let front = term_ui::find(view)?.with_session(term_session::Session::foreground)?;
+        if let Some(session) = self.sessions.borrow_mut().get_mut(&view) {
+            session.foreground = Some(front.clone());
+        }
+        Some(front)
+    }
 
     fn entry(&self, id: u64) -> Entry {
         let focused = self.focused();
-        let sessions = self.sessions.borrow();
-        let icon_of = |view: u64| {
-            term_ui::find(view)
-                .and_then(|view| view.with_session(term_session::Session::foreground))
-                .map_or(term_ui_icons::SHELL, |front| icon(&front))
-        };
-        let main = focused.and_then(|id| sessions.get(&id)).cloned().unwrap_or_default();
+        let icon_of = |view: u64| self.foreground(view).map_or(term_ui_icons::SHELL, |front| icon(&front));
+        let shown = focused.map_or(term_ui_icons::SHELL, icon_of);
         let others = self
             .panes
             .sessions()
@@ -306,6 +350,8 @@ impl Terminal {
             .filter(|id| Some(*id) != focused)
             .map(icon_of)
             .collect();
+        let sessions = self.sessions.borrow();
+        let main = focused.and_then(|id| sessions.get(&id)).cloned().unwrap_or_default();
         let status = sessions
             .values()
             .map(|session| session.status)
@@ -326,7 +372,7 @@ impl Terminal {
         Entry {
             id,
             kind: term_ui_sidebar::Kind::Terminal,
-            icon: focused.map_or(term_ui_icons::SHELL, icon_of),
+            icon: shown,
             others,
             title: main.title.clone().filter(|title| worth_showing(title, &main.folder)),
             place: main.place(),
@@ -489,6 +535,28 @@ mod tests {
         assert!(!worth_showing("~/tapa", folder));
         assert!(!worth_showing("zsh tapa", folder));
         assert!(worth_showing("✳ Refactoring the parser", folder));
+    }
+
+    #[test]
+    fn a_title_that_stays_asks_for_nothing_but_drops_what_ran_in_front() {
+        let mut session = Session {
+            title: Some("vim".into()),
+            foreground: Some(Foreground::Other("vim".into())),
+            ..Session::default()
+        };
+        assert!(!session.take(1, &Change::Title(Some("vim".into())), false));
+        assert_eq!(session.foreground, None, "a title event may come with another program");
+        session.foreground = Some(Foreground::Other("vim".into()));
+        assert!(session.take(1, &Change::Title(Some("htop".into())), false));
+        assert_eq!(session.title.as_deref(), Some("htop"));
+        session.foreground = Some(Foreground::Other("htop".into()));
+        assert!(!session.take(1, &Change::Input, false));
+        assert!(
+            session.foreground.is_some(),
+            "typing keeps what runs in front, which the sidebar asks for again only after a command, prompt, title or end"
+        );
+        assert!(session.take(1, &Change::Prompt, false));
+        assert_eq!(session.foreground, None);
     }
 
     #[test]

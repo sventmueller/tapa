@@ -12,3 +12,4 @@
 "{} wird gebraucht" = "ต้องใช้ {}";
 "Der Download ist fehlgeschlagen: {}" = "การดาวน์โหลดล้มเหลว: {}";
 "Der Download stimmt nicht mit seiner Prüfsumme überein und wurde verworfen" = "ไฟล์ที่ดาวน์โหลดไม่ตรงกับเช็คซัมและถูกละทิ้งแล้ว";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "อ่าน {} ไม่ได้ จึงคงไว้ตามเดิมเพื่อไม่ให้เวอร์ชันที่ติดตั้งไว้สูญหาย";

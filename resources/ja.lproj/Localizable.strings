@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "{}が複数に割り当てられています：{}";
 "{} ist nicht gestartet" = "{}が起動していません";
 "{} ist nicht installiert" = "{}がインストールされていません";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{}を読み取れません。インストール済みのバージョンが失われないよう、そのままにしてあります。";
 "{} k" = "{}K";
 "{} konnte nicht zurückgesetzt werden" = "{}を元に戻せませんでした";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "{}はそのためにキーを1回読み込み、その前にmacOSが確認します。そこで“常に許可”ではなく“許可”を選択してください。そうすればLowspeakの項目はそのまま残ります。{}は専用の項目にキーを保存します。";

@@ -645,3 +645,27 @@ fn a_version_read_before_the_start_is_not_read_again() {
             .has(|e| matches!(e, Event::Failed(SessionError::Unsupported { .. })))
     });
 }
+
+#[test]
+fn a_panic_on_the_event_stream_still_ends_the_session() {
+    let (launch, _log) = launch("basic", "events-panic");
+    let supervisor = Supervisor::new();
+    let events = Arc::new(Events::default());
+    let heard = events.clone();
+    let panicked = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let once = panicked.clone();
+    let thread = Thread::new(ThreadId::from("t"), term_opencode::AGENT, launch.cwd.clone());
+    let session = Session::start(&supervisor, launch, thread, move |e| {
+        let reading = std::thread::current().name() == Some("opencode-events");
+        if reading && !once.swap(true, std::sync::atomic::Ordering::SeqCst) {
+            panic!("in what the event stream hands on");
+        }
+        heard.0.lock().unwrap().push(e);
+    })
+    .unwrap();
+    wait("an open session", || session.is_ready());
+    session.send(message("list the files")).unwrap();
+    wait("the end", || events.has(|e| matches!(e, Event::Ended { .. })));
+    assert!(panicked.load(std::sync::atomic::Ordering::SeqCst));
+    assert!(session.is_ended());
+}

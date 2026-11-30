@@ -141,7 +141,7 @@ fn next(steps: Vec<String>, at: usize) {
         }
     } else if modal::run(&step) {
         pause = modal::TIME;
-    } else if step.starts_with("switchtime:") || step.starts_with("selecttab:") {
+    } else if step.starts_with("switchtime:") || step.starts_with("selecttab:") || step.starts_with("keytime:") {
         return switching::run(&step, move || term_base::main_after(PAUSE, move || next(steps, at + 1)));
     } else if perform(&step) {
         if step.starts_with("worktree:") {

@@ -28,7 +28,8 @@ pub(crate) struct PanelIvars {
     controller: Workspace,
     /// The workspace's base path, which may lie below the repository's root.
     root: PathBuf,
-    ui: OnceCell<Ui>,
+    /// The views, from the first time the panel shows until it stayed out of view for `UNUSED`.
+    ui: RefCell<Option<Rc<Ui>>>,
     state: RefCell<State>,
     /// The objects that stand for rows in the outline view, which keeps no reference of its own; the same object
     /// for a key for as long as the row exists, so the view keeps it open and selected.
@@ -43,6 +44,27 @@ pub(crate) struct PanelIvars {
     stale: Cell<bool>,
     /// The commit message's own undo, apart from the window's, so its steps stay with the message.
     undo: Retained<NSUndoManager>,
+    /// The commit message and whether it amends, kept while the views are let go.
+    message: RefCell<(String, bool)>,
+    /// Git changed something while nothing of the panel showed, so it reads git again once something does.
+    unread: Cell<bool>,
+    /// Whether the ages of the commits are said again every minute, which only a panel on view does.
+    ages: Cell<bool>,
+}
+
+/// How long the views stay built while the panel is out of view.
+const UNUSED: std::time::Duration = std::time::Duration::from_secs(120);
+
+/// `UNUSED`, which the self-test shortens with `TAPA_SELFTEST_AWAY_MS`.
+fn unused() -> std::time::Duration {
+    #[cfg(feature = "selftest")]
+    if let Some(ms) = std::env::var("TAPA_SELFTEST_AWAY_MS")
+        .ok()
+        .and_then(|ms| ms.parse().ok())
+    {
+        return std::time::Duration::from_millis(ms);
+    }
+    UNUSED
 }
 
 define_class!(
@@ -126,7 +148,7 @@ define_class!(
         fn row_view_for(&self, view: &NSOutlineView, item: &AnyObject) -> Option<Retained<NSTableRowView>> {
             guarded(None, || match key_of(item)? {
                 RowKey::Section(_) => None,
-                _ => Some(Retained::into_super(super::graph::GraphRowView::new(view.mtm()))),
+                _ => Some(super::graph::GraphRowView::kept(view)),
             })
         }
 
@@ -284,12 +306,20 @@ define_class!(
 
         #[unsafe(method(termGitRowClicked:))]
         fn clicked(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.preview_row(self.ui().outline.clickedRow()));
+            guarded((), || {
+                if let Some(ui) = self.ui() {
+                    self.preview_row(ui.outline.clickedRow());
+                }
+            });
         }
 
         #[unsafe(method(termGitRowDoubleClicked:))]
         fn double_clicked(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.activate_row(self.ui().outline.clickedRow()));
+            guarded((), || {
+                if let Some(ui) = self.ui() {
+                    self.activate_row(ui.outline.clickedRow());
+                }
+            });
         }
 
         #[unsafe(method(termGitStageAll:))]
@@ -409,7 +439,7 @@ impl GitPanel {
             id: crate::host::state().panels.next_id(),
             controller: *controller,
             root,
-            ui: OnceCell::new(),
+            ui: RefCell::new(None),
             state: RefCell::new(State::default()),
             items: RowItems::default(),
             cells: KeptCells::default(),
@@ -417,11 +447,12 @@ impl GitPanel {
             children: RefCell::new(HashMap::new()),
             stale: Cell::new(false),
             undo: NSUndoManager::new(mtm),
+            message: RefCell::new((String::new(), false)),
+            unread: Cell::new(false),
+            ages: Cell::new(false),
         };
         // SAFETY: NSObject's initializer, called once on the newly allocated object.
-        let panel: Retained<GitPanel> = unsafe { msg_send![super(GitPanel::alloc(mtm).set_ivars(ivars)), init] };
-        let _ = panel.ivars().ui.set(Ui::new(mtm, &panel));
-        panel
+        unsafe { msg_send![super(GitPanel::alloc(mtm).set_ivars(ivars)), init] }
     }
 
     pub(crate) fn id(&self) -> u64 {
@@ -432,8 +463,63 @@ impl GitPanel {
         &self.ivars().root
     }
 
-    pub(crate) fn ui(&self) -> &Ui {
-        self.ivars().ui.get().expect("the panel builds its views in `new`")
+    /// The views, while they are built.
+    pub(crate) fn ui(&self) -> Option<Rc<Ui>> {
+        self.ivars().ui.borrow().clone()
+    }
+
+    /// The views, built now if they are not, showing what the panel read; they go once they stayed out of view for
+    /// `UNUSED`.
+    pub(crate) fn built_ui(&self) -> Rc<Ui> {
+        if let Some(ui) = self.ui() {
+            return ui;
+        }
+        let ui = Rc::new(Ui::new(self.mtm(), self));
+        let (message, amend) = self.ivars().message.take();
+        ui.message.setString(&ns(&message));
+        ui.amend.setState(if amend {
+            objc2_app_kit::NSControlStateValueOn
+        } else {
+            objc2_app_kit::NSControlStateValueOff
+        });
+        *self.ivars().ui.borrow_mut() = Some(ui.clone());
+        let id = self.id();
+        let away = move || with_panel(id, GitPanel::drop_ui);
+        term_ui::kit::panel::watch_view(&ui.page, || {}, Some((unused(), Box::new(away))));
+        self.update_placeholder();
+        self.show_phase();
+        ui
+    }
+
+    /// Empties the commit message and its amend switch, as after a commit.
+    pub(crate) fn clear_message(&self) {
+        match self.ui() {
+            Some(ui) => {
+                ui.message.setString(&ns(""));
+                ui.amend.setState(objc2_app_kit::NSControlStateValueOff);
+                self.update_placeholder();
+            }
+            None => *self.ivars().message.borrow_mut() = (String::new(), false),
+        }
+    }
+
+    /// Lets go of the views, which stayed out of view; what the panel read stays, and the commit message with it.
+    fn drop_ui(&self) {
+        let Some(ui) = self.ivars().ui.borrow_mut().take() else {
+            return;
+        };
+        let amend = ui.amend.state() == objc2_app_kit::NSControlStateValueOn;
+        *self.ivars().message.borrow_mut() = (ui.message.string().to_string(), amend);
+        // Its steps would act on the text view that goes.
+        self.ivars().undo.removeAllActions();
+        ui.page.removeFromSuperview();
+        ui.header.removeFromSuperview();
+        self.ivars().items.keep(|_| false);
+        self.ivars().cells.keep(|_| false);
+        self.ivars().children.borrow_mut().clear();
+        self.ivars().stale.set(false);
+        self.ivars().ages.set(false);
+        term_base::memory::give_back_soon();
     }
 
     pub(crate) fn state(&self) -> std::cell::RefMut<'_, State> {
@@ -442,10 +528,35 @@ impl GitPanel {
         state
     }
 
-    /// Whether the page is out of view, where the list waits with reloading until it comes back.
+    /// Whether the page is out of view or not built, where the list waits with reloading until it comes back.
     pub(super) fn out_of_view(&self) -> bool {
-        let page = &self.ui().page;
-        page.window().is_none() || page.isHiddenOrHasHiddenAncestor()
+        self.ui()
+            .is_none_or(|ui| ui.page.window().is_none() || ui.page.isHiddenOrHasHiddenAncestor())
+    }
+
+    /// Whether the panel shows something on screen: its page in a visible window, or the branch in the toolbar of one.
+    pub(crate) fn on_view(&self) -> bool {
+        let page_shows = self.ui().is_some_and(|ui| {
+            !ui.page.isHiddenOrHasHiddenAncestor() && ui.page.window().is_some_and(|window| window.isVisible())
+        });
+        page_shows || crate::toolbar::shows_branch(self.ivars().controller)
+    }
+
+    /// Git changed something while nothing of the panel showed; it reads git once something does.
+    pub(crate) fn mark_unread(&self) {
+        self.ivars().unread.set(true);
+    }
+
+    /// Reads git if something changed since the panel last showed.
+    pub(crate) fn read_if_unread(&self) {
+        if self.ivars().unread.replace(false) {
+            self.start_refresh();
+        }
+    }
+
+    /// The ages of the commits are no longer said again, until the page comes into view.
+    pub(crate) fn stop_ages(&self) {
+        self.ivars().ages.set(false);
     }
 
     /// Notes whether the list waits to reload until the page comes into view.
@@ -453,10 +564,18 @@ impl GitPanel {
         self.ivars().stale.set(stale);
     }
 
-    /// The page came into view: the list catches up with what changed while it was away.
+    /// The page came into view: the list catches up with what changed while it was away, git is read where it changed
+    /// meanwhile, and the commits' ages are said again from now on.
     fn came_into_view(&self) {
-        if self.ivars().stale.get() && !self.out_of_view() {
+        if self.out_of_view() {
+            return;
+        }
+        if self.ivars().stale.get() {
             self.reload_outline();
+        }
+        self.read_if_unread();
+        if !self.ivars().ages.replace(true) {
+            self.schedule_ages();
         }
     }
 

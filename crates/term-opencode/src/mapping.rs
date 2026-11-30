@@ -175,7 +175,7 @@ fn streaming(key: String, at: SystemTime, thought: bool) -> Update {
         })
     } else {
         EntryKind::AgentMessage(AgentMessage {
-            markdown: String::new(),
+            markdown: Default::default(),
             streaming: true,
         })
     };
@@ -565,7 +565,7 @@ impl Mapper {
         };
         let patch = ToolPatch {
             output: Some(ToolOutput::Terminal {
-                stdout: output_tail(output).to_string(),
+                stdout: output_tail(output).into(),
                 stderr: String::new(),
                 interrupted: false,
             }),

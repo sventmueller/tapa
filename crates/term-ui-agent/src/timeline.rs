@@ -172,7 +172,11 @@ pub struct Timeline {
     /// Rows whose card turned out another height than the table had, with that height.
     pub(super) corrections: RefCell<BTreeMap<usize, Correction>>,
     pub(super) built: Cell<usize>,
-    kept: kept::Kept<Retained<NSView>>,
+    kept: kept::Kept<Retained<crate::row::TimelineRow>, Retained<NSView>>,
+    /// The cards of thoughts and tool calls, which take a new text in place.
+    inline: inline::Cards,
+    /// When the rows of entries that still change were last brought up to date.
+    pacer: RefCell<pace::Pacer>,
     /// Only the conversation shows: no tools, thinking or status lines.
     focus: Cell<bool>,
     follow: Rc<follow::Follow>,
@@ -262,6 +266,8 @@ impl Timeline {
             corrections: RefCell::new(BTreeMap::new()),
             built: Cell::new(0),
             kept: kept::Kept::default(),
+            inline: inline::Cards::default(),
+            pacer: RefCell::new(pace::Pacer::default()),
             focus: Cell::new(false),
             follow,
             glide: follow::Glide::default(),
@@ -459,7 +465,9 @@ mod tests;
 mod append;
 mod apply;
 mod follow;
+pub(crate) mod inline;
 mod kept;
+mod pace;
 mod park;
 mod rows;
 #[cfg(feature = "selftest")]

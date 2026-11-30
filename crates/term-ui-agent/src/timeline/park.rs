@@ -1,5 +1,5 @@
 //! A timeline out of view for a while lets go of the cards it built; their heights stay, so coming back builds only
-//! the cards in view, at the place it showed.
+//! the cards in view, at the place it showed. A window covered by others or on another Space is out of view too.
 
 use std::rc::Rc;
 use std::time::Duration;
@@ -21,6 +21,7 @@ impl Timeline {
                 if let Some(tab) = came.upgrade() {
                     tab.timeline().unpark();
                     tab.wake_deferred();
+                    tab.start_ticking();
                 }
             },
             Some((
@@ -44,9 +45,14 @@ impl Timeline {
         self.parked.get()
     }
 
+    /// Whether some of the timeline shows on a screen: in front, and its window not covered or on another Space.
+    fn is_seen(&self) -> bool {
+        self.is_visible() && self.on_display()
+    }
+
     /// Out of view: the table lets go of its rows, after noting where it was and whether it followed the end.
     fn park(&self) {
-        if self.parked.get() || self.is_visible() || self.count() == 0 {
+        if self.parked.get() || self.is_seen() || self.count() == 0 {
             return;
         }
         if !self.pending.replace(true) {
@@ -63,7 +69,7 @@ impl Timeline {
 
     /// In view again: builds the cards in view, at the end if it followed it, else where it was.
     pub(super) fn unpark(&self) {
-        if !self.parked.get() || !self.is_visible() {
+        if !self.parked.get() || !self.is_seen() {
             return;
         }
         self.parked.set(false);

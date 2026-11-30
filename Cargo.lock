@@ -4081,6 +4081,7 @@ dependencies = [
 name = "term-suggest"
 version = "1.0.11"
 dependencies = [
+ "libc",
  "rusqlite",
  "serde",
  "serde_json",

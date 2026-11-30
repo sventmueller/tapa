@@ -2,13 +2,16 @@
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 use objc2_foundation::NSIndexSet;
-use term_thread::{Change, EntryKind, Lane, Thread};
+use term_thread::{Change, Entry, EntryKind, Lane, Thread, ToolStatus};
 
-use super::{BOTTOM, TOP, Timeline, hidden_in_focus, is_quiet_hook, is_running_hook, owner_row, shown, ui_summary};
+use super::{
+    BOTTOM, TOP, Timeline, hidden_in_focus, is_quiet_hook, is_running_hook, owner_row, pace, shown, ui_summary,
+};
 use crate::cards;
-use crate::common::util::live;
+use crate::common::util::{live, main_after};
 use crate::row::TimelineRow;
 
 impl Timeline {
@@ -20,26 +23,16 @@ impl Timeline {
         let appended = !structural || self.append_rows(&thread, changes) || self.reindex(&thread);
         if changes.contains(&Change::Cleared) {
             self.kept.clear();
+            self.pacer.borrow_mut().clear();
         }
         *self.thread.borrow_mut() = thread;
-        let reload = self.changed_rows(changes);
-        if !structural && reload.is_empty() {
+        let (reload, owners) = self.changed_rows(changes);
+        if !structural && reload.is_empty() && owners.is_empty() {
             return;
         }
         if !self.is_visible() {
-            if !self.pending.replace(true) {
-                self.pending_follow.set(following);
-            }
-            let mut behind = self.behind.borrow_mut();
-            if !appended || changes.contains(&Change::Cleared) {
-                *behind = None;
-            }
-            for row in reload {
-                self.forget_card(row);
-                if let Some(rows) = behind.as_mut() {
-                    rows.insert(row);
-                }
-            }
+            let all = !appended || changes.contains(&Change::Cleared);
+            self.hold_back(reload.into_iter().chain(owners), following, all);
             return;
         }
         if self.is_parked() {
@@ -54,7 +47,7 @@ impl Timeline {
         }
         let reloaded = !appended || changes.contains(&Change::Cleared);
         if reloaded {
-            for row in &reload {
+            for row in reload.iter().chain(&owners) {
                 self.forget_card(*row);
             }
             self.table.reloadData();
@@ -67,7 +60,12 @@ impl Timeline {
                 self.table
                     .insertRowsAtIndexes_withAnimation(&added, objc2_app_kit::NSTableViewAnimationOptions::empty());
             }
-            self.refresh_rows(reload.into_iter().filter(|i| *i < old_len));
+            let owners: Vec<usize> = owners
+                .into_iter()
+                .filter(|i| *i < old_len && !reload.contains(i))
+                .collect();
+            self.refresh_rows(reload.into_iter().filter(|i| *i < old_len), true);
+            self.pace_owners(owners.into_iter());
         }
         self.correct_now();
         self.refresh_marks();
@@ -113,7 +111,7 @@ impl Timeline {
         let old = self.rows.borrow();
         let appended = new.starts_with(&old);
         for id in old.iter().filter(|id| !positions.contains_key(id)) {
-            self.kept.forget(*id);
+            self.kept.remove(*id);
             self.inputs.borrow_mut().forget(id.get());
             self.heights.borrow_mut().remove(&id.get());
             self.figures.borrow_mut().remove(id);
@@ -131,11 +129,13 @@ impl Timeline {
         appended
     }
 
-    pub(super) fn changed_rows(&self, changes: &[Change]) -> HashSet<usize> {
+    /// The rows whose entries `changes` changed, and those of subagents' cards whose subagents did something.
+    pub(super) fn changed_rows(&self, changes: &[Change]) -> (HashSet<usize>, HashSet<usize>) {
         let thread = self.thread.borrow();
         let positions = self.positions.borrow();
         let mut list = self.list.borrow_mut();
         let mut reload = HashSet::new();
+        let mut owners = HashSet::new();
         for change in changes {
             match change {
                 Change::Updated { lane: Lane::Main, id } => {
@@ -160,13 +160,31 @@ impl Timeline {
                 }
                 | Change::Subagent(key) => {
                     if let Some(i) = owner_row(&thread, &positions, key) {
-                        reload.insert(i);
+                        owners.insert(i);
                     }
                 }
                 _ => {}
             }
         }
-        reload
+        (reload, owners)
+    }
+
+    /// Notes `rows` as changed while the table does not show them, so showing it builds them again; every card in
+    /// view where `all`.
+    fn hold_back(&self, rows: impl Iterator<Item = usize>, following: bool, all: bool) {
+        if !self.pending.replace(true) {
+            self.pending_follow.set(following);
+        }
+        let mut behind = self.behind.borrow_mut();
+        if all {
+            *behind = None;
+        }
+        for row in rows {
+            self.forget_card(row);
+            if let Some(rows) = behind.as_mut() {
+                rows.insert(row);
+            }
+        }
     }
 
     pub(super) fn is_visible(&self) -> bool {
@@ -177,7 +195,7 @@ impl Timeline {
     /// A background tab catches up once, when it becomes visible again.
     pub(crate) fn show_pending(&self) {
         self.unpark();
-        if self.is_visible() && self.pending.get() {
+        if self.is_visible() && self.pending.get() && !self.is_parked() {
             self.catch_up();
         }
     }
@@ -225,7 +243,7 @@ impl Timeline {
             rows.extend(self.loaded_rows());
             self.reload_rows(rows.into_iter());
         } else {
-            self.refresh_rows(changed);
+            self.refresh_rows(changed, false);
         }
         self.correct_now();
         if self.pending_follow.get() {
@@ -262,14 +280,97 @@ impl Timeline {
         }
     }
 
-    pub(super) fn refresh_rows(&self, rows: impl Iterator<Item = usize>) {
+    /// Brings the cards of `rows` up to the state of their entries, in place where only their text changed; where
+    /// `paced`, an entry that still changes at most once per [`pace::STREAMING`].
+    pub(super) fn refresh_rows(&self, rows: impl Iterator<Item = usize>, paced: bool) {
+        let now = Instant::now();
         let mut reload = Vec::new();
         for row in rows {
-            if !self.update_stream(row) {
+            if self.update_stream(row) {
+                continue;
+            }
+            let Some(entry) = self.entry(row) else { continue };
+            if paced && still_changing(&entry) {
+                if !self.pace(entry.id, pace::STREAMING, false, now) {
+                    continue;
+                }
+            } else {
+                self.pacer.borrow_mut().shown(entry.id, now);
+            }
+            if !self.update_in_place(row, &entry) {
                 reload.push(row);
             }
         }
         self.reload_rows(reload.into_iter());
+    }
+
+    /// Builds the cards of subagents in `rows` again for what their subagents did, at most once per
+    /// [`pace::SUBAGENT`].
+    fn pace_owners(&self, rows: impl Iterator<Item = usize>) {
+        let now = Instant::now();
+        let due: Vec<usize> = rows
+            .filter(|row| {
+                self.entry(*row)
+                    .is_some_and(|entry| self.pace(entry.id, pace::SUBAGENT, true, now))
+            })
+            .collect();
+        self.reload_rows(due.into_iter());
+    }
+
+    /// Whether the row of `id` may be brought up to date now, `every` after it last was; otherwise a timer does it
+    /// later, building its card again where `build`.
+    fn pace(&self, id: term_thread::EntryId, every: Duration, build: bool, now: Instant) -> bool {
+        let ask = self.pacer.borrow_mut().ask(id, every, build, now);
+        match ask {
+            pace::Ask::Now => true,
+            pace::Ask::Later(arm) => {
+                if let Some(after) = arm {
+                    self.arm_pacer(after);
+                }
+                false
+            }
+        }
+    }
+
+    fn arm_pacer(&self, after: Duration) {
+        let key = self.key;
+        main_after(after, move || {
+            if let Some(tab) = crate::get(key) {
+                tab.timeline().paced_due();
+            }
+        });
+    }
+
+    /// Brings the rows up to date whose time came, with the latest state of their entries.
+    fn paced_due(&self) {
+        let (due, next) = self.pacer.borrow_mut().take_due(Instant::now());
+        if let Some(after) = next {
+            self.arm_pacer(after);
+        }
+        let (mut refresh, mut build) = (Vec::new(), Vec::new());
+        for (id, rebuild) in due {
+            if let Some(row) = self.positions.borrow().get(&id).copied() {
+                if rebuild {
+                    build.push(row);
+                } else {
+                    refresh.push(row);
+                }
+            }
+        }
+        if refresh.is_empty() && build.is_empty() {
+            return;
+        }
+        let following = self.follows();
+        if !self.is_visible() || self.is_parked() || self.pending.get() {
+            return self.hold_back(refresh.into_iter().chain(build), following, false);
+        }
+        self.refresh_rows(refresh.into_iter(), false);
+        self.reload_rows(build.into_iter());
+        self.correct_now();
+        self.refresh_marks();
+        if following {
+            self.follow_end();
+        }
     }
 
     pub(super) fn update_stream(&self, row: usize) -> bool {
@@ -307,9 +408,13 @@ impl Timeline {
 
     pub(super) fn reload_rows(&self, rows: impl Iterator<Item = usize>) {
         let set = objc2_foundation::NSMutableIndexSet::new();
+        // A parked table has no rows to reload.
+        let count = usize::try_from(self.table.numberOfRows()).unwrap_or(0);
         for row in rows {
             self.forget_card(row);
-            set.addIndex(row);
+            if row < count {
+                set.addIndex(row);
+            }
         }
         if set.count() > 0 {
             self.table
@@ -362,7 +467,7 @@ impl Timeline {
         for row in &rows {
             self.forget_card(*row);
         }
-        if !self.is_visible() {
+        if !self.is_visible() || self.is_parked() {
             if !self.pending.replace(true) {
                 self.pending_follow.set(self.follows());
             }
@@ -409,5 +514,15 @@ impl Timeline {
         if following {
             self.scroll_to_end();
         }
+    }
+}
+
+/// Whether `entry` may still change: a thought or an answer that streams, a tool call that waits or runs.
+fn still_changing(entry: &Entry) -> bool {
+    match &entry.kind {
+        EntryKind::Thought(thought) => thought.streaming,
+        EntryKind::AgentMessage(message) => message.streaming,
+        EntryKind::ToolCall(call) => matches!(call.status, ToolStatus::Pending | ToolStatus::InProgress),
+        _ => false,
     }
 }

@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "{}被多次分配：{}";
 "{} ist nicht gestartet" = "{} 尚未启动";
 "{} ist nicht installiert" = "{} 未安装";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "无法读取 {}，它将保持原样，以免丢失任何已安装的版本。";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "无法回滚 {}";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "为此，{} 会读取它一次，macOS 会先询问你。请在那里选择“允许”，而不是“始终允许”：这样 Lowspeak 的钥匙串项目会保持原样。{} 会将密钥存放在单独的钥匙串项目中。";

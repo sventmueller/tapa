@@ -103,9 +103,10 @@ pub struct Usage {
 impl Usage {
     /// All input tokens, cached or not: what the context window holds before the output.
     pub fn context_input(&self) -> u64 {
-        self.input_tokens.unwrap_or(0)
-            + self.cache_creation_input_tokens.unwrap_or(0)
-            + self.cache_read_input_tokens.unwrap_or(0)
+        self.input_tokens
+            .unwrap_or(0)
+            .saturating_add(self.cache_creation_input_tokens.unwrap_or(0))
+            .saturating_add(self.cache_read_input_tokens.unwrap_or(0))
     }
 }
 
@@ -292,6 +293,17 @@ mod tests {
             event(r#"{"type":"error","error":{"type":"overloaded_error","message":"busy"}}"#),
             Event::Error { error } if error["type"] == "overloaded_error"
         ));
+    }
+
+    #[test]
+    fn token_counts_beyond_what_a_count_holds_stop_at_its_most() {
+        let usage = Usage {
+            input_tokens: Some(u64::MAX),
+            output_tokens: Some(1),
+            cache_creation_input_tokens: Some(1),
+            cache_read_input_tokens: Some(1),
+        };
+        assert_eq!(usage.context_input(), u64::MAX);
     }
 
     #[test]

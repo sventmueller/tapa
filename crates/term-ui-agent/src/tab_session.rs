@@ -7,7 +7,7 @@ use std::time::{Duration, SystemTime};
 use splat_i18n::tf;
 use term_agents::{AgentPath, Launch, LaunchError, UserChoices};
 use term_thread::{Change, Status, Thread};
-use term_ui::workspace_host::{Notices, Trust};
+use term_ui::workspace_host::Trust;
 
 use super::driven::Driven;
 use super::notify;
@@ -29,6 +29,8 @@ impl AgentTab {
         before.end();
         self.refresh();
         if self.agent.is_acp() {
+            // The agent may just have been installed from this tab, which the menus of new tabs then offer.
+            crate::agents_changed();
             let thread = self.state.borrow().thread().as_ref().clone();
             self.start_acp(thread);
             return;
@@ -204,9 +206,10 @@ impl AgentTab {
         });
     }
 
-    /// Advances running times every second while anything runs.
+    /// Advances running times every second while anything runs and the tab shows; a tab in the background is caught
+    /// up as it comes to the front.
     pub(super) fn start_ticking(&self) {
-        if self.ticking.replace(true) {
+        if !self.is_shown() || self.ticking.replace(true) {
             return;
         }
         tick(self.key);
@@ -231,9 +234,14 @@ fn acp_problem_of(name: &str, ready: bool, error: &term_acp::SessionError) -> Op
     }
 }
 
-/// One second of running time for the tab `key`, again while anything runs.
+/// One second of running time for the tab `key`, again while anything runs and the tab shows. What its tab and the
+/// workspace's row show follows the session's events, not this.
 fn tick(key: AgentKey) {
     let Some(tab) = super::get(key) else { return };
+    if !tab.is_shown() {
+        tab.ticking.set(false);
+        return;
+    }
     let live = tab.timeline.tick(SystemTime::now());
     let running = tab.status() != Status::Idle;
     if running && let Some(session) = tab.session() {
@@ -243,9 +251,6 @@ fn tick(key: AgentKey) {
         main_after(Duration::from_secs(1), move || tick(key));
     } else {
         tab.ticking.set(false);
-    }
-    if running && let Some(controller) = tab.controller() {
-        controller.refresh_activity();
     }
 }
 

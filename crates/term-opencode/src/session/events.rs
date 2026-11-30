@@ -42,7 +42,15 @@ pub(super) fn subscribe(shared: &Arc<Shared>) -> Result<(), SessionError> {
     let reader = shared.clone();
     std::thread::Builder::new()
         .name("opencode-events".into())
-        .spawn(move || read(&reader, events))
+        .spawn(move || {
+            let ended = || {
+                // Once the session ended, the thread that called `finish` tells the end.
+                if !reader.is_ended() {
+                    reader.end_after_panic();
+                }
+            };
+            term_base::panic::contain("opencode: reading the event stream", || read(&reader, events), ended);
+        })
         .map(drop)
         .map_err(|e| SessionError::Start(e.to_string()))
 }

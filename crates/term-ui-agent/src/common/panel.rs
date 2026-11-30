@@ -1,5 +1,6 @@
 //! What the agent tab asks of the views around it: whether its window is in front, the home folder as `~`,
-//! announcements for VoiceOver, and a watch that tells when a view comes into view and when it stayed out of it.
+//! announcements for VoiceOver, and a watch that tells when a view comes into view and when it stayed out of it or off
+//! the screen.
 
 use std::cell::{Cell, RefCell};
 use std::time::Duration;
@@ -7,7 +8,7 @@ use std::time::Duration;
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::{AnyObject, NSObject};
 use objc2::{ClassType, DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
-use objc2_app_kit::{NSAccessibilityPostNotificationWithUserInfo, NSApplication, NSView};
+use objc2_app_kit::{NSAccessibilityPostNotificationWithUserInfo, NSApplication, NSView, NSWindowOcclusionState};
 use objc2_foundation::{NSDictionary, NSNumber, NSObjectProtocol};
 use term_ui::kit::{Observation, observe_window_visibility};
 
@@ -50,11 +51,39 @@ fn out_of_view(view: &NSView) -> bool {
     view.isHiddenOrHasHiddenAncestor() || !view.window().is_some_and(|window| in_front(&window))
 }
 
+/// Whether some of `view`'s window shows on a screen: it is not covered by other windows, on another Space or behind
+/// a locked screen.
+fn on_screen(view: &NSView) -> bool {
+    view.window()
+        .is_some_and(|window| window.occlusionState().contains(NSWindowOcclusionState::Visible))
+}
+
+/// What a watched view's move into or out of view sets off.
+#[derive(Debug, PartialEq, Eq)]
+struct Moved {
+    /// It came into view, or back onto the screen.
+    came: bool,
+    /// The time it stays away starts, or with `Some(false)` ends.
+    away: Option<bool>,
+}
+
+/// What it sets off that a view went from `before` to `now`, each whether it is in view and whether it shows on a
+/// screen; `before` is `None` the first time.
+fn moved(before: Option<(bool, bool)>, now: (bool, bool)) -> Moved {
+    let (visible, seen) = now;
+    let (was_visible, was_seen) = before.map_or((None, None), |(visible, seen)| (Some(visible), Some(seen)));
+    Moved {
+        came: (visible && was_visible != Some(true)) || (seen && was_seen != Some(true)),
+        away: (was_seen != Some(seen)).then_some(!seen),
+    }
+}
+
 struct Watch {
     came: Box<dyn Fn()>,
-    /// What runs once the view stayed out of view for the time given, in seconds.
+    /// What runs once the view stayed out of view or off the screen for the time given, in seconds.
     away: Option<(Box<dyn Fn()>, f64)>,
-    visible: Cell<Option<bool>>,
+    /// Whether it was in view and on a screen when last looked at.
+    shown: Cell<Option<(bool, bool)>>,
     observations: RefCell<Vec<Observation>>,
 }
 
@@ -90,14 +119,15 @@ define_class!(
         fn check_visibility(&self) {
             guarded((), || {
                 let visible = !out_of_view(self);
-                if self.ivars().visible.replace(Some(visible)) == Some(visible) {
-                    return;
+                let now = (visible, visible && on_screen(self));
+                let moved = moved(self.ivars().shown.replace(Some(now)), now);
+                match moved.away {
+                    Some(true) => self.went(),
+                    Some(false) => self.cancel(sel!(termAgentStayedAway)),
+                    None => {}
                 }
-                if visible {
-                    self.cancel(sel!(termAgentStayedAway));
+                if moved.came {
                     (self.ivars().came)();
-                } else {
-                    self.went();
                 }
             });
         }
@@ -106,7 +136,7 @@ define_class!(
         fn stayed_away(&self) {
             guarded((), || {
                 if let Some((away, _)) = &self.ivars().away
-                    && out_of_view(self)
+                    && (out_of_view(self) || !on_screen(self))
                 {
                     away();
                 }
@@ -155,14 +185,14 @@ impl InViewWatch {
     }
 }
 
-/// Puts a watch into `view` that runs `came` whenever `view` or a view around it comes into view, and `away` once it
-/// has stayed out of view for `after`.
+/// Puts a watch into `view` that runs `came` whenever `view` or a view around it comes into view or back onto the
+/// screen, and `away` once it has stayed out of view or off the screen for `after`.
 pub fn watch_view(view: &NSView, came: impl Fn() + 'static, away: Option<(Duration, Box<dyn Fn()>)>) {
     let mtm = MainThreadMarker::from(view);
     let watch = InViewWatch::alloc(mtm).set_ivars(Watch {
         came: Box::new(came),
         away: away.map(|(after, away)| (away, after.as_secs_f64())),
-        visible: Cell::new(None),
+        shown: Cell::new(None),
         observations: RefCell::new(Vec::new()),
     });
     // SAFETY: NSView's initializer, called once on the newly allocated object.
@@ -173,6 +203,49 @@ pub fn watch_view(view: &NSView, came: impl Fn() + 'static, away: Option<(Durati
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_window_covered_by_others_counts_as_away_and_comes_back_once_it_shows() {
+        let shown = Some((true, true));
+        assert_eq!(
+            moved(shown, (true, false)),
+            Moved {
+                came: false,
+                away: Some(true)
+            },
+            "covered, on another Space or behind the locked screen"
+        );
+        assert_eq!(
+            moved(Some((true, false)), (true, true)),
+            Moved {
+                came: true,
+                away: Some(false)
+            }
+        );
+        assert_eq!(
+            moved(Some((true, false)), (false, false)),
+            Moved {
+                came: false,
+                away: None
+            },
+            "the time away runs on"
+        );
+        assert_eq!(
+            moved(None, (true, false)),
+            Moved {
+                came: true,
+                away: Some(true)
+            },
+            "a tab that opens behind other windows comes into view but counts as away"
+        );
+        assert_eq!(
+            moved(shown, (false, false)),
+            Moved {
+                came: false,
+                away: Some(true)
+            }
+        );
+    }
 
     #[test]
     fn paths_in_the_home_folder_start_with_a_tilde() {

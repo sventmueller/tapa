@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "{} je dodeljeno večkrat: {}";
 "{} ist nicht gestartet" = "Agent {} se ni zagnal";
 "{} ist nicht installiert" = "Agent {} ni nameščen";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} ni mogoče prebrati in ostane nespremenjeno, da se nobena nameščena različica ne izgubi.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "Za {} ni bilo mogoče povrniti prejšnje različice";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "{} ga v ta namen enkrat prebere, macOS pa prej vpraša za dovoljenje. Tam izberite »Dovoli«, ne »Vedno dovoli«: tako vnos aplikacije Lowspeak ostane nespremenjen. {} ključ shrani v lasten vnos.";

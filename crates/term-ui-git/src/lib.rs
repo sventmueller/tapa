@@ -49,16 +49,17 @@ pub use toolbar::{choose as toolbar_choose, seen as toolbar_seen};
 pub use ui::empty_state;
 pub use work::git;
 
-/// The view of the workspace's Git panel, built for its base path the first time and the same view after; `None`
-/// once the workspace closed.
+/// The view of the workspace's Git panel, built the first time it shows and again after it stayed out of view for a
+/// while, which lets it go; `None` once the workspace closed.
 pub fn panel_view(workspace: &(impl AsWorkspace + ?Sized)) -> Option<Retained<NSView>> {
     let workspace = &workspace.as_workspace();
-    panel::GitPanel::attach(workspace).map(|panel| panel.ui().page.clone())
+    panel::GitPanel::attach(workspace).map(|panel| panel.built_ui().page.clone())
 }
 
-/// The buttons at the end of the title row of the workspace's Git panel, once [`panel_view`] built it.
+/// The buttons at the end of the title row of the workspace's Git panel, while [`panel_view`] has it built.
 pub fn panel_accessory(workspace: &(impl AsWorkspace + ?Sized)) -> Option<Retained<NSView>> {
-    panel::of(workspace).map(|panel| Retained::into_super(panel.ui().header.clone()))
+    let ui = panel::of(workspace)?.ui()?;
+    Some(Retained::into_super(ui.header.clone()))
 }
 
 /// Lets go of the workspace's Git panel, as when the workspace closes or its panel stays shut; the next
@@ -67,10 +68,19 @@ pub fn detach(workspace: &(impl AsWorkspace + ?Sized)) {
     host::state().panels.detach(workspace.as_workspace());
 }
 
-/// Something changed below `root` on disk, in the working tree or in `.git`.
+/// Something changed below `root` on disk, in the working tree or in `.git`: the panels on view, or whose branch
+/// shows in a toolbar on screen, read git again; the others once they show.
 pub fn changed(root: &Path) {
     for panel in panel::for_root(root) {
-        panel.schedule_refresh();
+        panel.changed();
+    }
+}
+
+/// The workspace's tab group came on screen with the branch in its toolbar: its panel reads git if something changed
+/// while it was away.
+pub fn shown(workspace: &(impl AsWorkspace + ?Sized)) {
+    if let Some(panel) = panel::of(workspace) {
+        panel.read_if_unread();
     }
 }
 

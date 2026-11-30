@@ -2,7 +2,7 @@
 //! folders where Claude stored permission rules, in `agents.json` in the data folder.
 
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use term_ui_agent::AgentChoice;
@@ -21,14 +21,33 @@ fn path() -> PathBuf {
 }
 
 fn load() -> Stored {
-    std::fs::read(path())
-        .ok()
-        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-        .unwrap_or_default()
+    load_from(&path())
 }
 
-fn save(stored: &Stored) {
-    if let Err(error) = term_base::atomic_write::write_json(&path(), stored) {
+fn load_from(path: &Path) -> Stored {
+    read(path).unwrap_or_default()
+}
+
+/// What the file at `path` holds; none for a file that holds something else, which stays as it is.
+fn read(path: &Path) -> Option<Stored> {
+    match term_base::atomic_write::read_json(path) {
+        Ok(stored) => Some(stored.unwrap_or_default()),
+        Err(error) => {
+            term_base::diag::report("reading the agents' choices", &error);
+            None
+        }
+    }
+}
+
+fn update(change: impl FnOnce(&mut Stored) -> bool) {
+    update_in(&path(), change);
+}
+
+fn update_in(path: &Path, change: impl FnOnce(&mut Stored) -> bool) {
+    let Some(mut stored) = read(path) else { return };
+    if change(&mut stored)
+        && let Err(error) = term_base::atomic_write::write_json(path, &stored)
+    {
         term_base::diag::report("storing the agents' choices", &error);
     }
 }
@@ -62,9 +81,10 @@ pub(crate) fn remember(agent: &str, mut choice: AgentChoice, config: &term_confi
             *slot = None;
         }
     }
-    let mut stored = load();
-    stored.choices.insert(agent.to_string(), choice);
-    save(&stored);
+    update(|stored| {
+        stored.choices.insert(agent.to_string(), choice);
+        true
+    });
 }
 
 /// The folders where Claude stored a permission rule from the app.
@@ -74,11 +94,13 @@ pub(crate) fn rule_folders() -> Vec<PathBuf> {
 
 /// Notes `folder` as one where Claude stored a permission rule.
 pub(crate) fn remember_rule_folder(folder: PathBuf) {
-    let mut stored = load();
-    if !stored.claude_rule_folders.contains(&folder) {
-        stored.claude_rule_folders.push(folder);
-        save(&stored);
-    }
+    update(|stored| {
+        let new = !stored.claude_rule_folders.contains(&folder);
+        if new {
+            stored.claude_rule_folders.push(folder);
+        }
+        new
+    });
 }
 
 /// The mode, model and effort the settings give new sessions of agent `agent`; none where they leave it to the agent.
@@ -133,5 +155,30 @@ mod tests {
             Some("anthropic/claude")
         );
         assert_eq!(defaults("gemini", &config), AgentChoice::default());
+    }
+
+    #[test]
+    fn a_file_that_does_not_parse_is_neither_reset_nor_written_over() {
+        let dir = term_base::testing::scratch("agents-json");
+        let path = dir.join(FILE);
+        let damaged = br#"{"choices": "written by a newer version"}"#;
+        std::fs::write(&path, damaged).unwrap();
+        update_in(&path, |stored| {
+            stored.claude_rule_folders.push("/work".into());
+            true
+        });
+        assert_eq!(std::fs::read(&path).unwrap(), damaged);
+        assert_eq!(
+            std::fs::read(term_base::atomic_write::bad_copy(&path)).unwrap(),
+            damaged
+        );
+        assert!(load_from(&path).claude_rule_folders.is_empty());
+
+        std::fs::remove_file(&path).unwrap();
+        update_in(&path, |stored| {
+            stored.claude_rule_folders.push("/work".into());
+            true
+        });
+        assert_eq!(load_from(&path).claude_rule_folders, [PathBuf::from("/work")]);
     }
 }

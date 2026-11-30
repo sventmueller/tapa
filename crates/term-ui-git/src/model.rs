@@ -5,7 +5,7 @@ pub(crate) use term_git::panel::{FileRow, Mark, Model, RowKey, Section};
 
 use std::collections::{HashMap, HashSet};
 
-use term_git::{Branch, BranchStatus, Cancel, Commit, CommitId, Operation, Repository, Stash, StashApply, Status};
+use term_git::{Branch, BranchStatus, Cancel, CommitId, Operation, Repository, StashApply, Status};
 
 use super::text::Problem;
 
@@ -103,16 +103,12 @@ pub(crate) enum Loaded {
         repo: Repository,
         status: Box<Status>,
         branches: Vec<Branch>,
-        log: Vec<Commit>,
+        /// The rows and the graph, built where git was read.
+        model: Box<Model>,
         operation: Option<Operation>,
-        stash: Box<StashRead>,
+        /// The stash apply that waits at its conflicts.
+        stash_apply: Option<Box<StashApply>>,
     },
-}
-
-/// The stash as a refresh read it: its entries and the apply that waits at its conflicts.
-pub(crate) struct StashRead {
-    pub(crate) entries: Vec<Stash>,
-    pub(crate) apply: Option<StashApply>,
 }
 
 /// What the controller does when a refresh is asked for.
@@ -183,15 +179,12 @@ impl State {
                 repo,
                 status,
                 branches,
-                log,
+                model,
                 operation,
-                stash,
+                stash_apply: apply,
             } => {
-                let StashRead {
-                    entries: stashes,
-                    apply,
-                } = *stash;
-                let model = Model::new(&status, log, stashes, self.history_limit());
+                let model = *model;
+                let apply = apply.map(|apply| *apply);
                 if was_ready && self.shows_already(&model, &status.branch, &branches, &operation, &apply) {
                     return false;
                 }
@@ -364,6 +357,7 @@ fn changed_files(old: &Model, new: &Model) -> Option<Vec<RowKey>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use term_git::{Commit, Stash};
 
     /// A commit whose hash is `digit` forty times.
     fn id(digit: char) -> CommitId {

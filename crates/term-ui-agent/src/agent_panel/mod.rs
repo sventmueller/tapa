@@ -75,9 +75,11 @@ fn bookmarks() -> BTreeSet<String> {
 }
 
 fn bookmarks_in(file: &Path) -> BTreeSet<String> {
-    std::fs::read(file)
-        .ok()
-        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+    term_base::atomic_write::read_json(file)
+        .unwrap_or_else(|error| {
+            term_base::diag::report("reading the bookmarks", error);
+            None
+        })
         .unwrap_or_default()
 }
 
@@ -86,7 +88,9 @@ fn write_bookmarks(marks: &BTreeSet<String>) -> std::io::Result<()> {
     write_bookmarks_to(&bookmarks_file(), marks)
 }
 
+/// Writes `marks` as the bookmarks in `file`, unless `file` holds something it could not read as bookmarks.
 fn write_bookmarks_to(file: &Path, marks: &BTreeSet<String>) -> std::io::Result<()> {
+    term_base::atomic_write::read_json::<BTreeSet<String>>(file)?;
     term_base::atomic_write::write(file, &serde_json::to_vec(marks).unwrap_or_default())
 }
 
@@ -215,6 +219,21 @@ mod tests {
             .map(|e| e.unwrap().file_name())
             .collect();
         assert_eq!(names, ["bookmarks.json"]);
+    }
+
+    #[test]
+    fn bookmarks_that_do_not_parse_are_kept_and_never_written_over() {
+        let dir = term_base::testing::scratch("bookmarks-damaged");
+        let file = dir.path().join("bookmarks.json");
+        std::fs::write(&file, b"{\"newer\": true}").unwrap();
+        assert!(bookmarks_in(&file).is_empty());
+        let marks: BTreeSet<String> = ["a".to_string()].into();
+        assert!(write_bookmarks_to(&file, &marks).is_err());
+        assert_eq!(std::fs::read(&file).unwrap(), b"{\"newer\": true}");
+        assert_eq!(
+            std::fs::read(term_base::atomic_write::bad_copy(&file)).unwrap(),
+            b"{\"newer\": true}"
+        );
     }
 
     #[test]

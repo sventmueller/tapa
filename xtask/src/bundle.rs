@@ -322,6 +322,7 @@ fn lay_out(
         service.assemble(app, program, &identity.bundle_id, version, MINIMUM_SYSTEM)?;
     }
     copy_tree(&root().join("resources"), &contents.join("Resources"))?;
+    copy_specs(&root(), &contents.join("Resources"))?;
     crate::render_page::copy(&root().join("../splat/resources"), &contents.join("Resources"))?;
     if feed.is_some() {
         let sparkle = updates::sparkle(&mut System)?;
@@ -428,12 +429,34 @@ fn local_identity() -> String {
     local_signer(&mut System).0
 }
 
+/// Where Finder keeps a folder's window settings once it has shown the folder.
+pub(crate) const FINDER_STORE: &str = ".DS_Store";
+
+/// The Fig specs, which term-suggest maps from the app's resources (E8), and their license.
+const SPECS: [&str; 2] = [
+    "crates/term-suggest/specs/fig.tsv",
+    "crates/term-suggest/specs/LICENSE-fig",
+];
+
+/// Copies `SPECS` from the workspace at `root` into `resources` under their own names.
+fn copy_specs(root: &Path, resources: &Path) -> Result<(), String> {
+    for file in SPECS {
+        let from = root.join(file);
+        let name = from.file_name().ok_or("a spec file without a name")?;
+        files::copy(&from, resources.join(name))?;
+    }
+    Ok(())
+}
+
 fn copy_tree(from: &Path, to: &Path) -> Result<(), String> {
     let Ok(entries) = std::fs::read_dir(from) else {
         return Ok(());
     };
     std::fs::create_dir_all(to).map_err(|e| e.to_string())?;
     for entry in entries.flatten() {
+        if entry.file_name() == FINDER_STORE {
+            continue;
+        }
         let path = entry.path();
         let target = to.join(entry.file_name());
         if path.is_dir() {
@@ -487,6 +510,38 @@ mod tests {
         let mut bare =
             crate::shell::fake::Fake::new(|_: &Command, _: &str| (0, "     0 valid identities found\n".into()));
         assert_eq!(local_signer(&mut bare).0, "-");
+    }
+
+    #[test]
+    fn the_resources_come_without_finders_folder_settings() {
+        let dir = crate::shell::fake::scratch("bundle-resources");
+        let (from, to) = (dir.join("resources"), dir.join("T.app/Contents/Resources"));
+        std::fs::create_dir_all(from.join("de.lproj")).unwrap();
+        for file in [
+            ".DS_Store",
+            "AppIcon.icns",
+            "de.lproj/.DS_Store",
+            "de.lproj/Localizable.strings",
+        ] {
+            std::fs::write(from.join(file), file).unwrap();
+        }
+        copy_tree(&from, &to).unwrap();
+        assert!(to.join("AppIcon.icns").is_file() && to.join("de.lproj/Localizable.strings").is_file());
+        assert!(!to.join(".DS_Store").exists() && !to.join("de.lproj/.DS_Store").exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn the_fig_specs_lie_in_the_resources_under_their_own_name() {
+        let resources = crate::shell::fake::scratch("bundle-specs");
+        copy_specs(&root(), &resources).unwrap();
+        let specs = root().join("crates/term-suggest/specs");
+        assert_eq!(
+            std::fs::read(resources.join("fig.tsv")).unwrap(),
+            std::fs::read(specs.join("fig.tsv")).unwrap()
+        );
+        assert!(resources.join("LICENSE-fig").is_file());
+        std::fs::remove_dir_all(resources).unwrap();
     }
 
     #[test]

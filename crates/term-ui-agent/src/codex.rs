@@ -74,17 +74,32 @@ pub(crate) fn remember_threads(session: &term_codex::Session, cwd: &Path) {
                 serde_json::json!({"id": t.id, "title": title, "updated": t.updated_at})
             })
             .collect();
-        let file = history_file();
-        let mut all: serde_json::Map<String, serde_json::Value> = std::fs::read(&file)
-            .ok()
-            .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-            .unwrap_or_default();
-        all.insert(folder, serde_json::Value::from(threads));
-        let bytes = serde_json::to_vec(&all).unwrap_or_default();
-        if let Err(error) = term_base::atomic_write::write(&file, &bytes) {
+        if let Err(error) = keep_threads(&history_file(), folder, threads) {
             crate::common::diag::report("keeping the Codex threads", error);
         }
     });
+}
+
+/// Puts `threads` as those of `folder` into `file`, leaving the other folders' as they are; under a lock beside it,
+/// as the replies of several sessions come in on threads of their own.
+fn keep_threads(file: &Path, folder: String, threads: Vec<serde_json::Value>) -> std::io::Result<()> {
+    let mut lock_name = file.file_name().unwrap_or_default().to_os_string();
+    lock_name.push(".lock");
+    let lock_path = file.with_file_name(lock_name);
+    if let Some(dir) = lock_path.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    let lock = std::fs::OpenOptions::new()
+        .create(true)
+        .truncate(false)
+        .write(true)
+        .open(lock_path)?;
+    lock.lock()?;
+    let mut all: serde_json::Map<String, serde_json::Value> =
+        term_base::atomic_write::read_json(file)?.unwrap_or_default();
+    all.insert(folder, serde_json::Value::from(threads));
+    let bytes = serde_json::to_vec(&all).unwrap_or_default();
+    term_base::atomic_write::write(file, &bytes)
 }
 
 /// The Codex threads of `cwd` the running Codex last named, newest first, as sessions to continue.
@@ -244,5 +259,50 @@ impl AgentTab {
             }
             Err(error) => self.start_failed(crate::acp::launch_problem(error, start_problem)),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn read_all(file: &Path) -> serde_json::Map<String, serde_json::Value> {
+        serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap()
+    }
+
+    #[test]
+    fn replies_for_several_folders_at_once_lose_none_of_them() {
+        let dir = term_base::testing::scratch("codex-threads");
+        let file = dir.join("codex-threads.json");
+        let writers: Vec<_> = (0..8)
+            .map(|n| {
+                let file = file.clone();
+                std::thread::spawn(move || {
+                    for round in 0..10 {
+                        let threads = vec![serde_json::json!({"id": round})];
+                        keep_threads(&file, format!("/work/{n}"), threads).unwrap();
+                    }
+                })
+            })
+            .collect();
+        for writer in writers {
+            writer.join().unwrap();
+        }
+        let all = read_all(&file);
+        assert_eq!(all.len(), 8, "{all:?}");
+        assert!(all.values().all(|threads| threads[0]["id"] == 9), "{all:?}");
+    }
+
+    #[test]
+    fn a_threads_file_that_does_not_parse_is_kept() {
+        let dir = term_base::testing::scratch("codex-threads-damaged");
+        let file = dir.join("codex-threads.json");
+        std::fs::write(&file, b"[\"newer\"]").unwrap();
+        assert!(keep_threads(&file, "/work".into(), Vec::new()).is_err());
+        assert_eq!(std::fs::read(&file).unwrap(), b"[\"newer\"]");
+        assert_eq!(
+            std::fs::read(term_base::atomic_write::bad_copy(&file)).unwrap(),
+            b"[\"newer\"]"
+        );
     }
 }

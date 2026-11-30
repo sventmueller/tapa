@@ -59,6 +59,9 @@ pub(crate) fn start(mtm: MainThreadMarker) {
     apply_appearance(mtm, config.window.appearance);
     term_ui::kit::ui_size::set(config.window.interface_font_size);
     let themes = load_themes();
+    if let Some(specs) = bundled_specs() {
+        term_suggest::use_specs(specs);
+    }
     let history = term_suggest::History::open(&term_base::data_dir().join("history.sqlite"));
     let app = Rc::new(App {
         mtm,
@@ -110,6 +113,13 @@ fn load_themes() -> Themes {
     }
     folders.push(&own);
     Themes::load(&folders)
+}
+
+/// The Fig specs among the app's resources (E8); a program started outside its bundle has none there, and
+/// term-suggest then reads the crate's own.
+fn bundled_specs() -> Option<PathBuf> {
+    let resources = objc2_foundation::NSBundle::mainBundle().resourcePath()?;
+    Some(PathBuf::from(resources.to_string()).join(term_suggest::SPECS_FILE)).filter(|path| path.is_file())
 }
 
 /// Reloads the settings whenever their file changes.

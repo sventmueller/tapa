@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "{} este atribuit de mai multe ori: {}";
 "{} ist nicht gestartet" = "{} nu a pornit";
 "{} ist nicht installiert" = "{} nu este instalat";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nu poate fi citit și rămâne neschimbat, ca să nu se piardă nicio versiune instalată.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} nu a putut fi readus la versiunea anterioară";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "{} o citește o dată în acest scop, iar macOS cere mai întâi confirmarea. Alegeți „Permiteți”, nu „Permiteți întotdeauna”: astfel, elementul Lowspeak rămâne neschimbat. {} păstrează cheia într-un element propriu.";

@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "{} مُعيَّن أكثر من مرة: {}";
 "{} ist nicht gestartet" = "لم يبدأ {}";
 "{} ist nicht installiert" = "‏{} غير مثبّت";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "لا يمكن قراءة {} ويبقى كما هو حتى لا تضيع أي نسخة مثبتة.";
 "{} k" = "{} ألف";
 "{} konnte nicht zurückgesetzt werden" = "تعذّرت إعادة {} إلى الإصدار السابق";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "يقرؤه {} لهذا الغرض مرة واحدة، وسيطلب macOS الإذن أولًا. اختر هناك “سماح” وليس “السماح دائمًا”: بذلك يبقى عنصر Lowspeak كما هو. ويحفظ {} المفتاح في عنصر خاص به.";

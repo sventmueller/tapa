@@ -97,6 +97,11 @@ fn a_dry_run_packs_the_signed_app_into_a_checked_image_without_asking_apple() {
         verbs(&sh, "hdiutil"),
         ["create", "convert", "verify", "attach", "detach"]
     );
+    let converted = sh.of("hdiutil")[1];
+    assert!(
+        converted.starts_with("hdiutil convert -format ULMO -o "),
+        "LZMA, which macOS reads since 10.15: {converted}"
+    );
     let signed: Vec<&str> = sh
         .of("codesign")
         .into_iter()
@@ -208,12 +213,19 @@ fn an_image_whose_applications_link_leads_elsewhere_fails_and_is_still_unmounted
 }
 
 #[test]
-fn publishing_writes_the_image_its_notes_the_feed_and_the_cask() {
+fn publishing_writes_the_image_its_deltas_its_notes_the_feed_and_the_cask() {
     let dir = scratch("release-publish");
     let out = dir.join("out");
     write(&out.join("stale.txt"), "from the run before");
     let image = dir.join(format!("{NAME}.dmg"));
     write(&image, "image bytes");
+    let patch = dir.join("work/patch");
+    write(&patch, "patch");
+    let deltas = [delta::Delta {
+        from: "1.2.2".into(),
+        file: patch.clone(),
+        signature: "sparkle:edSignature=\"ZGVs\" length=\"5\"".into(),
+    }];
     let notes = vec![
         ("en".to_string(), "- New.\n".to_string()),
         ("de".to_string(), "- Neu.\n".to_string()),
@@ -230,10 +242,13 @@ fn publishing_writes_the_image_its_notes_the_feed_and_the_cask() {
         releases: "https://h.example/r",
         homepage: "https://h.example/",
         notes: &notes,
+        deltas: &deltas,
     };
     publish(&mut sh, &out, true, &release).unwrap();
 
-    assert!(!out.join("stale.txt").exists() && !image.exists());
+    assert!(!out.join("stale.txt").exists() && !image.exists() && !patch.exists());
+    let delta = out.join(updates::delta_name("1.2.2", "1.2.3"));
+    assert_eq!(std::fs::read_to_string(&delta).unwrap(), "patch");
     let published = out.join(updates::image_name("1.2.3"));
     assert_eq!(std::fs::read_to_string(&published).unwrap(), "image bytes");
     assert_eq!(
@@ -246,6 +261,13 @@ fn publishing_writes_the_image_its_notes_the_feed_and_the_cask() {
         "{feed}"
     );
     assert!(feed.contains(&updates::image_url("https://h.example/r", "1.2.3")));
+    let offered = updates::enclosures(&feed);
+    assert_eq!(offered.len(), 2, "{feed}");
+    assert_eq!(
+        offered[1].url,
+        updates::delta_url("https://h.example/r", "1.2.2", "1.2.3")
+    );
+    assert_eq!(offered[1].delta_from.as_deref(), Some("1.2.2"));
     assert!(feed.contains("xml:lang=\"de\"><![CDATA[- Neu.]]>"));
     let cask = std::fs::read_to_string(out.join(cask::file_name())).unwrap();
     assert!(
@@ -261,6 +283,45 @@ fn publishing_writes_the_image_its_notes_the_feed_and_the_cask() {
         [format!("ruby -c {}", out.join(cask::file_name()).display())]
     );
     assert_eq!(sh.of("shasum"), [format!("shasum -a 256 {}", published.display())]);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn a_notarized_release_replaces_the_deltas_of_a_run_of_its_version_before() {
+    let dir = scratch("release-publish-again");
+    let out = dir.join("dist");
+    let kept = [updates::delta_name("1.2.1", "1.2.2"), updates::image_name("1.2.2")];
+    for file in &kept {
+        write(&out.join(file), "an earlier release");
+    }
+    write(
+        &out.join(updates::delta_name("1.2.0", "1.2.3")),
+        "a run of 1.2.3 before",
+    );
+    let image = dir.join(format!("{NAME}.dmg"));
+    write(&image, "image bytes");
+    let mut sh = Fake::new(|_: &Command, line: &str| match line.split(' ').next() {
+        Some("shasum") => (0, "abc123  some/path\n".into()),
+        _ => (0, String::new()),
+    });
+    let notes = vec![("en".to_string(), "- New.\n".to_string())];
+    let release = Published {
+        version: "1.2.3",
+        image: &image,
+        signature: SIGNATURE.trim(),
+        releases: "https://h.example/r",
+        homepage: "https://h.example/",
+        notes: &notes,
+        deltas: &[],
+    };
+    publish(&mut sh, &out, false, &release).unwrap();
+    assert!(!out.join(updates::delta_name("1.2.0", "1.2.3")).exists());
+    assert!(
+        kept.iter().all(|file| out.join(file).is_file()),
+        "the files of other versions stay"
+    );
+    let feed = std::fs::read_to_string(out.join(updates::FEED)).unwrap();
+    assert!(!feed.contains("sparkle:deltas"), "{feed}");
     std::fs::remove_dir_all(dir).unwrap();
 }
 

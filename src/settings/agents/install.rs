@@ -291,24 +291,32 @@ impl Target {
     }
 
     fn set_progress(&self, id: &str, text: Option<String>) {
-        let started_or_ended = {
-            let mut progress = self.ivars().progress.borrow_mut();
-            match text {
-                Some(text) => progress.insert(id.to_string(), text).is_none(),
-                None => progress.remove(id).is_some(),
+        let report = report(&mut self.ivars().progress.borrow_mut(), id, text);
+        match report {
+            Report::StartedOrEnded => self.refresh(),
+            Report::Went(text) => self.show_progress(id, &text),
+            Report::Nothing => {}
+        }
+    }
+
+    /// Shows `text` as how far the installation of `id` got, in the line of its agent or, for the registry's fetch,
+    /// in the registry's; the registry's window says nothing of it.
+    fn show_progress(&self, id: &str, text: &str) {
+        if id.is_empty() {
+            if let Some(register) = self.ivars().register.get() {
+                register.state.setStringValue(&ns(text));
             }
-        };
-        if started_or_ended {
-            self.refresh();
-        } else {
-            self.show_lines();
-            self.show_register();
+            return;
+        }
+        for line in self.ivars().lines.borrow().iter().filter(|line| line.agent.id() == id) {
+            line.state.setStringValue(&ns(text));
         }
     }
 
     /// Looks again for each agent's program, which the user may have installed since, and shows where it is and what
     /// the line offers; the registry's line and window follow.
     pub(crate) fn refresh(&self) {
+        crate::window::follow_agent_buttons();
         self.show_lines();
         self.show_register();
         super::register::refresh(self);
@@ -461,6 +469,28 @@ fn texts(view: &NSView) -> Vec<String> {
     children.iter().flat_map(|child| texts(&child)).collect()
 }
 
+/// What a report of an installation's progress changes in the pane.
+#[derive(Debug, PartialEq, Eq)]
+enum Report {
+    /// An installation started or ended, so the lines look again where the agents are and what they offer.
+    StartedOrEnded,
+    /// One went on, which only the text of its line shows.
+    Went(String),
+    Nothing,
+}
+
+/// Takes the report that the installation of `id` got to `text`, or ended without one, into `progress`.
+fn report(progress: &mut BTreeMap<String, String>, id: &str, text: Option<String>) -> Report {
+    match text {
+        Some(text) => match progress.insert(id.to_string(), text.clone()) {
+            None => Report::StartedOrEnded,
+            Some(_) => Report::Went(text),
+        },
+        None if progress.remove(id).is_some() => Report::StartedOrEnded,
+        None => Report::Nothing,
+    }
+}
+
 /// What `agent`'s line says with the login shell's `env`: where its program is on the PATH, or the version the app
 /// installed with the update to the version it pins and the way back, or that it is missing with its installation.
 pub(crate) fn line_state(agent: &Agent, env: &[(String, String)], installs: &Installs) -> LineState {
@@ -538,6 +568,28 @@ mod tests {
         };
         let state = serde_json::json!({"current": entry(current), "previous": previous.map(entry)});
         std::fs::write(dir.join(id).join("state.json"), state.to_string()).unwrap();
+    }
+
+    #[test]
+    fn a_long_installation_builds_the_lines_as_it_starts_and_ends_only() {
+        let mut progress = BTreeMap::new();
+        let mut rebuilt = 0;
+        let mut shown = Vec::new();
+        let reports = std::iter::once("OpenCode wird installiert …".to_string())
+            .chain((0..1500).map(|n| format!("OpenCode: {n} KB geladen")))
+            .map(Some)
+            .chain([None]);
+        for text in reports {
+            match report(&mut progress, "opencode", text) {
+                Report::StartedOrEnded => rebuilt += 1,
+                Report::Went(text) => shown.push(text),
+                Report::Nothing => {}
+            }
+        }
+        assert_eq!(rebuilt, 2, "once as it starts, once as it ends");
+        assert_eq!(shown.len(), 1500);
+        assert_eq!(shown.last().map(String::as_str), Some("OpenCode: 1499 KB geladen"));
+        assert_eq!(report(&mut progress, "opencode", None), Report::Nothing);
     }
 
     #[test]

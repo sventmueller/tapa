@@ -5,6 +5,7 @@
 //! (`term_base::timer`) when the CLI does not answer in time.
 
 mod dialogs;
+mod ending;
 mod error;
 mod reply;
 mod submission;
@@ -527,7 +528,8 @@ fn spawn_threads(
         .name("claude-reader".into())
         .spawn(move || {
             term_base::priority::set_qos(term_base::priority::Qos::UserInitiated);
-            reader.read(stdout);
+            let read = || reader.read(stdout);
+            term_base::panic::contain("claude: reading from the CLI", read, || reader.end_after_panic());
         })?;
     Ok(())
 }

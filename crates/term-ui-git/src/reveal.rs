@@ -62,7 +62,8 @@ fn wait(id: u64, hash: CommitId, pages: usize, before: usize, until: Instant) {
 
 fn select(panel: &GitPanel, hash: &CommitId) {
     panel.state().collapsed.remove(&Section::Commits);
-    let outline = &panel.ui().outline;
+    let Some(ui) = panel.ui() else { return };
+    let outline = &ui.outline;
     let section = panel.item_for(&RowKey::Section(Section::Commits));
     // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
     unsafe { outline.expandItem(Some(&section)) };

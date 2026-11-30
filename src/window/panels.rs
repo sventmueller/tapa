@@ -62,7 +62,7 @@ impl Window {
             .get(WorkspaceId::new(id))
             .is_some_and(|workspace| workspace.set_changes(count));
         if changed {
-            self.refresh();
+            self.refresh_soon();
         }
     }
 

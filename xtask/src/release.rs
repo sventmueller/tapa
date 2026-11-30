@@ -1,10 +1,12 @@
 //! The release (F75): the universal distribution, signed with the hardened runtime, packed into a disk image with a
-//! link to /Applications, offered by the update feed and the Homebrew Cask.
+//! link to /Applications, offered by the update feed, with delta updates from the versions before, and the Homebrew
+//! Cask.
 //!
 //! A dry run, the default, does all of it on this Mac: it signs as local builds are signed, with the Developer ID or
-//! ad hoc, and without the secure timestamp, leaves notarization, stapling and the EdDSA signature out, writes into
-//! `target/release-dry-run/` and leaves the version alone; nothing goes to Apple or anywhere else. `--notarize` signs with
-//! the Developer ID, has Apple notarize the app and the image, staples both, signs the image for Sparkle with the
+//! ad hoc, and without the secure timestamp, leaves notarization, stapling and the EdDSA signatures out, makes the
+//! deltas from the images `dist/` keeps, writes into `target/release-dry-run/` and leaves the version alone; nothing
+//! goes to Apple or anywhere else. `--notarize` signs with the Developer ID, has Apple notarize the app and the image,
+//! staples both, makes the deltas from the published images, signs the image and the deltas for Sparkle with the
 //! keychain's key and writes the release into `dist/`. Only deploy raises the version and uploads the release; adding the
 //! Cask to a tap stays manual. The steps are Dango's; the update key is the one Splat and Lowspeak share.
 
@@ -86,6 +88,8 @@ pub(crate) fn release_version(options: Options, version: &str) -> Result<PathBuf
         check_notary_profile(sh)?;
     }
     check_translations(sh)?;
+    let deltas_work = target_dir().join("release-deltas");
+    let sources = delta::sources(sh, version, dry_run, &root().join("dist"), &deltas_work)?;
     let feed = updates::feed_url(releases);
     let app = bundle::distribution(version, &updates::Feed { url: &feed, key })?;
     println!("signing {version} with {name}");
@@ -101,6 +105,13 @@ pub(crate) fn release_version(options: Options, version: &str) -> Result<PathBuf
             mount: &target_dir().join("release-dry-run-mount"),
         },
     )?;
+    let made = delta::Made {
+        version,
+        sparkle: &sparkle,
+        sign: options.notarize,
+        work: &deltas_work,
+    };
+    let deltas = delta::create(sh, &image, &sources, &made)?;
     publish(
         sh,
         &out,
@@ -112,6 +123,7 @@ pub(crate) fn release_version(options: Options, version: &str) -> Result<PathBuf
             releases,
             homepage,
             notes: &notes,
+            deltas: &deltas,
         },
     )?;
     let symbols = keep_dsyms(sh, &out, version)?;
@@ -166,14 +178,9 @@ fn package(sh: &mut dyn Shell, app: &Path, signing: &Signing) -> Result<(PathBuf
     )?;
     check_image(sh, &image, signing.mount)?;
     if !signing.notarize {
-        // Sparkle's tool would need the private key from the keychain; the length is real, the signature not.
-        let length = std::fs::metadata(&image)
-            .map_err(|e| format!("{}: {e}", image.display()))?
-            .len();
-        return Ok((
-            image,
-            format!("sparkle:edSignature=\"DRY-RUN-NOT-SIGNED\" length=\"{length}\""),
-        ));
+        // Sparkle's tool would need the private key from the keychain.
+        let signature = updates::unsigned(&image)?;
+        return Ok((image, signature));
     }
     notarize(sh, &image)?;
     sh.run(Command::new("xcrun").args(["stapler", "staple"]).arg(&image))?;
@@ -196,6 +203,10 @@ fn preflight(sh: &mut dyn Shell) -> String {
             developer.map(|(_, name)| format!(": {name}")).unwrap_or_default()
         ),
         format!("  ?       notarytool profile \"{NOTARY_PROFILE}\" (checked by a notarized run, which asks Apple)"),
+        format!(
+            "  ?       gh reading the releases of {} for the delta updates (checked by a notarized run)",
+            crate::deploy::REPOSITORY
+        ),
         format!(
             "  {} Sparkle update key of Splat and Lowspeak under the keychain account {}",
             mark(key_present),
@@ -453,19 +464,36 @@ struct Published<'a> {
     releases: &'a str,
     homepage: &'a str,
     notes: &'a [(String, String)],
+    deltas: &'a [delta::Delta],
 }
 
-/// Writes the image, the English notes, the feed and the Cask into `out`, a dry run's emptied first, and checks the
-/// feed is well-formed XML and the Cask valid Ruby.
+/// Writes the image, the delta updates, the English notes, the feed and the Cask into `out`, a dry run's emptied
+/// first, a notarized one's without the deltas of a run of this version before, and checks the feed is well-formed XML
+/// and the Cask valid Ruby.
 fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -> Result<(), String> {
     if dry_run && out.exists() {
         files::remove_dir_all(out)?;
     }
     files::create_dir_all(out)?;
+    for entry in files::read_dir(out)?.flatten() {
+        if updates::delta_source(&entry.file_name().to_string_lossy(), release.version).is_some() {
+            files::remove_file(entry.path())?;
+        }
+    }
     let image = out.join(image_name(release.version));
     // Copied rather than renamed: target/ may be a link to another volume.
     files::copy(release.image, &image)?;
     files::remove_file(release.image)?;
+    let mut deltas = Vec::new();
+    for delta in release.deltas {
+        files::copy(&delta.file, out.join(updates::delta_name(&delta.from, release.version)))?;
+        files::remove_file(&delta.file)?;
+        deltas.push(updates::DeltaEntry {
+            from: &delta.from,
+            url: updates::delta_url(release.releases, &delta.from, release.version),
+            signature: &delta.signature,
+        });
+    }
     let english = release.notes.first().map_or("", |(_, text)| text.as_str());
     files::write(out.join(notes_name(release.version)), english)?;
     let date = sh.stdout(
@@ -480,6 +508,7 @@ fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -
         signature: release.signature,
         date: date.trim(),
         notes: release.notes,
+        deltas: &deltas,
     })?;
     let feed_file = out.join(updates::FEED);
     files::write(&feed_file, feed)?;
@@ -502,8 +531,8 @@ pub(crate) fn notes_name(version: &str) -> String {
     format!("{}-{version}.md", NAME.replace(' ', "-"))
 }
 
-/// Packs the app with a link to /Applications into a compressed, read-only image next to it; with `layout`, Finder
-/// sets its window up first.
+/// Packs the app with a link to /Applications into an LZMA-compressed, read-only image next to it; with `layout`,
+/// Finder sets its window up first.
 fn disk_image(sh: &mut dyn Shell, app: &Path, layout: bool) -> Result<PathBuf, String> {
     let out = app.parent().ok_or("the app has no parent folder")?;
     let staging = out.join("dmg-staging");
@@ -531,9 +560,10 @@ fn disk_image(sh: &mut dyn Shell, app: &Path, layout: bool) -> Result<PathBuf, S
     if layout {
         lay_out_image(sh, &writable)?;
     }
+    // ULMO (LZMA) opens on macOS 10.15 and later, so on every Mac the app runs on, and is a quarter smaller than UDZO.
     sh.run(
         Command::new("hdiutil")
-            .args(["convert", "-format", "UDZO", "-imagekey", "zlib-level=9", "-o"])
+            .args(["convert", "-format", "ULMO", "-o"])
             .arg(&image)
             .arg(&writable)
             .stdout(Stdio::null()),

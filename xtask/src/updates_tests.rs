@@ -19,8 +19,10 @@ fn the_feed_offers_the_signed_image_with_its_notes_in_each_language() {
         signature,
         date: "Sat, 07 Nov 2026 12:00:00 +0000",
         notes: &notes,
+        deltas: &[],
     };
     let feed = appcast(&entry).unwrap();
+    assert!(!feed.contains("sparkle:deltas"));
     assert!(feed.contains(&format!(
         "<enclosure url=\"https://h.example/releases/download/v1.0.4/{}\" \
          sparkle:edSignature=\"c2ln\" length=\"42\" type=\"application/octet-stream\"/>",
@@ -47,6 +49,94 @@ fn the_feed_offers_the_signed_image_with_its_notes_in_each_language() {
         })
         .is_err()
     );
+}
+
+#[test]
+fn the_feed_offers_each_signed_delta_from_the_version_it_patches() {
+    let releases = "https://h.example/releases";
+    let url = image_url(releases, "1.0.11");
+    let notes = notes();
+    let deltas = [
+        DeltaEntry {
+            from: "1.0.10",
+            url: delta_url(releases, "1.0.10", "1.0.11"),
+            signature: "sparkle:edSignature=\"ZGVsdGE=\" length=\"2110406\"",
+        },
+        DeltaEntry {
+            from: "1.0.9",
+            url: delta_url(releases, "1.0.9", "1.0.11"),
+            signature: "sparkle:edSignature=\"ZA==\" length=\"3300000\"",
+        },
+    ];
+    let entry = Entry {
+        version: "1.0.11",
+        url: &url,
+        signature: "sparkle:edSignature=\"c2ln\" length=\"42\"",
+        date: "Sun, 29 Nov 2026 08:48:53 +0000",
+        notes: &notes,
+        deltas: &deltas,
+    };
+    let feed = appcast(&entry).unwrap();
+    assert!(
+        feed.contains(&format!(
+            "type=\"application/octet-stream\"/>\n      <sparkle:deltas>\n        <enclosure \
+             url=\"{releases}/download/v1.0.11/{NAME}-1.0.10-1.0.11.delta\" sparkle:deltaFrom=\"1.0.10\" \
+             sparkle:edSignature=\"ZGVsdGE=\" length=\"2110406\" type=\"application/octet-stream\"/>\n"
+        )),
+        "{feed}"
+    );
+    assert!(feed.contains("</sparkle:deltas>\n    </item>"), "{feed}");
+    let offered = enclosures(&feed);
+    assert_eq!(
+        offered,
+        [
+            Enclosure {
+                url: url.clone(),
+                length: "42".into(),
+                signature: "c2ln".into(),
+                delta_from: None
+            },
+            Enclosure {
+                url: delta_url(releases, "1.0.10", "1.0.11"),
+                length: "2110406".into(),
+                signature: "ZGVsdGE=".into(),
+                delta_from: Some("1.0.10".into())
+            },
+            Enclosure {
+                url: delta_url(releases, "1.0.9", "1.0.11"),
+                length: "3300000".into(),
+                signature: "ZA==".into(),
+                delta_from: Some("1.0.9".into())
+            },
+        ]
+    );
+    let unsigned = [DeltaEntry {
+        signature: "ERROR",
+        ..deltas[0].clone()
+    }];
+    assert!(
+        appcast(&Entry {
+            deltas: &unsigned,
+            ..entry
+        })
+        .is_err()
+    );
+}
+
+#[test]
+fn a_delta_is_named_after_both_versions_and_only_such_a_name_reads_as_one() {
+    assert_eq!(delta_name("1.0.10", "1.0.11"), format!("{NAME}-1.0.10-1.0.11.delta"));
+    assert_eq!(delta_source(&delta_name("1.0.10", "1.0.11"), "1.0.11"), Some("1.0.10"));
+    assert_eq!(delta_source(&delta_name("1.0.10", "1.0.11"), "1.0.12"), None);
+    assert_eq!(delta_source(&image_name("1.0.11"), "1.0.11"), None);
+    assert_eq!(delta_source(&format!("{NAME}-x-1.0.11.delta"), "1.0.11"), None);
+    let dir = scratch("updates-unsigned");
+    std::fs::write(dir.join("d.delta"), [0u8; 9]).unwrap();
+    assert_eq!(
+        unsigned(&dir.join("d.delta")).unwrap(),
+        "sparkle:edSignature=\"DRY-RUN-NOT-SIGNED\" length=\"9\""
+    );
+    std::fs::remove_dir_all(dir).unwrap();
 }
 
 #[test]

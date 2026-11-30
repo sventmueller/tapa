@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "{} je přiřazeno vícekrát: {}";
 "{} ist nicht gestartet" = "{} se nespustil";
 "{} ist nicht installiert" = "{} není nainstalován";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nelze přečíst a zůstává beze změny, aby se neztratila žádná nainstalovaná verze.";
 "{} k" = "{} tis.";
 "{} konnte nicht zurückgesetzt werden" = "{} se nepodařilo vrátit na předchozí verzi";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "{} ho k tomu jednou přečte a macOS se zeptá. Zvolte „Povolit“, ne „Vždy povolit“: položka aplikace Lowspeak tak zůstane beze změny. {} uloží klíč do vlastní položky.";

@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "{} er tildelt mere end én gang: {}";
 "{} ist nicht gestartet" = "{} er ikke startet";
 "{} ist nicht installiert" = "{} er ikke installeret";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} kan ikke læses og forbliver uændret, så ingen installeret version går tabt.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} kunne ikke rulles tilbage";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "{} læser den én gang til det, og macOS spørger først. Vælg “Tillad” dér, ikke “Tillad altid”: så forbliver Lowspeaks emne, som det er. {} gemmer nøglen i et separat emne.";

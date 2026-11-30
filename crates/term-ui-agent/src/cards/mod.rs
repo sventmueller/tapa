@@ -13,6 +13,7 @@ pub(crate) mod request;
 mod subagent;
 pub(crate) use subagent::status_text;
 mod tool;
+pub(crate) use tool::{output_lines, output_shape, output_shown};
 mod turn;
 
 use std::cell::RefCell;
@@ -420,19 +421,27 @@ pub(crate) fn is_auth(notice: &Notice) -> bool {
 
 /// The lines of a tool's output, as text.
 pub(crate) fn output_text(output: &ToolOutput) -> String {
+    output_str(output).into_owned()
+}
+
+/// `output_text` without a copy where the output is one text already.
+pub(crate) fn output_str(output: &ToolOutput) -> std::borrow::Cow<'_, str> {
+    use std::borrow::Cow;
     match output {
-        ToolOutput::Text(text) => text.clone(),
+        ToolOutput::Text(text) => Cow::Borrowed(text),
         ToolOutput::Terminal { stdout, stderr, .. } => match (stdout.trim_end(), stderr.trim_end()) {
-            (out, "") => out.to_string(),
-            ("", err) => err.to_string(),
-            (out, err) => format!("{out}\n{err}"),
+            (out, "") => Cow::Borrowed(out),
+            ("", err) => Cow::Borrowed(err),
+            (out, err) => Cow::Owned(format!("{out}\n{err}")),
         },
-        ToolOutput::Diff { hunks, .. } => hunks
-            .iter()
-            .flat_map(|h| h.lines.iter())
-            .cloned()
-            .collect::<Vec<_>>()
-            .join("\n"),
+        ToolOutput::Diff { hunks, .. } => Cow::Owned(
+            hunks
+                .iter()
+                .flat_map(|h| h.lines.iter())
+                .cloned()
+                .collect::<Vec<_>>()
+                .join("\n"),
+        ),
     }
 }
 

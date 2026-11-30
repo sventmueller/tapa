@@ -6,7 +6,7 @@ use term_ui::workspace_host::Files;
 
 use objc2::Message;
 use objc2::runtime::AnyObject;
-use objc2_app_kit::{NSControlStateValueOff, NSControlStateValueOn, NSMenuItem};
+use objc2_app_kit::{NSControlStateValueOn, NSMenuItem};
 use objc2_foundation::NSFileManager;
 use splat_i18n::{t, tf};
 use term_git::{CommitOptions, Error, PullMode, PullOptions, Repository};
@@ -213,8 +213,9 @@ impl GitPanel {
 
     /// Commits, then pushes for `Task::Push`, or pulls and pushes for `Task::Pull`.
     pub(crate) fn commit_then(&self, after: Option<Task>) {
-        let message = self.ui().message.text();
-        let amend = self.ui().amend.state() == NSControlStateValueOn;
+        let Some(ui) = self.ui() else { return };
+        let message = ui.message.text();
+        let amend = ui.amend.state() == NSControlStateValueOn;
         let staged = !self.read().model.staged.is_empty();
         if message.trim().is_empty() && !amend {
             self.set_problem(Some(Problem::plain(t("Die Commit-Nachricht fehlt."))));
@@ -248,9 +249,7 @@ impl GitPanel {
         let after = self.state().after_commit.take();
         match result {
             Some(Ok(_)) => {
-                self.ui().message.setString(&ns(""));
-                self.ui().amend.setState(NSControlStateValueOff);
-                self.update_placeholder();
+                self.clear_message();
                 if let Some(task) = after {
                     self.state().push_after_pull = task == Task::Pull;
                     self.remote(task);
@@ -502,7 +501,9 @@ impl GitPanel {
 
     fn update_problem_row(&self) {
         let problem = self.read().problem.clone();
-        self.ui().show_problem(problem.as_ref());
+        if let Some(ui) = self.ui() {
+            ui.show_problem(problem.as_ref());
+        }
     }
 }
 

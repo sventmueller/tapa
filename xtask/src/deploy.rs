@@ -14,7 +14,7 @@ use crate::source::{self, Git};
 use crate::*;
 
 /// The repository on GitHub that `term_product::REPOSITORY` names, as `gh` takes it.
-const REPOSITORY: &str = "sventmueller/tapa";
+pub(crate) const REPOSITORY: &str = "sventmueller/tapa";
 const MANIFEST: &str = "deployment.json";
 
 #[derive(Deserialize, Serialize)]
@@ -40,8 +40,17 @@ impl Deployment {
         files::write(dist.join(MANIFEST), json)
     }
 
+    /// The versions its delta updates start from.
+    fn deltas(&self) -> Vec<String> {
+        self.files
+            .keys()
+            .filter_map(|file| updates::delta_source(file, &self.version))
+            .map(str::to_string)
+            .collect()
+    }
+
     fn verify(&self, sh: &mut dyn Shell, dist: &Path) -> Result<(), String> {
-        let expected = assets(&self.version);
+        let expected = assets(&self.version, &self.deltas());
         if self.files.len() != expected.len() || expected.iter().any(|file| !self.files.contains_key(file)) {
             return Err("the deployment manifest does not list exactly the release assets".into());
         }
@@ -53,37 +62,57 @@ impl Deployment {
         Ok(())
     }
 
-    /// The update feed offers exactly this release's image: its version, its download address, a real signature and
-    /// the image's length.
+    /// The update feed offers exactly this release's image and its deltas: its version, and for each download its
+    /// address, a real signature, its file's length and the version a delta starts from.
     fn check_feed(&self, dist: &Path) -> Result<(), String> {
         let feed = files::read_to_string(dist.join(updates::FEED))?;
-        let image = dist.join(updates::latest_image_name());
-        let length = std::fs::metadata(&image)
-            .map_err(|e| format!("{}: {e}", image.display()))?
-            .len();
         let version = &self.version;
-        let offered = [
-            format!("<sparkle:version>{version}</sparkle:version>"),
-            format!("url=\"{}\"", updates::image_url(term_product::RELEASES, version)),
-            format!("length=\"{length}\""),
-        ];
-        if feed.contains("DRY-RUN") || offered.iter().any(|part| !feed.contains(part.as_str())) {
+        let length = |file: &str| {
+            let path = dist.join(file);
+            std::fs::metadata(&path)
+                .map(|meta| meta.len().to_string())
+                .map_err(|e| format!("{}: {e}", path.display()))
+        };
+        let releases = term_product::RELEASES;
+        let mut expected = vec![(
+            updates::image_url(releases, version),
+            length(&updates::latest_image_name())?,
+            None,
+        )];
+        for from in self.deltas() {
+            let file = updates::delta_name(&from, version);
+            expected.push((updates::delta_url(releases, &from, version), length(&file)?, Some(from)));
+        }
+        let mut offered: Vec<_> = updates::enclosures(&feed)
+            .into_iter()
+            .filter(|offer| !offer.signature.is_empty())
+            .map(|offer| (offer.url, offer.length, offer.delta_from))
+            .collect();
+        expected.sort();
+        offered.sort();
+        if feed.contains("DRY-RUN")
+            || !feed.contains(&format!("<sparkle:version>{version}</sparkle:version>"))
+            || offered != expected
+        {
             return Err(format!(
-                "the update feed does not offer the notarized image of {version}"
+                "the update feed does not offer the notarized image and deltas of {version}"
             ));
         }
         Ok(())
     }
 }
 
-fn assets(version: &str) -> Vec<String> {
-    vec![
+/// The files of the release of `version` with delta updates from `deltas`.
+fn assets(version: &str, deltas: &[String]) -> Vec<String> {
+    let mut assets = vec![
         updates::image_name(version),
         updates::latest_image_name(),
         release::notes_name(version),
         updates::FEED.into(),
         cask::file_name(),
-    ]
+    ];
+    assets.extend(deltas.iter().map(|from| updates::delta_name(from, version)));
+    assets
 }
 
 /// `cargo xtask deploy`. Normal builds and a standalone notarization never change the version; `--again` publishes
@@ -219,7 +248,8 @@ fn rebuild(sh: &mut dyn Shell, git: &Git, fp: &str, head: &str, current: &str) -
     Ok(())
 }
 
-/// The deployment of `version`'s notarized files in `dist`, with the stable image beside them, saved there.
+/// The deployment of `version`'s notarized files in `dist`, with the stable image beside them and the deltas its feed
+/// offers, saved there.
 fn prepare(
     sh: &mut dyn Shell,
     dist: &Path,
@@ -233,8 +263,13 @@ fn prepare(
         dist.join(updates::image_name(version)),
         dist.join(updates::latest_image_name()),
     )?;
+    let feed = files::read_to_string(dist.join(updates::FEED))?;
+    let deltas: Vec<String> = updates::enclosures(&feed)
+        .into_iter()
+        .filter_map(|offer| offer.delta_from)
+        .collect();
     let mut hashes = BTreeMap::new();
-    for file in assets(version) {
+    for file in assets(version, &deltas) {
         hashes.insert(file.clone(), updates::sha256(sh, &dist.join(&file))?);
     }
     let prepared = Deployment {
@@ -371,7 +406,7 @@ fn ensure_tag(sh: &mut dyn Shell, git: &Git, tag: &str, commit: &str) -> Result<
     Ok(())
 }
 
-fn gh(args: &[&str]) -> Command {
+pub(crate) fn gh(args: &[&str]) -> Command {
     let mut command = Command::new("gh");
     command.args(args).current_dir(root());
     command
@@ -381,7 +416,7 @@ fn stage(sh: &mut dyn Shell, dist: &Path, deployment: &Deployment) -> Result<(),
     let tag = format!("v{}", deployment.version);
     match release_state(sh, &tag)?.as_deref() {
         Some("false") => return Err(format!("{tag} is already published; refusing to replace its assets")),
-        Some("true") => {}
+        Some("true") => drop_stale_assets(sh, &tag, deployment)?,
         None => {
             sh.run(
                 gh(&[
@@ -408,6 +443,36 @@ fn stage(sh: &mut dyn Shell, dist: &Path, deployment: &Deployment) -> Result<(),
     }
     upload.arg(dist.join(MANIFEST));
     sh.run(&mut upload)
+}
+
+/// Removes the files of the draft of `tag` that `deployment` does not upload, such as a delta from a version no longer
+/// among the last published, which a deploy before left there; publishing wants the draft to hold exactly these.
+fn drop_stale_assets(sh: &mut dyn Shell, tag: &str, deployment: &Deployment) -> Result<(), String> {
+    let listed = sh.stdout(&mut gh(&[
+        "release",
+        "view",
+        tag,
+        "--repo",
+        REPOSITORY,
+        "--json",
+        "assets",
+        "--jq",
+        ".assets[].name",
+    ]))?;
+    for name in listed.lines().map(str::trim).filter(|name| !name.is_empty()) {
+        if name != MANIFEST && !deployment.files.contains_key(name) {
+            sh.run(&mut gh(&[
+                "release",
+                "delete-asset",
+                tag,
+                name,
+                "--repo",
+                REPOSITORY,
+                "--yes",
+            ]))?;
+        }
+    }
+    Ok(())
 }
 
 /// Publishes the draft as latest, once origin's main is the release commit, so latest never moves backwards, and every

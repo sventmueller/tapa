@@ -346,7 +346,7 @@ mod tests {
             .iter()
             .map(|e| match &e.kind {
                 term_thread::EntryKind::UserMessage(m) => m.text.clone(),
-                term_thread::EntryKind::AgentMessage(m) => m.markdown.clone(),
+                term_thread::EntryKind::AgentMessage(m) => m.markdown.to_string(),
                 other => format!("{other:?}"),
             })
             .collect();

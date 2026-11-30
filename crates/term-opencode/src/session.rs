@@ -427,6 +427,16 @@ impl Shared {
         self.supervisor.stop(self.process, Duration::from_millis(500));
         self.emit(Event::Ended { stderr });
     }
+
+    /// Ends the session after a panic on one of its reading threads as `finish` does; when the panic came from
+    /// `finish` itself, before it told the end, the server is stopped and the end told here.
+    fn end_after_panic(&self) {
+        if self.is_ended() || term_base::lane::contained(|| self.finish()).is_none() {
+            self.supervisor.stop(self.process, Duration::from_millis(500));
+            let stderr = lock(&self.stderr).text();
+            self.emit(Event::Ended { stderr });
+        }
+    }
 }
 
 impl Session {
@@ -505,7 +515,12 @@ impl Session {
         let reader = shared.clone();
         let started = std::thread::Builder::new()
             .name("opencode-stdout".into())
-            .spawn(move || reader.read_stdout(stdout, url_tx))
+            .spawn(move || {
+                let read = || reader.clone().read_stdout(stdout, url_tx);
+                term_base::panic::contain("opencode: reading the server's output", read, || {
+                    reader.end_after_panic()
+                });
+            })
             .and_then(|_| {
                 let opener = shared.clone();
                 std::thread::Builder::new()

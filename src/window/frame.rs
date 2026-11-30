@@ -6,7 +6,7 @@ use std::rc::Rc;
 
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
-use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
+use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send};
 use objc2_app_kit::{
     NSAccessibility, NSAnimatablePropertyContainer, NSBackingStoreType, NSImageView, NSSplitViewController,
     NSSplitViewItem, NSView, NSViewController, NSWindow, NSWindowButton, NSWindowStyleMask,
@@ -121,6 +121,8 @@ pub(crate) struct TabWindow {
     _toolbar: Retained<Toolbar>,
     pub(crate) sidebar: Retained<Sidebar>,
     pub(crate) sidebar_view: Retained<NSView>,
+    /// What the tab shows, which stays with the tab when the window goes.
+    content: Retained<NSView>,
     sidebar_item: Retained<NSSplitViewItem>,
     split: Retained<NSSplitViewController>,
     /// The sidebar's width while it showed last.
@@ -130,6 +132,11 @@ pub(crate) struct TabWindow {
     /// The dot at the trailing end of the window's tab while its agent works or waits, as in Dango.
     status: Retained<NSImageView>,
     tab_title: RefCell<Option<String>>,
+    /// The two fields of the heading in the toolbar, once AppKit made its items.
+    heading: std::cell::OnceCell<[Retained<objc2_app_kit::NSTextField>; 2]>,
+    /// Whether the sidebar has shown the rows once; a window behind others of its group shows them in the system's
+    /// overview of the tabs.
+    pub(super) filled: Cell<bool>,
     tab_mark: Cell<Option<Mark>>,
     /// The watches that keep the sidebar below the toolbar in full screen.
     _full_screen: Vec<term_ui::kit::Observation>,
@@ -146,7 +153,7 @@ impl TabWindow {
         look: Look,
     ) -> Rc<TabWindow> {
         let mtm = window.mtm;
-        let ns_window = make_ns_window(mtm, window.id(), tab);
+        let ns_window = make_ns_window(mtm, window.id(), tab, frame);
         // SAFETY: The app keeps its own reference, so closing must not release the window under it.
         unsafe { ns_window.setReleasedWhenClosed(false) };
         ns_window.setTabbingIdentifier(&ns(&format!("term.workspace.{workspace}")));
@@ -172,9 +179,16 @@ impl TabWindow {
         split.addSplitViewItem(&sidebar_item);
         split.addSplitViewItem(&content_item);
         let initial = ns_window.frame();
+        if frame.is_some()
+            && let Some(view) = ns_window.contentView()
+        {
+            // The window takes the size of its content view controller's view, which is then laid out only once.
+            split.view().setFrameSize(view.frame().size);
+        }
         ns_window.setContentViewController(Some(&split));
         ns_window.setContentMinSize(geometry::min_content(true));
         match frame {
+            Some(frame) if ns_window.frame() == frame => {}
             Some(frame) => ns_window.setFrame_display(frame, false),
             None => place_new(&ns_window, initial),
         }
@@ -188,12 +202,15 @@ impl TabWindow {
             _toolbar: toolbar,
             sidebar,
             sidebar_view,
+            content: content.retain(),
             sidebar_item,
             split,
             width: Cell::new(look.width),
             _divider: divider,
             status: status_dot(mtm),
             tab_title: RefCell::new(None),
+            heading: std::cell::OnceCell::new(),
+            filled: Cell::new(false),
             tab_mark: Cell::new(None),
             _full_screen: full_screen,
         });
@@ -226,6 +243,18 @@ impl TabWindow {
 
     pub(super) fn invalidate_tab_title(&self) {
         self.tab_title.borrow_mut().take();
+    }
+
+    /// Shows `folder` and `branch` in the heading of the toolbar.
+    pub(super) fn show_heading(&self, folder: &str, branch: &str) {
+        if self.heading.get().is_none()
+            && let Some(fields) = super::title::fields(&self.ns)
+        {
+            let _ = self.heading.set(fields);
+        }
+        if let Some(fields) = self.heading.get() {
+            super::title::show(fields, folder, branch);
+        }
     }
 
     /// Shows `mark`'s dot on the window's tab, or none.
@@ -335,6 +364,18 @@ impl TabWindow {
         self.group().iter().any(|window| std::ptr::eq(&**window, other))
     }
 
+    /// Lets go of the window, which is off screen, with its toolbar and sidebar; the tab's view stays with the tab, and
+    /// closing the window closes nothing of it.
+    pub(crate) fn release(&self) {
+        self.ns.setDelegate(None);
+        if let Some(toolbar) = self.ns.toolbar() {
+            toolbar.setDelegate(None);
+        }
+        self.sidebar.set_panel(None);
+        self.content.removeFromSuperview();
+        self.ns.close();
+    }
+
     /// Takes it off screen and out of its tab group, kept for when its workspace shows again.
     pub(crate) fn hide(&self) {
         if let Some(group) = self.ns.tabGroup()
@@ -358,7 +399,8 @@ fn status_dot(mtm: MainThreadMarker) -> Retained<NSImageView> {
     status
 }
 
-fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64) -> Retained<NSWindow> {
+/// The window of tab `tab`, made at `frame`, else at the size of a new window.
+fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NSRect>) -> Retained<NSWindow> {
     // The sidebar runs up under the traffic lights, as in Finder and Mail.
     let style = NSWindowStyleMask::Titled
         | NSWindowStyleMask::Closable
@@ -366,7 +408,10 @@ fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64) -> Retained<NSWi
         | NSWindowStyleMask::Resizable
         | NSWindowStyleMask::FullSizeContentView;
     let config = app().config();
-    let frame = geometry::content_rect(&config, true);
+    let frame = frame.map_or_else(
+        || geometry::content_rect(&config, true),
+        |frame| NSWindow::contentRectForFrameRect_styleMask(frame, style, mtm),
+    );
     let this = TabNsWindow::alloc(mtm).set_ivars(Ivars {
         window,
         tab,

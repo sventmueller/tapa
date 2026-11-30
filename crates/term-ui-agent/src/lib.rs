@@ -142,6 +142,8 @@ pub struct State {
     usage: usage::Usage,
     /// The registry the agent tabs run their sessions in, made as the first tab opens.
     sessions: RefCell<Option<Rc<registry::Local>>>,
+    /// What [`agents`] found for each base path, until [`agents_changed`].
+    offered: RefCell<std::collections::HashMap<std::path::PathBuf, Vec<Agent>>>,
 }
 
 impl State {
@@ -214,8 +216,38 @@ fn open_new(
 /// The agents a new tab in the workspace at `base` can run, in the order the menu lists them: Claude, Codex and
 /// OpenCode where their programs are on the login shell's PATH outside `base` or installed by the app, then the ACP
 /// agents found there, then those the app installed from the registry (E16, E21); each only while the settings offer
-/// it.
+/// it. Found once per base path until [`agents_changed`], once the login shell's environment is known.
 pub fn agents(base: &std::path::Path) -> Vec<Agent> {
+    let state = crate::host::state();
+    if let Some(found) = state.offered.borrow().get(base) {
+        return found.clone();
+    }
+    let found = find_agents(base);
+    if term_ui::workspace_host::try_environment(std::time::Duration::ZERO).is_some() {
+        state.offered.borrow_mut().insert(base.to_path_buf(), found.clone());
+    }
+    found
+}
+
+/// Has [`agents`] look for the programs again: the login shell's PATH became known, the settings or a remote
+/// workspace's connection changed, or an agent was installed, updated or rolled back, or the registry fetched.
+pub fn agents_changed() {
+    crate::host::state().offered.borrow_mut().clear();
+}
+
+/// How often [`agents`] looked for the programs, for the self-test.
+#[cfg(feature = "selftest")]
+static SEARCHES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// How often [`agents`] looked for the programs since the start, for the self-test.
+#[cfg(feature = "selftest")]
+pub fn agent_searches() -> u64 {
+    SEARCHES.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+fn find_agents(base: &std::path::Path) -> Vec<Agent> {
+    #[cfg(feature = "selftest")]
+    SEARCHES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let env = &term_ui::workspace_host::environment_for(base, std::time::Duration::ZERO)[..];
     let mut agents: Vec<Agent> = [Agent::Claude, Agent::Codex, Agent::OpenCode]
         .into_iter()

@@ -15,6 +15,7 @@ mod plus_menu;
 #[cfg(feature = "selftest")]
 mod probe;
 mod quick;
+mod release;
 mod restore;
 pub(crate) mod session;
 pub(crate) mod spoken_tab;
@@ -75,6 +76,10 @@ pub(crate) struct Window {
     sidebar_setting: Cell<bool>,
     /// Session events may arrive in bursts, each asking for the same window and sidebar update.
     refresh_queued: Cell<bool>,
+    /// The workspaces whose windows left the screen, each with the number of its last departure, which lets them go
+    /// once it is still the last after a while.
+    away: RefCell<HashMap<u64, u64>>,
+    next_away: Cell<u64>,
 }
 
 impl Window {
@@ -104,6 +109,7 @@ impl Window {
         }
         window.start_sessions(&tab);
         window.refresh();
+        window.tabs_changed();
         window
     }
 
@@ -140,6 +146,8 @@ impl Window {
             arranging: Cell::new(false),
             restoring: Cell::new(false),
             refresh_queued: Cell::new(false),
+            away: RefCell::new(HashMap::new()),
+            next_away: Cell::new(0),
             last_key: Cell::new(None),
             sidebar_setting: Cell::new(app.config().window.sidebar),
         });
@@ -244,6 +252,14 @@ impl Window {
     pub(crate) fn sidebar_holds(&self, view: &NSView) -> bool {
         self.front_frame()
             .is_some_and(|frame| view.isDescendantOf(&frame.sidebar_view))
+    }
+
+    /// A tab or a pane came, went or moved: the windows are stored soon, unless this one comes back from what was
+    /// stored or is the quick terminal's, which is not stored.
+    fn tabs_changed(&self) {
+        if !self.restoring.get() && !self.is_quick() {
+            crate::restore::changed();
+        }
     }
 
     fn make_tab(&self, folder: PathBuf, program: Option<Program>) -> Rc<Tab> {
@@ -397,6 +413,10 @@ impl Window {
             }
         }
         last::remember(&front, Look { collapsed, width });
+        if !collapsed {
+            // A panel whose views went while the sidebar was hidden is built again for it.
+            self.show_panels();
+        }
         Some(collapsed)
     }
 
@@ -420,7 +440,7 @@ impl Window {
             if let Some(terminal) = tab.terminal() {
                 terminal.panes.focus(view);
             }
-            self.refresh();
+            self.refresh_soon();
             return;
         }
         let shell_done = matches!(change, Change::Exited(term_base::Ending::Code(0)))
@@ -472,7 +492,8 @@ impl Window {
         }
     }
 
-    fn refresh_soon(&self) {
+    /// Refreshes once the main thread is through with what it does now, however often it is asked for until then.
+    pub(crate) fn refresh_soon(&self) {
         if self.refresh_queued.replace(true) {
             return;
         }
@@ -487,7 +508,7 @@ impl Window {
     }
 
     /// Shows the workspaces' rows in every sidebar on screen, each tab's title on its window and tab, and the toolbars
-    /// as they are now.
+    /// as they are now; what shows already stays as it is.
     pub(crate) fn refresh(&self) {
         self.refresh_queued.set(false);
         if let Some(quick) = self.quick.borrow().as_ref() {
@@ -496,9 +517,7 @@ impl Window {
             }
             return;
         }
-        let rows: Vec<term_ui_sidebar::Workspace> =
-            self.workspaces().iter().map(|workspace| workspace.entry()).collect();
-        // Entries already queried the foreground process of each pane. Reuse them for window and toolbar titles.
+        let rows = self.rows();
         let entries: HashMap<_, _> = rows
             .iter()
             .flat_map(|row| row.tabs.iter().map(move |entry| (entry.id, (row, entry))))
@@ -510,31 +529,47 @@ impl Window {
             let Some(&(row, entry)) = entries.get(&frame.tab) else {
                 continue;
             };
-            let Some(workspace) = self.workspaces.borrow().get(WorkspaceId::new(frame.workspace)) else {
-                continue;
-            };
-            let Some(tab) = workspace.tabs.borrow().get(TabId::new(frame.tab)) else {
+            let Some(tab) = self.tab(frame.tab) else {
                 continue;
             };
             frame.update_tab_title(&tab, entry, &home);
             frame.show_mark(entry.mark());
-            let heading = entry.shown_folder(&home);
             let branch = entry
                 .branch
                 .as_deref()
                 .or_else(|| (entry.folder == row.base).then_some(row.branch.as_deref()).flatten())
                 .unwrap_or_default();
-            title::show(&frame.ns, &heading, branch);
-            if !term_ui::kit::window_in_front(&frame.ns) && selected != Some(frame.tab) {
-                continue;
+            frame.show_heading(&entry.shown_folder(&home), branch);
+            if term_ui::kit::window_in_front(&frame.ns) || selected == Some(frame.tab) || !frame.filled.get() {
+                show_sidebar(&frame, &rows, &tab);
             }
-            frame.sidebar.show(rows.clone(), Some(workspace.id));
-            toolbar::show_field(&frame.ns, tab.focused_view().map(|view| view.field_look()));
-            // AppKit makes the toolbar's items only once the window shows, after the sidebar's look was applied.
-            toolbar::follow_sidebar(&frame.ns, frame.sidebar_collapsed());
         }
         self.show_panels();
     }
+
+    /// The rows of the sidebars, one per workspace; every sidebar shows the same.
+    fn rows(&self) -> Rc<[term_ui_sidebar::Workspace]> {
+        self.workspaces().iter().map(|workspace| workspace.entry()).collect()
+    }
+
+    /// What the window of tab `id` needs before it draws as it comes to the front: the rows of its sidebar and the
+    /// panel of its workspace there; titles and the other windows follow with the next refresh.
+    fn show_front(&self, id: u64) {
+        if let (Some(frame), Some(tab)) = (self.frame_of(id), self.tab(id)) {
+            show_sidebar(&frame, &self.rows(), &tab);
+            self.show_panels();
+        }
+        self.refresh_soon();
+    }
+}
+
+/// Brings the sidebar of `frame`, `tab`'s window, in line with `rows`, and the switches of its toolbar.
+fn show_sidebar(frame: &TabWindow, rows: &Rc<[term_ui_sidebar::Workspace]>, tab: &Tab) {
+    frame.filled.set(true);
+    frame.sidebar.show(rows.clone(), Some(frame.workspace));
+    toolbar::show_field(&frame.ns, tab.focused_view().map(|view| view.field_look()));
+    // AppKit makes the toolbar's items only once the window shows, after the sidebar's look was applied.
+    toolbar::follow_sidebar(&frame.ns, frame.sidebar_collapsed());
 }
 
 /// Puts `view` into `body`, filling it below the toolbar and the tab bar.
@@ -551,9 +586,10 @@ pub(super) fn fill(body: &NSView, view: &NSView) {
 }
 
 /// Has the agent button of every toolbar follow the agents installed now, which decide whether a click opens one
-/// directly.
+/// directly; they are looked for again first.
 pub(crate) fn follow_agent_buttons() {
     let Some(mtm) = MainThreadMarker::new() else { return };
+    term_ui_agent::agents_changed();
     for ns_window in objc2_app_kit::NSApplication::sharedApplication(mtm).windows().iter() {
         toolbar::follow_agents(&ns_window);
     }

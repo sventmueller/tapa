@@ -29,6 +29,7 @@ use crate::launch::Launch;
 use crate::mapping::Mapper;
 use crate::prompt;
 
+mod ending;
 mod extras;
 
 /// What the stderr tail keeps.
@@ -347,46 +348,6 @@ impl Shared {
             reader.wait(LAST_WORDS);
         }
     }
-
-    /// The connection ended: the process is gone or was stopped.
-    fn finish(&self, result: Result<(), agent_client_protocol::Error>) {
-        if self.ended.swap(true, Ordering::SeqCst) {
-            return;
-        }
-        *self.connection.lock_ignoring_poison() = None;
-        self.withdraw_asks();
-        let stopping = self.stopping.load(Ordering::SeqCst);
-        if !stopping {
-            self.await_stderr();
-        }
-        let stderr = self.stderr.lock_ignoring_poison().text();
-        let running = self.state().thread.status() != Status::Idle;
-        if stopping && running {
-            let mut updates = self.state().mapper.settle(now());
-            updates.push(Update::Status(Status::Idle));
-            self.apply(updates);
-        }
-        if !stopping && (running || result.is_err()) {
-            let message = match &result {
-                Err(e) if stderr.trim().is_empty() => e.message.clone(),
-                _ => stderr
-                    .trim()
-                    .lines()
-                    .rev()
-                    .take(20)
-                    .collect::<Vec<_>>()
-                    .into_iter()
-                    .rev()
-                    .collect::<Vec<_>>()
-                    .join("\n"),
-            };
-            let mut updates = self.state().mapper.error(ErrorKind::Process, message, now());
-            updates.push(Update::Status(Status::Idle));
-            self.apply(updates);
-        }
-        self.supervisor.stop(self.process, Duration::from_millis(500));
-        self.emit(Event::Ended { stderr });
-    }
 }
 
 /// Whether `error` only says that the connection is gone, which `finish` reports with the agent's last words.
@@ -529,7 +490,8 @@ impl Session {
             .and_then(|()| {
                 term_base::thread::detach(&format!("acp-{}", runner.launch.agent), move || {
                     term_base::priority::set_qos(term_base::priority::Qos::UserInitiated);
-                    connect(runner, stdin, stdout, closed);
+                    let run = || connect(runner.clone(), stdin, stdout, closed);
+                    term_base::panic::contain("acp: running the connection", run, || runner.end_after_panic());
                 })
                 .map_err(|unstarted| unstarted.error)
             });

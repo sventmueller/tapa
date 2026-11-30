@@ -12,3 +12,4 @@
 "{} wird gebraucht" = "需要 {}";
 "Der Download ist fehlgeschlagen: {}" = "下載失敗：{}";
 "Der Download stimmt nicht mit seiner Prüfsumme überein und wurde verworfen" = "下載內容與其核對碼不符，已捨棄";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "無法讀取 {}，它會保持原樣，以免遺失任何已安裝的版本。";

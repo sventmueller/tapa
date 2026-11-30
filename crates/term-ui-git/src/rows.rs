@@ -485,7 +485,8 @@ impl GitPanel {
         if sender.is_some_and(|s| s.downcast_ref::<objc2_app_kit::NSMenuItem>().is_some()) {
             return self.read().menu_keys.clone();
         }
-        let outline = &self.ui().outline;
+        let Some(ui) = self.ui() else { return Vec::new() };
+        let outline = &ui.outline;
         let row = sender
             .and_then(|s| s.downcast_ref::<NSView>())
             .map_or(-1, |view| outline.rowForView(view));
@@ -494,7 +495,8 @@ impl GitPanel {
 
     /// The row `row`, or the selection when `row` is part of it or none.
     fn keys_around(&self, row: isize) -> Vec<RowKey> {
-        let outline = &self.ui().outline;
+        let Some(ui) = self.ui() else { return Vec::new() };
+        let outline = &ui.outline;
         if row >= 0 && !outline.isRowSelected(row) {
             return outline
                 .itemAtRow(row)
@@ -506,7 +508,8 @@ impl GitPanel {
     }
 
     pub(crate) fn selected_keys(&self) -> Vec<RowKey> {
-        let outline = &self.ui().outline;
+        let Some(ui) = self.ui() else { return Vec::new() };
+        let outline = &ui.outline;
         (0..outline.numberOfRows())
             .filter(|row| outline.isRowSelected(*row))
             .filter_map(|row| outline.itemAtRow(row))
@@ -516,7 +519,8 @@ impl GitPanel {
 
     /// A single click: a file shows its diff in the preview tab, unless the click adds to the selection.
     pub(crate) fn preview_row(&self, row: isize) {
-        let outline = &self.ui().outline;
+        let Some(ui) = self.ui() else { return };
+        let outline = &ui.outline;
         let Some(item) = (row >= 0).then(|| outline.itemAtRow(row)).flatten() else {
             return;
         };
@@ -541,7 +545,8 @@ impl GitPanel {
 
     /// Opens `item` when it is closed, else closes it.
     fn toggle(&self, item: &AnyObject) {
-        let outline = &self.ui().outline;
+        let Some(ui) = self.ui() else { return };
+        let outline = &ui.outline;
         // SAFETY: The item came from this outline view, which knows it.
         unsafe {
             if outline.isItemExpanded(Some(item)) {
@@ -554,7 +559,8 @@ impl GitPanel {
 
     /// Return or a double click: a file shows its diff, a section opens or closes.
     pub(crate) fn activate_row(&self, row: isize) {
-        let outline = &self.ui().outline;
+        let Some(ui) = self.ui() else { return };
+        let outline = &ui.outline;
         let Some(item) = (row >= 0).then(|| outline.itemAtRow(row)).flatten() else {
             return;
         };
@@ -597,7 +603,8 @@ impl GitPanel {
         if away {
             return;
         }
-        let outline = &self.ui().outline;
+        let Some(ui) = self.ui() else { return };
+        let outline = &ui.outline;
         if let Some(keys) = only {
             for key in keys {
                 // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
@@ -651,7 +658,8 @@ impl GitPanel {
     pub(crate) fn fill_menu(&self, menu: &objc2_app_kit::NSMenu) {
         menu.removeAllItems();
         menu.setAutoenablesItems(false);
-        let keys = self.keys_around(self.ui().outline.clickedRow());
+        let Some(ui) = self.ui() else { return };
+        let keys = self.keys_around(ui.outline.clickedRow());
         let entries = menu_entries(&keys, &self.read().model);
         self.state().menu_keys = keys;
         let mtm = self.mtm();

@@ -50,7 +50,7 @@ pub fn seen(controller: &(impl AsWorkspace + ?Sized)) -> Option<Seen> {
     let controller = &controller.as_workspace();
     let panel = panel::of(controller)?;
     let state = panel.read();
-    let ui = panel.ui();
+    let ui = panel.built_ui();
     let paths = |rows: &[crate::model::FileRow]| rows.iter().map(|r| r.path().to_path_buf()).collect();
     Some(Seen {
         phase: format!("{:?}", state.phase),
@@ -113,7 +113,7 @@ fn row_action(controller: &Workspace, action: objc2::runtime::Sel, section: Sect
 pub fn commit(controller: &(impl AsWorkspace + ?Sized), message: &str) {
     let controller = &controller.as_workspace();
     if let Some(panel) = panel::of(controller) {
-        panel.ui().message.setString(&term_ui::kit::ns(message));
+        panel.built_ui().message.setString(&term_ui::kit::ns(message));
         panel.update_placeholder();
         panel.commit();
     }
@@ -148,14 +148,14 @@ pub fn new_worktree(controller: &(impl AsWorkspace + ?Sized)) {
 
 /// Whether the note that the workspace is not trusted shows.
 pub fn untrusted_note(controller: &(impl AsWorkspace + ?Sized)) -> bool {
-    panel::of(controller).is_some_and(|panel| !panel.ui().untrusted.isHidden())
+    panel::of(controller).is_some_and(|panel| !panel.built_ui().untrusted.isHidden())
 }
 
 /// Clicks `control`.
 pub fn click(controller: &(impl AsWorkspace + ?Sized), control: Control) {
     let controller = &controller.as_workspace();
     let Some(panel) = panel::of(controller) else { return };
-    let ui = panel.ui();
+    let ui = panel.built_ui();
     let button = match control {
         Control::Fetch => &ui.fetch,
         Control::Pull => &ui.pull,
@@ -174,7 +174,7 @@ pub fn choose_branch(controller: &(impl AsWorkspace + ?Sized), title: &str) -> b
     let Some(panel) = panel::of(controller) else {
         return false;
     };
-    let Some(menu) = panel.ui().branch.menu() else {
+    let Some(menu) = panel.built_ui().branch.menu() else {
         return false;
     };
     let found = menu
@@ -287,7 +287,7 @@ pub fn has_more_row(controller: &(impl AsWorkspace + ?Sized)) -> bool {
     let Some(panel) = panel::of(controller) else {
         return false;
     };
-    let outline = &panel.ui().outline;
+    let outline = &panel.built_ui().outline;
     let last = outline.numberOfRows() - 1;
     outline
         .itemAtRow(last)
@@ -303,7 +303,7 @@ pub fn open_commit(controller: &(impl AsWorkspace + ?Sized), subject: &str) {
     };
     let item = panel.item_for(&RowKey::Commit(hash));
     // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
-    let row = unsafe { panel.ui().outline.rowForItem(Some(&item)) };
+    let row = unsafe { panel.built_ui().outline.rowForItem(Some(&item)) };
     panel.preview_row(row);
 }
 
@@ -313,7 +313,7 @@ pub fn select_commit(controller: &(impl AsWorkspace + ?Sized), subject: &str) {
     let (Some(panel), Some(hash)) = (panel::of(controller), commit_hash(controller, subject)) else {
         return;
     };
-    let outline = &panel.ui().outline;
+    let outline = &panel.built_ui().outline;
     // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
     let row = unsafe { outline.rowForItem(Some(&panel.item_for(&RowKey::Commit(hash)))) };
     if let Ok(row) = usize::try_from(row) {
@@ -325,7 +325,7 @@ pub fn select_commit(controller: &(impl AsWorkspace + ?Sized), subject: &str) {
 pub fn select_file(controller: &(impl AsWorkspace + ?Sized), path: &Path) {
     let controller = &controller.as_workspace();
     let Some(panel) = panel::of(controller) else { return };
-    let outline = &panel.ui().outline;
+    let outline = &panel.built_ui().outline;
     let row = (0..outline.numberOfRows()).find(|&row| {
         outline
             .itemAtRow(row)
@@ -346,7 +346,7 @@ pub fn commit_rows(controller: &(impl AsWorkspace + ?Sized), subject: &str) -> V
     let (Some(panel), Some(hash)) = (panel::of(controller), commit_hash(controller, subject)) else {
         return Vec::new();
     };
-    let outline = &panel.ui().outline;
+    let outline = &panel.built_ui().outline;
     (0..outline.numberOfRows())
         .filter_map(|row| outline.itemAtRow(row))
         .filter_map(|item| match panel::key_of(&item)? {
@@ -382,4 +382,10 @@ pub fn stage_hunk(controller: &(impl AsWorkspace + ?Sized), path: &Path, index: 
     if let Some(tab) = super::diff::find(controller, &super::diff::key(path, false)) {
         tab.run_hunk(super::diff::HunkAction::Stage, index);
     }
+}
+
+/// How many workspaces have a Git panel, and how many of those panels have their views built.
+pub fn views_built() -> (usize, usize) {
+    let panels = crate::host::state().panels.all();
+    (panels.len(), panels.iter().filter(|panel| panel.ui().is_some()).count())
 }

@@ -1374,6 +1374,7 @@
 "{} ist mehrfach belegt: {}" = "{} többször is hozzá van rendelve: {}";
 "{} ist nicht gestartet" = "A(z) {} nem indult el";
 "{} ist nicht installiert" = "A(z) {} nincs telepítve";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nem olvasható, ezért változatlan marad, hogy egyetlen telepített verzió se vesszen el.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "A(z) {} visszaállítása nem sikerült";
 "{} liest ihn dafür einmal, und macOS fragt nach. Wähle dort „Erlauben“, nicht „Immer erlauben“: So bleibt Lowspeaks Eintrag, wie er ist. {} legt den Schlüssel in einem eigenen Eintrag ab." = "A(z) {} ehhez egyszer beolvassa, és a macOS előtte rákérdez. Ott az „Engedélyezés” lehetőséget válassza, ne az „Engedélyezés mindig” lehetőséget: így a Lowspeak bejegyzése változatlan marad. A(z) {} egy saját bejegyzésben tárolja a kulcsot.";

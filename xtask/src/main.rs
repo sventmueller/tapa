@@ -2,6 +2,7 @@
 
 mod bundle;
 mod cask;
+mod delta;
 mod deploy;
 mod esctest;
 mod ghostty_vt;

@@ -84,10 +84,11 @@ impl Sidebar {
         let to = if from < before { before - 1 } else { before };
         if to != from {
             {
-                let mut entries = self.ivars().entries.borrow_mut();
+                let mut entries = self.ivars().entries.borrow().to_vec();
                 let entry = entries.remove(from);
                 let to = to.min(entries.len());
                 entries.insert(to, entry);
+                *self.ivars().entries.borrow_mut() = entries.into();
             }
             if let Some(table) = table {
                 table.moveRowAtIndex_toIndex(isize::try_from(from).unwrap_or(0), isize::try_from(to).unwrap_or(0));

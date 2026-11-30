@@ -10,15 +10,15 @@ use objc2::sel;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{
     NSAccessibility, NSBackgroundStyle, NSButton, NSCellImagePosition, NSColor, NSFont, NSFontTextStyle,
-    NSFontTextStyleBody, NSFontTextStyleSubheadline, NSImageView, NSLayoutAttribute, NSLayoutConstraintOrientation,
-    NSLineBreakMode, NSStackView, NSStackViewGravity, NSTableCellView, NSTextAlignment, NSTextField,
-    NSUserInterfaceLayoutOrientation, NSView,
+    NSFontTextStyleBody, NSFontTextStyleSubheadline, NSImageView, NSLayoutAttribute, NSLayoutConstraint,
+    NSLayoutConstraintOrientation, NSLineBreakMode, NSStackView, NSStackViewGravity, NSTableCellView, NSTextAlignment,
+    NSTextField, NSUserInterfaceItemIdentification, NSUserInterfaceLayoutOrientation, NSView,
 };
-use objc2_foundation::{NSArray, NSDictionary, NSObjectProtocol, NSRect};
+use objc2_foundation::{NSArray, NSDictionary, NSObjectProtocol, NSRect, NSString};
 use splat_i18n::{t, tf};
 use term_ui::kit::{self, guarded, label, ns, ui_size};
 
-use crate::model::{Connection, Mark, Panel, Remote, Workspace};
+use crate::model::{Connection, Mark, Panel, Workspace};
 
 /// The point size of the status dot.
 const DOT: f64 = 6.0;
@@ -44,20 +44,49 @@ pub(crate) struct Size {
     /// The digits of the largest number of changed files among the rows, which every row keeps room for so that the
     /// switches of all rows line up.
     count_digits: usize,
+    /// The interface size it was made for, by its bits.
+    interface: u64,
+}
+
+/// The fonts of a row's two lines and the interface size they were made for, by its bits.
+struct Fonts {
+    interface: u64,
+    heading: Retained<NSFont>,
+    detail: Retained<NSFont>,
+}
+
+thread_local! {
+    static FONTS: RefCell<Option<Fonts>> = const { RefCell::new(None) };
 }
 
 impl Size {
     /// The size at the interface size, with room for a number of changed files of `count_digits` digits; at the
     /// default it is the medium of macOS's three sidebar sizes.
     pub(crate) fn of(count_digits: usize) -> Size {
-        // SAFETY: AppKit sets its exported text style constants when it loads and never changes them.
-        let (heading, detail) = unsafe { (NSFontTextStyleBody, NSFontTextStyleSubheadline) };
+        let interface = ui_size::current().to_bits();
+        let (heading, detail) = FONTS.with(|fonts| {
+            let mut fonts = fonts.borrow_mut();
+            if let Some(kept) = fonts.as_ref().filter(|kept| kept.interface == interface) {
+                return (kept.heading.clone(), kept.detail.clone());
+            }
+            // SAFETY: AppKit sets its exported text style constants when it loads and never changes them.
+            let (heading, detail) = unsafe { (NSFontTextStyleBody, NSFontTextStyleSubheadline) };
+            let made = Fonts {
+                interface,
+                heading: ui_size::font_like(&text_style(heading)),
+                detail: ui_size::font_like(&text_style(detail)),
+            };
+            let pair = (made.heading.clone(), made.detail.clone());
+            *fonts = Some(made);
+            pair
+        });
         Size {
-            heading: ui_size::font_like(&text_style(heading)),
-            detail: ui_size::font_like(&text_style(detail)),
+            heading,
+            detail,
             padding: ui_size::scaled(6.0),
             switch: ui_size::scaled(13.0),
             count_digits,
+            interface,
         }
     }
 
@@ -72,6 +101,11 @@ impl Size {
     pub(crate) fn row_height(&self) -> f64 {
         (line_height(&self.heading) + ui_size::scaled(LINE_GAP) + line_height(&self.detail) + 2.0 * self.padding).ceil()
     }
+
+    /// The identifier the table keeps the rows made at this size under for reuse, with panel switches or without.
+    pub(crate) fn identifier(&self, toggles: bool) -> Retained<NSString> {
+        ns(&format!("workspace.{}.{:x}", u8::from(toggles), self.interface))
+    }
 }
 
 fn text_style(style: &NSFontTextStyle) -> Retained<NSFont> {
@@ -83,10 +117,34 @@ fn line_height(font: &NSFont) -> f64 {
     (font.ascender() - font.descender() + font.leading()).ceil()
 }
 
-/// What a cell keeps: its buttons with the colour each shows while its row is not emphasized, and the name.
+/// The views of a row, made once and filled anew for whichever workspace the row shows.
+struct Parts {
+    heading: Retained<NSTextField>,
+    detail: Retained<NSTextField>,
+    second: Retained<NSStackView>,
+    dot: Retained<NSImageView>,
+    pencil: Option<Retained<NSButton>>,
+    switches: Option<Switches>,
+}
+
+/// The switches at the end of a row's second line: the connection's for a remote workspace, else the Git panel's and
+/// the file list's.
+struct Switches {
+    row: Retained<NSStackView>,
+    git: Retained<NSButton>,
+    /// The Git switch's width without a number beside its symbol, and with one.
+    git_plain: Retained<NSLayoutConstraint>,
+    git_counting: Retained<NSLayoutConstraint>,
+    files: Retained<NSButton>,
+    connection: Retained<NSButton>,
+}
+
+/// What a cell keeps: its views, the buttons that show with the colour each shows while its row is not emphasized, and
+/// the interface size it was made at.
 pub(crate) struct Ivars {
+    parts: OnceCell<Parts>,
     toggles: RefCell<Vec<(Retained<NSButton>, Retained<NSColor>)>>,
-    name: OnceCell<Retained<NSTextField>>,
+    interface: std::cell::Cell<u64>,
 }
 
 define_class!(
@@ -112,233 +170,317 @@ define_class!(
 );
 
 impl Cell {
-    /// The cell that shows `workspace` at `size`.
-    /// With `toggles`, the row's second line ends in the switches of its panels, which send their actions there, and
-    /// with `pencil` as well its name in the pencil that renames it.
-    pub(crate) fn new(
-        mtm: MainThreadMarker,
-        workspace: &Workspace,
-        home: &Path,
-        size: &Size,
-        toggles: Option<&AnyObject>,
-        pencil: bool,
-    ) -> Retained<Cell> {
+    /// A row at `size`, empty until [`Cell::show`] fills it. With `toggles`, its second line ends in the switches of
+    /// its panels, which send their actions there, and its name in the pencil that renames it.
+    pub(crate) fn new(mtm: MainThreadMarker, size: &Size, toggles: Option<&AnyObject>) -> Retained<Cell> {
         let this = Self::alloc(mtm).set_ivars(Ivars {
+            parts: OnceCell::new(),
             toggles: RefCell::new(Vec::new()),
-            name: OnceCell::new(),
+            interface: std::cell::Cell::new(size.interface),
         });
         // SAFETY: NSView's designated initializer, called once on the newly allocated object.
         let this: Retained<Cell> = unsafe { msg_send![super(this), initWithFrame: NSRect::ZERO] };
-        this.fill(workspace, home, size, toggles, pencil);
+        let parts = this.build(size, toggles);
+        let _ = this.ivars().parts.set(parts);
+        this.setIdentifier(Some(&size.identifier(toggles.is_some())));
         this
     }
 
-    fn fill(&self, workspace: &Workspace, home: &Path, size: &Size, toggles: Option<&AnyObject>, pencil: bool) {
+    /// Whether it was made at `size`'s interface size, so that it can show a row at `size`.
+    pub(crate) fn fits(&self, size: &Size) -> bool {
+        self.ivars().interface.get() == size.interface
+    }
+
+    fn build(&self, size: &Size, toggles: Option<&AnyObject>) -> Parts {
         let mtm = self.mtm();
-        let heading = text(mtm, &workspace.name, &size.heading);
+        let heading = text(mtm, "", &size.heading);
         heading.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
-        let detail = text(mtm, &workspace.detail(home), &size.detail);
+        let detail = text(mtm, "", &size.detail);
         detail.setTextColor(Some(&NSColor::secondaryLabelColor()));
         let first = line(mtm, &heading);
-        if let (false, true, Some(target)) = (workspace.fixed, pencil, toggles) {
-            first.addView_inGravity(&self.pencil(workspace.id, size, target), NSStackViewGravity::Leading);
+        let pencil = toggles.map(|target| {
+            let pencil = pencil(mtm, size, target);
+            first.addView_inGravity(&pencil, NSStackViewGravity::Leading);
             heading.setContentHuggingPriority_forOrientation(750.0, NSLayoutConstraintOrientation::Horizontal);
-        }
+            pencil
+        });
         let second = line(mtm, &detail);
-        // A row without a second line shows its name alone at the row's middle.
-        second.setHidden(detail.stringValue().length() == 0);
         let lines = NSStackView::stackViewWithViews(&NSArray::from_slice(&[&*first as &NSView, &*second]), mtm);
         lines.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
         lines.setAlignment(NSLayoutAttribute::Width);
         lines.setSpacing(ui_size::scaled(LINE_GAP));
         lines.setTranslatesAutoresizingMaskIntoConstraints(false);
         self.addSubview(&lines);
-        let end = match toggles {
-            Some(target) => {
-                let switches = self.toggles(workspace, size, target);
-                switches.setTranslatesAutoresizingMaskIntoConstraints(false);
-                self.addSubview(&switches);
+        let switches = toggles.map(|target| switches(mtm, size, target));
+        match &switches {
+            Some(switches) => {
+                self.addSubview(&switches.row);
                 kit::activate([
                     switches
+                        .row
                         .trailingAnchor()
                         .constraintEqualToAnchor_constant(&self.trailingAnchor(), -kit::space::XXS),
-                    switches.centerYAnchor().constraintEqualToAnchor(&self.centerYAnchor()),
+                    switches
+                        .row
+                        .centerYAnchor()
+                        .constraintEqualToAnchor(&self.centerYAnchor()),
                     lines
                         .trailingAnchor()
-                        .constraintEqualToAnchor_constant(&switches.leadingAnchor(), -kit::space::S),
+                        .constraintEqualToAnchor_constant(&switches.row.leadingAnchor(), -kit::space::S),
                 ]);
-                None
             }
-            None => Some(
-                lines
-                    .trailingAnchor()
-                    .constraintEqualToAnchor_constant(&self.trailingAnchor(), -kit::space::XS),
-            ),
-        };
-        kit::activate(end);
+            None => kit::activate([lines
+                .trailingAnchor()
+                .constraintEqualToAnchor_constant(&self.trailingAnchor(), -kit::space::XS)]),
+        }
         kit::activate([
             lines.leadingAnchor().constraintEqualToAnchor(&self.leadingAnchor()),
             lines.centerYAnchor().constraintEqualToAnchor(&self.centerYAnchor()),
         ]);
         // The dot sits in the row's top trailing corner, at the same height in every row, and takes no room.
-        if let Some(mark) = workspace.mark() {
-            let dot = dot(mtm, mark);
-            dot.setTranslatesAutoresizingMaskIntoConstraints(false);
-            self.addSubview(&dot);
-            kit::activate([
-                dot.centerXAnchor()
-                    .constraintEqualToAnchor_constant(&self.trailingAnchor(), -CORNER.0),
-                dot.centerYAnchor()
-                    .constraintEqualToAnchor_constant(&self.topAnchor(), CORNER.1),
-            ]);
-        }
-        // Not the cell's text field: AppKit dims that one on a source list's emphasized selection to a pale blue.
-        let _ = self.ivars().name.set(heading);
+        let dot = dot(mtm);
+        dot.setTranslatesAutoresizingMaskIntoConstraints(false);
+        dot.setHidden(true);
+        self.addSubview(&dot);
+        kit::activate([
+            dot.centerXAnchor()
+                .constraintEqualToAnchor_constant(&self.trailingAnchor(), -CORNER.0),
+            dot.centerYAnchor()
+                .constraintEqualToAnchor_constant(&self.topAnchor(), CORNER.1),
+        ]);
         self.setAccessibilityElement(true);
         // SAFETY: AppKit sets its exported constants when it loads and never changes them.
         self.setAccessibilityRole(Some(unsafe { objc2_app_kit::NSAccessibilityGroupRole }));
+        // Not the cell's text field: AppKit dims that one on a source list's emphasized selection to a pale blue.
+        Parts {
+            heading,
+            detail,
+            second,
+            dot,
+            pencil,
+            switches,
+        }
+    }
+
+    /// Shows `workspace` at `size`, its name with the pencil where `pencil` and the workspace can be renamed.
+    pub(crate) fn show(&self, workspace: &Workspace, home: &Path, size: &Size, pencil: bool) {
+        let Some(parts) = self.ivars().parts.get() else { return };
+        set_text(&parts.heading, &workspace.name);
+        let detail = workspace.detail(home);
+        set_text(&parts.detail, &detail);
+        // A row without a second line shows its name alone at the row's middle.
+        set_hidden(&parts.second, detail.is_empty());
+        let mut toggles = Vec::new();
+        if let Some(button) = &parts.pencil {
+            let shown = pencil && !workspace.fixed;
+            set_hidden(button, !shown);
+            button.setTag(tag(workspace.id));
+            if shown {
+                toggles.push((button.clone(), NSColor::tertiaryLabelColor()));
+            }
+        }
+        if let Some(switches) = &parts.switches {
+            show_switches(switches, workspace, size, &mut toggles);
+        }
+        match workspace.mark() {
+            Some(mark) => {
+                parts.dot.setContentTintColor(Some(&mark_color(mark)));
+                set_hidden(&parts.dot, false);
+            }
+            None => set_hidden(&parts.dot, true),
+        }
+        *self.ivars().toggles.borrow_mut() = toggles;
+        self.tint(self.backgroundStyle());
         self.setAccessibilityLabel(Some(&ns(&workspace.spoken(home))));
     }
 
-    /// The pencil after the name, which turns the name into a field to rename the workspace.
-    fn pencil(&self, id: u64, size: &Size, target: &AnyObject) -> Retained<NSButton> {
-        let title = t("Arbeitsbereich umbenennen");
-        let pencil = kit::symbol_button(
-            self.mtm(),
-            "pencil",
-            title,
-            size.switch * PENCIL_SCALE,
-            Some(target),
-            sel!(termSidebarEditName:),
-        );
-        pencil.setTag(isize::try_from(id).unwrap_or(isize::MAX));
-        pencil.setToolTip(Some(&ns(title)));
-        let tint = NSColor::tertiaryLabelColor();
-        pencil.setContentTintColor(Some(&tint));
-        self.ivars().toggles.borrow_mut().push((pencil.clone(), tint));
-        pencil
+    /// The field that shows the workspace's name.
+    pub(crate) fn name(&self) -> Option<Retained<NSTextField>> {
+        self.ivars().parts.get().map(|parts| parts.heading.clone())
     }
 
-    /// The switches of the Git panel and the file list, in that order, which show in the accent colour while their
-    /// panel is open; the Git switch with the number of changed files before its symbol, and only for a folder in a
-    /// repository.
-    fn toggles(&self, workspace: &Workspace, size: &Size, target: &AnyObject) -> Retained<NSStackView> {
-        let mtm = self.mtm();
-        let row = NSStackView::new(mtm);
-        row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-        row.setSpacing(if size.count_digits > 0 {
-            kit::space::XXS
-        } else {
-            kit::space::NONE
-        });
-        let side = size.switch + ui_size::scaled(SWITCH_PADDING);
-        if let Some(remote) = &workspace.remote {
-            let button = self.connection_switch(workspace.id, remote, size, target);
-            kit::activate([
-                button.widthAnchor().constraintEqualToConstant(side),
-                button.heightAnchor().constraintEqualToConstant(side),
-            ]);
-            row.addArrangedSubview(&button);
-            return row;
-        }
-        let shown = [Panel::Git, Panel::Files]
-            .into_iter()
-            .filter(|panel| *panel != Panel::Git || workspace.branch.is_some());
-        for panel in shown {
-            let open = workspace.panels.contains(&panel);
-            let (symbol, label, action) = match panel {
-                Panel::Files => ("folder", t("Dateien"), sel!(termSidebarToggleFiles:)),
-                Panel::Git => ("arrow.triangle.branch", t("Git"), sel!(termSidebarToggleGit:)),
-            };
-            let button = kit::symbol_button(mtm, symbol, label, size.switch, Some(target), action);
-            button.setTag(isize::try_from(workspace.id).unwrap_or(isize::MAX));
-            let tint = if open {
-                NSColor::controlAccentColor()
-            } else {
-                NSColor::secondaryLabelColor()
-            };
-            button.setContentTintColor(Some(&tint));
-            let counts = panel == Panel::Git && size.count_digits > 0;
-            if counts {
-                let changes = workspace.changes;
-                button.setTitle(&ns(&if changes > 0 {
-                    changes.to_string()
-                } else {
-                    String::new()
-                }));
-                button.setImagePosition(NSCellImagePosition::ImageTrailing);
-                button.setAlignment(NSTextAlignment::Right);
-                button.setFont(Some(&size.detail));
-            }
-            let spoken = match (panel, workspace.changes) {
-                (Panel::Git, changes @ 1..) => tf("{}, geänderte Dateien: {}", &[label, &changes.to_string()]),
-                _ => label.to_string(),
-            };
-            let state = if open { t("geöffnet") } else { t("geschlossen") };
-            button.setAccessibilityLabel(Some(&ns(&tf("{}, {}", &[&spoken, state]))));
-            button.setTranslatesAutoresizingMaskIntoConstraints(false);
-            let width = if counts {
-                button
-                    .widthAnchor()
-                    .constraintGreaterThanOrEqualToConstant(size.counting_switch())
-            } else {
-                button.widthAnchor().constraintEqualToConstant(side)
-            };
-            kit::activate([width, button.heightAnchor().constraintEqualToConstant(side)]);
-            self.ivars().toggles.borrow_mut().push((button.clone(), tint));
-            row.addArrangedSubview(&button);
-        }
-        row
+    /// Whether the row shows the pencil that renames its workspace.
+    pub(crate) fn has_pencil(&self) -> bool {
+        self.ivars()
+            .parts
+            .get()
+            .and_then(|parts| parts.pencil.as_ref())
+            .is_some_and(|pencil| !pencil.isHidden())
     }
 
-    /// The switch of a remote workspace's connection in place of the panels', its colour the connection's state; a
-    /// click opens the connection's menu (E25).
-    fn connection_switch(&self, id: u64, remote: &Remote, size: &Size, target: &AnyObject) -> Retained<NSButton> {
+    /// The buttons take the colour of the selection's text on the emphasized selection, else their own.
+    fn tint(&self, style: NSBackgroundStyle) {
+        let emphasized = style == NSBackgroundStyle::Emphasized;
+        let white = NSColor::alternateSelectedControlTextColor();
+        for (button, tint) in self.ivars().toggles.borrow().iter() {
+            button.setContentTintColor(Some(if emphasized { &white } else { tint }));
+        }
+    }
+}
+
+/// The pencil after the name, which turns the name into a field to rename the workspace.
+fn pencil(mtm: MainThreadMarker, size: &Size, target: &AnyObject) -> Retained<NSButton> {
+    let title = t("Arbeitsbereich umbenennen");
+    let pencil = kit::symbol_button(
+        mtm,
+        "pencil",
+        title,
+        size.switch * PENCIL_SCALE,
+        Some(target),
+        sel!(termSidebarEditName:),
+    );
+    pencil.setToolTip(Some(&ns(title)));
+    pencil.setHidden(true);
+    pencil
+}
+
+/// The switches of a row: the connection's, the Git panel's and the file list's, all hidden until a row shows.
+fn switches(mtm: MainThreadMarker, size: &Size, target: &AnyObject) -> Switches {
+    let row = NSStackView::new(mtm);
+    row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
+    row.setTranslatesAutoresizingMaskIntoConstraints(false);
+    let side = size.switch + ui_size::scaled(SWITCH_PADDING);
+    let button = |symbol: &str, label: &str, action| {
+        let button = kit::symbol_button(mtm, symbol, label, size.switch, Some(target), action);
+        button.setTranslatesAutoresizingMaskIntoConstraints(false);
+        button.setHidden(true);
+        row.addArrangedSubview(&button);
+        button
+    };
+    let connection = button("network", "", sel!(termSidebarRemote:));
+    let git = button("arrow.triangle.branch", t("Git"), sel!(termSidebarToggleGit:));
+    let files = button("folder", t("Dateien"), sel!(termSidebarToggleFiles:));
+    let git_plain = git.widthAnchor().constraintEqualToConstant(side);
+    let git_counting = git
+        .widthAnchor()
+        .constraintGreaterThanOrEqualToConstant(size.counting_switch());
+    kit::activate([
+        connection.widthAnchor().constraintEqualToConstant(side),
+        connection.heightAnchor().constraintEqualToConstant(side),
+        git.heightAnchor().constraintEqualToConstant(side),
+        files.widthAnchor().constraintEqualToConstant(side),
+        files.heightAnchor().constraintEqualToConstant(side),
+        git_plain.clone(),
+    ]);
+    Switches {
+        row,
+        git,
+        git_plain,
+        git_counting,
+        files,
+        connection,
+    }
+}
+
+/// Shows the switches of `workspace`'s row, adding each that shows to `toggles` with its colour: the connection's for
+/// a remote workspace, else the Git switch, only for a folder in a repository and with the number of changed files
+/// before its symbol, and the file list's; each in the accent colour while its panel is open.
+fn show_switches(
+    switches: &Switches,
+    workspace: &Workspace,
+    size: &Size,
+    toggles: &mut Vec<(Retained<NSButton>, Retained<NSColor>)>,
+) {
+    let tag = tag(workspace.id);
+    switches.row.setSpacing(if size.count_digits > 0 {
+        kit::space::XXS
+    } else {
+        kit::space::NONE
+    });
+    if let Some(remote) = &workspace.remote {
+        set_hidden(&switches.git, true);
+        set_hidden(&switches.files, true);
+        set_hidden(&switches.connection, false);
+        let button = &switches.connection;
         let label = tf("Verbindung zu {}", &[&remote.account]);
-        let button = kit::symbol_button(
-            self.mtm(),
-            "network",
-            &label,
-            size.switch,
-            Some(target),
-            sel!(termSidebarRemote:),
-        );
-        button.setTag(isize::try_from(id).unwrap_or(isize::MAX));
+        button.setTag(tag);
         let tint = match remote.connection {
             Connection::Connected => NSColor::secondaryLabelColor(),
             Connection::Connecting => NSColor::tertiaryLabelColor(),
             Connection::Disconnected => NSColor::systemOrangeColor(),
             Connection::Failed => NSColor::systemRedColor(),
         };
-        button.setContentTintColor(Some(&tint));
         button.setToolTip(Some(&ns(&tf("{}: {}", &[&label, remote.connection.spoken()]))));
         button.setAccessibilityLabel(Some(&ns(&tf("{}, {}", &[&label, remote.connection.spoken()]))));
-        button.setTranslatesAutoresizingMaskIntoConstraints(false);
-        self.ivars().toggles.borrow_mut().push((button.clone(), tint));
-        button
+        toggles.push((button.clone(), tint));
+        return;
     }
-
-    /// The field that shows the workspace's name.
-    pub(crate) fn name(&self) -> Option<Retained<NSTextField>> {
-        self.ivars().name.get().cloned()
-    }
-
-    /// Whether the row shows the pencil that renames its workspace.
-    pub(crate) fn has_pencil(&self) -> bool {
-        self.ivars()
-            .toggles
-            .borrow()
-            .iter()
-            .any(|(button, _)| button.action() == Some(sel!(termSidebarEditName:)))
-    }
-
-    /// The buttons take the colour of the selection's text on the emphasized selection, else their own.
-    fn tint(&self, style: NSBackgroundStyle) {
-        let emphasized = style == NSBackgroundStyle::Emphasized;
-        for (button, tint) in self.ivars().toggles.borrow().iter() {
-            let white = NSColor::alternateSelectedControlTextColor();
-            button.setContentTintColor(Some(if emphasized { &white } else { tint }));
+    set_hidden(&switches.connection, true);
+    set_hidden(&switches.git, workspace.branch.is_none());
+    set_hidden(&switches.files, false);
+    show_count(switches, workspace.changes, size);
+    for (panel, button) in [(Panel::Git, &switches.git), (Panel::Files, &switches.files)] {
+        if button.isHidden() {
+            continue;
         }
+        let open = workspace.panels.contains(&panel);
+        let label = match panel {
+            Panel::Files => t("Dateien"),
+            Panel::Git => t("Git"),
+        };
+        button.setTag(tag);
+        let tint = if open {
+            NSColor::controlAccentColor()
+        } else {
+            NSColor::secondaryLabelColor()
+        };
+        let spoken = match (panel, workspace.changes) {
+            (Panel::Git, changes @ 1..) => tf("{}, geänderte Dateien: {}", &[label, &changes.to_string()]),
+            _ => label.to_string(),
+        };
+        let state = if open { t("geöffnet") } else { t("geschlossen") };
+        button.setAccessibilityLabel(Some(&ns(&tf("{}, {}", &[&spoken, state]))));
+        toggles.push((button.clone(), tint));
+    }
+}
+
+/// Shows `changes`, the number of changed files, before the Git switch's symbol while the rows keep room for one.
+fn show_count(switches: &Switches, changes: usize, size: &Size) {
+    let counts = size.count_digits > 0;
+    let git = &switches.git;
+    if counts {
+        switches.git_plain.setActive(false);
+        switches.git_counting.setConstant(size.counting_switch());
+        switches.git_counting.setActive(true);
+        let title = if changes > 0 {
+            changes.to_string()
+        } else {
+            String::new()
+        };
+        set_title(git, &title);
+        git.setImagePosition(NSCellImagePosition::ImageTrailing);
+        git.setAlignment(NSTextAlignment::Right);
+        git.setFont(Some(&size.detail));
+    } else {
+        switches.git_counting.setActive(false);
+        switches.git_plain.setActive(true);
+        set_title(git, "");
+        git.setImagePosition(NSCellImagePosition::ImageOnly);
+    }
+}
+
+fn tag(id: u64) -> isize {
+    isize::try_from(id).unwrap_or(isize::MAX)
+}
+
+/// Sets `field`'s text where it differs, which would lay the row out again for nothing.
+fn set_text(field: &NSTextField, text: &str) {
+    let text = ns(text);
+    if field.stringValue() != text {
+        field.setStringValue(&text);
+    }
+}
+
+fn set_title(button: &NSButton, title: &str) {
+    let title = ns(title);
+    if button.title() != title {
+        button.setTitle(&title);
+    }
+}
+
+fn set_hidden(view: &NSView, hidden: bool) {
+    if view.isHidden() != hidden {
+        view.setHidden(hidden);
     }
 }
 
@@ -371,11 +513,10 @@ pub fn mark_color(mark: Mark) -> Retained<NSColor> {
     }
 }
 
-/// The dot for `mark`.
-fn dot(mtm: MainThreadMarker, mark: Mark) -> Retained<NSImageView> {
+/// The dot, tinted for a mark as the row shows one.
+fn dot(mtm: MainThreadMarker) -> Retained<NSImageView> {
     let dot = NSImageView::new(mtm);
     dot.setImage(kit::symbol_at("circle.fill", "", ui_size::scaled(DOT)).as_deref());
-    dot.setContentTintColor(Some(&mark_color(mark)));
     kit::hide_from_voiceover(&dot);
     dot
 }

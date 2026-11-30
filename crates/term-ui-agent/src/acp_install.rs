@@ -10,6 +10,7 @@ use std::time::{Duration, Instant, SystemTime};
 
 use dispatch2::MainThreadBound;
 use objc2::MainThreadMarker;
+use objc2::rc::Weak;
 use splat_i18n::{t, tf};
 use term_acp::install::{InstallError, Progress, Refusal, Source as InstallSource};
 use term_acp::launch::Origin;
@@ -23,7 +24,7 @@ use term_ui::kit::alert::{Alert, Role, first};
 use super::acp::{AcpAgent, launch_of};
 use super::source::Problem;
 use super::tab::AgentTab;
-use crate::common::util::main_soon;
+use crate::common::util::{main_soon, ns};
 
 /// How long an installation waits for the login shell's environment.
 #[cfg(not(feature = "selftest"))]
@@ -274,10 +275,8 @@ impl AgentTab {
             Progress::Checking,
         ))));
         let progress = move |text: String| {
-            if let Some(tab) = super::get(key)
-                && matches!(tab.state.borrow().problem(), Some(Problem::Installing(_)))
-            {
-                tab.set_problem(Some(Problem::Installing(text)));
+            if let Some(tab) = super::get(key) {
+                tab.install_went(text);
             }
         };
         install_plan(self.mtm, *plan, &agent.name, progress, move |result| {
@@ -287,6 +286,31 @@ impl AgentTab {
                 Err(why) => tab.set_problem(Some(Problem::Start(why))),
             }
         });
+    }
+
+    /// Shows how far the installation got in the line of its overlay; the tab and the overlay are built again only as
+    /// it starts and ends.
+    fn install_went(&self, text: String) {
+        let line = self.install_line.borrow().as_ref().and_then(Weak::load);
+        if !went(self.state.borrow_mut().problem_mut(), &text) {
+            return;
+        }
+        match line {
+            Some(line) => line.setStringValue(&ns(&text)),
+            None => self.refresh(),
+        }
+    }
+}
+
+/// Takes the report that an installation got to `text` into `problem`, while that says the agent installs; whether
+/// it did.
+fn went(problem: &mut Option<Problem>, text: &str) -> bool {
+    match problem {
+        Some(Problem::Installing(shown)) => {
+            text.clone_into(shown);
+            true
+        }
+        _ => false,
     }
 }
 
@@ -304,6 +328,31 @@ mod tests {
             checksum,
             runtime: term_acp::install::Runtime::None,
         }
+    }
+
+    #[test]
+    fn a_long_installation_builds_the_tab_as_it_starts_only_and_then_sets_its_line() {
+        let mut problem = Some(Problem::Installing(progress_text("Gemini", Progress::Checking)));
+        let mut built = 1;
+        for read in 0..1500u64 {
+            if !went(
+                &mut problem,
+                &progress_text("Gemini", Progress::Downloading(read * 16_384)),
+            ) {
+                built += 1;
+            }
+        }
+        assert_eq!(built, 1, "the overlay stays, only its line changes");
+        assert_eq!(
+            problem,
+            Some(Problem::Installing(progress_text(
+                "Gemini",
+                Progress::Downloading(1499 * 16_384)
+            )))
+        );
+        let mut ended = Some(Problem::Start("no network".into()));
+        assert!(!went(&mut ended, "late"), "a report after the end changes nothing");
+        assert_eq!(ended, Some(Problem::Start("no network".into())));
     }
 
     #[test]

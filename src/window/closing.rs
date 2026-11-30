@@ -210,6 +210,7 @@ impl Window {
         } else {
             self.focus_active();
             self.refresh();
+            self.tabs_changed();
         }
     }
 
@@ -234,6 +235,7 @@ impl Window {
         }
         self.forget_frame(tab.id, close);
         self.refresh();
+        self.tabs_changed();
     }
 
     /// A workspace with tabs, the Terminal first, comes to the front at `replaced`'s place, as the one `replaced`

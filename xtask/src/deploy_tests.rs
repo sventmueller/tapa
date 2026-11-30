@@ -99,13 +99,18 @@ fn a_version_tag_is_reused_only_for_the_same_commit() {
     files::remove_dir_all(&dir).unwrap();
 }
 
+/// The versions the deltas of `deployment` start from.
+fn deltas() -> Vec<String> {
+    vec!["0.1.1".into(), "0.1.2".into()]
+}
+
 fn deployment() -> Deployment {
     Deployment {
         version: "0.1.3".into(),
         source_commit: "source".into(),
         commit: "release".into(),
         fingerprint: "green".into(),
-        files: assets("0.1.3")
+        files: assets("0.1.3", &deltas())
             .into_iter()
             .map(|name| (name, "digest".into()))
             .collect(),
@@ -168,6 +173,15 @@ fn changed_or_missing_assets_stop_a_resumed_deploy() {
     let mut incomplete = deployment();
     incomplete.files.remove(&updates::latest_image_name());
     assert!(incomplete.verify(&mut sh, Path::new("/dist")).is_err());
+    let mut foreign = deployment();
+    foreign.files.insert("notes.txt".into(), "digest".into());
+    assert!(foreign.verify(&mut sh, Path::new("/dist")).is_err());
+    let mut fewer = deployment();
+    fewer.files.remove(&updates::delta_name("0.1.1", "0.1.3"));
+    assert!(
+        fewer.verify(&mut sh, Path::new("/dist")).is_ok(),
+        "the feed check sees a delta missing"
+    );
 }
 
 #[test]
@@ -176,7 +190,7 @@ fn staging_uploads_every_file_into_a_draft_and_never_publishes_it() {
     stage(&mut sh, Path::new("/dist"), &deployment()).unwrap();
     assert!(sh.commands[1].contains("--draft --target main"));
     let upload = sh.commands.last().unwrap();
-    for file in assets("0.1.3").into_iter().chain([MANIFEST.into()]) {
+    for file in deployment().files.into_keys().chain([MANIFEST.into()]) {
         assert!(upload.contains(&format!("/dist/{file}")), "{upload}");
     }
     assert!(
@@ -198,12 +212,36 @@ fn a_published_release_is_never_overwritten_and_a_failed_upload_stops() {
     let mut failed = Fake::new(|_: &Command, line: &str| {
         if line.contains("release upload") {
             (1, String::new())
+        } else if line.contains("release view") {
+            (0, String::new())
         } else {
             (0, "true\n".into())
         }
     });
     assert!(stage(&mut failed, Path::new("/dist"), &deployment()).is_err());
-    assert_eq!(failed.commands.len(), 2, "the existing draft is reused");
+    assert_eq!(failed.commands.len(), 3, "the existing draft is reused");
+}
+
+#[test]
+fn a_draft_keeps_only_the_files_the_deploy_uploads() {
+    let stale = updates::delta_name("0.1.0", "0.1.3");
+    let held = format!("{}\n{MANIFEST}\n{stale}\n", updates::image_name("0.1.3"));
+    let mut sh = Fake::new(move |_: &Command, line: &str| {
+        if line.contains("release view") {
+            (0, held.clone())
+        } else {
+            (0, "true\n".into())
+        }
+    });
+    stage(&mut sh, Path::new("/dist"), &deployment()).unwrap();
+    let removed: Vec<&String> = sh.commands.iter().filter(|c| c.contains("delete-asset")).collect();
+    assert_eq!(
+        removed,
+        [&format!(
+            "gh release delete-asset v0.1.3 {stale} --repo {REPOSITORY} --yes"
+        )]
+    );
+    assert!(sh.commands.last().unwrap().contains("release upload"));
 }
 
 fn github(
@@ -217,7 +255,7 @@ fn github(
         } else if line.starts_with("shasum") {
             (0, "manifest  /dist/deployment.json\n".into())
         } else if line.contains("release view") {
-            let files = assets("0.1.3").into_iter().map(|file| {
+            let files = deployment().files.into_keys().map(|file| {
                 let digest = if Some(file.as_str()) == changed {
                     "other"
                 } else {
@@ -257,43 +295,86 @@ fn publishing_needs_the_release_commit_on_origin_and_every_notarized_file_in_the
     }
 }
 
+/// A feed for 0.1.3 as `appcast` writes it, with the image of `length` bytes and deltas of 7 bytes from `deltas`.
+fn feed(version: &str, signature: &str, length: u64, deltas: &[&str]) -> String {
+    let releases = term_product::RELEASES;
+    let entries: Vec<updates::DeltaEntry> = deltas
+        .iter()
+        .map(|from| updates::DeltaEntry {
+            from,
+            url: updates::delta_url(releases, from, "0.1.3"),
+            signature: "sparkle:edSignature=\"ZGVs\" length=\"7\"",
+        })
+        .collect();
+    let signature = format!("sparkle:edSignature=\"{signature}\" length=\"{length}\"");
+    updates::appcast(&updates::Entry {
+        version,
+        url: &updates::image_url(releases, "0.1.3"),
+        signature: &signature,
+        date: "Sat, 07 Nov 2026 12:00:00 +0000",
+        notes: &[("en".into(), "- New.\n".into())],
+        deltas: &entries,
+    })
+    .unwrap()
+}
+
 #[test]
-fn only_a_feed_that_offers_the_signed_image_of_the_version_passes() {
+fn only_a_feed_that_offers_the_signed_image_and_deltas_of_the_version_passes() {
     let dir = scratch("deploy-feed");
     files::write(dir.join(updates::latest_image_name()), [0u8; 42]).unwrap();
-    let url = updates::image_url(term_product::RELEASES, "0.1.3");
-    let feed = |version: &str, signature: &str, length: u64| {
-        format!(
-            "<sparkle:version>{version}</sparkle:version>\n<enclosure url=\"{url}\" sparkle:edSignature=\"{signature}\" \
-             length=\"{length}\" type=\"application/octet-stream\"/>"
-        )
-    };
-    files::write(dir.join(updates::FEED), feed("0.1.3", "c2ln", 42)).unwrap();
+    for from in deltas() {
+        files::write(dir.join(updates::delta_name(&from, "0.1.3")), [0u8; 7]).unwrap();
+    }
+    files::write(dir.join(updates::FEED), feed("0.1.3", "c2ln", 42, &["0.1.2", "0.1.1"])).unwrap();
     deployment().check_feed(&dir).unwrap();
     for wrong in [
-        feed("0.1.2", "c2ln", 42),
-        feed("0.1.3", "DRY-RUN-NOT-SIGNED", 42),
-        feed("0.1.3", "c2ln", 41),
+        feed("0.1.2", "c2ln", 42, &["0.1.1", "0.1.2"]),
+        feed("0.1.3", "DRY-RUN-NOT-SIGNED", 42, &["0.1.1", "0.1.2"]),
+        feed("0.1.3", "c2ln", 41, &["0.1.1", "0.1.2"]),
+        feed("0.1.3", "c2ln", 42, &["0.1.1"]),
+        feed("0.1.3", "c2ln", 42, &["0.1.0", "0.1.1", "0.1.2"]),
     ] {
         files::write(dir.join(updates::FEED), wrong).unwrap();
         assert!(deployment().check_feed(&dir).is_err());
     }
+    files::write(dir.join(updates::delta_name("0.1.1", "0.1.3")), [0u8; 8]).unwrap();
+    files::write(dir.join(updates::FEED), feed("0.1.3", "c2ln", 42, &["0.1.1", "0.1.2"])).unwrap();
+    assert!(deployment().check_feed(&dir).is_err(), "a delta of another length");
     files::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn the_manifest_lists_the_deltas_the_feed_offers() {
+    let dist = scratch("deploy-prepare");
+    files::write(dist.join(updates::image_name("0.1.3")), "image").unwrap();
+    files::write(dist.join(updates::FEED), feed("0.1.3", "c2ln", 5, &["0.1.2"])).unwrap();
+    let mut sh = Fake::new(|_: &Command, _: &str| (0, "digest  file\n".into()));
+    let prepared = prepare(&mut sh, &dist, "0.1.3", "source", "", "green".into(), BTreeMap::new()).unwrap();
+    assert_eq!(prepared.files.keys().cloned().collect::<Vec<_>>(), {
+        let mut listed = assets("0.1.3", &["0.1.2".into()]);
+        listed.sort();
+        listed
+    });
+    assert_eq!(prepared.deltas(), ["0.1.2"]);
+    assert!(dist.join(MANIFEST).is_file() && dist.join(updates::latest_image_name()).is_file());
+    files::remove_dir_all(&dist).unwrap();
 }
 
 #[test]
 fn the_repository_is_the_products_and_the_assets_carry_its_name() {
     assert_eq!(term_product::REPOSITORY, format!("https://github.com/{REPOSITORY}"));
     assert_eq!(
-        assets("0.1.3"),
+        assets("0.1.3", &["0.1.2".into()]),
         [
             format!("{NAME}-0.1.3.dmg"),
             format!("{NAME}.dmg"),
             format!("{NAME}-0.1.3.md"),
             "appcast.xml".to_string(),
             format!("{}.rb", term_product::CASK),
+            format!("{NAME}-0.1.2-0.1.3.delta"),
         ]
     );
+    assert_eq!(assets("0.1.3", &[]).len(), 5);
 }
 
 #[test]

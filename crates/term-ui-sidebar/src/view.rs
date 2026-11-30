@@ -3,6 +3,7 @@
 
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
+use std::rc::Rc;
 
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
@@ -69,7 +70,7 @@ pub enum RowAction {
 
 /// What the sidebar keeps.
 pub struct Ivars {
-    pub(crate) entries: RefCell<Vec<Workspace>>,
+    pub(crate) entries: RefCell<Rc<[Workspace]>>,
     selected: Cell<Option<u64>>,
     home: PathBuf,
     table: RefCell<Option<Retained<NSTableView>>>,
@@ -162,25 +163,14 @@ define_class!(
         #[unsafe(method_id(tableView:viewForTableColumn:row:))]
         fn view_for(
             &self,
-            _table: &NSTableView,
+            table: &NSTableView,
             _column: Option<&NSTableColumn>,
             row: isize,
         ) -> Option<Retained<NSView>> {
             guarded(None, || {
-                let entries = self.ivars().entries.borrow();
+                let entries = self.ivars().entries.borrow().clone();
                 let entry = entries.get(usize::try_from(row).ok()?)?;
-                let toggles = self.ivars().toggled.borrow().is_some();
-                let size = Size::of(self.ivars().count_digits.get());
-                let target: &AnyObject = self;
-                let pencil = self.ivars().click_renames.get();
-                let cell = RowCell::new(
-                    self.mtm(),
-                    entry,
-                    &self.ivars().home,
-                    &size,
-                    toggles.then_some(target),
-                    pencil,
-                );
+                let cell = self.cell(table, entry);
                 Some(Retained::into_super(Retained::into_super(cell)))
             })
         }
@@ -315,7 +305,7 @@ impl Sidebar {
     /// A sidebar that calls `picked` with a workspace's id when the user selects its row; and the view to show it in.
     pub fn new(mtm: MainThreadMarker, picked: impl Fn(u64) + 'static) -> (Retained<Sidebar>, Retained<NSView>) {
         let this = Self::alloc(mtm).set_ivars(Ivars {
-            entries: RefCell::new(Vec::new()),
+            entries: RefCell::new(Rc::from([])),
             selected: Cell::new(None),
             home: term_base::home(),
             table: RefCell::new(None),
@@ -380,54 +370,96 @@ impl Sidebar {
         (this, container)
     }
 
-    /// Shows `entries` with the workspace `selected` picked.
-    pub fn show(&self, entries: Vec<Workspace>, selected: Option<u64>) {
+    /// Shows `entries` with the workspace `selected` picked; only the rows whose look changed are drawn again, in the
+    /// cells they have.
+    pub fn show(&self, entries: Rc<[Workspace]>, selected: Option<u64>) {
         let selection_changed = self.ivars().selected.get() != selected;
         let (same_ids, changed) = {
             let old = self.ivars().entries.borrow();
-            let same_ids = old.len() == entries.len() && old.iter().zip(&entries).all(|(a, b)| a.id == b.id);
+            let same_ids = old.len() == entries.len() && old.iter().zip(entries.iter()).all(|(a, b)| a.id == b.id);
             let changed: Vec<usize> = (0..entries.len().min(old.len()))
-                .filter(|at| old[*at] != entries[*at])
+                .filter(|at| !old[*at].looks_like(&entries[*at]))
                 .collect();
             (same_ids, changed)
         };
-        if same_ids && changed.is_empty() && !selection_changed {
-            return;
-        }
         let digits = entries
             .iter()
             .map(|entry| entry.changes)
             .max()
             .filter(|most| *most > 0)
             .map_or(0, |most| most.to_string().len());
-        let same_digits = self.ivars().count_digits.replace(digits) == digits;
+        // The menus read what the rows do not show, such as the trust.
         *self.ivars().entries.borrow_mut() = entries;
+        if same_ids && changed.is_empty() && !selection_changed && self.ivars().count_digits.get() == digits {
+            return;
+        }
+        let same_digits = self.ivars().count_digits.replace(digits) == digits;
         let Some(table) = self.ivars().table.borrow().clone() else {
             return;
         };
         if !same_ids || !same_digits {
             table.sizeLastColumnToFit();
         }
-        if !same_ids || !same_digits {
+        if !same_ids {
             table.reloadData();
-        } else if !changed.is_empty() {
-            // Only the rows that changed, so that a row's switch keeps the pointer's hover; never the one whose name
-            // the user edits.
+        } else {
+            // Only the rows that changed, in place, so that a row's switch keeps the pointer's hover; never the one
+            // whose name the user edits.
             let editing = self.editing_row();
-            let indexes = objc2_foundation::NSMutableIndexSet::new();
-            for at in changed.into_iter().filter(|at| Some(*at) != editing) {
-                indexes.addIndex(at);
+            let rows: Vec<usize> = if same_digits {
+                changed
+            } else {
+                (0..self.ivars().entries.borrow().len()).collect()
+            };
+            for at in rows.into_iter().filter(|at| Some(*at) != editing) {
+                self.show_row(&table, at);
             }
-            table.reloadDataForRowIndexes_columnIndexes(&indexes, &NSIndexSet::indexSetWithIndex(0));
         }
         self.ivars().selected.set(selected);
         let row = selected.and_then(|id| self.row_of(id));
-        if (selection_changed || !same_ids || !same_digits)
+        if (selection_changed || !same_ids)
             && let Some(row) = row
         {
             let _quiet = kit::FlagGuard::raise(&self.ivars().quiet);
             table.selectRowIndexes_byExtendingSelection(&NSIndexSet::indexSetWithIndex(row), false);
             table.scrollRowToVisible(isize::try_from(row).unwrap_or(0));
+        }
+    }
+
+    /// The cell for `entry`'s row: one the table kept for reuse, else a new one; filled with `entry`.
+    fn cell(&self, table: &NSTableView, entry: &Workspace) -> Retained<RowCell> {
+        let size = Size::of(self.ivars().count_digits.get());
+        let toggles = self.ivars().toggled.borrow().is_some();
+        // SAFETY: Without an owner no nib is loaded; the table only hands back a view it keeps for reuse.
+        let kept = unsafe { table.makeViewWithIdentifier_owner(&size.identifier(toggles), None) }
+            .and_then(|view| view.downcast::<RowCell>().ok())
+            .filter(|cell| cell.fits(&size));
+        let cell = kept.unwrap_or_else(|| {
+            let target: &AnyObject = self;
+            RowCell::new(self.mtm(), &size, toggles.then_some(target))
+        });
+        cell.show(entry, &self.ivars().home, &size, self.ivars().click_renames.get());
+        cell
+    }
+
+    /// Shows row `at` anew in the cell it has; a row the table has not made a cell for yet gets its look when it does,
+    /// and one made at another interface size a new cell.
+    fn show_row(&self, table: &NSTableView, at: usize) {
+        let Ok(row) = isize::try_from(at) else { return };
+        let Some(view) = table.viewAtColumn_row_makeIfNecessary(0, row, false) else {
+            return;
+        };
+        let size = Size::of(self.ivars().count_digits.get());
+        let entries = self.ivars().entries.borrow().clone();
+        match (
+            view.downcast::<RowCell>().ok().filter(|cell| cell.fits(&size)),
+            entries.get(at),
+        ) {
+            (Some(cell), Some(entry)) => cell.show(entry, &self.ivars().home, &size, self.ivars().click_renames.get()),
+            _ => table.reloadDataForRowIndexes_columnIndexes(
+                &NSIndexSet::indexSetWithIndex(at),
+                &NSIndexSet::indexSetWithIndex(0),
+            ),
         }
     }
 
@@ -564,7 +596,7 @@ impl Sidebar {
     }
 
     /// The workspaces it shows.
-    pub(crate) fn entries(&self) -> Vec<Workspace> {
+    pub(crate) fn entries(&self) -> Rc<[Workspace]> {
         self.ivars().entries.borrow().clone()
     }
 

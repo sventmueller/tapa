@@ -63,18 +63,15 @@ pub(super) fn item(mtm: MainThreadMarker, identifier: &NSString) -> Retained<NST
     item
 }
 
-/// Shows `heading`, the folder of what the tab in front shows, in bold and `detail`, its branch, below it in
-/// `ns_window`'s item; the same for every kind of tab.
-pub(crate) fn show(ns_window: &NSWindow, heading: &str, detail: &str) {
-    let Some([title, subtitle]) = fields(ns_window) else {
-        return;
-    };
+/// Shows `heading`, the folder of what the tab in front shows, in bold and `detail`, its branch, below it in the item's
+/// two `fields`; the same for every kind of tab.
+pub(super) fn show([title, subtitle]: &[Retained<NSTextField>; 2], heading: &str, detail: &str) {
     let heading = ns(heading);
     if title.stringValue() != heading {
         title.setStringValue(&heading);
         title.setToolTip(Some(&heading));
     }
-    set_detail(&subtitle, detail);
+    set_detail(subtitle, detail);
 }
 
 /// The heading `ns_window`'s item shows, for the self-test.
@@ -99,7 +96,7 @@ fn set_detail(subtitle: &NSTextField, text: &str) {
 }
 
 /// The item's two fields, the heading's and the branch's.
-fn fields(ns_window: &NSWindow) -> Option<[Retained<NSTextField>; 2]> {
+pub(super) fn fields(ns_window: &NSWindow) -> Option<[Retained<NSTextField>; 2]> {
     let toolbar = ns_window.toolbar()?;
     let id = ns(ID);
     let item = toolbar.items().iter().find(|item| *item.itemIdentifier() == *id)?;

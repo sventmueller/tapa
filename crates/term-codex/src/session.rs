@@ -508,6 +508,17 @@ impl Shared {
         self.supervisor.stop(self.process, Duration::from_millis(500));
         self.emit(Event::Ended { stderr });
     }
+
+    /// Ends the session after a panic on its reading thread as `finish` does; when the panic came from `finish`
+    /// itself, before it told the end, the server is stopped and the end told here.
+    fn end_after_panic(&self) {
+        let began = self.ended.load(Ordering::SeqCst);
+        if began || term_base::lane::contained(|| self.finish()).is_none() {
+            self.supervisor.stop(self.process, Duration::from_millis(500));
+            let stderr = self.stderr.lock().unwrap_or_else(|e| e.into_inner()).text();
+            self.emit(Event::Ended { stderr });
+        }
+    }
 }
 
 /// Writes what `rx` queues to the server's input.
@@ -612,9 +623,10 @@ impl Session {
             .spawn(move || write_lines(stdin, &rx, upgrade))
             .and_then(|_| {
                 let reader = shared.clone();
-                std::thread::Builder::new()
-                    .name("codex-reader".into())
-                    .spawn(move || reader.read(stdout, upgraded))
+                std::thread::Builder::new().name("codex-reader".into()).spawn(move || {
+                    let read = || reader.clone().read(stdout, upgraded);
+                    term_base::panic::contain("codex: reading from the server", read, || reader.end_after_panic());
+                })
             })
             .and_then(|_| {
                 let opener = shared.clone();

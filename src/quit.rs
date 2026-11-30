@@ -112,6 +112,11 @@ fn leave() {
     LEFT.store(true, std::sync::atomic::Ordering::Relaxed);
     term_ui_editor::quit().finish(COPIES_LIMIT);
     end_all();
+    if let Some(app) = crate::state::try_app()
+        && !app.history.borrow().settle(HISTORY_LIMIT)
+    {
+        term_base::diag::report("writing the command history", "not done when the app quit");
+    }
 }
 
 /// Set once the app stored its windows to quit, so that tabs closing as their shells end store nothing over them.
@@ -124,6 +129,9 @@ pub(crate) fn left() -> bool {
 
 /// How long quitting waits for the editors' copies to be removed.
 const COPIES_LIMIT: Duration = Duration::from_secs(2);
+
+/// How long quitting waits for the commands that ran last to reach the history's file.
+const HISTORY_LIMIT: Duration = Duration::from_secs(1);
 
 /// Ends every shell and agent before the app goes, so that no process the app started outlives it.
 pub(crate) fn end_all() {

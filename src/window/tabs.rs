@@ -57,6 +57,7 @@ impl Window {
         self.select(tab.id);
         self.start_sessions(&tab);
         self.refresh();
+        self.tabs_changed();
     }
 
     /// Brings tab `id` to the front in its window, with its workspace's tab group in place of the one in front when
@@ -141,6 +142,7 @@ impl Window {
         terminal.panes.split(side, view.id(), root);
         self.start_sessions(&tab);
         self.refresh();
+        self.tabs_changed();
     }
 
     /// Moves the focus `step` panes on in the tab in front.

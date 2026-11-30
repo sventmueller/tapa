@@ -19,8 +19,9 @@ const THROUGHPUT_BYTES: usize = 64 << 20;
 const CURSOR_BYTES: usize = 4 << 20;
 
 /// A row of the table: what it measures and which way is better. The gate wants Tapa ahead of the best of the others
-/// in every row (E26); the goal beyond that is a theoretical foot, which runs only on Linux: foot's ratio to Alacritty
-/// in the r/CLI post's table applied to Alacritty's value of the same run, where the post has one.
+/// in every row (E26), or within `OWN_TOLERANCE` of its own value in another row of the same run where the row says
+/// so; the goal beyond that is a theoretical foot, which runs only on Linux: foot's ratio to Alacritty in the r/CLI
+/// post's table applied to Alacritty's value of the same run, where the post has one.
 struct Row {
     key: &'static str,
     label: &'static str,
@@ -29,7 +30,13 @@ struct Row {
     lower_is_better: bool,
     /// foot's value over Alacritty's in the r/CLI table.
     foot: Option<f64>,
+    /// The row of the same run whose value of Tapa's this row's must stay within `OWN_TOLERANCE` of; the gate then
+    /// leaves the others' best out.
+    own: Option<&'static str>,
 }
+
+/// How far a row gated against another row of Tapa's may fall behind it.
+const OWN_TOLERANCE: f64 = 0.05;
 
 const fn row(key: &'static str, label: &'static str, unit: &'static str, decimals: usize, lower: bool) -> Row {
     Row {
@@ -39,7 +46,13 @@ const fn row(key: &'static str, label: &'static str, unit: &'static str, decimal
         decimals,
         lower_is_better: lower,
         foot: None,
+        own: None,
     }
+}
+
+const fn against(mut row: Row, own: &'static str) -> Row {
+    row.own = Some(own);
+    row
 }
 
 const fn foot(mut row: Row, foot: f64, alacritty: f64) -> Row {
@@ -48,7 +61,7 @@ const fn foot(mut row: Row, foot: f64, alacritty: f64) -> Row {
 }
 
 /// The rows, with foot's and Alacritty's values of the r/CLI table (Linux, another machine) for the ratio.
-const TABLE: [Row; 13] = [
+const TABLE: [Row; 14] = [
     foot(row("start_ms", "Start to first window", "ms", 0, true), 28.0, 82.0),
     foot(
         row(
@@ -78,6 +91,16 @@ const TABLE: [Row; 13] = [
         row("ascii_mbs", "Plain ASCII throughput", "MB/s", 0, false),
         134.0,
         72.0,
+    ),
+    against(
+        row(
+            "ascii_image_mbs",
+            "Plain ASCII throughput after an image",
+            "MB/s",
+            0,
+            false,
+        ),
+        "ascii_mbs",
     ),
     foot(
         row("sgr_mbs", "SGR-heavy throughput, 24-bit colours", "MB/s", 0, false),
@@ -235,7 +258,10 @@ fn metrics(result: &Value, starts: &[Duration]) -> Metrics {
     let after = &result["memory_after_output"];
     metrics.insert("output_footprint_mb".into(), megabytes(&after["footprint"]));
     metrics.insert("output_rss_mb".into(), megabytes(&after["rss"]));
-    for kind in crate::perf_probe::KINDS {
+    for kind in crate::perf_probe::KINDS
+        .into_iter()
+        .chain([crate::perf_probe::AFTER_IMAGE])
+    {
         let run = &result["throughput"][kind];
         let samples = numbers(&run["ms"]);
         if kind == "cursor" {
@@ -323,6 +349,13 @@ fn judge(row: &Row, columns: &[(String, bool, Metrics)]) -> Verdict {
     let better = |a: f64, b: f64| if row.lower_is_better { a < b } else { a > b };
     let show = |value: f64| format!("{value:.prec$} {}", row.unit, prec = row.decimals);
     let tapa = columns.iter().find(|(_, tapa, _)| *tapa).map(|(_, _, m)| median(m));
+    if let Some(own) = row.own {
+        let reference = columns
+            .iter()
+            .find(|(_, tapa, _)| *tapa)
+            .map(|(_, _, m)| summary(m.get(own).map_or(&[][..], Vec::as_slice)).0);
+        return judge_own(row, own, tapa, reference);
+    }
     let best = columns
         .iter()
         .filter(|(_, tapa, _)| !*tapa)
@@ -352,6 +385,31 @@ fn judge(row: &Row, columns: &[(String, bool, Metrics)]) -> Verdict {
         (None, _) => "–".into(),
     };
     Verdict { ahead, lead, foot }
+}
+
+/// Tapa's `value` in `row` against its `reference` in the row `own` of the same run.
+fn judge_own(row: &Row, own: &str, value: Option<f64>, reference: Option<f64>) -> Verdict {
+    let label = TABLE
+        .iter()
+        .find(|other| other.key == own)
+        .map_or(own, |other| other.label);
+    let (ahead, lead) = match value.zip(reference) {
+        Some((value, reference)) => {
+            let ahead = if row.lower_is_better {
+                value <= reference * (1.0 + OWN_TOLERANCE)
+            } else {
+                value >= reference * (1.0 - OWN_TOLERANCE)
+            };
+            let change = format!("{:+.0} % against {label}", (value / reference - 1.0) * 100.0);
+            (ahead, format!("{} {change}", if ahead { "✓" } else { "✗" }))
+        }
+        None => (false, "✗ no Tapa".into()),
+    };
+    Verdict {
+        ahead,
+        lead,
+        foot: "–".into(),
+    }
 }
 
 /// Appends one line, or one jump, of a kind of output.
@@ -459,4 +517,52 @@ fn cjk_line(random: &mut Random, out: &mut Vec<u8>) {
 fn cursor_jump(random: &mut Random, out: &mut Vec<u8>) {
     let _ = write!(out, "\x1b[{};{}H", 1 + random.below(ROWS), 1 + random.below(COLUMNS));
     out.push(random.printable());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Tapa's and Ghostty's plain ASCII and ASCII after an image, in MB/s.
+    fn columns(ascii: f64, after_image: f64) -> Vec<(String, bool, Metrics)> {
+        let metrics = |ascii: f64, image: f64| {
+            Metrics::from([
+                ("ascii_mbs".into(), vec![ascii]),
+                ("ascii_image_mbs".into(), vec![image]),
+            ])
+        };
+        vec![
+            ("Tapa".into(), true, metrics(ascii, after_image)),
+            ("Ghostty".into(), false, metrics(250.0, 400.0)),
+        ]
+    }
+
+    #[test]
+    fn ascii_after_an_image_is_gated_against_plain_ascii_of_the_same_run() {
+        let row = TABLE.iter().find(|row| row.key == "ascii_image_mbs").unwrap();
+        assert_eq!(row.label, "Plain ASCII throughput after an image");
+        let within = judge(row, &columns(260.0, 248.0));
+        assert!(
+            within.ahead,
+            "within 5 % although Ghostty is faster there: {}",
+            within.lead
+        );
+        assert_eq!(within.lead, "✓ -5 % against Plain ASCII throughput");
+        assert_eq!(within.foot, "–");
+        assert!(!judge(row, &columns(260.0, 246.0)).ahead);
+        let (_, failures) = table(&columns(260.0, 246.0), None, true);
+        assert!(failures.contains(&row.label.to_string()), "{failures:?}");
+        assert!(
+            !failures.contains(&"Plain ASCII throughput".to_string()),
+            "plain ASCII keeps its gate against the others"
+        );
+    }
+
+    #[test]
+    fn the_probes_runs_after_an_image_fill_their_row() {
+        let result = serde_json::json!({
+            "throughput": { "ascii_image": { "bytes": 64_000_000, "ms": [250.0, 200.0] } }
+        });
+        assert_eq!(metrics(&result, &[])["ascii_image_mbs"], [256.0, 320.0]);
+    }
 }

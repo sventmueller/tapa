@@ -55,9 +55,18 @@ pub(crate) fn later(job: impl FnOnce() + 'static) {
 /// The app's end of ssh's questions, open as long as the app runs.
 static LISTENER: std::sync::Mutex<Option<term_remote::askpass::Listener>> = std::sync::Mutex::new(None);
 
-/// Starts listening for ssh's questions; once, at the start of the app.
+/// The socket this instance of the app hears ssh's questions at, which ssh's environment names.
+fn askpass_socket() -> PathBuf {
+    term_remote::askpass::socket_path(&term_base::cache_dir())
+}
+
+/// Starts listening for ssh's questions, after removing the sockets of instances that are gone; once, at the start
+/// of the app.
 pub(crate) fn start() {
-    let path = term_base::cache_dir().join("askpass");
+    let path = askpass_socket();
+    if let Some(dir) = path.parent() {
+        term_remote::askpass::remove_stale(dir);
+    }
     match term_remote::askpass::Listener::start(path, |question| {
         term_base::main_soon(move || ask::answer(question));
     }) {
@@ -251,13 +260,14 @@ impl Remote {
             term_remote::registry::set_open(&self.base, false);
         }
         *self.state.borrow_mut() = state;
+        crate::window::follow_agent_buttons();
         refresh_windows();
     }
 }
 
 /// The connection to `target` with its socket in `dir`, its questions asked for `token`.
 fn connection(target: &Target, dir: &Path, token: &str) -> Arc<Connection> {
-    let socket = term_base::cache_dir().join("askpass");
+    let socket = askpass_socket();
     let app = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("tapa"));
     let askpass = term_remote::askpass::environment(&app, &socket, token);
     let options = test_options();

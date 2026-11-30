@@ -26,10 +26,22 @@ struct RestoredShells {
     scheduled: bool,
 }
 
+/// What a tab's window is made of again once it is needed: its workspace, frame and sidebar.
 pub(super) struct RestoredFrame {
     workspace: u64,
     frame: Option<NSRect>,
     look: Look,
+}
+
+impl RestoredFrame {
+    /// What `frame`, a tab's window that goes, is made of again.
+    pub(super) fn of(frame: &TabWindow) -> RestoredFrame {
+        RestoredFrame {
+            workspace: frame.workspace,
+            frame: Some(frame.ns.frame()),
+            look: frame.look(),
+        }
+    }
 }
 
 thread_local! {

@@ -6,7 +6,7 @@ use std::time::Duration;
 
 use term_git::{Policy, StatusOptions};
 
-use super::model::{Loaded, Phase, RowKey, Section, Start, StashRead};
+use super::model::{Loaded, Model, Phase, RowKey, Section, Start};
 use super::panel::{GitPanel, with_panel};
 use super::text::{Problem, problem};
 use super::work;
@@ -28,10 +28,8 @@ impl GitPanel {
         let root = workspace.project_root()?;
         let root = root.canonicalize().unwrap_or(root);
         let panel = GitPanel::new(workspace.mtm(), workspace, root);
-        panel.update_placeholder();
         crate::host::state().panels.insert(panel.id(), panel.clone());
         panel.start_refresh();
-        panel.schedule_ages();
         Some(panel)
     }
 
@@ -48,31 +46,50 @@ impl GitPanel {
             state.repo = None;
         }
         drop(state);
-        self.ui().untrusted.setHidden(self.policy() == Policy::Trusted);
+        if let Some(ui) = self.ui() {
+            ui.untrusted.setHidden(self.policy() == Policy::Trusted);
+        }
         self.start_refresh();
     }
 
-    /// Says the ages of the commits again every `AGE_INTERVAL` while the panel shows, until its workspace closes.
-    fn schedule_ages(&self) {
+    /// Says the ages of the commits again every `AGE_INTERVAL` while the panel shows; the timer stops with the first
+    /// turn that finds it out of view, and its coming into view starts it again.
+    pub(crate) fn schedule_ages(&self) {
         let id = self.id();
         main_after(AGE_INTERVAL, move || {
             with_panel(id, |panel| {
-                panel.refresh_ages();
-                panel.schedule_ages();
+                if panel.refresh_ages() {
+                    panel.schedule_ages();
+                } else {
+                    panel.stop_ages();
+                }
             });
         });
     }
 
-    /// Reloads the commit rows, whose views compute their age when they are made.
-    pub(crate) fn refresh_ages(&self) {
-        let page = &self.ui().page;
+    /// Reloads the commit rows, whose views compute their age when they are made; whether the panel shows.
+    pub(crate) fn refresh_ages(&self) -> bool {
+        let Some(ui) = self.ui() else { return false };
+        let page = &ui.page;
         let showing = page.window().is_some_and(|w| w.isVisible()) && !page.isHiddenOrHasHiddenAncestor();
-        if !showing || self.read().model.commits.is_empty() {
-            return;
+        if !showing {
+            return false;
         }
-        let item = self.item_for(&RowKey::Section(Section::Commits));
-        // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
-        unsafe { self.ui().outline.reloadItem_reloadChildren(Some(&item), true) };
+        if !self.read().model.commits.is_empty() {
+            let item = self.item_for(&RowKey::Section(Section::Commits));
+            // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
+            unsafe { ui.outline.reloadItem_reloadChildren(Some(&item), true) };
+        }
+        true
+    }
+
+    /// Something changed on disk: git is read again where the panel or its branch shows, else once it does.
+    pub(crate) fn changed(&self) {
+        if self.on_view() {
+            self.schedule_refresh();
+        } else {
+            self.mark_unread();
+        }
     }
 
     /// Reads git again once changes on disk have settled.
@@ -117,15 +134,17 @@ impl GitPanel {
         super::diff::refresh_for(self.root());
     }
 
-    /// Puts every view in line with the state.
+    /// Puts every view in line with the state, as far as they are built, and the toolbars and the sidebar's count.
     pub(crate) fn show_phase(&self) {
         let (phase, count) = {
             let state = self.read();
             (state.phase.clone(), state.model.changed_files())
         };
-        self.ui().show_phase(self, &phase);
-        self.ui().untrusted.setHidden(self.policy() == Policy::Trusted);
-        if phase == Phase::Ready {
+        if let Some(ui) = self.ui() {
+            ui.show_phase(self, &phase);
+            ui.untrusted.setHidden(self.policy() == Policy::Trusted);
+        }
+        if phase == Phase::Ready && self.ui().is_some() {
             self.update_header();
             self.reload_outline();
             self.update_busy();
@@ -146,7 +165,9 @@ impl GitPanel {
 
     fn update_problem(&self) {
         let problem = self.read().problem.clone();
-        self.ui().show_problem(problem.as_ref());
+        if let Some(ui) = self.ui() {
+            ui.show_problem(problem.as_ref());
+        }
     }
 
     pub(crate) fn report(&self, error: &term_git::Error) {
@@ -162,7 +183,7 @@ impl GitPanel {
     }
 }
 
-/// Everything the panel shows, with up to `limit` commits, read on the git lane under `policy`.
+/// Everything the panel shows, with up to `limit` commits, read on the git lane under `policy`, and its rows and graph.
 fn load(root: &Path, policy: Policy, limit: usize) -> Loaded {
     let Some(git) = work::git() else { return Loaded::NoGit };
     if git.program().is_none() {
@@ -183,17 +204,14 @@ fn load(root: &Path, policy: Policy, limit: usize) -> Loaded {
         .history(limit, status.branch.upstream.as_deref())
         .unwrap_or_default();
     let operation = repo.operation().unwrap_or(None);
-    let stash = Box::new(StashRead {
-        entries: repo.stashes().unwrap_or_default(),
-        apply: repo.stash_apply().unwrap_or(None),
-    });
+    let model = Box::new(Model::new(&status, log, repo.stashes().unwrap_or_default(), limit));
     Loaded::Ready {
+        stash_apply: repo.stash_apply().unwrap_or(None).map(Box::new),
         repo,
         status: Box::new(status),
         branches,
-        log,
+        model,
         operation,
-        stash,
     }
 }
 

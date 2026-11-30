@@ -12,3 +12,4 @@
 "{} wird gebraucht" = "{}이(가) 필요합니다";
 "Der Download ist fehlgeschlagen: {}" = "다운로드에 실패했습니다: {}";
 "Der Download stimmt nicht mit seiner Prüfsumme überein und wurde verworfen" = "다운로드가 체크섬과 일치하지 않아 폐기되었습니다";
+"{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{}을(를) 읽을 수 없어 그대로 둡니다. 설치된 버전이 사라지지 않게 하기 위해서입니다.";

@@ -17,6 +17,7 @@ mod notify;
 mod open;
 mod palette;
 mod panels;
+mod panics;
 mod preview_tab;
 mod program_status;
 mod quick;
@@ -66,6 +67,7 @@ fn main() {
         bundle_id,
     });
     term_base::diag::install(Box::new(|what, detail| eprintln!("{what}: {detail}")));
+    panics::install();
     term_render::gpu::warm_up();
     migrate::run();
     term_ui::install(&host::AppHost);

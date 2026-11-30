@@ -56,7 +56,7 @@ perf-suite: ## The r/CLI comparison (E26) of the release app, the pinned Ghostty
 	$(if $(APPS),,cargo xtask bundle --release)
 	cargo xtask perf suite --runs $(or $(RUNS),20) $(if $(GATE),--gate) $(if $(BASELINE),--baseline) $(or $(APPS),tapa ghostty alacritty)
 
-release: ## Dry run of the release with dictation: universal app, disk image, update feed and Cask in target/release-dry-run; sends nothing anywhere
+release: ## Dry run of the release with dictation: universal app, disk image, delta updates from the images in dist/, update feed and Cask in target/release-dry-run; sends nothing anywhere
 	cargo xtask release
 
 release-notarized: check ## The current version: Developer ID, notarized by Apple, into dist/; the version unchanged

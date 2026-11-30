@@ -186,11 +186,7 @@ fn output(content: &[acp::ToolCallContent], raw: Option<&Value>) -> Option<ToolO
     match raw? {
         Value::String(s) => Some(ToolOutput::Text(s.clone())),
         Value::Object(map) if map.contains_key("stdout") || map.contains_key("stderr") => Some(ToolOutput::Terminal {
-            stdout: map
-                .get("stdout")
-                .and_then(Value::as_str)
-                .unwrap_or_default()
-                .to_string(),
+            stdout: map.get("stdout").and_then(Value::as_str).unwrap_or_default().into(),
             stderr: map
                 .get("stderr")
                 .and_then(Value::as_str)
@@ -336,11 +332,11 @@ impl Mapper {
             });
             let entry = match kind {
                 Streaming::Message => EntryKind::AgentMessage(AgentMessage {
-                    markdown: String::new(),
+                    markdown: Default::default(),
                     streaming: true,
                 }),
                 Streaming::Thought => EntryKind::Thought(Thought {
-                    text: String::new(),
+                    text: Default::default(),
                     duration: None,
                     streaming: true,
                 }),
@@ -650,7 +646,7 @@ mod tests {
             .entries(&Lane::Main)
             .iter()
             .filter_map(|e| match &e.kind {
-                EntryKind::AgentMessage(m) => Some(m.markdown.clone()),
+                EntryKind::AgentMessage(m) => Some(m.markdown.to_string()),
                 EntryKind::Thought(t) => Some(format!("thought: {}", t.text)),
                 EntryKind::UserMessage(m) => Some(format!("user: {}", m.text)),
                 _ => None,
@@ -818,7 +814,7 @@ mod tests {
         assert_eq!(
             mv.output,
             Some(ToolOutput::Terminal {
-                stdout: String::new(),
+                stdout: Default::default(),
                 stderr: "denied".into(),
                 interrupted: false
             })

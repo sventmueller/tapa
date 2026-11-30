@@ -36,6 +36,24 @@ impl Window {
         if tab.terminal().is_some() {
             own.soften_edge();
         }
+        // Its tab shows its title as it comes forward, which the refresh would write only after.
+        let entry = tab.entry();
+        own.update_tab_title(tab, &entry, &term_base::home());
+        own.show_mark(entry.mark());
+        if tab.as_hosted().is_some_and(crate::hosted::Hosted::is_dirty) {
+            own.ns.setDocumentEdited(true);
+        }
+        // A window built again for a tab that ran on keeps the keyboard where it was.
+        if let Some(view) = tab.focused_view() {
+            own.ns.setInitialFirstResponder(Some(&view));
+        } else if tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File)
+            && let Some(editor) = term_ui_editor::text_view_of_tab(
+                &term_ui::workspace_host::Workspace::new(WorkspaceId::new(workspace)),
+                TabId::new(tab.id),
+            )
+        {
+            own.ns.setInitialFirstResponder(Some(&editor));
+        }
         own.ns.setExcludedFromWindowsMenu(true);
         self.frames.borrow_mut().push(own.clone());
         if let Some(anchor) = anchor.filter(|anchor| anchor.is_shown()) {
@@ -85,6 +103,7 @@ impl Window {
         self.tab_became_key(front.id);
         if let Some(tab) = started {
             self.start_sessions(&tab);
+            self.tabs_changed();
         }
     }
 
@@ -151,14 +170,22 @@ impl Window {
         }
     }
 
-    /// Takes `frame`'s tab group off the screen, keeping its windows for when their workspace shows again.
+    /// Takes `frame`'s tab group off the screen, keeping its windows for when their workspace shows again, unless it
+    /// stays away for long.
     fn take_away(&self, frame: &TabWindow) {
         let group = frame.group();
         let frames = self.frames.borrow().clone();
+        let mut gone = Vec::new();
         for window in group {
             if let Some(own) = frames.iter().find(|own| std::ptr::eq(&*own.ns, &*window)) {
                 own.hide();
+                if !gone.contains(&own.workspace) {
+                    gone.push(own.workspace);
+                }
             }
+        }
+        for workspace in gone {
+            self.went_away(workspace);
         }
     }
 
@@ -176,6 +203,9 @@ impl Window {
         let Some(workspace) = self.workspaces.borrow().get(WorkspaceId::new(target.workspace)) else {
             return;
         };
+        for tab in workspace.tabs() {
+            self.attach_restored_frame(&tab);
+        }
         let look = target.look();
         let mut before: Vec<Rc<TabWindow>> = Vec::new();
         let mut last: Option<Rc<TabWindow>> = None;
@@ -200,6 +230,7 @@ impl Window {
         target.ns.makeKeyAndOrderFront(None);
         self.sync_group_order(&target);
         self.refresh();
+        self.tabs_changed();
     }
 
     /// AppKit may already have notified us synchronously while bringing the window forward.
@@ -224,12 +255,14 @@ impl Window {
         }
         self.workspaces.borrow_mut().select(WorkspaceId::new(workspace.id));
         workspace.select_tab(TabId::new(tab));
+        self.came_back(workspace.id);
         let before = self.last_key.replace(Some(tab)).filter(|before| *before != tab);
         if let (Some(before), Some(own)) = (before.and_then(|id| self.frame_of(id)), self.frame_of(tab))
             && own.groups_with(&before.ns)
         {
             own.apply(before.look());
         }
+        let id = tab;
         let tab = workspace.tabs.borrow().get(TabId::new(tab));
         if let Some(tab) = tab {
             self.start_restored_shells(&tab);
@@ -238,7 +271,17 @@ impl Window {
                 crate::agent::shown(workspace.id);
             }
         }
-        self.refresh();
+        self.show_front(id);
+        term_ui_git::shown(&workspace.handle());
+    }
+
+    /// Does what tab `tab`'s window taking the keyboard does, without AppKit's part, for the self-test.
+    #[cfg(feature = "selftest")]
+    pub(crate) fn take_key(&self, tab: u64) {
+        self.tab_became_key(tab);
+        if let Some(frame) = self.frame_of(tab) {
+            super::toolbar::follow_agents(&frame.ns);
+        }
     }
 
     /// Gives the other windows of tab `tab`'s group its frame and sidebar, as the user resized it.
@@ -313,8 +356,9 @@ impl Window {
     fn record_group_order(&self, frame: &TabWindow, ids: &[TabId]) {
         if ids.len() > 1
             && let Some(workspace) = self.workspaces.borrow().get(WorkspaceId::new(frame.workspace))
+            && workspace.tabs.borrow_mut().arrange(ids)
         {
-            workspace.tabs.borrow_mut().arrange(ids);
+            self.tabs_changed();
         }
     }
 

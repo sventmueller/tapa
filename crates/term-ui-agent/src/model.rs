@@ -226,6 +226,10 @@ impl State {
         self.problem = problem;
     }
 
+    pub(crate) fn problem_mut(&mut self) -> &mut Option<Problem> {
+        &mut self.problem
+    }
+
     pub(crate) fn queue(&self) -> &[UserMessage] {
         &self.queue
     }

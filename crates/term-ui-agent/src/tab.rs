@@ -98,7 +98,8 @@ define_class!(
             }
         }
 
-        /// A tab that leaves its window for good was closed: its session ends with it.
+        /// A tab that leaves its window for good was closed: its session ends with it. One whose window went as its
+        /// workspace stayed off screen is still open and keeps its session.
         #[unsafe(method(viewDidMoveToWindow))]
         fn did_move_to_window(&self) {
             guarded((), || {
@@ -107,7 +108,7 @@ define_class!(
                 }
                 let key = self.ivars().key;
                 main_soon(move || {
-                    if super::get(key).is_some_and(|tab| tab.root.window().is_none()) {
+                    if super::get(key).is_some_and(|tab| tab.root.window().is_none() && !tab.still_open()) {
                         super::remove(key);
                     }
                 });
@@ -134,6 +135,8 @@ pub struct AgentTab {
     pub(super) composer: Composer,
     pub(super) status: StatusLine,
     pub(super) problem_holder: Retained<NSView>,
+    /// The overlay's line that says how far the agent's installation got.
+    pub(super) install_line: RefCell<Option<Weak<objc2_app_kit::NSTextField>>>,
     /// The note above the composer while the workspace is not trusted.
     pub(super) trust_note: Retained<NSStackView>,
     /// A change of trust waits for the running turn to end before the session starts again.
@@ -142,6 +145,8 @@ pub struct AgentTab {
     pub(super) suggestions: Suggestions,
     pub(super) state: RefCell<State>,
     pub(super) ticking: std::cell::Cell<bool>,
+    /// What the window last read of the session.
+    pub(super) in_window: super::refresh::Shown,
     pub(super) parking: super::tab_parking::Parking,
     /// A turn ended while the user looked elsewhere, until the tab comes to the front.
     pub(super) attention: std::cell::Cell<bool>,
@@ -178,6 +183,11 @@ impl Drop for AgentTab {
 }
 
 impl AgentTab {
+    /// Whether the workspace still holds the tab, as it does while the window of a workspace off screen went.
+    fn still_open(&self) -> bool {
+        self.tab_id.get().is_some_and(|tab| self.controller.holds_tab(tab))
+    }
+
     /// A new tab in the workspace's base path running `agent`, not started yet; `state` holds the agent tabs.
     pub(crate) fn open(
         controller: &Workspace,
@@ -262,6 +272,7 @@ impl AgentTab {
             composer,
             status,
             problem_holder,
+            install_line: RefCell::new(None),
             trust_note,
             restart_for_trust: std::cell::Cell::new(false),
             queue_view,
@@ -269,6 +280,7 @@ impl AgentTab {
             agent,
             state,
             ticking: std::cell::Cell::new(false),
+            in_window: super::refresh::Shown::default(),
             parking: super::tab_parking::Parking::default(),
             attention: std::cell::Cell::new(false),
             quiet_epoch: std::cell::Cell::new(0),
@@ -541,13 +553,17 @@ impl AgentTab {
         }
         if refresh.overview {
             self.refresh_work();
-            if let Some(controller) = self.controller() {
-                if refresh.sessions {
-                    super::changed(&controller);
-                } else {
-                    controller.refresh_activity();
-                }
-            }
+            self.activity_changed();
+        }
+    }
+
+    /// Has the window read again what it shows of the session, its tab's title and mark, where that changed.
+    pub(super) fn activity_changed(&self) {
+        let now = (super::format::first_line(&self.title(), 32), self.agent_status());
+        if self.in_window.moved(now)
+            && let Some(controller) = self.controller()
+        {
+            controller.refresh_activity();
         }
     }
 
@@ -610,9 +626,11 @@ impl AgentTab {
         for view in self.problem_holder.subviews().iter() {
             view.removeFromSuperview();
         }
+        self.install_line.take();
         if let Some(problem) = &problem {
             let methods = self.state.borrow().acp_caps().cloned().unwrap_or_default().auth_methods;
-            let view = overlay::problem(self.mtm, &self.target, problem, self.agent.name(), &methods);
+            let (view, progress) = overlay::problem(self.mtm, &self.target, problem, self.agent.name(), &methods);
+            *self.install_line.borrow_mut() = progress.as_deref().map(Weak::from);
             self.problem_holder.addSubview(&view);
             crate::common::util::pin_edges(&view, &self.problem_holder);
         }

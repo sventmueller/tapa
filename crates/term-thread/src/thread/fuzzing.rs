@@ -52,7 +52,12 @@ impl Replay {
                     self.removed.extend(self.lanes.values().flatten().copied());
                     self.lanes.clear();
                 }
-                Change::Header(_) | Change::Usage | Change::Todos | Change::Subagent(_) | Change::Background => {}
+                Change::Header(_)
+                | Change::Usage
+                | Change::Todos
+                | Change::Subagent(_)
+                | Change::Background
+                | Change::BackgroundOutput => {}
             }
         }
         self.check();

@@ -39,6 +39,9 @@ fn copy_any(from: &Path, to: &Path) -> Result<(), String> {
         .map_err(|e| format!("{}: {e}", from.display()))?
         .flatten()
     {
+        if entry.file_name() == crate::bundle::FINDER_STORE {
+            continue;
+        }
         copy_any(&entry.path(), &to.join(entry.file_name()))?;
     }
     Ok(())
@@ -62,10 +65,12 @@ mod tests {
         std::fs::write(splat.join(PAGE), "<html>").unwrap();
         std::fs::write(splat.join("js/render.js"), "").unwrap();
         std::fs::write(splat.join("js/mathjax/tex.js"), "").unwrap();
+        std::fs::write(splat.join("js/mathjax/.DS_Store"), "").unwrap();
         std::fs::write(splat.join("js/mathlive.min.js"), "").unwrap();
         copy(&splat, &resources).unwrap();
         assert!(resources.join(PAGE).exists() && resources.join("js/mathjax/tex.js").exists());
         assert!(!resources.join("js/mathlive.min.js").exists());
+        assert!(!resources.join("js/mathjax/.DS_Store").exists());
         std::fs::remove_dir_all(&base).unwrap();
     }
 }

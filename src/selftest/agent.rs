@@ -9,7 +9,8 @@
 //! `agentworkpress:<title>` clicks its first button so titled,
 //! `agentargs:<name>` the arguments the `claude` stand-in started with, `agentsleep:<name>` parks the agent tab's
 //! process as a hidden idle tab does, `agentrows:<name>` counts the workspace's timeline rows and retained table
-//! rows, and `processes:<name>` prints what the supervisor runs.
+//! rows, `processes:<name>` prints what the supervisor runs, and `agentsearches:<name>` how often the agents' programs
+//! were looked for.
 
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -88,6 +89,7 @@ pub(crate) fn run(step: &str) -> bool {
         "agentargs" => println!("agentargs {argument}: {:?}", stand_in::claude_args()),
         "agentsleep" => sleep(argument),
         "processes" => processes(argument),
+        "agentsearches" => println!("agentsearches {argument}: {}", term_ui_agent::agent_searches()),
         _ => return false,
     }
     true

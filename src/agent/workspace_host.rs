@@ -102,6 +102,10 @@ impl TabsHost for Workspaces {
         Some(TabId::new(tab.id))
     }
 
+    fn holds_tab(&self, workspace: WorkspaceId, tab: TabId) -> bool {
+        find(workspace).is_some_and(|(_, workspace)| workspace.tabs.borrow().get(tab).is_some())
+    }
+
     fn rekey_tab(&self, workspace: WorkspaceId, tab: TabId, key: Option<String>) {
         if let Some((window, _)) = find(workspace) {
             window.rekey_hosted(workspace.get(), tab.get(), key);

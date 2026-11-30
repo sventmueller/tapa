@@ -2,7 +2,9 @@
 //! workspace of the window in front `count` times, 150 ms apart, and prints how long each switch held the main thread
 //! until the window in front had drawn, and how late the main queue's next turn came after it; `selecttab:<index>`
 //! brings the tab at that index of the workspace in front forward as its sidebar row does, which a self-test running
-//! behind another app cannot do through the tab bar.
+//! behind another app cannot do through the tab bar. After the switches it prints what the render thread made meanwhile
+//! (pictures drawn into atlases, atlases, pipelines) and the GPU memory before and after. `keytime:<count>` times only
+//! the app's part of a tab taking the keyboard, `count` times through the front group's tabs.
 
 use std::time::{Duration, Instant};
 
@@ -19,6 +21,9 @@ pub(super) fn run(step: &str, done: impl FnOnce() + Send + 'static) {
         select_tab(index.parse().unwrap_or(0));
         return done();
     }
+    if let Some(count) = step.strip_prefix("keytime:") {
+        return key(count.parse().unwrap_or(8), 0, Vec::new(), done);
+    }
     let Some(spec) = step.strip_prefix("switchtime:") else {
         return done();
     };
@@ -32,7 +37,11 @@ pub(super) fn run(step: &str, done: impl FnOnce() + Send + 'static) {
             return done();
         }
     };
-    switch(action, what.to_string(), count, Vec::new(), done);
+    let before = term_render::thread::counters();
+    switch(action, what.to_string(), count, Vec::new(), move || {
+        report_renderer(before);
+        done();
+    });
 }
 
 /// One switch, then the next after `APART`; prints the samples, each the held and the late milliseconds, at the end.
@@ -51,6 +60,26 @@ fn switch(action: Action, what: String, left: u32, mut samples: Vec<(f64, f64)>,
     term_base::main_after(Duration::ZERO, move || {
         samples.push((ms(held), ms(asked.elapsed())));
         term_base::main_after(APART, move || switch(action, what, left - 1, samples, done));
+    });
+}
+
+/// Has the next tab of the front group take the keyboard as its window does, `left` more times, timing only the app's
+/// part, which runs where AppKit cannot make a window key, as for an app behind another.
+fn key(left: u32, at: usize, mut samples: Vec<(f64, f64)>, done: impl FnOnce() + Send + 'static) {
+    let Some(window) = app().front() else { return done() };
+    let tabs = window.front_group_tabs();
+    if left == 0 || tabs.is_empty() {
+        report("key", &samples);
+        return done();
+    }
+    let tab = tabs[(at + 1) % tabs.len()];
+    let start = Instant::now();
+    window.take_key(tab);
+    let held = start.elapsed();
+    let asked = Instant::now();
+    term_base::main_after(Duration::ZERO, move || {
+        samples.push((ms(held), ms(asked.elapsed())));
+        term_base::main_after(APART, move || key(left - 1, at + 1, samples, done));
     });
 }
 
@@ -82,5 +111,19 @@ fn report(what: &str, samples: &[(f64, f64)]) {
             .iter()
             .map(|(held, late)| format!("{held:.1}+{late:.1}"))
             .collect::<Vec<_>>()
+    );
+}
+
+fn report_renderer(before: term_render::thread::Counters) {
+    let now = term_render::thread::counters();
+    let mb = |bytes: usize| bytes as f64 / 1_048_576.0;
+    println!(
+        "switchtime renderer: {} pictures drawn, {} atlases made ({} alive), {} pipelines compiled; GPU {:.1} MB before, {:.1} MB after",
+        now.rasterized - before.rasterized,
+        now.atlases.0 - before.atlases.0,
+        now.atlases.1,
+        now.pipelines - before.pipelines,
+        mb(before.gpu_bytes),
+        mb(now.gpu_bytes),
     );
 }
