@@ -233,6 +233,7 @@ fn key(name: &str) {
         "shift-tab" => (48, '\u{19}', Flags::Shift),
         "return" => (36, '\r', Flags::empty()),
         "escape" => (53, '\u{1b}', Flags::empty()),
+        "ctrl-c" => (8, 'c', Flags::Control),
         "ctrl-f" => (3, 'f', Flags::Control),
         "ctrl-e" => (14, 'e', Flags::Control),
         "ctrl-space" => (49, ' ', Flags::Control),
