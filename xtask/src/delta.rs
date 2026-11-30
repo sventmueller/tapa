@@ -199,7 +199,7 @@ pub(crate) fn create(sh: &mut dyn Shell, image: &Path, sources: &[Source], made:
         return Ok(Vec::new());
     }
     let new = made.work.join("mounts/new");
-    let patches = mounted(sh, image, &new, |sh| {
+    let patches = mounted(sh, image, &new, |sh, new| {
         let app = new.join(format!("{NAME}.app"));
         let mut patches = Vec::new();
         for source in sources {
@@ -226,7 +226,7 @@ pub(crate) fn create(sh: &mut dyn Shell, image: &Path, sources: &[Source], made:
 /// Sparkle applies no delta this tool makes.
 fn patch(sh: &mut dyn Shell, source: &Source, new: &Path, made: &Made) -> Result<Option<PathBuf>, String> {
     let mount = made.work.join("mounts").join(&source.version);
-    mounted(sh, &source.image, &mount, |sh| {
+    mounted(sh, &source.image, &mount, |sh, mount| {
         let old = mount.join(format!("{NAME}.app"));
         let Some(format) = delta_format(sh, &old)? else {
             println!(
@@ -287,14 +287,19 @@ fn format_for(sparkle: &str) -> Option<u32> {
     }
 }
 
-/// Runs `work` while `image` is mounted read-only at `mount`, out of the Finder's sight, and unmounts it again however
-/// `work` ends; a mount left there by an interrupted run is unmounted first.
+/// Runs `work` with the folder `image` is mounted at: read-only at `mount`, out of the Finder's sight, and unmounted
+/// again however `work` ends; a mount left there by an interrupted run is unmounted first. An image the owner already
+/// has mounted elsewhere is read where it is and left mounted, since `hdiutil` refuses to attach it a second time.
 fn mounted<T>(
     sh: &mut dyn Shell,
     image: &Path,
     mount: &Path,
-    work: impl FnOnce(&mut dyn Shell) -> Result<T, String>,
+    work: impl FnOnce(&mut dyn Shell, &Path) -> Result<T, String>,
 ) -> Result<T, String> {
+    let info = sh.stdout(Command::new("hdiutil").arg("info"))?;
+    if let Some(elsewhere) = existing_mount(&info, image) {
+        return work(sh, &elsewhere);
+    }
     if mount.exists() {
         let _ = sh.run(
             Command::new("hdiutil")
@@ -318,10 +323,28 @@ fn mounted<T>(
             .arg(image)
             .stdout(Stdio::null()),
     )?;
-    let done = work(sh);
+    let done = work(sh, mount);
     let detached = sh.run(Command::new("hdiutil").arg("detach").arg(mount).stdout(Stdio::null()));
     let done = done?;
     detached.map(|()| done)
+}
+
+/// Where `hdiutil info` says `image` is mounted already, if it is.
+pub(crate) fn existing_mount(info: &str, image: &Path) -> Option<PathBuf> {
+    let wanted = std::fs::canonicalize(image).unwrap_or_else(|_| image.to_path_buf());
+    info.split("================================================")
+        .find(|block| {
+            block.lines().any(|line| {
+                line.strip_prefix("image-path")
+                    .and_then(|rest| rest.trim_start().strip_prefix(':'))
+                    .is_some_and(|path| Path::new(path.trim()) == wanted)
+            })
+        })?
+        .lines()
+        .filter_map(|line| line.rsplit('\t').next())
+        .map(str::trim)
+        .find(|last| last.starts_with('/') && !last.starts_with("/dev/"))
+        .map(PathBuf::from)
 }
 
 #[cfg(test)]

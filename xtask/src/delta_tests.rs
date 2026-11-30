@@ -205,6 +205,7 @@ fn each_delta_is_made_checked_by_applying_it_and_signed_and_every_image_unmounte
         ]
     );
     let (new, old) = (work.join("mounts/new"), work.join("mounts/1.0.10"));
+    sh.commands.retain(|command| command != "hdiutil info");
     let app = |mount: &Path| mount.join(format!("{NAME}.app")).display().to_string();
     let tool = sparkle.join("bin/BinaryDelta").display().to_string();
     let attach = "hdiutil attach -readonly -nobrowse -noverify -noautoopen -mountpoint";
@@ -295,6 +296,7 @@ fn a_failing_delta_stops_the_release_with_both_images_unmounted() {
     };
     let mut sh = Fake::new(stand_in("2.10.1", true));
     assert!(create(&mut sh, &dir.join("Tapa.dmg"), &two_sources(&dir), &made).is_err());
+    sh.commands.retain(|command| command != "hdiutil info");
     let hdiutil: Vec<&str> = sh.of("hdiutil").iter().filter_map(|c| c.split(' ').nth(1)).collect();
     assert_eq!(
         hdiutil,
@@ -302,6 +304,63 @@ fn a_failing_delta_stops_the_release_with_both_images_unmounted() {
         "a mount left by a run before goes first"
     );
     assert!(sh.commands[0].starts_with("hdiutil detach -force "));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// What `hdiutil info` printed with a release image open in a folder of the owner's own.
+const INFO: &str = "framework       : 710\ndriver          : 710\n================================================\nimage-path      : IMAGE\nimage-alias     : IMAGE\nshadow-path     : <none>\nwriteable       : false\nprocess ID      : 77261\n/dev/disk4\tGUID_partition_scheme\t\n/dev/disk4s1\t7C3457EF-0000-11AA-AA11-00306543ECAC\t\n/dev/disk5\tEF57347C-0000-11AA-AA11-00306543ECAC\t\n/dev/disk5s1\t41504653-0000-11AA-AA11-00306543ECAC\tMOUNT\n";
+
+#[test]
+fn an_image_already_mounted_is_found_where_it_is() {
+    let image = Path::new("/nowhere/dist/Tapa-1.0.10.dmg");
+    let info = INFO
+        .replace("IMAGE", "/nowhere/dist/Tapa-1.0.10.dmg")
+        .replace("MOUNT", "/private/tmp/opened");
+    assert_eq!(existing_mount(&info, image), Some(PathBuf::from("/private/tmp/opened")));
+    assert_eq!(existing_mount(&info, Path::new("/nowhere/dist/Tapa-1.0.9.dmg")), None);
+    assert_eq!(existing_mount("framework : 710\n", image), None);
+}
+
+#[test]
+fn an_old_image_the_owner_has_open_is_read_where_it_is_and_left_mounted() {
+    let dir = scratch("delta-opened");
+    let (work, sparkle, opened) = (dir.join("work"), dir.join("sparkle"), dir.join("opened"));
+    let resources = updates::framework(&opened.join(format!("{NAME}.app"))).join("Versions/B/Resources");
+    std::fs::create_dir_all(&resources).unwrap();
+    std::fs::write(resources.join("Info.plist"), "plist").unwrap();
+    let made = Made {
+        version: "1.0.11",
+        sparkle: &sparkle,
+        sign: true,
+        work: &work,
+    };
+    let sources = two_sources(&dir);
+    let info = INFO
+        .replace("IMAGE", &sources[0].image.display().to_string())
+        .replace("MOUNT", &opened.display().to_string());
+    let mut stand_in = stand_in("2.10.1", false);
+    let mut sh = Fake::new(move |cmd: &Command, line: &str| {
+        if line == "hdiutil info" {
+            (0, info.clone())
+        } else {
+            stand_in(cmd, line)
+        }
+    });
+    let deltas = create(&mut sh, &dir.join("Tapa.dmg"), &sources, &made).unwrap();
+    assert_eq!(deltas.len(), 2);
+    let opened_image = sources[0].image.display().to_string();
+    assert!(
+        !sh.commands.iter().any(|command| command.contains(&opened_image)),
+        "the open image is neither attached nor detached: {:?}",
+        sh.commands
+    );
+    let old_app = opened.join(format!("{NAME}.app")).display().to_string();
+    assert!(
+        sh.commands
+            .iter()
+            .any(|command| command.contains(" create ") && command.contains(&old_app)),
+        "the delta is made from the app where the owner has it open"
+    );
     std::fs::remove_dir_all(dir).unwrap();
 }
 
