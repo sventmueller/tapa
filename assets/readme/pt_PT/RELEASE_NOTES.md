@@ -1,3 +1,3 @@
 ## Correções
 
-Control-C, Control-Z e Control-\ voltam a chegar ao programa em execução no terminal, e o controlo de tarefas funciona como antes: na versão 1.0.13, a shell iniciava sem ter o seu terminal como terminal de controlo, pelo que estas teclas não interrompiam nada.
+Clicar numa ligação para um ficheiro na resposta de um agente abre agora o ficheiro no espaço de trabalho, tal como clicar no caminho de um cartão de ferramenta, em vez de o Finder comunicar o erro -50. Funciona com caminhos relativos à pasta da sessão ou à pasta pessoal, caminhos absolutos e endereços de ficheiro, também com um número de linha a seguir; uma pasta é mostrada no Finder, e os endereços web abrem no navegador como até aqui.

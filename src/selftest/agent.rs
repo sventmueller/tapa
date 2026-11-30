@@ -8,7 +8,7 @@
 //! prints its lines, `agentworklines:<name>` prints them again and draws the popover into `<name>.png`,
 //! `agentworkpress:<title>` clicks its first button so titled,
 //! `agentargs:<name>` the arguments the `claude` stand-in started with, `agentsleep:<name>` parks the agent tab's
-//! process as a hidden idle tab does, `agentrows:<name>` counts the workspace's timeline rows and retained table
+//! process as a hidden idle tab does, `agentlink:<text>` clicks the link so shown in the timeline as the mouse does, `agentrows:<name>` counts the workspace's timeline rows and retained table
 //! rows, `processes:<name>` prints what the supervisor runs, and `agentsearches:<name>` how often the agents' programs
 //! were looked for.
 
@@ -88,6 +88,10 @@ pub(crate) fn run(step: &str) -> bool {
         "agentworkpress" => println!("agentworkpress {argument}: {}", term_ui_agent::press_activity(argument)),
         "agentargs" => println!("agentargs {argument}: {:?}", stand_in::claude_args()),
         "agentsleep" => sleep(argument),
+        "agentlink" => {
+            let clicked = front_agent().and_then(|tab| tab.timeline().click_link(argument));
+            println!("agentlink {argument}: {clicked:?}");
+        }
         "processes" => processes(argument),
         "agentsearches" => println!("agentsearches {argument}: {}", term_ui_agent::agent_searches()),
         _ => return false,

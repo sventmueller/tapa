@@ -1,3 +1,3 @@
 ## Korjaukset
 
-Control-C, Control-Z ja Control-\ välittyvät taas päätteessä käynnissä olevalle ohjelmalle, ja työnohjaus toimii kuten ennenkin: versiossa 1.0.13 komentotulkki käynnistyi ilman, että sen pääte oli ohjaava pääte, joten nämä näppäimet eivät keskeyttäneet mitään.
+Agentin vastauksessa olevan tiedostolinkin napsauttaminen avaa nyt tiedoston työtilassa, kuten työkalukortin polun napsauttaminen, sen sijaan että Finder ilmoittaisi virheestä -50. Tämä toimii istunnon kansiosta tai kotikansiosta alkaville suhteellisille poluille, absoluuttisille poluille ja tiedosto-osoitteille, myös kun perässä on rivinumero; kansio näytetään Finderissa, ja verkko-osoitteet avautuvat selaimessa kuten ennenkin.

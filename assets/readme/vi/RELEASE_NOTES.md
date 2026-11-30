@@ -1,3 +1,3 @@
 ## Sửa lỗi
 
-Control-C, Control-Z và Control-\ lại đến được chương trình đang chạy trong terminal, và điều khiển công việc hoạt động như trước: ở phiên bản 1.0.13, shell khởi động mà không lấy terminal của nó làm terminal điều khiển, nên các phím này không ngắt được gì.
+Bấm vào liên kết đến một tệp trong câu trả lời của tác nhân giờ sẽ mở tệp đó trong không gian làm việc, giống như bấm vào đường dẫn của một thẻ công cụ, thay vì Finder báo lỗi -50. Điều này áp dụng cho đường dẫn tương đối từ thư mục của phiên hoặc thư mục nhà, đường dẫn tuyệt đối và địa chỉ tệp, kể cả khi có số dòng phía sau; thư mục được hiển thị trong Finder, còn địa chỉ web vẫn mở trong trình duyệt như trước.

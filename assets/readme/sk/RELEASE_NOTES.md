@@ -1,3 +1,3 @@
 ## Opravy
 
-Control-C, Control-Z a Control-\ sa opäť dostanú k programu spustenému v termináli a riadenie úloh funguje ako predtým: vo verzii 1.0.13 sa shell spúšťal bez toho, aby jeho terminál bol riadiacim terminálom, takže tieto klávesy nič neprerušovali.
+Kliknutie na odkaz na súbor v odpovedi agenta teraz otvorí súbor v pracovnom priestore, rovnako ako kliknutie na cestu na karte nástroja, namiesto toho, aby Finder hlásil chybu -50. Funguje to pre cesty relatívne k priečinku relácie alebo k domovskému priečinku, absolútne cesty a adresy súborov, aj s číslom riadka za nimi; priečinok sa zobrazí vo Finderi a webové adresy sa ako doteraz otvoria v prehliadači.

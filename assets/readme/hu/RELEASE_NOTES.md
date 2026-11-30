@@ -1,3 +1,3 @@
 ## Javítások
 
-A Control-C, a Control-Z és a Control-\ ismét eljut a terminálban futó programhoz, és a munkakezelés ugyanúgy működik, mint korábban: az 1.0.13-as verzióban a shell úgy indult, hogy a terminálja nem volt a vezérlő terminálja, így ezek a billentyűk semmit sem szakítottak meg.
+Ha egy ügynök válaszában egy fájlra mutató hivatkozásra kattint, a fájl most a munkaterületen nyílik meg, ahogy egy eszközkártya útvonalára kattintva is, ahelyett hogy a Finder -50-es hibát jelezne. Ez működik a munkamenet mappájához vagy a saját mappához viszonyított relatív útvonalakkal, abszolút útvonalakkal és fájlcímekkel, akkor is, ha sorszám követi őket; egy mappa a Finderben jelenik meg, a webcímek pedig a korábbiakhoz hasonlóan a böngészőben nyílnak meg.

@@ -1,3 +1,3 @@
 ## Pembetulan
 
-Control-C, Control-Z dan Control-\ sampai semula kepada program yang berjalan dalam terminal, dan kawalan kerja berfungsi seperti dahulu: dalam versi 1.0.13, shell bermula tanpa terminalnya sebagai terminal pengawal, jadi kekunci ini tidak menyampuk apa-apa.
+Mengklik pautan ke fail dalam balasan ejen kini membuka fail itu dalam ruang kerja, seperti mengklik laluan pada kad alat, dan bukannya Finder melaporkan ralat -50. Ini berfungsi untuk laluan relatif kepada folder sesi atau folder rumah, laluan mutlak dan alamat fail, juga dengan nombor baris selepasnya; folder ditunjukkan dalam Finder, dan alamat web dibuka dalam pelayar seperti sebelum ini.

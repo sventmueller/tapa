@@ -4158,6 +4158,7 @@ dependencies = [
  "serde",
  "serde_json",
  "splat-decoder",
+ "splat-editor-state",
  "splat-file-state",
  "splat-i18n",
  "splat-markdown",

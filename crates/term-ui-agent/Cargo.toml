@@ -24,6 +24,7 @@ term-thread.workspace = true
 term-remote.workspace = true
 term-ui.workspace = true
 splat-decoder.workspace = true
+splat-editor-state.workspace = true
 splat-file-state.workspace = true
 splat-i18n.workspace = true
 splat-markdown.workspace = true

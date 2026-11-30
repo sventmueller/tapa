@@ -173,7 +173,7 @@ fn after_answer(cwd: &Path) -> Vec<Value> {
                "parent_tool_use_id": null, "session_id": SESSION, "uuid": uuid(3)}),
         message(
             4,
-            &json!([{"type": "text", "text": "Erledigt: hello.txt sagt jetzt hello there."}]),
+            &json!([{"type": "text", "text": "Erledigt: [hello.txt](hello.txt) sagt jetzt hello there."}]),
         ),
         json!({"type": "result", "subtype": "success", "is_error": false, "duration_ms": 900,
                "duration_api_ms": 800, "num_turns": 1, "result": "ok", "stop_reason": "end_turn",
