@@ -29,7 +29,7 @@ pub(crate) use session::{start_folder, toggle_field};
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use term_ui::workspace_host::{TabId, WorkspaceId};
 
@@ -108,7 +108,7 @@ impl Window {
             window.fit_rows(&tab, &config);
         }
         window.start_sessions(&tab);
-        window.refresh();
+        window.refresh_soon();
         window.tabs_changed();
         window
     }
@@ -458,7 +458,7 @@ impl Window {
         }
         match &change {
             Change::NotificationClose(id) => return crate::notify::close(view, id),
-            Change::NotificationsAlive(id) => return crate::notify::alive(view, id.clone()),
+            Change::NotificationsAlive(id) => return crate::notify::alive(view, id),
             _ => {}
         }
         let selected = self.selected_tab_id() == Some(tab.id);
@@ -498,13 +498,16 @@ impl Window {
             return;
         }
         let id = self.id();
-        term_base::main_soon(move || {
-            if let Some(window) = crate::state::try_app().and_then(|app| app.window(id))
-                && window.refresh_queued.get()
-            {
-                window.refresh();
-            }
-        });
+        term_base::main_soon(move || refresh_queued(id));
+    }
+
+    /// `refresh_soon` once the next frame is drawn, which then shows what came to the front without waiting for it.
+    fn refresh_after_frame(&self) {
+        if self.refresh_queued.replace(true) {
+            return;
+        }
+        let id = self.id();
+        term_base::main_thread::after_frame(move || refresh_queued(id));
     }
 
     /// Shows the workspaces' rows in every sidebar on screen, each tab's title on its window and tab, and the toolbars
@@ -534,12 +537,7 @@ impl Window {
             };
             frame.update_tab_title(&tab, entry, &home);
             frame.show_mark(entry.mark());
-            let branch = entry
-                .branch
-                .as_deref()
-                .or_else(|| (entry.folder == row.base).then_some(row.branch.as_deref()).flatten())
-                .unwrap_or_default();
-            frame.show_heading(&entry.shown_folder(&home), branch);
+            show_heading(&frame, row, entry, &home);
             if term_ui::kit::window_in_front(&frame.ns) || selected == Some(frame.tab) || !frame.filled.get() {
                 show_sidebar(&frame, &rows, &tab);
             }
@@ -552,15 +550,42 @@ impl Window {
         self.workspaces().iter().map(|workspace| workspace.entry()).collect()
     }
 
-    /// What the window of tab `id` needs before it draws as it comes to the front: the rows of its sidebar and the
-    /// panel of its workspace there; titles and the other windows follow with the next refresh.
+    /// What the window of tab `id` needs before it draws as it comes to the front: its heading, the rows of its
+    /// sidebar and the panel of its workspace there; titles and the other windows follow with the refresh after it
+    /// drew.
     fn show_front(&self, id: u64) {
         if let (Some(frame), Some(tab)) = (self.frame_of(id), self.tab(id)) {
-            show_sidebar(&frame, &self.rows(), &tab);
+            let rows = self.rows();
+            let front = rows
+                .iter()
+                .find_map(|row| Some((row, row.tabs.iter().find(|entry| entry.id == id)?)));
+            if let Some((row, entry)) = front {
+                show_heading(&frame, row, entry, &term_base::home());
+            }
+            show_sidebar(&frame, &rows, &tab);
             self.show_panels();
         }
-        self.refresh_soon();
+        self.refresh_after_frame();
     }
+}
+
+/// Refreshes window `id` if its refresh is still to come.
+fn refresh_queued(id: u64) {
+    if let Some(window) = crate::state::try_app().and_then(|app| app.window(id))
+        && window.refresh_queued.get()
+    {
+        window.refresh();
+    }
+}
+
+/// Shows in `frame`'s heading the folder of `entry`, a tab of workspace `row`, and its branch.
+fn show_heading(frame: &TabWindow, row: &term_ui_sidebar::Workspace, entry: &term_ui_sidebar::Entry, home: &Path) {
+    let branch = entry
+        .branch
+        .as_deref()
+        .or_else(|| (entry.folder == row.base).then_some(row.branch.as_deref()).flatten())
+        .unwrap_or_default();
+    frame.show_heading(&entry.shown_folder(home), branch);
 }
 
 /// Brings the sidebar of `frame`, `tab`'s window, in line with `rows`, and the switches of its toolbar.

@@ -31,6 +31,9 @@ use crate::prompt;
 
 mod ending;
 mod extras;
+#[cfg(feature = "fuzzing")]
+#[doc(hidden)]
+pub mod fuzzing;
 
 /// What the stderr tail keeps.
 const STDERR_LIMIT: usize = 64 * 1024;

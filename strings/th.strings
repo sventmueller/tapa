@@ -281,6 +281,7 @@
 "fn-Taste:" = "ปุ่ม fn:";
 "{} wird geladen: {}" = "กำลังดาวน์โหลด {}: {}";
 "{}: im Schlüsselbund" = "{}: อยู่ในพวงกุญแจ";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: กำลังโหลดจากพวงกุญแจ…";
 "Ändern …" = "เปลี่ยน…";
 "{}: in Lowspeak" = "{}: อยู่ใน Lowspeak";
 "Schlüssel übernehmen …" = "ใช้คีย์นี้…";

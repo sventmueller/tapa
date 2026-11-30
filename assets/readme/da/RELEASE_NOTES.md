@@ -1,15 +1,15 @@
-## Mindre opdateringer
+## Kvikkere skrivning
 
-Opdateringer henter nu kun det, der er ændret, i stedet for hele diskbilledet, og selve diskbilledet er omkring en fjerdedel mindre.
+Med kommandofarver slået til vises hvert tegn nu allerede i det næste billede sammen med sine farver og blinker ikke længere kort uden farve. Forslag slår kommandobeskrivelser op omkring 25 gange hurtigere, og nye faner og opdelinger starter deres shell uden at forsinke vinduet.
 
-## Hurtigere
+## Hurtigere start
 
-Skrivning ved prompten venter ikke længere på disken: fuldførelser, kommandohistorikken og kommandofarver forberedes i baggrunden. Taster når frem til et program, selv mens det oversvømmer terminalen med output, og rent tekstoutput er igen lige så hurtigt som før 1.0.10. Skift mellem faner kræver mindre arbejde, og agentfaner genopbygger ikke længere en samtale ved hvert ord i et langt svar eller hver linje i en kørende kommando.
+Tapa starter hurtigere: shadere indlæses fra en cache, og opdateringsfunktionen og menuerne sættes op, efter at det første vindue er vist.
 
-## Mindre hukommelse
+## Større pålidelighed
 
-Alle terminaler deler én glyfcache på en fjerdedel af den tidligere størrelse. Skjulte og tildækkede vinduer giver deres grafikhukommelse tilbage, Git-panelet bygges først, når det åbnes, og vinduerne i et arbejdsområde, der ikke har været vist i 15 minutter, frigives. Agentsamtaler beholder færre færdige visninger.
+Særlige filer i et projekt, f.eks. en pipe i `.git` eller en manipuleret `.editorconfig`, kan ikke længere få Tapa til at fryse eller gå ned, og Git-panelet viser en mappe, der ikke er versionsstyret, som én række. "Åbn hurtigt" gennemsøger ikke længere hele hjemmemappen, SSH-forbindelser forsinker ikke længere vinduet, og forbindelser, der er blevet hængende efter et nedbrud, afsluttes ved næste start. Forespørgsler fra nøgleringen får ikke længere start, afslutning, lagring, diktering eller SSH-adgangskoder til at fryse, og agenter bliver ved med at køre, når de modtager forkert formateret output. Notifikationer og overførselsdialoger fra programmer og websider er begrænset.
 
-## Mere pålidelig
+## Privatliv og Codex
 
-Programmer kan ikke længere få Tapa til at fryse eller gå ned med billeder, registrerede glyffer eller 3D-modeller: filer og billeder indlæses i baggrunden med en tidsgrænse, og animationer, glyffer og modeller holder sig inden for hukommelsesgrænser. Arbejdsområder gemmes 30 sekunder efter en ændring, ikke først når Tapa afsluttes, og en gemt tilstand, der ikke kan læses, lægges til side i stedet for at blive overskrevet. Beskadigede indstillingsfiler for agenter nulstilles ikke længere, og en anden Tapa-instans overtager ikke længere den førstes SSH-adgangskodeforespørgsler. Når en del af Tapa fejler i baggrunden, afsluttes den berørte fane pænt, og fejlen skrives i loggen.
+Kommandohistorikken maskerer hemmeligheder som tokens og adgangskoder, også i kommandoer, der er gemt tidligere, og loggen over stoppede agenter gemmer ikke længere prompts. Codex-faner fortæller nu, når ChatGPT-appen allerede bruger Remote Control på denne Mac, og hvordan du frigør den.

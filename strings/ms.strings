@@ -281,6 +281,7 @@
 "fn-Taste:" = "Kekunci fn:";
 "{} wird geladen: {}" = "Memuat turun {}: {}";
 "{}: im Schlüsselbund" = "{}: dalam Rantai Kunci";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: memuatkan daripada Rantai Kunci…";
 "Ändern …" = "Tukar…";
 "{}: in Lowspeak" = "{}: dalam Lowspeak";
 "Schlüssel übernehmen …" = "Guna Kunci…";

@@ -1,15 +1,15 @@
-## Smaller updates
+## Snappier typing
 
-Updates now download only what changed instead of the whole disk image, and the disk image itself is about a quarter smaller.
+With command colors on, each character now appears in the very next frame together with its colors, without the brief uncolored flash. Suggestions look up command descriptions about 25 times faster, and new tabs and splits start their shell without holding up the window.
 
-## Faster
+## Faster start
 
-Typing at the prompt no longer waits for the disk: completions, the command history and command colors are prepared in the background. Keys reach a program even while it floods the terminal with output, and plain text output is as fast again as before 1.0.10. Switching tabs does less work, and agent tabs no longer rebuild a conversation on every word of a long answer or every line of a running command.
-
-## Less memory
-
-All terminals share one glyph cache at a quarter of its former size. Hidden and covered windows give their graphics memory back, the Git panel is built only when it is opened, and the windows of a workspace that has not been shown for 15 minutes are released. Agent conversations keep fewer finished views.
+Tapa starts faster: shaders load from a cache, and the updater and menus are set up after the first window appears.
 
 ## More reliable
 
-Programs can no longer freeze or crash Tapa with images, registered glyphs or 3D models: files and pictures load in the background with a time limit, and animations, glyphs and models stay within memory limits. Workspaces are saved 30 seconds after a change, not only when Tapa quits, and a saved state that cannot be read is set aside instead of being overwritten. Damaged settings files of agents are no longer reset, and a second Tapa instance no longer takes over the first one's SSH password prompts. When a part of Tapa fails in the background, the affected tab ends cleanly and the error is written to the log.
+Special files in a project, such as a pipe in `.git` or a crafted `.editorconfig`, can no longer freeze or crash Tapa, and the Git panel shows an untracked folder as one row. “Open Quickly” no longer scans the whole home folder, SSH connections no longer hold up the window, and connections left over after a crash end at the next start. Keychain prompts no longer freeze starting, quitting, saving, dictation or SSH passwords, and agents keep running when they receive malformed output. Notifications and download dialogs from programs and web pages are limited.
+
+## Privacy and Codex
+
+The command history masks secrets such as tokens and passwords, also in commands saved earlier, and the agent stop log no longer records prompts. Codex tabs now say when the ChatGPT app already uses Remote Control on this Mac and how to free it.

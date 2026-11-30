@@ -3797,6 +3797,7 @@ dependencies = [
  "term-project",
  "term-remote",
  "term-render",
+ "term-restore",
  "term-seal",
  "term-session",
  "term-suggest",
@@ -3901,6 +3902,7 @@ name = "term-codex"
 version = "1.0.12"
 dependencies = [
  "base64 0.23.1",
+ "rusqlite",
  "serde",
  "serde_json",
  "term-base",
@@ -4054,6 +4056,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "term-restore"
+version = "1.0.12"
+dependencies = [
+ "serde",
+ "serde_json",
+ "term-base",
+ "term-panes",
+ "term-remote",
+ "term-seal",
+ "term-workspace-hack",
+]
+
+[[package]]
 name = "term-seal"
 version = "1.0.12"
 dependencies = [
@@ -4082,6 +4097,7 @@ name = "term-suggest"
 version = "1.0.12"
 dependencies = [
  "libc",
+ "memchr",
  "rusqlite",
  "serde",
  "serde_json",

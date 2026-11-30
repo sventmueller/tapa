@@ -1,12 +1,26 @@
 //! Transport and event routing for sessions attached to the shared Codex daemon.
 
 use std::io::BufRead;
+use std::sync::Arc;
+use std::sync::atomic::Ordering;
+use std::time::Duration;
 
 use serde_json::{Value, json};
 
 use super::{After, Event, Reply, Session, SessionError, Shared};
 use crate::protocol::{method, text};
+use crate::remote::Failure;
 use crate::{RemoteControl, wire::Message, ws};
+
+/// The pauses before each read of the daemon's log once it reports `errored`: it writes the failure only after the
+/// status, and keeps trying while it stays `errored`.
+const FAILURE_READS: [Duration; 5] = [
+    Duration::ZERO,
+    Duration::from_millis(500),
+    Duration::from_secs(2),
+    Duration::from_secs(5),
+    Duration::from_secs(15),
+];
 
 impl Shared {
     pub(super) fn read_websocket(
@@ -41,10 +55,9 @@ impl Shared {
     }
 
     /// Keeps a tab's transcript and approvals confined to its own thread and descendants.
-    pub(super) fn shared_notification(&self, method: &str, params: &Value) -> bool {
+    pub(super) fn shared_notification(self: &Arc<Self>, method: &str, params: &Value) -> bool {
         if method == "remoteControl/status/changed" {
-            self.state().remote = RemoteControl::read(params);
-            self.emit(Event::RemoteControl);
+            self.remote_status(RemoteControl::read(params));
             return false;
         }
         if method == "thread/started" {
@@ -56,6 +69,67 @@ impl Shared {
             return self.owns_thread(id);
         }
         text(params, "threadId").is_none_or(|thread| self.owns_thread(thread))
+    }
+
+    /// Takes the daemon's Remote Control status, keeping the reason of a failure it reports again.
+    fn remote_status(self: &Arc<Self>, status: RemoteControl) {
+        let failed = matches!(status, RemoteControl::Failed(_));
+        let learn = {
+            let mut state = self.state();
+            let again = failed && matches!(state.remote, RemoteControl::Failed(_));
+            if !again {
+                state.remote = status;
+            }
+            failed && !again
+        };
+        self.emit(Event::RemoteControl);
+        if learn {
+            self.learn_failure();
+        }
+    }
+
+    /// Reads on a thread of its own why the daemon has no connection to OpenAI, while it reports none.
+    fn learn_failure(self: &Arc<Self>) {
+        let Some(home) = crate::remote::codex_home(&self.launch.env) else {
+            return;
+        };
+        let weak = Arc::downgrade(self);
+        let spawned = std::thread::Builder::new()
+            .name("codex-remote-failure".into())
+            .spawn(move || {
+                for pause in FAILURE_READS {
+                    std::thread::sleep(pause);
+                    let Some(shared) = weak.upgrade() else { return };
+                    if shared.ended.load(Ordering::SeqCst) || !shared.remote_failed() {
+                        return;
+                    }
+                    if let Some(failure) = crate::remote::failure(&home) {
+                        shared.remote_failure(failure);
+                    }
+                }
+            });
+        if let Err(error) = spawned {
+            term_base::diag::report("reading why Codex's Remote Control failed", error);
+        }
+    }
+
+    fn remote_failed(&self) -> bool {
+        matches!(self.state().remote, RemoteControl::Failed(_))
+    }
+
+    /// Names `failure` as the reason while the daemon still reports `errored`.
+    fn remote_failure(&self, failure: Failure) {
+        let changed = {
+            let mut state = self.state();
+            let changed = matches!(state.remote, RemoteControl::Failed(known) if known != failure);
+            if changed {
+                state.remote = RemoteControl::Failed(failure);
+            }
+            changed
+        };
+        if changed {
+            self.emit(Event::RemoteControl);
+        }
     }
 }
 

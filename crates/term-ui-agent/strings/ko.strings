@@ -534,3 +534,6 @@
 "Handy koppeln …" = "휴대폰 페어링…";
 "Handy koppeln" = "휴대폰 페어링";
 "Koppeln fehlgeschlagen" = "페어링하지 못했습니다";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT 앱 또는 다른 Codex 클라이언트가 이 Mac에서 이미 Remote Control을 사용 중입니다";
+"Remote Control ist auf diesem Mac schon belegt" = "이 Mac에서 Remote Control이 이미 사용 중입니다";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT 앱 또는 다른 Codex 클라이언트가 이 Mac에서 Remote Control을 사용 중이며, OpenAI는 Mac당 하나의 연결만 허용합니다. ChatGPT 앱을 종료하거나 그 앱에서 Remote Control을 끄세요. 그러면 Codex가 자동으로 연결됩니다.";

@@ -84,6 +84,9 @@ fn sidebar_shown(window: &crate::window::Window) -> bool {
 
 /// Whether the item of `action` can run now, and its title and tick as things are; the app delegate's validation.
 pub(crate) fn validate(item: &NSMenuItem) -> bool {
+    if item.action() == Some(sel!(termCheckForUpdates:)) {
+        return crate::updates::can_check();
+    }
     if item.action() != Some(sel!(termAction:)) {
         return true;
     }
@@ -208,7 +211,10 @@ fn items(mtm: MainThreadMarker, bindings: &[Binding], entries: Vec<Entry>) -> Ve
                 out.push(item(mtm, &title, Some(selector), &chord_for(bindings, action)));
             }
             Entry::Item(make) => out.push(make(mtm, &editor_shortcut)),
-            Entry::Updates => out.extend(crate::updates::menu_item(mtm)),
+            Entry::Updates => out.extend(DELEGATE.with(|cell| {
+                let delegate = cell.borrow();
+                crate::updates::menu_item(mtm, delegate.as_deref()?)
+            })),
             Entry::Services => {
                 let (services, menu) = submenu(mtm, t("Dienste"), Vec::new());
                 NSApplication::sharedApplication(mtm).setServicesMenu(Some(&menu));

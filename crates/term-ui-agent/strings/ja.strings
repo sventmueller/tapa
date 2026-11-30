@@ -534,3 +534,6 @@
 "Handy koppeln …" = "電話をペアリング…";
 "Handy koppeln" = "電話をペアリング";
 "Koppeln fehlgeschlagen" = "ペアリングできませんでした";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPTアプリまたは別のCodexクライアントがこのMacでRemote Controlをすでに使用しています";
+"Remote Control ist auf diesem Mac schon belegt" = "このMacのRemote Controlはすでに使用中です";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPTアプリまたは別のCodexクライアントがこのMacでRemote Controlを使用しており、OpenAIはMac 1台につき1つの接続しか許可しません。ChatGPTアプリを終了するか、そちらでRemote Controlをオフにしてください。その後、Codexは自動的に接続します。";

@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Le dossier de l’espace de travail, dans lequel démarrent ses onglets.";
 "Der Ordner ist kein Git-Repository." = "Le dossier n’est pas un dépôt Git.";
 "Der Ordner ist nicht leer." = "Le dossier n’est pas vide.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Le dossier n’est pas suivi ; Git ne peut restaurer ni le dossier ni son contenu.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Le dossier n’est pas approuvé : les images du web ne sont pas chargées.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Le plan n’est pas exécuté et l’agent s’arrête";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Le processus qui affichait la page s’est arrêté inopinément.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "L’enregistrement a atteint sa durée maximale.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Impossible d’enregistrer la sortie : {}";
 "Die Beschreibung ist leer." = "La description est vide.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "l’app ChatGPT ou un autre client Codex utilise déjà Remote Control sur ce Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "L’app ChatGPT ou un autre client Codex utilise Remote Control sur ce Mac, et OpenAI n’autorise qu’une connexion par Mac. Quittez l’app ChatGPT ou désactivez-y Remote Control ; Codex se connecte ensuite de lui-même.";
 "Die Commit-Nachricht fehlt." = "Le message de commit est manquant.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Le fichier contient des données binaires et n’est jamais enregistré.";
 "Die Datei gibt es noch nicht." = "Le fichier n’existe pas encore.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Les fichiers non suivis sont placés dans la corbeille.";
 "Nicht vorgemerkte Änderungen" = "Modifications non indexées";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Les modifications non indexées seront perdues ; les fichiers non suivis seront placés dans la corbeille.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Les modifications non indexées seront perdues ; les fichiers et dossiers non suivis seront placés dans la corbeille.";
 "Nicht vorhanden" = "Non installé";
 "Nichts vorgemerkt." = "Rien n’est indexé.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Rien n’est indexé. Indexez d’abord des modifications (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Désactiver Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control est activé : les sessions Codex de ce Mac s’exécutent aussi dans Codex sur votre téléphone";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control est activé : cette session s’exécute aussi sur votre téléphone et sur claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control est déjà utilisé sur ce Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control est interrompu : {}";
 "Remote Control verbindet …" = "Connexion de Remote Control…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control reprend la session dès que l’agent a terminé";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{} : dans le trousseau";
 "{}: in Lowspeak" = "{} : dans Lowspeak";
 "{}: kein Schlüssel" = "{} : aucune clé";
+"{}: wird aus dem Schlüsselbund geladen …" = "{} : chargement depuis le trousseau…";
 "{}: zurückgesetzt {}" = "{} : réinitialisation {}";
 "{}: {}" = "{} : {}";
 "{}: {} Tokens, {}" = "{} : {} jetons, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Modifier…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Modifie les fichiers du projet et demande avant d’écrire ailleurs ou d’accéder au réseau.";
 "Änderungen" = "Modifications";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Abandonner les modifications de {} fichiers et dossiers ?";
 "Änderungen an {} Dateien verwerfen?" = "Abandonner les modifications de {} fichiers ?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Les modifications de {} seraient écrasées. Commitez-les ou abandonnez-les d’abord.";
 "Änderungen an „{}“ sichern?" = "Enregistrer les modifications apportées à « {} » ?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "« {} » : {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "« {} » : {} conflits de fusion";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… raccourci ; Copier et Enregistrer prennent tout.";
+"… und {} weitere Dateien" = "… fichiers restants : {}";
 "… und {} weitere Zeilen" = "… lignes restantes : {}";
 "… {} weitere Zeilen" = "… {} lignes de plus";
 "⋯ {} Zeilen ausgeblendet" = "⋯ lignes masquées : {}";

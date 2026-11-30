@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commiter et pusher";
 "Committen und synchronisieren" = "Commiter et synchroniser";
 "Das Repository wird gelesen …" = "Lecture du dépôt…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Le dossier n’est pas suivi ; Git ne peut restaurer ni le dossier ni son contenu.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Le stash est conservé, car son application a provoqué des conflits.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Le stash ne voit que ce qui se trouve sur le disque. Enregistrez d’abord pour que vos modifications y soient incluses.";
 "Details …" = "Détails…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Tous les documents n’ont pas pu être enregistrés ; le stash est en attente.";
 "Nicht vorgemerkte Änderungen" = "Modifications non indexées";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Les modifications non indexées seront perdues ; les fichiers non suivis seront placés dans la corbeille.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Les modifications non indexées seront perdues ; les fichiers et dossiers non suivis seront placés dans la corbeille.";
 "Nichts vorgemerkt." = "Rien n’est indexé.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Rien n’est indexé. Indexez d’abord des modifications (+).";
 "Nur Vorgemerktes stashen" = "Créer un stash des seules modifications indexées";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} entrées";
 "{}: {}" = "{} : {}";
 "{}: {}, {}" = "{} : {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Abandonner les modifications de {} fichiers et dossiers ?";
 "Änderungen an {} Dateien verwerfen?" = "Abandonner les modifications de {} fichiers ?";
 "Änderungen an „{}“ verwerfen?" = "Abandonner les modifications de « {} » ?";
 "Änderungen stashen" = "Placer les modifications dans un stash";
 "„{}“ hat ungesicherte Änderungen." = "« {} » contient des modifications non enregistrées.";
 "„{}“ in den Papierkorb legen?" = "Placer « {} » dans la corbeille ?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Impossible de placer « {} » dans la corbeille : {}";
+"… und {} weitere Dateien" = "… fichiers restants : {}";

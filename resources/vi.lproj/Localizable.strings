@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Thư mục của không gian làm việc, nơi các tab của nó bắt đầu.";
 "Der Ordner ist kein Git-Repository." = "Thư mục không phải là kho lưu trữ Git.";
 "Der Ordner ist nicht leer." = "Thư mục không trống.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Thư mục chưa được theo dõi; Git không thể khôi phục thư mục này cũng như nội dung bên trong.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Thư mục chưa được tin cậy: hình ảnh từ web sẽ không được tải.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Kế hoạch không được thực hiện và tác nhân dừng lại";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Tiến trình hiển thị trang đã gặp sự cố.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Bản ghi âm đã đạt thời lượng tối đa.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Không thể lưu đầu ra: {}";
 "Die Beschreibung ist leer." = "Mô tả đang trống.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ứng dụng ChatGPT hoặc một máy khách Codex khác đã dùng Remote Control trên máy Mac này";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Ứng dụng ChatGPT hoặc một máy khách Codex khác đang dùng Remote Control trên máy Mac này, và OpenAI chỉ cho phép một kết nối cho mỗi máy Mac. Hãy thoát ứng dụng ChatGPT hoặc tắt Remote Control trong đó; sau đó Codex sẽ tự kết nối.";
 "Die Commit-Nachricht fehlt." = "Thiếu thông điệp commit.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Tệp chứa dữ liệu nhị phân và không bao giờ được lưu.";
 "Die Datei gibt es noch nicht." = "Tệp chưa tồn tại.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Các tệp chưa theo dõi sẽ được chuyển vào Thùng rác.";
 "Nicht vorgemerkte Änderungen" = "Thay đổi chưa stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Các thay đổi chưa stage sẽ bị mất, các tệp chưa theo dõi sẽ được chuyển vào Thùng rác.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Các thay đổi chưa stage sẽ bị mất, các tệp và thư mục chưa theo dõi sẽ được chuyển vào Thùng rác.";
 "Nicht vorhanden" = "Chưa cài đặt";
 "Nichts vorgemerkt." = "Chưa stage gì.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Chưa stage gì. Hãy stage thay đổi trước (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Tắt Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control đang bật: các phiên Codex của máy Mac này cũng chạy trong Codex trên điện thoại";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control đang bật: phiên này cũng chạy trên điện thoại và trên claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control đã được dùng trên máy Mac này";
 "Remote Control ist unterbrochen: {}" = "Remote Control bị gián đoạn: {}";
 "Remote Control verbindet …" = "Remote Control đang kết nối…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control sẽ tiếp quản phiên khi tác nhân xong";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: trong Chuỗi khóa";
 "{}: in Lowspeak" = "{}: trong Lowspeak";
 "{}: kein Schlüssel" = "{}: không có khóa";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: đang tải từ Chuỗi khóa…";
 "{}: zurückgesetzt {}" = "{}: đặt lại vào {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} token, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Thay đổi…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Thay đổi tệp trong dự án và hỏi trước khi ghi ra ngoài hoặc truy cập mạng.";
 "Änderungen" = "Thay đổi";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Loại bỏ thay đổi trong {} tệp và thư mục?";
 "Änderungen an {} Dateien verwerfen?" = "Loại bỏ thay đổi trong {} tệp?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Các thay đổi trong {} sẽ bị ghi đè. Hãy commit hoặc loại bỏ chúng trước.";
 "Änderungen an „{}“ sichern?" = "Lưu các thay đổi trong “{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: {} xung đột khi hợp nhất";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… đã rút gọn; Sao chép và Lưu sẽ lấy toàn bộ.";
+"… und {} weitere Dateien" = "… và {} tệp nữa";
 "… und {} weitere Zeilen" = "… và {} dòng nữa";
 "… {} weitere Zeilen" = "… {} dòng nữa";
 "⋯ {} Zeilen ausgeblendet" = "⋯ {} dòng bị ẩn";

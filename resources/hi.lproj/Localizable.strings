@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "वर्कस्पेस का फ़ोल्डर, जिसमें उसके टैब शुरू होते हैं।";
 "Der Ordner ist kein Git-Repository." = "यह फ़ोल्डर Git रिपॉज़िटरी नहीं है।";
 "Der Ordner ist nicht leer." = "फ़ोल्डर खाली नहीं है।";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "यह फ़ोल्डर अनट्रैक्ड है; Git इसे या इसकी सामग्री को पुनर्स्थापित नहीं कर सकता।";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "फ़ोल्डर भरोसेमंद नहीं है : वेब से चित्र लोड नहीं किए जाते।";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "योजना लागू नहीं होगी और एजेंट रुक जाएगा";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "पेज दिखाने वाली प्रक्रिया क्रैश हो गई।";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "रिकॉर्डिंग अपनी अधिकतम अवधि तक पहुँच गई।";
 "Die Ausgabe ließ sich nicht sichern: {}" = "आउटपुट सहेजा नहीं जा सका: {}";
 "Die Beschreibung ist leer." = "विवरण खाली है।";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT ऐप या कोई दूसरा Codex क्लाइंट इस Mac पर पहले से Remote Control इस्तेमाल कर रहा है";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT ऐप या कोई दूसरा Codex क्लाइंट इस Mac पर Remote Control इस्तेमाल कर रहा है, और OpenAI हर Mac के लिए सिर्फ़ एक कनेक्शन की अनुमति देता है। ChatGPT ऐप बंद करें या उसमें Remote Control बंद करें; इसके बाद Codex अपने आप कनेक्ट हो जाएगा।";
 "Die Commit-Nachricht fehlt." = "कमिट संदेश खाली है।";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "फ़ाइल में बाइनरी डेटा है और उसे कभी सहेजा नहीं जाता।";
 "Die Datei gibt es noch nicht." = "फ़ाइल अभी मौजूद नहीं है।";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "अनट्रैक्ड फ़ाइलें ट्रैश में चली जाएँगी।";
 "Nicht vorgemerkte Änderungen" = "स्टेज न किए गए बदलाव";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "स्टेज न किए गए बदलाव खो जाएँगे, अनट्रैक्ड फ़ाइलें ट्रैश में चली जाएँगी।";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "स्टेज न किए गए बदलाव खो जाएँगे, अनट्रैक्ड फ़ाइलें और फ़ोल्डर ट्रैश में चले जाएँगे।";
 "Nicht vorhanden" = "इंस्टॉल नहीं है";
 "Nichts vorgemerkt." = "कुछ भी स्टेज नहीं किया गया।";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "कुछ भी स्टेज नहीं किया गया। पहले बदलाव स्टेज करें (+)।";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Remote Control बंद करें";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control चालू है: इस Mac के Codex सेशन आपके फ़ोन पर Codex में भी चलते हैं";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control चालू है: यह सेशन आपके फ़ोन और claude.ai पर भी चलता है";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control इस Mac पर पहले से इस्तेमाल में है";
 "Remote Control ist unterbrochen: {}" = "Remote Control बाधित हुआ: {}";
 "Remote Control verbindet …" = "Remote Control कनेक्ट हो रहा है…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "एजेंट का काम पूरा होते ही Remote Control सेशन संभाल लेगा";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{} : कीचेन में";
 "{}: in Lowspeak" = "{} : Lowspeak में";
 "{}: kein Schlüssel" = "{} : कोई कुंजी नहीं";
+"{}: wird aus dem Schlüsselbund geladen …" = "{} : कीचेन से लोड हो रहा है…";
 "{}: zurückgesetzt {}" = "{} : रीसेट {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{} : {} टोकन, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "बदलें…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "प्रोजेक्ट की फ़ाइलें बदलता है और उसके बाहर लिखने या नेटवर्क एक्सेस से पहले पूछता है।";
 "Änderungen" = "बदलाव";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "{} फ़ाइलों और फ़ोल्डरों के बदलाव त्यागें?";
 "Änderungen an {} Dateien verwerfen?" = "{} फ़ाइलों के बदलाव त्यागें?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "{} के बदलाव ओवरराइट हो जाएँगे। पहले उन्हें कमिट करें या त्यागें।";
 "Änderungen an „{}“ sichern?" = "“{}” में किए गए बदलाव सहेजें?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}” : मर्ज करने से {} कॉन्फ़्लिक्ट";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… छोटा किया गया; कॉपी और सहेजें पूरा हिस्सा लेते हैं।";
+"… und {} weitere Dateien" = "… और फ़ाइलें: {}";
 "… und {} weitere Zeilen" = "… और पंक्तियाँ: {}";
 "… {} weitere Zeilen" = "… {} और पंक्तियाँ";
 "⋯ {} Zeilen ausgeblendet" = "⋯ छिपी पंक्तियाँ: {}";

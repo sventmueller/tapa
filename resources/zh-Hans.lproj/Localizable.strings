@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "工作区的文件夹，其标签页从这里开始。";
 "Der Ordner ist kein Git-Repository." = "此文件夹不是 Git 仓库。";
 "Der Ordner ist nicht leer." = "文件夹不为空。";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "此文件夹未被跟踪；Git 无法恢复它及其中的内容。";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "此文件夹未受信任：不会载入网络上的图像。";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "计划不会执行，智能体将停止";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "显示该页面的进程已崩溃。";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "录音已达到最长时长。";
 "Die Ausgabe ließ sich nicht sichern: {}" = "无法保存输出：{}";
 "Die Beschreibung ist leer." = "描述为空。";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT App 或另一个 Codex 客户端已在此 Mac 上使用 Remote Control";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT App 或另一个 Codex 客户端正在此 Mac 上使用 Remote Control，而 OpenAI 每台 Mac 只允许一个连接。请退出 ChatGPT App 或在其中关闭 Remote Control；之后 Codex 会自动连接。";
 "Die Commit-Nachricht fehlt." = "缺少提交信息。";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "该文件包含二进制数据，永远不会被保存。";
 "Die Datei gibt es noch nicht." = "文件尚不存在。";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "未跟踪的文件将移到废纸篓。";
 "Nicht vorgemerkte Änderungen" = "未暂存的更改";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "未暂存的更改将会丢失，未跟踪的文件将移到废纸篓。";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "未暂存的更改将会丢失，未跟踪的文件和文件夹将移到废纸篓。";
 "Nicht vorhanden" = "未安装";
 "Nichts vorgemerkt." = "没有暂存任何内容。";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "没有暂存任何内容。请先暂存更改（+）。";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "关闭 Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control 已打开：此 Mac 的 Codex 会话也在手机上的 Codex 中运行";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control 已打开：此会话也在手机和 claude.ai 上运行";
+"Remote Control ist auf diesem Mac schon belegt" = "此 Mac 上的 Remote Control 已被占用";
 "Remote Control ist unterbrochen: {}" = "Remote Control 已中断：{}";
 "Remote Control verbindet …" = "Remote Control 正在连接…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "智能体完成后，Remote Control 将接管此会话";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}：在钥匙串中";
 "{}: in Lowspeak" = "{}：在 Lowspeak 中";
 "{}: kein Schlüssel" = "{}：无密钥";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}：正在从钥匙串载入…";
 "{}: zurückgesetzt {}" = "{}：{} 重置";
 "{}: {}" = "{}：{}";
 "{}: {} Tokens, {}" = "{}：{} Token，{}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "更改…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "更改项目中的文件，在写入项目外部或访问网络前询问。";
 "Änderungen" = "更改";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "要放弃对 {} 个文件和文件夹的更改吗？";
 "Änderungen an {} Dateien verwerfen?" = "要放弃对 {} 个文件的更改吗？";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "对 {} 的更改将被覆盖。请先提交或放弃这些更改。";
 "Änderungen an „{}“ sichern?" = "要保存对“{}”所做的更改吗？";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”：{}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”：合并产生了 {} 个冲突";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "…已截短；拷贝和保存会包含全部内容。";
+"… und {} weitere Dateien" = "… 另有 {} 个文件";
 "… und {} weitere Zeilen" = "… 另有 {} 行";
 "… {} weitere Zeilen" = "… 还有 {} 行";
 "⋯ {} Zeilen ausgeblendet" = "⋯ 已隐藏 {} 行";

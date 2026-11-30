@@ -107,7 +107,7 @@ impl Repository {
     }
 }
 
-fn parse(output: &[u8]) -> Vec<Worktree> {
+pub(crate) fn parse(output: &[u8]) -> Vec<Worktree> {
     let mut worktrees = Vec::new();
     let mut current: Option<Worktree> = None;
     for field in output.split(|&b| b == 0) {

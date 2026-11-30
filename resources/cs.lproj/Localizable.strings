@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Složka pracovního prostoru, ve které začínají jeho panely.";
 "Der Ordner ist kein Git-Repository." = "Složka není repozitář Git.";
 "Der Ordner ist nicht leer." = "Složka není prázdná.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Složka není sledována; Git ji ani její obsah nemůže obnovit.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Složka není důvěryhodná: obrázky z webu se nenačítají.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Plán se neprovede a agent se zastaví";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proces, který zobrazoval stránku, spadl.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Nahrávka dosáhla maximální délky.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Výstup se nepodařilo uložit: {}";
 "Die Beschreibung ist leer." = "Popis je prázdný.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "aplikace ChatGPT nebo jiný klient Codexu už na tomto Macu používá Remote Control";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Aplikace ChatGPT nebo jiný klient Codexu používá na tomto Macu Remote Control a OpenAI povoluje jen jedno připojení na Mac. Ukončete aplikaci ChatGPT nebo v ní Remote Control vypněte; Codex se pak připojí sám.";
 "Die Commit-Nachricht fehlt." = "Chybí zpráva commitu.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Soubor obsahuje binární data a nikdy se neuloží.";
 "Die Datei gibt es noch nicht." = "Soubor zatím neexistuje.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Nesledované soubory se přesunou do koše.";
 "Nicht vorgemerkte Änderungen" = "Nepřipravené změny";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Nepřipravené změny budou ztraceny, nesledované soubory se přesunou do koše.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Nepřipravené změny budou ztraceny, nesledované soubory a složky se přesunou do koše.";
 "Nicht vorhanden" = "Nenainstalováno";
 "Nichts vorgemerkt." = "Nic není připraveno.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nic není připraveno. Nejprve připravte změny k commitu (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Vypnout Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control je zapnutý: relace Codexu na tomto Macu běží i v Codexu v telefonu";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control je zapnutý: tato relace běží i v telefonu a na claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control se na tomto Macu už používá";
 "Remote Control ist unterbrochen: {}" = "Remote Control je přerušený: {}";
 "Remote Control verbindet …" = "Remote Control se připojuje…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control převezme relaci, jakmile agent dokončí práci";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: v klíčence";
 "{}: in Lowspeak" = "{}: v aplikaci Lowspeak";
 "{}: kein Schlüssel" = "{}: bez klíče";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: načítá se z klíčenky…";
 "{}: zurückgesetzt {}" = "{}: obnovení {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} tokenů, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Změnit…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Mění soubory v projektu a ptá se před zápisem mimo něj nebo přístupem k síti.";
 "Änderungen" = "Změny";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Zahodit změny v {} souborech a složkách?";
 "Änderungen an {} Dateien verwerfen?" = "Zahodit změny v {} souborech?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Změny v souborech {} by byly přepsány. Nejprve je commitněte nebo zahoďte.";
 "Änderungen an „{}“ sichern?" = "Uložit změny v „{}“?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "„{}“: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "„{}“ – konflikty při sloučení: {}";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… zkráceno; Zkopírovat a Uložit berou vše.";
+"… und {} weitere Dateien" = "… zbývající soubory: {}";
 "… und {} weitere Zeilen" = "… zbývající řádky: {}";
 "… {} weitere Zeilen" = "… další řádky: {}";
 "⋯ {} Zeilen ausgeblendet" = "⋯ skryté řádky: {}";

@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Папка рабочей области, в которой открываются её вкладки.";
 "Der Ordner ist kein Git-Repository." = "Эта папка не является репозиторием Git.";
 "Der Ordner ist nicht leer." = "Папка не пуста.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Папка не отслеживается; Git не может восстановить ни её, ни её содержимое.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Папка не является доверенной: изображения из интернета не загружаются.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "План не будет выполнен, агент остановится";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Процесс, отображавший страницу, аварийно завершился.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Запись достигла максимальной длительности.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Не удалось сохранить вывод: {}";
 "Die Beschreibung ist leer." = "Описание пустое.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "приложение ChatGPT или другой клиент Codex уже использует Remote Control на этом Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Приложение ChatGPT или другой клиент Codex использует Remote Control на этом Mac, а OpenAI разрешает только одно подключение на Mac. Завершите приложение ChatGPT или выключите в нем Remote Control; затем Codex подключится сам.";
 "Die Commit-Nachricht fehlt." = "Нет сообщения коммита.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Файл содержит двоичные данные и никогда не сохраняется.";
 "Die Datei gibt es noch nicht." = "Файла пока нет.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Неотслеживаемые файлы будут перемещены в Корзину.";
 "Nicht vorgemerkte Änderungen" = "Неиндексированные изменения";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Неиндексированные изменения будут потеряны, неотслеживаемые файлы будут перемещены в Корзину.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Неиндексированные изменения будут потеряны, неотслеживаемые файлы и папки будут перемещены в Корзину.";
 "Nicht vorhanden" = "Не установлен";
 "Nichts vorgemerkt." = "Нет индексированных изменений.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Нет индексированных изменений. Сначала проиндексируйте изменения (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Выключить Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control включен: сеансы Codex этого Mac работают также в Codex на телефоне";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control включен: этот сеанс работает также на телефоне и на claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control уже используется на этом Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control прерван: {}";
 "Remote Control verbindet …" = "Remote Control подключается…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control подхватит сеанс, когда агент закончит работу";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: в связке ключей";
 "{}: in Lowspeak" = "{}: в Lowspeak";
 "{}: kein Schlüssel" = "{}: нет ключа";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: загрузка из связки ключей…";
 "{}: zurückgesetzt {}" = "{}: сброс в {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{} — токенов: {}, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Изменить…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Изменяет файлы проекта и спрашивает перед записью за его пределами или доступом к сети.";
 "Änderungen" = "Изменения";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Отбросить изменения в файлах и папках: {}?";
 "Änderungen an {} Dateien verwerfen?" = "Отбросить изменения в файлах: {}?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Изменения в {} будут перезаписаны. Сначала закоммитьте или отбросьте их.";
 "Änderungen an „{}“ sichern?" = "Сохранить изменения в «{}»?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "«{}»: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "«{}» — конфликтов слияния: {}";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… сокращено; «Скопировать» и «Сохранить» берут весь текст.";
+"… und {} weitere Dateien" = "… и еще файлов: {}";
 "… und {} weitere Zeilen" = "… и еще строк: {}";
 "… {} weitere Zeilen" = "… еще строк: {}";
 "⋯ {} Zeilen ausgeblendet" = "⋯ скрыто строк: {}";

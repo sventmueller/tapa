@@ -26,6 +26,7 @@ term-product = { path = "crates/term-product" }
 term-project = { path = "crates/term-project" }
 term-remote = { path = "crates/term-remote" }
 term-render = { path = "crates/term-render" }
+term-restore = { path = "crates/term-restore" }
 term-seal = { path = "crates/term-seal" }
 term-session = { path = "crates/term-session" }
 term-suggest = { path = "crates/term-suggest" }
@@ -154,6 +155,7 @@ term-process.workspace = true
 term-product.workspace = true
 term-render.workspace = true
 term-remote.workspace = true
+term-restore.workspace = true
 term-project.workspace = true
 term-seal.workspace = true
 term-session.workspace = true

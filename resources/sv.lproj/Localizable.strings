@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Arbetsytans mapp, där dess flikar startar.";
 "Der Ordner ist kein Git-Repository." = "Mappen är inte ett Git-repo.";
 "Der Ordner ist nicht leer." = "Mappen är inte tom.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mappen är ospårad; Git kan inte återställa den eller dess innehåll.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Mappen är inte betrodd: bilder från webben läses inte in.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Planen genomförs inte och agenten stannar";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Processen som visade sidan har kraschat.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Inspelningen har nått sin maxlängd.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Utdata kunde inte sparas: {}";
 "Die Beschreibung ist leer." = "Beskrivningen är tom.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT-appen eller en annan Codex-klient använder redan Remote Control på den här Macen";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT-appen eller en annan Codex-klient använder Remote Control på den här Macen, och OpenAI tillåter bara en anslutning per Mac. Avsluta ChatGPT-appen eller stäng av Remote Control där; sedan ansluter Codex av sig självt.";
 "Die Commit-Nachricht fehlt." = "Commit-meddelandet saknas.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Filen innehåller binärdata och sparas aldrig.";
 "Die Datei gibt es noch nicht." = "Filen finns inte än.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Ospårade filer flyttas till papperskorgen.";
 "Nicht vorgemerkte Änderungen" = "Ej stageade ändringar";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Ej stageade ändringar går förlorade, ospårade filer flyttas till papperskorgen.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Ej stageade ändringar går förlorade, ospårade filer och mappar flyttas till papperskorgen.";
 "Nicht vorhanden" = "Inte installerad";
 "Nichts vorgemerkt." = "Inget är stageat.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Inget är stageat. Stagea ändringar först (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Stäng av Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control är på: den här Macens Codex-sessioner körs även i Codex på telefonen";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control är på: den här sessionen körs även på telefonen och på claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control används redan på den här Macen";
 "Remote Control ist unterbrochen: {}" = "Remote Control är avbrutet: {}";
 "Remote Control verbindet …" = "Remote Control ansluter…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control tar över sessionen när agenten är klar";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: i nyckelringen";
 "{}: in Lowspeak" = "{}: i Lowspeak";
 "{}: kein Schlüssel" = "{}: ingen nyckel";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: läses in från nyckelringen…";
 "{}: zurückgesetzt {}" = "{}: återställs {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} tokens, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Ändra…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Ändrar filer i projektet och frågar innan något skrivs utanför det eller nätverket används.";
 "Änderungen" = "Ändringar";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Vill du förkasta ändringarna i {} filer och mappar?";
 "Änderungen an {} Dateien verwerfen?" = "Vill du förkasta ändringarna i {} filer?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Ändringar i {} skulle skrivas över. Committa eller förkasta dem först.";
 "Änderungen an „{}“ sichern?" = "Vill du spara ändringarna i ”{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "”{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "”{}”: {} konflikter från sammanslagning";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… förkortat; Kopiera och Spara tar med allt.";
+"… und {} weitere Dateien" = "… fler filer: {}";
 "… und {} weitere Zeilen" = "… fler rader: {}";
 "… {} weitere Zeilen" = "… {} rader till";
 "⋯ {} Zeilen ausgeblendet" = "⋯ dolda rader: {}";

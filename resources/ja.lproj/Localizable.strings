@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "ワークスペースのフォルダ。タブはここで開始します。";
 "Der Ordner ist kein Git-Repository." = "このフォルダはGitリポジトリではありません。";
 "Der Ordner ist nicht leer." = "フォルダが空ではありません。";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "フォルダは追跡されていないため、Gitでフォルダとその中身を復元できません。";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "フォルダが信頼されていないため、Webからのイメージは読み込まれません。";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "プランは実行されず、エージェントは停止します";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "ページを表示していたプロセスがクラッシュしました。";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "録音が最大時間に達しました。";
 "Die Ausgabe ließ sich nicht sichern: {}" = "出力を保存できませんでした：{}";
 "Die Beschreibung ist leer." = "説明が空です。";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPTアプリまたは別のCodexクライアントがこのMacでRemote Controlをすでに使用しています";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPTアプリまたは別のCodexクライアントがこのMacでRemote Controlを使用しており、OpenAIはMac 1台につき1つの接続しか許可しません。ChatGPTアプリを終了するか、そちらでRemote Controlをオフにしてください。その後、Codexは自動的に接続します。";
 "Die Commit-Nachricht fehlt." = "コミットメッセージがありません。";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "ファイルにはバイナリデータが含まれているため、保存されることはありません。";
 "Die Datei gibt es noch nicht." = "ファイルはまだ存在しません。";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "追跡されていないファイルはゴミ箱に入れられます。";
 "Nicht vorgemerkte Änderungen" = "ステージされていない変更";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "ステージされていない変更は失われ、追跡されていないファイルはゴミ箱に入れられます。";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "ステージされていない変更は失われ、追跡されていないファイルとフォルダはゴミ箱に入れられます。";
 "Nicht vorhanden" = "インストールされていません";
 "Nichts vorgemerkt." = "何もステージされていません。";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "何もステージされていません。先に変更をステージしてください（+）。";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Remote Controlをオフにする";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Controlはオンです：このMacのCodexセッションは電話のCodexでも実行されています";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Controlはオンです：このセッションは電話とclaude.aiでも実行されています";
+"Remote Control ist auf diesem Mac schon belegt" = "このMacのRemote Controlはすでに使用中です";
 "Remote Control ist unterbrochen: {}" = "Remote Controlが中断されました：{}";
 "Remote Control verbindet …" = "Remote Controlに接続中…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "エージェントが完了すると、Remote Controlがセッションを引き継ぎます";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: キーチェーン内";
 "{}: in Lowspeak" = "{}: Lowspeak内";
 "{}: kein Schlüssel" = "{}: キーなし";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: キーチェーンから読み込み中…";
 "{}: zurückgesetzt {}" = "{}: {}にリセット";
 "{}: {}" = "{}：{}";
 "{}: {} Tokens, {}" = "{}: {}トークン、{}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "変更…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "プロジェクト内のファイルを変更し、プロジェクト外への書き込みやネットワークアクセスの前に確認します。";
 "Änderungen" = "変更";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "{}個のファイルとフォルダの変更を破棄しますか?";
 "Änderungen an {} Dateien verwerfen?" = "{}個のファイルの変更を破棄しますか?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "{}への変更が上書きされます。先にコミットするか破棄してください。";
 "Änderungen an „{}“ sichern?" = "“{}”への変更を保存しますか?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "「{}」：{}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: マージによる競合が{}件あります";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "…省略しています。“コピー”と“保存”ではすべてが対象になります。";
+"… und {} weitere Dateien" = "…ほか{}個のファイル";
 "… und {} weitere Zeilen" = "…ほか{}行";
 "… {} weitere Zeilen" = "… さらに{}行";
 "⋯ {} Zeilen ausgeblendet" = "⋯ {}行を非表示";

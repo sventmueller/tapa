@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "La cartella dello spazio di lavoro, in cui iniziano i suoi pannelli.";
 "Der Ordner ist kein Git-Repository." = "La cartella non è un repository Git.";
 "Der Ordner ist nicht leer." = "La cartella non è vuota.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "La cartella non è tracciata; Git non può ripristinarla né ripristinarne il contenuto.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "La cartella non è attendibile: le immagini dal web non vengono caricate.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Il piano non viene eseguito, l’agente si ferma";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Il processo che mostrava la pagina si è chiuso in modo anomalo.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "La registrazione ha raggiunto la durata massima.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Impossibile salvare l’output: {}";
 "Die Beschreibung ist leer." = "La descrizione è vuota.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "l’app ChatGPT o un altro client Codex usa già Remote Control su questo Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "L’app ChatGPT o un altro client Codex usa Remote Control su questo Mac, e OpenAI consente una sola connessione per Mac. Chiudi l’app ChatGPT o disattiva lì Remote Control; poi Codex si connette da solo.";
 "Die Commit-Nachricht fehlt." = "Manca il messaggio del commit.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Il file contiene dati binari e non viene mai salvato.";
 "Die Datei gibt es noch nicht." = "Il file non esiste ancora.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "I file non tracciati vanno nel Cestino.";
 "Nicht vorgemerkte Änderungen" = "Modifiche non in stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Le modifiche non in stage andranno perse, i file non tracciati vanno nel Cestino.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Le modifiche non in stage andranno perse, i file e le cartelle non tracciati vanno nel Cestino.";
 "Nicht vorhanden" = "Non installato";
 "Nichts vorgemerkt." = "Niente in stage.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Niente in stage. Prima metti in stage delle modifiche (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Disattiva Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control è attivo: le sessioni Codex di questo Mac sono in esecuzione anche in Codex sul telefono";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control è attivo: questa sessione è in esecuzione anche sul telefono e su claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control è già in uso su questo Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control è interrotto: {}";
 "Remote Control verbindet …" = "Connessione di Remote Control…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control prenderà la sessione quando l’agente ha finito";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: nel Portachiavi";
 "{}: in Lowspeak" = "{}: in Lowspeak";
 "{}: kein Schlüssel" = "{}: nessuna chiave";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: caricamento dal Portachiavi…";
 "{}: zurückgesetzt {}" = "{}: azzera {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} token, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Modifica…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Modifica i file del progetto e chiede prima di scrivere altrove o di accedere alla rete.";
 "Änderungen" = "Modifiche";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Scartare le modifiche a {} file e cartelle?";
 "Änderungen an {} Dateien verwerfen?" = "Scartare le modifiche a {} file?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Le modifiche a {} verrebbero sovrascritte. Prima fai il commit o scartale.";
 "Änderungen an „{}“ sichern?" = "Salvare le modifiche a “{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "«{}»: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: {} conflitti dall’unione";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… abbreviato; Copia e Salva prendono tutto.";
+"… und {} weitere Dateien" = "… file rimanenti: {}";
 "… und {} weitere Zeilen" = "… righe rimanenti: {}";
 "… {} weitere Zeilen" = "… altre {} righe";
 "⋯ {} Zeilen ausgeblendet" = "⋯ righe nascoste: {}";

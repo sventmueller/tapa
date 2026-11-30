@@ -281,6 +281,7 @@
 "fn-Taste:" = "Клавіша fn:";
 "{} wird geladen: {}" = "Завантаження {}: {}";
 "{}: im Schlüsselbund" = "{}: у вʼязці";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: завантаження з вʼязки…";
 "Ändern …" = "Змінити…";
 "{}: in Lowspeak" = "{}: у Lowspeak";
 "Schlüssel übernehmen …" = "Використати ключ…";

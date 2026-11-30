@@ -1,14 +1,15 @@
 //! Copies of unsaved text against a crash (E24): written on a lane of their own once typing rests, and a few seconds into
 //! steady typing at the latest, and removed once the text is saved or given up. They are sealed with the key the app
-//! hands over (E17); without one no copy is written.
+//! hands over (E17); without one no copy is written, and while the keychain has not answered the copies wait for it.
 
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
 use objc2::DefinedClass;
 use term_base::lane::Lane;
 use term_document::recovery::{Debounce, Recovery, RecoveryId};
+use term_seal::SealError;
 
 use super::view::EditorTextView;
 use crate::util::main_after;
@@ -18,20 +19,60 @@ use crate::util::main_after;
 static COPIES: Lane = Lane::with_start("term-recovery", 1, 64, term_base::priority::background);
 
 thread_local! {
-    /// The copies' folder and key, once the host gave a key.
-    static SEALED: std::cell::OnceCell<Recovery> = const { std::cell::OnceCell::new() };
+    /// The copies' folder and key once the host gave a key, `None` once it had none to give.
+    static SEALED: OnceCell<Option<Recovery>> = const { OnceCell::new() };
+    /// Whether a copy waiting for the keychain was reported.
+    static WAITING_TOLD: Cell<bool> = const { Cell::new(false) };
 }
 
-/// Where the copies go and the key they are sealed with; `None` while the app has no key to give.
+/// Why no copy can be written now.
+#[derive(Debug, PartialEq, Eq)]
+enum Unsealed {
+    /// The keychain has not answered yet.
+    Waiting,
+    /// There is no key for the session.
+    Never,
+}
+
+/// Where the copies go and the key they are sealed with; `None` while the keychain has not answered, and for the
+/// session once it gave no key.
 pub(crate) fn copies() -> Option<Recovery> {
+    sealing().ok()
+}
+
+fn sealing() -> Result<Recovery, Unsealed> {
     SEALED.with(|sealed| {
-        if let Some(known) = sealed.get() {
-            return Some(known.clone());
-        }
-        let host = crate::host::installed()?;
-        let found = Recovery::new(host.recovery_dir(), host.recovery_key()?);
-        Some(sealed.get_or_init(|| found).clone())
+        settle(sealed, || {
+            let host = crate::host::installed().ok_or(SealError::Waiting)?;
+            host.recovery_key().map(|key| Recovery::new(host.recovery_dir(), key))
+        })
     })
+}
+
+/// What `sealed` knows, asking `ask` while it knows nothing; every answer but `Waiting` stays for the session, so a
+/// keychain that refused is not asked on every save again.
+fn settle(
+    sealed: &OnceCell<Option<Recovery>>,
+    ask: impl FnOnce() -> Result<Recovery, SealError>,
+) -> Result<Recovery, Unsealed> {
+    if let Some(known) = sealed.get() {
+        return known.clone().ok_or(Unsealed::Never);
+    }
+    match ask() {
+        Ok(found) => {
+            let _ = sealed.set(Some(found.clone()));
+            Ok(found)
+        }
+        Err(SealError::Waiting) => Err(Unsealed::Waiting),
+        Err(error) => {
+            term_base::diag::report(
+                "the key of the editors' copies",
+                format!("{error}; no copies this session"),
+            );
+            let _ = sealed.set(None);
+            Err(Unsealed::Never)
+        }
+    }
 }
 
 /// How long typing rests before a copy is written.
@@ -102,7 +143,19 @@ pub(crate) fn store(view: &EditorTextView) {
         drop_copy(id);
         return;
     }
-    let Some(copies) = copies() else { return };
+    let copies = match sealing() {
+        Ok(copies) => copies,
+        Err(Unsealed::Waiting) => {
+            drop(document);
+            if !WAITING_TOLD.replace(true) {
+                term_base::diag::report("recovery copy", "waiting for the keychain to give the key");
+            }
+            with_due(|due| due.borrow_mut().changed(&id, Instant::now()));
+            arm();
+            return;
+        }
+        Err(Unsealed::Never) => return,
+    };
     let snapshot = document.snapshot();
     let title = document.path().map(|path| path.display().to_string());
     drop(document);
@@ -190,5 +243,48 @@ impl QuitCopies {
                 term_base::diag::report("recovery copy", error);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn recovery() -> Recovery {
+        Recovery::new(
+            std::env::temp_dir().join("term-ui-editor-sealing"),
+            [4u8; term_seal::KEY_LEN],
+        )
+    }
+
+    /// A keychain that refused the key, as when the user denied access, is asked once a session, not on every copy,
+    /// save and close; one that has not answered yet is asked again.
+    #[test]
+    fn only_a_key_still_to_come_is_asked_for_again() {
+        let asked = Cell::new(0);
+        let sealed = OnceCell::new();
+        let waiting = || {
+            asked.set(asked.get() + 1);
+            Err(SealError::Waiting)
+        };
+        assert_eq!(settle(&sealed, waiting).err(), Some(Unsealed::Waiting));
+        assert_eq!(settle(&sealed, waiting).err(), Some(Unsealed::Waiting));
+        assert_eq!(asked.get(), 2);
+        let refused = || {
+            asked.set(asked.get() + 1);
+            Err(SealError::System("SecItemCopyMatching", -128))
+        };
+        for _ in 0..3 {
+            assert_eq!(settle(&sealed, refused).err(), Some(Unsealed::Never));
+        }
+        assert_eq!(asked.get(), 3, "the refusal stays");
+        let sealed = OnceCell::new();
+        assert!(settle(&sealed, || Ok(recovery())).is_ok());
+        assert!(
+            settle(&sealed, || -> Result<Recovery, SealError> {
+                unreachable!("asked again")
+            })
+            .is_ok()
+        );
     }
 }

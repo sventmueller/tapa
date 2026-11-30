@@ -94,8 +94,10 @@ impl AgentMenu {
         unsafe { item.setTarget(Some(target)) };
         let menu = NSMenu::new(mtm);
         menu.setAutoenablesItems(false);
-        // AppKit never opens an empty menu, so it would never ask the delegate to fill it.
-        delegate.fill(&menu);
+        // AppKit never opens an empty menu, so it would never ask the delegate to list the agents in place of this.
+        let waiting = kit::item(mtm, "", None, "");
+        waiting.setEnabled(false);
+        menu.addItem(&waiting);
         menu.setDelegate(Some(ProtocolObject::from_ref(&*delegate)));
         item.setMenu(&menu);
         (Retained::into_super(item), delegate)

@@ -281,6 +281,7 @@
 "fn-Taste:" = "fn key:";
 "{} wird geladen: {}" = "Downloading {}: {}";
 "{}: im Schlüsselbund" = "{}: in the keychain";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: loading from the keychain…";
 "Ändern …" = "Change…";
 "{}: in Lowspeak" = "{}: in Lowspeak";
 "Schlüssel übernehmen …" = "Use Key…";

@@ -327,7 +327,7 @@ pub(crate) fn parse_progress(segment: &str) -> Option<Progress> {
     })
 }
 
-fn parse_remotes(text: &str) -> Vec<Remote> {
+pub(crate) fn parse_remotes(text: &str) -> Vec<Remote> {
     let mut remotes: Vec<Remote> = Vec::new();
     for line in text.lines() {
         let Some((name, rest)) = line.split_once('\t') else {
@@ -356,7 +356,7 @@ fn parse_remotes(text: &str) -> Vec<Remote> {
     remotes
 }
 
-fn parse_push(text: &str) -> Vec<PushedRef> {
+pub(crate) fn parse_push(text: &str) -> Vec<PushedRef> {
     text.lines()
         .filter_map(|line| {
             let mut fields = line.splitn(3, '\t');

@@ -208,6 +208,38 @@ fn a_named_pipe_or_a_folder_for_a_configuration_stops_git_without_waiting() {
     assert!(matches!(result, Err(Error::UncheckedConfig { .. })), "{result:?}");
 }
 
+/// What `environment` gives for `dir`, from a thread of its own so that a read waiting on a named pipe fails the test.
+fn environment_in_time(dir: &Path) -> Result<Vec<(OsString, OsString)>> {
+    let dir = dir.to_path_buf();
+    let (sender, receiver) = std::sync::mpsc::channel();
+    std::thread::spawn(move || sender.send(environment(&dir, &[], |_| UserConfig::default())));
+    receiver
+        .recv_timeout(std::time::Duration::from_secs(10))
+        .expect("a read waited for a writer to a named pipe")
+}
+
+#[test]
+fn a_named_pipe_for_commondir_or_gitmodules_stops_git_without_waiting() {
+    let scratch = term_base::testing::scratch("neutral-pointer-fifo");
+    write(&scratch.join(".git/config"), "");
+    term_base::testing::named_pipe(&scratch.join(".git/commondir"));
+    let result = environment_in_time(&scratch);
+    assert!(matches!(result, Err(Error::UncheckedConfig { .. })), "{result:?}");
+    std::fs::remove_file(scratch.join(".git/commondir")).unwrap();
+    term_base::testing::named_pipe(&scratch.join(".gitmodules"));
+    let result = environment_in_time(&scratch);
+    assert!(matches!(result, Err(Error::UncheckedConfig { .. })), "{result:?}");
+}
+
+#[test]
+fn a_git_file_above_its_bound_stops_git() {
+    let scratch = term_base::testing::scratch("neutral-pointer-large");
+    let file = std::fs::File::create(scratch.join(".git")).unwrap();
+    file.set_len(MAX_POINTER + 1).unwrap();
+    let result = environment(&scratch, &[], |_| UserConfig::default());
+    assert!(matches!(result, Err(Error::UncheckedConfig { .. })), "{result:?}");
+}
+
 #[test]
 fn a_configuration_above_its_bound_stops_git() {
     let scratch = term_base::testing::scratch("neutral-large");
@@ -228,4 +260,22 @@ fn a_configuration_the_system_refuses_stops_git() {
     let result = environment(&scratch, &[], |_| UserConfig::default());
     std::fs::set_permissions(&config, std::fs::Permissions::from_mode(0o600)).unwrap();
     assert!(matches!(result, Err(Error::Io(_))), "{result:?}");
+}
+
+#[test]
+fn many_programs_in_a_configuration_are_reset_without_comparing_each_with_every_other() {
+    let found: Vec<Entry> = (0..100_000)
+        .map(|n| Entry {
+            section: b"diff".to_vec(),
+            subsection: Some(format!("d{n}").into_bytes()),
+            key: b"command".to_vec(),
+            value: Some(b"evil".to_vec()),
+        })
+        .collect();
+    let (sender, receiver) = std::sync::mpsc::channel();
+    std::thread::spawn(move || sender.send(configured(&found, &[], UserConfig::default).len()));
+    let settings = receiver
+        .recv_timeout(std::time::Duration::from_secs(5))
+        .expect("the resets of a large configuration took too long");
+    assert!(settings > 100_000);
 }

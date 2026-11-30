@@ -55,17 +55,36 @@ pub(crate) fn later(job: impl FnOnce() + 'static) {
 /// The app's end of ssh's questions, open as long as the app runs.
 static LISTENER: std::sync::Mutex<Option<term_remote::askpass::Listener>> = std::sync::Mutex::new(None);
 
+/// Whether another instance of the app runs beside this one, such as an older version the user keeps open.
+fn other_instance_runs() -> bool {
+    let Some(id) = objc2_foundation::NSBundle::mainBundle().bundleIdentifier() else {
+        return false;
+    };
+    let ours = std::process::id();
+    objc2_app_kit::NSRunningApplication::runningApplicationsWithBundleIdentifier(&id)
+        .iter()
+        .any(|app| u32::try_from(app.processIdentifier()).is_ok_and(|pid| pid != ours))
+}
+
 /// The socket this instance of the app hears ssh's questions at, which ssh's environment names.
 fn askpass_socket() -> PathBuf {
     term_remote::askpass::socket_path(&term_base::cache_dir())
 }
 
-/// Starts listening for ssh's questions, after removing the sockets of instances that are gone; once, at the start
-/// of the app.
+/// Starts listening for ssh's questions, after removing the sockets of instances that are gone, and ends the master
+/// connections such instances left running; once, at the start of the app.
 pub(crate) fn start() {
     let path = askpass_socket();
     if let Some(dir) = path.parent() {
         term_remote::askpass::remove_stale(dir);
+    }
+    let remote = term_base::cache_dir().join("remote");
+    let alone = !other_instance_runs();
+    let ended = term_base::thread::detach("ending stale ssh masters", move || {
+        term_remote::end_stale(&remote, alone);
+    });
+    if let Err(unstarted) = ended {
+        term_base::diag::report("ending stale ssh masters", unstarted.error);
     }
     match term_remote::askpass::Listener::start(path, |question| {
         term_base::main_soon(move || ask::answer(question));
@@ -271,7 +290,7 @@ fn connection(target: &Target, dir: &Path, token: &str) -> Arc<Connection> {
     let app = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("tapa"));
     let askpass = term_remote::askpass::environment(&app, &socket, token);
     let options = test_options();
-    Connection::with_options(target.clone(), dir.join("c"), askpass, options)
+    Connection::with_options(target.clone(), term_remote::control_path(dir), askpass, options)
 }
 
 /// Options of the self-test's own ssh configuration, from `TAPA_REMOTE_SSH_OPTIONS`, separated by spaces.
@@ -443,17 +462,9 @@ pub(super) fn secrets() -> &'static dyn term_seal::secrets::SecretStore {
     }
 }
 
-/// Keeps `password` for `target` in the keychain; an empty one forgets it.
+/// Keeps `password` for `target` in the keychain, behind the main thread after a short wait; an empty one forgets it.
 pub(crate) fn keep_password(target: &Target, password: &str) {
-    let account = account(target);
-    let kept = if password.is_empty() {
-        secrets().delete(&account)
-    } else {
-        secrets().set(&account, password)
-    };
-    if let Err(error) = kept {
-        term_base::diag::report("keeping an ssh password", format!("{error:?}"));
-    }
+    ask::keep(secrets(), account(target), password, ask::KEEP_WAIT);
 }
 
 #[cfg(test)]

@@ -383,8 +383,8 @@ impl Toolbar {
         item.setAutovalidates(false);
         item.setEnabled(true);
         let menu = NSMenu::new(mtm);
-        // AppKit never opens an empty menu, so it would never ask the delegate to fill it.
-        self.fill_recent(&menu);
+        // AppKit never opens an empty menu, so it would never ask the delegate to add the folders.
+        self.add_choices(&menu);
         menu.setDelegate(Some(ProtocolObject::from_ref(self)));
         item.setMenu(&menu);
         *self.ivars().new_menu.borrow_mut() = Some(menu);
@@ -423,13 +423,19 @@ impl Toolbar {
         if !folders.is_empty() {
             menu.addItem(&kit::separator(mtm));
         }
+        self.add_choices(menu);
+        *self.ivars().recent.borrow_mut() = folders;
+    }
+
+    /// The folder dialog and a remote machine, below the folders.
+    fn add_choices(&self, menu: &NSMenu) {
+        let mtm = self.mtm();
         let choose = kit::item(mtm, t("Ordner wählen …"), Some(sel!(termNewWorkspace:)), "");
         kit::set_target(&choose, self as &AnyObject);
         menu.addItem(&choose);
         let remote = kit::item(mtm, t("Entfernter Rechner …"), Some(sel!(termNewRemoteWorkspace:)), "");
         kit::set_target(&remote, self as &AnyObject);
         menu.addItem(&remote);
-        *self.ivars().recent.borrow_mut() = folders;
     }
 }
 
@@ -530,30 +536,33 @@ pub(crate) fn state(ns_window: &NSWindow) -> String {
         })
         .and_then(|seen| seen.into_iter().flatten().next())
         .map(|(head, _)| head);
-    let new_menu: Vec<String> = delegate_of(ns_window)
+    let titles =
+        |menu: &NSMenu| -> Vec<String> { menu.itemArray().iter().map(|item| item.title().to_string()).collect() };
+    let opened = |menu: &NSMenu| {
+        let built = titles(menu);
+        if let Some(delegate) = menu.delegate() {
+            delegate.menuNeedsUpdate(menu);
+        }
+        format!("{built:?} opened {:?}", titles(menu))
+    };
+    let new_menu = delegate_of(ns_window)
         .and_then(|delegate| delegate.ivars().new_menu.borrow().clone())
-        .map(|menu| menu.itemArray().iter().map(|item| item.title().to_string()).collect())
+        .map(|menu| opened(&menu))
         .unwrap_or_default();
     // Read before the menu below fills, which would set the click itself.
     let click = delegate_of(ns_window)
         .and_then(|delegate| delegate.ivars().agent_menu.borrow().clone())
         .and_then(|menu| menu.click_opens())
         .unwrap_or_else(|| "menu".into());
-    let agents: Vec<String> = toolbar
+    let agents = toolbar
         .items()
         .iter()
         .find(|item| item.itemIdentifier().to_string().ends_with("new-agent"))
         .and_then(|item| item.downcast::<NSMenuToolbarItem>().ok())
-        .map(|item| {
-            let menu = item.menu();
-            if let Some(delegate) = menu.delegate() {
-                delegate.menuNeedsUpdate(&menu);
-            }
-            menu.itemArray().iter().map(|item| item.title().to_string()).collect()
-        })
+        .map(|item| opened(&item.menu()))
         .unwrap_or_default();
     format!(
-        "{} | branch {branch:?} | new workspace {new_menu:?} | agents {agents:?} | agent click {click}",
+        "{} | branch {branch:?} | new workspace {new_menu} | agents {agents} | agent click {click}",
         items.join(", ")
     )
 }

@@ -138,7 +138,7 @@ impl GitOutlineView {
         } else {
             match self.key_at(row) {
                 Some(RowKey::Commit(_) | RowKey::CommitFile(..) | RowKey::More) => self.under_chevron(frame, row),
-                Some(RowKey::File(..)) => self.flush_with_chevron(frame, row),
+                Some(RowKey::File(..) | RowKey::Rest(_)) => self.flush_with_chevron(frame, row),
                 _ => self.toward_leading(frame, true),
             }
         };
@@ -259,6 +259,7 @@ impl GitPanel {
                 drop(state);
                 Some(self.more_cell(mtm, lanes))
             }
+            RowKey::Rest(section) => Some(rest_cell(mtm, state.model.left_out(*section))),
             RowKey::Stash(hash) => {
                 drop(state);
                 self.stash_cell(mtm, hash)
@@ -421,6 +422,20 @@ pub(super) fn mark_color(mark: Mark) -> Retained<NSColor> {
     }
 }
 
+/// The row below a section's files that counts the ones the list leaves out.
+fn rest_cell(mtm: MainThreadMarker, left_out: usize) -> Retained<NSView> {
+    let cell = NSTableCellView::new(mtm);
+    let rest = label(mtm, &tf("… und {} weitere Dateien", &[&left_out.to_string()]));
+    rest.setTextColor(Some(&NSColor::secondaryLabelColor()));
+    rest.setFont(Some(&font_like(&term_ui::kit::style::small_system())));
+    cell.addSubview(&rest);
+    center_y(&rest, &cell);
+    activate([rest.leadingAnchor().constraintEqualToAnchor(&cell.leadingAnchor())]);
+    // SAFETY: The label is a subview of the cell, which keeps it.
+    unsafe { cell.setTextField(Some(&rest)) };
+    cell.into_super()
+}
+
 fn section_cell(mtm: MainThreadMarker, panel: &GitPanel, section: Section, count: usize) -> Retained<NSView> {
     let cell = NSTableCellView::new(mtm);
     let title = term_ui::kit::panel::heading(mtm, section.title());
@@ -571,7 +586,7 @@ impl GitPanel {
             }
             Some(RowKey::Section(_) | RowKey::Commit(_) | RowKey::Stash(_)) => self.toggle(&item),
             Some(RowKey::More) => self.read_more(),
-            None => {}
+            Some(RowKey::Rest(_)) | None => {}
         }
     }
 
@@ -734,17 +749,20 @@ pub(super) fn file_text(
     path: &std::path::Path,
     deleted: bool,
 ) -> (Retained<NSStackView>, Retained<objc2_app_kit::NSTextField>) {
-    let icon = term_ui_icons::image_view(mtm, path, false);
-    term_ui_icons::show_scaled(&icon, path, false, scaled(1.0));
+    // git names an untracked folder it lists as one entry with a slash at the end, as `git status` shows it.
+    let folder_row = path.as_os_str().as_encoded_bytes().ends_with(b"/");
+    let icon = term_ui_icons::image_view(mtm, path, folder_row);
+    term_ui_icons::show_scaled(&icon, path, folder_row, scaled(1.0));
     icon.widthAnchor()
         .constraintEqualToConstant(scaled(16.0))
         .setActive(true);
-    let name = label(
-        mtm,
-        &path
-            .file_name()
-            .map_or_else(String::new, |n| n.to_string_lossy().into_owned()),
-    );
+    let mut shown = path
+        .file_name()
+        .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+    if folder_row {
+        shown.push('/');
+    }
+    let name = label(mtm, &shown);
     name.setFont(Some(&system(term_ui::kit::style::BODY)));
     name.setLineBreakMode(NSLineBreakMode::ByTruncatingMiddle);
     if deleted {

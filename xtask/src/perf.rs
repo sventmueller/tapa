@@ -2,7 +2,7 @@
 //! times, median and p99, written to `target/perf`; `perf suite` adds the r/CLI comparison (E26). Meaningful only on
 //! an idle Mac on mains power.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{Duration, Instant};
 
@@ -133,7 +133,18 @@ pub(crate) fn tapa_env() -> Result<[(&'static str, PathBuf); 2], String> {
         ),
     )
     .map_err(|e| e.to_string())?;
-    Ok([("TAPA_CONFIG", settings), ("TAPA_RESTORE_DIR", dir.join("restore"))])
+    Ok([("TAPA_CONFIG", settings), ("TAPA_RESTORE_DIR", fresh_restore(&dir)?)])
+}
+
+/// An empty folder for the windows a bench instance keeps: an instance stores its windows when it quits, and the next
+/// would restore all of them and start and measure with more windows each run.
+fn fresh_restore(dir: &Path) -> Result<PathBuf, String> {
+    let restore = dir.join("restore");
+    if restore.exists() {
+        std::fs::remove_dir_all(&restore).map_err(|e| format!("{}: {e}", restore.display()))?;
+    }
+    std::fs::create_dir_all(&restore).map_err(|e| format!("{}: {e}", restore.display()))?;
+    Ok(restore)
 }
 
 /// Where `cargo xtask perf` finds vtebench and its benchmarks: built once from alacritty/vtebench.
@@ -239,4 +250,18 @@ fn report(name: &str, samples: &[Duration]) -> Result<(), String> {
         "{{\"name\":\"{name}\",\"median_ms\":{median},\"p99_ms\":{p99},\"threshold_percent\":{threshold},\"samples\":{millis:?}}}\n"
     );
     std::fs::write(file, json).map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn each_bench_start_gets_an_empty_folder_for_the_windows_kept() {
+        let dir = std::env::temp_dir().join(format!("xtask-perf-restore-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("restore")).unwrap();
+        std::fs::write(dir.join("restore/restore.sealed"), "windows of a run before").unwrap();
+        let restore = super::fresh_restore(&dir).unwrap();
+        assert_eq!(restore, dir.join("restore"));
+        assert_eq!(std::fs::read_dir(&restore).unwrap().count(), 0);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }

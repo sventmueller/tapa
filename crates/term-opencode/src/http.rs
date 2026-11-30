@@ -155,7 +155,7 @@ fn read_line_within(reader: &mut impl BufRead, limit: usize) -> Result<String, H
 }
 
 /// The status and the headers, names in lower case.
-fn read_head(reader: &mut impl BufRead) -> Result<(u16, Vec<(String, String)>), HttpError> {
+pub(crate) fn read_head(reader: &mut impl BufRead) -> Result<(u16, Vec<(String, String)>), HttpError> {
     let status_line = read_line(reader)?;
     let mut parts = status_line.splitn(3, ' ');
     let (Some(version), Some(code)) = (parts.next(), parts.next()) else {
@@ -183,7 +183,10 @@ fn header<'a>(headers: &'a [(String, String)], name: &str) -> Option<&'a str> {
 }
 
 /// The body after `headers` as a reader: chunked, of a known length, or until the server closes.
-fn body_reader<R: BufRead + Send + 'static>(reader: R, headers: &[(String, String)]) -> Box<dyn Read + Send> {
+pub(crate) fn body_reader<R: BufRead + Send + 'static>(
+    reader: R,
+    headers: &[(String, String)],
+) -> Box<dyn Read + Send> {
     let chunked = header(headers, "transfer-encoding").is_some_and(|v| v.to_ascii_lowercase().contains("chunked"));
     if chunked {
         return Box::new(Chunked::new(reader));

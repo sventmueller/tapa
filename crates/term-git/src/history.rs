@@ -119,7 +119,7 @@ impl Repository {
 
 /// The added and removed lines of `git diff --numstat -z`; binary files, counted as `-`, add nothing. A rename has an
 /// empty path field followed by both paths.
-fn line_counts(output: &[u8]) -> (usize, usize) {
+pub(crate) fn line_counts(output: &[u8]) -> (usize, usize) {
     let mut fields = output.split(|&b| b == 0);
     let (mut added, mut removed) = (0, 0);
     while let Some(field) = fields.next() {

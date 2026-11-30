@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "De map van de werkruimte, waarin de tabbladen beginnen.";
 "Der Ordner ist kein Git-Repository." = "De map is geen Git-repository.";
 "Der Ordner ist nicht leer." = "De map is niet leeg.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "De map wordt niet gevolgd; Git kan de map en de inhoud niet herstellen.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "De map wordt niet vertrouwd: afbeeldingen van het web worden niet geladen.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Het plan wordt niet uitgevoerd, de agent stopt";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Het proces dat de pagina toonde, is gecrasht.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "De opname heeft de maximale duur bereikt.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "De uitvoer kon niet worden bewaard: {}";
 "Die Beschreibung ist leer." = "De beschrijving is leeg.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "de ChatGPT-app of een andere Codex-client gebruikt Remote Control al op deze Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "De ChatGPT-app of een andere Codex-client gebruikt Remote Control op deze Mac, en OpenAI staat maar één verbinding per Mac toe. Stop de ChatGPT-app of zet Remote Control daar uit; Codex maakt daarna vanzelf verbinding.";
 "Die Commit-Nachricht fehlt." = "Het commitbericht ontbreekt.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Het bestand bevat binaire gegevens en wordt nooit bewaard.";
 "Die Datei gibt es noch nicht." = "Het bestand bestaat nog niet.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Niet-gevolgde bestanden gaan naar de prullenmand.";
 "Nicht vorgemerkte Änderungen" = "Niet-gestagede wijzigingen";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Niet-gestagede wijzigingen gaan verloren, niet-gevolgde bestanden gaan naar de prullenmand.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Niet-gestagede wijzigingen gaan verloren, niet-gevolgde bestanden en mappen gaan naar de prullenmand.";
 "Nicht vorhanden" = "Niet geïnstalleerd";
 "Nichts vorgemerkt." = "Niets gestaged.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Niets gestaged. Stage eerst wijzigingen (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Zet Remote Control uit";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control staat aan: de Codex-sessies van deze Mac draaien ook in Codex op je telefoon";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control staat aan: deze sessie draait ook op je telefoon en op claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control is al in gebruik op deze Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control is onderbroken: {}";
 "Remote Control verbindet …" = "Remote Control maakt verbinding…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control neemt de sessie over zodra de agent klaar is";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: in de sleutelhanger";
 "{}: in Lowspeak" = "{}: in Lowspeak";
 "{}: kein Schlüssel" = "{}: geen sleutel";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: laden uit de sleutelhanger…";
 "{}: zurückgesetzt {}" = "{}: reset {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} tokens, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Wijzig…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Wijzigt bestanden in het project en vraagt vóór schrijven daarbuiten of netwerktoegang.";
 "Änderungen" = "Wijzigingen";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Wijzigingen in {} bestanden en mappen weggooien?";
 "Änderungen an {} Dateien verwerfen?" = "Wijzigingen in {} bestanden weggooien?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Wijzigingen in {} zouden worden overschreven. Commit of verwijder ze eerst.";
 "Änderungen an „{}“ sichern?" = "Wijzigingen in '{}' bewaren?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "'{}': {} conflicten door samenvoegen";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… ingekort; Kopieer en Bewaar nemen alles mee.";
+"… und {} weitere Dateien" = "… meer bestanden: {}";
 "… und {} weitere Zeilen" = "… meer regels: {}";
 "… {} weitere Zeilen" = "… nog {} regels";
 "⋯ {} Zeilen ausgeblendet" = "⋯ verborgen regels: {}";

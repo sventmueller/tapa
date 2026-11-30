@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Çalışma alanının klasörü; sekmeleri burada başlar.";
 "Der Ordner ist kein Git-Repository." = "Klasör bir Git deposu değil.";
 "Der Ordner ist nicht leer." = "Klasör boş değil.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Klasör izlenmiyor; Git ne klasörü ne de içindekileri geri yükleyebilir.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Klasöre güvenilmiyor: Web’deki görüntüler yüklenmez.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Plan uygulanmaz, ajan durur";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Sayfayı gösteren işlem çöktü.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Kayıt en uzun süresine ulaştı.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Çıktı kaydedilemedi: {}";
 "Die Beschreibung ist leer." = "Açıklama boş.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT uygulaması veya başka bir Codex istemcisi bu Mac’te Remote Control’ü zaten kullanıyor";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT uygulaması veya başka bir Codex istemcisi bu Mac’te Remote Control’ü kullanıyor ve OpenAI her Mac için yalnızca bir bağlantıya izin veriyor. ChatGPT uygulamasından çıkın veya orada Remote Control’ü kapatın; ardından Codex kendiliğinden bağlanır.";
 "Die Commit-Nachricht fehlt." = "Commit iletisi eksik.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Dosya ikili veri içeriyor ve asla kaydedilmez.";
 "Die Datei gibt es noch nicht." = "Dosya henüz yok.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "İzlenmeyen dosyalar Çöp Sepeti’ne taşınır.";
 "Nicht vorgemerkte Änderungen" = "Hazırlanmamış Değişiklikler";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Hazırlanmamış değişiklikler kaybolacak, izlenmeyen dosyalar Çöp Sepeti’ne taşınacak.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Hazırlanmamış değişiklikler kaybolacak, izlenmeyen dosyalar ve klasörler Çöp Sepeti’ne taşınacak.";
 "Nicht vorhanden" = "Yüklü değil";
 "Nichts vorgemerkt." = "Hazırlanmış bir şey yok.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Hazırlanmış bir şey yok. Önce değişiklikleri hazırlayın (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Remote Control’ü Kapat";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control açık: bu Mac’in Codex oturumları telefonunuzdaki Codex’te de çalışıyor";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control açık: bu oturum telefonunuzda ve claude.ai’da da çalışıyor";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control bu Mac’te zaten kullanımda";
 "Remote Control ist unterbrochen: {}" = "Remote Control kesildi: {}";
 "Remote Control verbindet …" = "Remote Control bağlanıyor…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Ajan bitirince Remote Control oturumu devralacak";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: Anahtar Zinciri’nde";
 "{}: in Lowspeak" = "{}: Lowspeak’te";
 "{}: kein Schlüssel" = "{}: anahtar yok";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: Anahtar Zinciri’nden yükleniyor…";
 "{}: zurückgesetzt {}" = "{}: sıfırlanma: {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} token, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Değiştir…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Projedeki dosyaları değiştirir; proje dışına yazmadan veya ağa erişmeden önce sorar.";
 "Änderungen" = "Değişiklikler";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "{} dosya ve klasördeki değişiklikler atılsın mı?";
 "Änderungen an {} Dateien verwerfen?" = "{} dosyadaki değişiklikler atılsın mı?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Şu dosyalardaki değişikliklerin üzerine yazılır: {}. Önce commit edin veya atın.";
 "Änderungen an „{}“ sichern?" = "“{}” dosyasındaki değişiklikler kaydedilsin mi?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: birleştirmeden kalan {} çakışma";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… kısaltıldı; Kopyala ve Kaydet tümünü alır.";
+"… und {} weitere Dateien" = "… ve {} dosya daha";
 "… und {} weitere Zeilen" = "… ve {} satır daha";
 "… {} weitere Zeilen" = "… {} satır daha";
 "⋯ {} Zeilen ausgeblendet" = "⋯ {} satır gizlendi";

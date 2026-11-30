@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commit og push";
 "Committen und synchronisieren" = "Commit og synkroniser";
 "Das Repository wird gelesen …" = "Læser repositoryet…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mappen er ikke versionsstyret; Git kan ikke gendanne den eller dens indhold.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stashen bevares, fordi anvendelsen af den gav konflikter.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stashen ser kun det, der ligger på disken. Gem først, så dine ændringer kommer med.";
 "Details …" = "Detaljer…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Ikke alle dokumenter kunne gemmes; stashen venter.";
 "Nicht vorgemerkte Änderungen" = "Ikke-stagede ændringer";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Ikke-stagede ændringer går tabt, og arkiver, der ikke er versionsstyret, flyttes til papirkurven.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Ikke-stagede ændringer går tabt, og arkiver og mapper, der ikke er versionsstyret, flyttes til papirkurven.";
 "Nichts vorgemerkt." = "Intet er staget.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Intet er staget. Stage ændringer først (+).";
 "Nur Vorgemerktes stashen" = "Stash kun stagede ændringer";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} poster";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Kassér ændringer i {} arkiver og mapper?";
 "Änderungen an {} Dateien verwerfen?" = "Kassér ændringer i {} arkiver?";
 "Änderungen an „{}“ verwerfen?" = "Kassér ændringer i “{}”?";
 "Änderungen stashen" = "Stash ændringer";
 "„{}“ hat ungesicherte Änderungen." = "“{}” har ikke-gemte ændringer.";
 "„{}“ in den Papierkorb legen?" = "Flyt “{}” til papirkurven?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” kunne ikke flyttes til papirkurven: {}";
+"… und {} weitere Dateien" = "… flere filer: {}";

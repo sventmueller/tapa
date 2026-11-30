@@ -250,3 +250,16 @@ fn a_waiting_apply_is_forgotten_once_head_moves_on() {
     );
     assert_eq!(repository.stash_apply().unwrap(), None);
 }
+
+#[test]
+fn a_named_pipe_in_place_of_the_waiting_apply_is_an_error_without_waiting() {
+    let scratch = Scratch::new("stash-fifo");
+    let repository = scratch.repository("r", &[("a.txt", "a\n")]);
+    term_base::testing::named_pipe(&repository.git_dir().join("term-stash-apply.json"));
+    let (sender, receiver) = std::sync::mpsc::channel();
+    std::thread::spawn(move || sender.send(repository.stash_apply().is_err()));
+    let refused = receiver
+        .recv_timeout(std::time::Duration::from_secs(10))
+        .expect("the read waited for a writer to a named pipe");
+    assert!(refused);
+}

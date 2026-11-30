@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commitnout a pushnout";
 "Committen und synchronisieren" = "Commitnout a synchronizovat";
 "Das Repository wird gelesen …" = "Načítání repozitáře…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Složka není sledována; Git ji ani její obsah nemůže obnovit.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash zůstává zachován, protože při jeho použití došlo ke konfliktům.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash vidí jen to, co je na disku. Nejdřív uložte, aby v něm byly vaše změny.";
 "Details …" = "Podrobnosti…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Ne všechny dokumenty se podařilo uložit; stash čeká.";
 "Nicht vorgemerkte Änderungen" = "Nepřipravené změny";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Nepřipravené změny budou ztraceny, nesledované soubory se přesunou do koše.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Nepřipravené změny budou ztraceny, nesledované soubory a složky se přesunou do koše.";
 "Nichts vorgemerkt." = "Nic není připraveno.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nic není připraveno. Nejprve připravte změny k commitu (+).";
 "Nur Vorgemerktes stashen" = "Uložit do stashe jen připravené";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, počet položek: {}";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Zahodit změny v {} souborech a složkách?";
 "Änderungen an {} Dateien verwerfen?" = "Zahodit změny v {} souborech?";
 "Änderungen an „{}“ verwerfen?" = "Zahodit změny v „{}“?";
 "Änderungen stashen" = "Uložit změny do stashe";
 "„{}“ hat ungesicherte Änderungen." = "„{}“ obsahuje neuložené změny.";
 "„{}“ in den Papierkorb legen?" = "Přesunout „{}“ do koše?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "„{}“ se nepodařilo přesunout do koše: {}";
+"… und {} weitere Dateien" = "… zbývající soubory: {}";

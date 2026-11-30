@@ -281,6 +281,7 @@
 "fn-Taste:" = "Πλήκτρο fn:";
 "{} wird geladen: {}" = "Λήψη {}: {}";
 "{}: im Schlüsselbund" = "{}: στην κλειδοθήκη";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: φόρτωση από την κλειδοθήκη…";
 "Ändern …" = "Αλλαγή…";
 "{}: in Lowspeak" = "{}: στο Lowspeak";
 "Schlüssel übernehmen …" = "Χρήση κλειδιού…";

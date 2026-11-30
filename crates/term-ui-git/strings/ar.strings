@@ -42,6 +42,7 @@
 "Committen und pushen" = "إنشاء Commit وتنفيذ Push";
 "Committen und synchronisieren" = "إنشاء Commit والمزامنة";
 "Das Repository wird gelesen …" = "جارٍ قراءة المستودع…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "المجلد غير متتبَّع؛ لا يمكن لـ Git استعادته ولا ما فيه.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "سيبقى Stash محفوظًا لأن تطبيقه أدى إلى تعارضات.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "لا يرى Stash إلا ما هو محفوظ على القرص. احفظ أولًا لتُضمَّن تغييراتك.";
 "Details …" = "التفاصيل…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "تعذر حفظ كل المستندات؛ Stash في الانتظار.";
 "Nicht vorgemerkte Änderungen" = "التغييرات غير المجهزة";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "ستُفقد التغييرات غير المجهزة، وتُنقل الملفات غير المتتبَّعة إلى سلة المهملات.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "ستُفقد التغييرات غير المجهزة، وتُنقل الملفات والمجلدات غير المتتبَّعة إلى سلة المهملات.";
 "Nichts vorgemerkt." = "لا يوجد شيء مجهز.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "لا يوجد شيء مجهز. جهّز التغييرات أولًا (+).";
 "Nur Vorgemerktes stashen" = "تنفيذ Stash للتغييرات المجهزة فقط";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "‏{}، عدد الإدخالات: {}";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}، {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "هل تريد تجاهل التغييرات في {} من الملفات والمجلدات؟";
 "Änderungen an {} Dateien verwerfen?" = "هل تريد تجاهل التغييرات في {} من الملفات؟";
 "Änderungen an „{}“ verwerfen?" = "هل تريد تجاهل التغييرات في “{}”؟";
 "Änderungen stashen" = "تنفيذ Stash للتغييرات";
 "„{}“ hat ungesicherte Änderungen." = "يحتوي “{}” على تغييرات غير محفوظة.";
 "„{}“ in den Papierkorb legen?" = "هل تريد نقل “{}” إلى سلة المهملات؟";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "تعذّر نقل “{}” إلى سلة المهملات: {}";
+"… und {} weitere Dateien" = "… ملفات أخرى: {}";

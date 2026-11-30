@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Папка робочого простору, в якій відкриваються його вкладки.";
 "Der Ordner ist kein Git-Repository." = "Папка не є репозиторієм Git.";
 "Der Ordner ist nicht leer." = "Папка не порожня.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Папка не відстежується; Git не може відновити ні її, ні її вміст.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Немає довіри до папки: зображення з інтернету не завантажуються.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "План не буде виконано, агент зупиниться";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Процес, що показував сторінку, аварійно завершився.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Запис досяг максимальної тривалості.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Не вдалося зберегти вивід: {}";
 "Die Beschreibung ist leer." = "Опис порожній.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "застосунок ChatGPT або інший клієнт Codex уже використовує Remote Control на цьому Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Застосунок ChatGPT або інший клієнт Codex використовує Remote Control на цьому Mac, а OpenAI дозволяє лише одне підключення на Mac. Закрийте застосунок ChatGPT або вимкніть у ньому Remote Control; після цього Codex під’єднається сам.";
 "Die Commit-Nachricht fehlt." = "Немає повідомлення коміту.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Файл містить двійкові дані й ніколи не зберігається.";
 "Die Datei gibt es noch nicht." = "Файлу ще немає.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Невідстежувані файли буде переміщено в Смітник.";
 "Nicht vorgemerkte Änderungen" = "Непроіндексовані зміни";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Непроіндексовані зміни буде втрачено, невідстежувані файли — переміщено в Смітник.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Непроіндексовані зміни буде втрачено, невідстежувані файли й папки — переміщено в Смітник.";
 "Nicht vorhanden" = "Не інстальовано";
 "Nichts vorgemerkt." = "Нічого не проіндексовано.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Нічого не проіндексовано. Спершу проіндексуйте зміни (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Вимкнути Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control увімкнено: сеанси Codex цього Mac працюють також у Codex на телефоні";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control увімкнено: цей сеанс працює також на телефоні й на claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control уже використовується на цьому Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control перервано: {}";
 "Remote Control verbindet …" = "Remote Control підключається…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control перейме сеанс, щойно агент завершить роботу";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: у вʼязці";
 "{}: in Lowspeak" = "{}: у Lowspeak";
 "{}: kein Schlüssel" = "{}: немає ключа";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: завантаження з вʼязки…";
 "{}: zurückgesetzt {}" = "{}: скидання: {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{} — токенів: {}, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Змінити…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Змінює файли проєкту й питає перед записом поза ним або доступом до мережі.";
 "Änderungen" = "Зміни";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Відкинути зміни у файлах і папках ({})?";
 "Änderungen an {} Dateien verwerfen?" = "Відкинути зміни у файлах ({})?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Зміни в {} буде перезаписано. Спершу закомітьте або відкиньте їх.";
 "Änderungen an „{}“ sichern?" = "Зберегти зміни в «{}»?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "«{}»: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "«{}» — конфліктів злиття: {}";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… скорочено; «Скопіювати» і «Зберегти» беруть увесь текст.";
+"… und {} weitere Dateien" = "… і ще файлів: {}";
 "… und {} weitere Zeilen" = "… і ще рядків: {}";
 "… {} weitere Zeilen" = "… ще рядків: {}";
 "⋯ {} Zeilen ausgeblendet" = "⋯ приховано рядків: {}";

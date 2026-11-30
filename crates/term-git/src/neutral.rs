@@ -15,7 +15,7 @@
 //! `-c`, which cannot name a subsection holding `=`; git hands them on to the git processes it starts itself.
 //! [`Policy::Trusted`] adds nothing: git runs as the user's own git would, hooks included.
 
-mod config;
+pub(crate) mod config;
 
 use std::ffi::OsString;
 use std::io::Read;
@@ -24,6 +24,7 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 
 use config::Entry;
+use term_base::small_file::{self, Links};
 
 use crate::error::{Error, Result};
 
@@ -63,9 +64,12 @@ const MAX_FILES: usize = 512;
 /// The longest configuration file read.
 const MAX_FILE: u64 = 16 << 20;
 
+/// The longest `.git` file or `commondir` read; git itself refuses a `.git` file above this size.
+const MAX_POINTER: u64 = 1 << 20;
+
 /// What takes the place of a key the repository set.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Reset {
+pub(crate) enum Reset {
     /// This value.
     To(&'static str),
     /// The user's own last value of the key, or this one.
@@ -75,7 +79,7 @@ enum Reset {
 }
 
 /// What replaces `section.subsection.key` from a repository, when it names a program.
-fn reset(entry: &Entry) -> Option<Reset> {
+pub(crate) fn reset(entry: &Entry) -> Option<Reset> {
     let sub = entry.subsection.is_some();
     Some(match (entry.section.as_slice(), sub, entry.key.as_slice()) {
         (b"filter", true, b"clean" | b"smudge" | b"process") => Reset::UserOr(""),
@@ -150,18 +154,29 @@ pub(crate) fn environment(
         .find(|(name, _)| name == "HOME")
         .map(|(_, value)| PathBuf::from(value));
     let found = repository_entries(dir, home.as_deref())?;
+    Ok(configured(&found, environment, || users(dir)))
+}
+
+/// The environment that holds what the repository's entries `found` configure, with `environment` what the git gets
+/// besides; `users` reads the user's own configuration, and is only asked when a reset needs it.
+pub(crate) fn configured(
+    found: &[Entry],
+    environment: &[(OsString, OsString)],
+    users: impl FnOnce() -> UserConfig,
+) -> Vec<(OsString, OsString)> {
     let mut settings = fixed();
     let mut resets: Vec<(Vec<u8>, Reset, &Entry)> = Vec::new();
-    for entry in &found {
+    let mut seen: std::collections::HashSet<Vec<u8>> = std::collections::HashSet::new();
+    for entry in found {
         let name = entry.name();
         if let Some(how) = reset(entry)
-            && !resets.iter().any(|(seen, ..)| *seen == name)
+            && seen.insert(name.clone())
         {
             resets.push((name, how, entry));
         }
     }
     let needs_user = resets.iter().any(|(_, how, _)| !matches!(how, Reset::To(_)));
-    let user = if needs_user { users(dir) } else { UserConfig::default() };
+    let user = if needs_user { users() } else { UserConfig::default() };
     for (name, how, entry) in &resets {
         match how {
             Reset::To(value) => settings.push((name.clone(), value.as_bytes().to_vec())),
@@ -198,7 +213,7 @@ pub(crate) fn environment(
     if proxied && !users_proxy {
         env.push(("GIT_PROXY_COMMAND".into(), OsString::new()));
     }
-    Ok(env)
+    env
 }
 
 /// `settings` as git's environment of command-line configuration.
@@ -221,32 +236,49 @@ fn encoded(settings: &[(Vec<u8>, Vec<u8>)]) -> Vec<(OsString, OsString)> {
 }
 
 /// The git folder and shared git folder of the repository git finds from `dir`, and its top folder.
-fn locate(dir: &Path) -> Option<(PathBuf, PathBuf, PathBuf)> {
-    let dir = dir.canonicalize().ok()?;
+fn locate(dir: &Path) -> Result<Option<(PathBuf, PathBuf, PathBuf)>> {
+    let Ok(dir) = dir.canonicalize() else {
+        return Ok(None);
+    };
     for root in dir.ancestors() {
         let dot_git = root.join(".git");
         let Ok(meta) = std::fs::symlink_metadata(&dot_git) else {
             continue;
         };
         let git_dir = if meta.is_file() {
-            let text = std::fs::read_to_string(&dot_git).ok()?;
-            let target = text.lines().next()?.strip_prefix("gitdir:")?.trim();
-            root.join(target)
+            let text = pointer(&dot_git)?.unwrap_or_default();
+            let Some(target) = text.lines().next().and_then(|line| line.strip_prefix("gitdir:")) else {
+                return Ok(None);
+            };
+            root.join(target.trim())
         } else {
             dot_git
         };
-        let common = match std::fs::read_to_string(git_dir.join("commondir")) {
-            Ok(text) => git_dir.join(text.trim_end_matches(['\n', '\r'])),
-            Err(_) => git_dir.clone(),
+        let common = match pointer(&git_dir.join("commondir"))? {
+            Some(text) => git_dir.join(text.trim_end_matches(['\n', '\r'])),
+            None => git_dir.clone(),
         };
-        return Some((git_dir, common, root.to_path_buf()));
+        return Ok(Some((git_dir, common, root.to_path_buf())));
     }
-    None
+    Ok(None)
+}
+
+/// The text of one of git's pointer files, `None` when there is none; one that is a link, a pipe, a device, too large
+/// or not UTF-8 cannot be checked.
+fn pointer(path: &Path) -> Result<Option<String>> {
+    match small_file::read_to_string(path, MAX_POINTER, Links::Refuse) {
+        Ok(text) => Ok(Some(text)),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(_) => Err(Error::UncheckedConfig {
+            path: path.to_path_buf(),
+            why: "not a regular file of git's own size",
+        }),
+    }
 }
 
 /// Every entry of the configuration git reads for the repository found from `dir`, and of its submodules.
 fn repository_entries(dir: &Path, home: Option<&Path>) -> Result<Vec<Entry>> {
-    let Some((git_dir, common, root)) = locate(dir) else {
+    let Some((git_dir, common, root)) = locate(dir)? else {
         return Ok(Vec::new());
     };
     let mut files = vec![
@@ -255,7 +287,7 @@ fn repository_entries(dir: &Path, home: Option<&Path>) -> Result<Vec<Entry>> {
         common.join("config.worktree"),
     ];
     submodule_configs(&common.join("modules"), 0, &mut files);
-    for embedded in embedded_submodules(&root) {
+    for embedded in embedded_submodules(&root)? {
         files.push(embedded.join("config"));
         submodule_configs(&embedded.join("modules"), 0, &mut files);
     }
@@ -294,18 +326,26 @@ fn submodule_configs(modules: &Path, depth: usize, files: &mut Vec<PathBuf>) {
 }
 
 /// The `.git` folders inside the working tree of the submodules `.gitmodules` names.
-fn embedded_submodules(root: &Path) -> Vec<PathBuf> {
-    let Ok(text) = std::fs::read(root.join(".gitmodules")) else {
-        return Vec::new();
+fn embedded_submodules(root: &Path) -> Result<Vec<PathBuf>> {
+    let file = root.join(".gitmodules");
+    let text = match small_file::read(&file, MAX_FILE, Links::Follow) {
+        Ok(text) => text,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(_) => {
+            return Err(Error::UncheckedConfig {
+                path: file,
+                why: "not a regular file of a configuration's size",
+            });
+        }
     };
-    config::entries(&text)
+    Ok(config::entries(&text)
         .unwrap_or_default()
         .into_iter()
         .filter(|entry| entry.section == b"submodule" && entry.key == b"path")
         .filter_map(|entry| entry.value)
         .map(|path| root.join(Path::new(std::ffi::OsStr::from_bytes(&path))).join(".git"))
         .filter(|git| git.is_dir())
-        .collect()
+        .collect())
 }
 
 /// Configuration files with what they include.

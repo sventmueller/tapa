@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "مجلد مساحة العمل، الذي تبدأ فيه علامات تبويبها.";
 "Der Ordner ist kein Git-Repository." = "المجلد ليس مستودع Git.";
 "Der Ordner ist nicht leer." = "المجلد ليس فارغًا.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "المجلد غير متتبَّع؛ لا يمكن لـ Git استعادته ولا ما فيه.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "المجلد غير موثوق به: لا تُحمَّل الصور من الويب.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "لن يتم تنفيذ الخطة، وسيتوقف الوكيل";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "تعطلت العملية التي كانت تعرض الصفحة.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "بلغ التسجيل مدته القصوى.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "تعذر حفظ المخرجات: {}";
 "Die Beschreibung ist leer." = "الوصف فارغ.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "تطبيق ChatGPT أو عميل Codex آخر يستخدم Remote Control على جهاز Mac هذا بالفعل";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "يستخدم تطبيق ChatGPT أو عميل Codex آخر Remote Control على جهاز Mac هذا، ولا تسمح OpenAI إلا باتصال واحد لكل جهاز Mac. أنهِ تطبيق ChatGPT أو أوقف Remote Control فيه، وبعدها يتصل Codex من تلقاء نفسه.";
 "Die Commit-Nachricht fehlt." = "رسالة Commit مفقودة.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "يحتوي الملف على بيانات ثنائية ولن يتم حفظه أبدًا.";
 "Die Datei gibt es noch nicht." = "الملف غير موجود بعد.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "تُنقل الملفات غير المتتبَّعة إلى سلة المهملات.";
 "Nicht vorgemerkte Änderungen" = "التغييرات غير المجهزة";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "ستُفقد التغييرات غير المجهزة، وتُنقل الملفات غير المتتبَّعة إلى سلة المهملات.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "ستُفقد التغييرات غير المجهزة، وتُنقل الملفات والمجلدات غير المتتبَّعة إلى سلة المهملات.";
 "Nicht vorhanden" = "غير مثبّت";
 "Nichts vorgemerkt." = "لا يوجد شيء مجهز.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "لا يوجد شيء مجهز. جهّز التغييرات أولًا (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "إيقاف Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control قيد التشغيل: تعمل جلسات Codex على جهاز Mac هذا أيضًا في Codex على هاتفك";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control قيد التشغيل: تعمل هذه الجلسة أيضًا على هاتفك وعلى claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control قيد الاستخدام بالفعل على جهاز Mac هذا";
 "Remote Control ist unterbrochen: {}" = "انقطع Remote Control: {}";
 "Remote Control verbindet …" = "جارٍ اتصال Remote Control…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "سيتولى Remote Control الجلسة بعد انتهاء الوكيل";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "‏{}: في سلسلة المفاتيح";
 "{}: in Lowspeak" = "‏{}: في Lowspeak";
 "{}: kein Schlüssel" = "‏{}: لا يوجد مفتاح";
+"{}: wird aus dem Schlüsselbund geladen …" = "‏{}: جارٍ التحميل من سلسلة المفاتيح…";
 "{}: zurückgesetzt {}" = "‏{}: يُعاد التعيين في {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} رمز مميز، {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "تغيير…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "يغيّر ملفات المشروع ويسأل قبل الكتابة خارجه أو الوصول إلى الشبكة.";
 "Änderungen" = "التغييرات";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "هل تريد تجاهل التغييرات في {} من الملفات والمجلدات؟";
 "Änderungen an {} Dateien verwerfen?" = "هل تريد تجاهل التغييرات في {} من الملفات؟";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "ستتم الكتابة فوق التغييرات في {}. أنشئ لها Commit أو تجاهلها أولًا.";
 "Änderungen an „{}“ sichern?" = "هل تريد حفظ التغييرات في “{}”؟";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "«{}»: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "‏“{}”: تعارضات ناتجة عن الدمج: {}";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… مختصرة؛ النسخ والحفظ يشملان كل شيء.";
+"… und {} weitere Dateien" = "… ملفات أخرى: {}";
 "… und {} weitere Zeilen" = "… أسطر أخرى: {}";
 "… {} weitere Zeilen" = "… أسطر إضافية: {}";
 "⋯ {} Zeilen ausgeblendet" = "⋯ أسطر مخفية: {}";

@@ -329,8 +329,14 @@ impl State {
 /// The file rows that changed from `old` to `new` when nothing else did and every section kept its files in their
 /// order; `None` when more changed.
 fn changed_files(old: &Model, new: &Model) -> Option<Vec<RowKey>> {
-    let rest_alike =
-        old.stashes == new.stashes && old.commits == new.commits && old.graph == new.graph && old.more == new.more;
+    let left_out_alike = [Section::Conflicts, Section::Staged, Section::Changes]
+        .into_iter()
+        .all(|section| old.left_out(section) == new.left_out(section));
+    let rest_alike = old.stashes == new.stashes
+        && old.commits == new.commits
+        && old.graph == new.graph
+        && old.more == new.more
+        && left_out_alike;
     if !rest_alike {
         return None;
     }

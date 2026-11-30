@@ -281,6 +281,7 @@
 "fn-Taste:" = "מקש fn:";
 "{} wird geladen: {}" = "מוריד את {}: {}";
 "{}: im Schlüsselbund" = "‏{}: בצרור המפתחות";
+"{}: wird aus dem Schlüsselbund geladen …" = "‏{}: נטען מצרור המפתחות…";
 "Ändern …" = "שינוי…";
 "{}: in Lowspeak" = "‏{}: ב-Lowspeak";
 "Schlüssel übernehmen …" = "שימוש במפתח…";

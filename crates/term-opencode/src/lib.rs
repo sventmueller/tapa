@@ -115,6 +115,9 @@
 
 pub mod capabilities;
 mod diff;
+#[cfg(feature = "fuzzing")]
+#[doc(hidden)]
+pub mod fuzzing;
 mod http;
 pub mod launch;
 pub mod manage;

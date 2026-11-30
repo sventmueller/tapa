@@ -1,15 +1,15 @@
-## Kisebb frissítések
+## Fürgébb gépelés
 
-A frissítések mostantól csak azt töltik le, ami megváltozott, nem a teljes lemezképet, és maga a lemezkép is nagyjából negyedével kisebb.
+Bekapcsolt parancsszínezéssel minden karakter már a következő képkockában megjelenik a színeivel együtt, a rövid, színtelen felvillanás nélkül. A javaslatok nagyjából 25-ször gyorsabban keresik ki a parancsok leírását, az új lapok és felosztások pedig anélkül indítják el a shelljüket, hogy feltartanák az ablakot.
 
-## Gyorsabb működés
+## Gyorsabb indulás
 
-A promptnál való gépelés már nem vár a lemezre: a kiegészítések, a parancselőzmények és a parancsszínek a háttérben készülnek el. A billentyűleütések akkor is eljutnak egy programhoz, ha az kimenettel árasztja el a terminált, a sima szöveges kimenet pedig ismét olyan gyors, mint az 1.0.10 előtt. A lapváltás kevesebb munkával jár, az ügynöklapok pedig már nem építik újra a beszélgetést egy hosszú válasz minden szavánál vagy egy futó parancs minden soránál.
+A Tapa gyorsabban indul: a shaderek gyorsítótárból töltődnek be, a frissítő és a menük pedig az első ablak megjelenése után állnak be.
 
-## Kisebb memóriaigény
+## Nagyobb megbízhatóság
 
-Az összes terminál egyetlen közös glifa-gyorsítótárat használ, amely a korábbi méretének negyede. Az elrejtett és a takarásban lévő ablakok visszaadják a grafikus memóriájukat, a Git-panel csak megnyitáskor épül fel, és annak a munkaterületnek az ablakai, amely 15 perce nem volt látható, felszabadulnak. Az ügynökbeszélgetések kevesebb kész nézetet tartanak meg.
+A projektek különleges fájljai, például egy pipe a `.git`-ben vagy egy szándékosan módosított `.editorconfig`, többé nem tudják lefagyasztani vagy összeomlasztani a Tapát, a Git-panel pedig egy nem követett mappát egyetlen sorként mutat. A „Gyors megnyitás” már nem pásztázza végig a teljes saját mappát, az SSH-kapcsolatok már nem tartják fel az ablakot, az összeomlás után megmaradt kapcsolatok pedig a következő indításkor véget érnek. A kulcskarika kérései már nem fagyasztják le az indítást, a kilépést, a mentést, a diktálást és az SSH-jelszavakat, az ügynökök pedig tovább futnak, ha hibás formátumú kimenetet kapnak. A programok és weboldalak értesítései és letöltési párbeszédablakai korlátozva vannak.
 
-## Megbízhatóbb működés
+## Adatvédelem és Codex
 
-A programok többé nem tudják lefagyasztani vagy összeomlasztani a Tapát képekkel, regisztrált glifákkal vagy 3D-modellekkel: a fájlok és képek időkorláttal töltődnek be a háttérben, az animációk, glifák és modellek pedig memóriakorlátokon belül maradnak. A munkaterületek egy változás után 30 másodperccel mentődnek, nem csupán a Tapából való kilépéskor, és egy olvashatatlan mentett állapot félrekerül, ahelyett hogy felülíródna. Az ügynökök sérült beállításfájljai többé nem állnak vissza alapértékre, és egy második Tapa-példány már nem veszi át az első SSH-jelszókéréseit. Ha a Tapa egy része a háttérben meghibásodik, az érintett lap szabályosan bezárul, a hiba pedig a naplóba kerül.
+A parancselőzmények kitakarják a titkokat, például a tokeneket és a jelszavakat, a korábban mentett parancsokban is, a leállított ügynökök naplója pedig már nem rögzíti a promptokat. A Codex-lapok mostantól jelzik, ha a ChatGPT alkalmazás már használja a Remote Controlt ezen a Macen, és azt is, hogyan lehet felszabadítani.

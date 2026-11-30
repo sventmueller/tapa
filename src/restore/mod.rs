@@ -3,23 +3,28 @@
 //! session's folder and title and, where the settings say so, the last lines of its history. Only shells start again, in the stored
 //! folders, agent tabs, which resume their sessions (E21), and browser tabs at their pages (E22); the programs that ran in the shells do not (R7, F149 is
 //! after version 1). The state is sealed on disk (E17) in
-//! the data folder of the product's identity and read once at start.
+//! the data folder of the product's identity and read once at start. Neither the launch nor a quit waits for the
+//! keychain longer than a few seconds.
+
+mod arrival;
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Condvar, Mutex};
 use std::time::{Duration, Instant};
 
-use serde::{Deserialize, Serialize};
 use term_base::{IgnoringPoison, LockIgnoringPoison};
-use term_panes::layout::Layout;
+pub(crate) use term_restore::{
+    Saved, SavedAgent, SavedBrowser, SavedFile, SavedGroup, SavedSession, SavedWindow, SavedWorkspace,
+};
+use term_restore::{VERSION, read};
 
+use self::arrival::{Arrival, NotNow, Stored, Waited};
 use crate::state::{app, try_app};
 use crate::window::Window;
 
-/// The layout of the stored file; the one before workspaces is taken over, another one is not read.
-const VERSION: u32 = 2;
 /// The most bytes of history kept per session, however short its lines.
 const MAX_SESSION_BYTES: usize = 512 * 1024;
 /// The most bytes of history kept for all sessions together.
@@ -29,162 +34,15 @@ const FILE: &str = "restore.sealed";
 const UNREADABLE_KEPT: usize = 3;
 /// How long after the last change of tabs or panes the windows are stored, at most what a crash loses of them.
 const SETTLE: Duration = Duration::from_secs(30);
+/// How long the launch waits for the stored windows before it opens a new one; they open when they come.
+const LAUNCH_WAIT: Duration = Duration::from_secs(2);
+/// How long a quit waits for the windows to be stored.
+const QUIT_WAIT: Duration = Duration::from_secs(2);
 
-/// What is stored of all windows.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub(crate) struct Saved {
-    pub(crate) version: u32,
-    pub(crate) windows: Vec<SavedWindow>,
-}
-
-/// One window: where it was and its workspaces.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub(crate) struct SavedWindow {
-    /// Origin and size in screen points.
-    pub(crate) frame: Option<[f64; 4]>,
-    pub(crate) workspaces: Vec<SavedWorkspace>,
-    /// The index of the workspace selected.
-    #[serde(default)]
-    pub(crate) selected: Option<usize>,
-    /// Whether the user had hidden the sidebar.
-    #[serde(default)]
-    pub(crate) sidebar_hidden: bool,
-    /// How wide the sidebar was, in points.
-    #[serde(default)]
-    pub(crate) sidebar_width: Option<f64>,
-    /// Whether it was stored without its Terminal; before that, its first workspace in the settings' folder was what
-    /// the Terminal now is.
-    #[serde(default)]
-    pub(crate) without_scratch: bool,
-}
-
-/// One workspace: its folder, the name the user gave it, and its tabs.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub(crate) struct SavedWorkspace {
-    pub(crate) base: PathBuf,
-    #[serde(default)]
-    pub(crate) name: Option<String>,
-    pub(crate) layout: Layout<SavedSession>,
-    /// Whether the user trusted it (E21).
-    #[serde(default)]
-    pub(crate) trusted: bool,
-    /// Its agent tabs, which resume their sessions (E21).
-    #[serde(default)]
-    pub(crate) agents: Vec<SavedAgent>,
-    /// Its browser tabs, which load their pages again once they first show (E22).
-    #[serde(default)]
-    pub(crate) browsers: Vec<SavedBrowser>,
-    /// Its editor tabs, which read their files again (E22).
-    #[serde(default)]
-    pub(crate) files: Vec<SavedFile>,
-    /// The file list and the Git panel in its sidebar entry, open or not, with their heights (E22).
-    #[serde(default)]
-    pub(crate) panels: crate::panels::Panels,
-    /// The windows the user dragged out of its tab group, which come back beside it.
-    #[serde(default)]
-    pub(crate) separate: Vec<SavedGroup>,
-    /// The machine of a remote workspace, whose `base` is its placeholder folder on this Mac (E25).
-    #[serde(default)]
-    pub(crate) remote: Option<term_remote::Target>,
-}
-
-/// A tab group of a workspace's windows apart from its main one: the places of its tabs among the workspace's tabs
-/// stored, terminals and agents together, and its frame.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub(crate) struct SavedGroup {
-    pub(crate) tabs: Vec<usize>,
-    pub(crate) frame: [f64; 4],
-}
-
-/// An agent tab: where it stood among the workspace's tabs and the agent's id of its session.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub(crate) struct SavedAgent {
-    pub(crate) at: usize,
-    pub(crate) session: String,
-    #[serde(default)]
-    pub(crate) selected: bool,
-}
-
-/// A browser tab: where it stood among the workspace's tabs and the address of its page.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub(crate) struct SavedBrowser {
-    pub(crate) at: usize,
-    pub(crate) url: String,
-    #[serde(default)]
-    pub(crate) selected: bool,
-}
-
-/// An editor tab: where it stood among the workspace's tabs and its file.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub(crate) struct SavedFile {
-    pub(crate) at: usize,
-    pub(crate) path: PathBuf,
-    #[serde(default)]
-    pub(crate) selected: bool,
-}
-
-/// A window as the layout before workspaces stored it: its tabs only.
-#[derive(Debug, Deserialize)]
-struct SavedWindowV1 {
-    frame: Option<[f64; 4]>,
-    layout: Layout<SavedSession>,
-}
-
-impl SavedWindowV1 {
-    /// The window with its tabs in one workspace, whose folder is that of the active pane of the first tab.
-    fn migrated(self) -> SavedWindow {
-        let base = self
-            .layout
-            .tabs
-            .first()
-            .and_then(|tab| {
-                let sessions: Vec<&SavedSession> =
-                    tab.root.panes().into_iter().flat_map(|pane| &pane.documents).collect();
-                sessions
-                    .iter()
-                    .find(|session| session.focused)
-                    .or(sessions.first())
-                    .map(|session| session.folder.clone())
-            })
-            .unwrap_or_else(term_base::home);
-        SavedWindow {
-            frame: self.frame,
-            workspaces: vec![SavedWorkspace {
-                base,
-                name: None,
-                layout: self.layout,
-                trusted: false,
-                agents: Vec::new(),
-                browsers: Vec::new(),
-                files: Vec::new(),
-                panels: crate::panels::Panels::default(),
-                separate: Vec::new(),
-                remote: None,
-            }],
-            selected: Some(0),
-            sidebar_hidden: false,
-            sidebar_width: None,
-            without_scratch: false,
-        }
-    }
-}
-
-/// One session of a pane.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub(crate) struct SavedSession {
-    pub(crate) folder: PathBuf,
-    #[serde(default)]
-    pub(crate) title: Option<String>,
-    /// Whether its pane was the active one of its tab.
-    #[serde(default)]
-    pub(crate) focused: bool,
-    /// The last rows of its history and screen, oldest first.
-    #[serde(default)]
-    pub(crate) rows: Vec<String>,
-    /// Whether its input field was on (F209); none from before that was stored, which follows the settings.
-    #[serde(default)]
-    pub(crate) field: Option<bool>,
-}
+/// The stored windows on their way to the launch.
+static ARRIVAL: Arrival = Arrival::new();
+/// Set while the stored windows are not back, so that nothing is stored over them.
+static HELD: AtomicBool = AtomicBool::new(false);
 
 /// How many bytes of history the sessions still stored may take.
 pub(crate) struct Budget(usize);
@@ -208,8 +66,6 @@ impl Budget {
 thread_local! {
     /// The stored rows of restored sessions until their shells start, by session view.
     static ROWS: RefCell<HashMap<u64, Vec<String>>> = RefCell::new(HashMap::new());
-    /// Reads and decrypts the saved layout while AppKit builds the menus and installs the app delegate.
-    static LOADING: RefCell<Option<std::thread::JoinHandle<Option<Saved>>>> = const { RefCell::new(None) };
     /// When tabs or panes last changed since the windows were last stored.
     static CHANGED: Cell<Option<Instant>> = const { Cell::new(None) };
 }
@@ -261,10 +117,14 @@ pub(crate) fn folder() -> PathBuf {
     term_base::data_dir()
 }
 
-/// The key; a self-test keeps its own beside the state, so it never asks for the keychain.
-fn key(folder: &Path) -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> {
-    #[cfg(feature = "selftest")]
-    if std::env::var_os("TAPA_SELFTEST").is_some() {
+/// Whether this is a self-test, which keeps its key beside the state, so it never asks for the keychain.
+fn own_key() -> bool {
+    cfg!(feature = "selftest") && std::env::var_os("TAPA_SELFTEST").is_some()
+}
+
+/// The key, waiting at most `limit` for the keychain, without a limit for `None`, which the main thread never asks.
+fn key(folder: &Path, limit: Option<Duration>) -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> {
+    if own_key() {
         let path = folder.join("restore.key");
         if let Some(key) = std::fs::read(&path).ok().and_then(|bytes| bytes.try_into().ok()) {
             return Ok(key);
@@ -273,13 +133,25 @@ fn key(folder: &Path) -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> 
         let _ = term_base::atomic_write::write(&path, &key);
         return Ok(key);
     }
-    let _ = folder;
-    term_seal::key()
+    match limit {
+        Some(limit) => term_seal::key_within(limit),
+        None => term_seal::key(),
+    }
 }
 
-/// The key that seals what the app keeps on disk (E17), the restore's and the editors' copies of unsaved text alike.
+/// The key that seals what the app keeps on disk (E17), the restore's and the editors' copies of unsaved text alike,
+/// without waiting: `SealError::Waiting` while the keychain has not answered.
 pub(crate) fn seal_key() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> {
-    key(&folder())
+    key(&folder(), Some(Duration::ZERO))
+}
+
+/// Runs `then` once the keychain answered for the key, on whichever thread heard the answer.
+pub(crate) fn when_key(then: impl FnOnce() + Send + 'static) {
+    if own_key() {
+        then();
+    } else {
+        term_seal::when_key(move |_| then());
+    }
 }
 
 /// Has the windows stored `SETTLE` after the last change of tabs or panes, which the next change puts off, so that a
@@ -327,6 +199,9 @@ pub(crate) fn save() {
     }
     let Some(app) = try_app() else { return };
     crate::window::store_last_window();
+    if HELD.load(Ordering::Relaxed) {
+        return;
+    }
     let config = app.config();
     let folder = folder();
     if !config.restore.enabled {
@@ -352,11 +227,26 @@ pub(crate) fn save() {
     });
 }
 
-/// The final snapshot supersedes queued ones and must reach disk before the app can exit.
+/// The final snapshot supersedes queued ones and must reach disk before the app can exit, unless the keychain keeps the
+/// writer waiting for the key; the windows stored before then stay.
 pub(crate) fn save_at_quit() {
     save();
-    let state = SAVE.0.lock_ignoring_poison();
-    drop(SAVE.1.wait_while(state, |state| state.running).ignoring_poison());
+    if !written(&SAVE, QUIT_WAIT) {
+        term_base::diag::report(
+            "storing the windows",
+            format!("not done {QUIT_WAIT:?} into the quit; the windows stored before stay"),
+        );
+    }
+}
+
+/// Waits at most `limit` for the writer of `saves` to finish; whether it did.
+fn written(saves: &(Mutex<Saves>, Condvar), limit: Duration) -> bool {
+    let state = saves.0.lock_ignoring_poison();
+    let (state, _) = saves
+        .1
+        .wait_timeout_while(state, limit, |state| state.running)
+        .ignoring_poison();
+    !state.running
 }
 
 struct Save {
@@ -418,34 +308,82 @@ fn save_pending() {
 
 fn write(folder: &Path, path: &Path, saved: &Saved) -> Result<(), String> {
     let plain = serde_json::to_vec(saved).map_err(|error| error.to_string())?;
-    let key = key(folder).map_err(|error| error.to_string())?;
+    let key = key(folder, None).map_err(|error| error.to_string())?;
     let sealed = term_seal::seal(&key, &plain).map_err(|error| error.to_string())?;
     term_base::atomic_write::write(path, &sealed).map_err(|error| error.to_string())
 }
 
-/// Starts reading the last layout before AppKit launches the first window.
+/// Starts reading the last layout before AppKit launches the first window, and asks the keychain for the key the
+/// editors' copies of unsaved text are sealed with too.
 pub(crate) fn prepare() {
-    if app().config().restore.enabled {
-        let loading = std::thread::Builder::new()
-            .name("reading saved windows".into())
-            .spawn(|| {
-                term_base::priority::user_initiated();
-                load()
-            })
-            .ok();
-        LOADING.with(|slot| slot.replace(loading));
+    let folder = folder();
+    let _ = key(&folder, Some(Duration::ZERO));
+    if !app().config().restore.enabled {
+        return;
+    }
+    ARRIVAL.start();
+    let started = term_base::thread::detach("reading saved windows", move || {
+        term_base::priority::user_initiated();
+        if let Some(late) = ARRIVAL.deliver(load_from(&folder, || key(&folder, None))) {
+            term_base::main_soon(move || reopen_late(late));
+        }
+    });
+    if let Err(unstarted) = started {
+        term_base::diag::report("reading the stored windows", &unstarted.error);
+        ARRIVAL.unstarted();
     }
 }
 
-/// Opens the windows stored when the app last quit; whether one opened.
+/// Opens the windows stored when the app last quit; whether one opened. Windows the keychain keeps back longer than
+/// the launch waits open once it answers.
 pub(crate) fn reopen() -> bool {
     if !app().config().restore.enabled {
         return false;
     }
-    let saved = LOADING
-        .with(|slot| slot.take())
-        .and_then(|loading| loading.join().ok())
-        .unwrap_or_else(load);
+    let stored = match ARRIVAL.wait(LAUNCH_WAIT) {
+        Waited::Read(stored) => stored,
+        Waited::Unstarted => {
+            let folder = folder();
+            load_from(&folder, || key(&folder, Some(LAUNCH_WAIT)))
+        }
+        Waited::Late => {
+            HELD.store(true, Ordering::Relaxed);
+            term_base::diag::report(
+                "restoring the windows",
+                format!("not read within {LAUNCH_WAIT:?}; they open once the keychain answers"),
+            );
+            return false;
+        }
+    };
+    open(stored)
+}
+
+/// The stored windows the keychain held back past the launch, now that it answered.
+fn reopen_late(stored: Stored) {
+    if crate::quit::left() || try_app().is_none() {
+        return;
+    }
+    term_base::guarded((), || {
+        open(stored);
+    });
+}
+
+/// Opens the windows of `stored`; whether one opened. Until they could be read nothing is stored over them.
+fn open(stored: Stored) -> bool {
+    let saved = match stored {
+        Ok(saved) => {
+            HELD.store(false, Ordering::Relaxed);
+            saved
+        }
+        Err(NotNow) => {
+            HELD.store(true, Ordering::Relaxed);
+            term_base::diag::report(
+                "restoring the windows",
+                "the keychain did not answer; they stay stored for the next start",
+            );
+            None
+        }
+    };
     let Some(saved) = saved else { return false };
     for window in &saved.windows {
         Window::reopen(window);
@@ -453,28 +391,24 @@ pub(crate) fn reopen() -> bool {
     !saved.windows.is_empty()
 }
 
-fn load() -> Option<Saved> {
-    let folder = folder();
-    load_from(&folder, || key(&folder))
-}
-
 /// The state stored in `folder`, opened with `key`; one that does not open is set aside, as the next save would write
-/// over it and the key it needs, gone after a keychain reset, may come back.
-fn load_from(
-    folder: &Path,
-    key: impl FnOnce() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>,
-) -> Option<Saved> {
+/// over it and the key it needs, gone after a keychain reset, may come back. One whose key the keychain has not given
+/// yet stays.
+fn load_from(folder: &Path, key: impl FnOnce() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>) -> Stored {
     let path = folder.join(FILE);
     let saved = match std::fs::read(&path) {
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return None,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(error) => Err(error.to_string()),
-        Ok(sealed) => key()
-            .map_err(|error| error.to_string())
-            .and_then(|key| term_seal::open(&key, &sealed).map_err(|error| error.to_string()))
-            .and_then(|plain| read(&plain)),
+        Ok(sealed) => match key() {
+            Err(term_seal::SealError::Waiting) => return Err(NotNow),
+            key => key
+                .map_err(|error| error.to_string())
+                .and_then(|key| term_seal::open(&key, &sealed).map_err(|error| error.to_string()))
+                .and_then(|plain| read(&plain)),
+        },
     };
     let error = match saved {
-        Ok(saved) => return Some(saved),
+        Ok(saved) => return Ok(Some(saved)),
         Err(error) => error,
     };
     let kept = match set_aside(folder) {
@@ -482,7 +416,7 @@ fn load_from(
         Err(why) => format!("it could not be set aside: {why}"),
     };
     term_base::diag::report("restoring the windows", format!("{error}; {kept}"));
-    None
+    Ok(None)
 }
 
 /// Renames the stored state to the next `restore.sealed.unreadable-<n>`, keeping only the newest few of those.
@@ -504,33 +438,9 @@ fn set_aside(folder: &Path) -> std::io::Result<PathBuf> {
     Ok(target)
 }
 
-fn read(plain: &[u8]) -> Result<Saved, String> {
-    #[derive(Deserialize)]
-    struct Version {
-        version: u32,
-    }
-    #[derive(Deserialize)]
-    struct SavedV1 {
-        windows: Vec<SavedWindowV1>,
-    }
-    let Version { version } = serde_json::from_slice(plain).map_err(|error| error.to_string())?;
-    match version {
-        VERSION => serde_json::from_slice(plain).map_err(|error| error.to_string()),
-        1 => {
-            let old: SavedV1 = serde_json::from_slice(plain).map_err(|error| error.to_string())?;
-            Ok(Saved {
-                version: VERSION,
-                windows: old.windows.into_iter().map(SavedWindowV1::migrated).collect(),
-            })
-        }
-        _ => Err(format!("stored by a layout {version} this build does not read")),
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use term_panes::layout::{Node, Pane, WindowTab};
 
     #[test]
     fn a_save_before_shell_start_keeps_the_budgeted_history_for_next_time() {
@@ -540,198 +450,6 @@ mod tests {
         assert!(pending_rows(42, 3, 6).is_empty());
         assert_eq!(take_rows(42), ["old", "newer", "latest"]);
         assert!(pending_rows(42, 3, 100).is_empty());
-    }
-
-    fn session(folder: &str, rows: &[&str]) -> SavedSession {
-        SavedSession {
-            folder: folder.into(),
-            title: Some("✳ agent".into()),
-            focused: false,
-            rows: rows.iter().map(|row| (*row).to_string()).collect(),
-            field: Some(true),
-        }
-    }
-
-    fn split_tab() -> WindowTab<SavedSession> {
-        WindowTab {
-            root: Node::Split {
-                side_by_side: true,
-                children: vec![
-                    Node::Pane(Pane {
-                        documents: vec![session("/tmp", &["$ ls", "a b"])],
-                        selected: 0,
-                    }),
-                    Node::Pane(Pane {
-                        documents: vec![SavedSession {
-                            focused: true,
-                            ..session("/", &[])
-                        }],
-                        selected: 0,
-                    }),
-                ],
-                shares: vec![0.3, 0.7],
-            },
-        }
-    }
-
-    #[test]
-    fn workspaces_with_their_tabs_survive_the_round_trip_through_the_seal() {
-        let saved = Saved {
-            version: VERSION,
-            windows: vec![SavedWindow {
-                frame: Some([10.0, 20.0, 800.0, 600.0]),
-                workspaces: vec![
-                    SavedWorkspace {
-                        base: "/tmp".into(),
-                        name: Some("Scratch".into()),
-                        layout: Layout {
-                            tabs: vec![split_tab(), split_tab()],
-                            selected: Some(1),
-                        },
-                        trusted: true,
-                        agents: vec![SavedAgent {
-                            at: 1,
-                            session: "4f1c".into(),
-                            selected: false,
-                        }],
-                        browsers: vec![SavedBrowser {
-                            at: 3,
-                            url: "http://localhost:5173/".into(),
-                            selected: false,
-                        }],
-                        files: vec![SavedFile {
-                            at: 4,
-                            path: "/tmp/notes.md".into(),
-                            selected: true,
-                        }],
-                        panels: crate::panels::Panels {
-                            files: crate::panels::State { open: true },
-                            git: crate::panels::State::default(),
-                        },
-                        separate: vec![SavedGroup {
-                            tabs: vec![2],
-                            frame: [900.0, 20.0, 700.0, 500.0],
-                        }],
-                        remote: Some(term_remote::Target {
-                            host: "box".into(),
-                            port: Some(2222),
-                            user: Some("sven".into()),
-                            folder: "app".into(),
-                        }),
-                    },
-                    SavedWorkspace {
-                        base: "/".into(),
-                        name: None,
-                        layout: Layout {
-                            tabs: vec![split_tab()],
-                            selected: Some(0),
-                        },
-                        trusted: false,
-                        agents: Vec::new(),
-                        browsers: Vec::new(),
-                        files: Vec::new(),
-                        panels: crate::panels::Panels::default(),
-                        separate: Vec::new(),
-                        remote: None,
-                    },
-                ],
-                selected: Some(1),
-                sidebar_hidden: true,
-                sidebar_width: Some(260.0),
-                without_scratch: true,
-            }],
-        };
-        let key = [9u8; term_seal::KEY_LEN];
-        let plain = serde_json::to_vec(&saved).unwrap();
-        let sealed = term_seal::seal(&key, &plain).unwrap();
-        let back = read(&term_seal::open(&key, &sealed).unwrap()).unwrap();
-        assert_eq!(back, saved);
-    }
-
-    #[test]
-    fn a_window_stored_before_workspaces_comes_back_as_one_workspace() {
-        let old = serde_json::json!({
-            "version": 1,
-            "windows": [{
-                "frame": [10.0, 20.0, 800.0, 600.0],
-                "layout": { "tabs": [split_tab(), split_tab()], "selected": 1 },
-            }],
-        });
-        let back = read(&serde_json::to_vec(&old).unwrap()).unwrap();
-        let [window] = &back.windows[..] else {
-            panic!("{back:?}")
-        };
-        let [workspace] = &window.workspaces[..] else {
-            panic!("{window:?}")
-        };
-        assert_eq!(workspace.base, PathBuf::from("/"), "the active pane's folder");
-        assert_eq!(workspace.layout.tabs.len(), 2);
-        assert_eq!(workspace.layout.selected, Some(1));
-        assert_eq!(window.selected, Some(0));
-        assert!(!workspace.trusted, "a workspace is not trusted until the user says so");
-        assert!(workspace.agents.is_empty());
-    }
-
-    #[test]
-    fn a_window_stored_before_native_tabs_still_opens() {
-        let old = serde_json::json!({
-            "version": 2,
-            "windows": [{
-                "frame": [10.0, 20.0, 800.0, 600.0],
-                "workspaces": [{
-                    "base": "/tmp",
-                    "layout": { "tabs": [split_tab()], "selected": 0 },
-                }],
-                "selected": 0,
-                "sidebar_hidden": true,
-            }],
-        });
-        let back = read(&serde_json::to_vec(&old).unwrap()).unwrap();
-        let [window] = &back.windows[..] else {
-            panic!("{back:?}")
-        };
-        assert!(window.sidebar_hidden);
-        assert_eq!(window.sidebar_width, None, "the sidebar opens as wide as a new one");
-        assert!(
-            window.workspaces[0].separate.is_empty(),
-            "every tab back in its workspace's group"
-        );
-    }
-
-    #[test]
-    fn a_window_with_only_its_terminal_keeps_its_frame_and_sidebar() {
-        let saved = Saved {
-            version: VERSION,
-            windows: vec![SavedWindow {
-                frame: Some([40.0, 60.0, 1200.0, 800.0]),
-                workspaces: Vec::new(),
-                selected: None,
-                sidebar_hidden: true,
-                sidebar_width: Some(300.0),
-                without_scratch: true,
-            }],
-        };
-        let back = read(&serde_json::to_vec(&saved).unwrap()).unwrap();
-        assert_eq!(back, saved);
-    }
-
-    #[test]
-    fn a_session_stored_before_its_field_was_follows_the_settings() {
-        let old = serde_json::json!({ "folder": "/tmp", "rows": ["$ ls"] });
-        let session: SavedSession = serde_json::from_value(old).unwrap();
-        assert_eq!(session.field, None);
-        let off = SavedSession {
-            field: Some(false),
-            ..session
-        };
-        let back: SavedSession = serde_json::from_slice(&serde_json::to_vec(&off).unwrap()).unwrap();
-        assert_eq!(back.field, Some(false));
-    }
-
-    #[test]
-    fn another_layout_is_not_read() {
-        let plain = br#"{"version":99,"windows":[]}"#;
-        assert!(read(plain).is_err());
     }
 
     #[test]
@@ -746,15 +464,20 @@ mod tests {
         let sealed = term_seal::seal(&old_key, &serde_json::to_vec(&saved).unwrap()).unwrap();
         let unreadable = |n: u32| dir.join(format!("{FILE}.unreadable-{n}"));
 
-        assert_eq!(load_from(&dir, new_key), None, "nothing stored yet");
+        assert_eq!(load_from(&dir, new_key), Ok(None), "nothing stored yet");
         assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
         std::fs::write(dir.join(FILE), &sealed).unwrap();
-        assert_eq!(load_from(&dir, || Ok(old_key)), Some(saved));
+        assert_eq!(load_from(&dir, || Ok(old_key)), Ok(Some(saved)));
         assert!(dir.join(FILE).exists(), "a state that opens stays");
+        assert_eq!(load_from(&dir, || Err(term_seal::SealError::Waiting)), Err(NotNow));
+        assert!(
+            dir.join(FILE).exists(),
+            "a keychain that has not answered yet leaves it"
+        );
 
         for _ in 0..UNREADABLE_KEPT + 1 {
             std::fs::write(dir.join(FILE), &sealed).unwrap();
-            assert_eq!(load_from(&dir, new_key), None);
+            assert_eq!(load_from(&dir, new_key), Ok(None));
             assert!(!dir.join(FILE).exists(), "the next save finds no file to write over");
         }
         assert_eq!(std::fs::read(unreadable(4)).unwrap(), sealed);
@@ -766,13 +489,36 @@ mod tests {
                 "SecItemCopyMatching",
                 -25308
             ))),
-            None
+            Ok(None)
         );
         assert_eq!(
             std::fs::read(unreadable(5)).unwrap(),
             sealed,
             "a keychain that refuses sets it aside too"
         );
+    }
+
+    /// A quit waits for the writer only so long, as the keychain may keep it waiting for the key.
+    #[test]
+    fn a_quit_waits_for_the_writer_only_so_long() {
+        let saves = std::sync::Arc::new((
+            Mutex::new(Saves {
+                pending: None,
+                running: true,
+            }),
+            Condvar::new(),
+        ));
+        let writer = std::sync::Arc::clone(&saves);
+        let finished = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_secs(3));
+            writer.0.lock_ignoring_poison().running = false;
+            writer.1.notify_all();
+        });
+        let started = Instant::now();
+        assert!(!written(&saves, Duration::from_millis(50)));
+        assert!(started.elapsed() < Duration::from_secs(2), "{:?}", started.elapsed());
+        assert!(written(&saves, Duration::from_secs(10)));
+        finished.join().unwrap();
     }
 
     #[test]

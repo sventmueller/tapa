@@ -42,6 +42,7 @@
 "Committen und pushen" = "Fazer commit e push";
 "Committen und synchronisieren" = "Fazer commit e sincronizar";
 "Das Repository wird gelesen …" = "A ler o repositório…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "A pasta não é seguida; o Git não a consegue restaurar, nem o que contém.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "O stash é mantido porque a sua aplicação teve conflitos.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "O stash só vê o que está no disco. Guarde primeiro para que as suas alterações sejam incluídas.";
 "Details …" = "Detalhes…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Não foi possível guardar todos os documentos; o stash está em espera.";
 "Nicht vorgemerkte Änderungen" = "Alterações não preparadas";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "As alterações não preparadas serão perdidas; os ficheiros não seguidos vão para o Lixo.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "As alterações não preparadas serão perdidas; os ficheiros e pastas não seguidos vão para o Lixo.";
 "Nichts vorgemerkt." = "Nada preparado.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nada preparado. Prepare primeiro as alterações (+).";
 "Nur Vorgemerktes stashen" = "Fazer stash só das alterações preparadas";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} entradas";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Descartar as alterações em {} ficheiros e pastas?";
 "Änderungen an {} Dateien verwerfen?" = "Descartar as alterações em {} ficheiros?";
 "Änderungen an „{}“ verwerfen?" = "Descartar as alterações em “{}”?";
 "Änderungen stashen" = "Fazer stash das alterações";
 "„{}“ hat ungesicherte Änderungen." = "“{}” tem alterações não guardadas.";
 "„{}“ in den Papierkorb legen?" = "Mover “{}” para o Lixo?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Não foi possível mover “{}” para o Lixo: {}";
+"… und {} weitere Dateien" = "… ficheiros restantes: {}";

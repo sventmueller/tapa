@@ -26,6 +26,9 @@ pub use launch::{Launch, Thinking};
 pub use mapping::Mapper;
 pub use modes::{Effort, PermissionMode};
 pub use protocol::Message;
+#[cfg(feature = "fuzzing")]
+#[doc(hidden)]
+pub use replay::fuzzing;
 pub use session::{Event, RemoteControl, Reply, Session, SessionError};
 
 /// The id of the Claude connection in the agent register and on its threads.

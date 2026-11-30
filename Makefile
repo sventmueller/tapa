@@ -28,7 +28,7 @@ lint: ## Formatting, the workspace-hack (E24), clippy with warnings as errors, t
 	cargo hakari generate --diff --quiet
 	cargo hakari manage-deps --dry-run --quiet
 	cargo clippy --workspace --all-targets -- -D warnings
-	cargo clippy --workspace --all-targets --features tapa/selftest,term-session/fuzzing -- -D warnings
+	cargo clippy --workspace --all-targets --features tapa/selftest,term-session/fuzzing,term-process/fuzzing,term-claude/fuzzing,term-codex/fuzzing,term-opencode/fuzzing,term-acp/fuzzing,term-git/fuzzing,term-ui/fuzzing,term-suggest/fuzzing,term-project/fuzzing,term-restore/fuzzing -- -D warnings
 	cargo xtask structure
 	cargo xtask strings
 
@@ -65,8 +65,14 @@ release-notarized: check ## The current version: Developer ID, notarized by Appl
 deploy: ## Notarize the next version, commit it in Cargo.toml, upload the draft, push main and its tag, then publish the release; ARGS=--minor raises the minor version, ARGS=--major the major version, ARGS=--again publishes the current version anew (owner's word only)
 	cargo xtask deploy $(ARGS)
 
-fuzz: ## The fuzz targets with cargo-fuzz and the nightly it needs, FUZZ_SECONDS each (60 by default), at most 2 GB each
-	cd fuzz && for target in scan procargs terminal graphics; do PATH="$$(dirname $$(rustup which --toolchain nightly cargo)):$$PATH" CARGO_BUILD_JOBS=2 cargo fuzz run --fuzz-dir term-session $$target -- -max_total_time=$${FUZZ_SECONDS:-60} -rss_limit_mb=2048; done
+# Every fuzz target as its folder in fuzz/ and its name; each starts from its corpus and its seeds.
+FUZZ_TARGETS := term-session/scan term-session/procargs term-session/terminal term-session/graphics \
+	term-process/framing term-claude/claude_stream term-codex/codex_messages term-opencode/opencode_events \
+	term-acp/acp_messages term-git/git_output term-git/git_config term-ui/git_files term-suggest/git_refs \
+	term-project/editorconfig term-project/ignore_rules term-restore/restore
+
+fuzz: ## The fuzz targets with cargo-fuzz and the nightly it needs, FUZZ_SECONDS each (60 by default), at most 2 GB and 10 s an input each; the first crash stops it
+	cd fuzz && for pair in $(FUZZ_TARGETS); do dir=$${pair%/*}; target=$${pair#*/}; mkdir -p $$dir/corpus/$$target && PATH="$$(dirname $$(rustup which --toolchain nightly cargo)):$$PATH" CARGO_BUILD_JOBS=2 cargo fuzz run --fuzz-dir $$dir $$target $$dir/corpus/$$target $$dir/seeds/$$target -- -max_total_time=$${FUZZ_SECONDS:-60} -rss_limit_mb=2048 -timeout=10 || exit 1; done
 
 fuzz-parser: ## The parser and screen fuzzed for FUZZ_SECONDS (600 by default) with at most 2 GB, for CI to call (F183)
-	cd fuzz && PATH="$$(dirname $$(rustup which --toolchain nightly cargo)):$$PATH" CARGO_BUILD_JOBS=2 cargo fuzz run --fuzz-dir term-session terminal -- -max_total_time=$${FUZZ_SECONDS:-600} -rss_limit_mb=2048 -timeout=10
+	cd fuzz && mkdir -p term-session/corpus/terminal && PATH="$$(dirname $$(rustup which --toolchain nightly cargo)):$$PATH" CARGO_BUILD_JOBS=2 cargo fuzz run --fuzz-dir term-session terminal term-session/corpus/terminal term-session/seeds/terminal -- -max_total_time=$${FUZZ_SECONDS:-600} -rss_limit_mb=2048 -timeout=10

@@ -6,15 +6,19 @@
 //! The scenario comes from `CODEX_TEST_SCENARIO`: `basic`, `signin` (no account), `old` (an unsupported release).
 //! A message containing `slow` streams one delta and waits for `turn/interrupt`; `crash` says [`CRASH`] on stderr
 //! and exits mid-turn; `refuse` gets an error answer to `turn/start`; `ask` asks a question; `fail` ends the turn with an error. With `CODEX_TEST_LOG` set, every
-//! line the client sends is appended to that file, and with `CODEX_TEST_ARGS` set, the command line.
+//! line the client sends is appended to that file, and with `CODEX_TEST_ARGS` set, the command line. As the shared
+//! daemon, the scenario `taken` reports Remote Control `errored`, as when another app-server holds it.
 
 use std::collections::VecDeque;
 use std::io::{BufRead, Write};
 
 use serde_json::{Value, json};
 
+mod daemon_log;
 mod remote;
 mod tasks;
+
+pub use daemon_log::CodexLog;
 
 /// The id of the thread the server opens.
 pub const THREAD: &str = "thr_test";

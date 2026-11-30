@@ -44,8 +44,10 @@ pub trait Host {
     fn set_vim_mode(&self, on: bool);
     /// Keeps the user's choice of showing whitespace.
     fn set_show_whitespace(&self, on: bool);
-    /// The key that seals the copies of unsaved text against a crash (E17), looked up once; `None` keeps no copies.
-    fn recovery_key(&self) -> Option<[u8; term_seal::KEY_LEN]>;
+    /// The key that seals the copies of unsaved text against a crash (E17), without waiting for the keychain:
+    /// `SealError::Waiting` while it has not answered, which is asked again later; another error keeps no copies for
+    /// the session.
+    fn recovery_key(&self) -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>;
     /// The folder the copies of unsaved text go to.
     fn recovery_dir(&self) -> std::path::PathBuf {
         term_base::data_dir().join("recovery")

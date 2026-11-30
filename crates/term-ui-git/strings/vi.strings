@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commit và push";
 "Committen und synchronisieren" = "Commit và đồng bộ";
 "Das Repository wird gelesen …" = "Đang đọc kho lưu trữ…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Thư mục chưa được theo dõi; Git không thể khôi phục thư mục này cũng như nội dung bên trong.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash được giữ lại vì việc áp dụng gặp xung đột.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash chỉ thấy những gì có trên ổ đĩa. Hãy lưu trước để bao gồm các thay đổi của bạn.";
 "Details …" = "Chi tiết…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Không thể lưu tất cả tài liệu; stash đang chờ.";
 "Nicht vorgemerkte Änderungen" = "Thay đổi chưa stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Các thay đổi chưa stage sẽ bị mất, các tệp chưa theo dõi sẽ được chuyển vào Thùng rác.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Các thay đổi chưa stage sẽ bị mất, các tệp và thư mục chưa theo dõi sẽ được chuyển vào Thùng rác.";
 "Nichts vorgemerkt." = "Chưa stage gì.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Chưa stage gì. Hãy stage thay đổi trước (+).";
 "Nur Vorgemerktes stashen" = "Chỉ stash thay đổi đã stage";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} mục";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Loại bỏ thay đổi trong {} tệp và thư mục?";
 "Änderungen an {} Dateien verwerfen?" = "Loại bỏ thay đổi trong {} tệp?";
 "Änderungen an „{}“ verwerfen?" = "Loại bỏ thay đổi trong “{}”?";
 "Änderungen stashen" = "Stash thay đổi";
 "„{}“ hat ungesicherte Änderungen." = "“{}” có thay đổi chưa lưu.";
 "„{}“ in den Papierkorb legen?" = "Chuyển “{}” vào Thùng rác?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Không thể chuyển “{}” vào Thùng rác: {}";
+"… und {} weitere Dateien" = "… và {} tệp nữa";

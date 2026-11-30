@@ -1,15 +1,15 @@
-## Atualizações mais pequenas
+## Escrita mais ágil
 
-As atualizações descarregam agora apenas o que mudou em vez da imagem de disco inteira, e a própria imagem de disco é cerca de um quarto mais pequena.
+Com as cores dos comandos ativadas, cada carácter aparece agora logo na imagem seguinte com as suas cores e já não pisca brevemente sem cor. As sugestões encontram as descrições dos comandos cerca de 25 vezes mais depressa, e os novos separadores e divisões iniciam a sua shell sem atrasar a janela.
 
-## Mais rápido
+## Arranque mais rápido
 
-Escrever no prompt já não espera pelo disco: as conclusões, o histórico de comandos e as cores dos comandos são preparados em segundo plano. As teclas chegam a um programa mesmo enquanto este inunda o terminal com saída, e a saída de texto simples voltou a ser tão rápida como antes da 1.0.10. Mudar de separador dá menos trabalho, e os separadores de agente já não reconstroem uma conversa a cada palavra de uma resposta longa ou a cada linha de um comando em execução.
+O Tapa arranca mais depressa: os shaders são carregados a partir de uma cache, e o atualizador e os menus são configurados depois de aparecer a primeira janela.
 
-## Menos memória
+## Maior fiabilidade
 
-Todos os terminais partilham uma única cache de glifos com um quarto do tamanho anterior. As janelas ocultas e tapadas devolvem a sua memória gráfica, o painel do Git só é criado quando é aberto, e as janelas de um espaço de trabalho que não é mostrado há 15 minutos são libertadas. As conversas dos agentes mantêm menos vistas concluídas.
+Os ficheiros especiais de um projeto, como um pipe em `.git` ou um `.editorconfig` manipulado, já não conseguem bloquear o Tapa nem fazê-lo falhar, e o painel do Git mostra uma pasta não seguida numa única linha. "Abrir rapidamente" já não percorre a pasta pessoal inteira, as ligações SSH já não atrasam a janela, e as ligações que ficaram pendentes após uma falha terminam no arranque seguinte. Os pedidos do porta-chaves já não bloqueiam o arranque, a saída, a gravação, o ditado nem as palavras-passe SSH, e os agentes continuam a funcionar quando recebem uma saída malformada. As notificações e as caixas de diálogo de descarga de programas e páginas web estão limitadas.
 
-## Mais fiável
+## Privacidade e Codex
 
-Os programas já não conseguem bloquear o Tapa nem fazê-lo falhar com imagens, glifos registados ou modelos 3D: os ficheiros e as imagens carregam em segundo plano com um limite de tempo, e as animações, os glifos e os modelos ficam dentro de limites de memória. Os espaços de trabalho são guardados 30 segundos após uma alteração, não só ao sair do Tapa, e um estado guardado que não pode ser lido é posto de parte em vez de ser substituído. Os ficheiros de definições danificados dos agentes já não são repostos, e uma segunda instância do Tapa já não assume os pedidos de palavra-passe SSH da primeira. Quando uma parte do Tapa falha em segundo plano, o separador afetado termina de forma limpa e o erro é escrito no registo.
+O histórico de comandos oculta segredos como tokens e palavras-passe, também em comandos guardados anteriormente, e o registo de agentes parados já não grava prompts. Os separadores do Codex indicam agora quando a app ChatGPT já usa o Remote Control neste Mac e como libertá-lo.

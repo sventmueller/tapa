@@ -12,8 +12,9 @@ mod reply;
 mod tasks;
 mod transport;
 
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
-use std::io::{BufReader, Write};
+use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
 use std::process::{ChildStdin, ChildStdout};
 use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, Ordering};
@@ -280,21 +281,11 @@ impl Shared {
             self.finish();
             return;
         }
-        let mut line = Vec::new();
-        loop {
-            match framing::read_line(&mut reader, &mut line, MAX_MESSAGE) {
-                Ok(Line::End) | Err(_) => break,
-                Ok(Line::TooLong) => {}
-                Ok(Line::Read) => {
-                    let Ok(text) = std::str::from_utf8(&line) else {
-                        break;
-                    };
-                    if let Some(message) = Message::parse(text) {
-                        self.dispatch(message);
-                    }
-                }
+        read_lines(&mut reader, MAX_MESSAGE, |text| {
+            if let Some(message) = Message::parse(text) {
+                self.dispatch(message);
             }
-        }
+        });
         self.finish();
     }
 
@@ -839,5 +830,48 @@ impl Session {
         self.shared.stopping.store(true, Ordering::SeqCst);
         *self.shared.writer.lock().unwrap_or_else(|e| e.into_inner()) = None;
         self.shared.supervisor.stop(self.shared.process, grace);
+    }
+}
+
+/// Reads `reader` line by line to its end, handing each line to `each`: one not in UTF-8 with replacement characters,
+/// one longer than `limit` not at all, each reported, so that one bad line ends neither the session nor the lines
+/// after it.
+fn read_lines(reader: &mut impl BufRead, limit: usize, mut each: impl FnMut(&str)) {
+    let mut line = Vec::new();
+    loop {
+        match framing::read_line(reader, &mut line, limit) {
+            Ok(Line::End) => break,
+            Err(error) => {
+                term_base::diag::report("codex: reading from the app server", error);
+                break;
+            }
+            Ok(Line::TooLong) => term_base::diag::report(
+                "codex: a line of the app server was skipped",
+                format_args!("it is longer than {limit} bytes"),
+            ),
+            Ok(Line::Read) => {
+                let text = String::from_utf8_lossy(&line);
+                if let Cow::Owned(_) = text {
+                    term_base::diag::report(
+                        "codex: a line of the app server is not UTF-8",
+                        "read with replacement characters",
+                    );
+                }
+                each(&text);
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_line_not_in_utf8_or_too_long_is_reported_and_the_lines_after_it_still_come() {
+        let input: &[u8] = b"{\"a\":1}\n\xff\xfe{\"b\":2}\n0123456789abcdef\n{\"c\":3}\n";
+        let mut lines = Vec::new();
+        read_lines(&mut &input[..], 12, |text| lines.push(text.trim_end().to_string()));
+        assert_eq!(lines, ["{\"a\":1}", "\u{fffd}\u{fffd}{\"b\":2}", "{\"c\":3}"]);
     }
 }

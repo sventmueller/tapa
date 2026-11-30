@@ -97,9 +97,9 @@ impl Project {
 }
 
 /// What the watcher saw below `root`: the tree follows it and the list shows what changed, the editors look at their
-/// files and the change marks at the commit, and the host hears of every change.
+/// files and the change marks at the commit, and the host hears of every change git does not ignore.
 fn changed(tree: &Mutex<Tree>, root: &Path, panel: u64, event: &WatchEvent) {
-    {
+    let concerns_git = {
         let mut tree = tree.lock_ignoring_poison();
         let dirs = tree.apply(event);
         if !dirs.is_empty() {
@@ -111,6 +111,10 @@ fn changed(tree: &Mutex<Tree>, root: &Path, panel: u64, event: &WatchEvent) {
                 crate::panel::listed(panel, &listings);
             });
         }
+        tree.concerns_git(event)
+    };
+    if !concerns_git {
+        return;
     }
     let git = match event {
         WatchEvent::Changed(changes) => changes.git_changed,

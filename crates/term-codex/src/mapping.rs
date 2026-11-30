@@ -232,7 +232,9 @@ impl Mapper {
             let Some(id) = text(turn, "id") else {
                 continue;
             };
-            let started = number(turn, "startedAt").map_or(at, |s| UNIX_EPOCH + Duration::from_secs(s));
+            let started = number(turn, "startedAt")
+                .and_then(|s| UNIX_EPOCH.checked_add(Duration::from_secs(s)))
+                .unwrap_or(at);
             for item in turn.get("items").and_then(Value::as_array).into_iter().flatten() {
                 let item_at = at_ms(item, "startedAtMs", started);
                 let ended = at_ms(item, "completedAtMs", item_at);
@@ -703,4 +705,22 @@ fn account_updated(params: &Value, caps: &mut Capabilities) -> Vec<Update> {
         Some(other) => Some(Account::Provider(other.to_string())),
     };
     vec![usage::subscription(caps)]
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::json;
+    use term_thread::{Lane, Thread, ThreadId};
+
+    use super::*;
+
+    #[test]
+    fn a_turn_started_past_what_the_clock_holds_takes_the_time_it_was_read() {
+        let at = UNIX_EPOCH + Duration::from_secs(9);
+        let thread = json!({"id": "thr_1", "turns": [{"id": "turn-0", "startedAt": u64::MAX, "items": [
+            {"type": "agentMessage", "id": "m0", "text": "Earlier answer"}]}]});
+        let mut read = Thread::new(ThreadId::from("t"), crate::AGENT, "/w");
+        read.apply_all(Mapper::new(7).history(&thread, at));
+        assert_eq!(read.entries(&Lane::Main)[0].at, at);
+    }
 }

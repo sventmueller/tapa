@@ -17,8 +17,8 @@ const errSecSuccess: i32 = 0;
 #[expect(non_upper_case_globals, reason = "the Security framework's names")]
 const errSecItemNotFound: i32 = -25300;
 
-/// The key from the keychain, made and stored when there is none yet.
-pub fn key() -> Result<[u8; KEY_LEN], SealError> {
+/// The key from the keychain, made and stored when there is none yet; this asks the keychain, which may ask the user.
+pub(crate) fn fetch() -> Result<[u8; KEY_LEN], SealError> {
     if let Some(key) = stored()? {
         return Ok(key);
     }

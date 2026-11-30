@@ -281,6 +281,7 @@
 "fn-Taste:" = "Tecla fn:";
 "{} wird geladen: {}" = "Descarregant {}: {}";
 "{}: im Schlüsselbund" = "{}: al clauer";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: s'està carregant del clauer…";
 "Ändern …" = "Canvia…";
 "{}: in Lowspeak" = "{}: a Lowspeak";
 "Schlüssel übernehmen …" = "Utilitza la clau…";

@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commitoi ja pushaa";
 "Committen und synchronisieren" = "Commitoi ja synkronoi";
 "Das Repository wird gelesen …" = "Luetaan repositoriota…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Kansio on seuraamaton; Git ei voi palauttaa sitä eikä sen sisältöä.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash säilytetään, koska sen käytössä tuli ristiriitoja.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash näkee vain sen, mikä on levyllä. Tallenna ensin, jotta muutoksesi tulevat mukaan.";
 "Details …" = "Lisätiedot…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Kaikkia dokumentteja ei voitu tallentaa; stash odottaa.";
 "Nicht vorgemerkte Änderungen" = "Valmistelemattomat muutokset";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Valmistelemattomat muutokset menetetään, ja seuraamattomat tiedostot siirretään roskakoriin.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Valmistelemattomat muutokset menetetään, ja seuraamattomat tiedostot ja kansiot siirretään roskakoriin.";
 "Nichts vorgemerkt." = "Mitään ei ole valmisteltu.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Mitään ei ole valmisteltu. Valmistele ensin muutoksia (+).";
 "Nur Vorgemerktes stashen" = "Siirrä vain valmistellut stashiin";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} kohdetta";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Hylätäänkö {} tiedoston ja kansion muutokset?";
 "Änderungen an {} Dateien verwerfen?" = "Hylätäänkö {} tiedoston muutokset?";
 "Änderungen an „{}“ verwerfen?" = "Hylätäänkö kohteen ”{}” muutokset?";
 "Änderungen stashen" = "Siirrä muutokset stashiin";
 "„{}“ hat ungesicherte Änderungen." = "Dokumentissa ”{}” on tallentamattomia muutoksia.";
 "„{}“ in den Papierkorb legen?" = "Siirretäänkö ”{}” roskakoriin?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Kohdetta ”{}” ei voitu siirtää roskakoriin: {}";
+"… und {} weitere Dateien" = "… lisää tiedostoja: {}";

@@ -1,15 +1,15 @@
-## Manja ažuriranja
+## Okretnije tipkanje
 
-Ažuriranja sada preuzimaju samo ono što se promijenilo umjesto cijele slike diska, a sama slika diska manja je za otprilike četvrtinu.
+Kad je bojenje naredbi uključeno, svaki se znak sada pojavljuje već u sljedećem kadru zajedno sa svojim bojama i više nakratko ne bljesne bez boje. Prijedlozi pronalaze opise naredbi otprilike 25 puta brže, a nove kartice i podjele pokreću svoju ljusku bez zadržavanja prozora.
 
-## Brže
+## Brže pokretanje
 
-Tipkanje u odzivniku više ne čeka disk: dovršavanja, povijest naredbi i boje naredbi pripremaju se u pozadini. Tipke stižu do programa čak i dok on preplavljuje terminal izlazom, a izlaz čistog teksta ponovno je brz kao prije verzije 1.0.10. Prebacivanje između kartica traži manje posla, a kartice agenata više ne grade razgovor iznova pri svakoj riječi dugog odgovora ili svakom retku naredbe koja se izvodi.
+Tapa se pokreće brže: shaderi se učitavaju iz predmemorije, a program za ažuriranje i izbornici postavljaju se nakon što se pojavi prvi prozor.
 
-## Manje memorije
+## Veća pouzdanost
 
-Svi terminali dijele jednu predmemoriju glifova, smanjenu na četvrtinu dosadašnje veličine. Skriveni i prekriveni prozori vraćaju svoju grafičku memoriju, panel Git gradi se tek kad se otvori, a prozori radnog prostora koji nije bio prikazan 15 minuta oslobađaju se. Razgovori agenata čuvaju manje dovršenih prikaza.
+Posebne datoteke u projektu, poput cjevovoda u `.git` ili namjerno izmijenjenog `.editorconfig`, više ne mogu zamrznuti ili srušiti Tapu, a panel Git prikazuje nepraćenu mapu kao jedan redak. „Brzo otvori” više ne pretražuje cijelu početnu mapu, SSH veze više ne zadržavaju prozor, a veze preostale nakon rušenja završavaju pri sljedećem pokretanju. Upiti privjeska ključeva više ne zamrzavaju pokretanje, zatvaranje, spremanje, diktat ni SSH lozinke, a agenti nastavljaju raditi kad prime neispravno oblikovan izlaz. Obavijesti i dijalozi za preuzimanje iz programa i web-stranica ograničeni su.
 
-## Pouzdanije
+## Privatnost i Codex
 
-Programi više ne mogu zamrznuti ili srušiti Tapu slikama, registriranim glifovima ili 3D modelima: datoteke i slike učitavaju se u pozadini s vremenskim ograničenjem, a animacije, glifovi i modeli ostaju unutar ograničenja memorije. Radni prostori spremaju se 30 sekundi nakon promjene, ne tek pri zatvaranju Tape, a spremljeno stanje koje se ne može pročitati odlaže se na stranu umjesto da se prepiše. Oštećene datoteke postavki agenata više se ne vraćaju na zadano, a druga instanca Tape više ne preuzima upite za SSH lozinku prve. Kada neki dio Tape zakaže u pozadini, zahvaćena kartica uredno se zatvara, a pogreška se zapisuje u zapisnik.
+Povijest naredbi maskira tajne poput tokena i lozinki, i u ranije spremljenim naredbama, a zapisnik zaustavljenih agenata više ne bilježi upite. Kartice Codex sada javljaju kad aplikacija ChatGPT na ovom Macu već koristi Remote Control i kako ga osloboditi.

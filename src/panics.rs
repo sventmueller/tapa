@@ -1,8 +1,6 @@
 //! Panics are seen: besides the standard error, as before, each one goes with its place to the diagnostic reports
 //! and as one line to `panics.log` in the app's log folder, which starts anew once it is large, keeping one older log.
 
-use std::io::Write;
-use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// The log's name in the log folder.
@@ -23,7 +21,7 @@ pub(crate) fn install() {
         let current = std::thread::current();
         let line = line(SystemTime::now(), current.name(), place.as_deref(), message);
         term_base::diag::report("a panic", &line);
-        let _ = append(&log, &line, MOST_BYTES);
+        let _ = term_base::log_file::append(&log, &line, MOST_BYTES);
     }));
 }
 
@@ -45,20 +43,6 @@ fn line(at: SystemTime, thread: Option<&str>, place: Option<&str>, message: &str
         thread.unwrap_or("unnamed"),
         place.unwrap_or("unknown place"),
     )
-}
-
-/// Adds `line` to the log at `path`, first moving a log of `most` bytes or more to `<name>.1`.
-fn append(path: &Path, line: &str, most: u64) -> std::io::Result<()> {
-    if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir)?;
-    }
-    if std::fs::metadata(path).is_ok_and(|log| log.len() >= most) {
-        let mut older = path.as_os_str().to_owned();
-        older.push(".1");
-        std::fs::rename(path, older)?;
-    }
-    let mut log = std::fs::OpenOptions::new().create(true).append(true).open(path)?;
-    log.write_all(format!("{line}\n").as_bytes())
 }
 
 /// `at` in UTC as ISO 8601 to the second.
@@ -110,27 +94,5 @@ mod tests {
             utc(UNIX_EPOCH + Duration::from_secs(1_798_761_599)),
             "2026-12-31T23:59:59Z"
         );
-    }
-
-    #[test]
-    fn the_log_starts_anew_when_it_is_large_and_keeps_one_older_log() {
-        let dir = term_base::testing::scratch("panics-log");
-        let log = dir.join("logs").join(FILE);
-        append(&log, "one", 8).unwrap();
-        append(&log, "two", 8).unwrap();
-        assert_eq!(std::fs::read_to_string(&log).unwrap(), "one\ntwo\n");
-        append(&log, "three", 8).unwrap();
-        assert_eq!(std::fs::read_to_string(&log).unwrap(), "three\n");
-        assert_eq!(
-            std::fs::read_to_string(dir.join("logs/panics.log.1")).unwrap(),
-            "one\ntwo\n"
-        );
-        append(&log, "four", 8).unwrap();
-        append(&log, "five", 8).unwrap();
-        assert_eq!(
-            std::fs::read_to_string(dir.join("logs/panics.log.1")).unwrap(),
-            "three\nfour\n"
-        );
-        assert_eq!(std::fs::read_to_string(&log).unwrap(), "five\n");
     }
 }

@@ -29,4 +29,7 @@ pub use install::{InstallError, Installed, Installer, Installs, Plan};
 pub use launch::Launch;
 pub use register::{Distribution, Entry, Preset, Register, Untrusted};
 pub use sandbox::{Effect, Sandbox};
+#[cfg(feature = "fuzzing")]
+#[doc(hidden)]
+pub use session::fuzzing;
 pub use session::{Choice, Event, Session, SessionError};

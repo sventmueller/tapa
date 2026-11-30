@@ -534,3 +534,6 @@
 "Handy koppeln …" = "Par telefon…";
 "Handy koppeln" = "Par telefon";
 "Koppeln fehlgeschlagen" = "Paring mislyktes";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT-appen eller en annen Codex-klient bruker allerede Remote Control på denne Macen";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control er allerede i bruk på denne Macen";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT-appen eller en annen Codex-klient bruker Remote Control på denne Macen, og OpenAI tillater bare én tilkobling per Mac. Avslutt ChatGPT-appen eller slå av Remote Control der; deretter kobler Codex til av seg selv.";

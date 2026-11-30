@@ -534,3 +534,6 @@
 "Handy koppeln …" = "צימוד טלפון…";
 "Handy koppeln" = "צימוד טלפון";
 "Koppeln fehlgeschlagen" = "הצימוד נכשל";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "אפליקציית ChatGPT או לקוח Codex אחר כבר משתמשים ב‑Remote Control ב‑Mac הזה";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control כבר בשימוש ב‑Mac הזה";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "אפליקציית ChatGPT או לקוח Codex אחר משתמשים ב‑Remote Control ב‑Mac הזה, ו‑OpenAI מאפשרת רק חיבור אחד לכל Mac. צריך לסגור את אפליקציית ChatGPT או לכבות בה את Remote Control; לאחר מכן Codex יתחבר מעצמו.";

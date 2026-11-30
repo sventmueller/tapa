@@ -42,6 +42,7 @@
 "Committen und pushen" = "कमिट और पुश करें";
 "Committen und synchronisieren" = "कमिट और सिंक करें";
 "Das Repository wird gelesen …" = "रिपॉज़िटरी पढ़ी जा रही है…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "यह फ़ोल्डर अनट्रैक्ड है; Git इसे या इसकी सामग्री को पुनर्स्थापित नहीं कर सकता।";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "स्टैश बना रहता है, क्योंकि उसे लागू करने में कॉन्फ़्लिक्ट हुए।";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "स्टैश सिर्फ़ वही देखता है जो डिस्क पर है। पहले सहेजें, ताकि आपके बदलाव शामिल हों।";
 "Details …" = "विवरण…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "सभी दस्तावेज़ सहेजे नहीं जा सके; स्टैश रुका हुआ है।";
 "Nicht vorgemerkte Änderungen" = "स्टेज न किए गए बदलाव";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "स्टेज न किए गए बदलाव खो जाएँगे, अनट्रैक्ड फ़ाइलें ट्रैश में चली जाएँगी।";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "स्टेज न किए गए बदलाव खो जाएँगे, अनट्रैक्ड फ़ाइलें और फ़ोल्डर ट्रैश में चले जाएँगे।";
 "Nichts vorgemerkt." = "कुछ भी स्टेज नहीं किया गया।";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "कुछ भी स्टेज नहीं किया गया। पहले बदलाव स्टेज करें (+)।";
 "Nur Vorgemerktes stashen" = "सिर्फ़ स्टेज किए गए बदलाव स्टैश करें";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} एंट्री";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{} : {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "{} फ़ाइलों और फ़ोल्डरों के बदलाव त्यागें?";
 "Änderungen an {} Dateien verwerfen?" = "{} फ़ाइलों के बदलाव त्यागें?";
 "Änderungen an „{}“ verwerfen?" = "“{}” के बदलाव त्यागें?";
 "Änderungen stashen" = "बदलाव स्टैश करें";
 "„{}“ hat ungesicherte Änderungen." = "“{}” में बिना सहेजे गए बदलाव हैं।";
 "„{}“ in den Papierkorb legen?" = "“{}” को ट्रैश में ले जाएँ?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” को ट्रैश में नहीं ले जाया जा सका : {}";
+"… und {} weitere Dateien" = "… और फ़ाइलें: {}";

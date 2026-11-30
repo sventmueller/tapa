@@ -154,6 +154,43 @@ fn the_shared_daemon_resumes_the_thread_and_ignores_other_clients_approvals() {
     run.session.stop(Duration::from_millis(100));
 }
 
+#[test]
+fn a_remote_control_another_app_holds_is_told_apart_from_no_connection() {
+    use term_codex::remote::Failure;
+    use term_codex::test_server::CodexLog;
+    use term_codex::{Event, RemoteControl};
+
+    const DAEMON: u32 = 4242;
+    const STARTED: i64 = 1_795_000_000;
+    let (mut launch, log) = launch("taken", "remote-taken");
+    let home = launch.cwd.join("codex-home");
+    let _ = std::fs::remove_dir_all(&home);
+    let codex_log = CodexLog::new(&home, DAEMON, STARTED);
+    codex_log.connected(DAEMON, STARTED + 1);
+    codex_log.status(DAEMON, STARTED + 2, "Connecting", "Errored");
+    codex_log.refused(DAEMON, STARTED + 2);
+    launch
+        .env
+        .push(("CODEX_HOME".into(), home.to_string_lossy().into_owned()));
+    launch.shared = true;
+    launch.trusted = true;
+    launch.resume = Some(THREAD.into());
+    let run = start(launch, log);
+    wait("the reason the daemon's log names", || {
+        run.session.remote_control() == RemoteControl::Failed(Failure::Taken)
+    });
+    let told = run
+        .events
+        .0
+        .lock()
+        .unwrap()
+        .iter()
+        .filter(|e| **e == Event::RemoteControl)
+        .count();
+    assert!(told >= 2, "the status, then its reason: {told}");
+    run.session.stop(Duration::from_millis(100));
+}
+
 fn message(text: &str) -> UserMessage {
     UserMessage {
         text: text.into(),

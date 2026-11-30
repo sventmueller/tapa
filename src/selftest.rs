@@ -93,7 +93,8 @@ fn next(steps: Vec<String>, at: usize) {
     } else if let Some(count) = step.strip_prefix("agentperf:") {
         return agent_perf::run(count.parse().unwrap_or(1000), move || next(steps, at + 1));
     } else if let Some(count) = step.strip_prefix("latency:") {
-        return latency(steps, at, count.parse().unwrap_or(100), 0);
+        let before = term_render::thread::counters();
+        return latency(steps, at, count.parse().unwrap_or(100), 0, before);
     } else if let Some(text) = step.strip_prefix("fieldtype:") {
         if let Some(view) = app().front().and_then(|window| window.focused_view()) {
             view.type_into_field(text);
@@ -249,8 +250,9 @@ fn stall(steps: Vec<String>, at: usize, until: std::time::Instant, worst: Durati
 }
 
 /// Types `left` more characters into the session in front, one per 30 ms as the bench of the plan's section 3 does,
-/// each counted from its write to the frame that shows it; then prints the median and p99 and goes on.
-fn latency(steps: Vec<String>, at: usize, left: usize, typed: usize) {
+/// each counted from its write to the frame that shows it; then prints the median and p99, and the pictures committed
+/// since `before` with those of them that lacked the colours or suggestion of the typed line, and goes on.
+fn latency(steps: Vec<String>, at: usize, left: usize, typed: usize, before: term_render::thread::Counters) {
     let view = app().front().and_then(|window| window.focused_view());
     let Some(view) = view else {
         return next(steps, at + 1);
@@ -275,6 +277,12 @@ fn latency(steps: Vec<String>, at: usize, left: usize, typed: usize) {
                     f64::from(p99) / 1000.0
                 );
             }
+            let now = term_render::thread::counters();
+            println!(
+                "latency: {} pictures, {} of them without the line's colours or suggestion",
+                now.presented - before.presented,
+                now.stale - before.stale
+            );
             view.with_session(|session| session.write(b"\x15".to_vec()));
             term_base::main_after(PAUSE, move || next(steps, at + 1));
         });
@@ -283,7 +291,7 @@ fn latency(steps: Vec<String>, at: usize, left: usize, typed: usize) {
     view.mark_key();
     view.with_session(|session| session.write(b"x".to_vec()));
     term_base::main_after(Duration::from_millis(30), move || {
-        latency(steps, at, left - 1, typed + 1)
+        latency(steps, at, left - 1, typed + 1, before)
     });
 }
 

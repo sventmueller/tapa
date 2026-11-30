@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "工作區的檔案夾，其標籤頁從這裡開始。";
 "Der Ordner ist kein Git-Repository." = "此檔案夾不是 Git 儲存庫。";
 "Der Ordner ist nicht leer." = "檔案夾不是空的。";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "此資料夾未被追蹤；Git 無法將它及其內容復原。";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "檔案夾未受信任：不會載入來自網路的影像。";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "不執行計畫，代理程式會停止";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "顯示此頁面的程序已當機。";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "錄音已達最長時間。";
 "Die Ausgabe ließ sich nicht sichern: {}" = "無法儲存輸出：{}";
 "Die Beschreibung ist leer." = "描述是空的。";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT App 或另一個 Codex 用戶端已在此 Mac 上使用 Remote Control";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT App 或另一個 Codex 用戶端正在此 Mac 上使用 Remote Control，而 OpenAI 每台 Mac 只允許一個連線。請結束 ChatGPT App 或在其中關閉 Remote Control；之後 Codex 會自動連線。";
 "Die Commit-Nachricht fehlt." = "缺少提交訊息。";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "此檔案包含二進位資料，永遠不會儲存。";
 "Die Datei gibt es noch nicht." = "檔案尚不存在。";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "未追蹤的檔案會被丟到垃圾桶。";
 "Nicht vorgemerkte Änderungen" = "未暫存的變更";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "未暫存的變更將會遺失，未追蹤的檔案會被丟到垃圾桶。";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "未暫存的變更將會遺失，未追蹤的檔案和資料夾會被丟到垃圾桶。";
 "Nicht vorhanden" = "未安裝";
 "Nichts vorgemerkt." = "沒有暫存任何項目。";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "沒有暫存任何項目。請先暫存變更（+）。";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "關閉 Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control 已開啟：此 Mac 的 Codex 工作階段也在手機上的 Codex 中執行";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control 已開啟：此工作階段也在手機和 claude.ai 上執行";
+"Remote Control ist auf diesem Mac schon belegt" = "此 Mac 上的 Remote Control 已被佔用";
 "Remote Control ist unterbrochen: {}" = "Remote Control 已中斷：{}";
 "Remote Control verbindet …" = "Remote Control 正在連線…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "代理程式完成後，Remote Control 將接手此工作階段";
@@ -960,7 +965,7 @@
 "Schlüssel für {} ändern" = "更改 {} 金鑰";
 "Schlüssel übernehmen …" = "使用金鑰…";
 "Schnell öffnen" = "快速打開";
-"Schnell öffnen …" = "快速打開⋯…";
+"Schnell öffnen …" = "快速打開…";
 "Schnelles Terminal ausblenden" = "隱藏快速終端機";
 "Schnelles Terminal ein-/ausblenden" = "顯示／隱藏快速終端機";
 "Schnelles Terminal einblenden" = "顯示快速終端機";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}：在鑰匙圈中";
 "{}: in Lowspeak" = "{}：在 Lowspeak 中";
 "{}: kein Schlüssel" = "{}：無金鑰";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}：正在從鑰匙圈載入…";
 "{}: zurückgesetzt {}" = "{}：{} 重設";
 "{}: {}" = "{}：{}";
 "{}: {} Tokens, {}" = "{}：{} Token，{}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "更改…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "更改專案中的檔案，在寫入專案外部或存取網路前詢問。";
 "Änderungen" = "變更";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "要捨棄 {} 個檔案和資料夾的變更嗎？";
 "Änderungen an {} Dateien verwerfen?" = "要捨棄 {} 個檔案的變更嗎？";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "{} 的變更將被覆寫。請先提交或捨棄這些變更。";
 "Änderungen an „{}“ sichern?" = "要儲存對「{}」的變更嗎？";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "「{}」：{}";
 "„{}“: {} Konflikte beim Zusammenführen" = "「{}」：合併時產生 {} 個衝突";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "…已截短；拷貝和儲存會包含全部內容。";
+"… und {} weitere Dateien" = "… 另有 {} 個檔案";
 "… und {} weitere Zeilen" = "… 另有 {} 行";
 "… {} weitere Zeilen" = "… 還有 {} 行";
 "⋯ {} Zeilen ausgeblendet" = "⋯ 已隱藏 {} 行";

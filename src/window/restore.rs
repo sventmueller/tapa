@@ -270,7 +270,7 @@ impl Window {
             None => self.add_workspace(stored.base.clone(), stored.name.clone()),
         };
         workspace.set_trusted(stored.trusted);
-        *workspace.panels.borrow_mut() = stored.panels;
+        *workspace.panels.borrow_mut() = stored.panels.into();
         self.workspaces.borrow_mut().select(WorkspaceId::new(workspace.id));
         for (at, tab) in stored.layout.tabs.iter().enumerate() {
             let Some(tab) = self.reopen_tab(&tab.root) else {
@@ -465,7 +465,7 @@ fn snapshot_workspace(
         agents,
         browsers,
         files,
-        panels: *workspace.panels.borrow(),
+        panels: (*workspace.panels.borrow()).into(),
         separate: Vec::new(),
         remote: workspace.remote_machine().map(|remote| remote.target()),
     };

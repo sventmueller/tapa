@@ -1,15 +1,15 @@
-## Actualitzacions més petites
+## Escriptura més àgil
 
-Ara les actualitzacions només baixen el que ha canviat en lloc de tota la imatge de disc, i la mateixa imatge de disc és aproximadament una quarta part més petita.
+Amb els colors de les ordres activats, cada caràcter apareix ara al fotograma següent juntament amb els seus colors i ja no parpelleja breument sense color. Els suggeriments troben les descripcions de les ordres unes 25 vegades més de pressa, i les pestanyes i divisions noves inicien el seu intèrpret d’ordres sense alentir la finestra.
 
-## Més ràpid
+## Inici més ràpid
 
-Escriure al prompt ja no espera el disc: les complecions, l’historial d’ordres i els colors de les ordres es preparen en segon pla. Les tecles arriben a un programa fins i tot mentre inunda el terminal de sortida, i la sortida de text simple torna a ser tan ràpida com abans de la 1.0.10. Canviar de pestanya requereix menys feina, i les pestanyes d’agent ja no reconstrueixen una conversa a cada paraula d’una resposta llarga ni a cada línia d’una ordre en execució.
+Tapa s’inicia més de pressa: els shaders es carreguen des d’una memòria cau, i l’actualitzador i els menús es configuren quan ja ha aparegut la primera finestra.
 
-## Menys memòria
+## Fiabilitat millorada
 
-Tots els terminals comparteixen una sola memòria cau de glifs amb una quarta part de la mida anterior. Les finestres amagades i tapades retornen la seva memòria gràfica, el panell de Git només es crea quan s’obre, i les finestres d’un espai de treball que fa 15 minuts que no es mostra s’alliberen. Les converses dels agents conserven menys vistes acabades.
+Els fitxers especials d’un projecte, com ara un pipe a `.git` o un `.editorconfig` manipulat, ja no poden congelar Tapa ni provocar-ne el tancament inesperat, i el panell de Git mostra una carpeta sense seguiment en una sola fila. «Obre ràpidament» ja no explora tota la carpeta d’inici, les connexions SSH ja no alenteixen la finestra, i les connexions que queden obertes després d’un tancament inesperat acaben a l’inici següent. Les sol·licituds del clauer ja no congelen l’inici, la sortida, el desament, el dictat ni les contrasenyes SSH, i els agents continuen funcionant quan reben una sortida mal formada. Les notificacions i els diàlegs de descàrrega de programes i pàgines web estan limitats.
 
-## Més fiable
+## Privadesa i Codex
 
-Els programes ja no poden congelar Tapa ni provocar-ne el tancament inesperat amb imatges, glifs registrats o models 3D: els fitxers i les imatges es carreguen en segon pla amb un límit de temps, i les animacions, els glifs i els models es mantenen dins de límits de memòria. Els espais de treball es desen 30 segons després d’un canvi, no només en sortir de Tapa, i un estat desat que no es pot llegir s’aparta en lloc de sobreescriure’s. Els fitxers de configuració danyats dels agents ja no es restableixen, i una segona instància de Tapa ja no s’apropia de les sol·licituds de contrasenya SSH de la primera. Quan una part de Tapa falla en segon pla, la pestanya afectada acaba netament i l’error queda anotat al registre.
+L’historial d’ordres emmascara secrets com ara tokens i contrasenyes, també en ordres desades abans, i el registre d’agents aturats ja no desa els prompts. Les pestanyes de Codex ara indiquen quan l’app ChatGPT ja fa servir Remote Control en aquest Mac i com alliberar-lo.

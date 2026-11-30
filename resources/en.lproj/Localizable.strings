@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "The workspace’s folder, in which its tabs start.";
 "Der Ordner ist kein Git-Repository." = "The folder is not a Git repository.";
 "Der Ordner ist nicht leer." = "The folder is not empty.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "The folder is untracked; Git cannot restore it or what it holds.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "The folder is not trusted: pictures from the web are not loaded.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "The plan is not carried out and the agent stops";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "The process that showed the page crashed.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "The recording reached its maximum length.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "The output could not be saved: {}";
 "Die Beschreibung ist leer." = "The description is empty.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "the ChatGPT app or another Codex client already uses Remote Control on this Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "The ChatGPT app or another Codex client is using Remote Control on this Mac, and OpenAI allows only one connection per Mac. Quit the ChatGPT app or turn off Remote Control there; Codex then connects by itself.";
 "Die Commit-Nachricht fehlt." = "The commit message is missing.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "The file holds binary data and is never saved.";
 "Die Datei gibt es noch nicht." = "The file doesn’t exist yet.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Untracked files go to the Trash.";
 "Nicht vorgemerkte Änderungen" = "Unstaged Changes";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Unstaged changes will be lost; untracked files go to the Trash.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Unstaged changes will be lost; untracked files and folders go to the Trash.";
 "Nicht vorhanden" = "Not installed";
 "Nichts vorgemerkt." = "Nothing is staged.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nothing is staged. Stage changes first (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Turn Off Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control is on: this Mac’s Codex sessions also run in Codex on your phone";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control is on: this session also runs on your phone and on claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control Is Already in Use on This Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control is interrupted: {}";
 "Remote Control verbindet …" = "Remote Control is connecting…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control takes over the session once the agent is done";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: in the keychain";
 "{}: in Lowspeak" = "{}: in Lowspeak";
 "{}: kein Schlüssel" = "{}: no key";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: loading from the keychain…";
 "{}: zurückgesetzt {}" = "{}: resets {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} tokens, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Change…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Changes files in the project and asks before writing outside it or accessing the network.";
 "Änderungen" = "Changes";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Discard changes to {} files and folders?";
 "Änderungen an {} Dateien verwerfen?" = "Discard changes to {} files?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Changes to {} would be overwritten. Commit or discard them first.";
 "Änderungen an „{}“ sichern?" = "Save changes to “{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: {} conflicts from merging";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… shortened; Copy and Save take all of it.";
+"… und {} weitere Dateien" = "… and {} more files";
 "… und {} weitere Zeilen" = "… and {} more lines";
 "… {} weitere Zeilen" = "… {} more lines";
 "⋯ {} Zeilen ausgeblendet" = "⋯ {} lines hidden";

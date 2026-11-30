@@ -47,7 +47,7 @@ const STDERR_LIMIT: usize = 64 * 1024;
 
 /// The longest line of the CLI's output that is read; a longer one is skipped, so that it costs neither the memory
 /// nor the session. Frames with pictures stay well below it.
-const LINE_LIMIT: usize = 64 * 1024 * 1024;
+pub(crate) const LINE_LIMIT: usize = 64 * 1024 * 1024;
 
 /// How much room for a line the reader keeps between lines.
 const LINE_KEPT: usize = 1024 * 1024;

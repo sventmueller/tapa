@@ -281,6 +281,7 @@
 "fn-Taste:" = "Klawisz fn:";
 "{} wird geladen: {}" = "Pobieranie {}: {}";
 "{}: im Schlüsselbund" = "{}: w pęku kluczy";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: wczytywanie z pęku kluczy…";
 "Ändern …" = "Zmień…";
 "{}: in Lowspeak" = "{}: w aplikacji Lowspeak";
 "Schlüssel übernehmen …" = "Użyj klucza…";

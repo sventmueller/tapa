@@ -42,6 +42,7 @@
 "Committen und pushen" = "Esegui commit e push";
 "Committen und synchronisieren" = "Esegui commit e sincronizza";
 "Das Repository wird gelesen …" = "Lettura del repository…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "La cartella non è tracciata; Git non può ripristinarla né ripristinarne il contenuto.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Lo stash viene mantenuto perché la sua applicazione ha avuto conflitti.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Lo stash vede solo ciò che è su disco. Salva prima, così le tue modifiche sono incluse.";
 "Details …" = "Dettagli…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Non è stato possibile salvare tutti i documenti; lo stash è in attesa.";
 "Nicht vorgemerkte Änderungen" = "Modifiche non in stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Le modifiche non in stage andranno perse, i file non tracciati vanno nel Cestino.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Le modifiche non in stage andranno perse, i file e le cartelle non tracciati vanno nel Cestino.";
 "Nichts vorgemerkt." = "Niente in stage.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Niente in stage. Prima metti in stage delle modifiche (+).";
 "Nur Vorgemerktes stashen" = "Esegui stash solo delle modifiche in stage";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} voci";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Scartare le modifiche a {} file e cartelle?";
 "Änderungen an {} Dateien verwerfen?" = "Scartare le modifiche a {} file?";
 "Änderungen an „{}“ verwerfen?" = "Scartare le modifiche a “{}”?";
 "Änderungen stashen" = "Esegui stash delle modifiche";
 "„{}“ hat ungesicherte Änderungen." = "“{}” ha modifiche non salvate.";
 "„{}“ in den Papierkorb legen?" = "Spostare “{}” nel Cestino?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Impossibile spostare “{}” nel Cestino: {}";
+"… und {} weitere Dateien" = "… file rimanenti: {}";

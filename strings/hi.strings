@@ -281,6 +281,7 @@
 "fn-Taste:" = "fn कुंजी :";
 "{} wird geladen: {}" = "{} डाउनलोड हो रहा है : {}";
 "{}: im Schlüsselbund" = "{} : कीचेन में";
+"{}: wird aus dem Schlüsselbund geladen …" = "{} : कीचेन से लोड हो रहा है…";
 "Ändern …" = "बदलें…";
 "{}: in Lowspeak" = "{} : Lowspeak में";
 "Schlüssel übernehmen …" = "कुंजी उपयोग करें…";

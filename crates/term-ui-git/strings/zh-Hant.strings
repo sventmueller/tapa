@@ -42,6 +42,7 @@
 "Committen und pushen" = "提交並推送";
 "Committen und synchronisieren" = "提交並同步";
 "Das Repository wird gelesen …" = "正在讀取儲存庫…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "此資料夾未被追蹤；Git 無法將它及其內容復原。";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "儲藏會保留，因為套用時發生了衝突。";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "儲藏只會看到磁碟上的內容。請先儲存，以便納入你的變更。";
 "Details …" = "詳細資訊…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "無法儲存所有文件；儲藏正在等待。";
 "Nicht vorgemerkte Änderungen" = "未暫存的變更";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "未暫存的變更將會遺失，未追蹤的檔案會被丟到垃圾桶。";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "未暫存的變更將會遺失，未追蹤的檔案和資料夾會被丟到垃圾桶。";
 "Nichts vorgemerkt." = "沒有暫存任何項目。";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "沒有暫存任何項目。請先暫存變更（+）。";
 "Nur Vorgemerktes stashen" = "僅儲藏已暫存的變更";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}，{} 個項目";
 "{}: {}" = "{}：{}";
 "{}: {}, {}" = "{}：{}，{}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "要捨棄 {} 個檔案和資料夾的變更嗎？";
 "Änderungen an {} Dateien verwerfen?" = "要捨棄 {} 個檔案的變更嗎？";
 "Änderungen an „{}“ verwerfen?" = "要捨棄「{}」的變更嗎？";
 "Änderungen stashen" = "儲藏變更";
 "„{}“ hat ungesicherte Änderungen." = "「{}」有未儲存的變更。";
 "„{}“ in den Papierkorb legen?" = "要將「{}」丟到垃圾桶嗎？";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "無法將「{}」丟到垃圾桶：{}";
+"… und {} weitere Dateien" = "… 另有 {} 個檔案";

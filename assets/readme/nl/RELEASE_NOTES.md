@@ -1,15 +1,15 @@
-## Kleinere updates
+## Vlotter typen
 
-Updates downloaden nu alleen wat er is veranderd in plaats van de hele schijfkopie, en de schijfkopie zelf is ongeveer een kwart kleiner.
+Met opdrachtkleuren aan verschijnt elk teken nu al in het eerstvolgende beeld met zijn kleuren en flitst het niet meer even kleurloos op. Suggesties zoeken beschrijvingen van opdrachten ongeveer 25 keer sneller op, en nieuwe tabbladen en splitsingen starten hun shell zonder het venster op te houden.
 
-## Sneller
+## Snellere start
 
-Typen bij de prompt wacht niet meer op de schijf: aanvullingen, de opdrachtgeschiedenis en opdrachtkleuren worden op de achtergrond voorbereid. Toetsen bereiken een programma ook als het de terminal overspoelt met uitvoer, en uitvoer van platte tekst is weer even snel als vóór 1.0.10. Wisselen tussen tabbladen kost minder werk, en agenttabbladen bouwen een gesprek niet meer opnieuw op bij elk woord van een lang antwoord of elke regel van een lopende opdracht.
+Tapa start sneller: shaders worden uit een cache geladen, en de updater en de menu’s worden pas ingesteld wanneer het eerste venster verschijnt.
 
-## Minder geheugen
+## Grotere betrouwbaarheid
 
-Alle terminals delen één glyphcache van een kwart van de vroegere grootte. Verborgen en bedekte vensters geven hun grafische geheugen terug, het Git-paneel wordt pas opgebouwd wanneer het wordt geopend, en de vensters van een werkruimte die 15 minuten niet is getoond, worden vrijgegeven. Agentgesprekken bewaren minder voltooide weergaven.
+Speciale bestanden in een project, zoals een pipe in `.git` of een gemanipuleerde `.editorconfig`, kunnen Tapa niet meer laten vastlopen of crashen, en het Git-paneel toont een niet-gevolgde map als één rij. "Open snel" doorzoekt niet meer de hele thuismap, SSH-verbindingen houden het venster niet meer op, en verbindingen die na een crash zijn blijven hangen, worden bij de volgende start beëindigd. Vragen van de sleutelhanger laten het starten, stoppen, bewaren, dicteren of SSH-wachtwoorden niet meer vastlopen, en agents blijven draaien als ze onjuist opgemaakte uitvoer ontvangen. Meldingen en downloaddialogen van programma’s en webpagina’s zijn begrensd.
 
-## Betrouwbaarder
+## Privacy en Codex
 
-Programma’s kunnen Tapa niet meer laten vastlopen of crashen met afbeeldingen, geregistreerde glyphs of 3D-modellen: bestanden en afbeeldingen laden op de achtergrond met een tijdslimiet, en animaties, glyphs en modellen blijven binnen geheugenlimieten. Werkruimtes worden 30 seconden na een wijziging bewaard, niet pas bij het stoppen van Tapa, en een bewaarde toestand die niet te lezen is, wordt apart gezet in plaats van overschreven. Beschadigde instellingenbestanden van agents worden niet meer teruggezet, en een tweede Tapa-instantie neemt de SSH-wachtwoordvragen van de eerste niet meer over. Als een onderdeel van Tapa op de achtergrond faalt, eindigt het betreffende tabblad netjes en komt de fout in het logboek.
+De opdrachtgeschiedenis maskeert geheimen zoals tokens en wachtwoorden, ook in eerder bewaarde opdrachten, en het logboek van gestopte agents slaat geen prompts meer op. Codex-tabbladen melden nu wanneer de ChatGPT-app Remote Control op deze Mac al gebruikt en hoe je het vrijgeeft.

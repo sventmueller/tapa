@@ -4,7 +4,7 @@
 use std::path::Path;
 use std::time::Duration;
 
-use term_git::{Policy, StatusOptions};
+use term_git::{Git, Policy, Status, StatusOptions, Untracked};
 
 use super::model::{Loaded, Model, Phase, RowKey, Section, Start};
 use super::panel::{GitPanel, with_panel};
@@ -18,6 +18,14 @@ const DEBOUNCE: Duration = Duration::from_millis(300);
 
 /// How often the ages of the commits on view are said again.
 const AGE_INTERVAL: Duration = Duration::from_secs(60);
+
+/// What the panel and its diffs ask `git status` for: an untracked folder as one entry, as `git status` itself shows
+/// it, rather than every file below it. Git's own `status.showUntrackedFiles=no` is not followed, since "Alle
+/// vormerken" stages untracked files all the same.
+pub(crate) const STATUS: StatusOptions = StatusOptions {
+    untracked: Untracked::Folders,
+    ignored: false,
+};
 
 impl GitPanel {
     /// The panel of `workspace`, built for its base path the first time and reading the repository from then on.
@@ -186,6 +194,10 @@ impl GitPanel {
 /// Everything the panel shows, with up to `limit` commits, read on the git lane under `policy`, and its rows and graph.
 fn load(root: &Path, policy: Policy, limit: usize) -> Loaded {
     let Some(git) = work::git() else { return Loaded::NoGit };
+    read(&git, root, policy, limit)
+}
+
+fn read(git: &Git, root: &Path, policy: Policy, limit: usize) -> Loaded {
     if git.program().is_none() {
         return Loaded::NoGit;
     }
@@ -195,7 +207,7 @@ fn load(root: &Path, policy: Policy, limit: usize) -> Loaded {
         Err(term_git::Error::GitMissing) => return Loaded::NoGit,
         Err(error) => return Loaded::Failed(problem(&error)),
     };
-    let status = match repo.status(StatusOptions::default()) {
+    let status = match repo.status(STATUS) {
         Ok(status) => status,
         Err(error) => return Loaded::Failed(problem(&error)),
     };
@@ -205,6 +217,11 @@ fn load(root: &Path, policy: Policy, limit: usize) -> Loaded {
         .unwrap_or_default();
     let operation = repo.operation().unwrap_or(None);
     let model = Box::new(Model::new(&status, log, repo.stashes().unwrap_or_default(), limit));
+    // The rows hold what the panel shows; the entries, which a large tree has by the thousand, stay off the main thread.
+    let status = Status {
+        entries: Vec::new(),
+        ..status
+    };
     Loaded::Ready {
         stash_apply: repo.stash_apply().unwrap_or(None).map(Box::new),
         repo,
@@ -222,5 +239,44 @@ pub(crate) fn policy_of(workspace: &Workspace) -> Policy {
         Policy::Trusted
     } else {
         Policy::Untrusted
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_untracked_folder_is_one_row_however_many_files_it_holds() {
+        let scratch = term_base::testing::scratch("git-panel-untracked");
+        let root = scratch.join("repo");
+        let home = scratch.join("home");
+        std::fs::create_dir_all(root.join("node_modules/a/b")).unwrap();
+        std::fs::create_dir_all(&home).unwrap();
+        let environment = vec![
+            ("PATH".to_string(), "/usr/bin:/bin".to_string()),
+            ("HOME".to_string(), home.to_string_lossy().into_owned()),
+            ("GIT_CONFIG_GLOBAL".to_string(), "/dev/null".to_string()),
+            ("GIT_CONFIG_NOSYSTEM".to_string(), "1".to_string()),
+        ];
+        let made = std::process::Command::new("/usr/bin/git")
+            .args(["init", "--quiet"])
+            .current_dir(&root)
+            .env_clear()
+            .envs(environment.clone())
+            .status()
+            .unwrap();
+        assert!(made.success());
+        for n in 0..50 {
+            std::fs::write(root.join(format!("node_modules/a/b/{n}.js")), "x").unwrap();
+        }
+        std::fs::write(root.join("top.txt"), "x").unwrap();
+        let git = Git::new(&term_process::Supervisor::new(), environment);
+        let Loaded::Ready { model, .. } = read(&git, &root, Policy::Untrusted, 10) else {
+            panic!("the panel did not read the repository");
+        };
+        let rows: Vec<&Path> = model.changes.iter().map(|row| row.path()).collect();
+        assert_eq!(rows, [Path::new("node_modules/"), Path::new("top.txt")]);
+        assert!(model.changes[0].is_folder() && !model.changes[1].is_folder());
     }
 }

@@ -42,6 +42,7 @@
 "Committen und pushen" = "Закомітити й виконати push";
 "Committen und synchronisieren" = "Закомітити й синхронізувати";
 "Das Repository wird gelesen …" = "Читання репозиторію…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Папка не відстежується; Git не може відновити ні її, ні її вміст.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash збережено, бо під час його застосування виникли конфлікти.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash бачить лише те, що є на диску. Спершу збережіть, щоб ваші зміни теж потрапили до нього.";
 "Details …" = "Деталі…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Не всі документи вдалося зберегти; stash чекає.";
 "Nicht vorgemerkte Änderungen" = "Непроіндексовані зміни";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Непроіндексовані зміни буде втрачено, невідстежувані файли — переміщено в Смітник.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Непроіндексовані зміни буде втрачено, невідстежувані файли й папки — переміщено в Смітник.";
 "Nichts vorgemerkt." = "Нічого не проіндексовано.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Нічого не проіндексовано. Спершу проіндексуйте зміни (+).";
 "Nur Vorgemerktes stashen" = "Відкласти в stash лише проіндексоване";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, записів: {}";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Відкинути зміни у файлах і папках ({})?";
 "Änderungen an {} Dateien verwerfen?" = "Відкинути зміни у файлах ({})?";
 "Änderungen an „{}“ verwerfen?" = "Відкинути зміни в «{}»?";
 "Änderungen stashen" = "Відкласти зміни в stash";
 "„{}“ hat ungesicherte Änderungen." = "«{}» має незбережені зміни.";
 "„{}“ in den Papierkorb legen?" = "Перемістити «{}» у Смітник?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Не вдалося перемістити «{}» у Смітник: {}";
+"… und {} weitere Dateien" = "… і ще файлів: {}";

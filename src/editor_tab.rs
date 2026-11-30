@@ -43,10 +43,8 @@ impl term_ui_editor::Host for EditorHost {
         write(&["editor", "show_whitespace"], on);
     }
 
-    fn recovery_key(&self) -> Option<[u8; term_seal::KEY_LEN]> {
+    fn recovery_key(&self) -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> {
         crate::restore::seal_key()
-            .map_err(|error| term_base::diag::report("the key of the editors' copies", error))
-            .ok()
     }
 
     fn set_tab_dirty(&self, workspace: WorkspaceId, tab: TabId, dirty: bool) {
@@ -213,8 +211,17 @@ pub(crate) fn reopen(window: &Rc<Window>, workspace: u64, path: &Path) -> Option
 }
 
 /// Opens in editor tabs the copies of unsaved text a crash left behind, each in the workspace that holds its file,
-/// else in the one in front, marked unsaved so that the user saves or discards them.
+/// else in the one in front, marked unsaved so that the user saves or discards them; once the keychain answered for
+/// the key they are sealed with.
 pub(crate) fn offer_recovered() {
+    if crate::restore::seal_key() == Err(term_seal::SealError::Waiting) {
+        crate::restore::when_key(|| term_base::main_soon(|| guarded((), open_recovered)));
+        return;
+    }
+    open_recovered();
+}
+
+fn open_recovered() {
     let pending = term_ui_editor::pending_copies();
     if pending.is_empty() {
         return;

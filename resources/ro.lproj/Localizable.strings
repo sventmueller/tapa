@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Dosarul spațiului de lucru, în care încep filele sale.";
 "Der Ordner ist kein Git-Repository." = "Dosarul nu este un depozit Git.";
 "Der Ordner ist nicht leer." = "Dosarul nu este gol.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Dosarul nu este versionat; Git nu îl poate restabili, nici conținutul său.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Dosarul nu este de încredere: imaginile de pe web nu sunt încărcate.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Planul nu este pus în aplicare, iar agentul se oprește";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Procesul care afișa pagina s-a închis neașteptat.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Înregistrarea a atins durata maximă.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Ieșirea nu a putut fi salvată: {}";
 "Die Beschreibung ist leer." = "Descrierea este goală.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "aplicația ChatGPT sau alt client Codex folosește deja Remote Control pe acest Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Aplicația ChatGPT sau alt client Codex folosește Remote Control pe acest Mac, iar OpenAI permite o singură conexiune per Mac. Închideți aplicația ChatGPT sau dezactivați Remote Control în ea; apoi Codex se conectează singur.";
 "Die Commit-Nachricht fehlt." = "Lipsește mesajul de commit.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Fișierul conține date binare și nu este salvat niciodată.";
 "Die Datei gibt es noch nicht." = "Fișierul nu există încă.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Fișierele neversionate sunt mutate în Coș.";
 "Nicht vorgemerkte Änderungen" = "Modificări nepregătite";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Modificările nepregătite se vor pierde, iar fișierele neversionate sunt mutate în Coș.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Modificările nepregătite se vor pierde, iar fișierele și dosarele neversionate sunt mutate în Coș.";
 "Nicht vorhanden" = "Neinstalat";
 "Nichts vorgemerkt." = "Nimic pregătit pentru commit.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nimic pregătit pentru commit. Pregătiți mai întâi modificările (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Dezactivați Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control este activat: sesiunile Codex ale acestui Mac rulează și în Codex pe telefon";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control este activat: această sesiune rulează și pe telefon și pe claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control este deja folosit pe acest Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control s-a întrerupt: {}";
 "Remote Control verbindet …" = "Remote Control se conectează…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control va prelua sesiunea după ce agentul termină";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: în portchei";
 "{}: in Lowspeak" = "{}: în Lowspeak";
 "{}: kein Schlüssel" = "{}: fără cheie";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: se încarcă din portchei…";
 "{}: zurückgesetzt {}" = "{}: resetare la {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{} – tokenuri: {}, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Modificați…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Modifică fișierele proiectului și întreabă înainte de a scrie în afara lui sau de a accesa rețeaua.";
 "Änderungen" = "Modificări";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Renunțați la modificările din fișiere și dosare ({})?";
 "Änderungen an {} Dateien verwerfen?" = "Renunțați la modificările din fișiere ({})?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Modificările din {} ar fi suprascrise. Faceți mai întâi commit sau renunțați la ele.";
 "Änderungen an „{}“ sichern?" = "Salvați modificările din „{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "„{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "„{}” – conflicte de comasare: {}";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… scurtat; Copiați și Salvați preiau tot.";
+"… und {} weitere Dateien" = "… fișiere rămase: {}";
 "… und {} weitere Zeilen" = "… linii rămase: {}";
 "… {} weitere Zeilen" = "… linii suplimentare: {}";
 "⋯ {} Zeilen ausgeblendet" = "⋯ linii ascunse: {}";

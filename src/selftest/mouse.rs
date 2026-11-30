@@ -1,6 +1,7 @@
 //! The self-test's mouse: `drag:<x>/<y>-<x>/<y>` presses the left button at the first point of the terminal in front
 //! and lets go at the second, through the window as a real drag does; points are fractions of the terminal's width
-//! and height from its top left.
+//! and height from its top left. `rowscreen:<from>.<to>` writes where a real mouse presses sidebar row `from` and
+//! lets go above row `to`, for a tool outside the app that drags it with CoreGraphics.
 
 use objc2_app_kit::{NSEvent, NSEventModifierFlags, NSEventType};
 use objc2_foundation::NSPoint;
@@ -23,6 +24,10 @@ pub(super) fn run(step: &str) -> bool {
     }
     if let Some(spec) = step.strip_prefix("rowdrag:") {
         row_drag(spec);
+        return true;
+    }
+    if let Some(spec) = step.strip_prefix("rowscreen:") {
+        row_screen(spec);
         return true;
     }
     if let Some(title) = step.strip_prefix("contextmenu:") {
@@ -150,9 +155,7 @@ fn screen(spec: &str) {
         return;
     };
     let Some(window) = view.window() else { return };
-    let Some(height) = window.screen().map(|screen| screen.frame().size.height) else {
-        return;
-    };
+    let Some(height) = primary_height() else { return };
     let bounds = view.bounds();
     let global = |(x, y): (f64, f64)| {
         let down = if view.isFlipped() { y } else { 1.0 - y };
@@ -176,9 +179,7 @@ fn window_frame() {
     else {
         return;
     };
-    let Some(height) = window.screen().map(|screen| screen.frame().size.height) else {
-        return;
-    };
+    let Some(height) = primary_height() else { return };
     let frame = window.frame();
     let top = height - frame.origin.y - frame.size.height;
     let dir = std::env::var_os("TAPA_SELFTEST_DIR").map_or_else(std::env::temp_dir, std::path::PathBuf::from);
@@ -190,6 +191,43 @@ fn window_frame() {
         "windowframe: {} {top} {} {}",
         frame.origin.x, frame.size.width, frame.size.height
     );
+}
+
+/// The height of the display with the menu bar, which CoreGraphics' global coordinates, top left origin, are flipped
+/// against whichever display a window is on.
+fn primary_height() -> Option<f64> {
+    let mtm = objc2::MainThreadMarker::new()?;
+    objc2_app_kit::NSScreen::screens(mtm)
+        .iter()
+        .next()
+        .map(|screen| screen.frame().size.height)
+}
+
+/// `rowscreen:<from>.<to>`: the middle of sidebar row `from` and the top edge of row `to` in global display
+/// coordinates, top left origin, into `$TAPA_SELFTEST_DIR/screen.txt`.
+fn row_screen(spec: &str) {
+    let (from, to) = spec.split_once('.').unwrap_or((spec, "0"));
+    let (Ok(from), Ok(to)) = (from.parse::<usize>(), to.parse::<usize>()) else {
+        return println!("rowscreen {spec}: not <from>.<to>");
+    };
+    let Some((sidebar, window)) = app().front().and_then(|front| front.front_sidebar()) else {
+        return println!("rowscreen {spec}: no sidebar");
+    };
+    let (Some(start), Some(end), Some(height)) = (
+        sidebar.row_point(from, 0.5),
+        sidebar.row_point(to, 0.05),
+        primary_height(),
+    ) else {
+        return println!("rowscreen {spec}: no such row");
+    };
+    let global = |point: NSPoint| {
+        let at = window.convertPointToScreen(point);
+        (at.x, height - at.y)
+    };
+    let ((x1, y1), (x2, y2)) = (global(start), global(end));
+    let dir = std::env::var_os("TAPA_SELFTEST_DIR").map_or_else(std::env::temp_dir, std::path::PathBuf::from);
+    let _ = std::fs::write(dir.join("screen.txt"), format!("{x1} {y1} {x2} {y2}"));
+    println!("rowscreen {spec}: {x1} {y1} {x2} {y2}");
 }
 
 /// The context menu of the terminal in front, as a right click there opens it: its items printed, `title` chosen.

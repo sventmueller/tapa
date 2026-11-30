@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Ο φάκελος του χώρου εργασίας, στον οποίο ξεκινούν οι καρτέλες του.";
 "Der Ordner ist kein Git-Repository." = "Ο φάκελος δεν είναι αποθετήριο Git.";
 "Der Ordner ist nicht leer." = "Ο φάκελος δεν είναι κενός.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Ο φάκελος δεν παρακολουθείται, οπότε το Git δεν μπορεί να επαναφέρει ούτε αυτόν ούτε το περιεχόμενό του.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Ο φάκελος δεν είναι αξιόπιστος: οι εικόνες από το διαδίκτυο δεν φορτώνονται.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Το σχέδιο δεν θα εκτελεστεί και ο πράκτορας σταματά";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Η διεργασία που εμφάνιζε τη σελίδα κατέρρευσε.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Η ηχογράφηση έφτασε στη μέγιστη διάρκειά της.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Δεν ήταν δυνατή η αποθήκευση της εξόδου: {}";
 "Die Beschreibung ist leer." = "Η περιγραφή είναι κενή.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "η εφαρμογή ChatGPT ή άλλο πρόγραμμα-πελάτης Codex χρησιμοποιεί ήδη το Remote Control σε αυτό το Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Η εφαρμογή ChatGPT ή άλλο πρόγραμμα-πελάτης Codex χρησιμοποιεί το Remote Control σε αυτό το Mac, και το OpenAI επιτρέπει μόνο μία σύνδεση ανά Mac. Κλείστε την εφαρμογή ChatGPT ή απενεργοποιήστε εκεί το Remote Control· στη συνέχεια το Codex συνδέεται μόνο του.";
 "Die Commit-Nachricht fehlt." = "Λείπει το μήνυμα commit.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Το αρχείο περιέχει δυαδικά δεδομένα και δεν αποθηκεύεται ποτέ.";
 "Die Datei gibt es noch nicht." = "Το αρχείο δεν υπάρχει ακόμα.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Τα μη παρακολουθούμενα αρχεία μεταφέρονται στον Κάδο.";
 "Nicht vorgemerkte Änderungen" = "Αλλαγές εκτός stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Οι αλλαγές εκτός stage θα χαθούν και τα μη παρακολουθούμενα αρχεία θα μεταφερθούν στον Κάδο.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Οι αλλαγές εκτός stage θα χαθούν και τα μη παρακολουθούμενα αρχεία και οι φάκελοι θα μεταφερθούν στον Κάδο.";
 "Nicht vorhanden" = "Δεν είναι εγκατεστημένο";
 "Nichts vorgemerkt." = "Τίποτα σε stage.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Τίποτα σε stage. Κάντε πρώτα stage αλλαγές (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Απενεργοποίηση Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Το Remote Control είναι ενεργό: οι συνεδρίες Codex αυτού του Mac εκτελούνται και στο Codex στο τηλέφωνό σας";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Το Remote Control είναι ενεργό: αυτή η συνεδρία εκτελείται και στο τηλέφωνό σας και στο claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Το Remote Control χρησιμοποιείται ήδη σε αυτό το Mac";
 "Remote Control ist unterbrochen: {}" = "Το Remote Control διακόπηκε: {}";
 "Remote Control verbindet …" = "Σύνδεση Remote Control…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Το Remote Control θα αναλάβει τη συνεδρία μόλις ολοκληρώσει ο πράκτορας";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: στην κλειδοθήκη";
 "{}: in Lowspeak" = "{}: στο Lowspeak";
 "{}: kein Schlüssel" = "{}: χωρίς κλειδί";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: φόρτωση από την κλειδοθήκη…";
 "{}: zurückgesetzt {}" = "{}: επαναφορά {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} token, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Αλλαγή…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Αλλάζει αρχεία στο έργο και ρωτά πριν γράψει εκτός αυτού ή αποκτήσει πρόσβαση στο δίκτυο.";
 "Änderungen" = "Αλλαγές";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Απόρριψη αλλαγών σε {} αρχεία και φακέλους;";
 "Änderungen an {} Dateien verwerfen?" = "Απόρριψη αλλαγών σε {} αρχεία;";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Οι αλλαγές στο {} θα αντικατασταθούν. Κάντε πρώτα commit των αλλαγών ή απορρίψτε τες.";
 "Änderungen an „{}“ sichern?" = "Αποθήκευση των αλλαγών στο «{}»;";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "«{}»: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "«{}»: {} διενέξεις από τη συγχώνευση";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… συντομευμένο· η Αντιγραφή και η Αποθήκευση παίρνουν τα πάντα.";
+"… und {} weitere Dateien" = "… και ακόμη αρχεία: {}";
 "… und {} weitere Zeilen" = "… και ακόμη γραμμές: {}";
 "… {} weitere Zeilen" = "… {} ακόμη γραμμές";
 "⋯ {} Zeilen ausgeblendet" = "⋯ κρυμμένες γραμμές: {}";

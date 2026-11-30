@@ -42,6 +42,7 @@
 "Committen und pushen" = "Закоммитить и выполнить push";
 "Committen und synchronisieren" = "Закоммитить и синхронизировать";
 "Das Repository wird gelesen …" = "Чтение репозитория…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Папка не отслеживается; Git не может восстановить ни её, ни её содержимое.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash сохранен, так как при его применении возникли конфликты.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash видит только то, что сохранено на диске. Сначала сохраните документы, чтобы Ваши изменения были учтены.";
 "Details …" = "Подробнее…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Не все документы удалось сохранить; stash ожидает.";
 "Nicht vorgemerkte Änderungen" = "Неиндексированные изменения";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Неиндексированные изменения будут потеряны, неотслеживаемые файлы будут перемещены в Корзину.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Неиндексированные изменения будут потеряны, неотслеживаемые файлы и папки будут перемещены в Корзину.";
 "Nichts vorgemerkt." = "Нет индексированных изменений.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Нет индексированных изменений. Сначала проиндексируйте изменения (+).";
 "Nur Vorgemerktes stashen" = "Сохранить в stash только индексированные";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, записей: {}";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Отбросить изменения в файлах и папках: {}?";
 "Änderungen an {} Dateien verwerfen?" = "Отбросить изменения в файлах: {}?";
 "Änderungen an „{}“ verwerfen?" = "Отбросить изменения в «{}»?";
 "Änderungen stashen" = "Сохранить изменения в stash";
 "„{}“ hat ungesicherte Änderungen." = "В «{}» есть несохраненные изменения.";
 "„{}“ in den Papierkorb legen?" = "Переместить «{}» в Корзину?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Не удалось переместить «{}» в Корзину: {}";
+"… und {} weitere Dateien" = "… и еще файлов: {}";

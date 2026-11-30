@@ -2,7 +2,7 @@
 
 use std::cmp::Reverse;
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
@@ -141,6 +141,7 @@ fn roots() -> Vec<Root> {
         }
     }
     roots.sort_by_key(|(order, _)| *order);
+    first_of_each_folder(&mut roots);
     let mut counts = HashMap::new();
     for (_, root) in &roots {
         *counts.entry(root.name.clone()).or_insert(0) += 1;
@@ -156,6 +157,19 @@ fn roots() -> Vec<Root> {
             root
         })
         .collect()
+}
+
+/// Keeps the first root of each folder, as a folder open in several workspaces, such as the home folder of each
+/// window's Terminal, is walked once and its files open in the first of them.
+fn first_of_each_folder<T>(roots: &mut Vec<(T, Root)>) {
+    let mut seen: Vec<PathBuf> = Vec::new();
+    roots.retain(|(_, root)| {
+        let first = !seen.contains(&root.path);
+        if first {
+            seen.push(root.path.clone());
+        }
+        first
+    });
 }
 
 impl Search {
@@ -187,22 +201,26 @@ impl Search {
             let Some((position, root)) = roots.lock_ignoring_poison().next() else {
                 return;
             };
-            let files = term_project::file_index(&root.path, &self.cancel);
-            let entries = files
-                .into_iter()
-                .take_while(|_| !self.cancel.is_cancelled())
-                .filter_map(|path| file(&root, path))
-                .collect();
+            let files = term_project::index::files(&root.path, &self.cancel);
+            let entries: Option<Vec<Candidate>> = files.map(|files| {
+                files
+                    .iter()
+                    .take_while(|_| !self.cancel.is_cancelled())
+                    .filter_map(|relative| file(&root, relative))
+                    .collect()
+            });
             if self.cancel.is_cancelled() {
                 return;
             }
-            let catalog = Catalog {
-                title: Some(root.name),
-                entries,
-            };
+            let catalog = entries.map(|entries| {
+                Arc::new(Catalog {
+                    title: Some(root.name),
+                    entries,
+                })
+            });
             {
                 let mut index = self.index.lock_ignoring_poison();
-                index.catalogs[position] = Some(Arc::new(catalog));
+                index.catalogs[position] = catalog;
                 index.remaining -= 1;
             }
             self.refresh();
@@ -287,8 +305,7 @@ impl Search {
     }
 }
 
-fn file(root: &Root, path: PathBuf) -> Option<Candidate> {
-    let relative = path.strip_prefix(&root.path).ok()?;
+fn file(root: &Root, relative: &Path) -> Option<Candidate> {
     let icon = term_ui_icons::icon_of(&relative.file_name()?.to_string_lossy());
     Some(Candidate::new(
         Entry {
@@ -297,7 +314,7 @@ fn file(root: &Root, path: PathBuf) -> Option<Candidate> {
             shortcut: String::new(),
             tag: 0,
         },
-        Destination::File(root.workspace, path),
+        Destination::File(root.workspace, root.path.join(relative)),
         icon,
     ))
 }
@@ -377,10 +394,7 @@ mod tests {
         };
         Catalog {
             title: Some(root.name.clone()),
-            entries: paths
-                .iter()
-                .map(|path| file(&root, root.path.join(path)).unwrap())
-                .collect(),
+            entries: paths.iter().map(|path| file(&root, Path::new(path)).unwrap()).collect(),
         }
     }
 
@@ -401,6 +415,23 @@ mod tests {
         let (groups, _) = results([&alpha, &beta], "config/settings.toml", || false).unwrap();
         assert_eq!(groups[0].title.as_deref(), Some("Beta"));
         assert!(results([&alpha, &beta], " \t", || false).unwrap().0.is_empty());
+    }
+
+    #[test]
+    fn a_folder_open_in_several_workspaces_is_one_root_opening_in_the_first() {
+        let root = |id: u64, path: &str| Root {
+            workspace: WorkspaceId::new(id),
+            path: PathBuf::from(path),
+            name: format!("{id}"),
+        };
+        let mut roots = vec![
+            (0, root(1, "/Users/u")),
+            (1, root(2, "/projects/a")),
+            (2, root(3, "/Users/u")),
+        ];
+        first_of_each_folder(&mut roots);
+        let kept: Vec<u64> = roots.iter().map(|(_, root)| root.workspace.get()).collect();
+        assert_eq!(kept, [1, 2]);
     }
 
     #[test]

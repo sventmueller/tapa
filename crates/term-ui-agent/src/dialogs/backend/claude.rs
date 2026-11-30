@@ -117,6 +117,26 @@ fn explained<T>(answer: Result<T, term_claude::ControlError>) -> Result<T, Expla
     answer.map_err(|e| Explained::of(&e))
 }
 
+/// Answers the settings overlay with what the session reported, on the work lane: the CLI's folder comes from the
+/// login shell's environment, which may take seconds to be known, and the report arrives on the session's reader,
+/// which must go on reading the CLI's frames meanwhile.
+fn answer_settings(
+    report: Result<term_claude::control::SettingsReport, Explained>,
+    environment: impl FnOnce() -> Vec<(String, String)> + Send + 'static,
+    styles: Option<(String, Vec<String>)>,
+    project: PathBuf,
+    done: Done<Settings>,
+) {
+    super::on_work(
+        move || {
+            let report = report?;
+            let config = term_claude::history::config_dir(&environment());
+            Ok(claude_map::settings(&report, styles, &config, &project))
+        },
+        done,
+    );
+}
+
 impl Backend for Claude {
     fn live(&self) -> bool {
         self.session.is_some()
@@ -340,8 +360,8 @@ impl Backend for Claude {
         let project = self.cwd.clone();
         match self.session() {
             Ok(session) => session.settings().then(move |report| {
-                let config = term_claude::history::config_dir(&term_ui::workspace_host::environment(ENVIRONMENT));
-                done(explained(report).map(|report| claude_map::settings(&report, styles, &config, &project)))
+                let environment = || term_ui::workspace_host::environment(ENVIRONMENT);
+                answer_settings(explained(report), environment, styles, project, done);
             }),
             Err(why) => done(Err(why)),
         }
@@ -526,6 +546,39 @@ mod tests {
             definition(&http),
             json!({ "type": "http", "url": "https://x.example/mcp", "headers": { "Authorization": "Bearer t" } })
         );
+    }
+
+    /// The login shell's environment is looked up on the work lane, not on the session's reader that delivers the
+    /// report, so the CLI's frames keep coming while it is not known yet.
+    #[test]
+    fn the_settings_wait_for_the_environment_off_the_sessions_reader() {
+        let (sent, looked_up) = std::sync::mpsc::channel();
+        let (answered, answer) = std::sync::mpsc::channel();
+        let reader = std::thread::Builder::new()
+            .name("claude-reader".into())
+            .spawn(move || {
+                let environment = move || {
+                    sent.send(std::thread::current().name().map(str::to_string)).unwrap();
+                    std::thread::sleep(std::time::Duration::from_millis(300));
+                    Vec::new()
+                };
+                let done: Done<Settings> = Box::new(move |settings| answered.send(settings.is_ok()).unwrap());
+                let started = std::time::Instant::now();
+                answer_settings(Ok(Default::default()), environment, None, PathBuf::from("/p"), done);
+                started.elapsed()
+            })
+            .unwrap();
+        let held = reader.join().unwrap();
+        let thread = looked_up.recv_timeout(std::time::Duration::from_secs(10)).unwrap();
+        assert!(
+            thread.as_deref().is_some_and(|name| name.starts_with("term-work")),
+            "{thread:?}"
+        );
+        assert!(
+            held < std::time::Duration::from_millis(250),
+            "the reader waited {held:?}"
+        );
+        assert_eq!(answer.recv_timeout(std::time::Duration::from_secs(10)), Ok(true));
     }
 
     #[test]

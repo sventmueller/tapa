@@ -1,14 +1,19 @@
 //! The API keys of dictation, in the app's own keychain items (R4): Lowspeak's items are read only when the user
 //! agreed to take a key over, since every read of another app's item makes macOS ask and "Always Allow" would change
-//! that item.
+//! that item. The app's own items are read once per session and written on the keychain's lane, which the main thread
+//! waits for only briefly, as the keychain may ask the user first.
 
-use std::collections::{HashMap, HashSet};
-use std::sync::{Arc, Mutex};
-use term_base::LockIgnoringPoison;
+use std::collections::HashSet;
+use std::sync::Arc;
+use std::time::Duration;
 
 use lowspeak::config::api_keys::KeyStore;
 use lowspeak::models::ApiProvider;
-use term_seal::secrets::SecretStore;
+use term_seal::secrets::{Remembered, SecretStore};
+
+/// How long the main thread waits for the keychain; a key read later is there for the next ask, and a dictation
+/// started meanwhile reads it off the main thread.
+const MAIN_WAIT: Duration = Duration::from_millis(500);
 
 /// The providers dictation may need a key of.
 pub const PROVIDERS: [ApiProvider; 2] = [ApiProvider::OpenAi, ApiProvider::Groq];
@@ -23,54 +28,58 @@ pub(super) fn account(provider: ApiProvider) -> &'static str {
 
 /// The app's dictation keys, read from the store once and then kept in memory.
 pub(super) struct Keys {
-    store: Arc<dyn SecretStore>,
-    known: Mutex<HashMap<ApiProvider, Option<String>>>,
+    secrets: Remembered,
 }
 
 impl Keys {
     pub(super) fn new(store: Arc<dyn SecretStore>) -> Keys {
         Keys {
-            store,
-            known: Mutex::new(HashMap::new()),
+            secrets: Remembered::new(store),
         }
     }
 
+    /// The key, waiting at most `MAIN_WAIT` for the keychain on the main thread and as long as it takes elsewhere.
     pub(super) fn get(&self, provider: ApiProvider) -> Option<String> {
-        let mut known = self.known.lock_ignoring_poison();
-        known
-            .entry(provider)
-            .or_insert_with(|| match self.store.get(account(provider)) {
-                Ok(key) => key.filter(|k| !k.is_empty()),
-                Err(error) => {
-                    term_base::diag::report(
-                        "dictation",
-                        format!("reading the {} key: {error}", provider.display_name()),
-                    );
-                    None
-                }
-            })
-            .clone()
+        let limit = objc2::MainThreadMarker::new().map(|_| MAIN_WAIT);
+        self.read(provider, limit)
+    }
+
+    fn read(&self, provider: ApiProvider, limit: Option<Duration>) -> Option<String> {
+        match self.secrets.get(account(provider), limit) {
+            Some(Ok(key)) => key.filter(|k| !k.is_empty()),
+            Some(Err(_)) | None => None,
+        }
     }
 
     pub(super) fn has(&self, provider: ApiProvider) -> bool {
         self.get(provider).is_some()
     }
 
+    /// Whether the keychain has not answered for the key yet.
+    pub(super) fn pending(&self, provider: ApiProvider) -> bool {
+        self.secrets.get(account(provider), Some(Duration::ZERO)).is_none()
+    }
+
+    /// Runs `then` once the keychain answered for the key, on whichever thread heard the answer.
+    pub(super) fn when_known(&self, provider: ApiProvider, then: impl FnOnce() + Send + 'static) {
+        self.secrets.when(account(provider), then);
+    }
+
     /// Keeps `key` for the provider its prefix names; the provider, or why not.
     pub(super) fn save(&self, key: &str) -> Result<ApiProvider, KeyError> {
         let key = key.trim();
         let provider = ApiProvider::from_api_key(key).ok_or(KeyError::UnknownFormat)?;
-        self.store.set(account(provider), key).map_err(KeyError::Keychain)?;
-        self.known
-            .lock_ignoring_poison()
-            .insert(provider, Some(key.to_string()));
-        Ok(provider)
+        match self.secrets.write(account(provider), Some(key), MAIN_WAIT) {
+            Some(Err(error)) => Err(KeyError::Keychain(error)),
+            Some(Ok(())) | None => Ok(provider),
+        }
     }
 
     pub(super) fn remove(&self, provider: ApiProvider) -> Result<(), KeyError> {
-        self.store.delete(account(provider)).map_err(KeyError::Keychain)?;
-        self.known.lock_ignoring_poison().insert(provider, None);
-        Ok(())
+        match self.secrets.write(account(provider), None, MAIN_WAIT) {
+            Some(Err(error)) => Err(KeyError::Keychain(error)),
+            Some(Ok(())) | None => Ok(()),
+        }
     }
 }
 
@@ -178,7 +187,9 @@ pub(super) fn take_over(
 #[cfg(test)]
 mod tests {
     use std::cell::Cell;
+    use std::sync::Mutex;
 
+    use term_base::LockIgnoringPoison;
     use term_seal::secrets::Memory;
 
     use super::*;
@@ -218,7 +229,7 @@ mod tests {
         assert_eq!(reads.get(), 1);
         assert_eq!(keys.get(ApiProvider::Groq).as_deref(), Some("gsk_from_lowspeak"));
         assert_eq!(
-            keys.store.get(account(ApiProvider::Groq)),
+            keys.secrets.store().get(account(ApiProvider::Groq)),
             Ok(Some("gsk_from_lowspeak".to_string()))
         );
     }
@@ -235,6 +246,85 @@ mod tests {
             TakeOver::Unread(_)
         ));
         assert!(!keys.has(ApiProvider::OpenAi));
+    }
+
+    /// A keychain that asks the user first, as for a build signed anew, holds the main thread no longer than
+    /// `MAIN_WAIT` and is asked once; a refusal is kept for the session too.
+    #[test]
+    fn a_key_the_keychain_holds_back_is_waited_for_only_so_long_and_asked_for_once() {
+        struct Asking(std::sync::atomic::AtomicUsize, Mutex<std::sync::mpsc::Receiver<()>>);
+        impl SecretStore for Asking {
+            fn get(&self, _: &str) -> Result<Option<String>, term_seal::secrets::SecretError> {
+                self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                let _ = self.1.lock_ignoring_poison().recv();
+                Err(term_seal::secrets::SecretError("SecItemCopyMatching", -128))
+            }
+            fn set(&self, _: &str, _: &str) -> Result<(), term_seal::secrets::SecretError> {
+                Ok(())
+            }
+            fn delete(&self, _: &str) -> Result<(), term_seal::secrets::SecretError> {
+                Ok(())
+            }
+        }
+        let (open, opened) = std::sync::mpsc::channel();
+        let store = Arc::new(Asking(std::sync::atomic::AtomicUsize::new(0), Mutex::new(opened)));
+        static LANE: term_base::lane::Lane = term_base::lane::Lane::new("test-dictation-keychain", 1, 4);
+        let keys = Keys {
+            secrets: Remembered::on(&LANE, store.clone()),
+        };
+        let user = std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_secs(3));
+            let _ = open.send(());
+        });
+        let started = std::time::Instant::now();
+        assert_eq!(keys.read(ApiProvider::OpenAi, Some(MAIN_WAIT)), None);
+        assert!(started.elapsed() < MAIN_WAIT * 4, "{:?}", started.elapsed());
+        assert!(keys.pending(ApiProvider::OpenAi));
+        user.join().unwrap();
+        assert_eq!(keys.read(ApiProvider::OpenAi, None), None);
+        assert!(!keys.pending(ApiProvider::OpenAi) && !keys.has(ApiProvider::OpenAi));
+        assert_eq!(
+            store.0.load(std::sync::atomic::Ordering::SeqCst),
+            1,
+            "the refusal stays"
+        );
+    }
+
+    /// The settings learn when the keychain answers for a key they show as loading, to show it then.
+    #[test]
+    fn whoever_waits_for_a_key_hears_once_the_keychain_answered() {
+        struct Asking(Mutex<std::sync::mpsc::Receiver<()>>);
+        impl SecretStore for Asking {
+            fn get(&self, _: &str) -> Result<Option<String>, term_seal::secrets::SecretError> {
+                let _ = self.0.lock_ignoring_poison().recv();
+                Ok(Some("gsk_late".to_string()))
+            }
+            fn set(&self, _: &str, _: &str) -> Result<(), term_seal::secrets::SecretError> {
+                Ok(())
+            }
+            fn delete(&self, _: &str) -> Result<(), term_seal::secrets::SecretError> {
+                Ok(())
+            }
+        }
+        static LANE: term_base::lane::Lane = term_base::lane::Lane::new("test-dictation-known", 1, 4);
+        let (open, opened) = std::sync::mpsc::channel();
+        let keys = Keys {
+            secrets: Remembered::on(&LANE, Arc::new(Asking(Mutex::new(opened)))),
+        };
+        assert!(keys.pending(ApiProvider::Groq));
+        let (told, heard) = std::sync::mpsc::channel();
+        keys.when_known(ApiProvider::Groq, move || told.send(()).unwrap());
+        assert!(
+            heard.recv_timeout(std::time::Duration::from_millis(100)).is_err(),
+            "not before the answer"
+        );
+        open.send(()).unwrap();
+        heard.recv_timeout(std::time::Duration::from_secs(5)).unwrap();
+        assert!(!keys.pending(ApiProvider::Groq));
+        assert_eq!(
+            keys.read(ApiProvider::Groq, Some(std::time::Duration::ZERO)).as_deref(),
+            Some("gsk_late")
+        );
     }
 
     #[test]

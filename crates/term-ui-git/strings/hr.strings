@@ -42,6 +42,7 @@
 "Committen und pushen" = "Izradi commit i izvrši push";
 "Committen und synchronisieren" = "Izradi commit i sinkroniziraj";
 "Das Repository wird gelesen …" = "Čitanje repozitorija…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mapa nije praćena; Git ne može vratiti ni nju ni njezin sadržaj.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash je zadržan jer je njegova primjena imala konflikte.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash vidi samo ono što je na disku. Najprije spremite kako bi vaše promjene bile uključene.";
 "Details …" = "Detalji…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Nije bilo moguće spremiti sve dokumente; stash čeka.";
 "Nicht vorgemerkte Änderungen" = "Nepripremljene promjene";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Nepripremljene promjene izgubit će se, a nepraćene datoteke premjestit će se u Smeće.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Nepripremljene promjene izgubit će se, a nepraćene datoteke i mape premjestit će se u Smeće.";
 "Nichts vorgemerkt." = "Ništa nije pripremljeno.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Ništa nije pripremljeno. Najprije pripremite promjene (+).";
 "Nur Vorgemerktes stashen" = "Spremi samo pripremljeno u stash";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, unosi: {}";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Odbaciti promjene u datotekama i mapama ({})?";
 "Änderungen an {} Dateien verwerfen?" = "Odbaciti promjene u datotekama ({})?";
 "Änderungen an „{}“ verwerfen?" = "Odbaciti promjene u “{}”?";
 "Änderungen stashen" = "Spremi promjene u stash";
 "„{}“ hat ungesicherte Änderungen." = "Dokument “{}” ima nespremljene promjene.";
 "„{}“ in den Papierkorb legen?" = "Premjestiti “{}” u Smeće?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Stavku “{}” nije moguće premjestiti u Smeće: {}";
+"… und {} weitere Dateien" = "… preostale datoteke: {}";

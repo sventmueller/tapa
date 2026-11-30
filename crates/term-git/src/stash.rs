@@ -7,6 +7,7 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
+use term_base::small_file::{self, Links};
 
 use crate::changed::{ChangedFile, name_status};
 use crate::diff::{Change, FileDiff, diff_args, literal_args, parse};
@@ -18,6 +19,9 @@ use crate::said::{Said, overwritten_paths};
 
 /// The file in the git folder that remembers an apply waiting at its conflicts.
 const APPLY_STATE: &str = "term-stash-apply.json";
+
+/// The largest such file read.
+const MAX_APPLY_STATE: u64 = 16 << 20;
 
 /// One entry of the stash.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -86,19 +90,7 @@ impl Repository {
             .ok(self.call(["stash", "list", "-z", "--format=%H%x1f%ct%x1f%gs"]))?;
         Ok(nul_fields(&output.stdout)
             .enumerate()
-            .filter_map(|(index, record)| {
-                let text = String::from_utf8_lossy(record);
-                let mut fields = text.splitn(3, '\u{1f}');
-                let hash = CommitId::from_git(fields.next()?.trim());
-                let time = fields.next()?.parse().unwrap_or(0);
-                let message = fields.next().unwrap_or("").to_string();
-                (!hash.as_str().is_empty()).then_some(Stash {
-                    index,
-                    hash,
-                    message,
-                    time,
-                })
-            })
+            .filter_map(|(index, record)| parse_stash(index, record))
             .collect())
     }
 
@@ -165,7 +157,7 @@ impl Repository {
     /// The apply that waits at its conflicts, if one does.
     pub fn stash_apply(&self) -> Result<Option<StashApply>> {
         let path = self.git_dir().join(APPLY_STATE);
-        let text = match std::fs::read_to_string(&path) {
+        let text = match small_file::read_to_string(&path, MAX_APPLY_STATE, Links::Refuse) {
             Ok(text) => text,
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
             Err(error) => return Err(error.into()),
@@ -306,6 +298,21 @@ impl Repository {
             _ => Ok(()),
         }
     }
+}
+
+/// The entry at `index` of the stash from its `record` of `git stash list -z --format=%H%x1f%ct%x1f%gs`.
+pub(crate) fn parse_stash(index: usize, record: &[u8]) -> Option<Stash> {
+    let text = String::from_utf8_lossy(record);
+    let mut fields = text.splitn(3, '\u{1f}');
+    let hash = CommitId::from_git(fields.next()?.trim());
+    let time = fields.next()?.parse().unwrap_or(0);
+    let message = fields.next().unwrap_or("").to_string();
+    (!hash.as_str().is_empty()).then_some(Stash {
+        index,
+        hash,
+        message,
+        time,
+    })
 }
 
 #[cfg(test)]

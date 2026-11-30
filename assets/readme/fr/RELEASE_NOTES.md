@@ -1,15 +1,15 @@
-## Mises à jour plus légères
+## Saisie plus réactive
 
-Les mises à jour ne téléchargent plus que ce qui a changé au lieu de l’image disque entière, et l’image disque elle-même est environ un quart plus petite.
+Avec les couleurs des commandes activées, chaque caractère apparaît désormais dès l’image suivante avec ses couleurs et ne s’affiche plus brièvement sans couleur. Les suggestions trouvent les descriptions des commandes environ 25 fois plus vite, et les nouveaux onglets et divisions lancent leur shell sans retenir la fenêtre.
 
-## Plus rapide
+## Démarrage plus rapide
 
-La saisie à l’invite n’attend plus le disque : les complétions, l’historique des commandes et les couleurs des commandes sont préparés en arrière-plan. Les touches parviennent à un programme même lorsqu’il inonde le terminal de sortie, et la sortie de texte brut est de nouveau aussi rapide qu’avant la 1.0.10. Passer d’un onglet à l’autre demande moins de travail, et les onglets d’agent ne reconstruisent plus une conversation à chaque mot d’une longue réponse ou à chaque ligne d’une commande en cours.
+Tapa démarre plus vite : les shaders se chargent depuis un cache, et le module de mise à jour et les menus sont configurés une fois la première fenêtre affichée.
 
-## Moins de mémoire
+## Fiabilité accrue
 
-Tous les terminaux partagent un seul cache de glyphes, ramené au quart de sa taille précédente. Les fenêtres masquées et recouvertes rendent leur mémoire graphique, le panneau Git n’est construit qu’à son ouverture, et les fenêtres d’un espace de travail qui n’a pas été affiché depuis 15 minutes sont libérées. Les conversations des agents conservent moins de vues terminées.
+Les fichiers spéciaux d’un projet, comme un tube dans `.git` ou un `.editorconfig` piégé, ne peuvent plus figer Tapa ni le faire planter, et le panneau Git affiche un dossier non suivi sur une seule ligne. « Ouvrir rapidement » ne parcourt plus tout le dossier personnel, les connexions SSH ne retiennent plus la fenêtre, et les connexions restées ouvertes après un plantage se terminent au démarrage suivant. Les demandes du trousseau ne figent plus le démarrage, la fermeture, l’enregistrement, la dictée ni les mots de passe SSH, et les agents continuent de fonctionner lorsqu’ils reçoivent une sortie mal formée. Les notifications et les fenêtres de téléchargement provenant de programmes et de pages web sont limitées.
 
-## Plus fiable
+## Confidentialité et Codex
 
-Les programmes ne peuvent plus figer Tapa ni le faire planter avec des images, des glyphes enregistrés ou des modèles 3D : les fichiers et les images se chargent en arrière-plan avec un délai maximal, et les animations, les glyphes et les modèles restent dans des limites de mémoire. Les espaces de travail sont enregistrés 30 secondes après une modification, et pas seulement à la fermeture de Tapa, et un état enregistré illisible est mis de côté au lieu d’être écrasé. Les fichiers de réglages endommagés des agents ne sont plus réinitialisés, et une seconde instance de Tapa ne s’approprie plus les demandes de mot de passe SSH de la première. Lorsqu’une partie de Tapa échoue en arrière-plan, l’onglet concerné se termine proprement et l’erreur est consignée dans le journal.
+L’historique des commandes masque les secrets comme les jetons et les mots de passe, y compris dans les commandes enregistrées auparavant, et le journal des agents arrêtés n’enregistre plus les prompts. Les onglets Codex indiquent désormais quand l’app ChatGPT utilise déjà Remote Control sur ce Mac et comment le libérer.

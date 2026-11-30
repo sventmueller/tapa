@@ -46,6 +46,7 @@ define_class!(
                 }
                 term_base::startup::mark("window");
                 NSApplication::sharedApplication(self.mtm()).activate();
+                crate::updates::load_later();
                 // Not needed for the first frame, which it would hold up by about 10 ms.
                 term_base::main_after(std::time::Duration::from_millis(300), || {
                     guarded((), crate::editor_tab::offer_recovered);
@@ -114,6 +115,11 @@ define_class!(
         #[unsafe(method(termAbout:))]
         fn about(&self, _sender: Option<&AnyObject>) {
             guarded((), || crate::about::show(self.mtm()));
+        }
+
+        #[unsafe(method(termCheckForUpdates:))]
+        fn check_for_updates(&self, sender: Option<&AnyObject>) {
+            guarded((), || crate::updates::check(sender));
         }
 
         #[unsafe(method(termReportProblem:))]

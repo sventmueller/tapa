@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Mapa radnog prostora u kojoj počinju njegove kartice.";
 "Der Ordner ist kein Git-Repository." = "Mapa nije Git repozitorij.";
 "Der Ordner ist nicht leer." = "Mapa nije prazna.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mapa nije praćena; Git ne može vratiti ni nju ni njezin sadržaj.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Mapa nije pouzdana: slike s weba ne učitavaju se.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Plan se neće provesti i agent se zaustavlja";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proces koji je prikazivao stranicu se srušio.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Snimka je dosegnula najveće trajanje.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Izlaz se nije mogao spremiti: {}";
 "Die Beschreibung ist leer." = "Opis je prazan.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "aplikacija ChatGPT ili drugi Codex klijent već koristi Remote Control na ovom Macu";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Aplikacija ChatGPT ili drugi Codex klijent koristi Remote Control na ovom Macu, a OpenAI dopušta samo jednu vezu po Macu. Zatvorite aplikaciju ChatGPT ili u njoj isključite Remote Control; Codex se zatim sam povezuje.";
 "Die Commit-Nachricht fehlt." = "Nedostaje poruka commita.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Datoteka sadrži binarne podatke i nikad se ne sprema.";
 "Die Datei gibt es noch nicht." = "Datoteka još ne postoji.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Nepraćene datoteke premještaju se u Smeće.";
 "Nicht vorgemerkte Änderungen" = "Nepripremljene promjene";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Nepripremljene promjene izgubit će se, a nepraćene datoteke premjestit će se u Smeće.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Nepripremljene promjene izgubit će se, a nepraćene datoteke i mape premjestit će se u Smeće.";
 "Nicht vorhanden" = "Nije instalirano";
 "Nichts vorgemerkt." = "Ništa nije pripremljeno.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Ništa nije pripremljeno. Najprije pripremite promjene (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Isključi Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control je uključen: Codex sesije ovog Maca rade i u Codexu na telefonu";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control je uključen: ova sesija radi i na telefonu i na claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control se već koristi na ovom Macu";
 "Remote Control ist unterbrochen: {}" = "Remote Control je prekinut: {}";
 "Remote Control verbindet …" = "Remote Control se povezuje…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control preuzet će sesiju čim agent završi";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: u privjesku ključeva";
 "{}: in Lowspeak" = "{}: u aplikaciji Lowspeak";
 "{}: kein Schlüssel" = "{}: nema ključa";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: učitava se iz privjeska ključeva…";
 "{}: zurückgesetzt {}" = "{}: resetiranje {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} tokena, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Promijeni…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Mijenja datoteke u projektu i pita prije pisanja izvan njega ili pristupa mreži.";
 "Änderungen" = "Promjene";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Odbaciti promjene u datotekama i mapama ({})?";
 "Änderungen an {} Dateien verwerfen?" = "Odbaciti promjene u datotekama ({})?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Promjene u {} bile bi prebrisane. Najprije izradite commit ili ih odbacite.";
 "Änderungen an „{}“ sichern?" = "Spremiti promjene u “{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "„{}“: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: konflikti pri spajanju: {}";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… skraćeno; Kopiraj i Spremi uzimaju sve.";
+"… und {} weitere Dateien" = "… preostale datoteke: {}";
 "… und {} weitere Zeilen" = "… preostali redci: {}";
 "… {} weitere Zeilen" = "… još redaka: {}";
 "⋯ {} Zeilen ausgeblendet" = "⋯ skriveni redci: {}";

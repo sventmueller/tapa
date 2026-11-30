@@ -905,3 +905,14 @@ fn totals_answered_after_a_prompt_was_sent_are_not_taken_as_the_turns_start() {
     let turn = replay.thread().usage().last_turn().cloned().expect("the turn");
     assert_eq!(turn.cost_usd, None, "the answer may count part of the turn");
 }
+
+#[test]
+fn times_past_what_the_clock_holds_are_left_out() {
+    let mut replay = new_replay();
+    replay.feed(r#"{"type":"rate_limit_event","rate_limit_info":{"status":"rejected","resetsAt":1e19,"rateLimitType":"five_hour"}}"#);
+    replay.feed(
+        r#"{"type":"system","subtype":"task_updated","task_id":"b1","patch":{"status":"killed","end_time":1e22}}"#,
+    );
+    let thread = replay.into_thread();
+    assert_eq!(thread.rate_limits()[0].resets_at, None);
+}

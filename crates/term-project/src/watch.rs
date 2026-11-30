@@ -24,7 +24,7 @@ const QUEUE: usize = 4096;
 const MAX_DIRS: usize = 10_000;
 
 /// Files one report names; beyond them only their folders are reported.
-const MAX_FILES: usize = 10_000;
+pub(crate) const MAX_FILES: usize = 10_000;
 
 /// How a file changed, as far as it can be told once the report is made.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -74,7 +74,6 @@ pub enum WatchEvent {
 
 /// Watches a project folder and everything below it until dropped.
 pub struct Watcher {
-    #[cfg(test)]
     root: PathBuf,
     open: Arc<AtomicBool>,
     _stream: RecommendedWatcher,
@@ -116,8 +115,8 @@ impl Watcher {
             term_base::priority::set_qos(term_base::priority::Qos::Utility);
             gather.run(&received, on_event);
         })?;
+        crate::index::watch(&root);
         Ok(Watcher {
-            #[cfg(test)]
             root,
             open,
             _stream: stream,
@@ -132,7 +131,7 @@ impl Watcher {
 }
 
 /// Whether `root`, with links resolved, is `/` or the home folder.
-fn is_too_wide(root: &Path) -> bool {
+pub(crate) fn is_too_wide(root: &Path) -> bool {
     let home = term_base::home();
     let home = home.canonicalize().unwrap_or(home);
     root.parent().is_none() || root == home
@@ -141,6 +140,7 @@ fn is_too_wide(root: &Path) -> bool {
 impl Drop for Watcher {
     fn drop(&mut self) {
         self.open.store(false, Ordering::Relaxed);
+        crate::index::unwatch(&self.root);
     }
 }
 
@@ -152,6 +152,7 @@ struct Gather {
 
 impl Gather {
     fn run(self, received: &Receiver<notify::Result<notify::Event>>, mut on_event: impl FnMut(WatchEvent)) {
+        let mut index_rules = None;
         while let Ok(first) = received.recv() {
             let mut batch = Batch::default();
             batch.add(&self.root, first);
@@ -175,6 +176,7 @@ impl Gather {
                 return;
             }
             if let Some(event) = batch.finish() {
+                crate::index::saw(&self.root, &event, &mut index_rules);
                 term_base::lane::contained(|| on_event(event));
             }
             if ended {

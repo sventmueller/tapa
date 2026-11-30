@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "โฟลเดอร์ของพื้นที่ทำงาน ซึ่งแถบต่างๆ จะเริ่มในนั้น";
 "Der Ordner ist kein Git-Repository." = "โฟลเดอร์นี้ไม่ใช่ Git Repository";
 "Der Ordner ist nicht leer." = "โฟลเดอร์ไม่ว่าง";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "โฟลเดอร์นี้ไม่ได้ติดตามโดย Git จึงไม่สามารถกู้คืนโฟลเดอร์และสิ่งที่อยู่ข้างในได้";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "ไม่ได้เชื่อถือโฟลเดอร์นี้: ภาพจากเว็บจะไม่ถูกโหลด";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "แผนจะไม่ถูกดำเนินการ และเอเจนต์จะหยุด";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "กระบวนการที่แสดงหน้าเว็บนี้ขัดข้อง";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "การบันทึกเสียงถึงระยะเวลาสูงสุดแล้ว";
 "Die Ausgabe ließ sich nicht sichern: {}" = "ไม่สามารถบันทึกเอาต์พุตได้: {}";
 "Die Beschreibung ist leer." = "คำอธิบายว่างเปล่า";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "แอป ChatGPT หรือไคลเอนต์ Codex อื่นใช้ Remote Control บน Mac เครื่องนี้อยู่แล้ว";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "แอป ChatGPT หรือไคลเอนต์ Codex อื่นกำลังใช้ Remote Control บน Mac เครื่องนี้ และ OpenAI อนุญาตให้เชื่อมต่อได้เพียงหนึ่งรายการต่อ Mac หนึ่งเครื่อง ให้ออกจากแอป ChatGPT หรือปิด Remote Control ในแอปนั้น จากนั้น Codex จะเชื่อมต่อเอง";
 "Die Commit-Nachricht fehlt." = "ไม่มีข้อความ Commit";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "ไฟล์มีข้อมูลไบนารีและจะไม่ถูกบันทึก";
 "Die Datei gibt es noch nicht." = "ยังไม่มีไฟล์นี้";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "ไฟล์ที่ไม่ได้ติดตามจะถูกย้ายไปที่ถังขยะ";
 "Nicht vorgemerkte Änderungen" = "การเปลี่ยนแปลงที่ยังไม่ได้ Stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "การเปลี่ยนแปลงที่ยังไม่ได้ Stage จะสูญหาย และไฟล์ที่ไม่ได้ติดตามจะถูกย้ายไปที่ถังขยะ";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "การเปลี่ยนแปลงที่ยังไม่ได้ Stage จะสูญหาย และไฟล์และโฟลเดอร์ที่ไม่ได้ติดตามจะถูกย้ายไปที่ถังขยะ";
 "Nicht vorhanden" = "ไม่ได้ติดตั้ง";
 "Nichts vorgemerkt." = "ไม่มีสิ่งที่ Stage ไว้";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "ไม่มีสิ่งที่ Stage ไว้ ให้ Stage การเปลี่ยนแปลงก่อน (+)";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "ปิด Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control เปิดอยู่: เซสชัน Codex ของ Mac เครื่องนี้ทำงานใน Codex บนโทรศัพท์ด้วย";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control เปิดอยู่: เซสชันนี้ทำงานบนโทรศัพท์และบน claude.ai ด้วย";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control ถูกใช้งานอยู่แล้วบน Mac เครื่องนี้";
 "Remote Control ist unterbrochen: {}" = "Remote Control ถูกขัดจังหวะ: {}";
 "Remote Control verbindet …" = "Remote Control กำลังเชื่อมต่อ…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control จะรับช่วงเซสชันเมื่อเอเจนต์เสร็จแล้ว";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: อยู่ในพวงกุญแจ";
 "{}: in Lowspeak" = "{}: อยู่ใน Lowspeak";
 "{}: kein Schlüssel" = "{}: ไม่มีคีย์";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: กำลังโหลดจากพวงกุญแจ…";
 "{}: zurückgesetzt {}" = "{}: รีเซ็ต {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} โทเค็น, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "เปลี่ยน…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "แก้ไขไฟล์ในโปรเจกต์และถามก่อนเขียนนอกโปรเจกต์หรือเข้าถึงเครือข่าย";
 "Änderungen" = "การเปลี่ยนแปลง";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "ละทิ้งการเปลี่ยนแปลงของไฟล์และโฟลเดอร์ {} รายการหรือไม่";
 "Änderungen an {} Dateien verwerfen?" = "ละทิ้งการเปลี่ยนแปลงของไฟล์ {} รายการหรือไม่";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "การเปลี่ยนแปลงของ {} จะถูกเขียนทับ ให้ทำ Commit หรือละทิ้งก่อน";
 "Änderungen an „{}“ sichern?" = "บันทึกการเปลี่ยนแปลงของ “{}” หรือไม่";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: ความขัดแย้งจากการผสาน {} รายการ";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… ถูกตัดให้สั้นลง คัดลอกและบันทึกจะใช้ทั้งหมด";
+"… und {} weitere Dateien" = "… และอีก {} ไฟล์";
 "… und {} weitere Zeilen" = "… และอีก {} บรรทัด";
 "… {} weitere Zeilen" = "… อีก {} บรรทัด";
 "⋯ {} Zeilen ausgeblendet" = "⋯ ซ่อน {} บรรทัด";

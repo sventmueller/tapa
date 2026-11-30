@@ -281,6 +281,7 @@
 "fn-Taste:" = "fn-tangent:";
 "{} wird geladen: {}" = "Hämtar {}: {}";
 "{}: im Schlüsselbund" = "{}: i nyckelringen";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: läses in från nyckelringen…";
 "Ändern …" = "Ändra…";
 "{}: in Lowspeak" = "{}: i Lowspeak";
 "Schlüssel übernehmen …" = "Använd nyckel…";

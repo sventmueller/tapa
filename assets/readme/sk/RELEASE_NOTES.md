@@ -1,15 +1,15 @@
-## Menšie aktualizácie
+## Plynulejšie písanie
 
-Aktualizácie teraz sťahujú len to, čo sa zmenilo, namiesto celého obrazu disku, a samotný obraz disku je približne o štvrtinu menší.
+So zapnutým farebným zvýrazňovaním príkazov sa teraz každý znak zobrazí hneď v nasledujúcej snímke aj so svojimi farbami a už nakrátko nezabliká bez farby. Návrhy vyhľadávajú popisy príkazov približne 25-krát rýchlejšie a nové taby a rozdelenia spúšťajú svoj shell bez zdržania okna.
 
-## Rýchlejšie
+## Rýchlejší štart
 
-Písanie pri výzve už nečaká na disk: dopĺňanie, história príkazov a farby príkazov sa pripravujú na pozadí. Klávesy sa k programu dostanú, aj keď zahlcuje terminál výstupom, a výstup obyčajného textu je opäť taký rýchly ako pred verziou 1.0.10. Prepínanie tabov dá menej práce a taby agentov už nezostavujú konverzáciu nanovo pri každom slove dlhej odpovede alebo každom riadku bežiaceho príkazu.
+Tapa sa spúšťa rýchlejšie: shadery sa načítavajú z vyrovnávacej pamäte a aktualizátor a ponuky sa nastavujú až po zobrazení prvého okna.
 
-## Menej pamäte
+## Vyššia spoľahlivosť
 
-Všetky terminály zdieľajú jednu vyrovnávaciu pamäť glyfov so štvrtinovou veľkosťou oproti predchádzajúcej. Skryté a zakryté okná vracajú svoju grafickú pamäť, panel Git sa zostaví až pri otvorení a okná pracovného priestoru, ktorý nebol 15 minút zobrazený, sa uvoľnia. Konverzácie agentov si ponechávajú menej hotových zobrazení.
+Špeciálne súbory v projekte, napríklad rúra v `.git` alebo zámerne upravený `.editorconfig`, už nemôžu Tapu zmraziť ani zhodiť a panel Git zobrazuje nesledovaný priečinok ako jeden riadok. „Rýchlo otvoriť“ už neprehľadáva celý domovský priečinok, pripojenia SSH už nezdržiavajú okno a pripojenia, ktoré zostali po páde, sa ukončia pri ďalšom spustení. Požiadavky kľúčenky už nezmrazia spustenie, ukončenie, ukladanie, diktovanie ani heslá SSH a agenti bežia ďalej, aj keď dostanú poškodený výstup. Upozornenia a dialógy sťahovania z programov a webových stránok sú obmedzené.
 
-## Spoľahlivejšie
+## Súkromie a Codex
 
-Programy už nemôžu Tapu zmraziť ani zhodiť obrázkami, registrovanými glyfmi alebo 3D modelmi: súbory a obrázky sa načítavajú na pozadí s časovým limitom a animácie, glyfy a modely zostávajú v medziach pamäte. Pracovné priestory sa ukladajú 30 sekúnd po zmene, nie až pri ukončení Tapy, a uložený stav, ktorý sa nedá prečítať, sa odloží nabok namiesto prepísania. Poškodené súbory nastavení agentov sa už neresetujú a druhá inštancia Tapy už nepreberá výzvy na zadanie hesla SSH tej prvej. Keď na pozadí zlyhá niektorá časť Tapy, dotknutý tab sa čisto ukončí a chyba sa zapíše do logu.
+História príkazov maskuje tajné údaje, ako sú tokeny a heslá, aj v skôr uložených príkazoch a protokol zastavených agentov už neukladá prompty. Taby Codex teraz oznámia, keď aplikácia ChatGPT už na tomto Macu používa Remote Control, a ako ho uvoľniť.

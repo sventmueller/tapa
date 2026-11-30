@@ -1,0 +1,20 @@
+[package]
+name = "term-restore-fuzz"
+version = "0.0.0"
+description = "Fuzz targets of term-restore; `make fuzz` runs them with the nightly cargo-fuzz needs"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4.10"
+term-restore = { path = "../../crates/term-restore", features = ["fuzzing"] }
+
+[[bin]]
+name = "restore"
+path = "fuzz_targets/restore.rs"
+test = false
+doc = false
+bench = false

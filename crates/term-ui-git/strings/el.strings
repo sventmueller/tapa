@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commit και push";
 "Committen und synchronisieren" = "Commit και συγχρονισμός";
 "Das Repository wird gelesen …" = "Ανάγνωση του αποθετηρίου…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Ο φάκελος δεν παρακολουθείται, οπότε το Git δεν μπορεί να επαναφέρει ούτε αυτόν ούτε το περιεχόμενό του.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Το stash διατηρείται, επειδή η εφαρμογή του προκάλεσε διενέξεις.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Το stash βλέπει μόνο ό,τι υπάρχει στον δίσκο. Αποθηκεύστε πρώτα, ώστε να συμπεριληφθούν οι αλλαγές σας.";
 "Details …" = "Λεπτομέρειες…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Δεν ήταν δυνατή η αποθήκευση όλων των εγγράφων. Το stash είναι σε αναμονή.";
 "Nicht vorgemerkte Änderungen" = "Αλλαγές εκτός stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Οι αλλαγές εκτός stage θα χαθούν και τα μη παρακολουθούμενα αρχεία θα μεταφερθούν στον Κάδο.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Οι αλλαγές εκτός stage θα χαθούν και τα μη παρακολουθούμενα αρχεία και οι φάκελοι θα μεταφερθούν στον Κάδο.";
 "Nichts vorgemerkt." = "Τίποτα σε stage.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Τίποτα σε stage. Κάντε πρώτα stage αλλαγές (+).";
 "Nur Vorgemerktes stashen" = "Stash μόνο των αλλαγών σε stage";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} καταχωρίσεις";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Απόρριψη αλλαγών σε {} αρχεία και φακέλους;";
 "Änderungen an {} Dateien verwerfen?" = "Απόρριψη αλλαγών σε {} αρχεία;";
 "Änderungen an „{}“ verwerfen?" = "Απόρριψη αλλαγών στο «{}»;";
 "Änderungen stashen" = "Stash αλλαγών";
 "„{}“ hat ungesicherte Änderungen." = "Το «{}» έχει μη αποθηκευμένες αλλαγές.";
 "„{}“ in den Papierkorb legen?" = "Μεταφορά του «{}» στον Κάδο;";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Δεν ήταν δυνατή η μεταφορά του «{}» στον Κάδο: {}";
+"… und {} weitere Dateien" = "… και ακόμη αρχεία: {}";

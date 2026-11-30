@@ -281,6 +281,7 @@
 "fn-Taste:" = "Kláves fn:";
 "{} wird geladen: {}" = "Sťahuje sa {}: {}";
 "{}: im Schlüsselbund" = "{}: v kľúčenke";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: načítava sa z kľúčenky…";
 "Ändern …" = "Zmeniť…";
 "{}: in Lowspeak" = "{}: v aplikácii Lowspeak";
 "Schlüssel übernehmen …" = "Použiť kľúč…";

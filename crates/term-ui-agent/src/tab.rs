@@ -689,7 +689,7 @@ impl AgentTab {
             return;
         }
         crate::common::diag::report("stopping a turn", format!("{by:?}"));
-        super::stop::record(by, &self.title());
+        super::stop::record(by, self.agent.id(), self.thread_id.as_str());
         self.controller.show_notice(by.notice());
         self.state.borrow().source().interrupt();
     }

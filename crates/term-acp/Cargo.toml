@@ -23,6 +23,8 @@ test = false
 required-features = ["testing"]
 
 [features]
+# Entry points for the fuzz targets in `fuzz/`.
+fuzzing = ["term-process/fuzzing", "term-thread/fuzzing"]
 # The scripted test agent, its program and the recorder, for tests and the self-test; not in the shipped app.
 testing = []
 

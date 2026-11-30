@@ -42,6 +42,7 @@
 "Committen und pushen" = "ביצוע Commit ו-Push";
 "Committen und synchronisieren" = "ביצוע Commit וסנכרון";
 "Das Repository wird gelesen …" = "קורא את המאגר…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "התיקייה אינה במעקב; Git לא יכול לשחזר אותה או את תוכנה.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "ה-Stash נשמר, כי בהחלתו היו התנגשויות.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "ה-Stash רואה רק את מה שנמצא בדיסק. יש לשמור קודם, כדי שהשינויים ייכללו בו.";
 "Details …" = "פרטים…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "לא ניתן היה לשמור את כל המסמכים; ה-Stash ממתין.";
 "Nicht vorgemerkte Änderungen" = "שינויים שלא סומנו";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "שינויים שלא סומנו ל-Commit יאבדו, וקבצים שאינם במעקב יועברו לפח.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "שינויים שלא סומנו ל-Commit יאבדו, וקבצים ותיקיות שאינם במעקב יועברו לפח.";
 "Nichts vorgemerkt." = "לא סומן דבר.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "לא סומן דבר. יש לסמן תחילה שינויים ל-Commit (+).";
 "Nur Vorgemerktes stashen" = "העברת המסומנים ל-Commit בלבד ל-Stash";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "‏{}, {} רשומות";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "לבטל את השינויים ב-{} קבצים ותיקיות?";
 "Änderungen an {} Dateien verwerfen?" = "לבטל את השינויים ב-{} קבצים?";
 "Änderungen an „{}“ verwerfen?" = "לבטל את השינויים ב-״{}״?";
 "Änderungen stashen" = "העברת השינויים ל-Stash";
 "„{}“ hat ungesicherte Änderungen." = "ב-״{}״ יש שינויים שלא נשמרו.";
 "„{}“ in den Papierkorb legen?" = "להעביר את ״{}״ לפח?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "לא ניתן היה להעביר את ״{}״ לפח: {}";
+"… und {} weitere Dateien" = "… קבצים נוספים: {}";

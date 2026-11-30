@@ -16,7 +16,7 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSObjectProtocol, NSPoint, NSRect, NSSize};
 use splat_i18n::{t, tf};
-use term_git::{Change, CommitId, DiffSource, Error, FileDiff, FileState, LineKind, Policy, StatusOptions};
+use term_git::{Change, CommitId, DiffSource, Error, FileDiff, FileState, LineKind, Policy};
 
 use super::diff_view::{self, Row, Ui};
 use super::text::{Problem, problem};
@@ -567,7 +567,7 @@ fn tag(sender: Option<&AnyObject>) -> Option<usize> {
 fn load(root: &Path, policy: Policy, path: &Path, staged: bool) -> Result<Option<FileDiff>, Problem> {
     let read = || -> term_git::Result<Option<FileDiff>> {
         let repo = work::git().ok_or(Error::GitMissing)?.discover(root, policy)?;
-        let status = repo.status(StatusOptions::default())?;
+        let status = repo.status(super::refresh::STATUS)?;
         let Some(entry) = status.entries.iter().find(|e| e.path == path) else {
             return Ok(None);
         };

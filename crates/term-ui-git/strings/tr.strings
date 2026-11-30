@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commit Et ve Push Et";
 "Committen und synchronisieren" = "Commit Et ve Eşzamanla";
 "Das Repository wird gelesen …" = "Depo okunuyor…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Klasör izlenmiyor; Git ne klasörü ne de içindekileri geri yükleyebilir.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Uygulanırken çakışma çıktığı için stash korunur.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash yalnızca diskte olanı görür. Değişikliklerinizin dahil olması için önce kaydedin.";
 "Details …" = "Ayrıntılar…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Tüm belgeler kaydedilemedi; stash bekliyor.";
 "Nicht vorgemerkte Änderungen" = "Hazırlanmamış Değişiklikler";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Hazırlanmamış değişiklikler kaybolacak, izlenmeyen dosyalar Çöp Sepeti’ne taşınacak.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Hazırlanmamış değişiklikler kaybolacak, izlenmeyen dosyalar ve klasörler Çöp Sepeti’ne taşınacak.";
 "Nichts vorgemerkt." = "Hazırlanmış bir şey yok.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Hazırlanmış bir şey yok. Önce değişiklikleri hazırlayın (+).";
 "Nur Vorgemerktes stashen" = "Yalnızca Hazırlananları Stash’le";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} öge";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "{} dosya ve klasördeki değişiklikler atılsın mı?";
 "Änderungen an {} Dateien verwerfen?" = "{} dosyadaki değişiklikler atılsın mı?";
 "Änderungen an „{}“ verwerfen?" = "“{}” dosyasındaki değişiklikler atılsın mı?";
 "Änderungen stashen" = "Değişiklikleri Stash’le";
 "„{}“ hat ungesicherte Änderungen." = "“{}” belgesinde kaydedilmemiş değişiklikler var.";
 "„{}“ in den Papierkorb legen?" = "“{}” Çöp Sepeti’ne taşınsın mı?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” Çöp Sepeti’ne taşınamadı: {}";
+"… und {} weitere Dateien" = "… ve {} dosya daha";

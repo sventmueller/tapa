@@ -534,3 +534,6 @@
 "Handy koppeln …" = "Asociați telefonul…";
 "Handy koppeln" = "Asociați telefonul";
 "Koppeln fehlgeschlagen" = "Asocierea a eșuat";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "aplicația ChatGPT sau alt client Codex folosește deja Remote Control pe acest Mac";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control este deja folosit pe acest Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Aplicația ChatGPT sau alt client Codex folosește Remote Control pe acest Mac, iar OpenAI permite o singură conexiune per Mac. Închideți aplicația ChatGPT sau dezactivați Remote Control în ea; apoi Codex se conectează singur.";

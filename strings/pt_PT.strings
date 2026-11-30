@@ -281,6 +281,7 @@
 "fn-Taste:" = "Tecla fn:";
 "{} wird geladen: {}" = "A descarregar {}: {}";
 "{}: im Schlüsselbund" = "{}: no Porta-chaves";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: a carregar do Porta-chaves…";
 "Ändern …" = "Alterar…";
 "{}: in Lowspeak" = "{}: no Lowspeak";
 "Schlüssel übernehmen …" = "Usar chave…";

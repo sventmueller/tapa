@@ -534,3 +534,6 @@
 "Handy koppeln …" = "फ़ोन पेयर करें…";
 "Handy koppeln" = "फ़ोन पेयर करें";
 "Koppeln fehlgeschlagen" = "पेयर नहीं हो सका";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT ऐप या कोई दूसरा Codex क्लाइंट इस Mac पर पहले से Remote Control इस्तेमाल कर रहा है";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control इस Mac पर पहले से इस्तेमाल में है";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT ऐप या कोई दूसरा Codex क्लाइंट इस Mac पर Remote Control इस्तेमाल कर रहा है, और OpenAI हर Mac के लिए सिर्फ़ एक कनेक्शन की अनुमति देता है। ChatGPT ऐप बंद करें या उसमें Remote Control बंद करें; इसके बाद Codex अपने आप कनेक्ट हो जाएगा।";

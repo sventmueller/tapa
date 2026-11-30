@@ -1,15 +1,15 @@
-## Aggiornamenti più leggeri
+## Digitazione più reattiva
 
-Gli aggiornamenti ora scaricano solo ciò che è cambiato invece dell’intera immagine disco, e l’immagine disco stessa è più piccola di circa un quarto.
+Con i colori dei comandi attivi, ogni carattere ora appare già nel fotogramma successivo insieme ai suoi colori e non lampeggia più per un attimo privo di colore. I suggerimenti trovano le descrizioni dei comandi circa 25 volte più velocemente, e i nuovi pannelli e le nuove divisioni avviano la loro shell senza rallentare la finestra.
 
-## Più veloce
+## Avvio più rapido
 
-La digitazione al prompt non attende più il disco: completamenti, cronologia dei comandi e colori dei comandi vengono preparati in secondo piano. I tasti raggiungono un programma anche mentre inonda il terminale di output, e l’output di solo testo è di nuovo veloce come prima della 1.0.10. Il passaggio da un pannello all’altro richiede meno lavoro, e i pannelli degli agenti non ricostruiscono più una conversazione a ogni parola di una lunga risposta o a ogni riga di un comando in esecuzione.
+Tapa si avvia più rapidamente: gli shader si caricano da una cache, e il programma di aggiornamento e i menu vengono configurati dopo che è apparsa la prima finestra.
 
-## Meno memoria
+## Maggiore affidabilità
 
-Tutti i terminali condividono un’unica cache dei glifi, ridotta a un quarto della dimensione precedente. Le finestre nascoste e coperte restituiscono la loro memoria grafica, il pannello Git viene creato solo quando lo si apre, e le finestre di uno spazio di lavoro che non è stato mostrato per 15 minuti vengono rilasciate. Le conversazioni degli agenti conservano meno viste completate.
+I file speciali di un progetto, come una pipe in `.git` o un `.editorconfig` manipolato ad arte, non possono più bloccare Tapa o farlo andare in crash, e il pannello Git mostra una cartella non tracciata come una sola riga. «Apertura rapida» non scandisce più l’intera cartella Inizio, le connessioni SSH non rallentano più la finestra, e le connessioni rimaste aperte dopo un crash terminano all’avvio successivo. Le richieste del portachiavi non bloccano più l’avvio, l’uscita, il salvataggio, la dettatura o le password SSH, e gli agenti continuano a funzionare quando ricevono un output malformato. Le notifiche e le finestre di download di programmi e pagine web sono limitate.
 
-## Più affidabile
+## Privacy e Codex
 
-I programmi non possono più bloccare Tapa o farlo andare in crash con immagini, glifi registrati o modelli 3D: file e immagini si caricano in secondo piano con un limite di tempo, e animazioni, glifi e modelli restano entro limiti di memoria. Gli spazi di lavoro vengono salvati 30 secondi dopo una modifica, non solo quando si esce da Tapa, e uno stato salvato che non si riesce a leggere viene messo da parte invece di essere sovrascritto. I file di impostazioni danneggiati degli agenti non vengono più reimpostati, e una seconda istanza di Tapa non si appropria più delle richieste di password SSH della prima. Quando una parte di Tapa va in errore in secondo piano, il pannello interessato si chiude in modo pulito e l’errore viene scritto nel log.
+La cronologia dei comandi maschera i segreti come token e password, anche nei comandi salvati in precedenza, e il log degli agenti interrotti non salva più i prompt. I pannelli Codex ora indicano quando l’app ChatGPT usa già Remote Control su questo Mac e come liberarlo.

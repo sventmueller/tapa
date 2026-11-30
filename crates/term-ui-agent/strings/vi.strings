@@ -534,3 +534,6 @@
 "Handy koppeln …" = "Ghép đôi điện thoại…";
 "Handy koppeln" = "Ghép đôi điện thoại";
 "Koppeln fehlgeschlagen" = "Không ghép đôi được";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ứng dụng ChatGPT hoặc một máy khách Codex khác đã dùng Remote Control trên máy Mac này";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control đã được dùng trên máy Mac này";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Ứng dụng ChatGPT hoặc một máy khách Codex khác đang dùng Remote Control trên máy Mac này, và OpenAI chỉ cho phép một kết nối cho mỗi máy Mac. Hãy thoát ứng dụng ChatGPT hoặc tắt Remote Control trong đó; sau đó Codex sẽ tự kết nối.";

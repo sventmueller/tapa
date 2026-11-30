@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commit & Push";
 "Committen und synchronisieren" = "Commit & Sinkronkan";
 "Das Repository wird gelesen …" = "Membaca repositori…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Folder tidak dilacak; Git tidak dapat memulihkannya maupun isinya.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash tetap disimpan karena penerapannya mengalami konflik.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash hanya melihat apa yang ada di disk. Simpan terlebih dahulu agar perubahan Anda ikut masuk.";
 "Details …" = "Detail…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Tidak semua dokumen dapat disimpan; stash ditunda.";
 "Nicht vorgemerkte Änderungen" = "Perubahan yang Belum Di-stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Perubahan yang belum di-stage akan hilang; file yang tidak dilacak dipindahkan ke Tong Sampah.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Perubahan yang belum di-stage akan hilang; file dan folder yang tidak dilacak dipindahkan ke Tong Sampah.";
 "Nichts vorgemerkt." = "Tidak ada yang di-stage.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Tidak ada yang di-stage. Stage perubahan terlebih dahulu (+).";
 "Nur Vorgemerktes stashen" = "Stash Hanya Perubahan yang Di-stage";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} entri";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Buang perubahan pada {} file dan folder?";
 "Änderungen an {} Dateien verwerfen?" = "Buang perubahan pada {} file?";
 "Änderungen an „{}“ verwerfen?" = "Buang perubahan pada “{}”?";
 "Änderungen stashen" = "Stash Perubahan";
 "„{}“ hat ungesicherte Änderungen." = "“{}” memiliki perubahan yang belum disimpan.";
 "„{}“ in den Papierkorb legen?" = "Pindahkan “{}” ke Tong Sampah?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” tidak dapat dipindahkan ke Tong Sampah: {}";
+"… und {} weitere Dateien" = "… dan {} berkas lagi";

@@ -8,7 +8,6 @@
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
-use serde::{Deserialize, Serialize};
 use splat_i18n::tf;
 use term_ui::workspace_host::{Workspace as Handle, WorkspaceId};
 use term_ui_sidebar::Panel;
@@ -16,19 +15,36 @@ use term_ui_sidebar::Panel;
 use crate::state::try_app;
 
 /// One panel of a workspace: whether it shows.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub(crate) struct State {
-    #[serde(default)]
     pub(crate) open: bool,
 }
 
 /// The two panels of a workspace, of which at most one shows.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub(crate) struct Panels {
-    #[serde(default)]
     pub(crate) files: State,
-    #[serde(default)]
     pub(crate) git: State,
+}
+
+impl From<term_restore::SavedPanels> for Panels {
+    fn from(saved: term_restore::SavedPanels) -> Panels {
+        Panels {
+            files: State { open: saved.files.open },
+            git: State { open: saved.git.open },
+        }
+    }
+}
+
+impl From<Panels> for term_restore::SavedPanels {
+    fn from(panels: Panels) -> term_restore::SavedPanels {
+        term_restore::SavedPanels {
+            files: term_restore::SavedPanel {
+                open: panels.files.open,
+            },
+            git: term_restore::SavedPanel { open: panels.git.open },
+        }
+    }
 }
 
 impl Panels {

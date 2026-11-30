@@ -13,6 +13,10 @@ use term_process::tool::Helper;
 use crate::protocol::text;
 use crate::session::SessionError;
 
+mod daemon_log;
+
+pub(crate) use daemon_log::failure;
+
 /// How long starting the daemon may take; a first start copies the Codex release it runs.
 const START_TIMEOUT: Duration = Duration::from_secs(90);
 
@@ -29,8 +33,19 @@ pub enum RemoteControl {
     Connecting,
     /// The phone reaches the shared server, under the name it shows for the Mac.
     Connected(String),
-    /// The shared server lost its connection to OpenAI.
-    Failed,
+    /// The shared server has no connection to OpenAI, for this reason.
+    Failed(Failure),
+}
+
+/// Why the shared server has no connection to OpenAI. Its status names no reason; the session reads one from the log
+/// the daemon writes into Codex's folder.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Failure {
+    /// The log names no reason told apart here, or none yet.
+    Unknown,
+    /// OpenAI turns the shared server away because another app-server of the Mac, such as the ChatGPT app's, holds
+    /// its Remote Control.
+    Taken,
 }
 
 impl RemoteControl {
@@ -39,7 +54,7 @@ impl RemoteControl {
         match text(status, "status") {
             Some("connecting") => RemoteControl::Connecting,
             Some("connected") => RemoteControl::Connected(text(status, "serverName").unwrap_or_default().to_string()),
-            Some("errored") => RemoteControl::Failed,
+            Some("errored") => RemoteControl::Failed(Failure::Unknown),
             _ => RemoteControl::Off,
         }
     }
@@ -209,7 +224,7 @@ mod tests {
         );
         assert_eq!(
             RemoteControl::read(&json!({"status": "errored", "serverName": "studio"})),
-            RemoteControl::Failed
+            RemoteControl::Failed(Failure::Unknown)
         );
         assert_eq!(RemoteControl::read(&json!({"status": "disabled"})), RemoteControl::Off);
         assert_eq!(

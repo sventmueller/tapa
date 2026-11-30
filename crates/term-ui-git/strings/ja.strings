@@ -42,6 +42,7 @@
 "Committen und pushen" = "コミットしてプッシュ";
 "Committen und synchronisieren" = "コミットして同期";
 "Das Repository wird gelesen …" = "リポジトリを読み込み中…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "フォルダは追跡されていないため、Gitでフォルダとその中身を復元できません。";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "スタッシュの適用で競合が発生したため、スタッシュは保持されます。";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "スタッシュにはディスク上の内容しか含まれません。変更が含まれるように、先に保存してください。";
 "Details …" = "詳細…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "一部の書類を保存できなかったため、スタッシュは保留中です。";
 "Nicht vorgemerkte Änderungen" = "ステージされていない変更";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "ステージされていない変更は失われ、追跡されていないファイルはゴミ箱に入れられます。";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "ステージされていない変更は失われ、追跡されていないファイルとフォルダはゴミ箱に入れられます。";
 "Nichts vorgemerkt." = "何もステージされていません。";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "何もステージされていません。先に変更をステージしてください（+）。";
 "Nur Vorgemerktes stashen" = "ステージ済みの変更のみスタッシュ";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}、{}件";
 "{}: {}" = "{}：{}";
 "{}: {}, {}" = "{}: {}、{}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "{}個のファイルとフォルダの変更を破棄しますか?";
 "Änderungen an {} Dateien verwerfen?" = "{}個のファイルの変更を破棄しますか?";
 "Änderungen an „{}“ verwerfen?" = "“{}”への変更を破棄しますか?";
 "Änderungen stashen" = "変更をスタッシュ";
 "„{}“ hat ungesicherte Änderungen." = "“{}”には保存されていない変更があります。";
 "„{}“ in den Papierkorb legen?" = "“{}”をゴミ箱に入れますか?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}”をゴミ箱に入れられませんでした: {}";
+"… und {} weitere Dateien" = "…ほか{}個のファイル";

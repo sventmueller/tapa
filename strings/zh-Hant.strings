@@ -281,6 +281,7 @@
 "fn-Taste:" = "fn 鍵：";
 "{} wird geladen: {}" = "正在下載 {}：{}";
 "{}: im Schlüsselbund" = "{}：在鑰匙圈中";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}：正在從鑰匙圈載入…";
 "Ändern …" = "更改…";
 "{}: in Lowspeak" = "{}：在 Lowspeak 中";
 "Schlüssel übernehmen …" = "使用金鑰…";
@@ -383,6 +384,6 @@
 "{} min" = "{} 分鐘";
 "{} h" = "{} 小時";
 "Schnell öffnen" = "快速打開";
-"Schnell öffnen …" = "快速打開⋯…";
+"Schnell öffnen …" = "快速打開…";
 "Datei suchen" = "尋找檔案";
 "3D-Ansicht wechseln" = "切換 3D 檢視";

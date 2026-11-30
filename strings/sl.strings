@@ -281,6 +281,7 @@
 "fn-Taste:" = "Tipka fn:";
 "{} wird geladen: {}" = "Prenašanje agenta {}: {}";
 "{}: im Schlüsselbund" = "{}: v verigi ključev";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: nalaganje iz verige ključev …";
 "Ändern …" = "Spremeni …";
 "{}: in Lowspeak" = "{}: v aplikaciji Lowspeak";
 "Schlüssel übernehmen …" = "Uporabi ključ …";

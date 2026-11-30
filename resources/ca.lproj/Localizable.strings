@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "La carpeta de l’espai de treball, on comencen les seves pestanyes.";
 "Der Ordner ist kein Git-Repository." = "La carpeta no és un repositori de Git.";
 "Der Ordner ist nicht leer." = "La carpeta no és buida.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "La carpeta no té seguiment; Git no la pot restaurar, ni tampoc el que conté.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "La carpeta no és de confiança: les imatges del web no es carreguen.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "El pla no s’executa i l’agent s’atura";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "El procés que mostrava la pàgina s’ha tancat inesperadament.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "La gravació ha arribat a la durada màxima.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "No s’ha pogut desar la sortida: {}";
 "Die Beschreibung ist leer." = "La descripció és buida.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "l’app ChatGPT o un altre client de Codex ja fa servir Remote Control en aquest Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "L’app ChatGPT o un altre client de Codex fa servir Remote Control en aquest Mac, i OpenAI només permet una connexió per Mac. Surt de l’app ChatGPT o desactiva-hi Remote Control; després Codex es connecta tot sol.";
 "Die Commit-Nachricht fehlt." = "Falta el missatge del commit.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "El fitxer conté dades binàries i no es desa mai.";
 "Die Datei gibt es noch nicht." = "El fitxer encara no existeix.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Els fitxers sense seguiment es traslladaran a la paperera.";
 "Nicht vorgemerkte Änderungen" = "Canvis no preparats";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Es perdran els canvis no preparats i els fitxers sense seguiment es traslladaran a la paperera.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Es perdran els canvis no preparats i els fitxers i les carpetes sense seguiment es traslladaran a la paperera.";
 "Nicht vorhanden" = "No instal·lat";
 "Nichts vorgemerkt." = "No hi ha res preparat.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "No hi ha res preparat. Primer prepara canvis (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Desactiva Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control està activat: les sessions de Codex d’aquest Mac també s’executen a Codex al telèfon";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control està activat: aquesta sessió també s’executa al telèfon i a claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control ja està en ús en aquest Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control s’ha interromput: {}";
 "Remote Control verbindet …" = "Remote Control s’està connectant…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control assumirà la sessió quan l’agent hagi acabat";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: al clauer";
 "{}: in Lowspeak" = "{}: a Lowspeak";
 "{}: kein Schlüssel" = "{}: cap clau";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: s'està carregant del clauer…";
 "{}: zurückgesetzt {}" = "{}: es restableix {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} tokens, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Canvia…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Canvia fitxers del projecte i pregunta abans d’escriure fora d’aquest o d’accedir a la xarxa.";
 "Änderungen" = "Canvis";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Vols descartar els canvis de {} fitxers i carpetes?";
 "Änderungen an {} Dateien verwerfen?" = "Vols descartar els canvis de {} fitxers?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Se sobreescriurien els canvis fets a {}. Primer fes‑ne commit o descarta’ls.";
 "Änderungen an „{}“ sichern?" = "Vols desar els canvis fets a “{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "«{}»: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: {} conflictes en fusionar";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… escurçat; Copia i Desa ho agafen tot.";
+"… und {} weitere Dateien" = "… fitxers restants: {}";
 "… und {} weitere Zeilen" = "… línies restants: {}";
 "… {} weitere Zeilen" = "… {} línies més";
 "⋯ {} Zeilen ausgeblendet" = "⋯ línies amagades: {}";

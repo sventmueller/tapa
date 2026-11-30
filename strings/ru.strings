@@ -281,6 +281,7 @@
 "fn-Taste:" = "Клавиша fn:";
 "{} wird geladen: {}" = "Загрузка {}: {}";
 "{}: im Schlüsselbund" = "{}: в связке ключей";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: загрузка из связки ключей…";
 "Ändern …" = "Изменить…";
 "{}: in Lowspeak" = "{}: в Lowspeak";
 "Schlüssel übernehmen …" = "Использовать ключ…";

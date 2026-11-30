@@ -1,9 +1,11 @@
 //! System notifications (F63) for what programs announce with OSC 9, OSC 777 or kitty's OSC 99 (F225) and agents
 //! report while their tab is not in front; a click on one brings the session or the agent's tab forward. For OSC 99 a
-//! click, a button and the closing are also reported back to the program where it asked for that.
+//! click, a button and the closing are also reported back to the program where it asked for that. A session shows a
+//! few at once, then one every few seconds; the rest are dropped.
 
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
+use std::time::{Duration, Instant};
 
 use block2::{DynBlock, RcBlock};
 use objc2::rc::Retained;
@@ -83,6 +85,88 @@ thread_local! {
     static CATEGORIES: RefCell<Vec<Retained<UNNotificationCategory>>> = const { RefCell::new(Vec::new()) };
     /// Numbers notifications of OSC 99 without an identifier apart.
     static ANONYMOUS: Cell<u64> = const { Cell::new(0) };
+    /// What each session may still show, by session view.
+    static ALLOWANCES: RefCell<HashMap<u64, Allowance>> = RefCell::new(HashMap::new());
+}
+
+/// How many notifications a session shows at once.
+const BURST: u32 = 3;
+/// How often a session shows one more once its burst is spent.
+const EVERY: Duration = Duration::from_secs(5);
+/// The most sessions whose allowance is kept; those with all of it back go first.
+const MOST_ALLOWANCES: usize = 256;
+
+/// What a session may still show: `BURST` at once, one more for each `EVERY` since.
+#[derive(Debug, Clone, Copy)]
+struct Allowance {
+    left: u32,
+    /// Since when the next one is earned.
+    since: Instant,
+    dropped: u32,
+}
+
+/// Whether a notification may show.
+#[derive(Debug, PartialEq, Eq)]
+enum Admit {
+    Show,
+    /// Dropped; the first of a run of dropped ones is reported.
+    Drop {
+        first: bool,
+    },
+}
+
+impl Allowance {
+    fn new(now: Instant) -> Allowance {
+        Allowance {
+            left: BURST,
+            since: now,
+            dropped: 0,
+        }
+    }
+
+    fn earned(&self, now: Instant) -> u32 {
+        let earned = now.saturating_duration_since(self.since).as_millis() / EVERY.as_millis();
+        u32::try_from(earned).unwrap_or(u32::MAX)
+    }
+
+    fn take(&mut self, now: Instant) -> Admit {
+        let earned = self.earned(now);
+        if earned > 0 {
+            self.left = self.left.saturating_add(earned).min(BURST);
+            self.since = if self.left == BURST {
+                now
+            } else {
+                self.since + EVERY * earned
+            };
+        }
+        if self.left == 0 {
+            self.dropped = self.dropped.saturating_add(1);
+            return Admit::Drop {
+                first: self.dropped == 1,
+            };
+        }
+        self.left -= 1;
+        self.dropped = 0;
+        Admit::Show
+    }
+}
+
+/// Whether session `view` may show a notification at `now`, which spends one of its allowance.
+fn admitted(view: u64, now: Instant) -> bool {
+    let admit = ALLOWANCES.with(|allowances| {
+        let mut allowances = allowances.borrow_mut();
+        if allowances.len() >= MOST_ALLOWANCES && !allowances.contains_key(&view) {
+            allowances.retain(|_, allowance| allowance.left.saturating_add(allowance.earned(now)) < BURST);
+        }
+        allowances.entry(view).or_insert_with(|| Allowance::new(now)).take(now)
+    });
+    if admit == (Admit::Drop { first: true }) {
+        term_base::diag::report(
+            "showing a notification",
+            format!("session {view} asks for more than {BURST} at once or one every {EVERY:?}; the rest are dropped"),
+        );
+    }
+    admit == Admit::Show
 }
 
 /// What a program asked of a notification of OSC 99 it showed.
@@ -119,8 +203,12 @@ fn center() -> Option<Retained<UNUserNotificationCenter>> {
     })
 }
 
-/// Shows `notification` from session `view` as a system notification, titled `heading` where it has no title.
+/// Shows `notification` from session `view` as a system notification, titled `heading` where it has no title, unless
+/// the session spent its allowance.
 pub(crate) fn post(view: u64, notification: &Notification, heading: &str) {
+    if !admitted(view, Instant::now()) {
+        return;
+    }
     let (title, body) = parts(notification, heading);
     let kitty = notification.id.is_some() || notification.report || !notification.buttons.is_empty();
     let identifier = match &notification.id {
@@ -153,7 +241,7 @@ pub(crate) fn post(view: u64, notification: &Notification, heading: &str) {
         shown.insert(identifier.clone(), asked);
     });
     if let Some(ms) = notification.expire_ms {
-        term_base::main_after(std::time::Duration::from_millis(u64::from(ms)), move || {
+        term_base::main_after(Duration::from_millis(u64::from(ms)), move || {
             guarded((), || close_shown(&identifier));
         });
     }
@@ -178,26 +266,24 @@ fn close_shown(identifier: &str) {
     }
 }
 
-/// Answers which notifications of session `view` still show, as OSC 99 `p=alive` asked under `query`.
-pub(crate) fn alive(view: u64, query: String) {
-    let Some(center) = center() else {
-        answer(view, &format!("\x1b]99;i={query}:p=alive;\x1b\\"));
-        return;
-    };
+/// Answers which notifications of session `view` still show, as OSC 99 `p=alive` asked under `query`: from the app's
+/// own record, so that a program asking in a loop costs no round trip to the notification service.
+pub(crate) fn alive(view: u64, query: &str) {
+    let ids = SHOWN.with(|shown| alive_ids(&shown.borrow(), view));
+    answer(view, &format!("\x1b]99;i={query}:p=alive;{}\x1b\\", ids.join(",")));
+}
+
+/// The identifiers the program of session `view` gave its notifications that `shown` holds, sorted.
+fn alive_ids(shown: &HashMap<String, Asked>, view: u64) -> Vec<String> {
     let prefix = format!("{PREFIX}{view}:");
-    let delivered = RcBlock::new(move |notifications: std::ptr::NonNull<NSArray<UNNotification>>| {
-        // SAFETY: The center hands a live array for the duration of the call.
-        let notifications = unsafe { notifications.as_ref() };
-        let ids: Vec<String> = notifications
-            .iter()
-            .map(|notification| notification.request().identifier().to_string())
-            .filter_map(|identifier| identifier.strip_prefix(&prefix).map(str::to_string))
-            .filter(|id| !id.starts_with('#'))
-            .collect();
-        let reply = format!("\x1b]99;i={query}:p=alive;{}\x1b\\", ids.join(","));
-        term_base::main_soon(move || answer(view, &reply));
-    });
-    center.getDeliveredNotificationsWithCompletionHandler(&delivered);
+    let mut ids: Vec<String> = shown
+        .keys()
+        .filter_map(|identifier| identifier.strip_prefix(&prefix))
+        .filter(|id| !id.starts_with('#'))
+        .map(str::to_string)
+        .collect();
+    ids.sort_unstable();
+    ids
 }
 
 /// The user clicked notification `identifier` of session `view`, or one of its buttons, or dismissed it.
@@ -414,6 +500,49 @@ mod tests {
         assert_eq!(summary(&notification(Some("cargo"), "3 failed")), "cargo: 3 failed");
         assert_eq!(summary(&notification(Some("Done"), "")), "Done");
         assert_eq!(summary(&notification(None, "Build done")), "Build done");
+    }
+
+    /// A program in a background tab that loops over OSC 9 shows a few notifications, then one every few seconds; the
+    /// rest are dropped, the first of them reported, and other sessions keep their own allowance.
+    #[test]
+    fn a_session_shows_a_few_notifications_at_once_then_one_every_few_seconds() {
+        let start = Instant::now();
+        let view = 9_000_001;
+        let shown = (0..100).filter(|_| admitted(view, start)).count();
+        assert_eq!(shown, BURST as usize);
+        assert!(admitted(9_000_002, start), "another session has its own");
+        let mut allowance = Allowance::new(start);
+        for _ in 0..BURST {
+            assert_eq!(allowance.take(start), Admit::Show);
+        }
+        assert_eq!(allowance.take(start), Admit::Drop { first: true });
+        assert_eq!(allowance.take(start + EVERY / 2), Admit::Drop { first: false });
+        assert_eq!(allowance.take(start + EVERY), Admit::Show);
+        assert_eq!(allowance.take(start + EVERY), Admit::Drop { first: true });
+        let later = start + EVERY * 100;
+        let burst = (0..10).filter(|_| allowance.take(later) == Admit::Show).count();
+        assert_eq!(burst, BURST as usize, "a quiet while gives the burst back, not more");
+    }
+
+    #[test]
+    fn alive_answers_from_the_notifications_shown() {
+        let asked = |view| Asked {
+            view,
+            id: "0".into(),
+            focus: false,
+            report: false,
+            report_close: false,
+        };
+        let shown: HashMap<String, Asked> = [
+            (format!("{PREFIX}4:build"), asked(4)),
+            (format!("{PREFIX}4:#2"), asked(4)),
+            (format!("{PREFIX}4:a"), asked(4)),
+            (format!("{PREFIX}41:other"), asked(41)),
+        ]
+        .into_iter()
+        .collect();
+        assert_eq!(alive_ids(&shown, 4), ["a", "build"]);
+        assert!(alive_ids(&shown, 5).is_empty());
     }
 
     #[test]

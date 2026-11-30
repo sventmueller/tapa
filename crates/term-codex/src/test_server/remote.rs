@@ -88,7 +88,11 @@ impl<W: Write> Server<W> {
 
     /// Where Remote Control stands, as the server says it.
     pub(super) fn remote_status(&self) -> Value {
-        let status = if self.shared && remote_enabled(self.home.as_deref()) {
+        let status = if !self.shared {
+            "disabled"
+        } else if self.scenario == "taken" {
+            "errored"
+        } else if remote_enabled(self.home.as_deref()) {
             "connected"
         } else {
             "disabled"

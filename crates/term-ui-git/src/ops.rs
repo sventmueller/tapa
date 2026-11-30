@@ -83,25 +83,7 @@ impl GitPanel {
         let (Some(first), Some(window)) = (rows.first(), self.controller().and_then(|c| c.window())) else {
             return;
         };
-        let name = first.path().display().to_string();
-        let untracked = rows.iter().filter(|r| r.untracked()).count();
-        let (message, info, action) = match (rows.len(), untracked) {
-            (1, 1) => (
-                tf("„{}“ in den Papierkorb legen?", &[&name]),
-                t("Die Datei ist nicht versioniert; Git kann sie nicht wiederherstellen."),
-                t("In den Papierkorb legen"),
-            ),
-            (1, _) => (
-                tf("Änderungen an „{}“ verwerfen?", &[&name]),
-                t("Die nicht vorgemerkten Änderungen gehen verloren. Das lässt sich nicht widerrufen."),
-                t("Verwerfen"),
-            ),
-            (n, _) => (
-                tf("Änderungen an {} Dateien verwerfen?", &[&n.to_string()]),
-                t("Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb."),
-                t("Verwerfen"),
-            ),
-        };
+        let (message, info, action) = discard_texts(first, &rows);
         let id = self.id();
         sheets::confirm(&window, &message, info, action, move || {
             with_panel(id, |panel| panel.discard_confirmed(rows));
@@ -159,6 +141,9 @@ impl GitPanel {
         let (Some(controller), Some(repo), RowKey::File(section, path)) = (self.controller(), self.repo(), key) else {
             return;
         };
+        if self.read().model.file(*section, path).is_some_and(FileRow::is_folder) {
+            return;
+        }
         super::diff::show(&controller, repo.root(), path, *section == Section::Staged, preview);
     }
 
@@ -556,9 +541,86 @@ pub(crate) fn worktree_path(root: &std::path::Path, branch: &str) -> PathBuf {
         .unwrap_or_else(|| parent.join(base))
 }
 
+/// The question before discarding `rows`, `first` among them: its message, its explanation and the button's title.
+fn discard_texts(first: &FileRow, rows: &[FileRow]) -> (String, &'static str, &'static str) {
+    let name = first.path().display().to_string();
+    let untracked = rows.iter().filter(|r| r.untracked()).count();
+    let folders = rows.iter().any(FileRow::is_folder);
+    match (rows.len(), untracked) {
+        (1, 1) => (
+            tf("„{}“ in den Papierkorb legen?", &[&name]),
+            if folders {
+                t("Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen.")
+            } else {
+                t("Die Datei ist nicht versioniert; Git kann sie nicht wiederherstellen.")
+            },
+            t("In den Papierkorb legen"),
+        ),
+        (1, _) => (
+            tf("Änderungen an „{}“ verwerfen?", &[&name]),
+            t("Die nicht vorgemerkten Änderungen gehen verloren. Das lässt sich nicht widerrufen."),
+            t("Verwerfen"),
+        ),
+        (n, _) if folders => (
+            tf("Änderungen an {} Dateien und Ordnern verwerfen?", &[&n.to_string()]),
+            t(
+                "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb.",
+            ),
+            t("Verwerfen"),
+        ),
+        (n, _) => (
+            tf("Änderungen an {} Dateien verwerfen?", &[&n.to_string()]),
+            t("Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb."),
+            t("Verwerfen"),
+        ),
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::worktree_path;
+    use super::{FileRow, Mark, discard_texts, t, worktree_path};
+    use term_git::{EntryKind, FileState, StatusEntry};
+
+    fn row(path: &str, kind: EntryKind, mark: Mark) -> FileRow {
+        FileRow {
+            entry: StatusEntry {
+                path: path.into(),
+                kind,
+                index: FileState::Unmodified,
+                worktree: FileState::Modified,
+                submodule: None,
+            },
+            mark,
+        }
+    }
+
+    #[test]
+    fn discarding_an_untracked_folder_says_it_is_a_folder() {
+        let folder = row("node_modules/", EntryKind::Untracked, Mark::Untracked);
+        let file = row("new.txt", EntryKind::Untracked, Mark::Untracked);
+        let changed = row("a.rs", EntryKind::Ordinary, Mark::Modified);
+        let (_, info, _) = discard_texts(&folder, std::slice::from_ref(&folder));
+        assert_eq!(
+            info,
+            t("Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen.")
+        );
+        let (_, info, _) = discard_texts(&file, std::slice::from_ref(&file));
+        assert_eq!(
+            info,
+            t("Die Datei ist nicht versioniert; Git kann sie nicht wiederherstellen.")
+        );
+        let several = [changed.clone(), folder.clone()];
+        let (message, info, _) = discard_texts(&several[0], &several);
+        assert_eq!(message, "Änderungen an 2 Dateien und Ordnern verwerfen?");
+        assert_eq!(
+            info,
+            t(
+                "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb."
+            )
+        );
+        let (message, _, _) = discard_texts(&changed, &[changed.clone(), file]);
+        assert_eq!(message, "Änderungen an 2 Dateien verwerfen?");
+    }
 
     #[test]
     fn a_worktree_goes_beside_the_repository_under_both_names() {

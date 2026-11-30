@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commitolás és push";
 "Committen und synchronisieren" = "Commitolás és szinkronizálás";
 "Das Repository wird gelesen …" = "A tároló beolvasása…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "A mappa nincs verziókövetés alatt; a Git sem a mappát, sem a tartalmát nem tudja visszaállítani.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "A stash megmarad, mert az alkalmazása ütközésekkel járt.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "A stash csak azt látja, ami a lemezen van. Előbb mentsen, hogy a módosításai is bekerüljenek.";
 "Details …" = "Részletek…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Nem minden dokumentumot sikerült menteni; a stash vár.";
 "Nicht vorgemerkte Änderungen" = "Elő nem készített módosítások";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Az elő nem készített módosítások elvesznek, a verziókövetés alatt nem álló fájlok a kukába kerülnek.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Az elő nem készített módosítások elvesznek, a verziókövetés alatt nem álló fájlok és mappák a kukába kerülnek.";
 "Nichts vorgemerkt." = "Nincs semmi előkészítve.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nincs semmi előkészítve. Előbb készítsen elő módosításokat (+).";
 "Nur Vorgemerktes stashen" = "Csak az előkészítettek stashelése";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} bejegyzés";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Elveti {} fájl és mappa módosításait?";
 "Änderungen an {} Dateien verwerfen?" = "Elveti {} fájl módosításait?";
 "Änderungen an „{}“ verwerfen?" = "Elveti a(z) „{}” módosításait?";
 "Änderungen stashen" = "Módosítások stashelése";
 "„{}“ hat ungesicherte Änderungen." = "A(z) „{}” mentetlen módosításokat tartalmaz.";
 "„{}“ in den Papierkorb legen?" = "Áthelyezi a(z) „{}” elemet a kukába?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "A(z) „{}” nem helyezhető át a kukába: {}";
+"… und {} weitere Dateien" = "… és még {} fájl";

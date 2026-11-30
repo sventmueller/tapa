@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Folder obszaru roboczego, w którym zaczynają jego karty.";
 "Der Ordner ist kein Git-Repository." = "Ten folder nie jest repozytorium Git.";
 "Der Ordner ist nicht leer." = "Folder nie jest pusty.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Folder nie jest śledzony; Git nie może przywrócić ani jego, ani jego zawartości.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Folder nie jest zaufany: obrazki z sieci nie są wczytywane.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Plan nie zostanie wykonany, agent się zatrzyma";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proces wyświetlający stronę uległ awarii.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Nagranie osiągnęło maksymalną długość.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Nie można zachować wyniku: {}";
 "Die Beschreibung ist leer." = "Opis jest pusty.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "aplikacja ChatGPT lub inny klient Codex już używa Remote Control na tym Macu";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Aplikacja ChatGPT lub inny klient Codex używa Remote Control na tym Macu, a OpenAI zezwala tylko na jedno połączenie na Maca. Zamknij aplikację ChatGPT lub wyłącz w niej Remote Control; potem Codex połączy się sam.";
 "Die Commit-Nachricht fehlt." = "Brak wiadomości commitu.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Plik zawiera dane binarne i nigdy nie jest zachowywany.";
 "Die Datei gibt es noch nicht." = "Plik jeszcze nie istnieje.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Nieśledzone pliki trafią do Kosza.";
 "Nicht vorgemerkte Änderungen" = "Nieprzygotowane zmiany";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Nieprzygotowane zmiany zostaną utracone, a nieśledzone pliki trafią do Kosza.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Nieprzygotowane zmiany zostaną utracone, a nieśledzone pliki i foldery trafią do Kosza.";
 "Nicht vorhanden" = "Niezainstalowany";
 "Nichts vorgemerkt." = "Nic nie przygotowano.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nic nie przygotowano. Najpierw przygotuj zmiany (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Wyłącz Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control jest włączony: sesje Codex na tym Macu działają też w Codex na telefonie";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control jest włączony: ta sesja działa też na telefonie i w claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control jest już używany na tym Macu";
 "Remote Control ist unterbrochen: {}" = "Remote Control został przerwany: {}";
 "Remote Control verbindet …" = "Remote Control łączy się…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control przejmie sesję, gdy agent skończy";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: w pęku kluczy";
 "{}: in Lowspeak" = "{}: w aplikacji Lowspeak";
 "{}: kein Schlüssel" = "{}: brak klucza";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: wczytywanie z pęku kluczy…";
 "{}: zurückgesetzt {}" = "{}: reset {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: tokeny: {}, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Zmień…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Zmienia pliki w projekcie i pyta przed zapisem poza nim lub dostępem do sieci.";
 "Änderungen" = "Zmiany";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Odrzucić zmiany w plikach i folderach ({})?";
 "Änderungen an {} Dateien verwerfen?" = "Odrzucić zmiany w plikach ({})?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Zmiany w {} zostałyby nadpisane. Najpierw je commituj lub odrzuć.";
 "Änderungen an „{}“ sichern?" = "Zachować zmiany w „{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "„{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "„{}”: konflikty po scalaniu: {}";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… skrócono; Kopiuj i Zachowaj obejmują całość.";
+"… und {} weitere Dateien" = "… pozostałe pliki: {}";
 "… und {} weitere Zeilen" = "… pozostałe wiersze: {}";
 "… {} weitere Zeilen" = "… dalsze wiersze: {}";
 "⋯ {} Zeilen ausgeblendet" = "⋯ ukryte wiersze: {}";

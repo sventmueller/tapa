@@ -17,6 +17,8 @@ test = false
 required-features = ["testing"]
 
 [features]
+# Entry points for the fuzz targets in `fuzz/`.
+fuzzing = ["term-process/fuzzing", "term-thread/fuzzing"]
 # The stand-in of `codex app-server` and its program, for tests and the self-test; not in the shipped app.
 testing = []
 
@@ -25,6 +27,7 @@ base64 = "0.23.1"
 term-base.workspace = true
 term-process.workspace = true
 term-thread.workspace = true
+rusqlite = { version = "0.43", features = ["bundled"] }
 serde.workspace = true
 serde_json.workspace = true
 term-workspace-hack.workspace = true

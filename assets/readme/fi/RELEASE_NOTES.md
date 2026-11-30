@@ -1,15 +1,15 @@
-## Pienemmät päivitykset
+## Sujuvampi kirjoittaminen
 
-Päivitykset lataavat nyt vain muuttuneet osat koko levykuvan sijaan, ja itse levykuva on noin neljänneksen pienempi.
+Kun komentojen väritys on käytössä, jokainen merkki näkyy nyt jo heti seuraavassa ruudussa väreineen ilman lyhyttä väritöntä välähdystä. Ehdotukset hakevat komentojen kuvaukset noin 25 kertaa nopeammin, ja uudet välilehdet ja jaot käynnistävät komentotulkkinsa viivyttämättä ikkunaa.
 
-## Nopeampi
+## Nopeampi käynnistys
 
-Kirjoittaminen kehotteeseen ei enää odota levyä: täydennykset, komentohistoria ja komentojen värit valmistellaan taustalla. Näppäimet tavoittavat ohjelman silloinkin, kun se tulvii päätteeseen tulostetta, ja pelkkä tekstituloste on taas yhtä nopea kuin ennen versiota 1.0.10. Välilehtien vaihtaminen vaatii vähemmän työtä, eivätkä agenttivälilehdet enää rakenna keskustelua uudelleen pitkän vastauksen jokaisen sanan tai käynnissä olevan komennon jokaisen rivin kohdalla.
+Tapa käynnistyy nopeammin: varjostimet ladataan välimuistista, ja päivitystoiminto ja valikot otetaan käyttöön vasta, kun ensimmäinen ikkuna on näkyvissä.
 
-## Vähemmän muistia
+## Parempi luotettavuus
 
-Kaikki päätteet jakavat yhden glyfivälimuistin, joka on neljännes aiemmasta koostaan. Piilotetut ja peitetyt ikkunat palauttavat grafiikkamuistinsa, Git-paneeli rakennetaan vasta, kun se avataan, ja sellaisen työtilan ikkunat vapautetaan, jota ei ole näytetty 15 minuuttiin. Agenttien keskustelut säilyttävät vähemmän valmiita näkymiä.
+Projektin erikoistiedostot, kuten putki `.git`:ssä tai tarkoituksella muokattu `.editorconfig`, eivät voi enää jäädyttää tai kaataa Tapaa, ja Git-paneeli näyttää seuraamattoman kansion yhtenä rivinä. ”Avaa nopeasti” ei enää käy läpi koko kotikansiota, SSH-yhteydet eivät enää viivytä ikkunaa, ja kaatumisen jälkeen jääneet yhteydet päättyvät seuraavassa käynnistyksessä. Avainnipun kyselyt eivät enää jäädytä käynnistystä, lopetusta, tallennusta, sanelua tai SSH-salasanoja, ja agentit jatkavat toimintaansa, kun ne saavat virheellisesti muotoiltua tulostetta. Ohjelmien ja verkkosivujen ilmoituksia ja latausikkunoita on rajoitettu.
 
-## Luotettavampi
+## Yksityisyys ja Codex
 
-Ohjelmat eivät voi enää jäädyttää tai kaataa Tapaa kuvilla, rekisteröidyillä glyfeillä tai 3D-malleilla: tiedostot ja kuvat ladataan taustalla aikarajan kanssa, ja animaatiot, glyfit ja mallit pysyvät muistirajoissa. Työtilat tallennetaan 30 sekuntia muutoksen jälkeen eikä vasta Tapan sulkeutuessa, ja tallennettu tila, jota ei voi lukea, siirretään sivuun sen sijaan, että se korvattaisiin. Agenttien vioittuneita asetustiedostoja ei enää nollata, eikä toinen Tapa-instanssi enää ota haltuunsa ensimmäisen SSH-salasanakyselyjä. Kun jokin Tapan osa epäonnistuu taustalla, kyseinen välilehti päättyy hallitusti ja virhe kirjataan lokiin.
+Komentohistoria peittää salaisuudet, kuten tokenit ja salasanat, myös aiemmin tallennetuissa komennoissa, eikä pysäytettyjen agenttien loki enää tallenna kehotteita. Codex-välilehdet kertovat nyt, kun ChatGPT-sovellus käyttää jo Remote Controlia tässä Macissa, ja miten sen saa vapautettua.

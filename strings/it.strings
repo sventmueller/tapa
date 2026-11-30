@@ -281,6 +281,7 @@
 "fn-Taste:" = "Tasto fn:";
 "{} wird geladen: {}" = "Download di {}: {}";
 "{}: im Schlüsselbund" = "{}: nel Portachiavi";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: caricamento dal Portachiavi…";
 "Ändern …" = "Modifica…";
 "{}: in Lowspeak" = "{}: in Lowspeak";
 "Schlüssel übernehmen …" = "Usa chiave…";

@@ -281,6 +281,7 @@
 "fn-Taste:" = "مفتاح fn:";
 "{} wird geladen: {}" = "جارٍ تنزيل {}: {}";
 "{}: im Schlüsselbund" = "‏{}: في سلسلة المفاتيح";
+"{}: wird aus dem Schlüsselbund geladen …" = "‏{}: جارٍ التحميل من سلسلة المفاتيح…";
 "Ändern …" = "تغيير…";
 "{}: in Lowspeak" = "‏{}: في Lowspeak";
 "Schlüssel übernehmen …" = "استخدام المفتاح…";

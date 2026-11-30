@@ -281,6 +281,7 @@
 "fn-Taste:" = "Fn-toets:";
 "{} wird geladen: {}" = "{} downloaden: {}";
 "{}: im Schlüsselbund" = "{}: in de sleutelhanger";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: laden uit de sleutelhanger…";
 "Ändern …" = "Wijzig…";
 "{}: in Lowspeak" = "{}: in Lowspeak";
 "Schlüssel übernehmen …" = "Gebruik sleutel…";

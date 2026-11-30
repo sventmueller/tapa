@@ -155,8 +155,12 @@ fn seconds(secs: f64) -> Option<Duration> {
     Duration::try_from_secs_f64(secs).ok()
 }
 
+fn epoch_seconds(secs: f64) -> Option<SystemTime> {
+    seconds(secs).and_then(|d| UNIX_EPOCH.checked_add(d))
+}
+
 fn epoch_millis(ms: f64) -> Option<SystemTime> {
-    seconds(ms / 1000.0).map(|d| UNIX_EPOCH + d)
+    epoch_seconds(ms / 1000.0)
 }
 
 impl Mapper {

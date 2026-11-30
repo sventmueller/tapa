@@ -6,9 +6,10 @@ use objc2_app_kit::{NSMenu, NSView};
 use splat_i18n::{t, tf};
 use term_base::explain::Explained;
 use term_base::main_thread::main_on_run_loop;
+use term_codex::remote::Failure;
 use term_codex::{RemoteControl, Session};
 use term_process::Supervisor;
-use term_ui::kit::alert::Alert;
+use term_ui::kit::alert::{Alert, Role, first};
 use term_ui::workspace_host::{Notices, Trust};
 
 use crate::common::util::{main_soon, spawn};
@@ -53,14 +54,17 @@ impl AgentTab {
                 RemoteControl::Off => Remote::Off,
                 RemoteControl::Connecting => Remote::Connecting,
                 RemoteControl::Connected(_) => Remote::Connected,
-                RemoteControl::Failed => Remote::Failed(t("Codex hat keine Verbindung zu OpenAI").to_string()),
+                RemoteControl::Failed(failure) => Remote::Failed(failure_text(failure).to_string()),
             },
         }
     }
 
     pub(crate) fn codex_remote_click(&self, session: &Session, view: &NSView) {
+        let taken =
+            self.codex_remote.borrow().is_none() && session.remote_control() == RemoteControl::Failed(Failure::Taken);
         match self.codex_remote_shown(session) {
             Remote::Off | Remote::Failed(_) if !self.controller.is_trusted() => self.trust_workspace(),
+            Remote::Failed(_) if taken => self.codex_remote_taken(session),
             Remote::Off | Remote::Failed(_) => self.codex_remote_on(session),
             Remote::Connected => crate::actions::pop_up(&self.codex_remote_items(), view),
             Remote::Hidden | Remote::Connecting | Remote::Moving => {}
@@ -82,6 +86,18 @@ impl AgentTab {
             PAIR => self.codex_pair(session),
             END => self.codex_remote_off(session),
             _ => {}
+        }
+    }
+
+    /// Says how to free the Mac's Remote Control from the app that holds it, as trying again fails until then.
+    fn codex_remote_taken(&self, session: &Session) {
+        let answer = Alert::new(self.mtm, t("Remote Control ist auf diesem Mac schon belegt"))
+            .informative(t("Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst."))
+            .button(t("OK"), Role::Plain)
+            .button(t("Erneut versuchen"), Role::Plain)
+            .run_modal();
+        if !first(answer) {
+            self.codex_remote_on(session);
         }
     }
 
@@ -174,5 +190,24 @@ impl AgentTab {
         }) {
             self.controller.show_notice(&why.0);
         }
+    }
+}
+
+/// The reason the Remote Control button names for the shared server's `failure`.
+fn failure_text(failure: Failure) -> &'static str {
+    match failure {
+        Failure::Taken => t("Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon"),
+        Failure::Unknown => t("Codex hat keine Verbindung zu OpenAI"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_remote_control_another_app_holds_names_that_app() {
+        assert!(failure_text(Failure::Taken).contains("ChatGPT-App"));
+        assert_eq!(failure_text(Failure::Unknown), "Codex hat keine Verbindung zu OpenAI");
     }
 }

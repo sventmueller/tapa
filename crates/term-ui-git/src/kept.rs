@@ -45,6 +45,7 @@ impl GitPanel {
                 format!("{lanes:?} {change:?}")
             }
             RowKey::More => format!("{:?}", model.last_lanes()),
+            RowKey::Rest(section) => model.left_out(*section).to_string(),
             RowKey::Stash(hash) => {
                 let stash = model.stash(hash)?;
                 format!("{stash:?} {}", super::text::ago(super::history::now() - stash.time))

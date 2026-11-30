@@ -281,6 +281,7 @@
 "fn-Taste:" = "Tasta fn:";
 "{} wird geladen: {}" = "Se descarcă {}: {}";
 "{}: im Schlüsselbund" = "{}: în portchei";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: se încarcă din portchei…";
 "Ändern …" = "Modificați…";
 "{}: in Lowspeak" = "{}: în Lowspeak";
 "Schlüssel übernehmen …" = "Folosiți cheia…";

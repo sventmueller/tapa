@@ -179,8 +179,9 @@ pub(crate) enum Peer {
     Client,
 }
 
-/// Reads the next whole text message, joining its continuation frames; `control` hears each ping and pong with its
-/// payload, for the caller to answer a ping with a pong. `None` once the other side closed the connection.
+/// Reads the next whole text message, joining its continuation frames, one not in UTF-8 with replacement characters;
+/// `control` hears each ping and pong with its payload, for the caller to answer a ping with a pong. `None` once the
+/// other side closed the connection.
 pub(crate) fn read_message(
     reader: &mut impl Read,
     from: Peer,
@@ -208,9 +209,13 @@ pub(crate) fn read_message(
                 }
                 message.extend_from_slice(&frame.payload);
                 if frame.fin {
-                    return String::from_utf8(message)
-                        .map(Some)
-                        .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e));
+                    return Ok(Some(String::from_utf8(message).unwrap_or_else(|not_utf8| {
+                        term_base::diag::report(
+                            "codex: a message of the shared server is not UTF-8",
+                            "read with replacement characters",
+                        );
+                        String::from_utf8_lossy(not_utf8.as_bytes()).into_owned()
+                    })));
                 }
             }
             _ => {}
@@ -268,6 +273,24 @@ mod tests {
         );
         assert_eq!(read_message(&mut reader, Peer::Server, &mut heard).unwrap(), None);
         assert_eq!(pings, [(PING, b"hi".to_vec())]);
+    }
+
+    /// One message that is not UTF-8 is read with replacement characters, so it ends neither the connection nor the
+    /// messages after it.
+    #[test]
+    fn a_message_not_in_utf8_is_read_lossily_and_the_next_still_comes() {
+        let mut bytes = frame(TEXT, b"\xff{\"a\":1}", false);
+        bytes.extend(frame(TEXT, b"{\"b\":2}", false));
+        let mut reader = &bytes[..];
+        let mut none = |_: u8, _: Vec<u8>| panic!("no ping");
+        assert_eq!(
+            read_message(&mut reader, Peer::Server, &mut none).unwrap().as_deref(),
+            Some("\u{fffd}{\"a\":1}")
+        );
+        assert_eq!(
+            read_message(&mut reader, Peer::Server, &mut none).unwrap().as_deref(),
+            Some("{\"b\":2}")
+        );
     }
 
     #[test]

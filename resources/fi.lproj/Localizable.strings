@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Työtilan kansio, jossa sen välilehdet alkavat.";
 "Der Ordner ist kein Git-Repository." = "Kansio ei ole Git-repositorio.";
 "Der Ordner ist nicht leer." = "Kansio ei ole tyhjä.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Kansio on seuraamaton; Git ei voi palauttaa sitä eikä sen sisältöä.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Kansioon ei luoteta: verkosta tulevia kuvia ei ladata.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Suunnitelmaa ei toteuteta, ja agentti pysähtyy";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Sivua näyttänyt prosessi kaatui.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Äänitys saavutti enimmäiskestonsa.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Tulostetta ei voitu tallentaa: {}";
 "Die Beschreibung ist leer." = "Kuvaus on tyhjä.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT-sovellus tai jokin muu Codex-asiakas käyttää jo Remote Controlia tässä Macissa";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT-sovellus tai jokin muu Codex-asiakas käyttää Remote Controlia tässä Macissa, ja OpenAI sallii vain yhden yhteyden Macia kohden. Lopeta ChatGPT-sovellus tai laita Remote Control siinä pois päältä; sen jälkeen Codex muodostaa yhteyden itse.";
 "Die Commit-Nachricht fehlt." = "Commit-viesti puuttuu.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Tiedosto sisältää binääridataa, eikä sitä koskaan tallenneta.";
 "Die Datei gibt es noch nicht." = "Tiedostoa ei ole vielä olemassa.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Seuraamattomat tiedostot siirretään roskakoriin.";
 "Nicht vorgemerkte Änderungen" = "Valmistelemattomat muutokset";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Valmistelemattomat muutokset menetetään, ja seuraamattomat tiedostot siirretään roskakoriin.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Valmistelemattomat muutokset menetetään, ja seuraamattomat tiedostot ja kansiot siirretään roskakoriin.";
 "Nicht vorhanden" = "Ei asennettu";
 "Nichts vorgemerkt." = "Mitään ei ole valmisteltu.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Mitään ei ole valmisteltu. Valmistele ensin muutoksia (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Laita Remote Control pois päältä";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control on päällä: tämän Macin Codex-istunnot toimivat myös puhelimen Codexissa";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control on päällä: tämä istunto toimii myös puhelimella ja claude.ai:ssa";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control on jo käytössä tässä Macissa";
 "Remote Control ist unterbrochen: {}" = "Remote Control katkesi: {}";
 "Remote Control verbindet …" = "Remote Control yhdistää…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control ottaa istunnon hoitaakseen, kun agentti on valmis";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: avainnipussa";
 "{}: in Lowspeak" = "{}: Lowspeak-sovelluksessa";
 "{}: kein Schlüssel" = "{}: ei avainta";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: ladataan avainnipusta…";
 "{}: zurückgesetzt {}" = "{}: nollautuu {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} tokenia, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Muuta…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Muuttaa projektin tiedostoja ja kysyy ennen kirjoittamista sen ulkopuolelle tai verkkoyhteyttä.";
 "Änderungen" = "Muutokset";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Hylätäänkö {} tiedoston ja kansion muutokset?";
 "Änderungen an {} Dateien verwerfen?" = "Hylätäänkö {} tiedoston muutokset?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Näihin tehdyt muutokset korvattaisiin: {}. Commitoi tai hylkää ne ensin.";
 "Änderungen an „{}“ sichern?" = "Haluatko tallentaa tiedostoon ”{}” tehdyt muutokset?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "”{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "”{}”: {} yhdistämisen ristiriitaa";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… lyhennetty; Kopioi ja Tallenna ottavat kaiken.";
+"… und {} weitere Dateien" = "… lisää tiedostoja: {}";
 "… und {} weitere Zeilen" = "… lisää rivejä: {}";
 "… {} weitere Zeilen" = "… {} riviä lisää";
 "⋯ {} Zeilen ausgeblendet" = "⋯ piilotettuja rivejä: {}";

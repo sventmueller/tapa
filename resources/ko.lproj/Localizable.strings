@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "탭이 시작되는 작업 공간의 폴더입니다.";
 "Der Ordner ist kein Git-Repository." = "이 폴더는 Git 저장소가 아닙니다.";
 "Der Ordner ist nicht leer." = "폴더가 비어 있지 않습니다.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "추적되지 않는 폴더이므로 Git이 폴더와 그 안의 항목을 복원할 수 없습니다.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "신뢰하지 않는 폴더이므로 웹의 이미지를 불러오지 않습니다.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "계획이 실행되지 않고 에이전트가 멈춥니다";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "페이지를 표시하던 프로세스가 충돌했습니다.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "녹음이 최대 길이에 도달했습니다.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "출력을 저장할 수 없습니다: {}";
 "Die Beschreibung ist leer." = "설명이 비어 있습니다.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT 앱 또는 다른 Codex 클라이언트가 이 Mac에서 이미 Remote Control을 사용 중입니다";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT 앱 또는 다른 Codex 클라이언트가 이 Mac에서 Remote Control을 사용 중이며, OpenAI는 Mac당 하나의 연결만 허용합니다. ChatGPT 앱을 종료하거나 그 앱에서 Remote Control을 끄세요. 그러면 Codex가 자동으로 연결됩니다.";
 "Die Commit-Nachricht fehlt." = "커밋 메시지가 없습니다.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "파일에 바이너리 데이터가 있어 저장되지 않습니다.";
 "Die Datei gibt es noch nicht." = "파일이 아직 없습니다.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "추적되지 않는 파일은 휴지통으로 이동합니다.";
 "Nicht vorgemerkte Änderungen" = "스테이징되지 않은 변경 사항";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "스테이징되지 않은 변경 사항을 잃게 되며, 추적되지 않는 파일은 휴지통으로 이동합니다.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "스테이징되지 않은 변경 사항을 잃게 되며, 추적되지 않는 파일과 폴더는 휴지통으로 이동합니다.";
 "Nicht vorhanden" = "설치되지 않음";
 "Nichts vorgemerkt." = "스테이징된 항목이 없습니다.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "스테이징된 항목이 없습니다. 먼저 변경 사항을 스테이징하십시오(+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Remote Control 끄기";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control 켜짐: 이 Mac의 Codex 세션은 휴대폰의 Codex에서도 실행됩니다";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control 켜짐: 이 세션은 휴대폰과 claude.ai에서도 실행됩니다";
+"Remote Control ist auf diesem Mac schon belegt" = "이 Mac에서 Remote Control이 이미 사용 중입니다";
 "Remote Control ist unterbrochen: {}" = "Remote Control 연결이 끊김: {}";
 "Remote Control verbindet …" = "Remote Control 연결 중…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "에이전트가 완료되면 Remote Control이 세션을 이어받습니다";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: 키체인에 있음";
 "{}: in Lowspeak" = "{}: Lowspeak에 있음";
 "{}: kein Schlüssel" = "{}: 키 없음";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: 키체인에서 불러오는 중…";
 "{}: zurückgesetzt {}" = "{}: {}에 재설정";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} 토큰, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "변경…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "프로젝트의 파일을 변경하고, 프로젝트 밖에 쓰거나 네트워크에 접근하기 전에 묻습니다.";
 "Änderungen" = "변경 사항";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "파일 및 폴더 {}개의 변경 사항을 폐기하겠습니까?";
 "Änderungen an {} Dateien verwerfen?" = "파일 {}개의 변경 사항을 폐기하겠습니까?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "{}의 변경 사항을 덮어쓰게 됩니다. 먼저 커밋하거나 폐기하십시오.";
 "Änderungen an „{}“ sichern?" = "‘{}’의 변경 사항을 저장하겠습니까?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "‘{}’: 병합으로 인한 충돌 {}개";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… 줄였습니다. 복사하기 및 저장은 전체를 사용합니다.";
+"… und {} weitere Dateien" = "… 외 파일 {}개";
 "… und {} weitere Zeilen" = "… 외 {}줄";
 "… {} weitere Zeilen" = "… {}줄 더 있음";
 "⋯ {} Zeilen ausgeblendet" = "⋯ {}줄 숨겨짐";

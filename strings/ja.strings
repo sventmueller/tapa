@@ -281,6 +281,7 @@
 "fn-Taste:" = "fnキー:";
 "{} wird geladen: {}" = "{}をダウンロード中: {}";
 "{}: im Schlüsselbund" = "{}: キーチェーン内";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: キーチェーンから読み込み中…";
 "Ändern …" = "変更…";
 "{}: in Lowspeak" = "{}: Lowspeak内";
 "Schlüssel übernehmen …" = "キーを使用…";

@@ -10,10 +10,11 @@ mod insert;
 mod paste;
 mod splat_app;
 
+use std::cell::RefCell;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
 
-use objc2::rc::Retained;
+use objc2::rc::{Retained, Weak};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, sel};
 use objc2_app_kit::NSMenuItem;
 use objc2_foundation::NSRange;
@@ -184,10 +185,27 @@ pub fn format_menu(mtm: MainThreadMarker, shortcut: &dyn Fn(&str) -> String) -> 
     submenu(mtm, t("Format"), items).0
 }
 
-/// The File menu's entry that opens a Markdown document in Splat, hidden where Splat is not installed.
+thread_local! {
+    /// The File menu's entry that opens a Markdown document in Splat, whose visibility waits for Launch Services.
+    static SPLAT_ITEM: RefCell<Option<Weak<NSMenuItem>>> = const { RefCell::new(None) };
+}
+
+/// The File menu's entry that opens a Markdown document in Splat, hidden where Splat is not installed; Launch Services
+/// tells that on a thread of its own after the next frame, the first of the app's window at its start.
 pub fn open_in_splat_menu_item(mtm: MainThreadMarker) -> Retained<NSMenuItem> {
     let open = Command::OpenInSplat.item(mtm, &|_: &str| String::new());
-    open.setHidden(splat_app::location().is_none());
+    open.setHidden(true);
+    SPLAT_ITEM.with(|item| *item.borrow_mut() = Some(Weak::from(&*open)));
+    crate::util::after_frame(|| {
+        term_base::thread::detach_or_run("Splat lookup", || {
+            let installed = splat_app::location().is_some();
+            crate::util::main_soon(move || {
+                if let Some(item) = SPLAT_ITEM.with(|item| item.borrow().as_ref().and_then(Weak::load)) {
+                    item.setHidden(!installed);
+                }
+            });
+        });
+    });
     open
 }
 

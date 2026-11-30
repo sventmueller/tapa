@@ -1,15 +1,15 @@
-## Mniejsze aktualizacje
+## Sprawniejsze pisanie
 
-Aktualizacje pobierają teraz tylko to, co się zmieniło, zamiast całego obrazu dysku, a sam obraz dysku jest mniej więcej o jedną czwartą mniejszy.
+Przy włączonym kolorowaniu poleceń każdy znak pojawia się teraz od razu w następnej klatce razem ze swoimi kolorami i nie miga już przez chwilę bez koloru. Sugestie wyszukują opisy poleceń mniej więcej 25 razy szybciej, a nowe karty i podziały uruchamiają swoją powłokę bez wstrzymywania okna.
 
-## Większa szybkość
+## Szybszy start
 
-Pisanie przy znaku zachęty nie czeka już na dysk: uzupełnienia, historia poleceń i kolory poleceń są przygotowywane w tle. Klawisze docierają do programu nawet wtedy, gdy zalewa on terminal danymi wyjściowymi, a zwykły tekst na wyjściu znów pojawia się tak szybko jak przed wersją 1.0.10. Przełączanie kart wymaga mniej pracy, a karty agentów nie odbudowują już rozmowy przy każdym słowie długiej odpowiedzi ani przy każdym wierszu działającego polecenia.
+Tapa uruchamia się szybciej: shadery wczytują się z pamięci podręcznej, a aktualizator i menu są konfigurowane po pojawieniu się pierwszego okna.
 
-## Mniejsze zużycie pamięci
+## Wyższa niezawodność
 
-Wszystkie terminale współdzielą jedną pamięć podręczną glifów o jednej czwartej dawnego rozmiaru. Ukryte i zasłonięte okna oddają swoją pamięć graficzną, panel Git powstaje dopiero przy otwarciu, a okna obszaru roboczego, który nie był wyświetlany od 15 minut, są zwalniane. Rozmowy agentów przechowują mniej gotowych widoków.
+Specjalne pliki w projekcie, takie jak potok w `.git` czy spreparowany `.editorconfig`, nie mogą już zamrozić Tapy ani doprowadzić do jej awarii, a panel Git pokazuje nieśledzony folder jako jeden wiersz. „Szybko otwórz” nie przeszukuje już całego folderu domowego, połączenia SSH nie wstrzymują już okna, a połączenia pozostałe po awarii kończą się przy następnym uruchomieniu. Monity pęku kluczy nie zamrażają już uruchamiania, zamykania, zachowywania, dyktowania ani haseł SSH, a agenty działają dalej, gdy otrzymują nieprawidłowo sformatowane dane wyjściowe. Powiadomienia i okna pobierania z programów i stron internetowych są ograniczone.
 
-## Większa niezawodność
+## Prywatność i Codex
 
-Programy nie mogą już zamrozić Tapy ani doprowadzić do jej awarii obrazami, zarejestrowanymi glifami lub modelami 3D: pliki i obrazy wczytują się w tle z limitem czasu, a animacje, glify i modele mieszczą się w limitach pamięci. Obszary robocze są zapisywane 30 sekund po zmianie, a nie dopiero przy zamykaniu Tapy, zaś zapisany stan, którego nie da się odczytać, zostaje odłożony na bok, a nie nadpisany. Uszkodzone pliki ustawień agentów nie są już resetowane, a druga instancja Tapy nie przejmuje już monitów o hasło SSH pierwszej. Gdy jakaś część Tapy zawiedzie w tle, dana karta kończy działanie w uporządkowany sposób, a błąd trafia do dziennika.
+Historia poleceń maskuje sekrety, takie jak tokeny i hasła, także w poleceniach zachowanych wcześniej, a dziennik zatrzymanych agentów nie zapisuje już promptów. Karty Codex informują teraz, gdy aplikacja ChatGPT już używa Remote Control na tym Macu, i jak go zwolnić.

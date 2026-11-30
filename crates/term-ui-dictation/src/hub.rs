@@ -433,7 +433,11 @@ fn begin(target: Target, via: Via) {
         return;
     }
     let question = with_hub(|hub| {
-        let missing = hub.engine().missing_key();
+        // A key the keychain has not given yet is no missing key; the dictation reads it off the main thread.
+        let missing = hub
+            .engine()
+            .missing_key()
+            .filter(|provider| !hub.keys.pending(*provider));
         keys::question(missing, &mut hub.asked, engine::lowspeak_has_key)
     })
     .flatten();
@@ -647,6 +651,18 @@ fn describe(failure: &Failure) -> String {
 /// The app's dictation keys, for the settings.
 pub fn has_key(provider: ApiProvider) -> bool {
     with_hub(|hub| hub.keys.has(provider)).unwrap_or(false)
+}
+
+/// Whether the keychain has not answered for the key of `provider` yet; asks it, without waiting.
+pub fn key_loading(provider: ApiProvider) -> bool {
+    with_hub(|hub| hub.keys.pending(provider)).unwrap_or(false)
+}
+
+/// Runs `then` once the keychain answered for the key of `provider`, on whichever thread heard the answer.
+pub fn when_key_loaded(provider: ApiProvider, then: impl FnOnce() + Send + 'static) {
+    if let Some(keys) = with_hub(|hub| Arc::clone(&hub.keys)) {
+        keys.when_known(provider, then);
+    }
 }
 
 /// Asks for a key for `provider` and keeps it.

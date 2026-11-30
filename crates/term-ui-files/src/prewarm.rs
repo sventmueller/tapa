@@ -1,10 +1,12 @@
 //! Reading a file the user is about to open on the disk lane, so that opening it finds it in the system's page cache.
 
 use std::cell::RefCell;
-use std::io::Read;
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+
+use term_base::small_file::{self, Links};
 
 /// How many reads may run or wait at once; the disk lane also saves the user's files.
 const IN_FLIGHT: usize = 2;
@@ -57,16 +59,13 @@ impl Prewarm {
     }
 }
 
-/// Reads the regular file `path` to its end if it is at most `LIMIT` bytes long.
+/// Reads the regular file `path` to its end if it is at most `LIMIT` bytes long; anything else, such as a pipe, is
+/// left alone.
 fn read(path: &Path) -> std::io::Result<()> {
-    let file = std::fs::File::open(path)?;
-    let meta = file.metadata()?;
-    if !meta.is_file() || meta.len() > LIMIT {
-        return Ok(());
+    match small_file::read(path, LIMIT, Links::Follow) {
+        Err(error) if !matches!(error.kind(), ErrorKind::InvalidInput | ErrorKind::FileTooLarge) => Err(error),
+        _ => Ok(()),
     }
-    let mut bytes = Vec::with_capacity(usize::try_from(meta.len()).unwrap_or(0));
-    file.take(LIMIT).read_to_end(&mut bytes)?;
-    Ok(())
 }
 
 #[cfg(test)]
@@ -100,5 +99,18 @@ mod tests {
             std::thread::sleep(std::time::Duration::from_millis(5));
         }
         assert_eq!(warm.in_flight.load(Ordering::Relaxed), 0);
+    }
+
+    #[test]
+    fn a_named_pipe_is_left_alone_without_waiting_for_a_writer() {
+        let scratch = term_base::testing::Scratch::new("prewarm-fifo");
+        let fifo = scratch.join("pipe.txt");
+        term_base::testing::named_pipe(&fifo);
+        let (sender, receiver) = std::sync::mpsc::channel();
+        std::thread::spawn(move || sender.send(read(&fifo).is_ok()));
+        let read = receiver
+            .recv_timeout(std::time::Duration::from_secs(10))
+            .expect("the read waited for a writer to the pipe");
+        assert!(read);
     }
 }

@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commit & Push";
 "Committen und synchronisieren" = "Commit & Sync";
 "Das Repository wird gelesen …" = "Reading the repository…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "The folder is untracked; Git cannot restore it or what it holds.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "The stash is kept because applying it had conflicts.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "The stash sees only what is on disk. Save first so that your changes are included.";
 "Details …" = "Details…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Not all documents could be saved; the stash is on hold.";
 "Nicht vorgemerkte Änderungen" = "Unstaged Changes";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Unstaged changes will be lost; untracked files go to the Trash.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Unstaged changes will be lost; untracked files and folders go to the Trash.";
 "Nichts vorgemerkt." = "Nothing is staged.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nothing is staged. Stage changes first (+).";
 "Nur Vorgemerktes stashen" = "Stash Staged Changes Only";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} entries";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Discard changes to {} files and folders?";
 "Änderungen an {} Dateien verwerfen?" = "Discard changes to {} files?";
 "Änderungen an „{}“ verwerfen?" = "Discard changes to “{}”?";
 "Änderungen stashen" = "Stash Changes";
 "„{}“ hat ungesicherte Änderungen." = "“{}” has unsaved changes.";
 "„{}“ in den Papierkorb legen?" = "Move “{}” to the Trash?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” could not be moved to the Trash: {}";
+"… und {} weitere Dateien" = "… and {} more files";

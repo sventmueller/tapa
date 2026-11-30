@@ -95,7 +95,8 @@ pub(crate) fn millis(value: &Value, name: &str, fallback: SystemTime) -> SystemT
         .get(name)
         .and_then(duration_ms)
         .filter(|d| !d.is_zero())
-        .map_or(fallback, |d| UNIX_EPOCH + d)
+        .and_then(|d| UNIX_EPOCH.checked_add(d))
+        .unwrap_or(fallback)
 }
 
 /// The kind of error notice a `Session.StructuredError` stands for.

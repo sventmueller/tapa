@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Arbejdsområdets mappe, som dets faner starter i.";
 "Der Ordner ist kein Git-Repository." = "Mappen er ikke et Git-repository.";
 "Der Ordner ist nicht leer." = "Mappen er ikke tom.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mappen er ikke versionsstyret; Git kan ikke gendanne den eller dens indhold.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Mappen er ikke betroet: Billeder fra nettet indlæses ikke.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Planen udføres ikke, og agenten stopper";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Processen, der viste siden, gik ned.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Optagelsen nåede sin maksimale længde.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Outputtet kunne ikke gemmes: {}";
 "Die Beschreibung ist leer." = "Beskrivelsen er tom.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT-appen eller en anden Codex-klient bruger allerede Remote Control på denne Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT-appen eller en anden Codex-klient bruger Remote Control på denne Mac, og OpenAI tillader kun én forbindelse pr. Mac. Afslut ChatGPT-appen, eller slå Remote Control fra der; derefter opretter Codex selv forbindelse.";
 "Die Commit-Nachricht fehlt." = "Commit-beskeden mangler.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Arkivet indeholder binære data og gemmes aldrig.";
 "Die Datei gibt es noch nicht." = "Arkivet findes ikke endnu.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Arkiver, der ikke er versionsstyret, flyttes til papirkurven.";
 "Nicht vorgemerkte Änderungen" = "Ikke-stagede ændringer";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Ikke-stagede ændringer går tabt, og arkiver, der ikke er versionsstyret, flyttes til papirkurven.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Ikke-stagede ændringer går tabt, og arkiver og mapper, der ikke er versionsstyret, flyttes til papirkurven.";
 "Nicht vorhanden" = "Ikke installeret";
 "Nichts vorgemerkt." = "Intet er staget.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Intet er staget. Stage ændringer først (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Slå Remote Control fra";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control er slået til: denne Macs Codex-sessioner kører også i Codex på din telefon";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control er slået til: denne session kører også på din telefon og på claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control er allerede i brug på denne Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control er afbrudt: {}";
 "Remote Control verbindet …" = "Remote Control opretter forbindelse…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control overtager sessionen, når agenten er færdig";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: i nøgleringen";
 "{}: in Lowspeak" = "{}: i Lowspeak";
 "{}: kein Schlüssel" = "{}: ingen nøgle";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: indlæses fra nøgleringen…";
 "{}: zurückgesetzt {}" = "{}: nulstilles {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} tokens, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Skift…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Ændrer filer i projektet og spørger før skrivning uden for det eller netværksadgang.";
 "Änderungen" = "Ændringer";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Kassér ændringer i {} arkiver og mapper?";
 "Änderungen an {} Dateien verwerfen?" = "Kassér ændringer i {} arkiver?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Ændringer i {} ville blive overskrevet. Commit eller kassér dem først.";
 "Änderungen an „{}“ sichern?" = "Vil du gemme ændringerne i “{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: {} merge-konflikter";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… forkortet; Kopier og Gem tager det hele.";
+"… und {} weitere Dateien" = "… flere filer: {}";
 "… und {} weitere Zeilen" = "… flere linjer: {}";
 "… {} weitere Zeilen" = "… {} linjer mere";
 "⋯ {} Zeilen ausgeblendet" = "⋯ skjulte linjer: {}";

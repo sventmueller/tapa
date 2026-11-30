@@ -281,6 +281,7 @@
 "fn-Taste:" = "fn 键：";
 "{} wird geladen: {}" = "正在下载 {}：{}";
 "{}: im Schlüsselbund" = "{}：在钥匙串中";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}：正在从钥匙串载入…";
 "Ändern …" = "更改…";
 "{}: in Lowspeak" = "{}：在 Lowspeak 中";
 "Schlüssel übernehmen …" = "使用此密钥…";

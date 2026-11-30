@@ -281,6 +281,7 @@
 "fn-Taste:" = "Touche fn :";
 "{} wird geladen: {}" = "Téléchargement de {} : {}";
 "{}: im Schlüsselbund" = "{} : dans le trousseau";
+"{}: wird aus dem Schlüsselbund geladen …" = "{} : chargement depuis le trousseau…";
 "Ändern …" = "Modifier…";
 "{}: in Lowspeak" = "{} : dans Lowspeak";
 "Schlüssel übernehmen …" = "Utiliser la clé…";

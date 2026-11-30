@@ -2,3 +2,7 @@
 [workspace]
 resolver = "3"
 members = ["term-*"]
+
+# As in the main workspace, which term-ui's term-vim needs.
+[patch.crates-io]
+modalkit = { path = "../vendor/modalkit" }

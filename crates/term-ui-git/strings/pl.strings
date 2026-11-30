@@ -42,6 +42,7 @@
 "Committen und pushen" = "Commituj i wykonaj push";
 "Committen und synchronisieren" = "Commituj i synchronizuj";
 "Das Repository wird gelesen …" = "Odczytywanie repozytorium…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Folder nie jest śledzony; Git nie może przywrócić ani jego, ani jego zawartości.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash zostaje zachowany, ponieważ jego zastosowanie wywołało konflikty.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash widzi tylko to, co jest na dysku. Najpierw zachowaj dokumenty, aby zmiany zostały uwzględnione.";
 "Details …" = "Szczegóły…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Nie udało się zachować wszystkich dokumentów; stash czeka.";
 "Nicht vorgemerkte Änderungen" = "Nieprzygotowane zmiany";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Nieprzygotowane zmiany zostaną utracone, a nieśledzone pliki trafią do Kosza.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Nieprzygotowane zmiany zostaną utracone, a nieśledzone pliki i foldery trafią do Kosza.";
 "Nichts vorgemerkt." = "Nic nie przygotowano.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nic nie przygotowano. Najpierw przygotuj zmiany (+).";
 "Nur Vorgemerktes stashen" = "Zapisz w stashu tylko przygotowane";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, wpisy: {}";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Odrzucić zmiany w plikach i folderach ({})?";
 "Änderungen an {} Dateien verwerfen?" = "Odrzucić zmiany w plikach ({})?";
 "Änderungen an „{}“ verwerfen?" = "Odrzucić zmiany w „{}”?";
 "Änderungen stashen" = "Zapisz zmiany w stashu";
 "„{}“ hat ungesicherte Änderungen." = "„{}” ma niezachowane zmiany.";
 "„{}“ in den Papierkorb legen?" = "Przenieść „{}” do Kosza?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Nie można przenieść „{}” do Kosza: {}";
+"… und {} weitere Dateien" = "… pozostałe pliki: {}";

@@ -1,15 +1,17 @@
 //! Files encrypted on disk (E17), the restored state and the editor's recovery copies: AES-256 in counter mode and
 //! HMAC-SHA-256 over the whole file, both from CommonCrypto, with a random key kept in the keychain under the bundle
-//! identifier as its service (E19).
+//! identifier as its service (E19), asked for once per session.
 
 use std::ffi::c_void;
 use std::ptr;
 
 pub mod former;
 mod keychain;
+mod once;
 pub mod secrets;
+mod session;
 
-pub use keychain::key;
+pub use session::{key, key_within, on_keychain_lane, on_keychain_lane_within, when_key};
 
 /// What a sealed file starts with, and the version of its layout.
 const MAGIC: &[u8; 4] = b"TRS1";
@@ -63,12 +65,14 @@ unsafe extern "C" {
 }
 
 /// Why a sealed file could not be opened or made.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SealError {
     /// The file is not one this build sealed, or was changed after.
     Damaged,
     /// CommonCrypto or the keychain refused, with its status.
     System(&'static str, i32),
+    /// The keychain has not answered yet, as while it asks the user.
+    Waiting,
 }
 
 impl std::error::Error for SealError {}
@@ -78,6 +82,7 @@ impl std::fmt::Display for SealError {
         match self {
             SealError::Damaged => write!(f, "the sealed file is damaged or sealed with another key"),
             SealError::System(what, status) => write!(f, "{what} failed with status {status}"),
+            SealError::Waiting => write!(f, "the keychain has not answered yet"),
         }
     }
 }

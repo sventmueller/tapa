@@ -21,8 +21,8 @@ const PLACES: &[(&str, &str)] = &[
 /// The file in the data folder that says the takeover ran.
 const MARKER: &str = ".former-id-taken-over";
 
-/// Runs the takeover unless it succeeded before; a self-test moves folders and defaults but leaves the keychain alone
-/// and so does not count as the run.
+/// Runs the takeover unless it succeeded before, the keychain's part off the main thread; a self-test moves folders and
+/// defaults but leaves the keychain alone and so does not count as the run.
 pub(crate) fn run() {
     let current = term_base::identity().bundle_id.clone();
     let Some(former) = former_id(&current, term_product::BUNDLE_ID, term_product::FORMER_BUNDLE_ID) else {
@@ -44,7 +44,9 @@ pub(crate) fn run() {
     if std::env::var_os("TAPA_SELFTEST").is_some() {
         return;
     }
-    finish(&marker, &former, term_seal::former::copy_from(&former));
+    // Reading the former items may make the keychain ask the user; its lane runs this before the key, which may be
+    // among them. A lane that refused leaves it to the next start.
+    term_seal::on_keychain_lane(move || finish(&marker, &former, term_seal::former::copy_from(&former)));
 }
 
 /// Writes `marker` once the keychain items were copied; until then every start tries again, as a key left behind

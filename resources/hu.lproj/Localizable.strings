@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "A munkaterület mappája, amelyben a lapjai indulnak.";
 "Der Ordner ist kein Git-Repository." = "A mappa nem Git-tároló.";
 "Der Ordner ist nicht leer." = "A mappa nem üres.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "A mappa nincs verziókövetés alatt; a Git sem a mappát, sem a tartalmát nem tudja visszaállítani.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "A mappa nem megbízható: a webes képek nem töltődnek be.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "A terv nem valósul meg, az ügynök leáll";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Az oldalt megjelenítő folyamat összeomlott.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "A felvétel elérte a maximális hosszát.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "A kimenet nem menthető: {}";
 "Die Beschreibung ist leer." = "A leírás üres.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "a ChatGPT alkalmazás vagy egy másik Codex-kliens már használja a Remote Controlt ezen a Macen";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "A ChatGPT alkalmazás vagy egy másik Codex-kliens használja a Remote Controlt ezen a Macen, és az OpenAI Macenként csak egy kapcsolatot enged. Lépjen ki a ChatGPT alkalmazásból, vagy kapcsolja ki benne a Remote Controlt; a Codex ezután magától csatlakozik.";
 "Die Commit-Nachricht fehlt." = "Hiányzik a commitüzenet.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "A fájl bináris adatokat tartalmaz, ezért sosem lesz mentve.";
 "Die Datei gibt es noch nicht." = "A fájl még nem létezik.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "A verziókövetés alatt nem álló fájlok a kukába kerülnek.";
 "Nicht vorgemerkte Änderungen" = "Elő nem készített módosítások";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Az elő nem készített módosítások elvesznek, a verziókövetés alatt nem álló fájlok a kukába kerülnek.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Az elő nem készített módosítások elvesznek, a verziókövetés alatt nem álló fájlok és mappák a kukába kerülnek.";
 "Nicht vorhanden" = "Nincs telepítve";
 "Nichts vorgemerkt." = "Nincs semmi előkészítve.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nincs semmi előkészítve. Előbb készítsen elő módosításokat (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Remote Control kikapcsolása";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "A Remote Control be van kapcsolva: ennek a Macnek a Codex-munkamenetei a telefonon, a Codexben is futnak";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "A Remote Control be van kapcsolva: ez a munkamenet a telefonon és a claude.ai-on is fut";
+"Remote Control ist auf diesem Mac schon belegt" = "A Remote Control már használatban van ezen a Macen";
 "Remote Control ist unterbrochen: {}" = "A Remote Control megszakadt: {}";
 "Remote Control verbindet …" = "A Remote Control csatlakozik…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "A Remote Control átveszi a munkamenetet, amint az ügynök elkészült";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: a kulcskarikában";
 "{}: in Lowspeak" = "{}: a Lowspeak alkalmazásban";
 "{}: kein Schlüssel" = "{}: nincs kulcs";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: betöltés a kulcskarikából…";
 "{}: zurückgesetzt {}" = "{}: visszaállítás: {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} token, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Módosítás…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Módosítja a projekt fájljait, és rákérdez, mielőtt azon kívül írna vagy a hálózathoz férne.";
 "Änderungen" = "Módosítások";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Elveti {} fájl és mappa módosításait?";
 "Änderungen an {} Dateien verwerfen?" = "Elveti {} fájl módosításait?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "A(z) {} módosításai felülíródnának. Előbb commitolja vagy vesse el őket.";
 "Änderungen an „{}“ sichern?" = "Menti a(z) „{}” módosításait?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "„{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "„{}”: {} ütközés az összefésülésből";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… rövidítve; a Másolás és a Mentés a teljes tartalmat használja.";
+"… und {} weitere Dateien" = "… és még {} fájl";
 "… und {} weitere Zeilen" = "… és még {} sor";
 "… {} weitere Zeilen" = "… további {} sor";
 "⋯ {} Zeilen ausgeblendet" = "⋯ {} sor elrejtve";

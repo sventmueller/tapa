@@ -42,6 +42,7 @@
 "Committen und pushen" = "Faceți commit și push";
 "Committen und synchronisieren" = "Faceți commit și sincronizați";
 "Das Repository wird gelesen …" = "Se citește depozitul…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Dosarul nu este versionat; Git nu îl poate restabili, nici conținutul său.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stashul este păstrat, deoarece aplicarea lui a avut conflicte.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stashul vede doar ce este pe disc. Salvați mai întâi, ca modificările dvs. să fie incluse.";
 "Details …" = "Detalii…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "Nu toate documentele au putut fi salvate; stashul așteaptă.";
 "Nicht vorgemerkte Änderungen" = "Modificări nepregătite";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Modificările nepregătite se vor pierde, iar fișierele neversionate sunt mutate în Coș.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Modificările nepregătite se vor pierde, iar fișierele și dosarele neversionate sunt mutate în Coș.";
 "Nichts vorgemerkt." = "Nimic pregătit pentru commit.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Nimic pregătit pentru commit. Pregătiți mai întâi modificările (+).";
 "Nur Vorgemerktes stashen" = "Puneți în stash doar modificările pregătite";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, intrări: {}";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Renunțați la modificările din fișiere și dosare ({})?";
 "Änderungen an {} Dateien verwerfen?" = "Renunțați la modificările din fișiere ({})?";
 "Änderungen an „{}“ verwerfen?" = "Renunțați la modificările din „{}”?";
 "Änderungen stashen" = "Puneți modificările în stash";
 "„{}“ hat ungesicherte Änderungen." = "„{}” are modificări nesalvate.";
 "„{}“ in den Papierkorb legen?" = "Mutați „{}” în Coș?";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "„{}” nu a putut fi mutat în Coș: {}";
+"… und {} weitere Dateien" = "… fișiere rămase: {}";

@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "תיקיית סביבת העבודה, שבה מתחילות הכרטיסיות שלה.";
 "Der Ordner ist kein Git-Repository." = "התיקיה אינה מאגר Git.";
 "Der Ordner ist nicht leer." = "התיקייה אינה ריקה.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "התיקייה אינה במעקב; Git לא יכול לשחזר אותה או את תוכנה.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "התיקיה אינה מהימנה: תמונות מהאינטרנט לא נטענות.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "התוכנית לא תבוצע, והסוכן ייעצר";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "התהליך שהציג את העמוד קרס.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "ההקלטה הגיעה לאורך המרבי שלה.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "לא ניתן היה לשמור את הפלט: {}";
 "Die Beschreibung ist leer." = "התיאור ריק.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "אפליקציית ChatGPT או לקוח Codex אחר כבר משתמשים ב‑Remote Control ב‑Mac הזה";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "אפליקציית ChatGPT או לקוח Codex אחר משתמשים ב‑Remote Control ב‑Mac הזה, ו‑OpenAI מאפשרת רק חיבור אחד לכל Mac. צריך לסגור את אפליקציית ChatGPT או לכבות בה את Remote Control; לאחר מכן Codex יתחבר מעצמו.";
 "Die Commit-Nachricht fehlt." = "הודעת ה-Commit חסרה.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "הקובץ מכיל נתונים בינאריים ולעולם לא יישמר.";
 "Die Datei gibt es noch nicht." = "הקובץ עדיין לא קיים.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "קבצים שאינם במעקב יועברו לפח.";
 "Nicht vorgemerkte Änderungen" = "שינויים שלא סומנו";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "שינויים שלא סומנו ל-Commit יאבדו, וקבצים שאינם במעקב יועברו לפח.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "שינויים שלא סומנו ל-Commit יאבדו, וקבצים ותיקיות שאינם במעקב יועברו לפח.";
 "Nicht vorhanden" = "לא מותקן";
 "Nichts vorgemerkt." = "לא סומן דבר.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "לא סומן דבר. יש לסמן תחילה שינויים ל-Commit (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "כיבוי Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control פועל: הסשנים של Codex ב‑Mac הזה רצים גם ב‑Codex בטלפון";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control פועל: הסשן הזה רץ גם בטלפון וב‑claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control כבר בשימוש ב‑Mac הזה";
 "Remote Control ist unterbrochen: {}" = "Remote Control נקטע: {}";
 "Remote Control verbindet …" = "Remote Control מתחבר…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control ייקח את הסשן כשהסוכן יסיים";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "‏{}: בצרור המפתחות";
 "{}: in Lowspeak" = "‏{}: ב-Lowspeak";
 "{}: kein Schlüssel" = "‏{}: אין מפתח";
+"{}: wird aus dem Schlüsselbund geladen …" = "‏{}: נטען מצרור המפתחות…";
 "{}: zurückgesetzt {}" = "‏{}: איפוס ב-{}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "‏{}: {} טוקנים, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "שינוי…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "משנה קבצים בפרויקט ושואל לפני כתיבה מחוצה לו או גישה לרשת.";
 "Änderungen" = "שינויים";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "לבטל את השינויים ב-{} קבצים ותיקיות?";
 "Änderungen an {} Dateien verwerfen?" = "לבטל את השינויים ב-{} קבצים?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "השינויים ב-{} עלולים להידרס. יש לבצע להם Commit או לבטל אותם תחילה.";
 "Änderungen an „{}“ sichern?" = "לשמור שינויים ב-״{}״?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "״{}״: {} התנגשויות מיזוג";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… מקוצר; ״העתקה״ ו״שמירה״ לוקחות את הכול.";
+"… und {} weitere Dateien" = "… קבצים נוספים: {}";
 "… und {} weitere Zeilen" = "… שורות נוספות: {}";
 "… {} weitere Zeilen" = "… עוד {} שורות";
 "⋯ {} Zeilen ausgeblendet" = "⋯ שורות מוסתרות: {}";

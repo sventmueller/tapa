@@ -17,6 +17,10 @@ use crate::control::{
 use crate::mapping::Mapper;
 use crate::protocol::{self, Message, Outcome};
 
+#[cfg(feature = "fuzzing")]
+#[doc(hidden)]
+pub mod fuzzing;
+
 /// The prefix of a line the app sent.
 pub const SENT: &str = ">> ";
 

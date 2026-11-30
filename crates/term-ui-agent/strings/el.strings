@@ -534,3 +534,6 @@
 "Handy koppeln …" = "Σύζευξη τηλεφώνου…";
 "Handy koppeln" = "Σύζευξη τηλεφώνου";
 "Koppeln fehlgeschlagen" = "Η σύζευξη απέτυχε";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "η εφαρμογή ChatGPT ή άλλο πρόγραμμα-πελάτης Codex χρησιμοποιεί ήδη το Remote Control σε αυτό το Mac";
+"Remote Control ist auf diesem Mac schon belegt" = "Το Remote Control χρησιμοποιείται ήδη σε αυτό το Mac";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Η εφαρμογή ChatGPT ή άλλο πρόγραμμα-πελάτης Codex χρησιμοποιεί το Remote Control σε αυτό το Mac, και το OpenAI επιτρέπει μόνο μία σύνδεση ανά Mac. Κλείστε την εφαρμογή ChatGPT ή απενεργοποιήστε εκεί το Remote Control· στη συνέχεια το Codex συνδέεται μόνο του.";

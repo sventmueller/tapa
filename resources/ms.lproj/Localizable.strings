@@ -305,6 +305,7 @@
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Folder ruang kerja, tempat tabnya bermula.";
 "Der Ordner ist kein Git-Repository." = "Folder ini bukan repositori Git.";
 "Der Ordner ist nicht leer." = "Folder tidak kosong.";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Folder tidak dijejak; Git tidak dapat memulihkannya atau kandungannya.";
 "Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen." = "Folder tidak dipercayai: gambar daripada web tidak dimuatkan.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Pelan tidak dilaksanakan, ejen berhenti";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proses yang menunjukkan halaman telah ranap.";
@@ -327,6 +328,8 @@
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Rakaman mencapai tempoh maksimumnya.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Output tidak dapat disimpan: {}";
 "Die Beschreibung ist leer." = "Penerangan kosong.";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "app ChatGPT atau klien Codex lain sudah menggunakan Remote Control pada Mac ini";
+"Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "App ChatGPT atau klien Codex lain sedang menggunakan Remote Control pada Mac ini, dan OpenAI hanya membenarkan satu sambungan bagi setiap Mac. Keluar daripada app ChatGPT atau matikan Remote Control di sana; selepas itu Codex akan bersambung sendiri.";
 "Die Commit-Nachricht fehlt." = "Mesej commit tiada.";
 "Die Datei enthält Binärdaten und wird nie gesichert." = "Fail mengandungi data binari dan tidak sekali-kali disimpan.";
 "Die Datei gibt es noch nicht." = "Fail belum wujud.";
@@ -815,6 +818,7 @@
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Fail yang tidak dijejak dipindahkan ke Sampah.";
 "Nicht vorgemerkte Änderungen" = "Perubahan Belum Di-stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Perubahan yang belum di-stage akan hilang; fail yang tidak dijejak dipindahkan ke Sampah.";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Perubahan yang belum di-stage akan hilang; fail dan folder yang tidak dijejak dipindahkan ke Sampah.";
 "Nicht vorhanden" = "Tidak dipasang";
 "Nichts vorgemerkt." = "Tiada apa-apa di-stage.";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "Tiada apa-apa di-stage. Stage perubahan dahulu (+).";
@@ -934,6 +938,7 @@
 "Remote Control beenden" = "Matikan Remote Control";
 "Remote Control ist an: die Codex-Sitzungen dieses Macs laufen auch in Codex auf dem Handy" = "Remote Control dihidupkan: sesi Codex Mac ini juga berjalan dalam Codex pada telefon anda";
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control dihidupkan: sesi ini juga berjalan pada telefon anda dan di claude.ai";
+"Remote Control ist auf diesem Mac schon belegt" = "Remote Control sudah digunakan pada Mac ini";
 "Remote Control ist unterbrochen: {}" = "Remote Control terganggu: {}";
 "Remote Control verbindet …" = "Remote Control sedang menyambung…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control akan mengambil alih sesi selepas ejen selesai";
@@ -1424,6 +1429,7 @@
 "{}: im Schlüsselbund" = "{}: dalam Rantai Kunci";
 "{}: in Lowspeak" = "{}: dalam Lowspeak";
 "{}: kein Schlüssel" = "{}: tiada kunci";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: memuatkan daripada Rantai Kunci…";
 "{}: zurückgesetzt {}" = "{}: ditetapkan semula {}";
 "{}: {}" = "{}: {}";
 "{}: {} Tokens, {}" = "{}: {} token, {}";
@@ -1432,6 +1438,7 @@
 "Ändern …" = "Tukar…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Mengubah fail dalam projek dan bertanya sebelum menulis di luarnya atau mengakses rangkaian.";
 "Änderungen" = "Perubahan";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "Buang perubahan pada {} fail dan folder?";
 "Änderungen an {} Dateien verwerfen?" = "Buang perubahan pada {} fail?";
 "Änderungen an {} würden überschrieben. Committe oder verwirf sie zuerst." = "Perubahan pada {} akan ditulis ganti. Buat commit atau buangnya dahulu.";
 "Änderungen an „{}“ sichern?" = "Simpan perubahan pada “{}”?";
@@ -1482,6 +1489,7 @@
 "„{}“: {}" = "“{}”: {}";
 "„{}“: {} Konflikte beim Zusammenführen" = "“{}”: {} konflik daripada penggabungan";
 "… gekürzt; Kopieren und Sichern nehmen alles." = "… dipendekkan; Salin dan Simpan mengambil kesemuanya.";
+"… und {} weitere Dateien" = "… dan {} fail lagi";
 "… und {} weitere Zeilen" = "… dan {} baris lagi";
 "… {} weitere Zeilen" = "… {} baris lagi";
 "⋯ {} Zeilen ausgeblendet" = "⋯ {} baris disembunyikan";

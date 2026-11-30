@@ -281,6 +281,7 @@
 "fn-Taste:" = "fn tuşu:";
 "{} wird geladen: {}" = "{} indiriliyor: {}";
 "{}: im Schlüsselbund" = "{}: Anahtar Zinciri’nde";
+"{}: wird aus dem Schlüsselbund geladen …" = "{}: Anahtar Zinciri’nden yükleniyor…";
 "Ändern …" = "Değiştir…";
 "{}: in Lowspeak" = "{}: Lowspeak’te";
 "Schlüssel übernehmen …" = "Anahtarı Kullan…";

@@ -42,6 +42,7 @@
 "Committen und pushen" = "ทำ Commit และ Push";
 "Committen und synchronisieren" = "ทำ Commit และซิงค์";
 "Das Repository wird gelesen …" = "กำลังอ่าน Repository…";
+"Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "โฟลเดอร์นี้ไม่ได้ติดตามโดย Git จึงไม่สามารถกู้คืนโฟลเดอร์และสิ่งที่อยู่ข้างในได้";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash ยังคงอยู่ เพราะการนำไปใช้เกิดความขัดแย้ง";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash เห็นเฉพาะสิ่งที่อยู่บนดิสก์ บันทึกก่อนเพื่อให้รวมการเปลี่ยนแปลงของคุณด้วย";
 "Details …" = "รายละเอียด…";
@@ -95,6 +96,7 @@
 "Nicht alle Dokumente ließen sich sichern; der Stash wartet." = "บันทึกเอกสารได้ไม่ครบทุกรายการ Stash จึงรออยู่";
 "Nicht vorgemerkte Änderungen" = "การเปลี่ยนแปลงที่ยังไม่ได้ Stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "การเปลี่ยนแปลงที่ยังไม่ได้ Stage จะสูญหาย และไฟล์ที่ไม่ได้ติดตามจะถูกย้ายไปที่ถังขยะ";
+"Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "การเปลี่ยนแปลงที่ยังไม่ได้ Stage จะสูญหาย และไฟล์และโฟลเดอร์ที่ไม่ได้ติดตามจะถูกย้ายไปที่ถังขยะ";
 "Nichts vorgemerkt." = "ไม่มีสิ่งที่ Stage ไว้";
 "Nichts vorgemerkt. Merke zuerst Änderungen vor (+)." = "ไม่มีสิ่งที่ Stage ไว้ ให้ Stage การเปลี่ยนแปลงก่อน (+)";
 "Nur Vorgemerktes stashen" = "Stash เฉพาะที่ Stage แล้ว";
@@ -167,9 +169,11 @@
 "{}, {} Einträge" = "{}, {} รายการ";
 "{}: {}" = "{}: {}";
 "{}: {}, {}" = "{}: {}, {}";
+"Änderungen an {} Dateien und Ordnern verwerfen?" = "ละทิ้งการเปลี่ยนแปลงของไฟล์และโฟลเดอร์ {} รายการหรือไม่";
 "Änderungen an {} Dateien verwerfen?" = "ละทิ้งการเปลี่ยนแปลงของไฟล์ {} รายการหรือไม่";
 "Änderungen an „{}“ verwerfen?" = "ละทิ้งการเปลี่ยนแปลงของ “{}” หรือไม่";
 "Änderungen stashen" = "Stash การเปลี่ยนแปลง";
 "„{}“ hat ungesicherte Änderungen." = "“{}” มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก";
 "„{}“ in den Papierkorb legen?" = "ย้าย “{}” ไปที่ถังขยะหรือไม่";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "ไม่สามารถย้าย “{}” ไปที่ถังขยะได้: {}";
+"… und {} weitere Dateien" = "… และอีก {} ไฟล์";

@@ -10,6 +10,10 @@ publish.workspace = true
 [lints]
 workspace = true
 
+[features]
+# Entry points for the fuzz targets in `fuzz/`.
+fuzzing = ["term-process/fuzzing", "term-thread/fuzzing"]
+
 [dependencies]
 splat-i18n.workspace = true
 base64 = "0.23.1"

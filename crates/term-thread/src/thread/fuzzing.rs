@@ -24,6 +24,11 @@ impl Replay {
         }
     }
 
+    /// The thread as the updates left it.
+    pub fn thread(&self) -> &Thread {
+        &self.thread
+    }
+
     /// Applies `update`, then checks that the changes it reported rebuild every timeline, that the thread's lookups
     /// agree with its timelines, and that no id comes back once removed.
     pub fn apply(&mut self, update: Update) {

@@ -2,6 +2,8 @@
 //! like any other pane's; the offer, the download, the keys and fn's permission are buttons of their own, which a
 //! note of the form brings up to date with every refresh of the window.
 
+use std::cell::RefCell;
+use std::collections::HashSet;
 use std::rc::Rc;
 
 use lowspeak::dictation::Choices;
@@ -48,6 +50,21 @@ struct KeyRow {
     state: Retained<NSTextField>,
     change: Retained<NSButton>,
     remove: Retained<NSButton>,
+}
+
+/// Where a provider's key is, as its row shows it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Key {
+    /// The keychain has not answered yet.
+    Loading,
+    Kept,
+    InLowspeak,
+    Missing,
+}
+
+thread_local! {
+    /// The providers whose key the pane shows as loading and waits for, to show it once the keychain answers.
+    static AWAITED: RefCell<HashSet<ApiProvider>> = RefCell::new(HashSet::new());
 }
 
 define_class!(
@@ -498,29 +515,66 @@ fn show_download(views: &Views, texts: &Texts, current: &Choices) {
     }
 }
 
+/// Where `provider`'s key is; asking the keychain, which may ask the user first, never waits.
+fn key_of(provider: ApiProvider) -> Key {
+    if dictation::key_loading(provider) {
+        show_once_loaded(provider);
+        Key::Loading
+    } else if dictation::has_key(provider) {
+        Key::Kept
+    } else if dictation::lowspeak_has_key(provider) {
+        Key::InLowspeak
+    } else {
+        Key::Missing
+    }
+}
+
+/// Shows the settings anew once the keychain answered for `provider`'s key, once however often the pane shows.
+fn show_once_loaded(provider: ApiProvider) {
+    if !AWAITED.with(|awaited| awaited.borrow_mut().insert(provider)) {
+        return;
+    }
+    dictation::when_key_loaded(provider, move || {
+        term_base::main_soon(move || {
+            guarded((), || {
+                AWAITED.with(|awaited| awaited.borrow_mut().remove(&provider));
+                super::super::config_changed();
+            });
+        });
+    });
+}
+
+/// The row's line, the title of its button and what VoiceOver reads for that button.
+fn key_texts(name: &str, key: Key) -> (String, &'static str, String) {
+    match key {
+        Key::Loading => (
+            tf("{}: wird aus dem Schlüsselbund geladen …", &[name]),
+            t("Ändern …"),
+            tf("Schlüssel für {} ändern", &[name]),
+        ),
+        Key::Kept => (
+            tf("{}: im Schlüsselbund", &[name]),
+            t("Ändern …"),
+            tf("Schlüssel für {} ändern", &[name]),
+        ),
+        Key::InLowspeak => (
+            tf("{}: in Lowspeak", &[name]),
+            t("Schlüssel übernehmen …"),
+            tf("Schlüssel für {} aus Lowspeak übernehmen", &[name]),
+        ),
+        Key::Missing => (
+            tf("{}: kein Schlüssel", &[name]),
+            t("Eingeben …"),
+            tf("Schlüssel für {} eingeben", &[name]),
+        ),
+    }
+}
+
 fn show_keys(views: &Views) {
     for (provider, row) in PROVIDERS.iter().zip(&views.keys) {
         let name = provider.display_name();
-        let has = dictation::has_key(*provider);
-        let (line, action, spoken) = if has {
-            (
-                tf("{}: im Schlüsselbund", &[name]),
-                t("Ändern …"),
-                tf("Schlüssel für {} ändern", &[name]),
-            )
-        } else if dictation::lowspeak_has_key(*provider) {
-            (
-                tf("{}: in Lowspeak", &[name]),
-                t("Schlüssel übernehmen …"),
-                tf("Schlüssel für {} aus Lowspeak übernehmen", &[name]),
-            )
-        } else {
-            (
-                tf("{}: kein Schlüssel", &[name]),
-                t("Eingeben …"),
-                tf("Schlüssel für {} eingeben", &[name]),
-            )
-        };
+        let key = key_of(*provider);
+        let (line, action, spoken) = key_texts(name, key);
         row.state.setStringValue(&ns(&line));
         row.change.setTitle(&ns(action));
         // Each provider has the same two buttons, which VoiceOver could not tell apart by their titles; it reads the
@@ -531,7 +585,8 @@ fn show_keys(views: &Views) {
         if let Some(cell) = row.remove.cell() {
             cell.setAccessibilityLabel(Some(&ns(&tf("Schlüssel für {} entfernen", &[name]))));
         }
-        row.remove.setEnabled(has);
+        row.change.setEnabled(key != Key::Loading);
+        row.remove.setEnabled(key == Key::Kept);
     }
 }
 

@@ -1,15 +1,15 @@
-## Daha küçük güncellemeler
+## Daha çevik yazma
 
-Güncellemeler artık disk görüntüsünün tamamı yerine yalnızca değişen kısmı indiriyor, disk görüntüsünün kendisi de yaklaşık dörtte bir oranında küçüldü.
+Komut renklendirme açıkken her karakter artık renkleriyle birlikte hemen bir sonraki karede görünüyor ve kısa süreliğine renksiz belirmiyor. Öneriler komut açıklamalarını yaklaşık 25 kat daha hızlı buluyor, yeni sekmeler ve bölmeler de kabuklarını pencereyi bekletmeden başlatıyor.
 
-## Daha hızlı
+## Daha hızlı başlangıç
 
-İstemde yazmak artık diski beklemiyor: tamamlamalar, komut geçmişi ve komut renkleri arka planda hazırlanıyor. Bir program terminali çıktıya boğarken bile tuşlar o programa ulaşıyor ve düz metin çıktısı yeniden 1.0.10 öncesi kadar hızlı. Sekmeler arasında geçiş daha az iş gerektiriyor ve ajan sekmeleri artık uzun bir yanıtın her kelimesinde ya da çalışan bir komutun her satırında konuşmayı yeniden oluşturmuyor.
+Tapa daha hızlı başlıyor: gölgelendiriciler bir önbellekten yükleniyor, güncelleyici ve menüler de ilk pencere göründükten sonra kuruluyor.
 
-## Daha az bellek
+## Daha yüksek güvenilirlik
 
-Tüm terminaller, önceki boyutunun dörtte biri kadar olan tek bir glif önbelleğini paylaşıyor. Gizli ve üstü kapalı pencereler grafik belleklerini geri veriyor, Git paneli yalnızca açıldığında oluşturuluyor ve 15 dakikadır gösterilmeyen bir çalışma alanının pencereleri serbest bırakılıyor. Ajan konuşmaları daha az tamamlanmış görünüm tutuyor.
+Bir projedeki özel dosyalar, örneğin `.git` içindeki bir pipe ya da kasıtlı olarak hazırlanmış bir `.editorconfig`, artık Tapa’yı donduramıyor veya çökertemiyor; Git paneli de izlenmeyen bir klasörü tek satır olarak gösteriyor. "Hızlı Aç" artık ana klasörün tamamını taramıyor, SSH bağlantıları artık pencereyi bekletmiyor ve bir çökmeden sonra kalan bağlantılar bir sonraki başlatmada sonlanıyor. Anahtar Zinciri istekleri artık başlatmayı, çıkışı, kaydetmeyi, dikteyi veya SSH parolalarını dondurmuyor ve ajanlar bozuk biçimli çıktı aldıklarında çalışmaya devam ediyor. Programlardan ve web sayfalarından gelen bildirimler ve indirme iletişim kutuları sınırlandırılıyor.
 
-## Daha güvenilir
+## Gizlilik ve Codex
 
-Programlar artık görseller, kaydedilmiş glifler veya 3B modellerle Tapa’yı donduramıyor ya da çökertemiyor: dosyalar ve görseller arka planda bir zaman sınırıyla yükleniyor, animasyonlar, glifler ve modeller bellek sınırları içinde kalıyor. Çalışma alanları yalnızca Tapa kapanırken değil, bir değişiklikten 30 saniye sonra da kaydediliyor ve okunamayan kayıtlı bir durum üzerine yazılmak yerine bir kenara ayrılıyor. Ajanların hasarlı ayar dosyaları artık sıfırlanmıyor ve ikinci bir Tapa örneği artık ilkinin SSH parola isteklerini devralmıyor. Tapa’nın bir parçası arka planda başarısız olduğunda etkilenen sekme düzgün biçimde kapanıyor ve hata günlüğe yazılıyor.
+Komut geçmişi, token’lar ve parolalar gibi gizli bilgileri daha önce kaydedilmiş komutlarda da maskeliyor ve durdurulan ajanların günlüğü artık istemleri kaydetmiyor. Codex sekmeleri artık ChatGPT uygulaması bu Mac’te Remote Control’ü zaten kullanıyorsa bunu ve Remote Control’ün nasıl serbest bırakılacağını söylüyor.
