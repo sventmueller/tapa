@@ -13,8 +13,8 @@ use std::time::{Duration, Instant};
 use serde_json::{Value, json};
 use term_opencode::test_server::{COMMAND_OUTPUT, CRASH, FORK, FORM, GAP_ANSWER, PERMISSION, SESSION};
 use term_opencode::{
-    Choice, CredentialKind, Event, Launch, McpConfig, McpStatus, ServerError, Session, SessionError, SessionQuery,
-    TESTED,
+    AgentSession, Choice, CredentialKind, Event, Launch, McpConfig, McpStatus, ServerError, Session, SessionError,
+    SessionQuery, TESTED,
 };
 use term_process::Supervisor;
 use term_thread::{
@@ -647,7 +647,7 @@ fn a_version_read_before_the_start_is_not_read_again() {
 }
 
 #[test]
-fn a_panic_on_the_event_stream_still_ends_the_session() {
+fn a_panic_of_the_one_who_hears_costs_that_event_not_the_session() {
     let (launch, _log) = launch("basic", "events-panic");
     let supervisor = Supervisor::new();
     let events = Arc::new(Events::default());
@@ -665,7 +665,9 @@ fn a_panic_on_the_event_stream_still_ends_the_session() {
     .unwrap();
     wait("an open session", || session.is_ready());
     session.send(message("list the files")).unwrap();
-    wait("the end", || events.has(|e| matches!(e, Event::Ended { .. })));
+    assert_eq!(await_request(&session), PERMISSION);
     assert!(panicked.load(std::sync::atomic::Ordering::SeqCst));
-    assert!(session.is_ended());
+    assert!(!session.is_ended());
+    session.stop(Duration::from_millis(100));
+    wait("the end", || events.has(|e| matches!(e, Event::Ended { .. })));
 }

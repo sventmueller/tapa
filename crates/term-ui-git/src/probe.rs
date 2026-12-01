@@ -66,7 +66,7 @@ pub fn banner(controller: &(impl AsWorkspace + ?Sized)) -> Option<[String; 4]> {
 pub fn stash(controller: &(impl AsWorkspace + ?Sized)) {
     let controller = &controller.as_workspace();
     if let Some(panel) = panel::of(controller) {
-        panel.ask_stash();
+        panel.stashes().ask(&panel);
     }
 }
 
@@ -74,7 +74,7 @@ pub fn stash(controller: &(impl AsWorkspace + ?Sized)) {
 pub fn stash_staged(controller: &(impl AsWorkspace + ?Sized)) {
     let controller = &controller.as_workspace();
     if let Some(panel) = panel::of(controller) {
-        panel.stash_staged();
+        panel.stashes().stash_staged(&panel);
     }
 }
 
@@ -105,9 +105,9 @@ pub fn end_conflict(controller: &(impl AsWorkspace + ?Sized), finish: bool) {
     let controller = &controller.as_workspace();
     if let Some(panel) = panel::of(controller) {
         if finish {
-            panel.finish_stash_conflict();
+            panel.stashes().finish_conflict(&panel);
         } else {
-            panel.abort_stash_conflict();
+            panel.stashes().abort_conflict(&panel);
         }
     }
 }
@@ -119,7 +119,7 @@ pub fn open_stash(controller: &(impl AsWorkspace + ?Sized), hash: &term_git::Com
     let item = panel.item_for(&RowKey::Stash(hash.clone()));
     // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
     let row = unsafe { panel.built_ui().outline.rowForItem(Some(&item)) };
-    panel.preview_row(row);
+    panel.list().preview(&panel, row);
 }
 
 /// Selects the row of the stash entry `hash`, and only it.

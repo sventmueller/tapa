@@ -100,7 +100,7 @@ define_class!(
         #[unsafe(method(performTextFinderAction:))]
         fn find(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
-                if let Some(open) = self.ivars().tab.upgrade().and_then(|tab| tab.dialog.borrow().clone()) {
+                if let Some(open) = self.ivars().tab.upgrade().and_then(|tab| tab.overlays.current()) {
                     open.frame.reveal_search();
                 }
             });
@@ -109,7 +109,7 @@ define_class!(
         #[unsafe(method(ideDialogSearch:))]
         fn search(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
-                if let Some(open) = self.ivars().tab.upgrade().and_then(|tab| tab.dialog.borrow().clone()) {
+                if let Some(open) = self.ivars().tab.upgrade().and_then(|tab| tab.overlays.current()) {
                     open.frame.filter();
                 }
             });
@@ -139,7 +139,7 @@ impl Shade {
 
     fn close(&self) {
         if let Some(tab) = self.ivars().tab.upgrade() {
-            tab.close_dialog();
+            tab.overlays.close(&tab);
         }
     }
 }

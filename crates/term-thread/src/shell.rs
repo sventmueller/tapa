@@ -1,6 +1,6 @@
 //! How a command line reads as far as approvals need it: its commands, their words, and the git commands among them
-//! that destroy work git cannot bring back (E27). Every agent kind asks before those through the same matcher. Also
-//! the files a command sends its output to, where a background command's output is to be found.
+//! that destroy work git cannot bring back (Dango E27). Every agent kind asks before those through the same matcher.
+//! Also the files a command sends its output to, where a background command's output is to be found.
 
 use std::path::{Path, PathBuf};
 

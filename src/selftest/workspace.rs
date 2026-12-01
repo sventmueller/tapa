@@ -24,12 +24,13 @@ pub(super) fn run(step: &str) -> bool {
     let Some(window) = app().front() else {
         return false;
     };
+    let probe = window.probe();
     if let Some(name) = step.strip_prefix("sidebar:") {
         print_sidebar(&window, name);
     } else if let Some(name) = step.strip_prefix("tabbar:") {
-        println!("tabbar {name}: {}", window.tab_bar_state());
+        println!("tabbar {name}: {}", probe.tab_bar_state());
     } else if let Some(name) = step.strip_prefix("tabs:") {
-        for line in window.groups_state() {
+        for line in probe.groups_state() {
             println!("tabs {name}: {line}");
         }
     } else if step == "tabout:" {
@@ -41,40 +42,28 @@ pub(super) fn run(step: &str) -> bool {
             ns_window.mergeAllWindows(None);
         }
     } else if let Some(width) = step.strip_prefix("sidebarwidth:") {
-        window.set_sidebar_width(width.parse().unwrap_or(230.0));
+        probe.set_sidebar_width(width.parse().unwrap_or(230.0));
     } else if let Some(size) = step.strip_prefix("windowsize:") {
         let (width, height) = size.split_once('x').unwrap_or((size, "600"));
-        window.set_size(width.parse().unwrap_or(900.0), height.parse().unwrap_or(600.0));
+        probe.set_size(width.parse().unwrap_or(900.0), height.parse().unwrap_or(600.0));
     } else if let Some(name) = step.strip_prefix("fullscreen:") {
-        println!("fullscreen {name}: {}", window.full_screen_state());
+        println!("fullscreen {name}: {}", probe.full_screen_state());
     } else if step == "togglefullscreen" {
         if let Some(ns_window) = window.front_ns_window() {
             ns_window.toggleFullScreen(None);
         }
     } else if let Some(by) = step.strip_prefix("toolbarslide:") {
-        window.slide_toolbar(by.parse().unwrap_or(0.0));
+        probe.slide_toolbar(by.parse().unwrap_or(0.0));
     } else if step == "gear:" {
-        println!("gear: {:?}", window.press_settings());
+        println!("gear: {:?}", probe.press_settings());
     } else if let Some(name) = step.strip_prefix("plusmenu:") {
-        println!("plusmenu {name}: {}", window.plus_menu_entries().join(" | "));
+        println!("plusmenu {name}: {}", probe.plus_menu_entries().join(" | "));
     } else if let Some(title) = step.strip_prefix("plus:") {
-        println!("plus {title}: {}", window.choose_plus_entry(title));
+        println!("plus {title}: {}", probe.choose_plus_entry(title));
     } else if let Some(name) = step.strip_prefix("toolbar:") {
-        println!("toolbar {name}: {}", window.toolbar_state());
+        println!("toolbar {name}: {}", probe.toolbar_state());
     } else if let Some(name) = step.strip_prefix("sheetshot:") {
-        let sheet = window.front_ns_window().and_then(|ns_window| ns_window.attachedSheet());
-        match sheet {
-            Some(sheet) => {
-                let dir = std::env::var_os("TAPA_SELFTEST_DIR")
-                    .map_or_else(|| std::path::PathBuf::from("target/selftest"), std::path::PathBuf::from);
-                println!(
-                    "shot {} {}",
-                    sheet.windowNumber(),
-                    dir.join(format!("{name}.png")).display()
-                );
-            }
-            None => println!("sheetshot {name}: no sheet"),
-        }
+        shoot_sheet(&window, name);
     } else if step == "sheetclose:" {
         if let Some(ns_window) = window.front_ns_window()
             && let Some(sheet) = ns_window.attachedSheet()
@@ -105,22 +94,39 @@ pub(super) fn run(step: &str) -> bool {
             window.set_workspace_name(workspace.id, name);
         }
     } else if let Some(index) = step.strip_prefix("namerename:") {
-        if let Some((sidebar, _)) = window.front_sidebar() {
+        if let Some((sidebar, _)) = probe.front_sidebar() {
             let (pencils, renames) = sidebar.click_name(index.parse().unwrap_or(0));
             println!("namerename {index}: pencils {pencils:?}, renames {renames}");
         }
     } else if let Some(spec) = step.strip_prefix("rowmove:") {
         let (from, to) = spec.split_once('.').unwrap_or((spec, "0"));
-        window.drag_row(from.parse().unwrap_or(0), to.parse().unwrap_or(0));
+        probe.drag_row(from.parse().unwrap_or(0), to.parse().unwrap_or(0));
     } else if let Some(spec) = step.strip_prefix("tabmove:") {
         let (from, to) = spec.split_once('.').unwrap_or((spec, "0"));
-        if let Some(tab) = window.front_group_tabs().get(from.parse::<usize>().unwrap_or(0)) {
-            window.move_tab(*tab, to.parse().unwrap_or(0));
+        if let Some(tab) = probe.front_group_tabs().get(from.parse::<usize>().unwrap_or(0)) {
+            probe.move_tab(*tab, to.parse().unwrap_or(0));
         }
     } else {
         return false;
     }
     true
+}
+
+/// Asks the runner for a picture of the sheet on `window`'s window in front, named `name`.
+fn shoot_sheet(window: &crate::window::Window, name: &str) {
+    let sheet = window.front_ns_window().and_then(|ns_window| ns_window.attachedSheet());
+    match sheet {
+        Some(sheet) => {
+            let dir = std::env::var_os("TAPA_SELFTEST_DIR")
+                .map_or_else(|| std::path::PathBuf::from("target/selftest"), std::path::PathBuf::from);
+            println!(
+                "shot {} {}",
+                sheet.windowNumber(),
+                dir.join(format!("{name}.png")).display()
+            );
+        }
+        None => println!("sheetshot {name}: no sheet"),
+    }
 }
 
 fn print_sidebar(window: &crate::window::Window, name: &str) {

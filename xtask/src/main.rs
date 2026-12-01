@@ -2,8 +2,10 @@
 
 mod bundle;
 mod cask;
+mod coverage;
 mod delta;
 mod deploy;
+mod deps;
 mod esctest;
 mod ghostty_vt;
 mod icon;
@@ -17,6 +19,7 @@ mod release;
 mod render_page;
 mod seed;
 mod services;
+mod shape;
 mod shell;
 mod source;
 mod strings;
@@ -24,6 +27,7 @@ mod structure;
 mod sweep;
 mod tap;
 mod themes;
+mod toolchain;
 mod universal;
 mod updates;
 mod version;
@@ -53,6 +57,8 @@ fn main() -> ExitCode {
         Some("ghostty-vt") => ghostty_vt::build(),
         Some("icon") => icon::build(),
         Some("structure") => structure::check(),
+        Some("toolchain") => toolchain::check(),
+        Some("coverage") => coverage::main(&args[1..]),
         Some("strings") if args.get(1).is_some_and(|arg| arg == "alike") => strings::print_alike(),
         Some("strings") => strings::check(),
         Some("themes") => match args.get(1) {
@@ -72,7 +78,7 @@ fn main() -> ExitCode {
         Some("tap") => tap::main(),
         Some("seed") => seed::seed(&args[1..]),
         Some("sweep") => sweep::sweep(&args[1..]),
-        _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps> | esctest … | ghostty-vt | icon | structure | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major] | tap | seed <worktree>|--hook | sweep [--dry-run]".into()),
+        _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps> | esctest … | ghostty-vt | icon | structure | toolchain | coverage [--check] [--raise] | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major] | tap | seed <worktree>|--hook | sweep [--dry-run]".into()),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,
@@ -125,7 +131,11 @@ pub(crate) fn selftest(
     loop {
         if let Some(status) = child.try_wait().map_err(|e| e.to_string())? {
             println!("selftest: done ({status}), pictures in {}", dir.display());
-            return Ok(());
+            return if status.success() {
+                Ok(())
+            } else {
+                Err(format!("the self-test failed ({status}); its output names the steps"))
+            };
         }
         if started.elapsed() > limit {
             let _ = child.kill();

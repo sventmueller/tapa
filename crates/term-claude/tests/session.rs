@@ -11,7 +11,8 @@ use term_base::testing::scratch;
 use serde_json::{Value, json};
 use term_claude::control::{Backgrounded, ContextCount};
 use term_claude::{
-    ControlError, Effort, Event, Launch, PermissionAnswer, PermissionMode, RemoteControl, Session, SessionError,
+    AgentSession, ControlError, Effort, Event, Launch, PermissionAnswer, PermissionMode, RemoteControl, Session,
+    SessionError,
 };
 use term_process::Supervisor;
 use term_thread::{Decision, EntryKind, ErrorKind, Lane, Notice, RequestState, Status, Thread, ThreadId, UserMessage};

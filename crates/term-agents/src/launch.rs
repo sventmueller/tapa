@@ -14,7 +14,7 @@ pub enum AgentPath {
         /// Whether the session connects to Remote Control as it starts; `None` follows the user's Claude settings.
         remote_control: Option<bool>,
         /// Where the session `Launch::resume` names branches off: it continues as a new session that ends just
-        /// before a prompt, guarded so that the CLI refuses rather than drops more than that prompt's turn (I6).
+        /// before a prompt, guarded so that the CLI refuses rather than drops more than that prompt's turn (Dango I6).
         rewind: Option<term_thread::Rewind>,
     },
     /// Codex over its app server (`term-codex`).

@@ -62,19 +62,8 @@ impl<T: Send + 'static> Reply<T> {
 
     /// Waits on a thread of its own and hands the answer to `f` there.
     pub fn then(self, f: impl FnOnce(Result<T, SessionError>) + Send + 'static) {
-        let slot = std::sync::Arc::new(std::sync::Mutex::new(Some(f)));
-        let theirs = slot.clone();
-        let spawned = std::thread::Builder::new().name("codex-reply".into()).spawn(move || {
-            let answer = self.wait();
-            if let Some(f) = theirs.lock().unwrap_or_else(|e| e.into_inner()).take() {
-                f(answer);
-            }
-        });
-        if let Err(error) = spawned
-            && let Some(f) = slot.lock().unwrap_or_else(|e| e.into_inner()).take()
-        {
-            f(Err(SessionError::Start(error.to_string())));
-        }
+        let failed = |error: std::io::Error| Err(SessionError::Start(error.to_string()));
+        term_agent_core::reply::then_on_thread("codex-reply", move || self.wait(), f, failed);
     }
 
     /// The request's id on the wire.

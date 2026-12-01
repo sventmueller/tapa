@@ -165,6 +165,7 @@
 "Befehlspalette …" = "Paleta de comandos…";
 "Befehlszeile" = "Línea de comandos";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Con un servidor de desarrollo puedes confiar en el certificado hasta que salgas de la app.";
+"Bei {} angemeldet." = "Sesión iniciada en {}.";
 "Beide" = "Ambas";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "Ninguno puede estar vacío, empezar con un guion ni contener espacios o @.";
 "Benutzer (leer: wie ssh)" = "Usuario (vacío: como ssh)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "Servidor de desarrollo";
 "Diagramm" = "Diagrama";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "No se ha podido resolver la dirección «{}».";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "No se ha podido iniciar sesión en {}.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "No se ha podido iniciar sesión en {}: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "No se ha podido iniciar sesión en el remoto.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "La app está ocupada ahora mismo. Vuelve a intentarlo en un momento.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "La grabación ha alcanzado su duración máxima.";

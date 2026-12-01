@@ -1,4 +1,4 @@
-//! The format bar over a Markdown document (E195): the document's name, then splat's format buttons in its three
+//! The format bar over a Markdown document (Dango E195): the document's name, then splat's format buttons in its three
 //! groups, and the preview's switch. Each Markdown editor tab has its own, above its text.
 
 use std::cell::RefCell;

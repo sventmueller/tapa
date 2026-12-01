@@ -32,7 +32,7 @@ pub(super) fn run(step: &str) -> bool {
         }
     } else if let Some(name) = step.strip_prefix("fieldicon:") {
         if let Some(window) = app().front() {
-            println!("fieldicon {name}: {}", window.field_switch());
+            println!("fieldicon {name}: {}", window.probe().field_switch());
         }
     } else if let Some(keys) = step.strip_prefix("fieldvim:") {
         if let Some(view) = app().front().and_then(|window| window.focused_view()) {
@@ -238,7 +238,7 @@ fn key(name: &str) {
         "ctrl-e" => (14, 'e', Flags::Control),
         "ctrl-space" => (49, ' ', Flags::Control),
         _ => {
-            eprintln!("selftest: no key {name}");
+            crate::selftest::fail(format!("no key {name}"));
             return;
         }
     };

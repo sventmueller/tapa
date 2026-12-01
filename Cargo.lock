@@ -3785,11 +3785,11 @@ dependencies = [
  "splat-decoder",
  "splat-i18n",
  "term-acp",
+ "term-agents",
  "term-base",
  "term-claude",
  "term-codex",
  "term-config",
- "term-document",
  "term-opencode",
  "term-panes",
  "term-process",
@@ -3842,8 +3842,21 @@ dependencies = [
  "sha2",
  "splat-i18n",
  "term-acp",
+ "term-agent-core",
  "term-base",
  "term-net",
+ "term-process",
+ "term-thread",
+ "term-workspace-hack",
+]
+
+[[package]]
+name = "term-agent-core"
+version = "1.0.15"
+dependencies = [
+ "base64 0.23.1",
+ "serde_json",
+ "term-base",
  "term-process",
  "term-thread",
  "term-workspace-hack",
@@ -3854,11 +3867,14 @@ name = "term-agents"
 version = "1.0.15"
 dependencies = [
  "serde_json",
+ "splat-i18n",
  "term-acp",
+ "term-agent-core",
  "term-agents",
  "term-base",
  "term-claude",
  "term-codex",
+ "term-net",
  "term-opencode",
  "term-process",
  "term-remote",
@@ -3891,6 +3907,7 @@ dependencies = [
  "serde",
  "serde_json",
  "splat-i18n",
+ "term-agent-core",
  "term-base",
  "term-process",
  "term-thread",
@@ -3901,10 +3918,11 @@ dependencies = [
 name = "term-codex"
 version = "1.0.15"
 dependencies = [
- "base64 0.23.1",
  "rusqlite",
  "serde",
  "serde_json",
+ "splat-i18n",
+ "term-agent-core",
  "term-base",
  "term-codex",
  "term-process",
@@ -3978,8 +3996,9 @@ name = "term-opencode"
 version = "1.0.15"
 dependencies = [
  "base64 0.23.1",
- "serde",
  "serde_json",
+ "splat-i18n",
+ "term-agent-core",
  "term-base",
  "term-opencode",
  "term-process",
@@ -4028,6 +4047,7 @@ dependencies = [
 name = "term-remote"
 version = "1.0.15"
 dependencies = [
+ "base64 0.23.1",
  "serde",
  "serde_json",
  "term-base",
@@ -4082,12 +4102,10 @@ dependencies = [
 name = "term-session"
 version = "1.0.15"
 dependencies = [
+ "base64 0.23.1",
  "libc",
- "memchr",
  "polling",
- "proptest",
  "term-base",
- "term-fuzz",
  "term-vt",
  "term-workspace-hack",
 ]
@@ -4126,11 +4144,8 @@ dependencies = [
  "libc",
  "objc2",
  "objc2-app-kit",
- "objc2-core-foundation",
  "objc2-core-graphics",
- "objc2-core-text",
  "objc2-foundation",
- "objc2-metal",
  "objc2-quartz-core",
  "splat-decoder",
  "splat-i18n",
@@ -4164,13 +4179,8 @@ dependencies = [
  "splat-markdown",
  "splat-preview",
  "splat-render",
- "term-acp",
  "term-agents",
  "term-base",
- "term-claude",
- "term-codex",
- "term-net",
- "term-opencode",
  "term-process",
  "term-remote",
  "term-render",
@@ -4250,7 +4260,6 @@ dependencies = [
 name = "term-ui-files"
 version = "1.0.15"
 dependencies = [
- "block2",
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
@@ -4340,11 +4349,9 @@ dependencies = [
 name = "term-ui-sidebar"
 version = "1.0.15"
 dependencies = [
- "block2",
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
- "splat-decoder",
  "splat-i18n",
  "term-base",
  "term-session",
@@ -4369,6 +4376,7 @@ dependencies = [
 name = "term-vt"
 version = "1.0.15"
 dependencies = [
+ "base64 0.23.1",
  "libc",
  "memchr",
  "miniz_oxide 0.9.1",

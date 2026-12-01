@@ -28,8 +28,8 @@ const BACKGROUND: &str = "terminal";
 /// The button that opens the list of `part`, unavailable until the session has some.
 fn work_button(mtm: MainThreadMarker, target: &AgentTarget, part: Part) -> Retained<NSButton> {
     let (name, action) = match part {
-        Part::Subagents | Part::All => (SUBAGENTS, sel!(ideAgentSubagentList:)),
-        Part::Background => (BACKGROUND, sel!(ideAgentBackgroundList:)),
+        Part::Subagents | Part::All => (SUBAGENTS, sel!(termAgentSubagentList:)),
+        Part::Background => (BACKGROUND, sel!(termAgentBackgroundList:)),
     };
     let button = ui::symbol_button(
         mtm,
@@ -59,7 +59,7 @@ fn title(mtm: MainThreadMarker, target: &AgentTarget) -> Retained<NSTextField> {
         NSClickGestureRecognizer::initWithTarget_action(
             NSClickGestureRecognizer::alloc(mtm),
             Some(target),
-            Some(sel!(ideAgentRename:)),
+            Some(sel!(termAgentRename:)),
         )
     };
     rename.setNumberOfClicksRequired(2);
@@ -85,14 +85,15 @@ pub(crate) enum Remote {
 }
 
 impl Remote {
-    /// The button for Claude's `remote`.
-    pub(crate) fn of_claude(remote: &term_claude::RemoteControl) -> Remote {
+    /// The button for the session's `remote`.
+    pub(crate) fn of(remote: &term_agents::RemoteControl) -> Remote {
+        use term_agents::RemoteControl;
         match remote {
-            term_claude::RemoteControl::Unavailable => Remote::Hidden,
-            term_claude::RemoteControl::Off => Remote::Off,
-            term_claude::RemoteControl::Connecting => Remote::Connecting,
-            term_claude::RemoteControl::Connected(_) => Remote::Connected,
-            term_claude::RemoteControl::Failed(why) => Remote::Failed(why.clone()),
+            RemoteControl::Unavailable => Remote::Hidden,
+            RemoteControl::Off => Remote::Off,
+            RemoteControl::Connecting => Remote::Connecting,
+            RemoteControl::Connected(_) => Remote::Connected,
+            RemoteControl::Failed(why) | RemoteControl::Taken(why) => Remote::Failed(why.clone()),
         }
     }
 }
@@ -138,7 +139,7 @@ impl Header {
             t("Lesezeichen"),
             crate::common::style::symbol::SMALL,
             target,
-            sel!(ideAgentBookmark:),
+            sel!(termAgentBookmark:),
             0,
         );
         let history = ui::symbol_button(
@@ -147,7 +148,7 @@ impl Header {
             t("Frühere Sitzungen"),
             crate::common::style::symbol::SMALL,
             target,
-            sel!(ideAgentHistory:),
+            sel!(termAgentHistory:),
             0,
         );
         let new = ui::symbol_button(
@@ -156,7 +157,7 @@ impl Header {
             t("Neue Sitzung"),
             crate::common::style::symbol::SMALL,
             target,
-            sel!(ideAgentNewSession:),
+            sel!(termAgentNewSession:),
             0,
         );
         let focus = ui::symbol_button(
@@ -165,7 +166,7 @@ impl Header {
             t("Nur die Unterhaltung zeigen"),
             crate::common::style::symbol::SMALL,
             target,
-            sel!(ideAgentFocusView:),
+            sel!(termAgentFocusView:),
             0,
         );
         let subagents = work_button(mtm, target, Part::Subagents);
@@ -176,7 +177,7 @@ impl Header {
             t("Remote Control: auf dem Handy oder auf claude.ai weiterarbeiten"),
             crate::common::style::symbol::SMALL,
             target,
-            sel!(ideAgentRemoteControl:),
+            sel!(termAgentRemoteControl:),
             0,
         );
         remote.setHidden(true);

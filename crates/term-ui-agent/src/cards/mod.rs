@@ -243,7 +243,7 @@ pub(crate) fn disclosure(ctx: &Ctx<'_>, id: EntryId, part: Part) -> Retained<NSB
         description,
         style::chat(9.0),
         ctx.target,
-        sel!(ideAgentToggle:),
+        sel!(termAgentToggle:),
         pack(id, part as u8),
     );
     ui::hug(&button);

@@ -22,7 +22,7 @@ const AGENT: &str = "selftest-agent";
 /// Points installations at an empty folder of the self-test and the network at a stand-in that has no files yet.
 pub(crate) fn prepare() {
     let _ = std::fs::remove_dir_all(folder());
-    term_ui_agent::set_test_installs(folder().join("agents"), Vec::new());
+    term_agents::stand_in::set_test_installs(folder().join("agents"), Vec::new());
 }
 
 fn folder() -> PathBuf {
@@ -97,7 +97,7 @@ fn sha256(file: &Path) -> Option<String> {
 fn registry(version: &str) {
     let bytes = match archive(version) {
         Ok(bytes) => bytes,
-        Err(error) => return eprintln!("selftest: the stand-in agent's archive: {error}"),
+        Err(error) => return crate::selftest::fail(format!("the stand-in agent's archive: {error}")),
     };
     let sha = sha256(&folder().join(format!("{AGENT}-{version}.tar.gz"))).unwrap_or_default();
     let target = if cfg!(target_arch = "aarch64") {
@@ -118,12 +118,12 @@ fn registry(version: &str) {
         ]
     });
     match Register::parse(&json.to_string()) {
-        Ok(register) => term_ui_agent::set_test_register(register),
-        Err(error) => return eprintln!("selftest: the stand-in registry: {error}"),
+        Ok(register) => term_agents::stand_in::set_test_register(register),
+        Err(error) => return crate::selftest::fail(format!("the stand-in registry: {error}")),
     }
-    term_ui_agent::set_test_installs(folder().join("agents"), vec![(address(version), bytes)]);
+    term_agents::stand_in::set_test_installs(folder().join("agents"), vec![(address(version), bytes)]);
     let Some(target) = crate::settings::installs_target() else {
-        return eprintln!("selftest: agentregister needs settings:agents first");
+        return crate::selftest::fail("agentregister needs settings:agents first");
     };
     target.show_register_window();
     rows(&format!("register-{version}"));
@@ -131,36 +131,41 @@ fn registry(version: &str) {
 
 fn install(id: &str) {
     let Some(target) = crate::settings::installs_target() else {
-        return eprintln!("selftest: agentinstall needs settings:agents first");
+        return crate::selftest::fail("agentinstall needs settings:agents first");
     };
     if let Some(preset) = register::preset(id) {
         return target.install(preset.id, preset.name, Plan::of_preset(preset), false);
     }
-    let entry = term_ui_agent::cached_register().and_then(|(register, _)| register.entry(id).cloned());
+    let entry = term_agents::install::cached_register().and_then(|(register, _)| register.entry(id).cloned());
     match entry.map(|entry| (Plan::of_entry(&entry), entry)) {
         Some((Ok(plan), entry)) => target.install(&entry.id, &entry.name, plan, false),
-        Some((Err(refusal), _)) => println!("agentinstall refused {id}: {}", term_ui_agent::refusal_text(&refusal)),
+        Some((Err(refusal), _)) => println!(
+            "agentinstall refused {id}: {}",
+            term_agents::install::refusal_text(&refusal)
+        ),
         None => println!("agentinstall {id}: not in the registry"),
     }
 }
 
 fn rollback(id: &str) {
     let Some(target) = crate::settings::installs_target() else {
-        return eprintln!("selftest: agentrollback needs settings:agents first");
+        return crate::selftest::fail("agentrollback needs settings:agents first");
     };
     target.rollback(id, id);
-    let current = term_ui_agent::installs().current(id).map(|(installed, program)| {
-        let said = Command::new(&program)
-            .output()
-            .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string());
-        (installed.version, said.unwrap_or_default())
-    });
+    let current = term_agents::install::installs()
+        .current(id)
+        .map(|(installed, program)| {
+            let said = Command::new(&program)
+                .output()
+                .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string());
+            (installed.version, said.unwrap_or_default())
+        });
     println!("agentrollback {id}: now {current:?}");
 }
 
 fn rows(name: &str) {
     let Some(target) = crate::settings::installs_target() else {
-        return eprintln!("selftest: agentrows needs settings:agents first");
+        return crate::selftest::fail("agentrows needs settings:agents first");
     };
     println!("agentrows {name}: {:?}", target.lines_text());
     println!("agentrows {name} window: {:?}", crate::settings::register_text());
@@ -172,9 +177,9 @@ fn problem(name: &str) {
     };
     println!(
         "agentproblem {name}: {:?} {:?}, installed {:?}",
-        tab.problem_name(),
-        tab.problem_texts(),
-        term_ui_agent::installs()
+        tab.probe().problem_name(),
+        tab.probe().problem_texts(),
+        term_agents::install::installs()
             .current(AGENT)
             .map(|(installed, _)| installed.version)
     );
@@ -182,6 +187,6 @@ fn problem(name: &str) {
 
 /// Clicks the overlay's button `title`; `modal:` around this step answers the alert the button asks.
 fn press(title: &str) {
-    let pressed = super::agent::front_agent().map(|tab| tab.press_problem(title));
+    let pressed = super::agent::front_agent().map(|tab| tab.probe().press_problem(title));
     println!("agentpress {title}: pressed {pressed:?}");
 }

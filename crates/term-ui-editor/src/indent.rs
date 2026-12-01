@@ -361,7 +361,7 @@ pub(crate) fn newline(view: &EditorTextView) -> LineEnding {
 }
 
 /// Indents `lines` of `view`, counted from 0, by `levels` of its own indentation, or takes as many away where negative,
-/// as one undo step; for Vim's `>>`, `<<` and `>` (E106).
+/// as one undo step; for Vim's `>>`, `<<` and `>` (Dango E106).
 pub(crate) fn shift_lines(view: &EditorTextView, lines: std::ops::Range<usize>, levels: isize) {
     let unit = view.ivars().indent.borrow().clone();
     let width = unit.chars().count().max(1);

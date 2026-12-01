@@ -40,7 +40,7 @@ impl Timeline {
             self.refresh_marks();
             return;
         }
-        if self.pending.get() {
+        if self.backlog.is_waiting() {
             self.catch_up();
             self.refresh_marks();
             return;
@@ -172,18 +172,13 @@ impl Timeline {
     /// Notes `rows` as changed while the table does not show them, so showing it builds them again; every card in
     /// view where `all`.
     fn hold_back(&self, rows: impl Iterator<Item = usize>, following: bool, all: bool) {
-        if !self.pending.replace(true) {
-            self.pending_follow.set(following);
-        }
-        let mut behind = self.behind.borrow_mut();
+        self.backlog.hold(following);
         if all {
-            *behind = None;
+            self.backlog.lose_rows();
         }
         for row in rows {
             self.forget_card(row);
-            if let Some(rows) = behind.as_mut() {
-                rows.insert(row);
-            }
+            self.backlog.note(row);
         }
     }
 
@@ -195,7 +190,7 @@ impl Timeline {
     /// A background tab catches up once, when it becomes visible again.
     pub(crate) fn show_pending(&self) {
         self.unpark();
-        if self.is_visible() && self.pending.get() && !self.is_parked() {
+        if self.is_visible() && self.backlog.is_waiting() && !self.is_parked() {
             self.catch_up();
         }
     }
@@ -207,8 +202,7 @@ impl Timeline {
         if let Some(window) = self.scroll.window() {
             window.layoutIfNeeded();
         }
-        self.pending.set(false);
-        let behind = self.behind.replace(Some(BTreeSet::new()));
+        let behind = self.backlog.take();
         let width = self.table_width();
         let widened = (width - self.width.get()).abs() >= 0.5;
         if widened {
@@ -222,7 +216,7 @@ impl Timeline {
         self.kept.clear();
         self.corrections.borrow_mut().clear();
         self.table.reloadData();
-        if self.pending_follow.get() {
+        if self.backlog.follows() {
             self.scroll_to_end();
         }
     }
@@ -246,7 +240,7 @@ impl Timeline {
             self.refresh_rows(changed, false);
         }
         self.correct_now();
-        if self.pending_follow.get() {
+        if self.backlog.follows() {
             self.scroll_to_end();
         }
     }
@@ -361,7 +355,7 @@ impl Timeline {
             return;
         }
         let following = self.follows();
-        if !self.is_visible() || self.is_parked() || self.pending.get() {
+        if !self.is_visible() || self.is_parked() || self.backlog.is_waiting() {
             return self.hold_back(refresh.into_iter().chain(build), following, false);
         }
         self.refresh_rows(refresh.into_iter(), false);
@@ -468,9 +462,7 @@ impl Timeline {
             self.forget_card(*row);
         }
         if !self.is_visible() || self.is_parked() {
-            if !self.pending.replace(true) {
-                self.pending_follow.set(self.follows());
-            }
+            self.backlog.hold(self.follows());
             return;
         }
         self.reload_rows(rows.into_iter());
@@ -500,9 +492,7 @@ impl Timeline {
         }
         let following = self.follows();
         if !self.is_visible() {
-            if !self.pending.replace(true) {
-                self.pending_follow.set(following);
-            }
+            self.backlog.hold(following);
             return;
         }
         if self.is_parked() {

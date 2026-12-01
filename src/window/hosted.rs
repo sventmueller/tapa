@@ -4,15 +4,22 @@
 //! ends its session.
 
 use std::rc::Rc;
-use term_ui::workspace_host::{AgentStatus, TabId, TabKind, WorkspaceId};
+use term_ui::workspace_host::{AgentStatus, TabId, TabKind};
 
 use objc2::rc::Retained;
-use objc2_app_kit::NSView;
+use objc2_app_kit::{NSColor, NSView};
 
 use super::Window;
+use super::model::reports;
 use crate::hosted::Hosted;
 use crate::state::app;
 use crate::tab::Tab;
+
+/// A tab of the window whose view a UI crate handed over, as that crate reaches it.
+pub(crate) struct HostedTab<'a> {
+    window: &'a Rc<Window>,
+    tab: Rc<Tab>,
+}
 
 impl Window {
     /// Adds `view` as a tab of workspace `workspace` after its tab in front and brings it forward; its id, or none
@@ -25,11 +32,11 @@ impl Window {
         title: &str,
         view: Retained<NSView>,
     ) -> Option<u64> {
-        let workspace = self.workspaces.borrow().get(WorkspaceId::new(workspace))?;
+        let workspace = self.workspaces.get(workspace)?;
         let hosted = Hosted::new(kind, key, title, view, workspace.base.clone());
         let tab = Rc::new(Tab::hosted(app().next_id(), hosted));
         let anchor = workspace.tabs.borrow().selected_id().map(TabId::get);
-        if let Some(anchor) = anchor.and_then(|id| self.frame_of(id)) {
+        if let Some(anchor) = anchor.and_then(|id| self.frames.of(id)) {
             self.sync_group_order(&anchor);
         }
         workspace.tabs.borrow_mut().insert_after_selected(tab.clone());
@@ -42,100 +49,14 @@ impl Window {
     }
 
     /// The hosted tab `tab` of workspace `workspace`.
-    pub(crate) fn hosted_tab(&self, workspace: u64, tab: u64) -> Option<Rc<Tab>> {
-        let tab = self
-            .workspaces
-            .borrow()
-            .get(WorkspaceId::new(workspace))?
-            .tabs
-            .borrow()
-            .get(TabId::new(tab))?;
-        tab.as_hosted().is_some().then_some(tab)
+    pub(crate) fn hosted(self: &Rc<Self>, workspace: u64, tab: u64) -> Option<HostedTab<'_>> {
+        let tab = self.workspaces.hosted(workspace, tab)?;
+        Some(HostedTab { window: self, tab })
     }
 
     /// The hosted tab of workspace `workspace` known by `key`.
     pub(crate) fn hosted_with_key(&self, workspace: u64, key: &str) -> Option<Rc<Tab>> {
-        let workspace = self.workspaces.borrow().get(WorkspaceId::new(workspace))?;
-        workspace.tabs().into_iter().find(|tab| {
-            tab.as_hosted()
-                .is_some_and(|hosted| hosted.key().as_deref() == Some(key))
-        })
-    }
-
-    /// Names the hosted tab `tab` of workspace `workspace` `title`.
-    pub(crate) fn set_hosted_title(&self, workspace: u64, tab: u64, title: &str) {
-        let tab = self.hosted_tab(workspace, tab);
-        if tab.and_then(|tab| tab.as_hosted().map(|hosted| hosted.set_title(title))) == Some(true) {
-            self.refresh();
-        }
-    }
-
-    /// Shows `status` on the hosted tab `tab` of workspace `workspace` and in the workspace's row.
-    /// Gives the symbol of hosted tab `tab` in the tab bar `tint`, or the colours of its four points.
-    pub(crate) fn set_hosted_colours(
-        &self,
-        workspace: u64,
-        tab: u64,
-        tint: Option<&objc2_app_kit::NSColor>,
-        four: Option<[objc2::rc::Retained<objc2_app_kit::NSColor>; 4]>,
-    ) {
-        let Some(tab) = self.hosted_tab(workspace, tab) else {
-            return;
-        };
-        let Some(hosted) = tab.as_hosted() else { return };
-        if let Some(tint) = tint {
-            hosted.set_tint(tint);
-        }
-        if let Some(four) = four {
-            hosted.set_four_colours(four);
-        }
-        if let Some(frame) = self.frame_of(tab.id) {
-            frame.invalidate_tab_title();
-        }
-        self.refresh();
-    }
-
-    pub(crate) fn set_hosted_status(&self, workspace: u64, tab: u64, status: AgentStatus) {
-        let Some(tab) = self.hosted_tab(workspace, tab) else {
-            return;
-        };
-        let in_front =
-            self.selected_tab_id() == Some(tab.id) && self.front_ns_window().is_some_and(|window| window.isKeyWindow());
-        let status = match status {
-            AgentStatus::Attention if in_front => AgentStatus::Idle,
-            other => other,
-        };
-        if tab.as_hosted().is_some_and(|hosted| hosted.set_status(status)) {
-            self.refresh();
-        }
-    }
-
-    /// Marks whether the file of the hosted tab `tab` of workspace `workspace` has unsaved changes, as its window's
-    /// close button and tab show it.
-    pub(crate) fn set_hosted_dirty(&self, workspace: u64, tab: u64, dirty: bool) {
-        let Some(tab) = self.hosted_tab(workspace, tab) else {
-            return;
-        };
-        if tab.as_hosted().is_some_and(|hosted| hosted.set_dirty(dirty))
-            && let Some(frame) = self.frame_of(tab.id)
-        {
-            frame.ns.setDocumentEdited(dirty);
-        }
-    }
-
-    /// Knows the hosted tab `tab` of workspace `workspace` by `key` from now on.
-    pub(crate) fn rekey_hosted(&self, workspace: u64, tab: u64, key: Option<String>) {
-        if let Some(hosted) = self.hosted_tab(workspace, tab).as_deref().and_then(Tab::as_hosted) {
-            hosted.set_key(key);
-            self.tabs_changed();
-        }
-    }
-
-    /// Closes the hosted tab `tab` of workspace `workspace` without asking, as what runs in it asked for that.
-    pub(crate) fn close_hosted(self: &Rc<Self>, workspace: u64, tab: u64) {
-        if let Some(tab) = self.hosted_tab(workspace, tab) {
-            self.remove_tab(&tab);
-        }
+        self.workspaces.hosted_with_key(workspace, key)
     }
 
     /// Shows `text` as the window's subtitle for a few seconds; VoiceOver reads it.
@@ -153,10 +74,68 @@ impl Window {
             }
         });
     }
+}
 
-    /// Shows the sidebar and the tab bar again soon, as what a hosted tab runs changed.
-    pub(crate) fn refresh_hosted(&self) {
-        self.refresh_soon();
+impl HostedTab<'_> {
+    fn hosted(&self) -> Option<&Hosted> {
+        self.tab.as_hosted()
+    }
+
+    /// Names it `title`.
+    pub(crate) fn set_title(&self, title: &str) {
+        if self.hosted().is_some_and(|hosted| hosted.set_title(title)) {
+            self.window.refresh();
+        }
+    }
+
+    /// Gives its symbol in the tab bar `tint`, or the colours of its four points.
+    pub(crate) fn set_colours(&self, tint: Option<&NSColor>, four: Option<[Retained<NSColor>; 4]>) {
+        let Some(hosted) = self.hosted() else { return };
+        if let Some(tint) = tint {
+            hosted.set_tint(tint);
+        }
+        if let Some(four) = four {
+            hosted.set_four_colours(four);
+        }
+        if let Some(frame) = self.window.frames.of(self.tab.id) {
+            frame.invalidate_tab_title();
+        }
+        self.window.refresh();
+    }
+
+    /// Shows `status` on it and in its workspace's row.
+    pub(crate) fn set_status(&self, status: AgentStatus) {
+        let window = self.window;
+        let in_front = window.selected_tab_id() == Some(self.tab.id)
+            && window
+                .front_ns_window()
+                .is_some_and(|ns_window| ns_window.isKeyWindow());
+        let status = reports::hosted_status(status, in_front);
+        if self.hosted().is_some_and(|hosted| hosted.set_status(status)) {
+            window.refresh();
+        }
+    }
+
+    /// Marks whether its file has unsaved changes, as its window's close button and tab show it.
+    pub(crate) fn set_dirty(&self, dirty: bool) {
+        if self.hosted().is_some_and(|hosted| hosted.set_dirty(dirty))
+            && let Some(frame) = self.window.frames.of(self.tab.id)
+        {
+            frame.ns.setDocumentEdited(dirty);
+        }
+    }
+
+    /// Knows it by `key` from now on.
+    pub(crate) fn rekey(&self, key: Option<String>) {
+        if let Some(hosted) = self.hosted() {
+            hosted.set_key(key);
+            self.window.tabs_changed();
+        }
+    }
+
+    /// Closes it without asking, as what runs in it asked for that.
+    pub(crate) fn close(&self) {
+        self.window.remove_tab(&self.tab, true);
     }
 }
 

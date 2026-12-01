@@ -165,6 +165,7 @@
 "Befehlspalette …" = "명령어 팔레트…";
 "Befehlszeile" = "명령어 행";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "개발 서버의 경우 앱을 종료할 때까지 인증서를 신뢰할 수 있습니다.";
+"Bei {} angemeldet." = "{}에 로그인했습니다.";
 "Beide" = "양쪽";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "둘 다 비어 있거나 하이픈으로 시작하거나 공백 또는 @를 포함할 수 없습니다.";
 "Benutzer (leer: wie ssh)" = "사용자(비우면 ssh 설정대로)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "개발 서버";
 "Diagramm" = "다이어그램";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "주소 ‘{}’을(를) 확인할 수 없습니다.";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "{}에 로그인하지 못했습니다.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "{}에 로그인하지 못했습니다: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "원격에 로그인하지 못했습니다.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "앱이 현재 사용 중입니다. 잠시 후 다시 시도하십시오.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "녹음이 최대 길이에 도달했습니다.";

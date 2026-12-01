@@ -1,16 +1,15 @@
-//! OpenAI Codex over its own app-server protocol (E147, "SDK first, ACP as fallback"): `codex app-server` on stdio,
-//! a session that fills the shared thread model like an ACP session does, and the management calls Codex offers
+//! OpenAI Codex over its own app-server protocol (Dango E147, "SDK first, ACP as fallback"): `codex app-server` on
+//! stdio, a session that fills the shared thread model like an ACP session does, and the management calls Codex offers
 //! beyond ACP (models, configuration, MCP servers, skills, account, usage limits, feedback).
 //!
 //! The protocol is the app-server's v2 as Codex 0.167 generates its schema; nothing of it leaves this crate but the
 //! thread model's types and the small result types of `manage`. An older Codex is refused with
-//! `SessionError::Unsupported`, so the app can use `codex-acp` through `term-acp` instead. `docs/codex.md` lays down
-//! the framing, the handshake and how each notification changes a thread.
+//! `SessionError::Unsupported`, so the app can use `codex-acp` through `term-acp` instead. Dango's `docs/codex.md` lays
+//! down the framing, the handshake and how each notification changes a thread.
 
 #![forbid(unsafe_code)]
 
 pub mod capabilities;
-mod diff;
 #[cfg(feature = "fuzzing")]
 #[doc(hidden)]
 pub mod fuzzing;
@@ -37,6 +36,7 @@ pub use manage::{
 pub use mapping::Mapper;
 pub use remote::RemoteControl;
 pub use session::{Choice, Event, Reply, Session, SessionError};
+pub use term_agent_core::AgentSession;
 pub use version::{TESTED, Version};
 
 /// The id of the app-server connection on its threads; the ACP adapter's preset is `codex-acp`.

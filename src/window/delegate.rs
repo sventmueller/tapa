@@ -33,7 +33,8 @@ define_class!(
     unsafe impl NSWindowDelegate for Delegate {
         #[unsafe(method(windowShouldClose:))]
         fn should_close(&self, _sender: &NSWindow) -> bool {
-            guarded(true, || self.may_close())
+            // A panic while asking keeps the window, which would otherwise close without asking about unsaved files.
+            guarded(false, || self.may_close())
         }
 
         #[unsafe(method(windowWillClose:))]
@@ -61,7 +62,7 @@ define_class!(
                     try_app().and_then(|app| app.window(self.ivars().window)),
                     self.ivars().tab,
                 ) {
-                    window.sync_group(tab);
+                    window.frames.sync_group(tab);
                 }
             });
         }
@@ -69,8 +70,10 @@ define_class!(
         #[unsafe(method(windowDidResignKey:))]
         fn did_resign_key(&self, _notification: &NSNotification) {
             guarded((), || {
-                if let Some(window) = try_app().and_then(|app| app.window(self.ivars().window)) {
-                    window.resigned_key();
+                if let Some(window) = try_app().and_then(|app| app.window(self.ivars().window))
+                    && let Some(quick) = window.quick.get()
+                {
+                    quick.resigned(window.id());
                 }
             });
         }

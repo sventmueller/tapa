@@ -210,7 +210,7 @@ fn row_screen(spec: &str) {
     let (Ok(from), Ok(to)) = (from.parse::<usize>(), to.parse::<usize>()) else {
         return println!("rowscreen {spec}: not <from>.<to>");
     };
-    let Some((sidebar, window)) = app().front().and_then(|front| front.front_sidebar()) else {
+    let Some((sidebar, window)) = app().front().and_then(|front| front.probe().front_sidebar()) else {
         return println!("rowscreen {spec}: no sidebar");
     };
     let (Some(start), Some(end), Some(height)) = (
@@ -265,7 +265,7 @@ fn row_drag(spec: &str) {
     let (Ok(from), Ok(to)) = (from.parse::<usize>(), to.parse::<usize>()) else {
         return println!("rowdrag {spec}: not <from>.<to>");
     };
-    let Some((sidebar, window)) = app().front().and_then(|front| front.front_sidebar()) else {
+    let Some((sidebar, window)) = app().front().and_then(|front| front.probe().front_sidebar()) else {
         return;
     };
     let (Some(start), Some(end)) = (sidebar.row_point(from, 0.5), sidebar.row_point(to, 0.05)) else {

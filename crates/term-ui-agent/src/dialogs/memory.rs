@@ -8,7 +8,7 @@ use objc2_app_kit::{NSView, NSWorkspace};
 use objc2_foundation::NSURL;
 use splat_i18n::t;
 
-use super::backend::Backend;
+use super::backend::Manage;
 use super::model::Memory;
 use super::{Open, answer, rows};
 use crate::common::util::ns;
@@ -16,7 +16,7 @@ use crate::tab::AgentTab;
 use crate::ui;
 use term_base::explain::Explained;
 
-pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Backend) {
+pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Manage) {
     if !super::needs_session(tab, open, backend) {
         return;
     }
@@ -68,7 +68,7 @@ fn open_or_make(tab: &AgentTab, path: &Path, exists: bool) {
     let path: PathBuf = path.to_path_buf();
     if exists {
         term_ui::workspace_host::Files::open_file(&controller, &path);
-        tab.close_dialog();
+        tab.overlays.close(tab);
         return;
     }
     let opened = path.clone();
@@ -89,5 +89,5 @@ fn open_or_make(tab: &AgentTab, path: &Path, exists: bool) {
             }
         },
     );
-    tab.close_dialog();
+    tab.overlays.close(tab);
 }

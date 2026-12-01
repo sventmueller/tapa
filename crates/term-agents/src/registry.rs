@@ -1,5 +1,5 @@
-//! The sessions that run, by the id the app keeps in its context (E97, E143); what asks before quitting, the
-//! activity view, the closing of a window and `working_in` read them besides the open AI tabs (C58).
+//! The sessions that run, by the id the app keeps in its context (E97, Dango E143); what asks before quitting, the
+//! activity view, the closing of a window and `working_in` read them besides the open AI tabs (Dango C58).
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -12,8 +12,8 @@ use crate::id::{SessionId, SubscriberId};
 use crate::launch::{Launch, LaunchError};
 use crate::rule::RequestRule;
 
-/// The app's hop onto the main thread (E142): asked from any thread, it has `Registry::flush` run for `session` on
-/// the main thread soon after, and once is enough until that flush ran.
+/// The app's hop onto the main thread (Dango E142): asked from any thread, it has `Registry::flush` run for `session`
+/// on the main thread soon after, and once is enough until that flush ran.
 pub trait Wake: Send + Sync {
     /// Asks for a flush of `session` on the main thread.
     fn wake(&self, session: SessionId);

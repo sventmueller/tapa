@@ -25,14 +25,17 @@ selftest = ["term-acp/testing", "term-codex/testing", "term-opencode/testing"]
 
 [dependencies]
 term-acp.workspace = true
+term-agent-core.workspace = true
 term-base.workspace = true
 term-claude.workspace = true
 term-codex.workspace = true
+term-net.workspace = true
 term-remote.workspace = true
 term-opencode.workspace = true
 term-process.workspace = true
 term-thread.workspace = true
 serde_json.workspace = true
+splat-i18n.workspace = true
 term-workspace-hack.workspace = true
 
 [dev-dependencies]

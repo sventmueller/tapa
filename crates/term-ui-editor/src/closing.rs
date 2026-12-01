@@ -160,7 +160,7 @@ fn unsaved_may_go(mtm: MainThreadMarker, again: &Again) -> Answer {
 }
 
 /// The names of the documents in `controller`'s window whose text closing would lose: unsaved changes, and files gone
-/// from disk (E43).
+/// from disk (Dango E43).
 pub(crate) fn unsaved_in(controller: &Workspace) -> Vec<String> {
     editors_in(controller)
         .into_iter()

@@ -565,7 +565,7 @@ fn type_in(document: &mut Document, keystrokes: usize) -> (Duration, Duration) {
 }
 
 #[test]
-#[ignore = "a timing budget (E25), run by make perf on an idle Mac"]
+#[ignore = "a timing budget (Dango E25), run by make perf on an idle Mac"]
 fn budget_typing_in_ten_thousand_lines_of_rust_stays_far_below_a_frame() {
     let mut document = Document::untitled(&rust_lines(10_000));
     document.set_language(Language::named("rust"));
@@ -583,7 +583,7 @@ fn budget_typing_in_ten_thousand_lines_of_rust_stays_far_below_a_frame() {
 }
 
 #[test]
-#[ignore = "a timing budget (E25), run by make perf on an idle Mac"]
+#[ignore = "a timing budget (Dango E25), run by make perf on an idle Mac"]
 fn budget_typing_in_ten_thousand_lines_of_markdown_stays_below_a_frame() {
     let mut document = Document::untitled(&markdown_lines(10_000));
     document.set_language(Some(Language::MARKDOWN));
@@ -624,7 +624,7 @@ fn opening_a_large_file_lexes_only_what_is_shown() {
 }
 
 #[test]
-#[ignore = "a timing budget (E25), run by make perf on an idle Mac"]
+#[ignore = "a timing budget (Dango E25), run by make perf on an idle Mac"]
 fn budget_the_first_screen_of_a_large_file_is_lexed_at_once() {
     let text = rust_lines(40_000);
     let mut times: Vec<_> = (0..5)

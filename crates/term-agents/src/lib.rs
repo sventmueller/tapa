@@ -1,6 +1,11 @@
 //! One driver over every agent session: it starts a session of any of the four paths, sends prompts, answers
 //! requests by a rule it is handed, fans the session's events out to any number of views and ends every turn with a
-//! typed result. It knows no AppKit; the app hands it the hop to the main thread.
+//! typed result. It knows no AppKit; the app hands it the hop to the main thread. Each path's session implements
+//! `term_agent_core::AgentSession`, which the driver calls without asking which path it drives; a view reaches what
+//! only some paths offer through neutral types of this crate, never through the session crates: a session's
+//! [`Handle`], the overlays' [`manage`]ment, the [`agents`] a tab can run and [`prepare`] to start them, [`install`]
+//! for those the app installs, the past sessions of a folder ([`history`]) and the app's [`words`] for what the agents
+//! name only in English.
 //!
 //! # Starting
 //!
@@ -30,10 +35,10 @@
 //! [`Driver::answer_permission`], [`Driver::answer_questions`] and [`Driver::answer_plan`]. [`Driver::steer`] hands
 //! a message to the turn that runs at once, [`Driver::answer_permission_as`] takes Claude's answer with an edited
 //! input and suggestions to keep as rules, never one for destructive git, [`Driver::stop_turn`] also stops a turn
-//! the agent began by itself, and [`Driver::claude`] reaches what only Claude Code offers, such as its overlays,
-//! Remote Control and its usage. [`Driver::codex`], [`Driver::opencode`] and [`Driver::acp`] do the same for the
-//! other paths; [`Driver::answer_option`] answers with any option a request offers, such as allowing for the whole
-//! session. A gap in OpenCode's stream holds neither prompts nor the end of a turn: the session goes on and is
+//! the agent began by itself, and [`Driver::handle`] hands out the session's [`Handle`] for what only some paths offer,
+//! such as Claude Code's Remote Control and its usage. [`Driver::settings`], [`Driver::set_mode`] and
+//! [`Driver::set_option`] reach the modes and settings of the other paths as an ACP agent's;
+//! [`Driver::answer_option`] answers with any option a request offers, such as allowing for the whole session. A gap in OpenCode's stream holds neither prompts nor the end of a turn: the session goes on and is
 //! reconciled once the stream is back.
 //!
 //! # Events
@@ -46,14 +51,15 @@
 //! the next flush stops it and the registry lets it go.
 //!
 //! [`Signal::Delivered`] says that a prompt went out, with the agent's id of the message, which rewinding names.
-//! No checkpoints are taken: [`Checkpoint`] has no value. [`Signal::ClaudeFailed`], [`Signal::CodexFailed`],
-//! [`Signal::OpenCodeFailed`] and [`Signal::AcpFailed`] follow each `Failed` of their path with the typed error;
-//! [`Signal::RemoteControl`] tells that the agent's Remote Control status changed.
+//! [`Signal::Failed`] carries a path's failure in its words and
+//! as a [`FailureKind`], such as a missing sign-in; [`Signal::RemoteControl`] tells that the agent's Remote Control
+//! status changed, and [`Signal::SignIn`] how a sign-in the app started ended, to the agent's account or to an MCP
+//! server.
 //!
 //! Every turn ends with [`Signal::TurnEnded`]: its [`TurnId`], an [`Outcome`] (succeeded, failed with the path's
 //! words, cancelled, connection lost) and how much work still runs. Every path ends a turn in `Idle`, failed ones
-//! too; the outcome comes from the last interruption or error in the turn that no output of the agent follows, and
-//! from the process's end.
+//! too; the outcome comes from the last typed notice of an interruption, a stop of the agent's server or an error in
+//! the turn that no output of the agent follows, and from the process's end.
 //!
 //! When OpenCode's event stream breaks off, [`Signal::StreamGap`] follows; once it is back, the driver reads
 //! messages, waiting requests and usage from the server again ([`Signal::Resynced`]), or, when that fails, reports
@@ -66,28 +72,40 @@
 
 #![forbid(unsafe_code)]
 
+pub mod agents;
 mod backend;
-mod checkpoint;
 mod driver;
 mod feed;
+mod handle;
+pub mod history;
 mod id;
 mod inbox;
+pub mod install;
 pub mod launch;
+pub mod manage;
+pub mod prepare;
 mod registry;
 pub mod rule;
 #[cfg(any(test, feature = "selftest"))]
 pub mod script;
+#[cfg(feature = "selftest")]
+pub mod stand_in;
 mod start;
 pub mod turn;
+pub mod words;
 
-pub use backend::PlanReply;
-pub use checkpoint::{Checkpoint, CommitId};
 pub use driver::{AnswerError, Driver, Prompt, SendError, StreamState};
 pub use feed::{Batch, Signal};
+pub use handle::{Handle, ModelChoice, Offer, Pairing, RemoteControl, UsageWindow, no_session_to_sign_in};
 pub use id::{SessionId, SubscriberId, TurnId};
 pub use launch::{AgentPath, Launch, LaunchError, PathKind, UserChoices};
 pub use registry::{Registry, Wake};
 pub use rule::{Request, RequestKind, RequestRule, UserRule, Verdict};
 #[cfg(any(test, feature = "selftest"))]
 pub use script::{End, Script, ScriptTurn, Step};
+pub use term_agent_core::{AgentSession, Choice, FailureKind, PermissionAnswer, PlanAnswer};
 pub use turn::{Outcome, TurnEnd};
+
+/// The login shell's environment as the app knows it, waiting up to the given time for it; empty while it is not
+/// known.
+pub type Environment = fn(std::time::Duration) -> Vec<(String, String)>;

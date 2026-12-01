@@ -78,7 +78,7 @@ pub(super) fn card(ctx: &Ctx<'_>, id: EntryId, call: &ToolCall) -> Retained<NSVi
             mtm,
             t("Stopp"),
             ctx.target,
-            sel!(ideAgentStopTask:),
+            sel!(termAgentStopTask:),
             pack(id, 0),
         )));
     }
@@ -111,7 +111,7 @@ pub(super) fn card(ctx: &Ctx<'_>, id: EntryId, call: &ToolCall) -> Retained<NSVi
             mtm,
             &title,
             ctx.target,
-            sel!(ideAgentToggle:),
+            sel!(termAgentToggle:),
             pack(id, Part::Subagent as u8),
         );
         let spacer = ui::spacer(mtm);

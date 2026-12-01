@@ -1,6 +1,6 @@
-//! One session's driver (E165). It lives on the main thread, as an AI tab does; its session reports on threads of its
-//! own into the driver's inbox, and the app's hop to the main thread has it take the inbox in (`flush`). It holds the
-//! prompts that wait, answers requests by its rule, ends every turn with a typed result and fans everything out to
+//! One session's driver (Dango E165). It lives on the main thread, as an AI tab does; its session reports on threads of
+//! its own into the driver's inbox, and the app's hop to the main thread has it take the inbox in (`flush`). It holds
+//! the prompts that wait, answers requests by its rule, ends every turn with a typed result and fans everything out to
 //! its subscribers.
 
 mod claude;
@@ -17,7 +17,9 @@ use serde_json::Value;
 use term_process::Supervisor;
 use term_thread::{EntryId, Status, Thread, UserMessage};
 
-use crate::backend::{Backend, SendFailure};
+use term_agent_core::SendFailure;
+
+use crate::backend::{Backend, GRACE};
 use crate::feed::{Batch, Feeds, Signal};
 use crate::id::{SessionId, SubscriberId, TurnId};
 use crate::inbox::{Inbound, Inbox};
@@ -33,7 +35,7 @@ pub use requests::AnswerError;
 pub struct Prompt {
     /// The message.
     pub message: UserMessage,
-    /// A JSON schema the final answer follows (C63); only Codex takes one.
+    /// A JSON schema the final answer follows (Dango C63); only Codex takes one.
     pub schema: Option<Value>,
 }
 
@@ -73,7 +75,7 @@ impl std::fmt::Display for SendError {
 
 impl std::error::Error for SendError {}
 
-/// Where the path's event stream stands (C62).
+/// Where the path's event stream stands (Dango C62).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum StreamState {
     /// Every event arrives.
@@ -106,7 +108,6 @@ struct Open {
     cancel: bool,
     /// Whether `Signal::TurnStarted` went out for it.
     announced: bool,
-    checkpoint: Option<crate::checkpoint::Checkpoint>,
     /// How often the path refused its prompt as still busy with the turn before.
     busy: u32,
 }
@@ -120,7 +121,6 @@ impl Open {
             running_seen: false,
             cancel: false,
             announced: false,
-            checkpoint: None,
             busy: 0,
         }
     }
@@ -266,7 +266,7 @@ impl Driver {
     }
 
     /// Whether anything of the session works: a turn, a prompt that waits, a subagent or background item; what the
-    /// question before quitting and the activity view count (C58).
+    /// question before quitting and the activity view count (Dango C58).
     pub fn is_working(&self) -> bool {
         !self.is_ended() && (self.open.is_some() || !self.queue.is_empty() || self.running_work() > 0)
     }
@@ -345,7 +345,7 @@ impl Driver {
         self.backend.stop_task(task)
     }
 
-    /// Switches the session's model while it runs (E184); the path's words where it cannot.
+    /// Switches the session's model while it runs (Dango E184); the path's words where it cannot.
     pub fn set_model(&mut self, model: &str) -> Result<(), String> {
         if self.is_ended() {
             return Err(SendError::Ended.to_string());
@@ -353,9 +353,12 @@ impl Driver {
         self.backend.set_model(model)
     }
 
-    /// What Claude Code offers, such as the models a view lets the user switch to; `None` on the other paths.
-    pub fn claude_capabilities(&self) -> Option<term_claude::Capabilities> {
-        self.backend.claude_capabilities()
+    /// What the agent's own CLI offers, such as the models a view lets the user switch to; `None` on the paths whose
+    /// sessions offer their settings as an ACP agent's.
+    pub fn offer(&self) -> Option<crate::Offer> {
+        self.backend
+            .get::<term_claude::Session>()
+            .map(|session| crate::Offer::of_claude(session.capabilities()))
     }
 
     /// Ends the session and its process; the turn that runs and the prompts that wait end as cancelled.
@@ -364,7 +367,7 @@ impl Driver {
             return;
         }
         self.stopping = true;
-        self.backend.stop();
+        self.backend.stop(GRACE);
         let mut signals = Vec::new();
         if self.open.is_some() {
             self.end_turn(Outcome::Cancelled, &mut signals);
@@ -373,7 +376,8 @@ impl Driver {
         self.later(signals);
     }
 
-    /// Reads messages, waiting requests and usage from the agent again, as after a gap whose reading failed (C62).
+    /// Reads messages, waiting requests and usage from the agent again, as after a gap whose reading failed (Dango
+    /// C62).
     pub fn resync(&mut self) {
         self.begin_resync();
     }
@@ -435,7 +439,7 @@ impl Driver {
     fn take_in(&mut self, inbound: Inbound, signals: &mut Vec<Signal>) {
         match inbound {
             Inbound::Capabilities => signals.push(Signal::Capabilities),
-            Inbound::Failed(message) => signals.push(Signal::Failed(message)),
+            Inbound::Failed { message, kind } => signals.push(Signal::Failed { message, kind }),
             Inbound::Ended { stderr } => {
                 self.ended = true;
                 signals.push(Signal::Ended { stderr });
@@ -457,12 +461,8 @@ impl Driver {
                 self.stream = StreamState::Paused(message.clone());
                 signals.push(Signal::NeedsPause(message));
             }
-            Inbound::ClaudeFailed(error) => signals.push(Signal::ClaudeFailed(error)),
             Inbound::RemoteControl => signals.push(Signal::RemoteControl),
-            Inbound::CodexFailed(error) => signals.push(Signal::CodexFailed(error)),
-            Inbound::OpenCodeFailed(error) => signals.push(Signal::OpenCodeFailed(error)),
-            Inbound::AcpFailed(error) => signals.push(Signal::AcpFailed(error)),
-            Inbound::Other => {}
+            Inbound::SignIn { server, outcome } => signals.push(Signal::SignIn { server, outcome }),
         }
     }
 
@@ -471,7 +471,10 @@ impl Driver {
             return;
         }
         let inbox = self.inbox.clone();
-        self.stream = if self.backend.resync(move |result| inbox.push(Inbound::Resynced(result))) {
+        self.stream = if self
+            .backend
+            .resync(Box::new(move |result| inbox.push(Inbound::Resynced(result))))
+        {
             StreamState::Resyncing
         } else {
             StreamState::Live
@@ -509,7 +512,6 @@ impl Driver {
         let end = TurnEnd {
             turn: open.turn,
             outcome,
-            checkpoint: open.checkpoint,
             running_work: turn::running_work(&self.thread),
         };
         self.last_end = Some(end.clone());
@@ -517,7 +519,7 @@ impl Driver {
     }
 
     /// Starts the next prompt that waits, when no turn runs and the session takes prompts. A gap in the stream holds
-    /// nothing: the session goes on and is reconciled once the stream is back (C62).
+    /// nothing: the session goes on and is reconciled once the stream is back (Dango C62).
     fn advance(&mut self, signals: &mut Vec<Signal>) {
         if self.open.is_some() || self.queue.is_empty() || !self.is_ready() {
             return;
@@ -526,16 +528,11 @@ impl Driver {
             return;
         };
         self.open = Some(Open::new(turn, Phase::Running));
-        self.deliver(prompt, None, signals);
+        self.deliver(prompt, signals);
     }
 
     /// Sends the prompt of the open turn; a session still starting the turn before gets it with the next flush.
-    fn deliver(
-        &mut self,
-        prompt: Prompt,
-        checkpoint: Option<crate::checkpoint::Checkpoint>,
-        signals: &mut Vec<Signal>,
-    ) {
+    fn deliver(&mut self, prompt: Prompt, signals: &mut Vec<Signal>) {
         if self.open.is_none() {
             return;
         }
@@ -543,7 +540,6 @@ impl Driver {
         let sent = self.backend.send(prompt.message.clone(), prompt.schema.clone());
         let working = self.backend.snapshot().status() != Status::Idle;
         let Some(open) = self.open.as_mut() else { return };
-        open.checkpoint = checkpoint;
         let sent = match sent {
             Err(SendFailure::Busy) => {
                 open.phase = Phase::Retrying(prompt);
@@ -564,7 +560,6 @@ impl Driver {
         signals.push(Signal::Delivered {
             turn: open.turn,
             sent: sent.clone(),
-            checkpoint: open.checkpoint.clone(),
         });
         if let Err(message) = sent {
             self.end_turn(Outcome::Failed(message), signals);
@@ -598,8 +593,7 @@ impl Driver {
         let Phase::Retrying(prompt) = std::mem::replace(&mut open.phase, Phase::Running) else {
             return;
         };
-        let checkpoint = open.checkpoint.take();
-        self.deliver(prompt, checkpoint, signals);
+        self.deliver(prompt, signals);
     }
 }
 
@@ -608,7 +602,6 @@ fn cancelled(turn: TurnId, thread: &Thread) -> Signal {
     Signal::TurnEnded(TurnEnd {
         turn,
         outcome: Outcome::Cancelled,
-        checkpoint: None,
         running_work: turn::running_work(thread),
     })
 }

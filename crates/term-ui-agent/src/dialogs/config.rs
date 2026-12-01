@@ -6,14 +6,14 @@ use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use splat_i18n::t;
 
-use super::backend::Backend;
+use super::backend::Manage;
 use super::model::Settings;
 use super::{Open, answer, rows};
 use crate::tab::AgentTab;
 use crate::ui;
 use term_base::explain::Explained;
 
-pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Backend) {
+pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Manage) {
     if !super::needs_session(tab, open, backend) {
         return;
     }
@@ -45,7 +45,7 @@ fn show(tab: &AgentTab, open: &Open, settings: &Settings) {
         }
         let styles = styles.clone();
         let apply = rows::button(mtm, open, t("Übernehmen"), move |tab| {
-            let Some(open) = tab.dialog.borrow().clone() else {
+            let Some(open) = tab.overlays.current() else {
                 return;
             };
             let Some(style) = open.chosen("style").and_then(|i| styles.get(i).cloned()) else {
@@ -73,7 +73,7 @@ fn show(tab: &AgentTab, open: &Open, settings: &Settings) {
             if let Some(controller) = tab.controller() {
                 term_ui::workspace_host::Files::open_file(&controller, &opened);
             }
-            tab.close_dialog();
+            tab.overlays.close(tab);
         });
         rows::block(&button, (!path.exists()).then(|| t("Die Datei gibt es noch nicht.")));
         views.push(rows::labelled(

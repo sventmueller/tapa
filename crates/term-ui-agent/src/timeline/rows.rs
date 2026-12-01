@@ -166,7 +166,7 @@ impl Timeline {
     /// screens costs more than a frame to build, so it waits for the scroll as before. While the timeline follows its
     /// end, what streams in is built as it shows, so nothing is built ahead.
     fn prefetch(&self) {
-        if self.pending.get() || self.follows() {
+        if self.backlog.is_waiting() || self.follows() {
             return;
         }
         let range = self.table.rowsInRect(self.table.visibleRect());

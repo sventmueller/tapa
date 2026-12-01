@@ -3,15 +3,16 @@
 
 use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex};
 
-use term_base::explain::Explain;
+use term_agent_core::{Event, Failure, FailureKind};
+use term_base::LockIgnoringPoison;
 use term_thread::Change;
 
 use crate::id::SessionId;
 use crate::registry::Wake;
 
-/// Above this many distinct invalidations a view redraws from the snapshot instead (C71).
+/// Above this many distinct invalidations a view redraws from the snapshot instead (Dango C71).
 pub(crate) const MAX_CHANGES: usize = 4096;
 
 /// Invalidations, each once; past `MAX_CHANGES` or after a `Cleared`, only `Cleared`.
@@ -64,8 +65,13 @@ impl Coalesced {
 pub(crate) enum Inbound {
     /// The path learned what the agent offers anew.
     Capabilities,
-    /// The path reports a failure, in its own words.
-    Failed(String),
+    /// The path reports a failure.
+    Failed {
+        /// Its words for the user.
+        message: String,
+        /// What it means.
+        kind: FailureKind,
+    },
     /// The process ended.
     Ended {
         /// The end of its error output.
@@ -77,18 +83,15 @@ pub(crate) enum Inbound {
     Resumed,
     /// Reconciling with the server after a gap ended.
     Resynced(Result<(), String>),
-    /// Claude Code reported a failure, typed; `Failed` with its words came just before.
-    ClaudeFailed(term_claude::SessionError),
-    /// Remote Control changed: Claude's connection.
+    /// Remote Control changed.
     RemoteControl,
-    /// Codex reported a failure, typed; `Failed` with its words came just before.
-    CodexFailed(term_codex::SessionError),
-    /// OpenCode reported a failure, typed; `Failed` with its words came just before.
-    OpenCodeFailed(term_opencode::SessionError),
-    /// An ACP agent reported a failure, typed; `Failed` with its words came just before.
-    AcpFailed(term_acp::SessionError),
-    /// Anything the driver does not act on, such as an MCP server's state; it only wakes the driver.
-    Other,
+    /// A sign-in ended: to the agent's account, or to the MCP server `server`.
+    SignIn {
+        /// The MCP server; `None` for the agent's account.
+        server: Option<String>,
+        /// Whether it succeeded, or why not where the agent says.
+        outcome: Result<(), Option<String>>,
+    },
 }
 
 #[derive(Debug, Default)]
@@ -116,7 +119,7 @@ impl Inbox {
     }
 
     fn with(&self, f: impl FnOnce(&mut Pending)) {
-        f(&mut self.pending.lock().unwrap_or_else(PoisonError::into_inner));
+        f(&mut self.pending.lock_ignoring_poison());
         self.poke();
     }
 
@@ -138,73 +141,33 @@ impl Inbox {
     /// Everything that came, emptied; what comes from now on asks for another hop.
     pub(crate) fn take(&self) -> Pending {
         self.scheduled.store(false, Ordering::SeqCst);
-        std::mem::take(&mut *self.pending.lock().unwrap_or_else(PoisonError::into_inner))
+        std::mem::take(&mut *self.pending.lock_ignoring_poison())
     }
 
-    pub(crate) fn claude(self: &Arc<Self>) -> impl Fn(term_claude::Event) + Send + Sync + 'static {
+    /// What a session on any path tells its events to.
+    pub(crate) fn sink<E: Failure>(self: &Arc<Self>) -> impl Fn(Event<E>) + Send + Sync + 'static {
         let inbox = self.clone();
         move |event| match event {
-            term_claude::Event::Changed(changes) => inbox.changed(changes),
-            term_claude::Event::Capabilities => inbox.push(Inbound::Capabilities),
-            term_claude::Event::Failed(error) => {
-                inbox.push(Inbound::Failed(error.explain()));
-                inbox.push(Inbound::ClaudeFailed(error));
-            }
-            term_claude::Event::Ended { stderr } => inbox.push(Inbound::Ended { stderr }),
-            term_claude::Event::RemoteControl => inbox.push(Inbound::RemoteControl),
-        }
-    }
-
-    pub(crate) fn codex(self: &Arc<Self>) -> impl Fn(term_codex::Event) + Send + Sync + 'static {
-        let inbox = self.clone();
-        move |event| match event {
-            term_codex::Event::Changed(changes) => inbox.changed(changes),
-            term_codex::Event::Capabilities => inbox.push(Inbound::Capabilities),
-            term_codex::Event::Failed(error) => {
-                inbox.push(Inbound::Failed(error.to_string()));
-                inbox.push(Inbound::CodexFailed(error));
-            }
-            term_codex::Event::Ended { stderr } => inbox.push(Inbound::Ended { stderr }),
-            term_codex::Event::RemoteControl => inbox.push(Inbound::RemoteControl),
-            _ => inbox.push(Inbound::Other),
-        }
-    }
-
-    pub(crate) fn opencode(self: &Arc<Self>) -> impl Fn(term_opencode::Event) + Send + Sync + 'static {
-        let inbox = self.clone();
-        move |event| match event {
-            term_opencode::Event::Changed(changes) => inbox.changed(changes),
-            term_opencode::Event::Capabilities => inbox.push(Inbound::Capabilities),
-            term_opencode::Event::Failed(error) => {
-                inbox.push(Inbound::Failed(error.to_string()));
-                inbox.push(Inbound::OpenCodeFailed(error));
-            }
-            term_opencode::Event::Ended { stderr } => inbox.push(Inbound::Ended { stderr }),
-            term_opencode::Event::StreamGap => inbox.push(Inbound::Gap),
-            term_opencode::Event::StreamResumed => inbox.push(Inbound::Resumed),
-            term_opencode::Event::McpChanged(_) => inbox.push(Inbound::Other),
-        }
-    }
-
-    pub(crate) fn acp(self: &Arc<Self>) -> impl Fn(term_acp::Event) + Send + Sync + 'static {
-        let inbox = self.clone();
-        move |event| match event {
-            term_acp::Event::Changed(changes) => inbox.changed(changes),
-            term_acp::Event::Capabilities => inbox.push(Inbound::Capabilities),
-            term_acp::Event::Failed(error) => {
-                inbox.push(Inbound::Failed(error.explain()));
-                inbox.push(Inbound::AcpFailed(error));
-            }
-            term_acp::Event::Ended { stderr } => inbox.push(Inbound::Ended { stderr }),
-        }
-    }
-
-    #[cfg(any(test, feature = "selftest"))]
-    pub(crate) fn script(self: &Arc<Self>) -> impl Fn(crate::script::Event) + Send + Sync + 'static {
-        let inbox = self.clone();
-        move |event| match event {
-            crate::script::Event::Changed(changes) => inbox.changed(changes),
-            crate::script::Event::Ended { stderr } => inbox.push(Inbound::Ended { stderr }),
+            Event::Changed(changes) => inbox.changed(changes),
+            Event::Capabilities => inbox.push(Inbound::Capabilities),
+            Event::Failed(error) => inbox.push(Inbound::Failed {
+                message: error.explain(),
+                kind: error.kind(),
+            }),
+            Event::Ended { stderr } => inbox.push(Inbound::Ended { stderr }),
+            Event::RemoteControl => inbox.push(Inbound::RemoteControl),
+            Event::StreamGap => inbox.push(Inbound::Gap),
+            Event::StreamResumed => inbox.push(Inbound::Resumed),
+            // What a server's new state is, the overlay that lists the servers reads itself.
+            Event::McpChanged(_) => {}
+            Event::Login { success, error, .. } => inbox.push(Inbound::SignIn {
+                server: None,
+                outcome: if success { Ok(()) } else { Err(error) },
+            }),
+            Event::McpLogin { server, success, error } => inbox.push(Inbound::SignIn {
+                server: Some(server),
+                outcome: if success { Ok(()) } else { Err(error) },
+            }),
         }
     }
 }
@@ -245,7 +208,7 @@ mod tests {
             pending.inbound.as_slice(),
             [Inbound::Capabilities, Inbound::Gap]
         ));
-        inbox.push(Inbound::Other);
+        inbox.push(Inbound::RemoteControl);
         assert_eq!(woken.lock().unwrap().len(), 2);
     }
 }

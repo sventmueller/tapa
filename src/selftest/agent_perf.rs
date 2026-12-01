@@ -24,7 +24,7 @@ pub(super) fn run(entries: usize, done: impl FnOnce() + 'static) {
                 workspace.base.clone(),
                 &format!("Replay {}", index + 1),
             );
-            tab.feed(&history);
+            tab.probe().feed(&history);
             begin(&tab);
             tab
         })
@@ -49,7 +49,7 @@ fn sample(tabs: Vec<Rc<AgentTab>>, before: Vec<usize>, mut times: Vec<f64>, done
     }));
     let start = Instant::now();
     for tab in &tabs {
-        tab.feed(&delta);
+        tab.probe().feed(&delta);
     }
     visible.timeline().settle();
     times.push(start.elapsed().as_secs_f64() * 1000.0);
@@ -108,10 +108,10 @@ fn frame(event: Value) -> String {
 }
 
 fn begin(tab: &AgentTab) {
-    tab.feed(&frame(
+    tab.probe().feed(&frame(
         json!({"type":"message_start", "message":{"id":"live", "role":"assistant", "usage":{}}}),
     ));
-    tab.feed(&frame(json!({
+    tab.probe().feed(&frame(json!({
         "type":"content_block_start", "index":0, "content_block":{"type":"text", "text":"Start\n\n"}
     })));
 }

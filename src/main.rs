@@ -5,6 +5,7 @@ mod about;
 mod agent;
 mod app;
 mod browser;
+mod diag;
 mod dictation;
 mod editor_tab;
 mod feedback;
@@ -20,6 +21,7 @@ mod panels;
 mod panics;
 mod preview_tab;
 mod program_status;
+mod programs;
 mod quick;
 mod quit;
 mod recent;
@@ -66,7 +68,7 @@ fn main() {
         version: env!("CARGO_PKG_VERSION").into(),
         bundle_id,
     });
-    term_base::diag::install(Box::new(|what, detail| eprintln!("{what}: {detail}")));
+    term_base::diag::install(Box::new(diag::report));
     panics::install();
     term_render::gpu::warm_up();
     migrate::run();

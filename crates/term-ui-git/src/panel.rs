@@ -1,8 +1,8 @@
 //! The Git panel of one workspace as AppKit sees it: the data source and delegate of its list, and the actions of its
-//! buttons and menus, which go on to the panel's operations.
+//! buttons and menus, which go on to the panel's parts: its list, the commit message, the reading of git, the
+//! history, the stash and the remote.
 
-use std::cell::{Cell, OnceCell, RefCell};
-use std::collections::HashMap;
+use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
@@ -13,12 +13,18 @@ use objc2_app_kit::{
     NSControlTextEditingDelegate, NSMenu, NSMenuDelegate, NSOutlineView, NSOutlineViewDataSource,
     NSOutlineViewDelegate, NSTableColumn, NSTableRowView, NSTextDelegate, NSTextView, NSTextViewDelegate, NSView,
 };
-use objc2_foundation::{NSDateFormatter, NSNotification, NSObjectProtocol, NSUndoManager};
+use objc2_foundation::{NSNotification, NSObjectProtocol, NSUndoManager};
 use term_git::Repository;
 
-use super::model::{Read, RowKey, State, Task};
+use super::composer::Composer;
+use super::history::History;
+use super::list::List;
+use super::model::{RowKey, State, Task};
+use super::refresh::Watch;
+use super::remote::Remote;
+use super::stashes::Stashes;
 use super::ui::Ui;
-use term_ui::kit::panel::{KeptCells, RowItem, RowItems};
+use term_ui::kit::panel::{RowItem, RowItems};
 use term_ui::kit::registry::WorkspacePart;
 use term_ui::kit::{guarded, ns};
 use term_ui::workspace_host::{AsWorkspace, Trust, Workspace};
@@ -31,25 +37,12 @@ pub(crate) struct PanelIvars {
     /// The views, from the first time the panel shows until it stayed out of view for `UNUSED`.
     ui: RefCell<Option<Rc<Ui>>>,
     state: RefCell<State>,
-    /// The objects that stand for rows in the outline view, which keeps no reference of its own; the same object
-    /// for a key for as long as the row exists, so the view keeps it open and selected.
-    items: RowItems<RowKey>,
-    /// The cells built for rows, kept while the rows show the same.
-    cells: KeptCells<RowKey>,
-    /// Writes the times of commits in their tooltips.
-    dates: OnceCell<Retained<NSDateFormatter>>,
-    /// The keys below each row the outline asked for, kept until the state changes.
-    children: RefCell<HashMap<Option<RowKey>, Rc<[RowKey]>>>,
-    /// The state changed while the page was out of view, so the list reloads when it comes into view.
-    stale: Cell<bool>,
-    /// The commit message's own undo, apart from the window's, so its steps stay with the message.
-    undo: Retained<NSUndoManager>,
-    /// The commit message and whether it amends, kept while the views are let go.
-    message: RefCell<(String, bool)>,
-    /// Git changed something while nothing of the panel showed, so it reads git again once something does.
-    unread: Cell<bool>,
-    /// Whether the ages of the commits are said again every minute, which only a panel on view does.
-    ages: Cell<bool>,
+    list: List,
+    composer: Composer,
+    watch: Watch,
+    history: History,
+    stashes: Stashes,
+    remote: Remote,
 }
 
 /// How long the views stay built while the panel is out of view.
@@ -141,7 +134,7 @@ define_class!(
             _column: Option<&NSTableColumn>,
             item: &AnyObject,
         ) -> Option<Retained<NSView>> {
-            guarded(None, || self.kept_row_view(&key_of(item)?))
+            guarded(None, || self.list().cell(self, &key_of(item)?))
         }
 
         #[unsafe(method_id(outlineView:rowViewForItem:))]
@@ -159,33 +152,37 @@ define_class!(
 
         #[unsafe(method(outlineViewItemDidCollapse:))]
         fn did_collapse(&self, notification: &NSNotification) {
-            guarded((), || self.note_expansion(notification, false));
+            guarded((), || self.list().note_expansion(self, notification, false));
         }
 
         #[unsafe(method(outlineViewItemDidExpand:))]
         fn did_expand(&self, notification: &NSNotification) {
-            guarded((), || self.note_expansion(notification, true));
+            guarded((), || self.list().note_expansion(self, notification, true));
         }
     }
 
     unsafe impl NSMenuDelegate for GitPanel {
         #[unsafe(method(menuNeedsUpdate:))]
         fn menu_needs_update(&self, menu: &NSMenu) {
-            guarded((), || self.fill_menu(menu));
+            guarded((), || self.list().fill_menu(self, menu));
         }
     }
 
     unsafe impl NSTextDelegate for GitPanel {
         #[unsafe(method(textDidChange:))]
         fn text_did_change(&self, _notification: &NSNotification) {
-            guarded((), || self.update_placeholder());
+            guarded((), || {
+                if let Some(ui) = self.ui() {
+                    ui.show_placeholder();
+                }
+            });
         }
     }
 
     unsafe impl NSTextViewDelegate for GitPanel {
         #[unsafe(method_id(undoManagerForTextView:))]
         fn undo_manager_for(&self, _view: &NSTextView) -> Option<Retained<NSUndoManager>> {
-            Some(self.ivars().undo.clone())
+            Some(self.composer().undo())
         }
     }
 
@@ -219,7 +216,7 @@ define_class!(
         fn continue_action(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 if self.read().stash_apply.is_some() {
-                    self.finish_stash_conflict();
+                    self.stashes().finish_conflict(self);
                 } else {
                     self.continue_operation();
                 }
@@ -230,7 +227,7 @@ define_class!(
         fn abort_action(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 if self.read().stash_apply.is_some() {
-                    self.abort_stash_conflict();
+                    self.stashes().abort_conflict(self);
                 } else {
                     self.abort_operation();
                 }
@@ -248,58 +245,76 @@ define_class!(
 
         #[unsafe(method(termGitCopyHash:))]
         fn copy_hash_action(&self, sender: Option<&AnyObject>) {
-            guarded((), || self.run_history_action(objc2::sel!(termGitCopyHash:), &self.keys_for(sender)));
+            guarded((), || {
+                let keys = self.keys_for(sender);
+                self.history().run_action(self, objc2::sel!(termGitCopyHash:), &keys);
+            });
         }
 
         #[unsafe(method(termGitCopyMessage:))]
         fn copy_message_action(&self, sender: Option<&AnyObject>) {
-            guarded((), || self.run_history_action(objc2::sel!(termGitCopyMessage:), &self.keys_for(sender)));
+            guarded((), || {
+                let keys = self.keys_for(sender);
+                self.history().run_action(self, objc2::sel!(termGitCopyMessage:), &keys);
+            });
         }
 
         #[unsafe(method(termGitBranchHere:))]
         fn branch_here_action(&self, sender: Option<&AnyObject>) {
-            guarded((), || self.run_history_action(objc2::sel!(termGitBranchHere:), &self.keys_for(sender)));
+            guarded((), || {
+                let keys = self.keys_for(sender);
+                self.history().run_action(self, objc2::sel!(termGitBranchHere:), &keys);
+            });
         }
 
         #[unsafe(method(termGitCommitPush:))]
         fn commit_push_action(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.commit_then(Some(Task::Push)));
+            guarded((), || self.composer().commit(self, Some(Task::Push)));
         }
 
         #[unsafe(method(termGitCommitSync:))]
         fn commit_sync_action(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.commit_then(Some(Task::Pull)));
+            guarded((), || self.composer().commit(self, Some(Task::Pull)));
         }
 
         #[unsafe(method(termGitStash:))]
         fn stash_action(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.ask_stash());
+            guarded((), || self.stashes().ask(self));
         }
 
         #[unsafe(method(termGitStashStaged:))]
         fn stash_staged_action(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.stash_staged());
+            guarded((), || self.stashes().stash_staged(self));
         }
 
         #[unsafe(method(termGitApplyStash:))]
         fn apply_stash_action(&self, sender: Option<&AnyObject>) {
-            guarded((), || self.apply_stash(&self.keys_for(sender), term_git::Unstash::Apply));
+            guarded((), || {
+                let keys = self.keys_for(sender);
+                self.stashes().apply(self, &keys, term_git::Unstash::Apply);
+            });
         }
 
         #[unsafe(method(termGitPopStash:))]
         fn pop_stash_action(&self, sender: Option<&AnyObject>) {
-            guarded((), || self.apply_stash(&self.keys_for(sender), term_git::Unstash::Pop));
+            guarded((), || {
+                let keys = self.keys_for(sender);
+                self.stashes().apply(self, &keys, term_git::Unstash::Pop);
+            });
         }
 
         #[unsafe(method(termGitDropStash:))]
         fn drop_stash_action(&self, sender: Option<&AnyObject>) {
-            guarded((), || self.drop_stash(&self.keys_for(sender)));
+            guarded((), || {
+                let keys = self.keys_for(sender);
+                self.stashes().delete(self, &keys);
+            });
         }
 
         #[unsafe(method(validateMenuItem:))]
         fn validate_menu_item(&self, item: &objc2_app_kit::NSMenuItem) -> bool {
             guarded(false, || {
-                let keys = self.read().menu_keys.clone();
+                let keys = self.list().menu_keys();
                 item.action().is_none_or(|action| self.can(action, &keys))
             })
         }
@@ -308,7 +323,7 @@ define_class!(
         fn clicked(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 if let Some(ui) = self.ui() {
-                    self.preview_row(ui.outline.clickedRow());
+                    self.list().preview(self, ui.outline.clickedRow());
                 }
             });
         }
@@ -317,7 +332,7 @@ define_class!(
         fn double_clicked(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 if let Some(ui) = self.ui() {
-                    self.activate_row(ui.outline.clickedRow());
+                    self.list().activate(self, ui.outline.clickedRow());
                 }
             });
         }
@@ -334,27 +349,31 @@ define_class!(
 
         #[unsafe(method(termGitCommit:))]
         fn commit_action(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.commit());
+            guarded((), || self.composer().commit(self, None));
         }
 
         #[unsafe(method(termGitAmend:))]
         fn amend_action(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.update_placeholder());
+            guarded((), || {
+                if let Some(ui) = self.ui() {
+                    ui.show_placeholder();
+                }
+            });
         }
 
         #[unsafe(method(termGitFetch:))]
         fn fetch_action(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.remote(Task::Fetch));
+            guarded((), || self.remote().run(self, Task::Fetch));
         }
 
         #[unsafe(method(termGitPull:))]
         fn pull_action(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.remote(Task::Pull));
+            guarded((), || self.remote().run(self, Task::Pull));
         }
 
         #[unsafe(method(termGitPush:))]
         fn push_action(&self, _sender: Option<&AnyObject>) {
-            guarded((), || self.remote(Task::Push));
+            guarded((), || self.remote().run(self, Task::Push));
         }
 
         #[unsafe(method(termGitCancel:))]
@@ -441,15 +460,12 @@ impl GitPanel {
             root,
             ui: RefCell::new(None),
             state: RefCell::new(State::default()),
-            items: RowItems::default(),
-            cells: KeptCells::default(),
-            dates: OnceCell::new(),
-            children: RefCell::new(HashMap::new()),
-            stale: Cell::new(false),
-            undo: NSUndoManager::new(mtm),
-            message: RefCell::new((String::new(), false)),
-            unread: Cell::new(false),
-            ages: Cell::new(false),
+            list: List::default(),
+            composer: Composer::new(mtm),
+            watch: Watch::default(),
+            history: History::default(),
+            stashes: Stashes::default(),
+            remote: Remote::default(),
         };
         // SAFETY: NSObject's initializer, called once on the newly allocated object.
         unsafe { msg_send![super(GitPanel::alloc(mtm).set_ivars(ivars)), init] }
@@ -461,6 +477,30 @@ impl GitPanel {
 
     pub(crate) fn root(&self) -> &Path {
         &self.ivars().root
+    }
+
+    pub(crate) fn list(&self) -> &List {
+        &self.ivars().list
+    }
+
+    pub(crate) fn composer(&self) -> &Composer {
+        &self.ivars().composer
+    }
+
+    pub(crate) fn watch(&self) -> &Watch {
+        &self.ivars().watch
+    }
+
+    pub(crate) fn history(&self) -> &History {
+        &self.ivars().history
+    }
+
+    pub(crate) fn stashes(&self) -> &Stashes {
+        &self.ivars().stashes
+    }
+
+    pub(crate) fn remote(&self) -> &Remote {
+        &self.ivars().remote
     }
 
     /// The views, while they are built.
@@ -475,32 +515,14 @@ impl GitPanel {
             return ui;
         }
         let ui = Rc::new(Ui::new(self.mtm(), self));
-        let (message, amend) = self.ivars().message.take();
-        ui.message.setString(&ns(&message));
-        ui.amend.setState(if amend {
-            objc2_app_kit::NSControlStateValueOn
-        } else {
-            objc2_app_kit::NSControlStateValueOff
-        });
+        self.composer().restore(&ui);
         *self.ivars().ui.borrow_mut() = Some(ui.clone());
         let id = self.id();
         let away = move || with_panel(id, GitPanel::drop_ui);
         term_ui::kit::panel::watch_view(&ui.page, || {}, Some((unused(), Box::new(away))));
-        self.update_placeholder();
+        ui.show_placeholder();
         self.show_phase();
         ui
-    }
-
-    /// Empties the commit message and its amend switch, as after a commit.
-    pub(crate) fn clear_message(&self) {
-        match self.ui() {
-            Some(ui) => {
-                ui.message.setString(&ns(""));
-                ui.amend.setState(objc2_app_kit::NSControlStateValueOff);
-                self.update_placeholder();
-            }
-            None => *self.ivars().message.borrow_mut() = (String::new(), false),
-        }
     }
 
     /// Lets go of the views, which stayed out of view; what the panel read stays, and the commit message with it.
@@ -508,23 +530,17 @@ impl GitPanel {
         let Some(ui) = self.ivars().ui.borrow_mut().take() else {
             return;
         };
-        let amend = ui.amend.state() == objc2_app_kit::NSControlStateValueOn;
-        *self.ivars().message.borrow_mut() = (ui.message.string().to_string(), amend);
-        // Its steps would act on the text view that goes.
-        self.ivars().undo.removeAllActions();
+        self.composer().keep(&ui);
         ui.page.removeFromSuperview();
         ui.header.removeFromSuperview();
-        self.ivars().items.keep(|_| false);
-        self.ivars().cells.keep(|_| false);
-        self.ivars().children.borrow_mut().clear();
-        self.ivars().stale.set(false);
-        self.ivars().ages.set(false);
+        self.list().release();
+        self.watch().release();
         term_base::memory::give_back_soon();
     }
 
     pub(crate) fn state(&self) -> std::cell::RefMut<'_, State> {
         let state = self.ivars().state.borrow_mut();
-        self.ivars().children.borrow_mut().clear();
+        self.list().invalidate();
         state
     }
 
@@ -542,41 +558,14 @@ impl GitPanel {
         page_shows || crate::toolbar::shows_branch(self.ivars().controller)
     }
 
-    /// Git changed something while nothing of the panel showed; it reads git once something does.
-    pub(crate) fn mark_unread(&self) {
-        self.ivars().unread.set(true);
-    }
-
-    /// Reads git if something changed since the panel last showed.
-    pub(crate) fn read_if_unread(&self) {
-        if self.ivars().unread.replace(false) {
-            self.start_refresh();
-        }
-    }
-
-    /// The ages of the commits are no longer said again, until the page comes into view.
-    pub(crate) fn stop_ages(&self) {
-        self.ivars().ages.set(false);
-    }
-
-    /// Notes whether the list waits to reload until the page comes into view.
-    pub(super) fn set_stale(&self, stale: bool) {
-        self.ivars().stale.set(stale);
-    }
-
     /// The page came into view: the list catches up with what changed while it was away, git is read where it changed
     /// meanwhile, and the commits' ages are said again from now on.
     fn came_into_view(&self) {
         if self.out_of_view() {
             return;
         }
-        if self.ivars().stale.get() {
-            self.reload_outline();
-        }
-        self.read_if_unread();
-        if !self.ivars().ages.replace(true) {
-            self.schedule_ages();
-        }
+        self.list().catch_up(self);
+        self.watch().came_into_view(self);
     }
 
     pub(crate) fn read(&self) -> std::cell::Ref<'_, State> {
@@ -587,70 +576,28 @@ impl GitPanel {
         Workspace::open(self.ivars().controller.id())
     }
 
-    /// How many commits the graph reads.
-    pub(crate) fn history_limit(&self) -> usize {
-        self.read().history_limit()
-    }
-
     pub(crate) fn repo(&self) -> Option<Repository> {
         self.ivars().state.borrow().repo.clone()
     }
 
     /// The rows below `item`, the sections for the top.
-    pub(crate) fn children(&self, item: Option<&AnyObject>) -> Rc<[RowKey]> {
-        let parent = match item {
-            None => None,
-            Some(item) => match key_of(item) {
-                Some(key) => Some(key),
-                None => return Rc::from([]),
-            },
-        };
-        if let Some(found) = self.ivars().children.borrow().get(&parent) {
-            return found.clone();
-        }
-        let found: Rc<[RowKey]> = self.read().children(parent.as_ref()).into();
-        self.ivars().children.borrow_mut().insert(parent, found.clone());
-        found
+    fn children(&self, item: Option<&AnyObject>) -> Rc<[RowKey]> {
+        self.list().children(item, |parent| self.read().children(parent))
     }
 
     /// The object that stands for `key`, the same one for as long as its row exists.
     pub(crate) fn item_for(&self, key: &RowKey) -> Retained<RowItem> {
-        self.ivars().items.item(self.mtm(), key)
+        self.list().item(self.mtm(), key)
     }
 
-    /// Lets go of the items and cells of rows the panel no longer has, after the outline view read the rows anew.
-    pub(super) fn forget_gone_items(&self) {
-        let live = self.read().all_keys();
-        self.ivars().items.keep(|key| live.contains(key));
-        self.ivars().cells.keep(|key| live.contains(key));
+    /// The keys of the list's selected rows.
+    pub(crate) fn selected_keys(&self) -> Vec<RowKey> {
+        self.ui().map_or_else(Vec::new, |ui| ui.outline.selected_keys())
     }
 
-    /// The cells built for rows.
-    pub(crate) fn cells(&self) -> &KeptCells<RowKey> {
-        &self.ivars().cells
-    }
-
-    /// The formatter of the day and time in the user's format.
-    pub(crate) fn dates(&self) -> &NSDateFormatter {
-        self.ivars().dates.get_or_init(|| {
-            let formatter = NSDateFormatter::new();
-            formatter.setDateStyle(objc2_foundation::NSDateFormatterStyle::LongStyle);
-            formatter.setTimeStyle(objc2_foundation::NSDateFormatterStyle::ShortStyle);
-            formatter
-        })
-    }
-
-    fn note_expansion(&self, notification: &NSNotification, expanded: bool) {
-        let Some(info) = notification.userInfo() else { return };
-        let Some(key) = info.objectForKey(&ns("NSObject")).and_then(|item| key_of(&item)) else {
-            return;
-        };
-        let read = self.state().expansion(key, expanded);
-        match read {
-            Some(Read::CommitChanges(hash)) => self.read_changes(&hash),
-            Some(Read::StashChanges(hash)) => self.read_stash_changes(&hash),
-            None => {}
-        }
+    /// What the action that `sender` sent acts on: the rows of the context menu, the row of a button, or the selection.
+    fn keys_for(&self, sender: Option<&AnyObject>) -> Vec<RowKey> {
+        self.list().keys_for(self, sender)
     }
 }
 

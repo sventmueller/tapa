@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use term_base::testing::scratch;
 
 use term_acp::test_agent::{COMMAND_OUTPUT, CRASH, SESSION};
-use term_acp::{Choice, Event, Launch, Session, SessionError};
+use term_acp::{AgentSession, Choice, Event, Launch, Session, SessionError};
 use term_process::Supervisor;
 use term_thread::{
     Decision, EntryKind, Lane, Notice, RequestState, Status, Thread, ThreadId, TodoStatus, ToolOutput, ToolStatus,

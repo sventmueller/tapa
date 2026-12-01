@@ -8,10 +8,6 @@ use super::*;
 
 pub use super::activity::{activity_lines, activity_updated_in_place, activity_view, press_activity};
 
-pub use super::acp::{set_test_installs, set_test_launch, set_test_register};
-pub use super::codex::set_test_codex;
-pub use super::opencode::set_test_opencode;
-
 pub use super::cards::window_name;
 
 pub use super::context_view::{
@@ -21,8 +17,6 @@ pub use super::context_view::{
 pub use super::figures::{asked_for as asked_for_figure, is_dark};
 
 pub use super::format::percent;
-
-pub use super::source::set_test_program as set_test_claude;
 
 pub use super::tab::{INPUT_INSET, INPUT_WIDTH, SIDE_MARGIN};
 
@@ -69,7 +63,7 @@ pub fn notifications_posted() -> usize {
 pub fn open_replay_in(controller: &(impl AsWorkspace + ?Sized), cwd: std::path::PathBuf, title: &str) -> Rc<AgentTab> {
     let controller = &controller.as_workspace();
     let state = crate::host::state();
-    let tab = AgentTab::open_replay_in(controller, &state, cwd);
+    let tab = super::tab_probe::open_replay_in(controller, &state, cwd);
     tab.set_custom_title(title);
     state.agent_tabs.tabs.borrow_mut().push(tab.clone());
     changed(controller);
@@ -80,7 +74,7 @@ pub fn open_replay_in(controller: &(impl AsWorkspace + ?Sized), cwd: std::path::
 pub fn open_replay(controller: &(impl AsWorkspace + ?Sized)) -> Option<Rc<AgentTab>> {
     let controller = &controller.as_workspace();
     let state = crate::host::state();
-    let tab = AgentTab::open_replay(controller, &state)?;
+    let tab = super::tab_probe::open_replay(controller, &state)?;
     state.agent_tabs.tabs.borrow_mut().push(tab.clone());
     changed(controller);
     Some(tab)

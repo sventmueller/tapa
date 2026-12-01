@@ -1,24 +1,16 @@
 //! The end of a session whose reader panicked: told as the end after the CLI's exit is, so the tab does not stay
 //! running, and the CLI stopped, as nothing reads what it writes any more.
 
-use std::sync::atomic::Ordering;
-use std::time::Duration;
+use term_agent_core::END_GRACE;
 
-use term_base::LockIgnoringPoison;
-
-use super::{Event, Shared};
+use super::Shared;
 
 impl Shared {
-    /// Ends the session after a panic on its reading thread; when the panic came from `finish` itself, before it told
-    /// the end, the end is told here.
+    /// Ends the session after a panic on its reading thread as `finish` does, and stops the CLI, which `finish`
+    /// leaves running.
     pub(super) fn end_after_panic(&self) {
-        let began = self.closed.load(Ordering::SeqCst);
-        let told = !began && term_base::lane::contained(|| self.finish()).is_some();
-        self.supervisor.stop(self.process, Duration::from_millis(500));
-        if !told {
-            let stderr = self.stderr.lock_ignoring_poison().text();
-            self.emit(Event::Ended { stderr });
-        }
+        self.core.end_after_panic(|| self.finish());
+        self.core.supervisor().stop(self.core.process(), END_GRACE);
     }
 }
 
@@ -29,7 +21,7 @@ mod tests {
     use term_process::Supervisor;
     use term_thread::{Thread, ThreadId};
 
-    use crate::{Event, Launch, Session};
+    use crate::{AgentSession, Event, Launch, Session};
 
     #[test]
     fn a_panic_on_the_reading_thread_ends_the_session_and_stops_the_cli() {

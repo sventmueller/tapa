@@ -1,6 +1,6 @@
-//! How the agent's session updates change the thread (E4); `docs/acp.md` has the table this follows. Streamed text
-//! goes into one entry until something else arrives; tool calls are keyed by the agent's id for them; what the
-//! thread model has no place for is ignored, never guessed at.
+//! How the agent's session updates change the thread (Dango E4); Dango's `docs/acp.md` has the table this follows.
+//! Streamed text goes into one entry until something else arrives; tool calls are keyed by the agent's id for them;
+//! what the thread model has no place for is ignored, never guessed at.
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -231,7 +231,7 @@ pub(crate) fn permission_options(options: &[acp::PermissionOption]) -> Vec<Permi
         .collect()
 }
 
-/// Whether a tool call titled `title` with `input` runs a git command that destroys work (E27); agents name the
+/// Whether a tool call titled `title` with `input` runs a git command that destroys work (Dango E27); agents name the
 /// command in the input or, without one, in the title.
 pub(crate) fn destructive(title: &str, input: &Value) -> bool {
     term_thread::shell::destructive_input(input).is_some()

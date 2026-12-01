@@ -87,7 +87,7 @@ pub fn open_restored_page(
 }
 
 /// Reloads the open tabs of `workspace` that show a page of `origin`, such as `http://localhost:5173`, for a dev server
-/// that does not reload by itself after a file was saved (I7).
+/// that does not reload by itself after a file was saved (Dango I7).
 pub fn reload_matching(workspace: WorkspaceId, origin: &str) {
     let Some(origin) = address::origin(origin) else { return };
     for view in tabs_of(workspace) {

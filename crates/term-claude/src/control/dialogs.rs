@@ -1,6 +1,6 @@
-//! The requests behind the overlays of the agents' configuration (E146): internal requests of the CLI that the VS Code
-//! extension sends the same way (`docs/claude-mapping.md`), and their answers, read leniently since the CLI marks
-//! them internal and may add or drop fields.
+//! The requests behind the overlays of the agents' configuration (Dango E146): internal requests of the CLI that the VS
+//! Code extension sends the same way (Dango's `docs/claude-mapping.md`), and their answers, read leniently since the
+//! CLI marks them internal and may add or drop fields.
 
 use std::time::Duration;
 

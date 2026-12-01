@@ -30,7 +30,7 @@ impl Terminal {
         }
         let bundle = match arg {
             "ghostty" => crate::perf::ghostty()?,
-            "tapa" => target_dir().join("release/Tapa.app"),
+            term_product::COMMAND => target_dir().join(format!("release/{}.app", term_product::NAME)),
             path => PathBuf::from(path),
         };
         let info = bundle.join("Contents/Info.plist");

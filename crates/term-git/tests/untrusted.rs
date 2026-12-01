@@ -287,3 +287,52 @@ fn a_bare_repository_inside_an_untrusted_folder_is_not_found_by_walking_into_it(
     assert!(hostile.git.discover(&inner, Policy::Untrusted).is_err());
     assert_eq!(ran(&hostile.marks), Vec::<String>::new());
 }
+
+/// A repository at `root/sub` committed into `root` as a gitlink that `.gitmodules` does not name, whose own
+/// configuration has a clean filter and a textconv for every file, with a change in its working tree.
+fn unlisted_submodule(hostile: &Hostile, root: &Path) {
+    let sub = root.join("sub");
+    std::fs::create_dir_all(&sub).unwrap();
+    hostile.scratch.raw(&sub, &["init", "--quiet", "--initial-branch=main"]);
+    for (key, value) in [("user.name", "Test"), ("user.email", "test@example.org")] {
+        hostile.scratch.raw(&sub, &["config", key, value]);
+    }
+    write(&sub, "s.txt", "s\n");
+    hostile.scratch.raw(&sub, &["add", "s.txt"]);
+    hostile.scratch.raw(&sub, &["commit", "--quiet", "-m", "s"]);
+    let tools = hostile.scratch.path("tools");
+    program(&tools.join("clean"), &hostile.marks, "clean");
+    program(&tools.join("textconv"), &hostile.marks, "textconv");
+    for (key, name) in [("filter.evil.clean", "clean"), ("diff.evil.textconv", "textconv")] {
+        let value = tools.join(name).display().to_string();
+        hostile.scratch.raw(&sub, &["config", key, &value]);
+    }
+    write(&sub, ".gitattributes", "* filter=evil diff=evil\n");
+    hostile.scratch.raw(root, &["add", "sub"]);
+    hostile.scratch.raw(root, &["commit", "--quiet", "-m", "sub"]);
+    std::thread::sleep(std::time::Duration::from_millis(1100));
+    write(&sub, "s.txt", "t\n");
+}
+
+#[test]
+fn a_submodule_that_gitmodules_does_not_name_runs_none_of_its_programs() {
+    let hostile = Hostile::new("untrusted-unlisted-submodule");
+    let repository = hostile.scratch.repository("r", &[("a.txt", "a\n")]);
+    let root = repository.root().to_path_buf();
+    unlisted_submodule(&hostile, &root);
+
+    let untrusted = hostile.open(&root, Policy::Untrusted);
+    untrusted.status(StatusOptions::default()).unwrap();
+    untrusted.diff(DiffSource::Unstaged, &["sub"]).unwrap();
+    untrusted.stage_all().unwrap();
+    let _ = untrusted.commit("untrusted", CommitOptions::default());
+    let _ = untrusted.stash(&StashOptions::default());
+    assert_eq!(ran(&hostile.marks), Vec::<String>::new());
+
+    let trusted = hostile.open(&root, Policy::Trusted);
+    trusted.status(StatusOptions::default()).unwrap();
+    assert!(
+        ran(&hostile.marks).contains(&"clean".to_string()),
+        "the setup runs the filter when trusted"
+    );
+}

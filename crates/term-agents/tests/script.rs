@@ -85,7 +85,6 @@ fn a_users_turn_writes_in_its_folder_and_leaves_each_request_to_the_user() {
     driver.answer_questions(&question, vec![answer]).unwrap();
     let end = harness.end_of(watcher, first);
     assert_eq!(end.outcome, Outcome::Succeeded);
-    assert!(end.checkpoint.is_none(), "no checkpoints are taken");
     assert_eq!(
         std::fs::read_to_string(scratch.join("src/lib.rs")).unwrap(),
         "pub fn f() {}\n"
@@ -274,7 +273,7 @@ fn a_view_that_joins_mid_run_writes_into_the_queue_stops_one_task_and_leaves_wit
         "a view that joins starts with the snapshot"
     );
     let driver = harness.registry.get_mut(session).unwrap();
-    assert!(driver.claude_capabilities().is_none());
+    assert!(driver.offer().is_none());
     assert!(
         driver.set_model("claude-opus-5-5").is_err(),
         "the scripted session keeps its model"

@@ -17,6 +17,7 @@ fuzzing = ["term-process/fuzzing", "term-thread/fuzzing"]
 [dependencies]
 splat-i18n.workspace = true
 base64 = "0.23.1"
+term-agent-core.workspace = true
 term-base.workspace = true
 term-process.workspace = true
 term-thread.workspace = true

@@ -254,7 +254,7 @@ mod tests {
     }
 
     fn all() -> Vec<(String, Vec<Entry>)> {
-        layout("Tapa")
+        layout(term_product::NAME)
     }
 
     #[test]
@@ -262,7 +262,14 @@ mod tests {
         let titles: Vec<String> = all().into_iter().map(|(title, _)| title).collect();
         assert_eq!(
             titles,
-            ["Tapa", "Shell", "Bearbeiten", "Darstellung", "Fenster", "Hilfe"]
+            [
+                term_product::NAME,
+                "Shell",
+                "Bearbeiten",
+                "Darstellung",
+                "Fenster",
+                "Hilfe"
+            ]
         );
     }
 

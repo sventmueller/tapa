@@ -14,7 +14,7 @@ use crate::text_view::EditorSerial;
 pub struct Settings {
     /// The size of the code font in points.
     pub font_size: f64,
-    /// Whether editors take Vim's keys (E105).
+    /// Whether editors take Vim's keys (Dango E105).
     pub vim_mode: bool,
     /// Whether Vim's unnamed register is the system pasteboard.
     pub vim_clipboard: bool,

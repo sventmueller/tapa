@@ -5,6 +5,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
+use term_agent_core::FailureKind;
 use term_thread::{Change, Thread};
 
 use crate::id::{SubscriberId, TurnId};
@@ -21,7 +22,7 @@ pub enum Signal {
     Capabilities,
     /// A prompt went out, and its turn runs.
     TurnStarted(TurnId),
-    /// A turn ended (C60).
+    /// A turn ended (Dango C60).
     TurnEnded(TurnEnd),
     /// A request waits for the user, as the rule left it to them.
     Waiting {
@@ -44,50 +45,36 @@ pub enum Signal {
         /// Why.
         message: String,
     },
-    /// The path's event stream broke off; the thread may lag behind the agent until it is reconciled (C62).
+    /// The path's event stream broke off; the thread may lag behind the agent until it is reconciled (Dango C62).
     StreamGap,
     /// Messages, waiting requests and usage were read from the agent again after a gap.
     Resynced,
-    /// Reconciling after a gap failed; the thread may lag behind the agent until `Driver::resync` succeeds (C62).
+    /// Reconciling after a gap failed; the thread may lag behind the agent until `Driver::resync` succeeds (Dango C62).
     NeedsPause(String),
-    /// A prompt that waited went out, after its checkpoint, or the path refused it.
+    /// A prompt that waited went out, or the path refused it.
     Delivered {
         /// The turn it began.
         turn: TurnId,
         /// The agent's id of the message where the path gives one, which rewinding names; or the path's words
         /// when it refused the prompt.
         sent: Result<Option<String>, String>,
-        /// The checkpoint taken before it.
-        checkpoint: Option<crate::checkpoint::Checkpoint>,
     },
-    /// The checkpoint before a turn's prompt, or its end, could not be recorded.
-    CheckpointFailed {
-        /// The turn.
-        turn: TurnId,
-        /// Why.
+    /// The path reports a failure, such as a missing sign-in.
+    Failed {
+        /// Its words for the user.
         message: String,
+        /// What it means for the one who started the session.
+        kind: FailureKind,
     },
-    /// The end of a turn is recorded in the checkpoint taken before it.
-    CheckpointFinished {
-        /// The turn.
-        turn: TurnId,
-        /// The commit of the checkpoint before the turn.
-        started: crate::checkpoint::CommitId,
-        /// The checkpoint with the end recorded, which restoring takes.
-        finished: crate::checkpoint::Checkpoint,
-    },
-    /// The path reports a failure, such as a missing sign-in, in its own words.
-    Failed(String),
-    /// Claude Code's failure behind the `Failed` just before, typed, such as a refused rewind.
-    ClaudeFailed(term_claude::SessionError),
-    /// Remote Control changed: Claude's connection, which `Driver::claude` reads.
+    /// Remote Control changed: Claude's connection or that of Codex's shared server.
     RemoteControl,
-    /// Codex's failure behind the `Failed` just before, typed, such as a missing sign-in.
-    CodexFailed(term_codex::SessionError),
-    /// OpenCode's failure behind the `Failed` just before, typed, such as no connected provider.
-    OpenCodeFailed(term_opencode::SessionError),
-    /// An ACP agent's failure behind the `Failed` just before, typed, such as a sign-in it wants.
-    AcpFailed(term_acp::SessionError),
+    /// A sign-in the app started ended (Codex): to the agent's account, or to an MCP server.
+    SignIn {
+        /// The MCP server; `None` for the agent's account.
+        server: Option<String>,
+        /// Whether it succeeded, or why not where the agent says.
+        outcome: Result<(), Option<String>>,
+    },
     /// The agent's process ended.
     Ended {
         /// The end of its error output.

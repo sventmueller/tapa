@@ -165,6 +165,7 @@
 "Befehlspalette …" = "Paleta naredbi…";
 "Befehlszeile" = "Naredbeni redak";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Za razvojni poslužitelj certifikatu možete vjerovati dok ne zatvorite aplikaciju.";
+"Bei {} angemeldet." = "Prijavljeni ste u {}.";
 "Beide" = "Obje";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "Nijedno ne smije biti prazno, počinjati crticom niti sadržavati razmake ili @.";
 "Benutzer (leer: wie ssh)" = "Korisnik (prazno: kao ssh)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "Razvojni poslužitelj";
 "Diagramm" = "Dijagram";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "Adresu “{}” nije moguće razriješiti.";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "Prijava u {} nije uspjela.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Prijava u {} nije uspjela: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Prijava na udaljeni repozitorij nije uspjela.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Aplikacija je trenutačno zauzeta. Pokušajte ponovno za trenutak.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Snimka je dosegnula najveće trajanje.";

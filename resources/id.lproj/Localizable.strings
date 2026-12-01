@@ -165,6 +165,7 @@
 "Befehlspalette …" = "Palet Perintah…";
 "Befehlszeile" = "Baris perintah";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Untuk server pengembangan, Anda dapat memercayai sertifikat sampai aplikasi ditutup.";
+"Bei {} angemeldet." = "Masuk ke {}.";
 "Beide" = "Keduanya";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "Keduanya tidak boleh kosong, diawali tanda hubung, atau berisi spasi atau @.";
 "Benutzer (leer: wie ssh)" = "Pengguna (kosong: seperti ssh)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "Server Pengembangan";
 "Diagramm" = "Diagram";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "Alamat “{}” tidak dapat diselesaikan.";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "Gagal masuk ke {}.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Gagal masuk ke {}: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Gagal masuk ke remote.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "App sedang sibuk. Coba lagi sebentar lagi.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Rekaman mencapai durasi maksimumnya.";

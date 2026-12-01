@@ -6,7 +6,6 @@ use std::time::SystemTime;
 use objc2_app_kit::NSToolbarItem;
 use splat_i18n::{t, tf};
 use term_process::{Kind, Supervisor};
-use term_session::Foreground;
 use term_ui_agent::ActivityProcess;
 
 use crate::switcher;
@@ -71,9 +70,9 @@ fn append_commands(rows: &mut Vec<ActivityProcess>, tab: &Tab, number: usize, ho
         let title = if let Some((line, _)) = session.running.as_ref().filter(|(line, _)| !line.is_empty()) {
             line.clone()
         } else {
-            match switcher::foreground(pane) {
-                Foreground::Shell(_) | Foreground::Unknown => continue,
-                front => switcher::program(front),
+            match crate::programs::running(switcher::foreground(pane)) {
+                Some(program) => program,
+                None => continue,
             }
         };
         let position = if panes.len() > 1 {

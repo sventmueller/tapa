@@ -1,5 +1,5 @@
 //! Each ending of a turn on each path, from the recordings of the session crates and from what each path's mapper
-//! makes of a turn's end (C60).
+//! makes of a turn's end (Dango C60).
 
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 

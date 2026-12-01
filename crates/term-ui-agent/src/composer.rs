@@ -79,7 +79,7 @@ define_class!(
             let accepted: bool = unsafe { msg_send![super(self), becomeFirstResponder] };
             guarded((), || {
                 if accepted && let Some(tab) = super::get(self.ivars().key) {
-                    tab.composer_focus(true);
+                    tab.composer.focused(&tab, true);
                 }
             });
             accepted
@@ -91,7 +91,7 @@ define_class!(
             let resigned: bool = unsafe { msg_send![super(self), resignFirstResponder] };
             guarded((), || {
                 if resigned && let Some(tab) = super::get(self.ivars().key) {
-                    tab.composer_focus(false);
+                    tab.composer.focused(&tab, false);
                 }
             });
             resigned
@@ -153,6 +153,8 @@ pub(crate) struct Composer {
     pub(crate) send: Retained<NSButton>,
     /// Whether the send button shows a running turn and something to send, once it was set.
     send_look: std::cell::Cell<Option<(bool, bool)>>,
+    /// Where the keyboard focus was before ⌘Esc moved it into the composer.
+    previous_focus: std::cell::RefCell<Option<objc2::rc::Weak<objc2_app_kit::NSResponder>>>,
     /// The microphone, which dictates into the text view.
     #[cfg(feature = "dictation")]
     pub(crate) mic: term_ui_dictation::Mic,
@@ -279,6 +281,7 @@ impl Composer {
             sandbox: parts.sandbox,
             send: parts.send,
             send_look: std::cell::Cell::new(None),
+            previous_focus: std::cell::RefCell::new(None),
             #[cfg(feature = "dictation")]
             mic,
         }
@@ -341,6 +344,28 @@ impl Composer {
     }
 
     /// The border of the card, in the system's accent colour while the composer has the keyboard focus.
+    /// Moves the keyboard focus in `window` to the text, remembering where it was.
+    pub(crate) fn take_focus(&self, window: &objc2_app_kit::NSWindow) {
+        let previous = window.firstResponder().map(|r| objc2::rc::Weak::from(&*r));
+        *self.previous_focus.borrow_mut() = previous;
+        window.makeFirstResponder(Some(&self.text));
+    }
+
+    /// Gives the keyboard focus in `window` back to where it was before the composer took it.
+    pub(crate) fn give_back_focus(&self, window: &objc2_app_kit::NSWindow) {
+        let previous = self.previous_focus.borrow_mut().take().and_then(|w| w.load());
+        window.makeFirstResponder(previous.as_deref());
+    }
+
+    /// The text of `tab` got the keyboard focus or lost it: the card shows it, and the editor's selection is offered
+    /// as context while it has it.
+    pub(crate) fn focused(&self, tab: &crate::tab::AgentTab, focused: bool) {
+        self.show_focus(focused);
+        if focused {
+            tab.offer_selection();
+        }
+    }
+
     pub(crate) fn show_focus(&self, focused: bool) {
         let color = if focused {
             NSColor::controlAccentColor()
@@ -437,13 +462,21 @@ impl Footer {
             t("Dateien oder Bilder anhängen"),
             13.0,
             target,
-            sel!(ideAgentAttach:),
+            sel!(termAgentAttach:),
             0,
         );
-        let slash = ui::symbol_button(mtm, "slash.circle", t("Befehle"), 13.0, target, sel!(ideAgentSlash:), 0);
-        let model = pill(mtm, target, sel!(ideAgentModelMenu:), t("Modell und Denktiefe"));
-        let mode = pill(mtm, target, sel!(ideAgentModeMenu:), t("Freigabemodus"));
-        let sandbox = ui::symbol_button(mtm, "shield", t("Sandbox"), 12.0, target, sel!(ideAgentSandbox:), 0);
+        let slash = ui::symbol_button(
+            mtm,
+            "slash.circle",
+            t("Befehle"),
+            13.0,
+            target,
+            sel!(termAgentSlash:),
+            0,
+        );
+        let model = pill(mtm, target, sel!(termAgentModelMenu:), t("Modell und Denktiefe"));
+        let mode = pill(mtm, target, sel!(termAgentModeMenu:), t("Freigabemodus"));
+        let sandbox = ui::symbol_button(mtm, "shield", t("Sandbox"), 12.0, target, sel!(termAgentSandbox:), 0);
         let send = send_button(mtm, target);
         Footer {
             attach,
@@ -473,7 +506,7 @@ fn send_symbols(glass: bool) -> (&'static str, &'static str) {
 
 /// The round send button: a glass button tinted in the accent colour, or a filled circle symbol before macOS 26.
 fn send_button(mtm: MainThreadMarker, target: &AgentTarget) -> Retained<NSButton> {
-    let send = ui::symbol_button(mtm, "arrow.up", t("Senden"), 12.0, target, sel!(ideAgentSend:), 0);
+    let send = ui::symbol_button(mtm, "arrow.up", t("Senden"), 12.0, target, sel!(termAgentSend:), 0);
     let glass = has_glass(&send);
     send.setImage(symbol(send_symbols(glass).0, t("Senden")).as_deref());
     let (points, weight) = if glass {

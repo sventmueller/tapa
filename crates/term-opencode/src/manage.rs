@@ -100,7 +100,7 @@ pub(crate) fn mcp_servers(result: Value) -> Result<Vec<McpServer>, SessionError>
 }
 
 /// How OpenCode reaches an MCP server, as `PUT /api/experimental/mcp/{server}` takes it; `Debug` names the
-/// variables and headers without their values, which often are tokens (R42).
+/// variables and headers without their values, which often are tokens (Dango R42).
 #[derive(Clone, PartialEq, Eq)]
 pub enum McpConfig {
     /// A program OpenCode starts.

@@ -32,37 +32,49 @@ define_class!(
     impl GitCommands {
         #[unsafe(method(termGitStash:))]
         fn stash(&self, _sender: Option<&AnyObject>) {
-            guarded((), || front(GitPanel::ask_stash));
+            guarded((), || front(|panel| panel.stashes().ask(panel)));
         }
 
         #[unsafe(method(termGitStashStaged:))]
         fn stash_staged(&self, _sender: Option<&AnyObject>) {
-            guarded((), || front(GitPanel::stash_staged));
+            guarded((), || front(|panel| panel.stashes().stash_staged(panel)));
         }
 
         #[unsafe(method(termGitApplyStash:))]
         fn apply(&self, _sender: Option<&AnyObject>) {
-            guarded((), || front(|panel| panel.apply_stash(&panel.selected_keys(), term_git::Unstash::Apply)));
+            guarded((), || {
+                front(|panel| {
+                    panel
+                        .stashes()
+                        .apply(panel, &panel.selected_keys(), term_git::Unstash::Apply);
+                });
+            });
         }
 
         #[unsafe(method(termGitPopStash:))]
         fn pop(&self, _sender: Option<&AnyObject>) {
-            guarded((), || front(|panel| panel.apply_stash(&panel.selected_keys(), term_git::Unstash::Pop)));
+            guarded((), || {
+                front(|panel| {
+                    panel
+                        .stashes()
+                        .apply(panel, &panel.selected_keys(), term_git::Unstash::Pop);
+                });
+            });
         }
 
         #[unsafe(method(termGitDropStash:))]
         fn drop_stash(&self, _sender: Option<&AnyObject>) {
-            guarded((), || front(|panel| panel.drop_stash(&panel.selected_keys())));
+            guarded((), || front(|panel| panel.stashes().delete(panel, &panel.selected_keys())));
         }
 
         #[unsafe(method(termGitFinishStash:))]
         fn finish(&self, _sender: Option<&AnyObject>) {
-            guarded((), || front(GitPanel::finish_stash_conflict));
+            guarded((), || front(|panel| panel.stashes().finish_conflict(panel)));
         }
 
         #[unsafe(method(termGitAbortStash:))]
         fn abort(&self, _sender: Option<&AnyObject>) {
-            guarded((), || front(GitPanel::abort_stash_conflict));
+            guarded((), || front(|panel| panel.stashes().abort_conflict(panel)));
         }
 
         #[unsafe(method(validateMenuItem:))]
@@ -146,7 +158,7 @@ impl GitPanel {
         ]
         .contains(&action)
         {
-            ready && self.has_stash(keys)
+            ready && self.stashes().has_entry(self, keys)
         } else if action == sel!(termGitFinishStash:) || action == sel!(termGitAbortStash:) {
             ready && conflict
         } else {

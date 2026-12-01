@@ -1,6 +1,6 @@
 //! The editor tab of a workspace (E22): a TextKit 2 text view over one document of the model in `term-document`, with
-//! syntax colours, folds, further carets, Vim's keys (E105), change marks against the last commit, the bar about a
-//! file changed on disk, and Markdown's format commands with "In Splat öffnen".
+//! syntax colours, folds, further carets, Vim's keys (Dango E105), change marks against the last commit, the bar about
+//! a file changed on disk, and Markdown's format commands with "In Splat öffnen".
 //!
 //! It starts no formatter and no language server (E16); its copies of unsaved text against a crash are sealed with
 //! the key the app hands over (E17). The app installs a [`Host`]; the editor reaches the rest of its workspace through

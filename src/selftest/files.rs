@@ -52,10 +52,10 @@ pub(super) fn run(step: &str) -> bool {
             "files" => show_panel(&window, Panel::Files),
             "git" => show_panel(&window, Panel::Git),
             "back" => {
-                window.panel_back();
-                println!("panel back: sidebar {}", window.sidebar_state());
+                window.probe().panel_back();
+                println!("panel back: sidebar {}", window.probe().sidebar_state());
             }
-            _ => eprintln!("selftest: no panel {argument}"),
+            _ => crate::selftest::fail(format!("no panel {argument}")),
         },
         "files" => files(&window, argument),
         "gitviews" => {
@@ -93,7 +93,7 @@ fn print_result(name: &str, result: Result<String, String>) {
 fn on_workspace(window: &Window, act: impl FnOnce(&Workspace)) {
     match window.selected_workspace() {
         Some(workspace) => act(&workspace),
-        None => eprintln!("selftest: no workspace"),
+        None => crate::selftest::fail("no workspace"),
     }
 }
 
@@ -237,7 +237,7 @@ fn save() {
 fn show_panel(window: &std::rc::Rc<Window>, panel: Panel) {
     on_workspace(window, |workspace| {
         window.set_panel_open(workspace.id, panel, true);
-        println!("panel {panel:?}: sidebar {}", window.sidebar_state());
+        println!("panel {panel:?}: sidebar {}", window.probe().sidebar_state());
     });
 }
 

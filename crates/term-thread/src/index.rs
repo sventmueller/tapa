@@ -41,7 +41,7 @@ pub struct IndexEntry {
     /// The folder the agent works in.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cwd: Option<PathBuf>,
-    /// What the session cost, in US dollars, as the agent last reported it; none on a subscription (E57).
+    /// What the session cost, in US dollars, as the agent last reported it; none on a subscription (Dango E57).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cost_usd: Option<f64>,
 }

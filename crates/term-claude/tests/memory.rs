@@ -1,4 +1,4 @@
-//! The memory a long Claude session takes when it is shown again from its transcript (E25): while it is read and
+//! The memory a long Claude session takes when it is shown again from its transcript (Dango E25): while it is read and
 //! once its timeline stands.
 
 use std::alloc::{GlobalAlloc, Layout, System};
@@ -133,7 +133,7 @@ fn turn(n: usize) -> Vec<String> {
 }
 
 #[test]
-#[ignore = "a memory budget (E25), run by make perf"]
+#[ignore = "a memory budget (Dango E25), run by make perf"]
 fn a_long_session_is_shown_again_within_its_memory_budget() {
     let folder = scratch("memory");
     let path = folder.join("long.jsonl");

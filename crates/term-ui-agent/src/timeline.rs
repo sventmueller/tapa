@@ -6,7 +6,7 @@
 //! measure text views before they know their width.
 
 use std::cell::{Cell, RefCell};
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -158,18 +158,11 @@ pub struct Timeline {
     rows: RefCell<Vec<EntryId>>,
     pub(super) positions: RefCell<HashMap<EntryId, usize>>,
     figures: RefCell<HashMap<EntryId, Vec<splat_render::js::Key>>>,
-    pending: Cell<bool>,
     /// Whether a turn of deferred work, the height corrections and the cards built ahead, is asked for.
     deferred: Cell<bool>,
     prefetch_due: Cell<bool>,
     prefetching: Cell<bool>,
-    pending_follow: Cell<bool>,
-    /// The table let go of its rows while out of view, and where it was scrolled to then.
-    parked: Cell<bool>,
-    parked_at: Cell<f64>,
-    /// The rows whose cards changed while the timeline was hidden, so showing it builds only those again; `None` once
-    /// a change other than an append means rebuilding every card in view.
-    behind: RefCell<Option<BTreeSet<usize>>>,
+    backlog: backlog::Backlog,
     /// The entries of the rows, in their order.
     list: RefCell<Vec<std::sync::Arc<Entry>>>,
     /// The height published to AppKit for each entry, at the committed width, initially estimated.
@@ -263,14 +256,10 @@ impl Timeline {
             rows: RefCell::new(rows),
             positions: RefCell::new(positions),
             figures: RefCell::new(HashMap::new()),
-            pending: Cell::new(false),
             deferred: Cell::new(false),
             prefetch_due: Cell::new(false),
             prefetching: Cell::new(false),
-            pending_follow: Cell::new(false),
-            parked: Cell::new(false),
-            parked_at: Cell::new(0.0),
-            behind: RefCell::new(Some(BTreeSet::new())),
+            backlog: backlog::Backlog::default(),
             list: RefCell::new(list),
             heights: RefCell::new(HashMap::new()),
             width: Cell::new(width),
@@ -479,6 +468,7 @@ mod tests;
 
 mod append;
 mod apply;
+mod backlog;
 mod follow;
 pub(crate) mod inline;
 mod kept;

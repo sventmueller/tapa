@@ -72,22 +72,26 @@ impl TabsHost for Workspaces {
     }
 
     fn set_tab_title(&self, workspace: WorkspaceId, tab: TabId, title: &str) {
-        if let Some((window, _)) = find(workspace) {
-            window.set_hosted_title(workspace.get(), tab.get(), title);
+        if let Some((window, _)) = find(workspace)
+            && let Some(tab) = window.hosted(workspace.get(), tab.get())
+        {
+            tab.set_title(title);
         }
     }
 
     fn select_tab(&self, workspace: WorkspaceId, tab: TabId) {
         if let Some((window, _)) = find(workspace)
-            && window.hosted_tab(workspace.get(), tab.get()).is_some()
+            && window.hosted(workspace.get(), tab.get()).is_some()
         {
             window.select(tab.get());
         }
     }
 
     fn close_tab(&self, workspace: WorkspaceId, tab: TabId) {
-        if let Some((window, _)) = find(workspace) {
-            window.close_hosted(workspace.get(), tab.get());
+        if let Some((window, _)) = find(workspace)
+            && let Some(tab) = window.hosted(workspace.get(), tab.get())
+        {
+            tab.close();
         }
     }
 
@@ -107,28 +111,36 @@ impl TabsHost for Workspaces {
     }
 
     fn rekey_tab(&self, workspace: WorkspaceId, tab: TabId, key: Option<String>) {
-        if let Some((window, _)) = find(workspace) {
-            window.rekey_hosted(workspace.get(), tab.get(), key);
+        if let Some((window, _)) = find(workspace)
+            && let Some(tab) = window.hosted(workspace.get(), tab.get())
+        {
+            tab.rekey(key);
         }
     }
 }
 
 impl TabDecorHost for Workspaces {
     fn set_tab_status(&self, workspace: WorkspaceId, tab: TabId, status: AgentStatus) {
-        if let Some((window, _)) = find(workspace) {
-            window.set_hosted_status(workspace.get(), tab.get(), status);
+        if let Some((window, _)) = find(workspace)
+            && let Some(tab) = window.hosted(workspace.get(), tab.get())
+        {
+            tab.set_status(status);
         }
     }
 
     fn set_tab_tint(&self, workspace: WorkspaceId, tab: TabId, color: &NSColor) {
-        if let Some((window, _)) = find(workspace) {
-            window.set_hosted_colours(workspace.get(), tab.get(), Some(color), None);
+        if let Some((window, _)) = find(workspace)
+            && let Some(tab) = window.hosted(workspace.get(), tab.get())
+        {
+            tab.set_colours(Some(color), None);
         }
     }
 
     fn set_tab_four_colours(&self, workspace: WorkspaceId, tab: TabId, colors: [Retained<NSColor>; 4]) {
-        if let Some((window, _)) = find(workspace) {
-            window.set_hosted_colours(workspace.get(), tab.get(), None, Some(colors));
+        if let Some((window, _)) = find(workspace)
+            && let Some(tab) = window.hosted(workspace.get(), tab.get())
+        {
+            tab.set_colours(None, Some(colors));
         }
     }
 }
@@ -142,7 +154,7 @@ impl NoticesHost for Workspaces {
 
     fn refresh_activity(&self, workspace: WorkspaceId) {
         if let Some((window, _)) = find(workspace) {
-            window.refresh_hosted();
+            window.refresh_soon();
         }
     }
 }

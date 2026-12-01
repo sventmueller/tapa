@@ -1,4 +1,4 @@
-//! What the overlays of the agents' configuration ask the running CLI (E146); each answer arrives through the
+//! What the overlays of the agents' configuration ask the running CLI (Dango E146); each answer arrives through the
 //! returned [`Reply`].
 
 use serde_json::Value;

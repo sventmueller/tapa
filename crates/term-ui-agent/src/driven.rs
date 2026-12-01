@@ -5,7 +5,8 @@
 use std::rc::Rc;
 
 use term_agents::{
-    AnswerError, Batch, Driver, Launch, LaunchError, PathKind, PlanReply, Prompt, SessionId, SubscriberId, TurnId,
+    AnswerError, Batch, Driver, Handle, Launch, LaunchError, Offer, PathKind, PermissionAnswer, PlanAnswer, Prompt,
+    SessionId, SubscriberId, TurnId,
 };
 use term_base::explain::Explained;
 use term_thread::{Answer, Thread, UserMessage};
@@ -62,8 +63,15 @@ impl Driven {
     }
 
     /// The registry's id of the session.
-    pub(crate) fn session(&self) -> SessionId {
+    pub(crate) fn id(&self) -> SessionId {
         self.session
+    }
+
+    /// Whether the session runs on another path than Claude and has not ended, such as while it opens or waits for
+    /// a sign-in.
+    pub(crate) fn runs_other_path(&self) -> bool {
+        matches!(self.kind, PathKind::Codex | PathKind::OpenCode | PathKind::Acp)
+            && self.with(|driver| !driver.is_ended()).unwrap_or(false)
     }
 
     /// The path the session takes.
@@ -92,42 +100,38 @@ impl Driven {
     }
 
     /// What Claude Code offers in the session, such as its models.
-    pub(crate) fn capabilities(&self) -> Option<term_claude::Capabilities> {
-        self.with(|driver| driver.claude_capabilities()).flatten()
+    pub(crate) fn offer(&self) -> Option<Offer> {
+        self.with(|driver| driver.offer()).flatten()
     }
 
-    /// The Claude session behind the driver, for what only Claude Code does.
-    pub(crate) fn claude(&self) -> Option<term_claude::Session> {
-        self.with(|driver| driver.claude().cloned()).flatten()
+    /// The session's handle, for what only some paths do.
+    pub(crate) fn handle(&self) -> Option<Handle> {
+        self.with(|driver| driver.handle()).flatten()
     }
 
-    pub(crate) fn parkable_claude(&self) -> Option<term_claude::Session> {
-        self.with(|driver| {
-            if !driver.is_ready() || driver.is_working() {
-                return None;
-            }
-            driver.claude().filter(|session| session.can_park()).cloned()
-        })
-        .flatten()
+    /// The Claude session behind the driver, while it rests and may be closed and resumed later.
+    pub(crate) fn parkable(&self) -> Option<Handle> {
+        self.with(|driver| driver.parkable()).flatten()
     }
 
-    /// The Codex session behind the driver, for what only Codex does.
-    pub(crate) fn codex(&self) -> Option<term_codex::Session> {
-        self.with(|driver| driver.codex().cloned()).flatten()
+    /// The modes and settings the session offers, as an ACP agent's; `None` on Claude.
+    pub(crate) fn settings(&self) -> Option<term_thread::Capabilities> {
+        self.with(|driver| driver.settings()).flatten()
     }
 
-    /// The OpenCode session behind the driver, for what only OpenCode does.
-    pub(crate) fn opencode(&self) -> Option<term_opencode::Session> {
-        self.with(|driver| driver.opencode().cloned()).flatten()
+    /// Switches the session to the mode `mode` of its settings.
+    pub(crate) fn set_mode(&self, mode: &str) -> Result<(), Explained> {
+        self.with(|driver| driver.set_mode(mode).map_err(Explained))
+            .unwrap_or_else(|| Err(gone()))
     }
 
-    /// The ACP session behind the driver, for what only an ACP agent does.
-    pub(crate) fn acp(&self) -> Option<term_acp::Session> {
-        self.with(|driver| driver.acp().cloned()).flatten()
+    /// Sets the setting `option` of its settings to `value`.
+    pub(crate) fn set_option(&self, option: &str, value: &str) -> Result<(), Explained> {
+        self.with(|driver| driver.set_option(option, value).map_err(Explained))
+            .unwrap_or_else(|| Err(gone()))
     }
 
-    /// Hands `prompt` to the driver, which sends it once no turn runs, after a checkpoint with its buffers; the turn
-    /// it begins.
+    /// Hands `prompt` to the driver, which sends it once no turn runs; the turn it begins.
     pub(crate) fn prompt(&self, prompt: Prompt) -> Result<TurnId, Explained> {
         match self.with(|driver| driver.send(prompt)) {
             Some(Ok(turn)) => Ok(turn),
@@ -163,11 +167,7 @@ impl Driven {
     }
 
     /// Answers the permission request `request` with the input the user edited and the rules to keep.
-    pub(crate) fn answer_permission_as(
-        &self,
-        request: &str,
-        answer: term_claude::PermissionAnswer,
-    ) -> Result<(), Explained> {
+    pub(crate) fn answer_permission_as(&self, request: &str, answer: PermissionAnswer) -> Result<(), Explained> {
         let answered = self.with(|driver| driver.answer_permission_as(request, answer));
         after_answer(answered)
     }
@@ -185,7 +185,7 @@ impl Driven {
     }
 
     /// Answers the plan `request`.
-    pub(crate) fn answer_plan(&self, request: &str, reply: PlanReply) -> Result<(), Explained> {
+    pub(crate) fn answer_plan(&self, request: &str, reply: PlanAnswer) -> Result<(), Explained> {
         let answered = self.with(|driver| driver.answer_plan(request, reply));
         after_answer(answered)
     }
@@ -221,7 +221,7 @@ impl Driven {
     }
 
     /// Answers the plan `request` of the recording the session plays; what changed, which the tab takes in itself.
-    pub(crate) fn replay_plan(&self, request: &str, reply: PlanReply) -> Vec<term_thread::Change> {
+    pub(crate) fn replay_plan(&self, request: &str, reply: PlanAnswer) -> Vec<term_thread::Change> {
         self.with(|driver| {
             let changes = driver.replay_plan(request, reply);
             driver.take(self.subscriber);
@@ -244,5 +244,5 @@ fn subscribe(sessions: &dyn Sessions, session: SessionId) -> Option<(SubscriberI
 
 /// Why a call did not reach the session: it has ended.
 pub(crate) fn gone() -> Explained {
-    Explained::of(&term_claude::SessionError::Closed)
+    term_agents::words::gone()
 }

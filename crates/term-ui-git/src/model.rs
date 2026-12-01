@@ -49,13 +49,6 @@ pub(crate) struct Busy {
 }
 
 #[derive(Default)]
-struct Refresh {
-    scheduled: bool,
-    running: bool,
-    again: bool,
-}
-
-#[derive(Default)]
 pub(crate) struct State {
     pub(crate) phase: Phase,
     pub(crate) repo: Option<Repository>,
@@ -69,29 +62,18 @@ pub(crate) struct State {
     pub(crate) open_stashes: HashSet<CommitId>,
     /// What stash entries changed, by commit, as far as read.
     pub(crate) stash_changes: HashMap<CommitId, Vec<term_git::ChangedFile>>,
-    /// The stash entries whose changes are being read.
-    pub(crate) reading_stashes: HashSet<CommitId>,
     pub(crate) model: Model,
     pub(crate) collapsed: HashSet<Section>,
     /// The commits whose files show.
     pub(crate) open_commits: HashSet<CommitId>,
     /// What commits changed, by hash, as far as read.
     pub(crate) commit_changes: HashMap<CommitId, term_git::CommitChanges>,
-    /// The commits whose changes are being read.
-    pub(crate) reading_changes: HashSet<CommitId>,
     /// How many more pages of history the user asked for.
     pub(crate) more_pages: usize,
-    /// What follows the commit that runs: a push, or a pull and then a push.
-    pub(crate) after_commit: Option<Task>,
-    /// Whether a push follows the pull that runs.
-    pub(crate) push_after_pull: bool,
     pub(crate) busy: Option<Busy>,
     pub(crate) problem: Option<Problem>,
-    /// The rows the open context menu acts on.
-    pub(crate) menu_keys: Vec<RowKey>,
     /// The only rows the last refresh changed, when no other row did; the list then reloads just these.
     pub(crate) reload_only: Option<Vec<RowKey>>,
-    refresh: Refresh,
 }
 
 /// What a refresh read from git.
@@ -111,15 +93,6 @@ pub(crate) enum Loaded {
     },
 }
 
-/// What the controller does when a refresh is asked for.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Start {
-    /// A read runs; another follows it.
-    Queued,
-    /// Read git with up to `limit` commits.
-    Read { limit: usize },
-}
-
 /// What the controller reads when a row opens.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Read {
@@ -133,37 +106,6 @@ impl State {
     /// How many commits the graph reads.
     pub(crate) fn history_limit(&self) -> usize {
         HISTORY_PAGE * (self.more_pages + 1)
-    }
-
-    /// Notes that changes on disk ask for a refresh; whether the controller has to schedule one, which it does not
-    /// while one is scheduled already.
-    pub(crate) fn schedule_refresh(&mut self) -> bool {
-        !std::mem::replace(&mut self.refresh.scheduled, true)
-    }
-
-    /// Starts a refresh now, or right after the one that runs.
-    pub(crate) fn start_refresh(&mut self) -> Start {
-        self.refresh.scheduled = false;
-        if self.refresh.running {
-            self.refresh.again = true;
-            Start::Queued
-        } else {
-            self.refresh.running = true;
-            Start::Read {
-                limit: self.history_limit(),
-            }
-        }
-    }
-
-    /// The read could not start; the controller schedules it again.
-    pub(crate) fn refresh_not_started(&mut self) {
-        self.refresh.running = false;
-    }
-
-    /// The read is over; whether another one was asked for while it ran.
-    pub(crate) fn refresh_finished(&mut self) -> bool {
-        self.refresh.running = false;
-        std::mem::take(&mut self.refresh.again)
     }
 
     /// Takes what a refresh read; whether anything the panel shows changed.
@@ -371,29 +313,13 @@ mod tests {
     }
 
     #[test]
-    fn a_refresh_is_scheduled_once_until_it_starts() {
-        let mut state = State::default();
-        assert!(state.schedule_refresh());
-        assert!(!state.schedule_refresh());
-        assert_eq!(state.start_refresh(), Start::Read { limit: HISTORY_PAGE });
-        assert!(state.schedule_refresh());
-    }
-
-    #[test]
-    fn a_refresh_asked_for_while_one_runs_follows_it() {
-        let mut state = State {
+    fn each_page_the_user_asked_for_reads_more_of_the_history() {
+        assert_eq!(State::default().history_limit(), HISTORY_PAGE);
+        let state = State {
             more_pages: 2,
             ..State::default()
         };
-        assert_eq!(
-            state.start_refresh(),
-            Start::Read {
-                limit: 3 * HISTORY_PAGE
-            }
-        );
-        assert_eq!(state.start_refresh(), Start::Queued);
-        assert!(state.refresh_finished());
-        assert!(!state.refresh_finished());
+        assert_eq!(state.history_limit(), 3 * HISTORY_PAGE);
     }
 
     #[test]

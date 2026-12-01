@@ -3,6 +3,7 @@ name = "xtask"
 version.workspace = true
 description = "Build tool: the app bundle, its release and deploy, its texts and themes, the structure checks and the bench"
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 publish = false
 

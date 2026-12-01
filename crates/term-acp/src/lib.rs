@@ -2,8 +2,9 @@
 //! the shared thread model, the register of agents the app knows and the ACP registry, and installing them with
 //! pinned versions on the user's word; an agent's own command on the login shell's PATH goes first.
 //!
-//! The protocol is ACP v1 through the `agent-client-protocol` crate; none of its types leave this crate, so raising
-//! its version touches nothing else. `docs/acp.md` lays down the version choice and how each update changes a thread.
+//! The protocol is ACP v1 through the `agent-client-protocol` crate; none of its types leave this crate, so raising its
+//! version touches nothing else. Dango's `docs/acp.md` lays down the version choice and how each update changes a
+//! thread.
 
 #![forbid(unsafe_code)]
 
@@ -33,3 +34,4 @@ pub use sandbox::{Effect, Sandbox};
 #[doc(hidden)]
 pub use session::fuzzing;
 pub use session::{Choice, Event, Session, SessionError};
+pub use term_agent_core::AgentSession;

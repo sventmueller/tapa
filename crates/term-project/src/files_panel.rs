@@ -37,7 +37,7 @@ pub enum Command {
     OpenBelow,
     /// Open an SVG file's drawing.
     OpenAsPreview,
-    /// Open an HTML page in a browser tab, served by the app (E131).
+    /// Open an HTML page in a browser tab, served by the app (Dango E131).
     OpenInBrowserTab,
     /// Make a new file.
     NewFile,

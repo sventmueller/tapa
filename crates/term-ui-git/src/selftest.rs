@@ -113,9 +113,10 @@ fn row_action(controller: &Workspace, action: objc2::runtime::Sel, section: Sect
 pub fn commit(controller: &(impl AsWorkspace + ?Sized), message: &str) {
     let controller = &controller.as_workspace();
     if let Some(panel) = panel::of(controller) {
-        panel.built_ui().message.setString(&term_ui::kit::ns(message));
-        panel.update_placeholder();
-        panel.commit();
+        let ui = panel.built_ui();
+        ui.message.setString(&term_ui::kit::ns(message));
+        ui.show_placeholder();
+        panel.composer().commit(&panel, None);
     }
 }
 
@@ -191,7 +192,7 @@ pub fn choose_branch(controller: &(impl AsWorkspace + ?Sized), title: &str) -> b
 pub fn refresh_ages(controller: &(impl AsWorkspace + ?Sized)) {
     let controller = &controller.as_workspace();
     if let Some(panel) = panel::of(controller) {
-        panel.refresh_ages();
+        panel.watch().refresh_ages(&panel);
     }
 }
 
@@ -273,7 +274,7 @@ fn menu_action(controller: &Workspace, key: RowKey, action: objc2::runtime::Sel)
     let (Some(panel), Some(mtm)) = (panel::of(controller), objc2::MainThreadMarker::new()) else {
         return;
     };
-    panel.state().menu_keys = vec![key];
+    panel.list().set_menu_keys(vec![key]);
     let item = objc2_app_kit::NSMenuItem::new(mtm);
     // SAFETY: The panel's own action with a menu item as the sender, as AppKit sends it from the context menu.
     unsafe {
@@ -304,7 +305,7 @@ pub fn open_commit(controller: &(impl AsWorkspace + ?Sized), subject: &str) {
     let item = panel.item_for(&RowKey::Commit(hash));
     // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
     let row = unsafe { panel.built_ui().outline.rowForItem(Some(&item)) };
-    panel.preview_row(row);
+    panel.list().preview(&panel, row);
 }
 
 /// Selects the row of the commit titled `subject`, and only it.

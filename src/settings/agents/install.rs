@@ -238,6 +238,7 @@ impl Target {
     /// Installs `plan` of agent `id` after the user agreed where `ask`, showing how far it got.
     pub(crate) fn install(&self, id: &str, name: &str, plan: Plan, ask: bool) {
         let mtm = self.mtm();
+        let plan = term_agents::install::Plan::from(plan);
         if self.ivars().progress.borrow().contains_key(id) || (ask && !term_ui_agent::confirm_install(mtm, name, &plan))
         {
             return;
@@ -267,7 +268,7 @@ impl Target {
 
     /// Goes back to the version of agent `id` before its last update.
     pub(crate) fn rollback(&self, id: &str, name: &str) {
-        if let Err(error) = term_ui_agent::installs().rollback(id) {
+        if let Err(error) = term_agents::install::installs().rollback(id) {
             alert(
                 self.mtm(),
                 &tf("{} konnte nicht zurückgesetzt werden", &[name]),
@@ -333,7 +334,7 @@ impl Target {
         let progress = self.ivars().progress.borrow().clone();
         term_base::thread::detach_or_run("agent programs", move || {
             let env = term_ui::workspace_host::environment(ENVIRONMENT);
-            let installs = term_ui_agent::installs();
+            let installs = term_agents::install::installs();
             let states: Vec<LineState> = agents
                 .iter()
                 .map(|agent| match progress.get(agent.id()) {
@@ -371,7 +372,7 @@ impl Target {
             return;
         };
         let busy = self.ivars().progress.borrow().get("").cloned();
-        let cached = term_ui_agent::cached_register();
+        let cached = term_agents::install::cached_register();
         let text = match (&busy, &cached) {
             (Some(busy), _) => busy.clone(),
             (None, Some((register, at))) => tf(
@@ -392,7 +393,7 @@ impl Target {
             register.installed.removeArrangedSubview(&old);
             old.removeFromSuperview();
         }
-        let installs = term_ui_agent::installs();
+        let installs = term_agents::install::installs();
         let mut ids = Vec::new();
         for agent in AcpAgent::installed_entries() {
             let Some((installed, _)) = installs.current(agent.id()) else {

@@ -1,6 +1,6 @@
-//! Properties of edits, positions and the three-way merge, checked against simple models over generated texts (E96).
-//! The seed is fixed, so two runs of `make check` try the same cases; `make fuzz ARGS=properties` sets
-//! `PROPTEST_RNG_SEED` and `PROPTEST_CASES`, which proptest reads over it. A failure is kept in
+//! Properties of edits, positions and the three-way merge, checked against simple models over generated texts (Dango
+//! E96). The seed is fixed, so two runs of `make check` try the same cases; setting `PROPTEST_RNG_SEED` and
+//! `PROPTEST_CASES` tries others, as proptest reads them over it. A failure is kept in
 //! `properties.proptest-regressions` beside this file.
 
 use proptest::prelude::*;

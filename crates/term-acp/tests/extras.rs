@@ -1,6 +1,6 @@
-//! What the overlays ask an ACP session besides the conversation (E146), against the test agent: the MCP servers go
-//! over when the session opens, only in a trusted workspace, a question beside the conversation is answered in a fork that stays out of the thread
-//! and runs no tools, and signing out reaches the agent.
+//! What the overlays ask an ACP session besides the conversation (Dango E146), against the test agent: the MCP servers
+//! go over when the session opens, only in a trusted workspace, a question beside the conversation is answered in a
+//! fork that stays out of the thread and runs no tools, and signing out reaches the agent.
 
 #![allow(clippy::unwrap_used, reason = "test helpers, which allow-unwrap-in-tests misses")]
 
@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 
 use term_acp::mcp::{McpOrigin, McpServerSpec, McpTransport};
 use term_acp::test_agent::{ASIDE_ANSWER, FORK};
-use term_acp::{Launch, Session, Untrusted};
+use term_acp::{AgentSession, Launch, Session, Untrusted};
 use term_base::testing::scratch;
 use term_process::Supervisor;
 use term_thread::{Thread, ThreadId};

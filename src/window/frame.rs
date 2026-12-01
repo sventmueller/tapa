@@ -143,24 +143,24 @@ pub(crate) struct TabWindow {
 }
 
 impl TabWindow {
-    /// The window of tab `tab` of workspace `workspace` in `window`, showing `content`, at `frame` or where a new
-    /// window opens; not on screen yet.
+    /// The window of tab `tab` of workspace `workspace` in window `window`, showing `content`, at `frame` or where a
+    /// new window opens; not on screen yet.
     pub(crate) fn new(
-        window: &Window,
+        mtm: MainThreadMarker,
+        window: u64,
         (tab, workspace): (u64, u64),
         content: &NSView,
         frame: Option<NSRect>,
         look: Look,
     ) -> Rc<TabWindow> {
-        let mtm = window.mtm;
-        let ns_window = make_ns_window(mtm, window.id(), tab, frame);
+        let ns_window = make_ns_window(mtm, window, tab, frame);
         // SAFETY: The app keeps its own reference, so closing must not release the window under it.
         unsafe { ns_window.setReleasedWhenClosed(false) };
         ns_window.setTabbingIdentifier(&ns(&format!("term.workspace.{workspace}")));
-        let toolbar = Toolbar::attach(mtm, &ns_window, window.id(), (tab, workspace));
-        let delegate = Delegate::new(mtm, window.id(), Some(tab));
+        let toolbar = Toolbar::attach(mtm, &ns_window, window, (tab, workspace));
+        let delegate = Delegate::new(mtm, window, Some(tab));
         ns_window.setDelegate(Some(ProtocolObject::from_ref(&*delegate)));
-        let (sidebar, sidebar_view) = make_sidebar(mtm, window.id(), tab);
+        let (sidebar, sidebar_view) = make_sidebar(mtm, window, tab);
         let sidebar_controller = NSViewController::new(mtm);
         sidebar_controller.setView(&sidebar_view);
         let sidebar_item = NSSplitViewItem::sidebarWithViewController(&sidebar_controller);
@@ -192,7 +192,7 @@ impl TabWindow {
             Some(frame) => ns_window.setFrame_display(frame, false),
             None => place_new(&ns_window, initial),
         }
-        let divider = watch_divider(mtm, &split, window.id(), tab);
+        let divider = watch_divider(mtm, &split, window, tab);
         let full_screen = super::full_screen::follow(&ns_window, &sidebar_view, &body);
         let this = Rc::new(TabWindow {
             tab,
@@ -216,6 +216,14 @@ impl TabWindow {
         });
         this.apply(look);
         this
+    }
+
+    /// Grows the window, new and showing `view`, until its terminal shows the settings' rows, before its shell starts.
+    pub(super) fn fit_rows(&self, view: &term_ui::TerminalView, config: &term_config::Config) {
+        self.ns.layoutIfNeeded();
+        if let Some((_, lines)) = view.grid() {
+            geometry::fit_rows(&self.ns, config, lines);
+        }
     }
 
     /// Rebuilds the attributed title only when its content or icon changed.
@@ -453,8 +461,8 @@ fn watch_divider(
         let Some(window) = try_app().and_then(|app| app.window(window)) else {
             return;
         };
-        if window.frame_of(tab).is_some_and(|frame| frame.ns.isKeyWindow()) {
-            window.sync_look(tab);
+        if window.frames.of(tab).is_some_and(|frame| frame.ns.isKeyWindow()) {
+            window.frames.sync_look(tab);
         }
     })
 }
@@ -488,7 +496,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
         // Later, as the window of this sidebar leaves the screen with the workspace it showed.
         term_base::main_soon(move || {
             if let Some(window) = try_app().and_then(|app| app.window(window)) {
-                window.pick_workspace(tab, workspace);
+                window.show_workspace(workspace, window.frames.of(tab));
             }
         });
     });

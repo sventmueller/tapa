@@ -2,8 +2,8 @@
 
 use std::io::BufRead;
 use std::sync::Arc;
-use std::sync::atomic::Ordering;
 use std::time::Duration;
+use term_agent_core::AgentSession;
 
 use serde_json::{Value, json};
 
@@ -29,8 +29,8 @@ impl Shared {
         upgraded: std::sync::mpsc::Sender<()>,
     ) {
         if let Err(error) = ws::read_upgrade(reader) {
-            if !self.stopping.load(std::sync::atomic::Ordering::SeqCst) {
-                self.fail(SessionError::Start(error.to_string()));
+            if !self.core.is_stopping() {
+                self.core.fail(SessionError::Start(error.to_string()));
             }
             return;
         }
@@ -48,7 +48,7 @@ impl Shared {
     }
 
     pub(super) fn owns_thread(&self, id: &str) -> bool {
-        let state = self.state();
+        let state = self.core.state();
         state.thread_id.as_deref().or(self.launch.resume.as_deref()) == Some(id)
             || state.shared_children.contains(id)
             || state.mapper.knows_task_thread(id)
@@ -64,7 +64,7 @@ impl Shared {
             let thread = &params["thread"];
             let Some(id) = text(thread, "id") else { return false };
             if text(thread, "parentThreadId").is_some_and(|parent| self.owns_thread(parent)) {
-                self.state().shared_children.insert(id.to_string());
+                self.core.state().shared_children.insert(id.to_string());
             }
             return self.owns_thread(id);
         }
@@ -75,14 +75,14 @@ impl Shared {
     fn remote_status(self: &Arc<Self>, status: RemoteControl) {
         let failed = matches!(status, RemoteControl::Failed(_));
         let learn = {
-            let mut state = self.state();
+            let mut state = self.core.state();
             let again = failed && matches!(state.remote, RemoteControl::Failed(_));
             if !again {
                 state.remote = status;
             }
             failed && !again
         };
-        self.emit(Event::RemoteControl);
+        self.core.emit(Event::RemoteControl);
         if learn {
             self.learn_failure();
         }
@@ -100,7 +100,7 @@ impl Shared {
                 for pause in FAILURE_READS {
                     std::thread::sleep(pause);
                     let Some(shared) = weak.upgrade() else { return };
-                    if shared.ended.load(Ordering::SeqCst) || !shared.remote_failed() {
+                    if shared.core.is_ended() || !shared.remote_failed() {
                         return;
                     }
                     if let Some(failure) = crate::remote::failure(&home) {
@@ -114,13 +114,13 @@ impl Shared {
     }
 
     fn remote_failed(&self) -> bool {
-        matches!(self.state().remote, RemoteControl::Failed(_))
+        matches!(self.core.state().remote, RemoteControl::Failed(_))
     }
 
     /// Names `failure` as the reason while the daemon still reports `errored`.
     fn remote_failure(&self, failure: Failure) {
         let changed = {
-            let mut state = self.state();
+            let mut state = self.core.state();
             let changed = matches!(state.remote, RemoteControl::Failed(known) if known != failure);
             if changed {
                 state.remote = RemoteControl::Failed(failure);
@@ -128,7 +128,7 @@ impl Shared {
             changed
         };
         if changed {
-            self.emit(Event::RemoteControl);
+            self.core.emit(Event::RemoteControl);
         }
     }
 }
@@ -136,7 +136,7 @@ impl Shared {
 impl Session {
     /// The last Remote Control status reported by the shared daemon, or off on a private server.
     pub fn remote_control(&self) -> RemoteControl {
-        self.shared.state().remote.clone()
+        self.shared.core.state().remote.clone()
     }
 
     /// Disables Remote Control for all of the daemon's clients and saves that choice.
@@ -146,8 +146,8 @@ impl Session {
         }
         let after: After = Box::new(|result, shared| {
             if let Ok(result) = result {
-                shared.state().remote = RemoteControl::read(result);
-                shared.emit(Event::RemoteControl);
+                shared.core.state().remote = RemoteControl::read(result);
+                shared.core.emit(Event::RemoteControl);
             }
         });
         Ok(self

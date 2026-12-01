@@ -28,21 +28,21 @@ pub(crate) fn prepare() {
     let _ = std::fs::create_dir_all(&project);
     let _ = std::fs::write(project.join("hello.txt"), "hello\n");
     match stand_in::claude(&project) {
-        Ok(program) => term_ui_agent::set_test_claude(program),
-        Err(error) => eprintln!("selftest: the claude stand-in: {error}"),
+        Ok(program) => term_agents::stand_in::set_test_program(program),
+        Err(error) => crate::selftest::fail(format!("the claude stand-in: {error}")),
     }
     let exe = std::env::current_exe().unwrap_or_default();
-    term_ui_agent::set_test_codex(Some(term_codex::Launch::new(
+    term_agents::stand_in::set_test_codex(Some(term_codex::Launch::new(
         exe.clone(),
         stand_in::env("codex"),
         &project,
     )));
-    term_ui_agent::set_test_opencode(Some(term_opencode::Launch::new(
+    term_agents::stand_in::set_test_opencode(Some(term_opencode::Launch::new(
         exe,
         stand_in::env("opencode"),
         &project,
     )));
-    term_ui_agent::set_test_launch(None);
+    term_agents::stand_in::set_test_launch(None);
 }
 
 /// The base path of the agents' workspace.
@@ -59,7 +59,7 @@ pub(crate) fn run(step: &str) -> bool {
         "agent" => open(argument),
         "agentsay" => {
             if let Some(tab) = front_agent() {
-                tab.type_and_send(argument);
+                tab.probe().type_and_send(argument);
             }
         }
         "agentfocus" => {
@@ -71,15 +71,15 @@ pub(crate) fn run(step: &str) -> bool {
         "agenttext" => text(argument),
         "agentrows" => rows(argument),
         "agentdialog" => {
-            let texts = front_agent().and_then(|tab| tab.dialog_texts());
+            let texts = front_agent().and_then(|tab| tab.probe().dialog_texts());
             println!("agentdialog {argument}: {texts:?}");
         }
         "agentdialogsearch" => {
-            let searched = front_agent().is_some_and(|tab| tab.search_dialog(argument));
+            let searched = front_agent().is_some_and(|tab| tab.probe().search_dialog(argument));
             println!("agentdialogsearch {argument}: {searched}");
         }
         "agentdialogpress" => {
-            let pressed = front_agent().is_some_and(|tab| tab.press_dialog_button(argument));
+            let pressed = front_agent().is_some_and(|tab| tab.probe().press_dialog_button(argument));
             println!("agentdialogpress {argument}: {pressed}");
         }
         "agentstatus" => status(argument),
@@ -106,8 +106,8 @@ fn work(part: &str) {
         return println!("agentwork {part}: no agent tab");
     };
     match part {
-        "subagents" => tab.press_work(term_ui_agent::work::Part::Subagents),
-        "background" => tab.press_work(term_ui_agent::work::Part::Background),
+        "subagents" => tab.probe().press_work(term_ui_agent::work::Part::Subagents),
+        "background" => tab.probe().press_work(term_ui_agent::work::Part::Background),
         "all" => tab.show_work(term_ui_agent::work::Part::All, None),
         other => return println!("agentwork {other}: no such part"),
     }
@@ -130,7 +130,7 @@ fn work_lines(name: &str) {
 /// Opens the agents' workspace in the window in front and an agent tab of `kind` in it.
 fn open(kind: &str) {
     let Some(window) = app().front() else {
-        return eprintln!("selftest: no window for agent:{kind}");
+        return crate::selftest::fail(format!("no window for agent:{kind}"));
     };
     window.open_workspace(project());
     let Some(workspace) = window.selected_workspace() else {
@@ -144,8 +144,8 @@ fn open(kind: &str) {
     {
         let tab = term_ui_agent::open_replay_in(&handle, workspace.base.clone(), "Claude");
         match std::fs::read_to_string(&fixture) {
-            Ok(lines) => tab.feed(&lines),
-            Err(error) => eprintln!("selftest: {}: {error}", fixture.display()),
+            Ok(lines) => tab.probe().feed(&lines),
+            Err(error) => crate::selftest::fail(format!("{}: {error}", fixture.display())),
         }
         return;
     }
@@ -155,20 +155,20 @@ fn open(kind: &str) {
         "opencode" => Agent::OpenCode,
         other => {
             let Some(id) = other.strip_prefix("acp:") else {
-                return eprintln!("selftest: no agent {other}");
+                return crate::selftest::fail(format!("no agent {other}"));
             };
             let Some(preset) = AcpAgent::presets().into_iter().find(|preset| preset.id() == id) else {
                 let Some(entry) = AcpAgent::find(id) else {
-                    return eprintln!("selftest: no ACP preset or registry entry {id}");
+                    return crate::selftest::fail(format!("no ACP preset or registry entry {id}"));
                 };
-                term_ui_agent::set_test_launch(None);
+                term_agents::stand_in::set_test_launch(None);
                 if term_ui_agent::open_agent(&handle, Agent::Acp(entry), None).is_none() {
-                    eprintln!("selftest: agent:{kind} opened no tab");
+                    crate::selftest::fail(format!("agent:{kind} opened no tab"));
                 }
                 return;
             };
             let exe = std::env::current_exe().unwrap_or_default();
-            term_ui_agent::set_test_launch(Some(term_acp::Launch::new(
+            term_agents::stand_in::set_test_launch(Some(term_acp::Launch::new(
                 id,
                 id,
                 exe,
@@ -180,7 +180,7 @@ fn open(kind: &str) {
         }
     };
     if term_ui_agent::open_agent(&handle, agent, None).is_none() {
-        eprintln!("selftest: agent:{kind} opened no tab");
+        crate::selftest::fail(format!("agent:{kind} opened no tab"));
     }
 }
 
@@ -195,17 +195,19 @@ pub(super) fn front_agent() -> Option<Rc<AgentTab>> {
 /// Answers the newest approval of the agent tab in front with `how`.
 fn answer(how: &str) {
     let Some(tab) = front_agent() else {
-        return eprintln!("selftest: no agent tab to answer");
+        return crate::selftest::fail("no agent tab to answer");
     };
     let what = match how {
         "allow" => term_ui_agent::ALLOW_ONCE,
         "always" => term_ui_agent::ALLOW_ALWAYS,
         "deny" => term_ui_agent::DENY,
-        other => return eprintln!("selftest: agentanswer:{other} is not allow, deny or always"),
+        other => return crate::selftest::fail(format!("agentanswer:{other} is not allow, deny or always")),
     };
-    let asked = tab.entry_ids(|kind| matches!(kind, term_thread::EntryKind::PermissionRequest(_)));
+    let asked = tab
+        .probe()
+        .entry_ids(|kind| matches!(kind, term_thread::EntryKind::PermissionRequest(_)));
     match asked.last() {
-        Some(id) => tab.permission(*id, what, None),
+        Some(id) => tab.probe().permission(*id, what),
         None => println!("agentanswer {how}: no approval waits"),
     }
 }
@@ -213,9 +215,9 @@ fn answer(how: &str) {
 /// Prints the cards the timeline of the agent tab in front shows.
 fn text(name: &str) {
     let Some(tab) = front_agent() else {
-        return eprintln!("selftest: no agent tab for agenttext:{name}");
+        return crate::selftest::fail(format!("no agent tab for agenttext:{name}"));
     };
-    let seen = tab.inspect();
+    let seen = tab.probe().inspect();
     println!("agenttext {name} title {:?}: {:?}", seen.title, seen.visible);
     println!("agenttext {name} cards: {:?}", tab.timeline().visible_summaries());
 }
@@ -248,10 +250,10 @@ fn status(name: &str) {
         "agentstatus {name}: agent {:?}, tab {shown:?}, sidebar {:?}, live {}, parked {}, trusted {}, note {}, app active {}",
         tab.agent_status(),
         workspace.entry().mark(),
-        tab.is_live(),
-        tab.is_parked_for_selftest(),
+        tab.probe().is_live(),
+        tab.probe().is_parked_for_selftest(),
         workspace.is_trusted(),
-        tab.trust_note_shown(),
+        tab.probe().trust_note_shown(),
         objc2_app_kit::NSApplication::sharedApplication(app().mtm).isActive()
     );
 }
@@ -269,7 +271,7 @@ fn sleep(name: &str) {
     {
         window.select_relative(-1);
     }
-    tab.check_parking_for_selftest();
+    tab.probe().check_parking_for_selftest();
     println!("agentsleep {name}: asked to park");
 }
 

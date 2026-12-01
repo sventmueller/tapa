@@ -2,11 +2,12 @@
 //! usage limits, feedback and plugins. Each answers through a `Reply`.
 
 use std::path::Path;
+use std::time::SystemTime;
 
 use serde_json::{Value, json};
 use term_thread::{RateLimit, Update};
 
-use super::{After, Event, Reply, Session, SessionError, now, reply};
+use super::{After, Event, Reply, Session, SessionError, reply};
 use crate::capabilities::Model;
 use crate::manage::{
     self, AccountState, ConfigEdit, ConfigWritten, Feedback, FeedbackSent, Forked, Login, LoginStarted, McpLogin,
@@ -24,7 +25,7 @@ fn forked(result: Value) -> Result<ThreadSummary, SessionError> {
 
 fn limits(result: Value) -> Result<Vec<RateLimit>, SessionError> {
     let snapshot = result.get("rateLimits").unwrap_or(&Value::Null);
-    Ok(crate::mapping::rate_limits(snapshot, now())
+    Ok(crate::mapping::rate_limits(snapshot, SystemTime::now())
         .into_iter()
         .filter_map(|u| match u {
             Update::RateLimit(limit) => Some(limit),
@@ -68,8 +69,8 @@ impl Session {
     pub fn models(&self, include_hidden: bool) -> Reply<Vec<Model>> {
         let after: After = Box::new(|result, shared| {
             if let Ok(result) = result {
-                shared.state().caps.learn_models(result);
-                shared.emit(Event::Capabilities);
+                shared.core.state().caps.learn_models(result);
+                shared.core.emit(Event::Capabilities);
             }
         });
         let params = json!({"includeHidden": include_hidden});
@@ -134,12 +135,12 @@ impl Session {
         let after: After = Box::new(|result, shared| {
             if let Ok(result) = result {
                 let subscription = {
-                    let mut state = shared.state();
+                    let mut state = shared.core.state();
                     state.caps.learn_account(result);
                     crate::mapping::usage_subscription(&state.caps)
                 };
-                shared.apply(vec![subscription]);
-                shared.emit(Event::Capabilities);
+                shared.core.apply(vec![subscription]);
+                shared.core.emit(Event::Capabilities);
             }
         });
         self.shared.call(
@@ -154,8 +155,8 @@ impl Session {
     pub fn logout(&self) -> Reply<()> {
         let after: After = Box::new(|result, shared| {
             if result.is_ok() {
-                shared.state().caps.account = None;
-                shared.emit(Event::Capabilities);
+                shared.core.state().caps.account = None;
+                shared.core.emit(Event::Capabilities);
             }
         });
         self.shared
@@ -183,7 +184,9 @@ impl Session {
         let after: After = Box::new(|result, shared| {
             if let Ok(result) = result {
                 let snapshot = result.get("rateLimits").unwrap_or(&Value::Null);
-                shared.apply(crate::mapping::rate_limits(snapshot, now()));
+                shared
+                    .core
+                    .apply(crate::mapping::rate_limits(snapshot, SystemTime::now()));
             }
         });
         self.shared

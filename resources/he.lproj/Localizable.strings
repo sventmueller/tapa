@@ -165,6 +165,7 @@
 "Befehlspalette …" = "לוח פקודות…";
 "Befehlszeile" = "שורת פקודה";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "עבור שרת פיתוח, באפשרותך לתת אמון באישור עד לסיום היישום.";
+"Bei {} angemeldet." = "התחברת אל {}.";
 "Beide" = "שניהם";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "אף אחד מהם לא יכול להיות ריק, להתחיל במקף או להכיל רווחים או @.";
 "Benutzer (leer: wie ssh)" = "משתמש (ריק: כמו ב‑ssh)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "שרת פיתוח";
 "Diagramm" = "תרשים";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "לא ניתן היה לאתר את הכתובת ״{}״.";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "ההתחברות אל {} נכשלה.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "ההתחברות אל {} נכשלה: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "ההתחברות ל-Remote נכשלה.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "היישום עסוק כרגע. יש לנסות שוב בעוד רגע.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "ההקלטה הגיעה לאורך המרבי שלה.";

@@ -1,6 +1,6 @@
 # Entry points only; the build logic lives in xtask/src.
 .DEFAULT_GOAL := help
-.PHONY: help build run check-dictation selftest esctest ghostty-vt icon sweep lint check perf fuzz fuzz-parser release release-notarized deploy
+.PHONY: help build run check-dictation selftest esctest ghostty-vt icon sweep lint check audit coverage perf fuzz fuzz-parser release release-notarized deploy
 
 help: ## List the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -23,10 +23,12 @@ ghostty-vt: ## Build libghostty-vt (needs zig and network) for term-fuzz's compa
 icon: ## Render assets/logo/app-icon.svg into resources/AppIcon.icns (needs resvg)
 	cargo xtask icon
 
-lint: ## Formatting, the workspace-hack (E24), clippy with warnings as errors, the files' shape and the interface texts
+lint: ## The pinned compiler, formatting, the workspace-hack (E24), the dependency graph's bans, licenses and sources, clippy with warnings as errors, the files' and types' shape, unused dependencies and the interface texts
+	cargo xtask toolchain
 	cargo fmt --all --check
 	cargo hakari generate --diff --quiet
 	cargo hakari manage-deps --dry-run --quiet
+	cargo deny --frozen check --hide-inclusion-graph bans licenses sources
 	cargo clippy --workspace --all-targets -- -D warnings
 	cargo clippy --workspace --all-targets --features tapa/selftest,term-session/fuzzing,term-process/fuzzing,term-claude/fuzzing,term-codex/fuzzing,term-opencode/fuzzing,term-acp/fuzzing,term-git/fuzzing,term-ui/fuzzing,term-suggest/fuzzing,term-project/fuzzing,term-restore/fuzzing -- -D warnings
 	cargo xtask structure
@@ -40,8 +42,15 @@ check-dictation: ## Clippy and the tests of the app and term-ui-dictation with d
 sweep: ## Remove what no build read lately from the build folders shared by all workspaces; DRY=1 only reports
 	cargo xtask sweep $(if $(DRY),--dry-run)
 
-check: sweep lint ## sweep and lint, then all tests; needs no window and no network
+check: sweep lint ## sweep and lint, then all tests and those of the vendored modalkit; needs no window and no network
 	cargo test --workspace
+	CARGO_TARGET_DIR=target/modalkit cargo test --locked --manifest-path vendor/modalkit/Cargo.toml --lib
+
+audit: ## The RustSec advisories of every dependency with cargo-deny; needs the network
+	cargo deny check --hide-inclusion-graph advisories
+
+coverage: ## Line coverage of the tests per crate into target/coverage/summary.md, with rustup's pinned toolchain; ARGS=--check fails below xtask/coverage-floors.toml, ARGS=--raise lifts the floors
+	cargo xtask coverage $(ARGS)
 
 perf: ## The bench of the plan's section 3 (E6) against the pinned Ghostty: spread, crate budgets, start and vtebench throughput of both; meaningful only on an idle Mac
 	cargo xtask perf spread
@@ -59,7 +68,8 @@ perf-suite: ## The r/CLI comparison (E26) of the release app, the pinned Ghostty
 release: ## Dry run of the release with dictation: universal app, disk image, delta updates from the images in dist/, update feed and Cask in target/release-dry-run; sends nothing anywhere
 	cargo xtask release
 
-release-notarized: check ## The current version: Developer ID, notarized by Apple, into dist/; the version unchanged
+release-notarized: check audit ## The current version: Developer ID, notarized by Apple, into dist/; the version unchanged; also checks the advisories and the coverage floors
+	cargo xtask coverage --check
 	cargo xtask release --notarize
 
 deploy: ## Notarize the next version, commit it in Cargo.toml, upload the draft, push main and its tag, then publish the release; ARGS=--minor raises the minor version, ARGS=--major the major version, ARGS=--again publishes the current version anew (owner's word only)

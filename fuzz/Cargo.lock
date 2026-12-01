@@ -2830,7 +2830,7 @@ dependencies = [
 
 [[package]]
 name = "term-acp"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "agent-client-protocol",
  "blocking",
@@ -2838,6 +2838,7 @@ dependencies = [
  "serde",
  "serde_json",
  "splat-i18n",
+ "term-agent-core",
  "term-base",
  "term-net",
  "term-process",
@@ -2854,8 +2855,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "term-agent-core"
+version = "1.0.15"
+dependencies = [
+ "base64 0.23.1",
+ "serde_json",
+ "term-base",
+ "term-process",
+ "term-thread",
+ "term-workspace-hack",
+]
+
+[[package]]
 name = "term-base"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "block2",
  "dispatch2",
@@ -2872,12 +2885,13 @@ dependencies = [
 
 [[package]]
 name = "term-claude"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "base64 0.23.1",
  "serde",
  "serde_json",
  "splat-i18n",
+ "term-agent-core",
  "term-base",
  "term-process",
  "term-thread",
@@ -2894,11 +2908,13 @@ dependencies = [
 
 [[package]]
 name = "term-codex"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
- "base64 0.23.1",
+ "rusqlite",
  "serde",
  "serde_json",
+ "splat-i18n",
+ "term-agent-core",
  "term-base",
  "term-process",
  "term-thread",
@@ -2915,7 +2931,7 @@ dependencies = [
 
 [[package]]
 name = "term-config"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "serde",
  "term-base",
@@ -2926,7 +2942,7 @@ dependencies = [
 
 [[package]]
 name = "term-git"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "libc",
  "serde",
@@ -2947,7 +2963,7 @@ dependencies = [
 
 [[package]]
 name = "term-net"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "sha2",
  "term-base",
@@ -2957,11 +2973,13 @@ dependencies = [
 
 [[package]]
 name = "term-opencode"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "base64 0.23.1",
  "serde",
  "serde_json",
+ "splat-i18n",
+ "term-agent-core",
  "term-base",
  "term-process",
  "term-thread",
@@ -2978,7 +2996,7 @@ dependencies = [
 
 [[package]]
 name = "term-panes"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "serde",
  "term-workspace-hack",
@@ -2986,7 +3004,7 @@ dependencies = [
 
 [[package]]
 name = "term-process"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "libc",
  "term-base",
@@ -3003,7 +3021,7 @@ dependencies = [
 
 [[package]]
 name = "term-project"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "ignore",
  "notify",
@@ -3023,7 +3041,7 @@ dependencies = [
 
 [[package]]
 name = "term-remote"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "serde",
  "serde_json",
@@ -3034,7 +3052,7 @@ dependencies = [
 
 [[package]]
 name = "term-render"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "block2",
  "objc2",
@@ -3053,7 +3071,7 @@ dependencies = [
 
 [[package]]
 name = "term-restore"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "serde",
  "serde_json",
@@ -3073,7 +3091,7 @@ dependencies = [
 
 [[package]]
 name = "term-session"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "libc",
  "memchr",
@@ -3093,9 +3111,10 @@ dependencies = [
 
 [[package]]
 name = "term-suggest"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "libc",
+ "memchr",
  "rusqlite",
  "serde",
  "serde_json",
@@ -3114,7 +3133,7 @@ dependencies = [
 
 [[package]]
 name = "term-thread"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "serde",
  "serde_json",
@@ -3124,7 +3143,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "block2",
  "dispatch2",
@@ -3159,7 +3178,7 @@ dependencies = [
 
 [[package]]
 name = "term-vim"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "modalkit",
  "regex",
@@ -3169,7 +3188,7 @@ dependencies = [
 
 [[package]]
 name = "term-vt"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "libc",
  "memchr",
@@ -3183,7 +3202,7 @@ dependencies = [
 
 [[package]]
 name = "term-workspace-hack"
-version = "1.0.12"
+version = "1.0.15"
 dependencies = [
  "aho-corasick",
  "base64 0.23.1",

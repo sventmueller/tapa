@@ -69,14 +69,16 @@ pub(crate) fn start(launch: Launch, supervisor: &Supervisor, inbox: &Arc<Inbox>)
         AgentPath::OpenCode { program, version } => opencode(program, version, common, supervisor, inbox),
         AgentPath::Acp(launch) => acp(*launch, common, supervisor, inbox),
         #[cfg(any(test, feature = "selftest"))]
-        AgentPath::Scripted(script) => Ok(Backend::Script(crate::script::Session::start(
+        AgentPath::Scripted(script) => Ok(Backend::new(crate::script::Session::start(
             script,
             common.folder,
             common.thread,
-            inbox.script(),
+            inbox.sink(),
         ))),
         #[cfg(any(test, feature = "selftest"))]
-        AgentPath::Replay(replay) => Ok(Backend::Replay(Box::new(std::cell::RefCell::new(*replay)))),
+        AgentPath::Replay(replay) => Ok(Backend::new(crate::backend::Replaying(std::cell::RefCell::new(
+            *replay,
+        )))),
     }
 }
 
@@ -138,8 +140,8 @@ fn claude(
     inbox: &Arc<Inbox>,
 ) -> Result<Backend, LaunchError> {
     let launch = claude_launch(program, claude, &mut common);
-    term_claude::Session::start(supervisor, &launch, common.thread, inbox.claude())
-        .map(Backend::Claude)
+    term_claude::Session::start(supervisor, &launch, common.thread, inbox.sink())
+        .map(Backend::new)
         .map_err(|error| match error {
             term_claude::SessionError::NotFound(program) => LaunchError::NotFound(program),
             other => LaunchError::Start(other.to_string()),
@@ -168,8 +170,8 @@ fn codex(
         launch.approval = Some(mode.approval);
         launch.sandbox = Some(mode.sandbox);
     }
-    term_codex::Session::start(supervisor, launch, common.thread, inbox.codex())
-        .map(Backend::Codex)
+    term_codex::Session::start(supervisor, launch, common.thread, inbox.sink())
+        .map(Backend::new)
         .map_err(|error| match error {
             term_codex::SessionError::NotFound(program) => LaunchError::NotFound(program),
             other => LaunchError::Start(other.to_string()),
@@ -189,8 +191,8 @@ fn opencode(
     launch.resume = common.resume;
     launch.agent = common.choices.mode;
     launch.trusted = common.trusted;
-    term_opencode::Session::start(supervisor, launch, common.thread, inbox.opencode())
-        .map(Backend::OpenCode)
+    term_opencode::Session::start(supervisor, launch, common.thread, inbox.sink())
+        .map(Backend::new)
         .map_err(|error| match error {
             term_opencode::SessionError::NotFound(program) => LaunchError::NotFound(program),
             other => LaunchError::Start(other.to_string()),
@@ -208,8 +210,8 @@ fn acp(
     if common.resume.is_some() {
         launch.resume = common.resume;
     }
-    term_acp::Session::start(supervisor, launch, common.thread, inbox.acp())
-        .map(Backend::Acp)
+    term_acp::Session::start(supervisor, launch, common.thread, inbox.sink())
+        .map(Backend::new)
         .map_err(|error| match error {
             term_acp::SessionError::NotFound(program) => LaunchError::NotFound(program),
             term_acp::SessionError::Start(why) => LaunchError::Start(why),

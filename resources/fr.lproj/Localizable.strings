@@ -165,6 +165,7 @@
 "Befehlspalette …" = "Palette de commandes…";
 "Befehlszeile" = "Ligne de commande";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Pour un serveur de développement, vous pouvez faire confiance au certificat jusqu’à ce que vous quittiez l’app.";
+"Bei {} angemeldet." = "Connecté à {}.";
 "Beide" = "Les deux";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "Aucun des deux ne peut être vide, commencer par un tiret ni contenir d’espaces ou de @.";
 "Benutzer (leer: wie ssh)" = "Utilisateur (vide : comme ssh)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "Serveur de dev";
 "Diagramm" = "Diagramme";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "Impossible de résoudre l’adresse « {} ».";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "La connexion à {} a échoué.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "La connexion à {} a échoué : {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Échec de la connexion au dépôt distant.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "L’app est occupée pour le moment. Réessayez dans un instant.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "L’enregistrement a atteint sa durée maximale.";

@@ -66,7 +66,7 @@ define_class!(
     unsafe impl NSObjectProtocol for OutputTab {}
 
     impl OutputTab {
-        #[unsafe(method(ideAgentOutputOpen:))]
+        #[unsafe(method(termAgentOutputOpen:))]
         fn open_action(&self, _sender: Option<&AnyObject>) {
             guarded((), || self.open_in_editor());
         }
@@ -108,7 +108,7 @@ struct Look {
     agent_file: Option<PathBuf>,
     streamed: String,
     logs: Vec<PathBuf>,
-    session: Option<term_claude::Session>,
+    session: Option<term_agents::Handle>,
 }
 
 impl OutputTab {
@@ -213,8 +213,8 @@ impl OutputTab {
             });
         };
         match look.session.take() {
-            Some(session) => session.task_output(&self.ivars().task).then(move |output| {
-                let text = output.map(|o| o.output).unwrap_or_else(|_| look.streamed.clone());
+            Some(session) => session.task_output(&self.ivars().task, move |output| {
+                let text = output.unwrap_or_else(|| look.streamed.clone());
                 found(text, look);
             }),
             None => found(look.streamed.clone(), look),
@@ -352,7 +352,7 @@ impl OutputUi {
         state.setTextColor(Some(&NSColor::secondaryLabelColor()));
         // SAFETY: Without a target and an action the button sends nothing until `set_action` gives it both.
         let open = unsafe { NSButton::buttonWithTitle_target_action(&ns(t("Im Editor öffnen")), None, None, mtm) };
-        set_action(&open, tab, sel!(ideAgentOutputOpen:));
+        set_action(&open, tab, sel!(termAgentOutputOpen:));
         open.setBezelStyle(NSBezelStyle::Push);
         open.setControlSize(NSControlSize::Small);
         open.setFont(Some(&crate::common::style::small_system()));

@@ -165,6 +165,7 @@
 "Befehlspalette …" = "Paleta d’ordres…";
 "Befehlszeile" = "Línia d’ordres";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Si és un servidor de desenvolupament, pots confiar en el certificat fins que surtis de l’app.";
+"Bei {} angemeldet." = "S’ha iniciat la sessió a {}.";
 "Beide" = "Totes dues";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "Cap dels dos pot estar buit, començar amb un guionet ni contenir espais o @.";
 "Benutzer (leer: wie ssh)" = "Usuari (buit: com ssh)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "Servidor de desenvolupament";
 "Diagramm" = "Diagrama";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "No s’ha pogut resoldre l’adreça “{}”.";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "No s’ha pogut iniciar la sessió a {}.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "No s’ha pogut iniciar la sessió a {}: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "No s’ha pogut iniciar la sessió al remot.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "L’app està ocupada ara mateix. Torna‑ho a provar d’aquí a un moment.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "La gravació ha arribat a la durada màxima.";

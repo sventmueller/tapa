@@ -1,12 +1,13 @@
 //! The Git panel's controller for what it shows: building it for a workspace, reading git on the git lane when the
 //! folder changed, handing the result to the model and bringing the views in line.
 
+use std::cell::Cell;
 use std::path::Path;
 use std::time::Duration;
 
 use term_git::{Git, Policy, Status, StatusOptions, Untracked};
 
-use super::model::{Loaded, Model, Phase, RowKey, Section, Start};
+use super::model::{Loaded, Model, Phase, RowKey, Section};
 use super::panel::{GitPanel, with_panel};
 use super::text::{Problem, problem};
 use super::work;
@@ -26,6 +27,149 @@ pub(crate) const STATUS: StatusOptions = StatusOptions {
     untracked: Untracked::Folders,
     ignored: false,
 };
+
+/// When the panel reads git: changes on disk on view once they settled, others once something of the panel shows,
+/// one read at a time; and the ages of the commits, said again every minute while the page shows.
+#[derive(Default)]
+pub(crate) struct Watch {
+    /// A read waits for changes on disk to settle.
+    scheduled: Cell<bool>,
+    running: Cell<bool>,
+    /// A read was asked for while one ran, and follows it.
+    again: Cell<bool>,
+    /// Git changed something while nothing of the panel showed, so it reads git again once something does.
+    unread: Cell<bool>,
+    /// Whether the ages of the commits are said again every minute, which only a panel on view does.
+    ages: Cell<bool>,
+}
+
+impl Watch {
+    /// Something changed on disk: git is read again where the panel or its branch shows, else once it does.
+    pub(crate) fn changed(&self, panel: &GitPanel) {
+        if panel.on_view() {
+            self.schedule(panel);
+        } else {
+            self.unread.set(true);
+        }
+    }
+
+    /// Reads git if something changed since the panel last showed.
+    pub(crate) fn read_if_unread(&self, panel: &GitPanel) {
+        if self.unread.replace(false) {
+            self.start(panel);
+        }
+    }
+
+    /// Reads git again once changes on disk have settled.
+    fn schedule(&self, panel: &GitPanel) {
+        if self.schedule_once() {
+            let id = panel.id();
+            main_after(DEBOUNCE, move || with_panel(id, GitPanel::start_refresh));
+        }
+    }
+
+    /// Notes that a read waits for changes on disk to settle; whether it has to be scheduled, which it does not while
+    /// one waits already.
+    fn schedule_once(&self) -> bool {
+        !self.scheduled.replace(true)
+    }
+
+    /// Reads git now, or right after the read that is running.
+    pub(crate) fn start(&self, panel: &GitPanel) {
+        if !self.begin_read() {
+            return;
+        }
+        let limit = panel.read().history_limit();
+        let root = panel.root().to_path_buf();
+        let policy = panel.policy();
+        let id = panel.id();
+        let queued = work::local(
+            move || load(&root, policy, limit),
+            move |loaded| with_panel(id, |panel| panel.watch().loaded(panel, loaded)),
+        );
+        if !queued {
+            self.running.set(false);
+            self.schedule(panel);
+        }
+    }
+
+    /// Notes that a read starts now; false while one runs, after which another one follows.
+    fn begin_read(&self) -> bool {
+        self.scheduled.set(false);
+        if self.running.get() {
+            self.again.set(true);
+            return false;
+        }
+        self.running.set(true);
+        true
+    }
+
+    /// The read is over; whether another one was asked for while it ran.
+    fn read_over(&self) -> bool {
+        self.running.set(false);
+        self.again.take()
+    }
+
+    fn loaded(&self, panel: &GitPanel, loaded: Option<Loaded>) {
+        let again = self.read_over();
+        let loaded =
+            loaded.unwrap_or_else(|| Loaded::Failed(Problem::plain(splat_i18n::t("Git ist unerwartet abgebrochen."))));
+        let changed = panel.state().apply(loaded);
+        if changed {
+            panel.show_phase();
+        }
+        if again {
+            self.schedule(panel);
+        }
+        super::diff::refresh_for(panel.root());
+    }
+
+    /// The page came into view: git is read where it changed meanwhile, and the commits' ages are said again from now
+    /// on.
+    pub(crate) fn came_into_view(&self, panel: &GitPanel) {
+        self.read_if_unread(panel);
+        if !self.ages.replace(true) {
+            self.schedule_ages(panel);
+        }
+    }
+
+    /// The views went, and with them the commits' ages, until the page comes into view again.
+    pub(crate) fn release(&self) {
+        self.ages.set(false);
+    }
+
+    /// Says the ages of the commits again every `AGE_INTERVAL` while the panel shows; the timer stops with the first
+    /// turn that finds it out of view, and its coming into view starts it again.
+    fn schedule_ages(&self, panel: &GitPanel) {
+        let id = panel.id();
+        main_after(AGE_INTERVAL, move || {
+            with_panel(id, |panel| {
+                let watch = panel.watch();
+                if watch.refresh_ages(panel) {
+                    watch.schedule_ages(panel);
+                } else {
+                    watch.ages.set(false);
+                }
+            });
+        });
+    }
+
+    /// Reloads the commit rows, whose views compute their age when they are made; whether the panel shows.
+    pub(crate) fn refresh_ages(&self, panel: &GitPanel) -> bool {
+        let Some(ui) = panel.ui() else { return false };
+        let page = &ui.page;
+        let showing = page.window().is_some_and(|w| w.isVisible()) && !page.isHiddenOrHasHiddenAncestor();
+        if !showing {
+            return false;
+        }
+        if !panel.read().model.commits.is_empty() {
+            let item = panel.item_for(&RowKey::Section(Section::Commits));
+            // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
+            unsafe { ui.outline.reloadItem_reloadChildren(Some(&item), true) };
+        }
+        true
+    }
+}
 
 impl GitPanel {
     /// The panel of `workspace`, built for its base path the first time and reading the repository from then on.
@@ -60,86 +204,9 @@ impl GitPanel {
         self.start_refresh();
     }
 
-    /// Says the ages of the commits again every `AGE_INTERVAL` while the panel shows; the timer stops with the first
-    /// turn that finds it out of view, and its coming into view starts it again.
-    pub(crate) fn schedule_ages(&self) {
-        let id = self.id();
-        main_after(AGE_INTERVAL, move || {
-            with_panel(id, |panel| {
-                if panel.refresh_ages() {
-                    panel.schedule_ages();
-                } else {
-                    panel.stop_ages();
-                }
-            });
-        });
-    }
-
-    /// Reloads the commit rows, whose views compute their age when they are made; whether the panel shows.
-    pub(crate) fn refresh_ages(&self) -> bool {
-        let Some(ui) = self.ui() else { return false };
-        let page = &ui.page;
-        let showing = page.window().is_some_and(|w| w.isVisible()) && !page.isHiddenOrHasHiddenAncestor();
-        if !showing {
-            return false;
-        }
-        if !self.read().model.commits.is_empty() {
-            let item = self.item_for(&RowKey::Section(Section::Commits));
-            // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
-            unsafe { ui.outline.reloadItem_reloadChildren(Some(&item), true) };
-        }
-        true
-    }
-
-    /// Something changed on disk: git is read again where the panel or its branch shows, else once it does.
-    pub(crate) fn changed(&self) {
-        if self.on_view() {
-            self.schedule_refresh();
-        } else {
-            self.mark_unread();
-        }
-    }
-
-    /// Reads git again once changes on disk have settled.
-    pub(crate) fn schedule_refresh(&self) {
-        if self.state().schedule_refresh() {
-            let id = self.id();
-            main_after(DEBOUNCE, move || with_panel(id, GitPanel::start_refresh));
-        }
-    }
-
     /// Reads git now, or right after the read that is running.
     pub(crate) fn start_refresh(&self) {
-        let start = self.state().start_refresh();
-        let limit = match start {
-            Start::Queued => return,
-            Start::Read { limit } => limit,
-        };
-        let root = self.root().to_path_buf();
-        let policy = self.policy();
-        let id = self.id();
-        let queued = work::local(
-            move || load(&root, policy, limit),
-            move |loaded| with_panel(id, |p| p.loaded(loaded)),
-        );
-        if !queued {
-            self.state().refresh_not_started();
-            self.schedule_refresh();
-        }
-    }
-
-    fn loaded(&self, loaded: Option<Loaded>) {
-        let again = self.state().refresh_finished();
-        let loaded =
-            loaded.unwrap_or_else(|| Loaded::Failed(Problem::plain(splat_i18n::t("Git ist unerwartet abgebrochen."))));
-        let changed = self.state().apply(loaded);
-        if changed {
-            self.show_phase();
-        }
-        if again {
-            self.schedule_refresh();
-        }
-        super::diff::refresh_for(self.root());
+        self.watch().start(self);
     }
 
     /// Puts every view in line with the state, as far as they are built, and the toolbars and the sidebar's count.
@@ -152,12 +219,14 @@ impl GitPanel {
             ui.show_phase(self, &phase);
             ui.untrusted.setHidden(self.policy() == Policy::Trusted);
         }
-        if phase == Phase::Ready && self.ui().is_some() {
+        if phase == Phase::Ready
+            && let Some(ui) = self.ui()
+        {
             self.update_header();
-            self.reload_outline();
+            self.list().reload(self);
             self.update_busy();
-            self.update_banner();
-            self.update_problem();
+            ui.show_banner(&self.read());
+            self.show_problem();
         }
         self.refresh_toolbar();
         if let Some(controller) = self.controller() {
@@ -168,10 +237,11 @@ impl GitPanel {
     /// Shows `problem` above the list, or hides it.
     pub(crate) fn set_problem(&self, problem: Option<Problem>) {
         self.state().problem = problem;
-        self.update_problem();
+        self.show_problem();
     }
 
-    fn update_problem(&self) {
+    /// Shows the problem the state holds above the list, or hides it.
+    pub(crate) fn show_problem(&self) {
         let problem = self.read().problem.clone();
         if let Some(ui) = self.ui() {
             ui.show_problem(problem.as_ref());
@@ -245,6 +315,24 @@ pub(crate) fn policy_of(workspace: &Workspace) -> Policy {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_read_is_scheduled_once_until_it_starts() {
+        let watch = Watch::default();
+        assert!(watch.schedule_once());
+        assert!(!watch.schedule_once());
+        assert!(watch.begin_read());
+        assert!(watch.schedule_once());
+    }
+
+    #[test]
+    fn a_read_asked_for_while_one_runs_follows_it() {
+        let watch = Watch::default();
+        assert!(watch.begin_read());
+        assert!(!watch.begin_read());
+        assert!(watch.read_over());
+        assert!(!watch.read_over());
+    }
 
     #[test]
     fn an_untracked_folder_is_one_row_however_many_files_it_holds() {

@@ -109,7 +109,8 @@ fn prepare(window: u64, tab: u64) -> Option<Retained<NSMenu>> {
         return None;
     }
     let base = own
-        .workspace_of_tab(tab)
+        .workspaces
+        .of_tab(tab)
         .map_or_else(term_base::home, |workspace| workspace.base.clone());
     let this = PlusMenu::alloc(mtm).set_ivars(Ivars {
         window,

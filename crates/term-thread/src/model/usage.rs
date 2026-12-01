@@ -34,7 +34,7 @@ pub struct Usage {
     /// hides what is `None`.
     pub breakdown: Option<ContextBreakdown>,
     /// Whether the agent runs on a subscription rather than an API key: its use counts against the plan's limits,
-    /// and the cost it reports is what the tokens would cost through the API, not what the user pays (E57).
+    /// and the cost it reports is what the tokens would cost through the API, not what the user pays (Dango E57).
     pub subscription: bool,
 }
 
@@ -44,7 +44,7 @@ impl Usage {
         self.turns.last()
     }
 
-    /// What the thread costs the user so far: nothing to show on a subscription (E57).
+    /// What the thread costs the user so far: nothing to show on a subscription (Dango E57).
     pub fn billed_cost(&self) -> Option<f64> {
         self.cost_usd.filter(|_| !self.subscription)
     }

@@ -4,14 +4,14 @@
 use objc2_app_kit::NSTextField;
 use splat_i18n::t;
 
-use super::backend::Backend;
+use super::backend::Manage;
 use super::model::{Blocked, FeedbackKind};
 use super::{Open, answer, rows};
 use crate::tab::AgentTab;
 use crate::ui;
 use term_base::explain::Explained;
 
-pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Backend) {
+pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Manage) {
     if !super::needs_session(tab, open, backend) {
         return;
     }
@@ -46,7 +46,7 @@ pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Backend) {
     ]);
     open.frame.set_notice(None);
     let send = rows::button(mtm, open, t("Senden …"), move |tab| {
-        let Some(open) = tab.dialog.borrow().clone() else {
+        let Some(open) = tab.overlays.current() else {
             return;
         };
         let description = open.text("description");

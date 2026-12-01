@@ -6,6 +6,7 @@
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use term_claude::PlanAnswer;
+use term_claude::control::PlanFrame;
 use term_claude::replay::Replay;
 use term_thread::{
     Activity, BackgroundKind, ContextGroup, ContextKind, Decision, EntryKind, ErrorKind, HookOutcome, Lane,

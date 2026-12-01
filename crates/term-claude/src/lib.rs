@@ -1,6 +1,6 @@
 //! The Claude connection (E21): the installed `claude` CLI in stream-json mode, as the official extension drives it,
 //! without passing for the extension. Frames are read leniently; what the app does not know is kept raw and
-//! ignored, never fatal. `docs/claude-mapping.md` lays down how each frame changes the thread.
+//! ignored, never fatal. Dango's `docs/claude-mapping.md` lays down how each frame changes the thread.
 
 #![forbid(unsafe_code)]
 
@@ -30,6 +30,7 @@ pub use protocol::Message;
 #[doc(hidden)]
 pub use replay::fuzzing;
 pub use session::{Event, RemoteControl, Reply, Session, SessionError};
+pub use term_agent_core::AgentSession;
 
 /// The id of the Claude connection in the agent register and on its threads.
 pub const AGENT: &str = "claude";

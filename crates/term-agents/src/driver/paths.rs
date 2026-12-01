@@ -1,36 +1,55 @@
-//! What only one path offers to the user's session, as Claude's calls are reached through `Driver::claude`: the
-//! sessions of Codex, OpenCode and an ACP agent for their overlays, models, modes and management, and permission
-//! answers with any option a request offers.
+//! What only one path offers to the user's session: its session by type and its handle, for its overlays, models,
+//! modes and management, and permission answers with any option a request offers.
 
+use term_agent_core::{AgentSession, Choice};
 use term_thread::EntryKind;
 
 use super::{AnswerError, Driver};
 
 impl Driver {
-    /// The Codex session, for what only Codex offers, such as its overlays, its settings and its stored threads;
+    /// The session as its path's own type `S`, such as `term_claude::Session`, for what only that path offers;
     /// `None` on the other paths.
-    pub fn codex(&self) -> Option<&term_codex::Session> {
-        self.backend.codex()
+    pub fn session<S: AgentSession>(&self) -> Option<&S> {
+        self.backend.get()
     }
 
-    /// The OpenCode session, for what only OpenCode offers, such as its overlays, agents, models and reverting its
-    /// stored session; `None` on the other paths.
-    pub fn opencode(&self) -> Option<&term_opencode::Session> {
-        self.backend.opencode()
+    /// The session's handle for what only some paths offer; `None` for the scripted session and a played recording.
+    pub fn handle(&self) -> Option<crate::Handle> {
+        crate::Handle::of(&self.backend)
     }
 
-    /// The ACP session, for what only an ACP agent offers, such as its sign-in, settings and overlays; `None` on the
-    /// other paths.
-    pub fn acp(&self) -> Option<&term_acp::Session> {
-        self.backend.acp()
+    /// The session's handle while it rests and may be released and resumed later.
+    pub fn parkable(&self) -> Option<crate::Handle> {
+        if !self.is_ready() || self.is_working() {
+            return None;
+        }
+        self.handle().filter(crate::Handle::can_park)
     }
 
     /// Answers the permission request `request` with the option at `option` in its list, such as allowing a command
-    /// for the whole session, or with none, which dismisses it; on Codex, OpenCode and ACP.
+    /// for the whole session, or with none, which dismisses it; on the paths whose answer is one of the request's
+    /// options.
     pub fn answer_option(&mut self, request: &str, option: Option<usize>) -> Result<(), AnswerError> {
-        let Some(EntryKind::PermissionRequest(asked)) = self.pending(request) else {
+        let Some(EntryKind::PermissionRequest(_)) = self.pending(request) else {
             return Err(AnswerError::NoRequest(request.into()));
         };
-        self.backend.option(&asked, option).map_err(AnswerError::Path)
+        let choice = option.map_or(Choice::Dismiss, Choice::Option);
+        self.backend.answer_option(request, choice).map_err(AnswerError::Path)
+    }
+
+    /// The modes and settings the session lets the user choose, as an ACP agent's; `None` where the path has its
+    /// own, as Claude has.
+    pub fn settings(&self) -> Option<term_thread::Capabilities> {
+        self.backend.settings()
+    }
+
+    /// Switches the session to the mode `mode` of its settings; the path's words where it cannot.
+    pub fn set_mode(&self, mode: &str) -> Result<(), String> {
+        self.backend.set_mode(mode)
+    }
+
+    /// Sets the setting `option` of its settings to `value`; the path's words where it cannot.
+    pub fn set_option(&self, option: &str, value: &str) -> Result<(), String> {
+        self.backend.set_option(option, value)
     }
 }

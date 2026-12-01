@@ -1,17 +1,21 @@
 //! One git process per call, through the supervisor, with the user's environment, limits on what it may print, and an
 //! end that can be waited for, cancelled or timed out.
 
+use std::collections::HashMap;
 use std::ffi::{OsStr, OsString};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant, SystemTime};
 
 use term_process::pipes::{Pipes, Stream};
 use term_process::tail::Tail;
 use term_process::tool;
 use term_process::{Ending, Kind, ProcessId, Spawned, Supervisor};
+
+use term_base::LockIgnoringPoison;
+use term_base::git_files::Found;
 
 use crate::error::{Error, Result};
 use crate::neutral::{self, Policy, UserConfig};
@@ -91,7 +95,15 @@ struct Inner {
     program: Option<PathBuf>,
     environment: Vec<(OsString, OsString)>,
     supervisor: Supervisor,
+    /// The submodules each index records, by git folder, while the index is unchanged.
+    gitlinks: Mutex<HashMap<PathBuf, (IndexStamp, Vec<PathBuf>)>>,
 }
+
+/// When an index last changed and how large it is, `None` when there is none.
+type IndexStamp = Option<(SystemTime, u64)>;
+
+/// The most indexes whose submodules are remembered.
+const GITLINKS_KEPT: usize = 64;
 
 impl std::fmt::Debug for Git {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -115,6 +127,7 @@ impl Git {
                 program,
                 environment,
                 supervisor: supervisor.clone(),
+                gitlinks: Mutex::new(HashMap::new()),
             }),
         }
     }
@@ -145,7 +158,9 @@ impl Git {
     pub(crate) fn run(&self, mut call: Call<'_>) -> Result<Output> {
         let program = self.inner.program.as_ref().ok_or(Error::GitMissing)?;
         if call.policy == Policy::Untrusted {
-            let neutral = neutral::environment(call.dir, &self.inner.environment, |at| self.users(at))?;
+            let neutral = neutral::environment(call.dir, &self.inner.environment, |at| self.users(at), &|found| {
+                self.gitlinks(found)
+            })?;
             call.env.extend(neutral);
         }
         self.run_program(program, call)
@@ -162,6 +177,36 @@ impl Git {
                 .map(|output| output.stdout)
         };
         UserConfig::parse(&[read("--system"), read("--global")])
+    }
+
+    /// The submodules the index of `found` records, as paths below its working tree; git's own reading of the index
+    /// with the settings that hold whatever the repository configures, as `ls-files` runs nothing else.
+    fn gitlinks(&self, found: &Found) -> Result<Vec<PathBuf>> {
+        let stamp = std::fs::metadata(found.git_dir.join("index"))
+            .ok()
+            .and_then(|meta| Some((meta.modified().ok()?, meta.len())));
+        if let Some((known, links)) = self.inner.gitlinks.lock_ignoring_poison().get(&found.git_dir)
+            && *known == stamp
+            && stamp.is_some()
+        {
+            return Ok(links.clone());
+        }
+        let call =
+            Call::new(&found.root, ["ls-files", "--stage", "-z"], Policy::Trusted).envs(&neutral::fixed_environment());
+        let output = self.run(call)?;
+        if output.code != 0 {
+            return Err(Error::UncheckedConfig {
+                path: found.git_dir.join("index"),
+                why: "an index git cannot list, so its submodules cannot be checked",
+            });
+        }
+        let links = neutral::gitlinks(&output.stdout);
+        let mut known = self.inner.gitlinks.lock_ignoring_poison();
+        if known.len() >= GITLINKS_KEPT {
+            known.clear();
+        }
+        known.insert(found.git_dir.clone(), (stamp, links.clone()));
+        Ok(links)
     }
 
     /// Runs another program the same way.

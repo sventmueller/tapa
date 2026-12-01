@@ -16,9 +16,7 @@ use std::sync::{Condvar, Mutex};
 use std::time::{Duration, Instant};
 
 use term_base::{IgnoringPoison, LockIgnoringPoison};
-pub(crate) use term_restore::{
-    Saved, SavedAgent, SavedBrowser, SavedFile, SavedGroup, SavedSession, SavedWindow, SavedWorkspace,
-};
+pub(crate) use term_restore::{Saved, SavedGroup, SavedSession, SavedWindow, SavedWorkspace};
 use term_restore::{VERSION, read};
 
 use self::arrival::{Arrival, NotNow, Stored, Waited};

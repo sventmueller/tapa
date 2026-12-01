@@ -1,6 +1,7 @@
 //! The user's answers to the server's requests, and the settings the next turn carries.
 
 use serde_json::{Value, json};
+use term_agent_core::AgentSession;
 use term_thread::{Answer, Decision, Status, Update};
 
 use super::{Ask, Choice, Event, Session, SessionError};
@@ -15,7 +16,7 @@ impl Session {
         answer: impl FnOnce(&Ask) -> Result<(Value, Decision), SessionError>,
     ) -> Result<(), SessionError> {
         let updates = {
-            let mut state = self.shared.state();
+            let mut state = self.shared.core.state();
             let Some(ask) = state.asks.get(request) else {
                 return Err(SessionError::UnknownRequest(request.to_string()));
             };
@@ -29,7 +30,7 @@ impl Session {
             }
             updates
         };
-        self.shared.apply(updates);
+        self.shared.core.apply(updates);
         Ok(())
     }
 
@@ -83,9 +84,9 @@ impl Session {
         if self.is_ended() {
             return Err(SessionError::Closed);
         }
-        let updates = update(&mut self.shared.state());
-        self.shared.apply(updates);
-        self.shared.emit(Event::Capabilities);
+        let updates = update(&mut self.shared.core.state());
+        self.shared.core.apply(updates);
+        self.shared.core.emit(Event::Capabilities);
         Ok(())
     }
 

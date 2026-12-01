@@ -102,7 +102,7 @@ define_class!(
         fn search_tabs(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 self.on_window(|window| {
-                    if let Some(frame) = window.frame_of(self.ivars().tab) {
+                    if let Some(frame) = window.frames.of(self.ivars().tab) {
                         crate::switcher::toggle_in(&frame.ns);
                     }
                 });
@@ -113,7 +113,7 @@ define_class!(
         fn show_activity(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 self.on_window(|window| {
-                    if let Some(toolbar) = window.frame_of(self.ivars().tab).and_then(|frame| frame.ns.toolbar())
+                    if let Some(toolbar) = window.frames.of(self.ivars().tab).and_then(|frame| frame.ns.toolbar())
                         && let Some(item) = toolbar.items().iter().find(|item| *item.itemIdentifier() == *ns(ACTIVITY))
                     {
                         activity::toggle(&item);

@@ -6,16 +6,15 @@
 //! - always: no hooks (`core.hooksPath=/dev/null`), no fsmonitor, no `ext::` or local-path remotes, editors that
 //!   accept at once, no signing or signature checks, no automatic `gc` or maintenance, no bare repository found by
 //!   walking up (`safe.bareRepository=explicit`), and `GIT_ATTR_NOSYSTEM=1`;
-//! - for every key that names a program in the repository's `config`, `config.worktree`, the configuration of its
-//!   submodules and every file these include (`include.path`, `includeIf.*.path`), read here without running git:
-//!   the user's own system or global value of that key, or a value that runs nothing. Credential helpers are reset
-//!   and the user's system and global ones added back.
+//! - for every key that names a program in the repository's `config`, `config.worktree`, the configuration of every
+//!   submodule its index records at any depth (listed by `git ls-files`, which runs nothing) and every file these
+//!   include (`include.path`, `includeIf.*.path`), read here without git: the user's own system or global value of
+//!   that key, or a value that runs nothing. Credential helpers are reset and the user's system and global ones added
+//!   back.
 //!
 //! The settings go to git through `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_<n>` and `GIT_CONFIG_VALUE_<n>` rather than
 //! `-c`, which cannot name a subsection holding `=`; git hands them on to the git processes it starts itself.
 //! [`Policy::Trusted`] adds nothing: git runs as the user's own git would, hooks included.
-
-pub(crate) mod config;
 
 use std::ffi::OsString;
 use std::io::Read;
@@ -23,8 +22,8 @@ use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 
-use config::Entry;
-use term_base::small_file::{self, Links};
+use term_base::git_files::config::{self, Entry};
+use term_base::git_files::{self, Found};
 
 use crate::error::{Error, Result};
 
@@ -62,10 +61,14 @@ const MAX_DEPTH: usize = 10;
 const MAX_FILES: usize = 512;
 
 /// The longest configuration file read.
-const MAX_FILE: u64 = 16 << 20;
+const MAX_FILE: u64 = git_files::MAX_FILE;
 
-/// The longest `.git` file or `commondir` read; git itself refuses a `.git` file above this size.
-const MAX_POINTER: u64 = 1 << 20;
+/// The most bytes of configuration read for one git command, all files and includes together.
+const MAX_TOTAL: u64 = 32 << 20;
+
+/// The most configuration entries read for one git command; each kept one costs a few allocations, so a file of
+/// empty keys cannot make the app hold gigabytes.
+const MAX_ENTRIES: usize = 100_000;
 
 /// What takes the place of a key the repository set.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -143,17 +146,19 @@ fn fixed() -> Vec<(Vec<u8>, Vec<u8>)> {
 }
 
 /// The environment for a git started in `dir` under [`Policy::Untrusted`]. `environment` is what the git gets
-/// besides; `users` reads the user's own configuration in a folder, and is only asked when a reset needs it.
+/// besides; `users` reads the user's own configuration in a folder, and is only asked when a reset needs it;
+/// `gitlinks` lists the submodules the index of a repository records, as paths below its working tree.
 pub(crate) fn environment(
     dir: &Path,
     environment: &[(OsString, OsString)],
     users: impl FnOnce(&Path) -> UserConfig,
+    gitlinks: &dyn Fn(&Found) -> Result<Vec<PathBuf>>,
 ) -> Result<Vec<(OsString, OsString)>> {
     let home = environment
         .iter()
         .find(|(name, _)| name == "HOME")
         .map(|(_, value)| PathBuf::from(value));
-    let found = repository_entries(dir, home.as_deref())?;
+    let found = repository_entries(dir, home.as_deref(), gitlinks)?;
     Ok(configured(&found, environment, || users(dir)))
 }
 
@@ -235,66 +240,29 @@ fn encoded(settings: &[(Vec<u8>, Vec<u8>)]) -> Vec<(OsString, OsString)> {
     env
 }
 
-/// The git folder and shared git folder of the repository git finds from `dir`, and its top folder.
-fn locate(dir: &Path) -> Result<Option<(PathBuf, PathBuf, PathBuf)>> {
+/// Every entry that names a program, or an include or proxy, in the configuration git reads for the repository found
+/// from `dir` and for every submodule its index records, at any depth: git runs a submodule's filters and drivers
+/// when it looks into the submodule's working tree, for `git add --all` as much as for `git status`, whether or not
+/// `.gitmodules` names it.
+fn repository_entries(
+    dir: &Path,
+    home: Option<&Path>,
+    gitlinks: &dyn Fn(&Found) -> Result<Vec<PathBuf>>,
+) -> Result<Vec<Entry>> {
     let Ok(dir) = dir.canonicalize() else {
-        return Ok(None);
-    };
-    for root in dir.ancestors() {
-        let dot_git = root.join(".git");
-        let Ok(meta) = std::fs::symlink_metadata(&dot_git) else {
-            continue;
-        };
-        let git_dir = if meta.is_file() {
-            let text = pointer(&dot_git)?.unwrap_or_default();
-            let Some(target) = text.lines().next().and_then(|line| line.strip_prefix("gitdir:")) else {
-                return Ok(None);
-            };
-            root.join(target.trim())
-        } else {
-            dot_git
-        };
-        let common = match pointer(&git_dir.join("commondir"))? {
-            Some(text) => git_dir.join(text.trim_end_matches(['\n', '\r'])),
-            None => git_dir.clone(),
-        };
-        return Ok(Some((git_dir, common, root.to_path_buf())));
-    }
-    Ok(None)
-}
-
-/// The text of one of git's pointer files, `None` when there is none; one that is a link, a pipe, a device, too large
-/// or not UTF-8 cannot be checked.
-fn pointer(path: &Path) -> Result<Option<String>> {
-    match small_file::read_to_string(path, MAX_POINTER, Links::Refuse) {
-        Ok(text) => Ok(Some(text)),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
-        Err(_) => Err(Error::UncheckedConfig {
-            path: path.to_path_buf(),
-            why: "not a regular file of git's own size",
-        }),
-    }
-}
-
-/// Every entry of the configuration git reads for the repository found from `dir`, and of its submodules.
-fn repository_entries(dir: &Path, home: Option<&Path>) -> Result<Vec<Entry>> {
-    let Some((git_dir, common, root)) = locate(dir)? else {
         return Ok(Vec::new());
     };
-    let mut files = vec![
-        common.join("config"),
-        git_dir.join("config.worktree"),
-        common.join("config.worktree"),
-    ];
-    submodule_configs(&common.join("modules"), 0, &mut files);
-    for embedded in embedded_submodules(&root)? {
-        files.push(embedded.join("config"));
-        submodule_configs(&embedded.join("modules"), 0, &mut files);
-    }
+    let Some(found) = git_files::find(&dir).map_err(|error| unchecked(&dir.join(".git"), &error))? else {
+        return Ok(Vec::new());
+    };
+    let mut files = Vec::new();
+    repository_files(&found, gitlinks, 0, &mut files)?;
     let mut reader = Files {
         home,
         read: Vec::new(),
         entries: Vec::new(),
+        bytes: 0,
+        counted: 0,
     };
     for file in files {
         reader.read(&file, 0)?;
@@ -302,57 +270,115 @@ fn repository_entries(dir: &Path, home: Option<&Path>) -> Result<Vec<Entry>> {
     Ok(reader.entries)
 }
 
+/// A pointer file that cannot be read the way git would read it, so what it points to cannot be checked.
+fn unchecked(path: &Path, error: &std::io::Error) -> Error {
+    let why = if error.kind() == std::io::ErrorKind::InvalidData {
+        "not git's own pointer file"
+    } else {
+        "not a regular file of git's own size"
+    };
+    Error::UncheckedConfig {
+        path: path.to_path_buf(),
+        why,
+    }
+}
+
+/// The configuration files of the repository `found`, of the submodules git cloned into its `modules` folder and of
+/// every submodule its index records, into `files`.
+fn repository_files(
+    found: &Found,
+    gitlinks: &dyn Fn(&Found) -> Result<Vec<PathBuf>>,
+    depth: usize,
+    files: &mut Vec<PathBuf>,
+) -> Result<()> {
+    if depth > MAX_DEPTH || files.len() > MAX_FILES {
+        return Err(Error::UncheckedConfig {
+            path: found.root.clone(),
+            why: "submodules nested too deep or too many",
+        });
+    }
+    for file in [
+        found.common.join("config"),
+        found.git_dir.join("config.worktree"),
+        found.common.join("config.worktree"),
+    ] {
+        if !files.contains(&file) {
+            files.push(file);
+        }
+    }
+    submodule_configs(&found.common.join("modules"), 0, files)?;
+    for link in gitlinks(found)? {
+        let below = found.root.join(&link);
+        let sub = git_files::at(&below).map_err(|error| unchecked(&below.join(".git"), &error))?;
+        if let Some(sub) = sub {
+            repository_files(&sub, gitlinks, depth + 1, files)?;
+        }
+    }
+    Ok(())
+}
+
 /// The configuration of every git folder below `modules`, where git keeps the submodules it cloned.
-fn submodule_configs(modules: &Path, depth: usize, files: &mut Vec<PathBuf>) {
+fn submodule_configs(modules: &Path, depth: usize, files: &mut Vec<PathBuf>) -> Result<()> {
     let Ok(listing) = std::fs::read_dir(modules) else {
-        return;
+        return Ok(());
     };
     for entry in listing.flatten() {
         if depth > MAX_DEPTH || files.len() > MAX_FILES {
-            return;
+            return Err(Error::UncheckedConfig {
+                path: modules.to_path_buf(),
+                why: "submodules nested too deep or too many",
+            });
         }
         let path = entry.path();
         if !entry.file_type().is_ok_and(|kind| kind.is_dir()) {
             continue;
         }
         if path.join("HEAD").is_file() {
-            files.push(path.join("config"));
-            submodule_configs(&path.join("modules"), depth + 1, files);
+            let config = path.join("config");
+            if !files.contains(&config) {
+                files.push(config);
+            }
+            submodule_configs(&path.join("modules"), depth + 1, files)?;
         } else {
             // A submodule named `a/b` lies in `modules/a/b`.
-            submodule_configs(&path, depth + 1, files);
+            submodule_configs(&path, depth + 1, files)?;
         }
     }
+    Ok(())
 }
 
-/// The `.git` folders inside the working tree of the submodules `.gitmodules` names.
-fn embedded_submodules(root: &Path) -> Result<Vec<PathBuf>> {
-    let file = root.join(".gitmodules");
-    let text = match small_file::read(&file, MAX_FILE, Links::Follow) {
-        Ok(text) => text,
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
-        Err(_) => {
-            return Err(Error::UncheckedConfig {
-                path: file,
-                why: "not a regular file of a configuration's size",
-            });
+/// The paths of the submodules in `git ls-files --stage -z`'s `listing`, once each however many stages it has.
+pub(crate) fn gitlinks(listing: &[u8]) -> Vec<PathBuf> {
+    let mut links: Vec<PathBuf> = Vec::new();
+    for record in listing.split(|&byte| byte == 0) {
+        let Some(tab) = record.iter().position(|&byte| byte == b'\t') else {
+            continue;
+        };
+        if record.starts_with(b"160000 ") {
+            let path = PathBuf::from(std::ffi::OsStr::from_bytes(&record[tab + 1..]));
+            if links.last() != Some(&path) {
+                links.push(path);
+            }
         }
-    };
-    Ok(config::entries(&text)
-        .unwrap_or_default()
-        .into_iter()
-        .filter(|entry| entry.section == b"submodule" && entry.key == b"path")
-        .filter_map(|entry| entry.value)
-        .map(|path| root.join(Path::new(std::ffi::OsStr::from_bytes(&path))).join(".git"))
-        .filter(|git| git.is_dir())
-        .collect())
+    }
+    links
+}
+
+/// Whether git's programs depend on `entry`, so the settings must hold it in check.
+fn matters(entry: &Entry) -> bool {
+    reset(entry).is_some() || (entry.section == b"core" && entry.subsection.is_none() && entry.key == b"gitproxy")
 }
 
 /// Configuration files with what they include.
 struct Files<'a> {
     home: Option<&'a Path>,
     read: Vec<PathBuf>,
+    /// The entries that matter, in the order git reads them.
     entries: Vec<Entry>,
+    /// The bytes read so far.
+    bytes: u64,
+    /// The entries read so far, those that matter or not.
+    counted: usize,
 }
 
 impl Files<'_> {
@@ -383,17 +409,43 @@ impl Files<'_> {
         if meta.len() > MAX_FILE || text.len() as u64 > MAX_FILE {
             return Err(refused("configuration too large"));
         }
+        self.bytes += text.len() as u64;
+        if self.bytes > MAX_TOTAL {
+            return Err(refused("configuration too large"));
+        }
         self.read.push(file.to_path_buf());
-        let entries = config::entries(&text).map_err(|_| refused("unreadable configuration"))?;
-        for entry in entries {
+        let mut includes = Vec::new();
+        let mut entries = Vec::new();
+        let mut counted = self.counted;
+        config::each_entry(&text, |entry| {
+            counted += 1;
+            if counted > MAX_ENTRIES {
+                return;
+            }
             let include = entry.key == b"path"
                 && ((entry.section == b"include" && entry.subsection.is_none())
                     || (entry.section == b"includeif" && entry.subsection.is_some()));
-            if include && let Some(target) = entry.value.as_deref().and_then(|path| self.resolved(file, path)) {
+            if include {
+                includes.push((entries.len(), entry.value.clone()));
+            } else if matters(&entry) {
+                entries.push(entry);
+            }
+        })
+        .map_err(|_| refused("unreadable configuration"))?;
+        self.counted = counted;
+        if counted > MAX_ENTRIES {
+            return Err(refused("too many configuration entries"));
+        }
+        // An include takes the place of its line, so what it sets comes before the entries after it.
+        let mut at = 0;
+        for (before, path) in includes {
+            self.entries.extend(entries.drain(..before - at));
+            at = before;
+            if let Some(target) = path.as_deref().and_then(|path| self.resolved(file, path)) {
                 self.read(&target, depth + 1)?;
             }
-            self.entries.push(entry);
         }
+        self.entries.append(&mut entries);
         Ok(())
     }
 

@@ -5,7 +5,7 @@
 //!
 //! Every tab runs its session in one `term_agents::Registry` the crate keeps, which starts its processes through
 //! `term_process::Supervisor::global()` and flushes on the main thread through `main_soon`; the self-test plays
-//! recordings there through `term_claude::replay::Replay` instead.
+//! recordings there through `term_agents::stand_in::replay_path` instead.
 //!
 //! # Opening
 //!
@@ -22,10 +22,10 @@
 
 mod acp;
 mod acp_install;
-mod acp_words;
 mod actions;
 mod activity;
 mod agent_panel;
+mod attention;
 mod attrs;
 mod cards;
 mod choices;
@@ -45,8 +45,8 @@ mod host;
 mod links;
 mod markdown;
 mod mention;
+mod menus;
 mod model;
-mod opencode;
 mod output_tab;
 mod outside;
 mod overlay;
@@ -84,11 +84,8 @@ use std::rc::Rc;
 
 use term_ui::workspace_host::{AsWorkspace, Notices, Workspace};
 
-pub use acp::{AcpAgent, Agent, agent_name, set_offer};
-pub use acp_install::{
-    Availability, availability, cached_register, confirm_install, fetch_register, install_plan, installs,
-    progress_text, refusal_text,
-};
+pub use acp::{AcpAgent, Agent, AgentLook, agent_name, set_offer};
+pub use acp_install::{confirm_install, fetch_register, install_plan, progress_text};
 pub use activity::{ActivityProcess, toggle_toolbar_activity};
 pub use agent_panel::{is_bookmarked, past_session, wait_for_writes};
 pub use cards::request::scope_name;
@@ -182,13 +179,15 @@ pub fn open_agent(
         open.select();
         return Some(open);
     }
-    open_new(controller, agent, resume, AgentTab::start)
+    open_new(controller, agent, resume, |tab| tab.launcher.start(tab))
 }
 
 /// Opens the agent tab of `agent`'s past session `resume` again as the workspace comes back: a Claude session shows
 /// its conversation parked, its CLI starting once the tab comes to the front or gets a prompt.
 pub fn restore_agent(controller: &(impl AsWorkspace + ?Sized), agent: Agent, resume: Resume) -> Option<Rc<AgentTab>> {
-    open_new(&controller.as_workspace(), agent, Some(resume), AgentTab::start_parked)
+    open_new(&controller.as_workspace(), agent, Some(resume), |tab| {
+        tab.parking.start_parked(tab)
+    })
 }
 
 /// Opens the tab `kept` names again in the workspace, with the agent its thread names; `None` when the session is
@@ -277,9 +276,9 @@ fn find_agents(base: &std::path::Path) -> Vec<Agent> {
 pub fn resume_in(base: &std::path::Path) {
     for tab in all() {
         let ended = matches!(tab.state.borrow().source(), crate::source::Source::Idle);
-        if ended && tab.cwd.starts_with(base) && tab.parking.process.get().is_none() {
-            tab.parking.deferred.set(true);
-            tab.wake_deferred();
+        if ended && tab.cwd.starts_with(base) && !tab.parking.is_parked() {
+            tab.parking.defer();
+            tab.parking.wake_deferred(&tab);
         }
     }
 }
@@ -293,14 +292,9 @@ pub fn trust_changed(workspace: &Workspace) {
     }
     crate::common::util::main_soon(move || {
         for tab in keys.into_iter().filter_map(get) {
-            tab.trust_moved();
+            tab.trust_note.moved(&tab);
         }
     });
-}
-
-/// Claude's own program on the login shell's PATH in `env` or where its installer puts it (E21).
-pub fn claude_program(env: &[(String, String)]) -> Option<std::path::PathBuf> {
-    source::find_claude(env)
 }
 
 /// The tab with `key`, if it is open.

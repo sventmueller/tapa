@@ -54,7 +54,7 @@ define_class!(
     unsafe impl NSObjectProtocol for Opener {}
 
     impl Opener {
-        #[unsafe(method(ideAgentEnlargePicture:))]
+        #[unsafe(method(termAgentEnlargePicture:))]
         fn open(&self, sender: Option<&AnyObject>) {
             guarded((), || {
                 if let Some(button) = sender.and_then(|s| s.downcast_ref::<NSButton>()) {
@@ -63,7 +63,7 @@ define_class!(
             });
         }
 
-        #[unsafe(method(ideAgentClosePicture:))]
+        #[unsafe(method(termAgentClosePicture:))]
         fn close_picture(&self, _sender: Option<&AnyObject>) {
             guarded((), close);
         }
@@ -164,7 +164,7 @@ fn opener(mtm: MainThreadMarker) -> Retained<Opener> {
 pub(crate) fn button(mtm: MainThreadMarker, name: &str) -> Retained<NSButton> {
     // SAFETY: A nil target sends the action along the responder chain; `set_action` gives it the opener right after.
     let button = unsafe { NSButton::buttonWithTitle_target_action(&ns(""), None, None, mtm) };
-    set_action(&button, &opener(mtm), sel!(ideAgentEnlargePicture:));
+    set_action(&button, &opener(mtm), sel!(termAgentEnlargePicture:));
     button.setBordered(false);
     button.setTransparent(true);
     button.setToolTip(Some(&ns(name)));
@@ -265,7 +265,7 @@ fn shade(
         t("Schließen"),
         13.0,
         Some(&opener(mtm)),
-        sel!(ideAgentClosePicture:),
+        sel!(termAgentClosePicture:),
     );
     close.setBordered(true);
     close.setBezelStyle(NSBezelStyle::Circular);

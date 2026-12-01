@@ -1,14 +1,15 @@
 //! What a session the user drives in an agent tab needs: messages into the turn that runs, permission answers with
-//! an edited input and rules to keep, Claude Code's own calls, and the played recordings of the self-test.
+//! an edited input and rules to keep, and the played recordings of the self-test.
 
 use serde_json::Value;
 use term_thread::{EntryKind, PermissionOption, PermissionRequest, UserMessage};
 
 use super::{AnswerError, Driver, Prompt, SendError};
-use crate::backend::SendFailure;
+use term_agent_core::{PermissionAnswer, SendFailure};
 
 /// Why `always`, the suggestions of `asked` to keep as rules, may not be kept, with `edited` the input the user
-/// changed: a destructive git command is never allowed for good (E27, E33), and only offered suggestions are kept.
+/// changed: a destructive git command is never allowed for good (Dango E27, E33), and only offered suggestions are
+/// kept.
 fn refused_rules(asked: &PermissionRequest, edited: Option<&Value>, always: &[usize]) -> Option<String> {
     if always.is_empty() {
         return None;
@@ -31,12 +32,6 @@ fn refused_rules(asked: &PermissionRequest, edited: Option<&Value>, always: &[us
 }
 
 impl Driver {
-    /// The Claude session, for what only Claude Code offers, such as its overlays, Remote Control and its usage;
-    /// `None` on the other paths.
-    pub fn claude(&self) -> Option<&term_claude::Session> {
-        self.backend.claude()
-    }
-
     /// Whether a recording plays instead of an agent.
     pub fn is_replay(&self) -> bool {
         self.backend.is_replay()
@@ -71,21 +66,19 @@ impl Driver {
 
     /// Answers the permission request `request` as the user does in an AI tab, with the input they edited and the
     /// suggestions to keep as rules, which only Claude takes; keeping a rule for a destructive git command is refused
-    /// (E27, E33).
-    pub fn answer_permission_as(
-        &mut self,
-        request: &str,
-        answer: term_claude::PermissionAnswer,
-    ) -> Result<(), AnswerError> {
+    /// (Dango E27, E33).
+    pub fn answer_permission_as(&mut self, request: &str, answer: PermissionAnswer) -> Result<(), AnswerError> {
         let Some(EntryKind::PermissionRequest(asked)) = self.pending(request) else {
             return Err(AnswerError::NoRequest(request.into()));
         };
-        if let term_claude::PermissionAnswer::Allow { updated_input, always } = &answer
+        if let PermissionAnswer::Allow { updated_input, always } = &answer
             && let Some(why) = refused_rules(&asked, updated_input.as_ref(), always)
         {
             return Err(AnswerError::Path(why));
         }
-        self.backend.permission_as(&asked, answer).map_err(AnswerError::Path)
+        self.backend
+            .answer_permission(&asked, answer)
+            .map_err(AnswerError::Path)
     }
 }
 
@@ -103,7 +96,7 @@ impl Driver {
 
     /// Answers the plan `request` of a played recording with the frame a session would send, handed to the
     /// subscribers at once; what changed, nothing on the other paths.
-    pub fn replay_plan(&mut self, request: &str, reply: crate::PlanReply) -> Vec<term_thread::Change> {
+    pub fn replay_plan(&mut self, request: &str, reply: term_agent_core::PlanAnswer) -> Vec<term_thread::Change> {
         let Some(changes) = self.backend.replay_plan(request, reply) else {
             return Vec::new();
         };

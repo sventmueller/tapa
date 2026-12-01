@@ -583,7 +583,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "a timing budget (E25), run by make perf on an idle Mac"]
+    #[ignore = "a timing budget (Dango E25), run by make perf on an idle Mac"]
     fn a_folder_of_many_entries_lists_within_its_share_of_the_budget() {
         let root = scratch("tree-wide");
         for n in 0..5_000 {

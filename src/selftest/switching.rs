@@ -1,4 +1,4 @@
-//! The self-test's measure of switching (O25, O29): `switchtime:<tab|workspace>.<count>` shows the next tab or
+//! The self-test's measure of switching (O25): `switchtime:<tab|workspace>.<count>` shows the next tab or
 //! workspace of the window in front `count` times, 150 ms apart, and prints how long each switch held the main thread
 //! until the window in front had drawn, and how late the main queue's next turn came after it; `selecttab:<index>`
 //! brings the tab at that index of the workspace in front forward as its sidebar row does, which a self-test running
@@ -33,7 +33,7 @@ pub(super) fn run(step: &str, done: impl FnOnce() + Send + 'static) {
         "tab" => Action::NextTab,
         "workspace" => Action::NextWorkspace,
         other => {
-            eprintln!("selftest: switchtime:{other} is not tab or workspace");
+            crate::selftest::fail(format!("switchtime:{other} is not tab or workspace"));
             return done();
         }
     };
@@ -67,14 +67,14 @@ fn switch(action: Action, what: String, left: u32, mut samples: Vec<(f64, f64)>,
 /// part, which runs where AppKit cannot make a window key, as for an app behind another.
 fn key(left: u32, at: usize, mut samples: Vec<(f64, f64)>, done: impl FnOnce() + Send + 'static) {
     let Some(window) = app().front() else { return done() };
-    let tabs = window.front_group_tabs();
+    let tabs = window.probe().front_group_tabs();
     if left == 0 || tabs.is_empty() {
         report("key", &samples);
         return done();
     }
     let tab = tabs[(at + 1) % tabs.len()];
     let start = Instant::now();
-    window.take_key(tab);
+    window.probe().take_key(tab);
     let held = start.elapsed();
     let asked = Instant::now();
     term_base::main_after(Duration::ZERO, move || {

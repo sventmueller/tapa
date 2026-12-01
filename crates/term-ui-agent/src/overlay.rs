@@ -27,7 +27,7 @@ fn acp_problem(
     target: &AgentTarget,
     problem: &Problem,
     agent: &str,
-    methods: &[term_acp::AuthMethod],
+    methods: &[term_thread::AuthMethod],
 ) -> Option<Shown> {
     let mut buttons: Vec<Retained<NSView>> = Vec::new();
     let (symbol, title, detail) = match problem {
@@ -38,12 +38,12 @@ fn acp_problem(
                         mtm,
                         t("Installieren …"),
                         target,
-                        sel!(ideAgentInstall:),
+                        sel!(termAgentInstall:),
                         0,
                     )));
                     tf(
                         "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}.",
-                        &[&plan.version],
+                        &[plan.version()],
                     )
                 }
                 None => t("Weder im PATH der Login-Shell noch von dieser App installiert.").to_string(),
@@ -58,7 +58,7 @@ fn acp_problem(
         Problem::AcpSignIn => {
             for (n, method) in methods.iter().enumerate() {
                 let tag = isize::try_from(n).unwrap_or(0);
-                let button = ui::button(mtm, &method.name, target, sel!(ideAgentSignIn:), tag);
+                let button = ui::button(mtm, &method.name, target, sel!(termAgentSignIn:), tag);
                 if let Some(description) = &method.description {
                     button.setToolTip(Some(&ns(description)));
                 }
@@ -93,7 +93,7 @@ fn acp_problem(
             mtm,
             t("Erneut versuchen"),
             target,
-            sel!(ideAgentRetry:),
+            sel!(termAgentRetry:),
             0,
         )));
     }
@@ -112,7 +112,7 @@ pub(crate) fn problem(
     target: &AgentTarget,
     problem: &Problem,
     agent: &str,
-    methods: &[term_acp::AuthMethod],
+    methods: &[term_thread::AuthMethod],
 ) -> Shown {
     if let Some(shown) = acp_problem(mtm, target, problem, agent, methods) {
         return shown;
@@ -167,7 +167,7 @@ fn buttons(mtm: MainThreadMarker, target: &AgentTarget, problem: &Problem) -> Ve
                 mtm,
                 t("Arbeitsbereich vertrauen"),
                 target,
-                sel!(ideAgentTrust:),
+                sel!(termAgentTrust:),
                 0,
             )));
         }
@@ -176,14 +176,14 @@ fn buttons(mtm: MainThreadMarker, target: &AgentTarget, problem: &Problem) -> Ve
                 mtm,
                 t("claude im Terminal anmelden"),
                 target,
-                sel!(ideAgentSignIn:),
+                sel!(termAgentSignIn:),
                 0,
             )));
             buttons.push(ui::view(&ui::button(
                 mtm,
                 t("Erneut versuchen"),
                 target,
-                sel!(ideAgentRetry:),
+                sel!(termAgentRetry:),
                 0,
             )));
         }
@@ -197,7 +197,7 @@ fn buttons(mtm: MainThreadMarker, target: &AgentTarget, problem: &Problem) -> Ve
                 mtm,
                 t("Erneut versuchen"),
                 target,
-                sel!(ideAgentRetry:),
+                sel!(termAgentRetry:),
                 0,
             )));
         }

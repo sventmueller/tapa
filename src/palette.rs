@@ -8,7 +8,7 @@ use crate::state::app;
 
 /// Every action but the palette's own, with the first chord bound to it.
 fn entries() -> Vec<Entry> {
-    let (bindings, _) = app().config().bindings();
+    let bindings = app().bindings();
     Action::ALL
         .iter()
         .enumerate()

@@ -163,7 +163,7 @@ impl Suggestions {
     fn row(&self, mtm: MainThreadMarker, item: &Item, index: usize, chosen: bool) -> Retained<NSBox> {
         // SAFETY: Without a target and an action the button sends nothing until `set_action` gives it both.
         let button = unsafe { NSButton::buttonWithTitle_target_action(&ns(&item.label), None, None, mtm) };
-        set_action(&button, &self.target, sel!(ideAgentSuggest:));
+        set_action(&button, &self.target, sel!(termAgentSuggest:));
         button.setTag(isize::try_from(index).unwrap_or(-1));
         button.setBordered(false);
         button.setImage(symbol(item.symbol, &item.label).as_deref());

@@ -1,5 +1,6 @@
 //! Whether the keyboard layout in use types ASCII, which the system says of every input source: only on one that does
-//! not, such as Russian, Greek or Hebrew, does Vim read a character as the key at its place on the US layout (E105).
+//! not, such as Russian, Greek or Hebrew, does Vim read a character as the key at its place on the US layout (Dango
+//! E105).
 
 use std::ffi::c_void;
 

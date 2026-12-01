@@ -377,7 +377,7 @@ fn judge(row: &Row, columns: &[(String, bool, Metrics)]) -> Verdict {
         (Some(tapa), Some(best)) if ahead => format!("✓ {:+.0} %", (tapa / best - 1.0) * 100.0),
         (Some(_), Some(best)) => format!("✗ best {}", show(best)),
         (Some(_), None) => "✓".into(),
-        _ => "✗ no Tapa".into(),
+        _ => format!("✗ no {}", term_product::NAME),
     };
     let foot = match (foot, tapa) {
         (Some(foot), Some(tapa)) => format!("{} {}", show(foot), if better(tapa, foot) { "✓" } else { "✗" }),
@@ -403,7 +403,7 @@ fn judge_own(row: &Row, own: &str, value: Option<f64>, reference: Option<f64>) -
             let change = format!("{:+.0} % against {label}", (value / reference - 1.0) * 100.0);
             (ahead, format!("{} {change}", if ahead { "✓" } else { "✗" }))
         }
-        None => (false, "✗ no Tapa".into()),
+        None => (false, format!("✗ no {}", term_product::NAME)),
     };
     Verdict {
         ahead,

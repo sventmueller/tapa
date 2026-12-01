@@ -222,7 +222,7 @@ fn print_menu(menu: &NSMenu, depth: usize) {
 /// Shows the alert `name` asks, takes its picture `alert-<name>` and cancels it.
 pub(super) fn alert(name: &str) {
     if name != "quit" {
-        eprintln!("selftest: no alert {name}");
+        crate::selftest::fail(format!("no alert {name}"));
         return;
     }
     let shot = format!("alert-{name}");

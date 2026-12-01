@@ -165,6 +165,7 @@
 "Befehlspalette …" = "Kommandopalett…";
 "Befehlszeile" = "Kommandolinje";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "For en utviklingstjener kan du stole på sertifikatet til appen avsluttes.";
+"Bei {} angemeldet." = "Logget på {}.";
 "Beide" = "Begge";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "Ingen av dem kan være tomme, begynne med bindestrek eller inneholde mellomrom eller @.";
 "Benutzer (leer: wie ssh)" = "Bruker (tom: som ssh)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "Utviklingstjener";
 "Diagramm" = "Diagram";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "Adressen «{}» kunne ikke slås opp.";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "Pålogging på {} mislyktes.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Pålogging på {} mislyktes: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Pålogging til remoten mislyktes.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Appen er opptatt akkurat nå. Prøv igjen om et øyeblikk.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Opptaket har nådd maksimal lengde.";

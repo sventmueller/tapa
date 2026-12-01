@@ -5,7 +5,7 @@ use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use splat_i18n::t;
 
-use super::backend::Backend;
+use super::backend::Manage;
 use super::model::Aside;
 use super::{Open, answer, rows};
 use crate::tab::AgentTab;
@@ -13,7 +13,7 @@ use crate::ui;
 use term_base::explain::Explained;
 
 /// Shows the questions so far and asks `question` when there is one.
-pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Backend, question: &str) {
+pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Manage, question: &str) {
     if !super::needs_session(tab, open, backend) {
         return;
     }
@@ -24,9 +24,9 @@ pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Backend, question:
     }
 }
 
-fn ask(tab: &AgentTab, open: &Open, backend: &dyn Backend, question: &str) {
+fn ask(tab: &AgentTab, open: &Open, backend: &dyn Manage, question: &str) {
     show(tab, open, Some(question));
-    let before = tab.asides.borrow().clone();
+    let before = tab.overlays.asides();
     backend.aside(
         question,
         &before,
@@ -35,7 +35,7 @@ fn ask(tab: &AgentTab, open: &Open, backend: &dyn Backend, question: &str) {
             open,
             |tab, open, result: Result<Aside, Explained>| match result {
                 Ok(aside) => {
-                    tab.asides.borrow_mut().push(aside);
+                    tab.overlays.add_aside(aside);
                     show(tab, open, None);
                 }
                 Err(why) => {
@@ -53,7 +53,7 @@ fn show(tab: &AgentTab, open: &Open, asking: Option<&str>) {
     open.clear_fields();
     open.frame.set_notice(None);
     let mut views: Vec<Retained<NSView>> = Vec::new();
-    let asides = tab.asides.borrow();
+    let asides = tab.overlays.asides();
     if asides.is_empty() && asking.is_none() {
         views.push(rows::text(
             mtm,
@@ -78,7 +78,7 @@ fn show(tab: &AgentTab, open: &Open, asking: Option<&str>) {
         window.makeFirstResponder(Some(&field));
     }
     let send = rows::button(mtm, open, t("Senden"), |tab| {
-        let Some(open) = tab.dialog.borrow().clone() else {
+        let Some(open) = tab.overlays.current() else {
             return;
         };
         let question = open.text("question");

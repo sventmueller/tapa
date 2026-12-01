@@ -3,7 +3,7 @@
 
 use std::rc::Rc;
 
-use term_agents::{PathKind, SessionId, Signal, TurnId};
+use term_agents::{FailureKind, PathKind, SessionId, Signal, TurnId};
 use term_base::explain::Explained;
 use term_thread::Change;
 
@@ -25,7 +25,7 @@ pub(crate) fn session_fed(state: &crate::State, session: SessionId) {
 impl AgentTab {
     /// The registry's session whose feed the tab takes in.
     fn fed_session(&self) -> Option<SessionId> {
-        self.state.borrow().source().tab_session().map(Driven::session)
+        self.state.borrow().source().tab_session().map(Driven::id)
     }
 
     /// Takes in what the session's feed holds for the tab: the snapshot first, then the changes since.
@@ -48,7 +48,7 @@ impl AgentTab {
         }
         let mut heard = Heard::default();
         for signal in batch.signals {
-            self.hear(signal, &mut heard);
+            self.hear(signal, own.kind(), &mut heard);
         }
         match own.kind() {
             PathKind::Claude | PathKind::Replay => self.take_claude(heard, batch.thread, &batch.changes),
@@ -56,20 +56,18 @@ impl AgentTab {
         }
     }
 
-    /// Notes in `heard` what `signal` of the tab's own session means, and hands on at once what concerns the message
-    /// the driver took.
-    fn hear(&self, signal: Signal, heard: &mut Heard) {
+    /// Notes in `heard` what `signal` of the tab's own session on `path` means, and hands on at once what concerns the
+    /// message the driver took and the end of a sign-in.
+    fn hear(&self, signal: Signal, path: PathKind, heard: &mut Heard) {
         match signal {
             Signal::Capabilities => heard.learned = true,
             Signal::RemoteControl => {
                 heard.remote = true;
-                self.codex_remote_heard();
+                self.codex_remote.heard();
             }
-            Signal::ClaudeFailed(error) => heard.problem = source::problem_of(&error),
-            Signal::CodexFailed(error) => heard.problem = Some(Problem::Start(crate::codex::explained(&error))),
-            Signal::OpenCodeFailed(error) => heard.problem = Some(Problem::Start(crate::opencode::explained(&error))),
-            Signal::AcpFailed(error) => heard.problem = self.acp_problem(&error),
-            Signal::Delivered { turn, sent, .. } => self.went_out(turn, sent.map_err(Explained)),
+            Signal::Failed { message, kind } => heard.problem = self.problem_of(path, message, &kind),
+            Signal::SignIn { server, outcome } => super::dialogs::signed_in(self, server.as_deref(), outcome),
+            Signal::Delivered { turn, sent } => self.went_out(turn, sent.map_err(Explained)),
             Signal::TurnEnded(end) => self.went_out(end.turn, Err(super::driven::gone())),
             Signal::Ended { stderr } => {
                 let handed = self.state.borrow().handed_turn();
@@ -79,6 +77,16 @@ impl AgentTab {
                 heard.ended = Some(stderr);
             }
             _ => {}
+        }
+    }
+
+    /// What a failure the session on `path` reports, in the words `message`, means for the tab.
+    fn problem_of(&self, path: PathKind, message: String, kind: &FailureKind) -> Option<Problem> {
+        match path {
+            PathKind::Claude | PathKind::Replay => source::problem_of(kind),
+            PathKind::Codex | PathKind::OpenCode => Some(Problem::Start(message)),
+            PathKind::Acp => self.launcher.acp_problem(self, message, kind),
+            PathKind::Scripted => None,
         }
     }
 
@@ -104,9 +112,9 @@ impl AgentTab {
     fn take_other(&self, heard: Heard, thread: std::sync::Arc<term_thread::Thread>, changes: &[Change]) {
         if heard.learned {
             self.state.borrow_mut().learn();
-            let codex = self.state.borrow().source().codex();
-            if let Some(session) = codex {
-                crate::codex::remember_threads(&session, &self.cwd);
+            let handle = self.state.borrow().source().handle();
+            if let Some(handle) = handle {
+                term_agents::history::remember_threads(&handle, &self.cwd);
             }
             if self.agent.is_acp() {
                 self.acp_apply_choice();
@@ -125,9 +133,9 @@ impl AgentTab {
             self.refresh_remote();
         }
         if let Some(stderr) = heard.ended {
-            self.acp_ended(&stderr);
+            self.launcher.acp_ended(self, &stderr);
         }
-        self.codex_move_if_idle();
+        self.codex_remote.move_if_idle(self);
     }
 
     /// The message the driver took for `turn` went out, or did not: the agent refused it, or the turn or the session
@@ -142,7 +150,7 @@ impl AgentTab {
             .clone()
             .filter(|_| super::actions::app_ids(&self.agent));
         if sent.is_err() {
-            self.not_sent(&message);
+            self.launcher.not_sent(self, &message);
         }
         self.state.borrow_mut().delivering();
         self.delivered(&message.text, sent.map(|id| id.or(app_id)));

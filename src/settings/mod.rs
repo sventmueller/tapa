@@ -663,8 +663,7 @@ mod tests {
 
     #[test]
     fn every_pane_has_its_own_identifier() {
-        let mut ids: Vec<&str> = Pane::ALL.iter().map(|pane| pane.id()).collect();
-        ids.dedup();
+        let ids: std::collections::HashSet<&str> = Pane::ALL.iter().map(|pane| pane.id()).collect();
         assert_eq!(ids.len(), Pane::ALL.len());
         assert!(Pane::ALL.iter().enumerate().all(|(at, pane)| pane.index() == at));
     }

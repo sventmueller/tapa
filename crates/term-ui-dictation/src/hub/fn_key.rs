@@ -242,7 +242,7 @@ pub(super) fn ended(target: Target) {
     });
 }
 
-/// After the first dictation the app asks for the Accessibility permission that fn needs (E13), once.
+/// After the first dictation the app asks for the Accessibility permission that fn needs (Dango E13), once.
 pub(super) fn after_dictation() {
     if in_selftest() || !setting() || trusted() || asked() {
         return;

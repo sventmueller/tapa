@@ -165,6 +165,7 @@
 "Befehlspalette …" = "Палітра команд…";
 "Befehlszeile" = "Командний рядок";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Якщо це сервер розробки, ви можете довіряти його сертифікату до завершення роботи програми.";
+"Bei {} angemeldet." = "Виконано вхід у {}.";
 "Beide" = "Обидві";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "Жодне з них не може бути порожнім, починатися з дефіса чи містити пробіли або @.";
 "Benutzer (leer: wie ssh)" = "Користувач (порожньо: як у ssh)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "Сервер розробки";
 "Diagramm" = "Діаграма";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "Не вдалося визначити адресу «{}».";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "Не вдалося увійти в {}.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Не вдалося увійти в {}: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Не вдалося увійти у віддалений репозиторій.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Програма зараз зайнята. Повторіть спробу за мить.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Запис досяг максимальної тривалості.";

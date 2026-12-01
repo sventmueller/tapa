@@ -5,22 +5,12 @@ use std::sync::Arc;
 use std::time::Instant;
 
 use splat_i18n::{t, tf};
+use term_agents::{Offer, PlanAnswer};
 use term_base::explain::Explained;
-use term_claude::{Capabilities, PlanAnswer};
 use term_thread::{Attachment, Change, Entry, Lane, Status, Thread, UserMessage};
 
 use super::acp::Agent;
 use super::source::{Problem, Resume, Source};
-
-/// What the composer's menus offered, so the picked item's tag can be read.
-#[derive(Default)]
-pub(crate) struct Offered {
-    pub(crate) commands: Vec<String>,
-    pub(crate) models: Vec<String>,
-    pub(crate) efforts: Vec<String>,
-    pub(crate) modes: Vec<String>,
-    pub(crate) past: Vec<Resume>,
-}
 
 /// What an agent tab holds besides its views: its session, the turn in flight, the user's picks and what the next
 /// message takes along.
@@ -38,7 +28,6 @@ pub(crate) struct State {
     bookmarked: bool,
     resume: Option<Resume>,
     turn: Turn,
-    offered: Offered,
     /// The editor's selection, offered as context while the composer has the focus.
     offer: Option<Attachment>,
 }
@@ -53,9 +42,9 @@ struct Run {
 /// again with it.
 enum Known {
     /// What the CLI offers.
-    Claude(Capabilities),
+    Claude(Offer),
     /// What the agent and its session offer, once they said.
-    Acp(Option<term_acp::Capabilities>),
+    Acp(Option<term_thread::Capabilities>),
 }
 
 /// The model, effort and mode the user picked, which the session starts with.
@@ -105,7 +94,7 @@ impl State {
     /// The state of a tab running `agent` before its session starts, with the user's last picks for the agent.
     pub(crate) fn new(agent: &Agent, source: Source, thread: Arc<Thread>, choice: crate::AgentChoice) -> State {
         let known = match agent {
-            Agent::Claude => Known::Claude(Capabilities::default()),
+            Agent::Claude => Known::Claude(Offer::default()),
             Agent::Codex | Agent::OpenCode | Agent::Acp(_) => Known::Acp(None),
         };
         State {
@@ -131,7 +120,6 @@ impl State {
                 sent_at: None,
                 handed: None,
             },
-            offered: Offered::default(),
             offer: None,
         }
     }
@@ -270,15 +258,6 @@ impl State {
         self.offer.take()
     }
 
-    pub(crate) fn offered(&self) -> &Offered {
-        &self.offered
-    }
-
-    /// What the composer's menus offer, to be set as one of them is built.
-    pub(crate) fn offered_mut(&mut self) -> &mut Offered {
-        &mut self.offered
-    }
-
     pub(crate) fn source(&self) -> &Source {
         &self.run.source
     }
@@ -335,7 +314,7 @@ impl State {
     }
 
     /// What the CLI offers, in a Claude tab.
-    pub(crate) fn claude_caps(&self) -> Option<&Capabilities> {
+    pub(crate) fn claude_caps(&self) -> Option<&Offer> {
         match &self.run.known {
             Known::Claude(caps) => Some(caps),
             _ => None,
@@ -343,7 +322,7 @@ impl State {
     }
 
     /// What the ACP agent offers, in an ACP tab once it said.
-    pub(crate) fn acp_caps(&self) -> Option<&term_acp::Capabilities> {
+    pub(crate) fn acp_caps(&self) -> Option<&term_thread::Capabilities> {
         match &self.run.known {
             Known::Acp(caps) => caps.as_ref(),
             _ => None,
@@ -373,7 +352,7 @@ impl State {
 
     /// What the ACP agent offers, for the picks the user made last for it to be put on its session; once per
     /// session, as soon as it offers modes or options.
-    pub(crate) fn apply_picks(&mut self) -> Option<term_acp::Capabilities> {
+    pub(crate) fn apply_picks(&mut self) -> Option<term_thread::Capabilities> {
         let caps = self
             .acp_caps()
             .filter(|caps| !self.picks.applied && (!caps.modes.is_empty() || !caps.options.is_empty()))
@@ -477,7 +456,7 @@ impl State {
             .map(|id| {
                 self.claude_caps()
                     .and_then(|caps| caps.models.iter().find(|m| m.value == id))
-                    .map_or_else(|| model_name(id), |m| m.display_name.clone())
+                    .map_or_else(|| model_name(id), |m| m.name.clone())
             })
             .unwrap_or_else(|| t("Standardmodell").to_string());
         let effort = self
@@ -538,18 +517,7 @@ pub(crate) fn modes() -> [(&'static str, &'static str, &'static str); 5] {
     ]
 }
 
-/// The name of an effort level as the composer shows it.
-pub(crate) fn effort_name(level: &str) -> String {
-    match level {
-        "minimal" => t("Minimal").to_string(),
-        "low" => t("Niedrig").to_string(),
-        "medium" => t("Mittel").to_string(),
-        "high" => t("Hoch").to_string(),
-        "xhigh" => t("Extra hoch").to_string(),
-        "max" => t("Maximal").to_string(),
-        other => other.to_string(),
-    }
-}
+pub(crate) use term_agents::words::effort_name;
 
 /// A model's id as people say it: `claude-opus-5-5` as `Opus 5.5`.
 pub(crate) fn model_name(id: &str) -> String {

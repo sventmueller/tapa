@@ -135,7 +135,7 @@ fn places() -> Vec<Place> {
                         folder: session.folder.clone(),
                         place: session.place(),
                         branch: session.branch.clone(),
-                        program: program(front),
+                        program: crate::programs::listed(front),
                         window: several.then_some(number + 1),
                         workspace: named.clone(),
                         tab: index + 1,
@@ -160,14 +160,6 @@ pub(crate) fn foreground(view: u64) -> Foreground {
     term_ui::find(view)
         .and_then(|view| view.with_session(term_session::Session::foreground))
         .unwrap_or(Foreground::Unknown)
-}
-
-pub(crate) fn program(front: Foreground) -> String {
-    match front {
-        Foreground::Agent(agent) => format!("{agent:?}").to_lowercase(),
-        Foreground::Shell(name) | Foreground::Remote(name) | Foreground::Other(name) => name,
-        Foreground::Unknown => String::new(),
-    }
 }
 
 /// The palette's entry for `place`: the title or else the folder, and on the right the folder below a title, the

@@ -190,7 +190,7 @@ pub(super) fn answer(ctx: &Ctx<'_>, id: EntryId, markdown: &str, streaming: bool
         t("Antwort kopieren"),
         style::chat(11.0),
         ctx.target,
-        sel!(ideAgentCopy:),
+        sel!(termAgentCopy:),
         pack(id, 0),
     );
     ui::fixed_width(&copy, style::chat(COPY_WIDTH));
@@ -215,7 +215,7 @@ pub(super) fn thought(ctx: &Ctx<'_>, id: EntryId, thought: &Thought) -> Retained
     button.setContentTintColor(Some(&NSColor::secondaryLabelColor()));
     let open = has_text && ctx.is_open(id, Part::Thought);
     if has_text {
-        set_action(&button, ctx.target, sel!(ideAgentToggle:));
+        set_action(&button, ctx.target, sel!(termAgentToggle:));
         button.setTag(pack(id, Part::Thought as u8));
         let name = if open { "chevron.down" } else { "chevron.forward" };
         button.setImage(symbol(name, t("Aufklappen")).as_deref());

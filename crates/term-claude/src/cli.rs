@@ -1,7 +1,7 @@
-//! One-off runs of the CLI's own subcommands for the overlays of the agents' configuration (E146): the writers the
-//! VS Code extension uses (`edit-permission-rules`, `edit-hook`, `edit-memory-settings`, `edit-skill-overrides`, one
-//! JSON edit on stdin and one JSON line on stdout), and `mcp`, `plugin` and `auth`. Each runs through the supervisor
-//! with the login shell's environment (E10) on the calling thread, which is a worker's.
+//! One-off runs of the CLI's own subcommands for the overlays of the agents' configuration (Dango E146): the writers
+//! the VS Code extension uses (`edit-permission-rules`, `edit-hook`, `edit-memory-settings`, `edit-skill-overrides`,
+//! one JSON edit on stdin and one JSON line on stdout), and `mcp`, `plugin` and `auth`. Each runs through the
+//! supervisor with the login shell's environment (Dango E10) on the calling thread, which is a worker's.
 
 use std::io::{Read, Write};
 use std::path::PathBuf;
@@ -304,7 +304,7 @@ impl Cli {
             .stdin(if stdin.is_some() { Stdio::piped() } else { Stdio::null() })
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
-        // The label leaves the arguments out, which may carry an MCP server's tokens (R42).
+        // The label leaves the arguments out, which may carry an MCP server's tokens (Dango R42).
         let supervisor = Supervisor::global();
         let mut spawned = supervisor
             .spawn_awaited(command, Kind::Agent, label)

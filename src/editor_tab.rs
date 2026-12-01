@@ -48,8 +48,10 @@ impl term_ui_editor::Host for EditorHost {
     }
 
     fn set_tab_dirty(&self, workspace: WorkspaceId, tab: TabId, dirty: bool) {
-        if let Some((window, _)) = find(workspace) {
-            window.set_hosted_dirty(workspace.get(), tab.get(), dirty);
+        if let Some((window, _)) = find(workspace)
+            && let Some(tab) = window.hosted(workspace.get(), tab.get())
+        {
+            tab.set_dirty(dirty);
         }
     }
 
@@ -204,7 +206,9 @@ pub(crate) fn reopen(window: &Rc<Window>, workspace: u64, path: &Path) -> Option
     let id = window.add_hosted(workspace, TabKind::File, Some(key), &title, host.clone())?;
     let handle = Handle::new(WorkspaceId::new(workspace));
     if term_ui_editor::attach_restored(&handle, TabId::new(id), &host, path).is_none() {
-        window.close_hosted(workspace, id);
+        if let Some(tab) = window.hosted(workspace, id) {
+            tab.close();
+        }
         return None;
     }
     Some(id)

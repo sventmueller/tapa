@@ -1,7 +1,7 @@
-//! What a Markdown document offers beyond the code editor (E59): the format commands of splat's toolbar in the Format
-//! menu and the format bar over the document (E195), pasting from Word or the web as Markdown, opening it in Splat,
-//! and the switch of the preview beside it, which the app shows. The commands go through the editor's one action
-//! `termMarkdown:`, told apart by the menu item's tag.
+//! What a Markdown document offers beyond the code editor (Dango E59): the format commands of splat's toolbar in the
+//! Format menu and the format bar over the document (Dango E195), pasting from Word or the web as Markdown, opening it
+//! in Splat, and the switch of the preview beside it, which the app shows. The commands go through the editor's one
+//! action `termMarkdown:`, told apart by the menu item's tag.
 
 mod bar;
 mod files;

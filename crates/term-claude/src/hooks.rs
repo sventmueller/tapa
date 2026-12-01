@@ -1,9 +1,9 @@
-//! The hooks the app registers with the CLI (E27): a `PreToolUse` hook on Bash that makes destructive git commands
-//! ask, whatever rules are stored or the permission mode allows.
+//! The hooks the app registers with the CLI (Dango E27): a `PreToolUse` hook on Bash that makes destructive git
+//! commands ask, whatever rules are stored or the permission mode allows.
 
 use serde_json::{Value, json};
 
-/// The id of the app's own `PreToolUse` hook, which makes destructive git commands ask (E27).
+/// The id of the app's own `PreToolUse` hook, which makes destructive git commands ask (Dango E27).
 pub(crate) const DESTRUCTIVE_GIT_HOOK: &str = "term-destructive-git";
 
 /// The reason that goes with the `ask`; the permission card shows the app's own words instead.

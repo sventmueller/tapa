@@ -1,4 +1,4 @@
-//! The allow rules Claude keeps for a project (E27): read from its settings files for the settings window, and
+//! The allow rules Claude keeps for a project (Dango E27): read from its settings files for the settings window, and
 //! removed one entry at a time with every other byte of the file left as it was.
 
 use std::io;

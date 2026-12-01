@@ -112,7 +112,7 @@ fn guarded_key(view: &GitOutlineView, event: &NSEvent) -> bool {
         let code = event.keyCode();
         let command = event.modifierFlags().contains(NSEventModifierFlags::Command);
         if RETURN_KEYS.contains(&code) {
-            panel.activate_row(view.selectedRow());
+            panel.list().activate(&panel, view.selectedRow());
         } else if code == SPACE_KEY {
             panel.toggle_stage(panel.selected_keys());
         } else if code == DELETE_KEY && command {
@@ -233,153 +233,153 @@ impl GitOutlineView {
         let object: Retained<AnyObject> = source.into();
         object.downcast::<GitPanel>().ok()
     }
-}
 
-impl GitPanel {
-    pub(crate) fn row_view(&self, key: &RowKey) -> Option<Retained<NSView>> {
-        let state = self.read();
-        let mtm = self.mtm();
-        match key {
-            RowKey::Section(section) => Some(section_cell(mtm, self, *section, state.model.len(*section))),
-            RowKey::File(section, path) => {
-                let row = state.model.file(*section, path)?.clone();
-                drop(state);
-                Some(self.file_cell(mtm, *section, &row))
-            }
-            RowKey::Commit(hash) => {
-                drop(state);
-                self.commit_cell(mtm, hash)
-            }
-            RowKey::CommitFile(hash, path) => {
-                drop(state);
-                self.commit_file_cell(mtm, hash, path)
-            }
-            RowKey::More => {
-                let lanes = state.model.last_lanes();
-                drop(state);
-                Some(self.more_cell(mtm, lanes))
-            }
-            RowKey::Rest(section) => Some(rest_cell(mtm, state.model.left_out(*section))),
-            RowKey::Stash(hash) => {
-                drop(state);
-                self.stash_cell(mtm, hash)
-            }
-            RowKey::StashFile(hash, file) => {
-                drop(state);
-                self.stash_file_cell(mtm, hash, file)
-            }
-        }
-    }
-
-    fn file_cell(&self, mtm: MainThreadMarker, section: Section, row: &FileRow) -> Retained<NSView> {
-        let cell = HoverCell::new(mtm);
-        let (text, name) = file_text(mtm, row.path(), row.mark == Mark::Deleted);
-        let letter = letter_label(mtm, row.mark);
-        for view in [&*text as &NSView, &letter] {
-            cell.addSubview(view);
-            center_y(view, &cell);
-        }
-        // SAFETY: The label is a subview of the cell, which keeps it.
-        unsafe { cell.setTextField(Some(&name)) };
-        let gap = scaled(4.0);
-        activate([
-            text.leadingAnchor().constraintEqualToAnchor(&cell.leadingAnchor()),
-            letter.trailingAnchor().constraintEqualToAnchor(&cell.trailingAnchor()),
-        ]);
-        let panel = objc2::rc::Weak::from(self);
-        let build = move || Some(panel.load()?.row_actions(mtm, section).into_super());
-        cell.set_actions(build, &text, &letter, gap, gap);
-        let described = describe(section, row);
-        cell.setToolTip(Some(&ns(&described)));
-        cell.setAccessibilityLabel(Some(&ns(&described)));
-        let custom = self.accessibility_actions(section, row);
-        cell.setAccessibilityCustomActions(Some(&NSArray::from_retained_slice(&custom)));
-        cell.into_super().into_super()
-    }
-
-    /// The buttons a file row shows on hover.
-    fn row_actions(&self, mtm: MainThreadMarker, section: Section) -> Retained<NSStackView> {
-        let stack = NSStackView::new(mtm);
-        stack.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-        stack.setSpacing(scaled(term_ui::kit::style::space::XXS));
-        for (name, title, action) in file_actions(section) {
-            let button: Retained<NSButton> = symbol_button(mtm, name, title, scaled(ACTION_POINTS), Some(self), action);
-            button.setContentTintColor(Some(&NSColor::secondaryLabelColor()));
-            stack.addArrangedSubview(&button);
-        }
-        stack
-    }
-
-    /// The row's actions for VoiceOver, which reaches no hover buttons.
-    fn accessibility_actions(&self, section: Section, row: &FileRow) -> Vec<Retained<NSAccessibilityCustomAction>> {
-        let mut actions: Vec<(&str, Sel)> = vec![];
-        if section != Section::Conflicts {
-            actions.push((t("Diff zeigen"), sel!(termGitDiff:)));
-        }
-        actions.extend(
-            file_actions(section)
-                .into_iter()
-                .map(|(_, title, action)| (title, action)),
-        );
-        let key = RowKey::File(section, row.path().to_path_buf());
-        let entries: Vec<(&str, Option<Sel>)> = actions
-            .into_iter()
-            .map(|(title, action)| (title, Some(action)))
-            .collect();
-        self.custom_actions(&key, &entries)
-    }
-
-    /// The menu entries of `key` as actions for VoiceOver, which reaches no context menu.
-    pub(super) fn custom_actions(
-        &self,
-        key: &RowKey,
-        entries: &[(&str, Option<Sel>)],
-    ) -> Vec<Retained<NSAccessibilityCustomAction>> {
-        entries
-            .iter()
-            .filter_map(|(title, action)| Some((*title, (*action)?)))
-            .map(|(title, action)| {
-                let id = self.id();
-                let key = key.clone();
-                let handler = RcBlock::new(move || -> Bool {
-                    term_ui::kit::guarded((), || with_panel(id, |p| p.run_row_action(action, vec![key.clone()])));
-                    Bool::YES
-                });
-                NSAccessibilityCustomAction::initWithName_handler(
-                    NSAccessibilityCustomAction::alloc(),
-                    &ns(title),
-                    Some(&handler),
-                )
-            })
+    /// The keys of the selected rows.
+    pub(crate) fn selected_keys(&self) -> Vec<RowKey> {
+        (0..self.numberOfRows())
+            .filter(|row| self.isRowSelected(*row))
+            .filter_map(|row| self.itemAtRow(row))
+            .filter_map(|item| super::panel::key_of(&item))
             .collect()
     }
 
-    /// Runs the row action `action` on `keys`, as its button or menu item would.
-    pub(crate) fn run_row_action(&self, action: Sel, keys: Vec<RowKey>) {
-        if action == sel!(termGitStage:) {
-            self.stage(keys);
-        } else if action == sel!(termGitUnstage:) {
-            self.unstage(keys);
-        } else if action == sel!(termGitDiscard:) {
-            self.discard(keys);
-        } else if action == sel!(termGitOpen:) {
-            self.open(keys);
-        } else if action == sel!(termGitResolve:) {
-            self.resolve(keys);
-        } else if action == sel!(termGitDiff:)
-            && let Some(key) = keys.first()
-        {
-            self.show_diff(key, false);
-        } else if action == sel!(termGitApplyStash:) {
-            self.apply_stash(&keys, term_git::Unstash::Apply);
-        } else if action == sel!(termGitPopStash:) {
-            self.apply_stash(&keys, term_git::Unstash::Pop);
-        } else if action == sel!(termGitDropStash:) {
-            self.drop_stash(&keys);
-        } else {
-            self.run_history_action(action, &keys);
+    /// The row `row`, or the selection when `row` is part of it or none.
+    pub(crate) fn keys_around(&self, row: isize) -> Vec<RowKey> {
+        if row >= 0 && !self.isRowSelected(row) {
+            return self.key_at(row).into_iter().collect();
+        }
+        self.selected_keys()
+    }
+
+    /// Opens `item` when it is closed, else closes it.
+    pub(crate) fn toggle(&self, item: &AnyObject) {
+        // SAFETY: The item came from this outline view, which knows it.
+        unsafe {
+            if self.isItemExpanded(Some(item)) {
+                self.collapseItem(Some(item));
+            } else {
+                self.expandItem(Some(item));
+            }
         }
     }
+}
+
+/// The cell of the row of `key`, built anew.
+pub(crate) fn cell(panel: &GitPanel, key: &RowKey) -> Option<Retained<NSView>> {
+    let state = panel.read();
+    let mtm = panel.mtm();
+    match key {
+        RowKey::Section(section) => Some(section_cell(mtm, panel, *section, state.model.len(*section))),
+        RowKey::File(section, path) => {
+            let row = state.model.file(*section, path)?.clone();
+            drop(state);
+            Some(file_cell(panel, mtm, *section, &row))
+        }
+        RowKey::Commit(hash) => {
+            drop(state);
+            super::history::commit_cell(panel, mtm, hash)
+        }
+        RowKey::CommitFile(hash, path) => {
+            drop(state);
+            super::history::commit_file_cell(panel, mtm, hash, path)
+        }
+        RowKey::More => {
+            let lanes = state.model.last_lanes();
+            drop(state);
+            Some(super::history::more_cell(mtm, lanes))
+        }
+        RowKey::Rest(section) => Some(rest_cell(mtm, state.model.left_out(*section))),
+        RowKey::Stash(hash) => {
+            drop(state);
+            super::stashes::entry_cell(panel, mtm, hash)
+        }
+        RowKey::StashFile(hash, file) => {
+            drop(state);
+            super::stashes::file_cell(panel, mtm, hash, file)
+        }
+    }
+}
+
+fn file_cell(panel: &GitPanel, mtm: MainThreadMarker, section: Section, row: &FileRow) -> Retained<NSView> {
+    let cell = HoverCell::new(mtm);
+    let (text, name) = file_text(mtm, row.path(), row.mark == Mark::Deleted);
+    let letter = letter_label(mtm, row.mark);
+    for view in [&*text as &NSView, &letter] {
+        cell.addSubview(view);
+        center_y(view, &cell);
+    }
+    // SAFETY: The label is a subview of the cell, which keeps it.
+    unsafe { cell.setTextField(Some(&name)) };
+    let gap = scaled(4.0);
+    activate([
+        text.leadingAnchor().constraintEqualToAnchor(&cell.leadingAnchor()),
+        letter.trailingAnchor().constraintEqualToAnchor(&cell.trailingAnchor()),
+    ]);
+    let weak = objc2::rc::Weak::from(panel);
+    let build = move || Some(file_buttons(&*weak.load()?, mtm, section).into_super());
+    cell.set_actions(build, &text, &letter, gap, gap);
+    let described = describe(section, row);
+    cell.setToolTip(Some(&ns(&described)));
+    cell.setAccessibilityLabel(Some(&ns(&described)));
+    let custom = file_custom_actions(panel.id(), section, row);
+    cell.setAccessibilityCustomActions(Some(&NSArray::from_retained_slice(&custom)));
+    cell.into_super().into_super()
+}
+
+/// The buttons a file row shows on hover.
+fn file_buttons(panel: &GitPanel, mtm: MainThreadMarker, section: Section) -> Retained<NSStackView> {
+    let stack = NSStackView::new(mtm);
+    stack.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
+    stack.setSpacing(scaled(term_ui::kit::style::space::XXS));
+    for (name, title, action) in file_actions(section) {
+        let button: Retained<NSButton> = symbol_button(mtm, name, title, scaled(ACTION_POINTS), Some(panel), action);
+        button.setContentTintColor(Some(&NSColor::secondaryLabelColor()));
+        stack.addArrangedSubview(&button);
+    }
+    stack
+}
+
+/// The file row's actions for VoiceOver, which reaches no hover buttons, on the panel `id`.
+fn file_custom_actions(id: u64, section: Section, row: &FileRow) -> Vec<Retained<NSAccessibilityCustomAction>> {
+    let mut actions: Vec<(&str, Sel)> = vec![];
+    if section != Section::Conflicts {
+        actions.push((t("Diff zeigen"), sel!(termGitDiff:)));
+    }
+    actions.extend(
+        file_actions(section)
+            .into_iter()
+            .map(|(_, title, action)| (title, action)),
+    );
+    let key = RowKey::File(section, row.path().to_path_buf());
+    let entries: Vec<(&str, Option<Sel>)> = actions
+        .into_iter()
+        .map(|(title, action)| (title, Some(action)))
+        .collect();
+    custom_actions(id, &key, &entries)
+}
+
+/// The menu entries of `key` as actions on the panel `id` for VoiceOver, which reaches no context menu.
+pub(super) fn custom_actions(
+    id: u64,
+    key: &RowKey,
+    entries: &[(&str, Option<Sel>)],
+) -> Vec<Retained<NSAccessibilityCustomAction>> {
+    entries
+        .iter()
+        .filter_map(|(title, action)| Some((*title, (*action)?)))
+        .map(|(title, action)| {
+            let key = key.clone();
+            let handler = RcBlock::new(move || -> Bool {
+                term_ui::kit::guarded((), || with_panel(id, |p| p.run_row_action(action, vec![key.clone()])));
+                Bool::YES
+            });
+            NSAccessibilityCustomAction::initWithName_handler(
+                NSAccessibilityCustomAction::alloc(),
+                &ns(title),
+                Some(&handler),
+            )
+        })
+        .collect()
 }
 
 /// The symbol, title and action of each button of a file row.
@@ -494,204 +494,8 @@ fn section_cell(mtm: MainThreadMarker, panel: &GitPanel, section: Section, count
     cell.into_super()
 }
 
-impl GitPanel {
-    /// What a click, the context menu or a key acts on: the clicked row, and the whole selection when it includes it.
-    pub(crate) fn keys_for(&self, sender: Option<&AnyObject>) -> Vec<RowKey> {
-        if sender.is_some_and(|s| s.downcast_ref::<objc2_app_kit::NSMenuItem>().is_some()) {
-            return self.read().menu_keys.clone();
-        }
-        let Some(ui) = self.ui() else { return Vec::new() };
-        let outline = &ui.outline;
-        let row = sender
-            .and_then(|s| s.downcast_ref::<NSView>())
-            .map_or(-1, |view| outline.rowForView(view));
-        self.keys_around(row)
-    }
-
-    /// The row `row`, or the selection when `row` is part of it or none.
-    fn keys_around(&self, row: isize) -> Vec<RowKey> {
-        let Some(ui) = self.ui() else { return Vec::new() };
-        let outline = &ui.outline;
-        if row >= 0 && !outline.isRowSelected(row) {
-            return outline
-                .itemAtRow(row)
-                .and_then(|i| super::panel::key_of(&i))
-                .into_iter()
-                .collect();
-        }
-        self.selected_keys()
-    }
-
-    pub(crate) fn selected_keys(&self) -> Vec<RowKey> {
-        let Some(ui) = self.ui() else { return Vec::new() };
-        let outline = &ui.outline;
-        (0..outline.numberOfRows())
-            .filter(|row| outline.isRowSelected(*row))
-            .filter_map(|row| outline.itemAtRow(row))
-            .filter_map(|item| super::panel::key_of(&item))
-            .collect()
-    }
-
-    /// A single click: a file shows its diff in the preview tab, unless the click adds to the selection.
-    pub(crate) fn preview_row(&self, row: isize) {
-        let Some(ui) = self.ui() else { return };
-        let outline = &ui.outline;
-        let Some(item) = (row >= 0).then(|| outline.itemAtRow(row)).flatten() else {
-            return;
-        };
-        let modifiers = objc2_app_kit::NSApplication::sharedApplication(self.mtm())
-            .currentEvent()
-            .map(|event| event.modifierFlags());
-        let extends = modifiers.is_some_and(|flags| {
-            flags.intersects(objc2_app_kit::NSEventModifierFlags::Shift | objc2_app_kit::NSEventModifierFlags::Command)
-        });
-        if extends {
-            return;
-        }
-        match super::panel::key_of(&item) {
-            Some(key @ (RowKey::File(..) | RowKey::CommitFile(..) | RowKey::StashFile(..))) => {
-                self.show_diff(&key, true);
-            }
-            Some(RowKey::Commit(_) | RowKey::Stash(_)) => self.toggle(&item),
-            Some(RowKey::More) => self.read_more(),
-            _ => {}
-        }
-    }
-
-    /// Opens `item` when it is closed, else closes it.
-    fn toggle(&self, item: &AnyObject) {
-        let Some(ui) = self.ui() else { return };
-        let outline = &ui.outline;
-        // SAFETY: The item came from this outline view, which knows it.
-        unsafe {
-            if outline.isItemExpanded(Some(item)) {
-                outline.collapseItem(Some(item));
-            } else {
-                outline.expandItem(Some(item));
-            }
-        }
-    }
-
-    /// Return or a double click: a file shows its diff, a section opens or closes.
-    pub(crate) fn activate_row(&self, row: isize) {
-        let Some(ui) = self.ui() else { return };
-        let outline = &ui.outline;
-        let Some(item) = (row >= 0).then(|| outline.itemAtRow(row)).flatten() else {
-            return;
-        };
-        match super::panel::key_of(&item) {
-            Some(key @ RowKey::File(Section::Conflicts, _)) => self.open(vec![key]),
-            Some(key @ (RowKey::File(..) | RowKey::CommitFile(..) | RowKey::StashFile(..))) => {
-                self.show_diff(&key, false)
-            }
-            Some(RowKey::Section(_) | RowKey::Commit(_) | RowKey::Stash(_)) => self.toggle(&item),
-            Some(RowKey::More) => self.read_more(),
-            Some(RowKey::Rest(_)) | None => {}
-        }
-    }
-
-    /// Space: stages what is unstaged and unstages what is staged; on a section's row, all of its files, as the
-    /// section's button does.
-    pub(crate) fn toggle_stage(&self, keys: Vec<RowKey>) {
-        match keys.as_slice() {
-            [RowKey::Section(Section::Changes)] => return self.stage_all(),
-            [RowKey::Section(Section::Staged)] => return self.unstage_all(),
-            _ => {}
-        }
-        let (staged, other): (Vec<RowKey>, Vec<RowKey>) = keys
-            .into_iter()
-            .partition(|k| matches!(k, RowKey::File(Section::Staged, _)));
-        if !other.is_empty() {
-            self.stage(other);
-        }
-        if !staged.is_empty() {
-            self.unstage(staged);
-        }
-    }
-
-    /// Reloads the list, keeping which sections are closed and which rows are selected; only the rows that changed,
-    /// when the last refresh changed nothing else.
-    pub(crate) fn reload_outline(&self) {
-        let only = self.state().reload_only.take();
-        let away = self.out_of_view();
-        self.set_stale(away);
-        if away {
-            return;
-        }
-        let Some(ui) = self.ui() else { return };
-        let outline = &ui.outline;
-        if let Some(keys) = only {
-            for key in keys {
-                // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
-                unsafe { outline.reloadItem(Some(&self.item_for(&key))) };
-            }
-            return;
-        }
-        let selected = self.selected_keys();
-        self.cells().keep_shown();
-        term_ui::kit::panel::reload(outline);
-        let (sections, collapsed) = {
-            let state = self.read();
-            (state.model.sections(), state.collapsed.clone())
-        };
-        for section in sections.into_iter().filter(|s| !collapsed.contains(s)) {
-            let item = self.item_for(&RowKey::Section(section));
-            // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
-            unsafe { outline.expandItem(Some(&item)) };
-        }
-        let (commits, stashes): (Vec<_>, Vec<_>) = {
-            let state = self.read();
-            let shown = |hash: &&term_git::CommitId| state.model.commit(hash).is_some();
-            let stashed = |hash: &&term_git::CommitId| state.model.stash(hash).is_some();
-            (
-                state.open_commits.iter().filter(shown).cloned().collect(),
-                state.open_stashes.iter().filter(stashed).cloned().collect(),
-            )
-        };
-        let keys = commits
-            .into_iter()
-            .map(RowKey::Commit)
-            .chain(stashes.into_iter().map(RowKey::Stash));
-        for key in keys {
-            let item = self.item_for(&key);
-            // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
-            unsafe { outline.expandItem(Some(&item)) };
-        }
-        let rows = objc2_foundation::NSMutableIndexSet::new();
-        for key in &selected {
-            // SAFETY: The item is one the data source hands to this view, kept alive by the panel.
-            let row = unsafe { outline.rowForItem(Some(&self.item_for(key))) };
-            if let Ok(row) = usize::try_from(row) {
-                rows.addIndex(row);
-            }
-        }
-        outline.selectRowIndexes_byExtendingSelection(&rows, false);
-        self.forget_gone_items();
-    }
-
-    /// The context menu for the clicked row, or the selection it belongs to.
-    pub(crate) fn fill_menu(&self, menu: &objc2_app_kit::NSMenu) {
-        menu.removeAllItems();
-        menu.setAutoenablesItems(false);
-        let Some(ui) = self.ui() else { return };
-        let keys = self.keys_around(ui.outline.clickedRow());
-        let entries = menu_entries(&keys, &self.read().model);
-        self.state().menu_keys = keys;
-        let mtm = self.mtm();
-        for (title, action) in entries {
-            let Some(action) = action else {
-                menu.addItem(&term_ui::kit::separator(mtm));
-                continue;
-            };
-            let entry = term_ui::kit::item(mtm, title, Some(action), "");
-            term_ui::kit::set_target(&entry, self);
-            menu.addItem(&entry);
-        }
-    }
-}
-
 /// The menu for `keys`: file actions that fit every one of them, or a section's "all" action.
-fn menu_entries(keys: &[RowKey], model: &super::model::Model) -> Vec<(&'static str, Option<Sel>)> {
+pub(crate) fn menu_entries(keys: &[RowKey], model: &super::model::Model) -> Vec<(&'static str, Option<Sel>)> {
     let files: Vec<(Section, &FileRow)> = keys
         .iter()
         .filter_map(|k| match k {

@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "xtask"]
-exclude = ["fuzz"]
+exclude = ["fuzz", "vendor/modalkit"]
 default-members = [".", "crates/*"]
 
 # modalkit with the patches in vendor/modalkit/PATCHES.md.
@@ -10,13 +10,13 @@ modalkit = { path = "vendor/modalkit" }
 
 [workspace.dependencies]
 term-acp = { path = "crates/term-acp" }
+term-agent-core = { path = "crates/term-agent-core" }
 term-agents = { path = "crates/term-agents" }
 term-base = { path = "crates/term-base" }
 term-claude = { path = "crates/term-claude" }
 term-codex = { path = "crates/term-codex" }
 term-config = { path = "crates/term-config" }
 term-document = { path = "crates/term-document" }
-term-fuzz = { path = "crates/term-fuzz" }
 term-git = { path = "crates/term-git" }
 term-net = { path = "crates/term-net" }
 term-opencode = { path = "crates/term-opencode" }
@@ -56,6 +56,7 @@ splat-editor-state = { path = "../splat/crates/splat-editor-state" }
 splat-render = { path = "../splat/crates/splat-render" }
 # The owner's dictation library; it builds whisper.cpp with cmake, so only the feature `dictation` links it.
 lowspeak = { path = "../lowspeak" }
+base64 = "0.23.1"
 block2 = "0.6.2"
 dispatch2 = "0.3"
 ignore = "0.4.35"
@@ -122,7 +123,8 @@ cast_possible_wrap = "warn"
 cast_sign_loss = "warn"
 unwrap_used = "warn"
 
-# The workspace-hack is a dependency no code uses by design (E24), and cargo cannot exempt a single dependency.
+# The workspace-hack is a dependency no code uses by design (E24), and cargo cannot exempt a single dependency;
+# `cargo xtask structure` finds the other unused ones.
 [workspace.lints.cargo]
 unused_dependencies = "allow"
 
@@ -165,12 +167,12 @@ term-ui-icons.workspace = true
 term-ui-panes.workspace = true
 term-ui-sidebar.workspace = true
 term-ui-agent.workspace = true
+term-agents.workspace = true
 term-claude.workspace = true
 term-ui-browser.workspace = true
 term-ui-editor.workspace = true
 term-ui-files.workspace = true
 term-ui-git.workspace = true
-term-document.workspace = true
 term-ui-preview.workspace = true
 splat-decoder.workspace = true
 # Dictation through Lowspeak, which builds whisper.cpp with cmake; only the feature `dictation` builds it.

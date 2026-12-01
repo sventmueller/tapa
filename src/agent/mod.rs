@@ -184,7 +184,7 @@ fn ask_trust(workspace: WorkspaceId) {
     );
     if crate::quit::confirm(app().mtm, t("Arbeitsbereich vertrauen?"), &detail, t("Vertrauen")) {
         workspace.set_trusted(true);
-        window.refresh_hosted();
+        window.refresh_soon();
     }
 }
 

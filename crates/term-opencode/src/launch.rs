@@ -52,7 +52,7 @@ pub struct Launch {
     pub name: String,
     /// The `opencode` executable.
     pub program: PathBuf,
-    /// Its whole environment: the login shell's (E10, E23); a password in it is replaced by the session's own.
+    /// Its whole environment: the login shell's (Dango E10, E23); a password in it is replaced by the session's own.
     pub env: Vec<(String, String)>,
     /// The project folder the server and its session work in.
     pub cwd: PathBuf,

@@ -4,7 +4,7 @@
 use objc2_app_kit::NSView;
 use splat_i18n::{t, tf};
 
-use super::backend::Backend;
+use super::backend::Manage;
 use super::model::Account;
 use super::{Open, answer, rows};
 use crate::acp::Agent;
@@ -13,7 +13,7 @@ use crate::tab::AgentTab;
 use crate::ui;
 use term_base::explain::Explained;
 
-pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Backend) {
+pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Manage) {
     open.frame.set_rows(&[rows::waiting(tab.mtm)]);
     backend.account(Box::new(answer(
         tab.mtm,
@@ -51,7 +51,7 @@ fn show(tab: &AgentTab, open: &Open, account: &Account) {
         if !rows::confirm(tab.mtm, &question, t("Abmelden")) {
             return;
         }
-        let Some(open) = tab.dialog.borrow().clone() else {
+        let Some(open) = tab.overlays.current() else {
             return;
         };
         open.frame.set_notice(Some(t("Wird ausgeführt …")));
@@ -61,7 +61,7 @@ fn show(tab: &AgentTab, open: &Open, account: &Account) {
             |tab, open, result: Result<(), Explained>| match result {
                 Ok(()) => {
                     signed_out(&tab.agent);
-                    tab.refill_dialog();
+                    tab.overlays.refill(tab);
                 }
                 Err(why) => open.frame.set_notice(Some(&why.0)),
             },

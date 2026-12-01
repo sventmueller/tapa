@@ -72,7 +72,7 @@ define_class!(
     unsafe impl NSObjectProtocol for Opener {}
 
     impl Opener {
-        #[unsafe(method(ideAgentContext:))]
+        #[unsafe(method(termAgentContext:))]
         fn open(&self, sender: Option<&AnyObject>) {
             guarded((), || {
                 if let Some(button) = sender.and_then(|s| s.downcast_ref::<NSButton>()) {
@@ -107,7 +107,7 @@ pub(crate) fn gauge(
     button.setBordered(false);
     button.setTransparent(true);
     button.setTag(isize::try_from(key.get()).unwrap_or(0));
-    set_action(&button, &opener(mtm), sel!(ideAgentContext:));
+    set_action(&button, &opener(mtm), sel!(termAgentContext:));
     crate::common::util::set_label(&button, Some(t("Kontext aufschlüsseln")));
     button.setToolTip(Some(&ns(t("Was den Kontext füllt"))));
     button.setHidden(true);
@@ -180,7 +180,7 @@ fn show(key: AgentKey, anchor: &NSView) {
     if !breakdown.exact
         && let Some(session) = tab.session()
     {
-        drop(session.context_usage(term_claude::control::ContextCount::Exact));
+        session.refresh_context();
     }
 }
 

@@ -455,19 +455,9 @@ impl TabContent for Tab {
 }
 
 impl Terminal {
-    /// Whether a program other than the shell runs in one of the tab's panes, which closing would end (F213).
+    /// The programs other than the shell that run in the tab's panes, which closing would end (F213).
     fn busy(&self) -> Vec<String> {
-        self.panes
-            .sessions()
-            .into_iter()
-            .filter_map(term_ui::find)
-            .filter_map(|view| view.with_session(term_session::Session::foreground))
-            .filter_map(|front| match front {
-                Foreground::Agent(agent) => Some(format!("{agent:?}").to_lowercase()),
-                Foreground::Remote(name) | Foreground::Other(name) => Some(name),
-                Foreground::Shell(_) | Foreground::Unknown => None,
-            })
-            .collect()
+        running(self.panes.sessions())
     }
 
     fn seen(&self) {
@@ -487,6 +477,16 @@ impl Terminal {
             }
         }
     }
+}
+
+/// The programs other than the shell that run in the sessions `views`, which closing them would end (F213).
+pub(crate) fn running(views: impl IntoIterator<Item = u64>) -> Vec<String> {
+    views
+        .into_iter()
+        .filter_map(term_ui::find)
+        .filter_map(|view| view.with_session(term_session::Session::foreground))
+        .filter_map(crate::programs::running)
+        .collect()
 }
 
 /// The icon of the program in front.

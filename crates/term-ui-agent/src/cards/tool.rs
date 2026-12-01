@@ -150,7 +150,7 @@ fn command_card(
             mtm,
             t("Im Hintergrund ausführen"),
             ctx.target,
-            sel!(ideAgentBackground:),
+            sel!(termAgentBackground:),
             pack(id, 0),
         )));
     }
@@ -159,7 +159,7 @@ fn command_card(
             mtm,
             t("Ausgabe zeigen"),
             ctx.target,
-            sel!(ideAgentShowOutput:),
+            sel!(termAgentShowOutput:),
             pack(id, 0),
         )));
     }
@@ -286,7 +286,7 @@ fn output_view(
         mtm,
         &more,
         ctx.target,
-        sel!(ideAgentToggle:),
+        sel!(termAgentToggle:),
         pack(id, Part::Output as u8),
     );
     if !ctx.nested {
@@ -460,7 +460,7 @@ fn diff_card(ctx: &Ctx<'_>, id: EntryId, call: &ToolCall, path: &str, proposed: 
         mtm,
         t("Im Editor öffnen"),
         ctx.target,
-        sel!(ideAgentOpenPath:),
+        sel!(termAgentOpenPath:),
         pack(id, 0),
     );
     ui::hug(&open_file);
@@ -503,7 +503,7 @@ fn diff_card(ctx: &Ctx<'_>, id: EntryId, call: &ToolCall, path: &str, proposed: 
             mtm,
             &title,
             ctx.target,
-            sel!(ideAgentToggle:),
+            sel!(termAgentToggle:),
             pack(id, Part::Output as u8),
         );
         let spacer = ui::spacer(mtm);

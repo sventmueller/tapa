@@ -11,9 +11,11 @@
 //! agents, `selftest/agent_install.rs`, the browser
 //! steps in `selftest/browser.rs`, those of files, panels and git in `selftest/files.rs`, and `modal:` for the steps
 //! that ask in an alert or a save panel in `selftest/modal.rs`; `axtree:<name>` dumps the accessibility tree
-//! (`selftest/accessibility.rs`).
+//! (`selftest/accessibility.rs`). `expect:<text>` and `expectnot:<text>` check the screen of the terminal in front for
+//! a line holding the text; a failed check or a step that cannot do what it was asked makes the app exit with 1.
 
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
 use objc2::MainThreadMarker;
@@ -44,6 +46,15 @@ mod workspace;
 /// How long the app waits between steps, for shells to answer and frames to draw.
 const PAUSE: Duration = Duration::from_millis(400);
 
+/// How many steps could not do what they were asked.
+static FAILED: AtomicUsize = AtomicUsize::new(0);
+
+/// Notes that a step could not do what it was asked, so the self-test ends with a failure.
+pub(crate) fn fail(message: impl std::fmt::Display) {
+    FAILED.fetch_add(1, Ordering::Relaxed);
+    eprintln!("selftest: FAILED: {message}");
+}
+
 /// Starts the steps of `TAPA_SELFTEST`, if it is set.
 pub(crate) fn start() {
     let Ok(steps) = std::env::var("TAPA_SELFTEST") else {
@@ -65,6 +76,11 @@ fn next(steps: Vec<String>, at: usize) {
     let Some(step) = steps.get(at).cloned() else {
         let mtm = MainThreadMarker::new().expect("the self-test runs on the main thread");
         crate::quit::end_all();
+        let failed = FAILED.load(Ordering::Relaxed);
+        if failed > 0 {
+            eprintln!("selftest: {failed} of {} steps failed", steps.len());
+            std::process::exit(1);
+        }
         NSApplication::sharedApplication(mtm).terminate(None);
         return;
     };
@@ -111,7 +127,7 @@ fn next(steps: Vec<String>, at: usize) {
         crate::settings::scroll_to_end();
     } else if let Some(pane) = step.strip_prefix("settings:") {
         if !crate::settings::show_pane(pane) {
-            eprintln!("selftest: no settings pane {pane}");
+            crate::selftest::fail(format!("no settings pane {pane}"));
         }
     } else if let Some(name) = step.strip_prefix("menu:") {
         menus::print(name);
@@ -131,6 +147,10 @@ fn next(steps: Vec<String>, at: usize) {
         pause = Duration::from_millis(600);
     } else if let Some(assignment) = step.strip_prefix("setting:") {
         setting(assignment);
+    } else if let Some(text) = step.strip_prefix("expect:") {
+        expect(text, true);
+    } else if let Some(text) = step.strip_prefix("expectnot:") {
+        expect(text, false);
     } else if let Some(text) = step.strip_prefix("search:") {
         if let Some(view) = app().front().and_then(|window| window.focused_view()) {
             view.search_for(text);
@@ -149,9 +169,24 @@ fn next(steps: Vec<String>, at: usize) {
             pause = files::WORKTREE_TIME;
         }
     } else {
-        eprintln!("selftest: unknown step {step}");
+        crate::selftest::fail(format!("unknown step {step}"));
     }
     term_base::main_after(pause, move || next(steps, at + 1));
+}
+
+/// Fails unless the screen of the terminal in front holds `text` on one of its lines, or with `present` false, holds
+/// it on none.
+fn expect(text: &str, present: bool) {
+    let lines = app()
+        .front()
+        .and_then(|window| window.focused_view())
+        .and_then(|view| view.with_session(term_session::Session::visible_text))
+        .unwrap_or_default();
+    if lines.iter().any(|line| line.contains(text)) != present {
+        let shown: Vec<&String> = lines.iter().filter(|line| !line.is_empty()).collect();
+        let wanted = if present { "holds no line with" } else { "still holds" };
+        fail(format!("the screen {wanted} {text:?}: {shown:?}"));
+    }
 }
 
 fn report_text(name: &str, all: bool) {
@@ -198,13 +233,13 @@ fn perform(step: &str) -> bool {
 /// does, the value in TOML (`theme.dark="Dracula"`); prints the warnings the file then has.
 fn setting(assignment: &str) {
     let Some((path, value)) = assignment.split_once('=') else {
-        eprintln!("selftest: setting needs path=value, not {assignment}");
+        crate::selftest::fail(format!("setting needs path=value, not {assignment}"));
         return;
     };
     let value = match value.trim().parse::<toml_edit::Value>() {
         Ok(value) => value,
         Err(error) => {
-            eprintln!("selftest: {value} is no TOML value: {error}");
+            crate::selftest::fail(format!("{value} is no TOML value: {error}"));
             return;
         }
     };
@@ -304,7 +339,7 @@ fn shot(name: &str) {
         .filter(|settings| in_front_of(settings, terminal.as_deref()))
         .or(terminal);
     let Some(window) = window else {
-        eprintln!("selftest: no window for {name}");
+        crate::selftest::fail(format!("no window for {name}"));
         return;
     };
     let path = dir.join(format!("{name}.png"));

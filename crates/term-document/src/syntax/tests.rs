@@ -402,7 +402,7 @@ fn a_very_long_line_stays_plain_while_typing_in_it() {
 }
 
 #[test]
-#[ignore = "a timing budget (E25), run by make perf on an idle Mac"]
+#[ignore = "a timing budget (Dango E25), run by make perf on an idle Mac"]
 fn budget_typing_in_a_very_long_line_stays_cheap() {
     let mut times: Vec<_> = (0..5)
         .map(|_| {

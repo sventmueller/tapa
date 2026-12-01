@@ -1,12 +1,10 @@
-//! WebSocket framing (RFC 6455) for the shared server (E148): its control socket, which `codex app-server proxy`
+//! WebSocket framing (RFC 6455) for the shared server (Dango E148): its control socket, which `codex app-server proxy`
 //! hands through byte for byte, upgrades each connection to a WebSocket and carries one JSON-RPC message per text
 //! frame. Only what that connection needs: the upgrade, text, ping, pong, close and continuation frames.
 
 use std::collections::hash_map::RandomState;
 use std::hash::{BuildHasher, Hasher};
 use std::io::{self, BufRead, Read};
-
-use base64::Engine;
 
 /// A text frame.
 pub(crate) const TEXT: u8 = 0x1;
@@ -41,7 +39,7 @@ fn random() -> [u8; 4] {
 /// The request that turns the connection into a WebSocket.
 pub(crate) fn upgrade_request() -> Vec<u8> {
     let key: Vec<u8> = (0..4).flat_map(|_| random()).collect();
-    let key = base64::engine::general_purpose::STANDARD.encode(key);
+    let key = term_agent_core::attach::base64(&key);
     format!(
         "GET / HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\
          Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n"

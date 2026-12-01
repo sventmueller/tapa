@@ -97,7 +97,7 @@ pub struct Launch {
     pub name: String,
     /// The `codex` executable.
     pub program: PathBuf,
-    /// Its whole environment: the login shell's (E10, E23).
+    /// Its whole environment: the login shell's (Dango E10, E23).
     pub env: Vec<(String, String)>,
     /// The project folder the thread works in.
     pub cwd: PathBuf,

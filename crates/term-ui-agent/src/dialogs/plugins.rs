@@ -8,7 +8,7 @@ use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use splat_i18n::{t, tf};
 
-use super::backend::Backend;
+use super::backend::Manage;
 use super::model::{Blocked, MarketChange, Plugin, PluginChange, PluginStep, Plugins, Scope};
 use super::permissions::scope_name;
 use super::{Open, answer, rows};
@@ -19,7 +19,7 @@ use term_base::explain::Explained;
 /// How many offered plugins a search shows.
 const SHOWN: usize = 25;
 
-pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Backend) {
+pub(super) fn fill(tab: &AgentTab, open: &Open, backend: &dyn Manage) {
     open.frame.set_rows(&[rows::waiting(tab.mtm)]);
     backend.plugins(Box::new(answer(
         tab.mtm,
@@ -48,7 +48,7 @@ fn show(tab: &AgentTab, open: &Open, plugins: &Rc<Plugins>, query: &str) {
     }
     let shown = plugins.clone();
     let find = rows::button(mtm, open, t("Suchen"), move |tab| {
-        if let Some(open) = tab.dialog.borrow().clone() {
+        if let Some(open) = tab.overlays.current() {
             let query = open.text("search");
             show(tab, &open, &shown, &query);
         }
@@ -147,8 +147,8 @@ fn offered_row(tab: &AgentTab, open: &Open, plugin: &Plugin) -> Retained<NSView>
     let id = plugin.id.clone();
     let add = rows::button(mtm, open, t("Installieren"), move |tab| {
         let scope = tab
-            .dialog
-            .borrow()
+            .overlays
+            .current()
             .as_ref()
             .and_then(|open| open.chosen("scope"))
             .and_then(|i| Scope::ALL.get(i).copied())
@@ -187,7 +187,7 @@ fn markets(tab: &AgentTab, open: &Open, plugins: &Plugins) -> Vec<Retained<NSVie
     }
     let source = rows::field(mtm, open, "market", t("owner/repo, Adresse oder Ordner"));
     let add = rows::button(mtm, open, t("Hinzufügen"), |tab| {
-        let Some(open) = tab.dialog.borrow().clone() else {
+        let Some(open) = tab.overlays.current() else {
             return;
         };
         let source = open.text("market");
@@ -204,7 +204,7 @@ fn markets(tab: &AgentTab, open: &Open, plugins: &Plugins) -> Vec<Retained<NSVie
 /// Installs or updates `id`; when its marketplace runs a command for that, shows it and goes on only once the user
 /// accepted it.
 fn install(tab: &AgentTab, id: &str, scope: Scope, update: bool, accept: Option<String>) {
-    let Some(open) = tab.dialog.borrow().clone() else {
+    let Some(open) = tab.overlays.current() else {
         return;
     };
     open.frame.set_notice(Some(t("Wird ausgeführt …")));
@@ -214,7 +214,7 @@ fn install(tab: &AgentTab, id: &str, scope: Scope, update: bool, accept: Option<
         tab.mtm,
         &open,
         move |tab, open, result: Result<PluginStep, Explained>| match result {
-            Ok(PluginStep::Done) => tab.refill_dialog(),
+            Ok(PluginStep::Done) => tab.overlays.refill(tab),
             Ok(PluginStep::Confirm { command, sha256 }) => {
                 open.frame.set_notice(None);
                 let question = tf("„{}“ führt zum Installieren diesen Befehl aus. Zulassen?", &[&asked]);

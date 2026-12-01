@@ -20,11 +20,11 @@ thread_local! {
 
 /// Registers the hotkey; again after the settings changed.
 pub(crate) fn install() {
-    let (bindings, _) = app().config().bindings();
-    let chords: Vec<term_config::Chord> = bindings
-        .into_iter()
+    let chords: Vec<term_config::Chord> = app()
+        .bindings()
+        .iter()
         .filter(|binding| binding.action == Action::QuickTerminal)
-        .map(|binding| binding.chord)
+        .map(|binding| binding.chord.clone())
         .collect();
     hotkey::register(&chords);
 }

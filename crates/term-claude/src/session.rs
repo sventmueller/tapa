@@ -11,28 +11,28 @@ mod reply;
 mod submission;
 
 use std::collections::HashMap;
-use std::io::{BufReader, Read, Write};
+use std::io::BufReader;
 use std::path::PathBuf;
-use std::process::{ChildStdin, ChildStdout};
+use std::process::ChildStdout;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::mpsc::{Receiver, SyncSender, TrySendError, sync_channel};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime};
-use term_base::LockIgnoringPoison;
 
 use serde_json::{Value, json};
+use term_agent_core::{AgentSession, Core, END_GRACE, SendFailure, SessionState, WriteError, Writer};
+use term_base::LockIgnoringPoison;
 use term_base::explain::Explain;
-use term_process::framing::{self, Line};
-use term_process::tail::{self, Tail};
-use term_process::{Kind, ProcessId, Supervisor};
+use term_process::{ProcessId, Supervisor};
 use term_thread::{
-    Answer as QuestionAnswer, Change, Decision, EntryKind, ErrorKind, Lane, Notice, Thread, Update, UserMessage,
+    Answer as QuestionAnswer, Decision, EntryKind, ErrorKind, Lane, Notice, PermissionRequest, Thread, Update,
+    UserMessage,
 };
 
 use crate::capabilities::Capabilities;
 use crate::control::{
-    self, Answer, Backgrounded, ContextCount, ContextUsage, ControlError, Incoming, InitializeResult, InterruptResult,
-    PermissionAnswer, PermissionAsk, PlanAnswer, RemoteControlResult, Request, RewindResult, TaskOutput, UsageReport,
+    self, Answer, AnswerFrame, Backgrounded, ContextCount, ContextUsage, ControlError, Incoming, InitializeResult,
+    InterruptResult, PermissionAnswer, PermissionAsk, PlanAnswer, PlanFrame, RemoteControlResult, Request,
+    RewindResult, TaskOutput, UsageReport,
 };
 use crate::input;
 use crate::launch::Launch;
@@ -42,36 +42,16 @@ use crate::protocol::{self, ControlResponse, Message, Outcome, System};
 
 pub use reply::Reply;
 
-/// What the stderr tail keeps.
-const STDERR_LIMIT: usize = 64 * 1024;
-
 /// The longest line of the CLI's output that is read; a longer one is skipped, so that it costs neither the memory
 /// nor the session. Frames with pictures stay well below it.
 pub(crate) const LINE_LIMIT: usize = 64 * 1024 * 1024;
 
-/// How much room for a line the reader keeps between lines.
-const LINE_KEPT: usize = 1024 * 1024;
-
 /// Words in the CLI's output that mean it has no usable sign-in.
 const SIGN_IN_HINTS: [&str; 3] = ["Not logged in", "Please run /login", "Invalid API key"];
 
-/// What a session tells the UI, on the session's reader thread.
-#[derive(Debug, Clone, PartialEq)]
-pub enum Event {
-    /// The thread changed; read it with `Session::with_thread`.
-    Changed(Vec<Change>),
-    /// The CLI reported its commands, tools, models or account anew.
-    Capabilities,
-    /// The Remote Control connection changed; read it with `Session::remote_control`.
-    RemoteControl,
-    /// Something keeps the session from working, such as a missing sign-in.
-    Failed(SessionError),
-    /// The process ended; its last error output is attached.
-    Ended {
-        /// The end of what the CLI wrote to stderr.
-        stderr: String,
-    },
-}
+/// What a session tells the UI, on the session's reader thread: never `StreamGap`, `StreamResumed`, `McpChanged`,
+/// `Login` or `McpLogin`. After `RemoteControl` read the connection with `Session::remote_control`.
+pub type Event = term_agent_core::Event<SessionError>;
 
 /// Where the session stands with Remote Control, which continues it on claude.ai and in the Claude apps.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -109,11 +89,32 @@ pub enum SessionError {
     Congested,
 }
 
+impl term_agent_core::Failure for SessionError {
+    fn kind(&self) -> term_agent_core::FailureKind {
+        use term_agent_core::FailureKind;
+        match self {
+            SessionError::NotFound(_) => FailureKind::NotFound,
+            SessionError::Start(why) => FailureKind::Start(why.clone()),
+            SessionError::SignInRequired(why) => FailureKind::SignIn(Some(why.clone())),
+            SessionError::RewindRejected(_) => FailureKind::RewindRejected,
+            _ => FailureKind::Other,
+        }
+    }
+}
+
+impl From<term_agent_core::StartError> for SessionError {
+    fn from(error: term_agent_core::StartError) -> SessionError {
+        match error {
+            term_agent_core::StartError::NotFound(path) => SessionError::NotFound(path),
+            term_agent_core::StartError::Start(why) => SessionError::Start(why),
+        }
+    }
+}
+
 /// How many lines may wait for the CLI to read them; more mean it hangs, and the app says so instead of piling up.
 const WRITE_QUEUE: usize = 256;
 
 type After = Box<dyn FnOnce(&Value, &mut State) -> Vec<Update> + Send>;
-type Sink = Box<dyn Fn(Event) + Send + Sync>;
 
 struct Pending {
     reply: reply::Answering,
@@ -136,18 +137,20 @@ struct State {
     remote_asked: u64,
 }
 
+impl SessionState for State {
+    fn thread(&self) -> &Arc<Thread> {
+        &self.thread
+    }
+    fn thread_mut(&mut self) -> &mut Arc<Thread> {
+        &mut self.thread
+    }
+}
+
 struct Shared {
-    supervisor: Supervisor,
-    process: ProcessId,
-    writer: Mutex<Option<SyncSender<String>>>,
-    state: Mutex<State>,
+    core: Core<State, SessionError>,
+    writer: Writer,
     pending: Mutex<HashMap<String, Pending>>,
-    sink: Sink,
     next: AtomicU64,
-    stderr: Arc<Mutex<Tail>>,
-    stderr_reader: Mutex<Option<tail::Collecting>>,
-    closed: AtomicBool,
-    end_expected: AtomicBool,
     sign_in_reported: AtomicBool,
     /// Events that wait until the state lock is released.
     later: Mutex<Vec<Event>>,
@@ -169,46 +172,26 @@ impl Session {
         thread: Thread,
         sink: impl Fn(Event) + Send + Sync + 'static,
     ) -> Result<Session, SessionError> {
-        if !launch.executable.is_file() {
-            return Err(SessionError::NotFound(launch.executable.clone()));
-        }
-        let spawned = supervisor
-            .spawn(launch.command(), Kind::Agent, "claude")
-            .map_err(|e| match e.kind() {
-                std::io::ErrorKind::NotFound => SessionError::NotFound(launch.executable.clone()),
-                _ => SessionError::Start(e.to_string()),
-            })?;
-        let (Some(stdin), Some(stdout), Some(stderr)) = (spawned.stdin, spawned.stdout, spawned.stderr) else {
-            supervisor.stop(spawned.id, Duration::from_millis(500));
-            return Err(SessionError::Start("the pipes are missing".into()));
-        };
-        let (tx, rx) = sync_channel(WRITE_QUEUE);
-        let stderr_tail = Arc::new(Mutex::new(Tail::new(STDERR_LIMIT)));
+        let started = term_agent_core::spawn(supervisor, &launch.executable, launch.command(), "claude")?;
+        let (writer, queue) = Writer::new(WRITE_QUEUE);
+        let state = State::new(launch, thread);
         let shared = Arc::new(Shared {
-            supervisor: supervisor.clone(),
-            process: spawned.id,
-            writer: Mutex::new(Some(tx)),
-            state: Mutex::new(State::new(launch, thread)),
+            core: Core::new("claude", supervisor, started.id, started.stderr, state, sink),
+            writer,
             pending: Mutex::new(HashMap::new()),
-            sink: Box::new(sink),
             next: AtomicU64::new(1),
-            stderr: stderr_tail.clone(),
-            stderr_reader: Mutex::new(None),
-            closed: AtomicBool::new(false),
-            end_expected: AtomicBool::new(false),
             sign_in_reported: AtomicBool::new(false),
             later: Mutex::new(Vec::new()),
             control_timeout: launch.control_timeout,
         });
         let weak = Arc::downgrade(&shared);
-        supervisor.on_stop(spawned.id, move || {
+        supervisor.on_stop(started.id, move || {
             if let Some(shared) = weak.upgrade() {
                 shared.close_writer();
             }
         });
-        let started = spawn_threads(&shared, stdin, rx, stdout, stderr, stderr_tail);
-        if let Err(e) = started {
-            supervisor.stop(spawned.id, Duration::from_millis(500));
+        if let Err(e) = spawn_threads(&shared, started.stdin, queue, started.stdout) {
+            supervisor.stop(started.id, END_GRACE);
             return Err(SessionError::Start(e.to_string()));
         }
         let session = Session { shared };
@@ -253,14 +236,16 @@ impl Session {
         let weak = Arc::downgrade(&self.shared);
         reply.then(move |result| {
             if let (Err(ControlError::Timeout), Some(shared)) = (result, weak.upgrade()) {
-                shared.emit(Event::Failed(SessionError::Start(ControlError::Timeout.explain())));
+                shared
+                    .core
+                    .emit(Event::Failed(SessionError::Start(ControlError::Timeout.explain())));
             }
         });
     }
 
     /// Sends `message` as a new prompt and returns the CLI's id for it, which rewinding names.
     pub fn send(&self, message: UserMessage) -> Result<String, SessionError> {
-        if self.shared.closed.load(Ordering::SeqCst) {
+        if self.shared.core.is_ended() {
             return Err(SessionError::Closed);
         }
         let uuid = input::uuid();
@@ -269,7 +254,7 @@ impl Session {
             .shared
             .lock_state()
             .submit(message, &uuid, || self.shared.write_line(line))?;
-        self.shared.emit_changes(changes);
+        self.shared.core.emit_changes(changes);
         Ok(uuid)
     }
 
@@ -323,7 +308,7 @@ impl Session {
             let updates = state.mapper.decided(request_id, decision);
             Arc::make_mut(&mut state.thread).apply_all(updates)
         };
-        self.shared.emit_changes(changes);
+        self.shared.core.emit_changes(changes);
         Ok(())
     }
 
@@ -383,7 +368,7 @@ impl Session {
             }
             self.shared.ask_remote(&mut state, on);
         }
-        self.shared.emit(Event::RemoteControl);
+        self.shared.core.emit(Event::RemoteControl);
     }
 
     /// Reads the end of a shell or monitor task's output and keeps it on the thread's background item.
@@ -449,7 +434,7 @@ impl Session {
 
     /// Calls `f` with the thread as it is now.
     pub fn with_thread<R>(&self, f: impl FnOnce(&Thread) -> R) -> R {
-        f(&self.shared.lock_state().thread)
+        self.shared.core.with_thread(f)
     }
 
     /// A copy of the thread as it is now; entries are shared, not copied.
@@ -457,24 +442,14 @@ impl Session {
         Thread::clone(&self.shared.lock_state().thread)
     }
 
-    /// The thread as it is now, shared with the session, which copies it before its next change.
-    pub fn shared_snapshot(&self) -> Arc<Thread> {
-        Arc::clone(&self.shared.lock_state().thread)
-    }
-
     /// What the CLI reported about itself so far.
     pub fn capabilities(&self) -> Capabilities {
         self.shared.lock_state().capabilities.clone()
     }
 
-    /// Whether the process has ended.
-    pub fn is_ended(&self) -> bool {
-        self.shared.closed.load(Ordering::SeqCst)
-    }
-
     /// The supervisor's handle for this CLI process.
     pub fn process_id(&self) -> ProcessId {
-        self.shared.process
+        self.shared.core.process()
     }
 
     /// Whether the latest state allows closing the CLI and resuming later.
@@ -492,37 +467,78 @@ impl Session {
 
     /// Checks for work in the live process tree, including commands Claude has not reported.
     pub fn has_process_work(&self) -> bool {
-        self.shared.supervisor.agent_has_work(self.shared.process)
+        self.shared.core.supervisor().agent_has_work(self.shared.core.process())
     }
 
     /// Closes the CLI's input; it finishes what it has and ends.
     pub fn close_input(&self) {
         self.shared.close_writer();
     }
+}
+
+impl AgentSession for Session {
+    fn thread(&self) -> Arc<Thread> {
+        self.shared.core.snapshot()
+    }
+
+    fn is_ready(&self) -> bool {
+        !self.is_ended()
+    }
+
+    fn is_ended(&self) -> bool {
+        self.shared.core.is_ended()
+    }
+
+    fn submit(&self, message: UserMessage) -> Result<Option<String>, SendFailure> {
+        self.send(message)
+            .map(Some)
+            .map_err(|e| SendFailure::Failed(e.explain()))
+    }
+
+    fn cancel(&self) {
+        self.interrupt().then(drop);
+    }
 
     /// Ends the process in the background: input closed, then SIGTERM and SIGKILL to its group after `grace` each.
-    pub fn stop(&self, grace: Duration) {
-        self.shared.end_expected.store(true, Ordering::SeqCst);
-        self.shared.supervisor.stop(self.shared.process, grace);
+    fn stop(&self, grace: Duration) {
+        self.shared.core.stop(grace);
+    }
+
+    fn answer_permission(&self, request: &PermissionRequest, answer: PermissionAnswer) -> Result<(), String> {
+        self.answer(&request.request_id, answer).map_err(|e| e.explain())
+    }
+
+    fn answer_questions(&self, request: &str, answers: Vec<QuestionAnswer>) -> Result<(), String> {
+        Session::answer_questions(self, request, answers).map_err(|e| e.explain())
+    }
+
+    fn answer_plan(&self, request: &str, answer: PlanAnswer) -> Result<(), String> {
+        Session::answer_plan(self, request, answer).map_err(|e| e.explain())
+    }
+
+    fn stop_task(&self, task: &str) -> bool {
+        Session::stop_task(self, task).then(drop);
+        true
+    }
+
+    fn set_model(&self, model: &str) -> Result<(), String> {
+        Session::set_model(self, Some(model)).then(drop);
+        Ok(())
     }
 }
 
 fn spawn_threads(
     shared: &Arc<Shared>,
-    stdin: ChildStdin,
-    rx: Receiver<String>,
+    stdin: std::process::ChildStdin,
+    queue: std::sync::mpsc::Receiver<Vec<u8>>,
     stdout: ChildStdout,
-    stderr: impl Read + Send + 'static,
-    stderr_tail: Arc<Mutex<Tail>>,
 ) -> std::io::Result<()> {
     std::thread::Builder::new()
         .name("claude-writer".into())
         .spawn(move || {
             term_base::priority::set_qos(term_base::priority::Qos::UserInitiated);
-            write_lines(stdin, &rx);
+            term_agent_core::writer::write_all(stdin, &queue, "claude");
         })?;
-    let stderr_reader = tail::collect(stderr, stderr_tail)?;
-    *shared.stderr_reader.lock_ignoring_poison() = Some(stderr_reader);
     let reader = shared.clone();
     std::thread::Builder::new()
         .name("claude-reader".into())
@@ -532,21 +548,6 @@ fn spawn_threads(
             term_base::panic::contain("claude: reading from the CLI", read, || reader.end_after_panic());
         })?;
     Ok(())
-}
-
-fn write_lines(mut stdin: ChildStdin, rx: &Receiver<String>) {
-    while let Ok(line) = rx.recv() {
-        let written = stdin
-            .write_all(line.as_bytes())
-            .and_then(|()| stdin.write_all(b"\n"))
-            .and_then(|()| stdin.flush());
-        if let Err(error) = written {
-            if error.kind() != std::io::ErrorKind::BrokenPipe {
-                term_base::diag::report("claude: writing to the CLI", error);
-            }
-            break;
-        }
-    }
 }
 
 /// The mapper for a session `launch` starts; a resumed session's totals are not known yet.
@@ -571,7 +572,7 @@ impl Shared {
     fn request<T: Answer>(self: &Arc<Self>, request: Request, after: Option<After>) -> Reply<T> {
         let id = format!("req-{}", self.next.fetch_add(1, Ordering::Relaxed));
         let (answering, reply) = reply::pair();
-        if self.closed.load(Ordering::SeqCst) {
+        if self.core.is_ended() {
             answering.answer(Err(ControlError::Closed));
             return reply;
         }
@@ -606,10 +607,7 @@ impl Shared {
 
     /// Asks after a turn how full the context window is, unless the CLI refused before or the session ends.
     fn ask_context(self: &Arc<Self>) {
-        if self.lock_state().context_refused
-            || self.closed.load(Ordering::SeqCst)
-            || self.end_expected.load(Ordering::SeqCst)
-        {
+        if self.lock_state().context_refused || self.core.is_ended() || self.core.is_stopping() {
             return;
         }
         let count = ContextCount::Estimated;
@@ -667,7 +665,7 @@ impl Shared {
                 }
                 state.remote = RemoteControl::Failed(error.to_string());
             }
-            shared.emit(Event::RemoteControl);
+            shared.core.emit(Event::RemoteControl);
         });
     }
 
@@ -689,15 +687,11 @@ impl Shared {
     }
 
     fn lock_state(&self) -> MutexGuard<'_, State> {
-        self.state.lock_ignoring_poison()
+        self.core.state()
     }
 
     fn lock_pending(&self) -> MutexGuard<'_, HashMap<String, Pending>> {
         self.pending.lock_ignoring_poison()
-    }
-
-    fn lock_writer(&self) -> MutexGuard<'_, Option<SyncSender<String>>> {
-        self.writer.lock_ignoring_poison()
     }
 
     fn write(&self, frame: &Value) -> Result<(), SessionError> {
@@ -705,28 +699,17 @@ impl Shared {
     }
 
     fn close_writer(&self) {
-        self.end_expected.store(true, Ordering::SeqCst);
-        self.lock_writer().take();
+        self.core.set_stopping();
+        self.writer.close();
     }
 
     fn write_line(&self, line: String) -> Result<(), SessionError> {
-        match self.lock_writer().as_ref() {
-            Some(writer) => writer.try_send(line).map_err(|error| match error {
-                TrySendError::Full(_) => SessionError::Congested,
-                TrySendError::Disconnected(_) => SessionError::Closed,
-            }),
-            None => Err(SessionError::Closed),
-        }
-    }
-
-    fn emit(&self, event: Event) {
-        let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (self.sink)(event)));
-    }
-
-    fn emit_changes(&self, changes: Vec<Change>) {
-        if !changes.is_empty() {
-            self.emit(Event::Changed(changes));
-        }
+        let mut bytes = line.into_bytes();
+        bytes.push(b'\n');
+        self.writer.send(bytes).map_err(|error| match error {
+            WriteError::Congested => SessionError::Congested,
+            WriteError::Closed => SessionError::Closed,
+        })
     }
 
     /// Queues `event` for after the state lock is released.
@@ -737,7 +720,7 @@ impl Shared {
     fn flush_later(&self) {
         let events = std::mem::take(&mut *self.later.lock_ignoring_poison());
         for event in events {
-            self.emit(event);
+            self.core.emit(event);
         }
     }
 
@@ -758,46 +741,19 @@ impl Shared {
 
     fn read(self: &Arc<Self>, stdout: ChildStdout) {
         let mut reader = BufReader::with_capacity(256 * 1024, stdout);
-        let mut line = Vec::new();
-        loop {
-            // One frame with large pictures would otherwise keep its size reserved for the session's life.
-            if line.capacity() > LINE_KEPT {
-                line = Vec::new();
-            }
-            match framing::read_line(&mut reader, &mut line, LINE_LIMIT) {
-                Ok(Line::End) => break,
-                Err(error) => {
-                    term_base::diag::report("claude: reading from the CLI", error);
-                    break;
+        term_agent_core::lines::read_lines(&mut reader, LINE_LIMIT, "claude", |text| {
+            match protocol::parse(text.trim_end()) {
+                Ok(Message::Malformed(frame)) => {
+                    let kind = frame.get("type").and_then(Value::as_str).unwrap_or_default();
+                    term_base::diag::report("claude: a frame that does not fit its type", kind);
+                    self.handle(Message::Malformed(frame));
                 }
-                Ok(Line::TooLong) => term_base::diag::report(
-                    "claude: a line of the CLI was skipped",
-                    format_args!("it is longer than {} MiB", LINE_LIMIT >> 20),
-                ),
-                Ok(Line::Read) => {
-                    let text = String::from_utf8_lossy(&line);
-                    match protocol::parse(text.trim_end()) {
-                        Ok(Message::Malformed(frame)) => {
-                            let kind = frame.get("type").and_then(Value::as_str).unwrap_or_default();
-                            term_base::diag::report("claude: a frame that does not fit its type", kind);
-                            self.handle(Message::Malformed(frame));
-                        }
-                        Ok(message) => self.handle(message),
-                        Err(error) => term_base::diag::report("claude: a line that is not a frame", error.0),
-                    }
-                    self.flush_later();
-                }
+                Ok(message) => self.handle(message),
+                Err(error) => term_base::diag::report("claude: a line that is not a frame", error.0),
             }
-        }
+            self.flush_later();
+        });
         self.finish();
-    }
-
-    /// Waits briefly for the stderr reader, which may still drain the pipe when stdout ends; a grandchild that
-    /// keeps stderr open must not hold the session's end.
-    fn await_stderr(&self) {
-        if let Some(reader) = self.stderr_reader.lock_ignoring_poison().take() {
-            reader.wait(Duration::from_millis(500));
-        }
     }
 
     fn handle(self: &Arc<Self>, message: Message) {
@@ -811,7 +767,7 @@ impl Shared {
                     let updates = state.mapper.withdrawn(&request_id);
                     Arc::make_mut(&mut state.thread).apply_all(updates)
                 };
-                self.emit_changes(changes);
+                self.core.emit_changes(changes);
             }
             other => {
                 let now = SystemTime::now();
@@ -843,7 +799,7 @@ impl Shared {
                         }
                         Message::Result(r) => {
                             if let Some(why) = mapping::rewind_rejected(r) {
-                                self.end_expected.store(true, Ordering::SeqCst);
+                                self.core.set_stopping();
                                 self.emit_later(Event::Failed(SessionError::RewindRejected(why)));
                             }
                         }
@@ -852,7 +808,7 @@ impl Shared {
                     let updates = state.mapper.map(&other, now);
                     Arc::make_mut(&mut state.thread).apply_all(updates)
                 };
-                self.emit_changes(changes);
+                self.core.emit_changes(changes);
                 if matches!(other, Message::Result(_)) {
                     self.ask_context();
                 }
@@ -876,7 +832,7 @@ impl Shared {
                 let updates = after(&payload, &mut state);
                 Arc::make_mut(&mut state.thread).apply_all(updates)
             };
-            self.emit_changes(changes);
+            self.core.emit_changes(changes);
         }
         pending.reply.answer(Ok(payload));
     }
@@ -890,7 +846,7 @@ impl Shared {
                     state.asks.insert(request_id.to_string(), *ask);
                     Arc::make_mut(&mut state.thread).apply_all(updates)
                 };
-                self.emit_changes(changes);
+                self.core.emit_changes(changes);
             }
             Incoming::HookCallback { callback_id, input } => {
                 let frame = match crate::hooks::hook_answer(&callback_id, &input) {
@@ -910,21 +866,23 @@ impl Shared {
     }
 
     fn finish(&self) {
-        self.closed.store(true, Ordering::SeqCst);
-        self.lock_writer().take();
+        if !self.core.begin_end() {
+            return;
+        }
+        self.writer.close();
         let pending: Vec<Pending> = self.lock_pending().drain().map(|(_, pending)| pending).collect();
         for pending in pending {
             pending.reply.answer(Err(ControlError::Closed));
         }
-        self.await_stderr();
-        let stderr = self.stderr.lock_ignoring_poison().text();
-        let changes = {
+        self.core.await_stderr();
+        let stderr = self.core.stderr();
+        let updates = {
             let mut state = self.lock_state();
             state.asks.clear();
             state.remote = RemoteControl::Unavailable;
             let now = SystemTime::now();
             let mut updates = state.mapper.ended(now);
-            if !self.end_expected.load(Ordering::SeqCst) {
+            if !self.core.is_stopping() {
                 let last = stderr.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or_default();
                 updates.push(Update::Put {
                     lane: Lane::Main,
@@ -936,13 +894,13 @@ impl Shared {
                     }),
                 });
             }
-            Arc::make_mut(&mut state.thread).apply_all(updates)
+            updates
         };
-        self.emit_changes(changes);
+        self.core.apply(updates);
         if let Some(hint) = SIGN_IN_HINTS.iter().find(|hint| stderr.contains(*hint)) {
             self.sign_in_required((*hint).to_string());
         }
         self.flush_later();
-        self.emit(Event::Ended { stderr });
+        self.core.emit(Event::Ended { stderr });
     }
 }

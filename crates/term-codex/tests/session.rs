@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 
 use serde_json::Value;
 use term_codex::test_server::{COMMAND_OUTPUT, CRASH, THREAD};
-use term_codex::{Choice, Event, Launch, LoginStarted, Session, SessionError, TESTED};
+use term_codex::{AgentSession, Choice, Event, Launch, LoginStarted, Session, SessionError, TESTED};
 use term_process::Supervisor;
 use term_thread::{
     Answer, Decision, EntryKind, Lane, LimitStatus, Notice, RequestState, Status, Thread, ThreadId, TodoStatus,
@@ -854,7 +854,7 @@ fn a_child_thread_and_background_terminals_reach_the_thread_and_stop_one_by_one(
 }
 
 #[test]
-fn a_panic_on_the_reading_thread_still_ends_the_session() {
+fn a_panic_of_the_one_who_hears_costs_that_event_not_the_session() {
     let (launch, _log) = launch("basic", "reader-panic");
     let supervisor = Supervisor::new();
     let events = Arc::new(Events::default());
@@ -870,9 +870,13 @@ fn a_panic_on_the_reading_thread_still_ends_the_session() {
         heard.0.lock().unwrap().push(e);
     })
     .unwrap();
-    wait("an open thread or the end", || session.is_ready() || session.is_ended());
-    let _ = session.send(message("list the files"));
-    wait("the end", || events.has(|e| matches!(e, Event::Ended { .. })));
+    wait("an open thread", || session.is_ready());
+    session.send(message("list the files")).unwrap();
+    wait("the turn asks for its command", || {
+        session.with_thread(|t| !t.pending_requests().is_empty())
+    });
     assert!(panicked.load(std::sync::atomic::Ordering::SeqCst));
-    assert!(session.is_ended());
+    assert!(!session.is_ended());
+    session.stop(Duration::from_millis(100));
+    wait("the end", || events.has(|e| matches!(e, Event::Ended { .. })));
 }

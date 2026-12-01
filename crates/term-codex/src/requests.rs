@@ -113,7 +113,7 @@ pub(crate) fn response(kind: &AskKind, pick: Option<&Pick>) -> Value {
     }
 }
 
-/// The picks for a command; none that stores a rule for a git command that destroys work (E27), and only one-time
+/// The picks for a command; none that stores a rule for a git command that destroys work (Dango E27), and only one-time
 /// ones for a checkpoint that wants a person's fresh decision.
 fn command_picks(params: &Value, destructive: bool) -> Vec<Pick> {
     if destructive || text(params, "kind") == Some("humanCommand") {

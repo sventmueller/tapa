@@ -34,7 +34,7 @@ pub(super) fn run(step: &str) -> bool {
 
 fn open(argument: &str) {
     let Some(window) = app().front() else {
-        return eprintln!("selftest: no window for preview:{argument}");
+        return crate::selftest::fail(format!("no window for preview:{argument}"));
     };
     let path = if argument == "demo" {
         match demo() {
@@ -42,16 +42,16 @@ fn open(argument: &str) {
                 window.open_workspace(base.clone());
                 base.join("demo.md")
             }
-            Err(error) => return eprintln!("selftest: the demo folder: {error}"),
+            Err(error) => return crate::selftest::fail(format!("the demo folder: {error}")),
         }
     } else {
         let Some(workspace) = window.selected_workspace() else {
-            return eprintln!("selftest: no workspace for preview:{argument}");
+            return crate::selftest::fail(format!("no workspace for preview:{argument}"));
         };
         workspace.base.join(argument)
     };
     let Some(workspace) = window.selected_workspace() else {
-        return eprintln!("selftest: no workspace for preview:{argument}");
+        return crate::selftest::fail(format!("no workspace for preview:{argument}"));
     };
     let id = WorkspaceId::new(workspace.id);
     if crate::preview_tab::open_document(id, &path) {
@@ -76,7 +76,7 @@ fn show_beside_when_read(workspace: WorkspaceId, path: PathBuf, tries: u32) {
         None if tries > 0 => term_base::main_after(Duration::from_millis(50), move || {
             show_beside_when_read(workspace, path, tries - 1);
         }),
-        None => eprintln!("selftest: no editor read {}", path.display()),
+        None => crate::selftest::fail(format!("no editor read {}", path.display())),
     }
 }
 
@@ -96,7 +96,7 @@ fn text(name: &str) {
 /// it then shows at its top.
 fn scroll(line: &str) {
     let Ok(line) = line.parse::<usize>() else {
-        return eprintln!("selftest: previewscroll needs a line number, not {line}");
+        return crate::selftest::fail(format!("previewscroll needs a line number, not {line}"));
     };
     let editor = app()
         .front()

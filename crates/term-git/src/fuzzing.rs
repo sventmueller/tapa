@@ -3,7 +3,9 @@
 use std::ffi::OsString;
 
 use crate::diff::Hunk;
-use crate::neutral::{UserConfig, config};
+use term_base::git_files::config;
+
+use crate::neutral::UserConfig;
 use crate::panel::{GraphRow, Model, Section};
 use crate::path::nul_fields;
 

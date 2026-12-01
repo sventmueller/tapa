@@ -43,5 +43,5 @@ fn a_played_recording_reaches_its_subscribers_at_once_and_takes_no_prompts() {
         ..UserMessage::default()
     };
     assert!(matches!(driver.steer(message), Err(SendError::Refused(_))));
-    assert!(driver.claude().is_none() && driver.claude_capabilities().is_none());
+    assert!(driver.session::<term_claude::Session>().is_none() && driver.offer().is_none());
 }

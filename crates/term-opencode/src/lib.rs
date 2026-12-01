@@ -1,5 +1,5 @@
-//! OpenCode over its own v2 HTTP API (E147, "SDK first, ACP as fallback"): `opencode serve --stdio` on the loopback
-//! interface, a session that fills the shared thread model like an ACP session does, and the management calls
+//! OpenCode over its own v2 HTTP API (Dango E147, "SDK first, ACP as fallback"): `opencode serve --stdio` on the
+//! loopback interface, a session that fills the shared thread model like an ACP session does, and the management calls
 //! OpenCode offers beyond ACP. The API is the one OpenCode 2.2.6 describes in its OpenAPI schema
 //! (`tests/fixtures/openapi-2.2.6.json`); nothing of it leaves this crate but the thread model's types and the small
 //! result types of [`manage`]. An older OpenCode is refused with [`SessionError::Unsupported`], so the app can use
@@ -8,8 +8,8 @@
 //! # Process and framing
 //!
 //! - [`Session::start`] spawns `opencode serve --stdio --port 0` through `term_process::Supervisor` as `Kind::Agent`,
-//!   in the project folder, with the login shell's environment of [`Launch::env`] (E10). Despite its name, `--stdio`
-//!   does not speak the API on stdio: the server binds a free port of 127.0.0.1, prints one JSON line
+//!   in the project folder, with the login shell's environment of [`Launch::env`] (Dango E10). Despite its name,
+//!   `--stdio` does not speak the API on stdio: the server binds a free port of 127.0.0.1, prints one JSON line
 //!   `{"url":"http://127.0.0.1:<port>"}` on stdout and runs while its stdin stays open. The session keeps stdin open
 //!   for its life; closing it ([`Session::stop`], or the supervisor's graceful step) ends the server, and the end of
 //!   its stdout is how the session learns the process is gone.
@@ -83,7 +83,7 @@
 //! | `session.usage.updated` | the session's tokens and cost in US dollars |
 //! | `session.renamed` | the title |
 //! | `session.agent.selected`, `session.model.selected` | mode, model and effort, and the capabilities |
-//! | `permission.asked` | a permission request (`once`, `always` with the request's `save` patterns as the rule, `reject`; no `always` for a git command that destroys work, E27), its tool card pending, status waiting |
+//! | `permission.asked` | a permission request (`once`, `always` with the request's `save` patterns as the rule, `reject`; no `always` for a git command that destroys work, Dango E27), its tool card pending, status waiting |
 //! | `permission.replied`, `form.replied`, `form.cancelled` | a request answered elsewhere is resolved |
 //! | `form.created` | a question entry, one item per visible field, options from the field's options |
 //! | `mcp.status.changed` | [`Event::McpChanged`] |
@@ -114,7 +114,6 @@
 #![forbid(unsafe_code)]
 
 pub mod capabilities;
-mod diff;
 #[cfg(feature = "fuzzing")]
 #[doc(hidden)]
 pub mod fuzzing;
@@ -138,6 +137,7 @@ pub use manage::{
 };
 pub use mapping::Mapper;
 pub use session::{Choice, Event, Reply, ServerError, Session, SessionError};
+pub use term_agent_core::AgentSession;
 pub use version::{TESTED, Version};
 
 /// The id of the HTTP connection on its threads; the ACP route's preset is `opencode`.

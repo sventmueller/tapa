@@ -11,8 +11,8 @@ use serde_json::Value;
 use term_thread::{Answer as QuestionAnswer, Change, Decision, Thread, Update, UserMessage};
 
 use crate::control::{
-    self, Answer, ContextCount, ContextUsage, Incoming, InitializeResult, PermissionAsk, PlanAnswer, TaskOutput,
-    UsageReport,
+    self, Answer, AnswerFrame, ContextCount, ContextUsage, Incoming, InitializeResult, PermissionAsk, PlanAnswer,
+    PlanFrame, TaskOutput, UsageReport,
 };
 use crate::mapping::Mapper;
 use crate::protocol::{self, Message, Outcome};

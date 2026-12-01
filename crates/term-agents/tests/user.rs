@@ -10,8 +10,8 @@ mod support;
 use serde_json::json;
 use support::{Harness, claude, claude_args, claude_read, folder, logged, recorded, stand_in, stand_in_env, waiting};
 use term_agents::{
-    AgentPath, AnswerError, Driver, Launch, Outcome, Prompt, Registry, SessionId, Signal, SubscriberId, TurnId,
-    UserChoices, UserRule,
+    AgentPath, AnswerError, Driver, FailureKind, Launch, Outcome, Prompt, Registry, SessionId, Signal, SubscriberId,
+    TurnId, UserChoices, UserRule,
 };
 use term_claude::PermissionAnswer;
 use term_thread::{EntryKind, Lane, PermissionOption, RuleScope, UserMessage};
@@ -76,15 +76,20 @@ fn heard_until(launch: Launch, done: impl Fn(&Signal) -> bool) -> Vec<Signal> {
     harness.signals(watcher)
 }
 
-/// Asserts that a failure in the path's words came before the typed one `typed` holds for.
-fn typed_after_words(signals: &[Signal], typed: impl Fn(&Signal) -> bool) {
-    let words = signals.iter().position(|s| matches!(s, Signal::Failed(_)));
-    let typed = signals.iter().position(typed);
-    assert!(matches!((words, typed), (Some(w), Some(t)) if w < t), "{signals:?}");
+/// Asserts that a failure of the kind `typed` holds for came, in the path's words.
+fn failed(signals: &[Signal], typed: impl Fn(&FailureKind) -> bool) {
+    let came =
+        (signals.iter()).any(|s| matches!(s, Signal::Failed { message, kind } if !message.is_empty() && typed(kind)));
+    assert!(came, "{signals:?}");
+}
+
+/// Whether `signal` tells a failure.
+fn a_failure(signal: &Signal) -> bool {
+    matches!(signal, Signal::Failed { .. })
 }
 
 #[test]
-fn claude_hands_on_the_message_id_and_takes_no_checkpoint() {
+fn claude_hands_on_the_message_id() {
     let scratch = folder("claude-delivered");
     let (path, env) = claude(&scratch, &recorded("api_retry.ndjson", None), &[], false);
     let launch = Launch::new(path, &*scratch, env, user());
@@ -93,12 +98,10 @@ fn claude_hands_on_the_message_id_and_takes_no_checkpoint() {
     let turn = send(&mut harness, session, "Fix the build\nand test it");
     let end = harness.end_of(watcher, turn);
     assert_eq!(end.outcome, Outcome::Succeeded);
-    assert!(end.checkpoint.is_none());
     let delivered = harness.signals(watcher).into_iter().find_map(|s| match s {
         Signal::Delivered {
             turn: t,
             sent: Ok(Some(id)),
-            checkpoint: None,
         } if t == turn => Some(id),
         _ => None,
     });
@@ -163,9 +166,7 @@ fn claude_failure(name: &str, frames: Vec<String>, rewind: bool) -> (Vec<Signal>
     let mut harness = Harness::new();
     let (session, watcher) = start(&mut harness, launch);
     send(&mut harness, session, "Reply with the single word three.");
-    harness.until(watcher, "Claude's typed failure", |s| {
-        s.iter().any(|s| matches!(s, Signal::ClaudeFailed(_)))
-    });
+    harness.until(watcher, "Claude's typed failure", |s| s.iter().any(a_failure));
     (harness.signals(watcher), claude_args(&scratch))
 }
 
@@ -180,14 +181,10 @@ fn claude_rewinds_at_launch_and_reports_a_refused_rewind_and_a_missing_sign_in_t
     ] {
         assert!(args.iter().any(|a| a == wanted), "{wanted} in {args:?}");
     }
-    typed_after_words(&signals, |s| {
-        matches!(s, Signal::ClaudeFailed(term_claude::SessionError::RewindRejected(_)))
-    });
+    failed(&signals, |kind| *kind == FailureKind::RewindRejected);
     let (signals, args) = claude_failure("claude-signed-out", recorded("recorded_signed_out.ndjson", None), false);
     assert!(!args.iter().any(|a| a.starts_with("--resume")), "{args:?}");
-    typed_after_words(&signals, |s| {
-        matches!(s, Signal::ClaudeFailed(term_claude::SessionError::SignInRequired(_)))
-    });
+    failed(&signals, |kind| matches!(kind, FailureKind::SignIn(Some(_))));
 }
 
 #[test]
@@ -294,7 +291,7 @@ fn a_users_codex_session_takes_any_option_offered_no_rule_and_messages_into_its_
 }
 
 #[test]
-fn every_path_follows_its_failure_in_words_with_the_typed_error() {
+fn every_path_tells_its_failure_in_words_and_typed() {
     let scratch = folder("typed-failures");
     let mut env = stand_in_env("codex", &scratch.join("codex.ndjson"));
     env.push(("CODEX_TEST_SCENARIO".into(), "signin".into()));
@@ -303,12 +300,8 @@ fn every_path_follows_its_failure_in_words_with_the_typed_error() {
         version: None,
         shared: false,
     };
-    let signals = heard_until(Launch::new(codex, &*scratch, env, user()), |s| {
-        matches!(s, Signal::CodexFailed(_))
-    });
-    typed_after_words(&signals, |s| {
-        matches!(s, Signal::CodexFailed(term_codex::SessionError::SignIn))
-    });
+    let signals = heard_until(Launch::new(codex, &*scratch, env, user()), a_failure);
+    failed(&signals, |kind| *kind == FailureKind::SignIn(None));
 
     let mut env = stand_in_env("opencode", &scratch.join("opencode.ndjson"));
     env.push((term_opencode::test_server::SCENARIO_VARIABLE.into(), "nomodel".into()));
@@ -316,12 +309,8 @@ fn every_path_follows_its_failure_in_words_with_the_typed_error() {
         program: stand_in(),
         version: None,
     };
-    let signals = heard_until(Launch::new(opencode, &*scratch, env, user()), |s| {
-        matches!(s, Signal::OpenCodeFailed(_))
-    });
-    typed_after_words(&signals, |s| {
-        matches!(s, Signal::OpenCodeFailed(term_opencode::SessionError::SignIn))
-    });
+    let signals = heard_until(Launch::new(opencode, &*scratch, env, user()), a_failure);
+    failed(&signals, |kind| *kind == FailureKind::SignIn(None));
 
     let env = vec![
         ("PATH".to_string(), "/usr/bin:/bin".to_string()),
@@ -337,8 +326,6 @@ fn every_path_follows_its_failure_in_words_with_the_typed_error() {
     );
     let mut launch = Launch::new(AgentPath::Acp(Box::new(acp)), &*scratch, Vec::new(), user());
     launch.trusted = true;
-    let signals = heard_until(launch, |s| matches!(s, Signal::AcpFailed(_)));
-    typed_after_words(&signals, |s| {
-        matches!(s, Signal::AcpFailed(term_acp::SessionError::SignIn))
-    });
+    let signals = heard_until(launch, a_failure);
+    failed(&signals, |kind| *kind == FailureKind::SignIn(None));
 }

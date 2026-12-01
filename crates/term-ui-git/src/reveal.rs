@@ -39,11 +39,11 @@ fn reveal(panel: &GitPanel, hash: CommitId, pages: usize) {
         return;
     }
     let shown = panel.read().model.commits.len();
-    if pages >= MAX_PAGES || shown < panel.history_limit() && pages > 0 {
+    if pages >= MAX_PAGES || shown < panel.read().history_limit() && pages > 0 {
         objc2_app_kit::NSBeep();
         return;
     }
-    panel.read_more();
+    panel.history().read_more(panel);
     wait(panel.id(), hash, pages + 1, shown, Instant::now() + PAGE_WAIT);
 }
 

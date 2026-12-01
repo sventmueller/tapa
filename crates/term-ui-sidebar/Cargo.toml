@@ -11,12 +11,10 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-block2.workspace = true
 term-base.workspace = true
 term-ui.workspace = true
 term-ui-icons.workspace = true
 term-session.workspace = true
-splat-decoder.workspace = true
 splat-i18n.workspace = true
 objc2 = { workspace = true, features = ["catch-all"] }
 objc2-app-kit.workspace = true

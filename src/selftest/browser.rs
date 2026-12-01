@@ -36,7 +36,7 @@ pub(crate) fn run(step: &str) -> bool {
 
 fn open(argument: &str) {
     let Some(window) = app().front() else {
-        return eprintln!("selftest: no window for browser:{argument}");
+        return crate::selftest::fail(format!("no window for browser:{argument}"));
     };
     if argument == "site" {
         match site() {
@@ -44,7 +44,7 @@ fn open(argument: &str) {
                 window.open_workspace(base);
                 crate::browser::open(&window, Some(&page.to_string_lossy()));
             }
-            Err(error) => eprintln!("selftest: the site's folder: {error}"),
+            Err(error) => crate::selftest::fail(format!("the site's folder: {error}")),
         }
         return;
     }
@@ -60,7 +60,7 @@ fn open(argument: &str) {
                 "http://127.0.0.1:{port}{}",
                 if path.is_empty() { "/" } else { path }
             )),
-            None => return eprintln!("selftest: the page server did not start"),
+            None => return crate::selftest::fail("the page server did not start"),
         },
         None => (!argument.is_empty()).then(|| argument.to_string()),
     };

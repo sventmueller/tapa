@@ -9,7 +9,7 @@ use crate::acp::Agent;
 /// its capabilities `acp` allow.
 pub(crate) fn local_commands(
     agent: &Agent,
-    acp: Option<&term_acp::Capabilities>,
+    acp: Option<&term_thread::Capabilities>,
     codex: bool,
 ) -> Vec<(String, String)> {
     let claude = [
@@ -66,7 +66,7 @@ pub(crate) fn local_commands(
 pub(crate) fn with_local(
     mut commands: Vec<(String, String)>,
     agent: &Agent,
-    acp: Option<&term_acp::Capabilities>,
+    acp: Option<&term_thread::Capabilities>,
     codex: bool,
 ) -> Vec<(String, String)> {
     for (name, what) in local_commands(agent, acp, codex) {

@@ -165,6 +165,7 @@
 "Befehlspalette …" = "Opdrachtpalet…";
 "Befehlszeile" = "Opdrachtregel";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Bij een ontwikkelserver kun je het certificaat vertrouwen tot de app stopt.";
+"Bei {} angemeldet." = "Ingelogd bij {}.";
 "Beide" = "Beide";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "Geen van beide mag leeg zijn, met een streepje beginnen of spaties of @ bevatten.";
 "Benutzer (leer: wie ssh)" = "Gebruiker (leeg: zoals ssh)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "Ontwikkelserver";
 "Diagramm" = "Diagram";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "Het adres '{}' kon niet worden gevonden.";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "Inloggen bij {} is mislukt.";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Inloggen bij {} is mislukt: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Inloggen bij de remote is mislukt.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "De app is nu bezet. Probeer het zo meteen opnieuw.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "De opname heeft de maximale duur bereikt.";

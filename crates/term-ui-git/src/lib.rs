@@ -7,6 +7,7 @@
 
 mod commands;
 mod commit_field;
+mod composer;
 mod diff;
 mod diff_view;
 mod graph;
@@ -14,6 +15,7 @@ mod history;
 mod host;
 mod hover;
 mod kept;
+mod list;
 mod model;
 mod ops;
 mod panel;
@@ -21,6 +23,7 @@ mod panel;
 pub mod probe;
 mod progress;
 mod refresh;
+mod remote;
 mod reveal;
 mod rows;
 mod sheets;
@@ -72,7 +75,7 @@ pub fn detach(workspace: &(impl AsWorkspace + ?Sized)) {
 /// shows in a toolbar on screen, read git again; the others once they show.
 pub fn changed(root: &Path) {
     for panel in panel::for_root(root) {
-        panel.changed();
+        panel.watch().changed(&panel);
     }
 }
 
@@ -80,7 +83,7 @@ pub fn changed(root: &Path) {
 /// while it was away.
 pub fn shown(workspace: &(impl AsWorkspace + ?Sized)) {
     if let Some(panel) = panel::of(workspace) {
-        panel.read_if_unread();
+        panel.watch().read_if_unread(&panel);
     }
 }
 

@@ -38,7 +38,7 @@ pub(crate) struct ViewIvars {
     pub(crate) serial: crate::text_view::EditorSerial,
     /// Where the text differs from its file's last commit.
     pub(crate) marks: RefCell<crate::changes::Marks>,
-    /// Vim's state while the Vim mode is on (E105).
+    /// Vim's state while the Vim mode is on (Dango E105).
     pub(crate) vim: RefCell<crate::vim::State>,
     /// The ranges that fold and those folded.
     pub(crate) folds: RefCell<crate::fold::Folds>,

@@ -7,8 +7,8 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use objc2::MainThreadMarker;
-use term_config::Config;
 use term_config::theme::Themes;
+use term_config::{Binding, Config};
 
 use crate::window::Window;
 
@@ -17,6 +17,8 @@ pub(crate) struct App {
     pub(crate) mtm: MainThreadMarker,
     pub(crate) config_path: PathBuf,
     pub(crate) config: RefCell<Rc<Config>>,
+    /// The key bindings of `config`, looked up on every key press.
+    bindings: RefCell<Rc<[Binding]>>,
     pub(crate) themes: RefCell<Rc<Themes>>,
     /// The app's one register of processes, terminals' shells and agents alike (E21).
     pub(crate) processes: Arc<term_process::Supervisor>,
@@ -66,6 +68,7 @@ pub(crate) fn start(mtm: MainThreadMarker) {
     let app = Rc::new(App {
         mtm,
         config_path,
+        bindings: RefCell::new(config.bindings().0.into()),
         config: RefCell::new(Rc::new(config)),
         themes: RefCell::new(Rc::new(themes)),
         processes: Arc::new(term_process::Supervisor::global().clone()),
@@ -126,7 +129,7 @@ fn bundled_specs() -> Option<PathBuf> {
 fn watch() {
     let app = app();
     let watched = term_config::watch(app.config_path.clone(), || {
-        term_base::main_soon(reload);
+        term_base::main_soon(|| load(false));
     });
     match watched {
         Ok(watcher) => *app.watcher.borrow_mut() = Some(watcher),
@@ -136,6 +139,12 @@ fn watch() {
 
 /// Reads the settings file again and has every window and session take up what changed.
 pub(crate) fn reload() {
+    load(true);
+}
+
+/// Reads the settings file and has every window and session take it up; unless `always`, only when it holds other
+/// settings than those in force, as the watch also sees the writes the settings window took up at once.
+fn load(always: bool) {
     let Some(app) = try_app() else { return };
     let (config, warnings) = match Config::load(&app.config_path) {
         Ok(read) => read,
@@ -144,10 +153,14 @@ pub(crate) fn reload() {
             return;
         }
     };
+    if !always && *app.config() == config && *app.warnings.borrow() == warnings {
+        return;
+    }
     term_ui::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
     apply_appearance(app.mtm, config.window.appearance);
     term_ui::kit::ui_size::set(config.window.interface_font_size);
     let before = app.config();
+    *app.bindings.borrow_mut() = config.bindings().0.into();
     *app.config.borrow_mut() = Rc::new(config);
     *app.themes.borrow_mut() = Rc::new(load_themes());
     *app.warnings.borrow_mut() = warnings;
@@ -183,6 +196,11 @@ impl App {
     /// The settings in force.
     pub(crate) fn config(&self) -> Rc<Config> {
         self.config.borrow().clone()
+    }
+
+    /// The key bindings in force.
+    pub(crate) fn bindings(&self) -> Rc<[Binding]> {
+        self.bindings.borrow().clone()
     }
 
     /// The window `id`, while it is open.

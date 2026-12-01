@@ -90,7 +90,7 @@ define_class!(
     }
 
     impl AgentTarget {
-        #[unsafe(method(ideAgentGlide:))]
+        #[unsafe(method(termAgentGlide:))]
         fn glide(&self, link: &CADisplayLink) {
             guarded((), || {
                 if let Some(tab) = self.tab() {
@@ -99,7 +99,7 @@ define_class!(
             });
         }
 
-        #[unsafe(method(ideAgentToggle:))]
+        #[unsafe(method(termAgentToggle:))]
         fn toggle(&self, sender: Option<&AnyObject>) {
             self.on_entry(sender, |tab, id, what| {
                 if let Some(part) = Part::from_tag(what) {
@@ -110,30 +110,30 @@ define_class!(
 
 
 
-        #[unsafe(method(ideAgentPermission:))]
+        #[unsafe(method(termAgentPermission:))]
         fn permission(&self, sender: Option<&AnyObject>) {
             let view = sender.and_then(|s| s.downcast_ref::<NSView>()).map(NSView::retain);
-            self.on_entry(sender, |tab, id, what| tab.permission(id, what, view.as_deref()));
+            self.on_entry(sender, |tab, id, what| tab.request(id).permission(what, view.as_deref()));
         }
 
-        #[unsafe(method(ideAgentAllowRule:))]
+        #[unsafe(method(termAgentAllowRule:))]
         fn allow_rule(&self, sender: Option<&AnyObject>) {
-            self.on_entry(sender, |tab, id, what| tab.allow_rule(id, usize::from(what)));
+            self.on_entry(sender, |tab, id, what| tab.request(id).allow_rule(usize::from(what)));
         }
 
-        #[unsafe(method(ideAgentAnswer:))]
+        #[unsafe(method(termAgentAnswer:))]
         fn answer(&self, sender: Option<&AnyObject>) {
-            self.on_entry(sender, |tab, id, what| tab.answer(id, what >> 4, what & 0xf));
+            self.on_entry(sender, |tab, id, what| tab.request(id).answer(what >> 4, what & 0xf));
         }
 
-        #[unsafe(method(ideAgentAnswerOther:))]
+        #[unsafe(method(termAgentAnswerOther:))]
         fn answer_other(&self, sender: Option<&AnyObject>) {
-            self.on_entry(sender, |tab, id, what| tab.answer_other(id, what));
+            self.on_entry(sender, |tab, id, what| tab.request(id).answer_other(what));
         }
 
-        #[unsafe(method(ideAgentPlan:))]
+        #[unsafe(method(termAgentPlan:))]
         fn plan(&self, sender: Option<&AnyObject>) {
-            self.on_entry(sender, |tab, id, what| tab.plan(id, what));
+            self.on_entry(sender, |tab, id, what| tab.request(id).plan(what));
         }
 
 
@@ -143,157 +143,157 @@ define_class!(
 
 
 
-        #[unsafe(method(ideAgentStopTask:))]
+        #[unsafe(method(termAgentStopTask:))]
         fn stop_task(&self, sender: Option<&AnyObject>) {
-            self.on_entry(sender, |tab, id, _| tab.stop_task_of(id));
+            self.on_entry(sender, |tab, id, _| tab.request(id).stop_task_of());
         }
 
-        #[unsafe(method(ideAgentBackground:))]
+        #[unsafe(method(termAgentBackground:))]
         fn background(&self, sender: Option<&AnyObject>) {
-            self.on_entry(sender, |tab, id, _| tab.move_to_background(id));
+            self.on_entry(sender, |tab, id, _| tab.request(id).move_to_background());
         }
 
-        #[unsafe(method(ideAgentShowOutput:))]
+        #[unsafe(method(termAgentShowOutput:))]
         fn show_output(&self, sender: Option<&AnyObject>) {
-            self.on_entry(sender, |tab, id, _| tab.show_output_of(id));
+            self.on_entry(sender, |tab, id, _| tab.request(id).show_output_of());
         }
 
-        #[unsafe(method(ideAgentOpenPath:))]
+        #[unsafe(method(termAgentOpenPath:))]
         fn open_path(&self, sender: Option<&AnyObject>) {
             self.on_entry(sender, |tab, id, _| tab.open_path_of(id));
         }
 
-        #[unsafe(method(ideAgentSignIn:))]
+        #[unsafe(method(termAgentSignIn:))]
         fn sign_in(&self, sender: Option<&AnyObject>) {
             let index = usize::try_from(tag(sender)).unwrap_or(0);
             self.on_tab(|tab| tab.sign_in(index));
         }
 
 
-        #[unsafe(method(ideAgentSend:))]
+        #[unsafe(method(termAgentSend:))]
         fn send(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::send_or_stop);
         }
 
-        #[unsafe(method(ideAgentAttach:))]
+        #[unsafe(method(termAgentAttach:))]
         fn attach(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::attach);
         }
 
-        #[unsafe(method(ideAgentSlash:))]
+        #[unsafe(method(termAgentSlash:))]
         fn slash(&self, sender: Option<&AnyObject>) {
-            self.on_menu(sender, AgentTab::slash_menu);
+            self.on_menu(sender, |tab, view| tab.menus.slash(tab, view));
         }
 
-        #[unsafe(method(ideAgentPickCommand:))]
+        #[unsafe(method(termAgentPickCommand:))]
         fn pick_command(&self, sender: Option<&AnyObject>) {
-            self.on_index(sender, AgentTab::pick_command);
+            self.on_index(sender, |tab, index| tab.menus.pick_command(tab, index));
         }
 
-        #[unsafe(method(ideAgentModelMenu:))]
+        #[unsafe(method(termAgentModelMenu:))]
         fn model_menu(&self, sender: Option<&AnyObject>) {
-            self.on_menu(sender, AgentTab::model_menu);
+            self.on_menu(sender, |tab, view| tab.menus.model(tab, view));
         }
 
-        #[unsafe(method(ideAgentPickModel:))]
+        #[unsafe(method(termAgentPickModel:))]
         fn pick_model(&self, sender: Option<&AnyObject>) {
-            self.on_index(sender, AgentTab::pick_model);
+            self.on_index(sender, |tab, index| tab.menus.pick_model(tab, index));
         }
 
-        #[unsafe(method(ideAgentPickEffort:))]
+        #[unsafe(method(termAgentPickEffort:))]
         fn pick_effort(&self, sender: Option<&AnyObject>) {
-            self.on_index(sender, AgentTab::pick_effort);
+            self.on_index(sender, |tab, index| tab.menus.pick_effort(tab, index));
         }
 
-        #[unsafe(method(ideAgentModeMenu:))]
+        #[unsafe(method(termAgentModeMenu:))]
         fn mode_menu(&self, sender: Option<&AnyObject>) {
-            self.on_menu(sender, AgentTab::mode_menu);
+            self.on_menu(sender, |tab, view| tab.menus.mode(tab, view));
         }
 
-        #[unsafe(method(ideAgentPickMode:))]
+        #[unsafe(method(termAgentPickMode:))]
         fn pick_mode(&self, sender: Option<&AnyObject>) {
-            self.on_index(sender, AgentTab::pick_mode);
+            self.on_index(sender, |tab, index| tab.menus.pick_mode(tab, index));
         }
 
-        #[unsafe(method(ideAgentSandbox:))]
+        #[unsafe(method(termAgentSandbox:))]
         fn sandbox(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::toggle_sandbox);
         }
 
-        #[unsafe(method(ideAgentRemoveAttachment:))]
+        #[unsafe(method(termAgentRemoveAttachment:))]
         fn remove_attachment(&self, sender: Option<&AnyObject>) {
             self.on_index(sender, AgentTab::remove_attachment);
         }
 
-        #[unsafe(method(ideAgentRemoveQueued:))]
+        #[unsafe(method(termAgentRemoveQueued:))]
         fn remove_queued(&self, sender: Option<&AnyObject>) {
             self.on_index(sender, AgentTab::remove_queued);
         }
 
-        #[unsafe(method(ideAgentBookmark:))]
+        #[unsafe(method(termAgentBookmark:))]
         fn bookmark(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::toggle_bookmark);
         }
 
-        #[unsafe(method(ideAgentHistory:))]
+        #[unsafe(method(termAgentHistory:))]
         fn history(&self, sender: Option<&AnyObject>) {
-            self.on_menu(sender, AgentTab::history_menu);
+            self.on_menu(sender, |tab, view| tab.menus.history(tab, view));
         }
 
-        #[unsafe(method(ideAgentOpenPast:))]
+        #[unsafe(method(termAgentOpenPast:))]
         fn open_past(&self, sender: Option<&AnyObject>) {
-            self.on_index(sender, AgentTab::open_past);
+            self.on_index(sender, |tab, index| tab.menus.open_past(tab, index));
         }
 
-        #[unsafe(method(ideAgentNewSession:))]
+        #[unsafe(method(termAgentNewSession:))]
         fn new_session(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::new_session);
         }
 
-        #[unsafe(method(ideAgentRename:))]
+        #[unsafe(method(termAgentRename:))]
         fn rename(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::rename);
         }
 
-        #[unsafe(method(ideAgentSuggest:))]
+        #[unsafe(method(termAgentSuggest:))]
         fn suggest(&self, sender: Option<&AnyObject>) {
-            self.on_index(sender, AgentTab::pick_suggestion);
+            self.on_index(sender, |tab, index| tab.suggestions.pick(tab, index));
         }
 
-        #[unsafe(method(ideAgentUseSelection:))]
+        #[unsafe(method(termAgentUseSelection:))]
         fn use_selection(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::use_selection);
         }
 
-        #[unsafe(method(ideAgentSubagentList:))]
+        #[unsafe(method(termAgentSubagentList:))]
         fn subagent_list(&self, sender: Option<&AnyObject>) {
             let view = sender.and_then(|s| s.downcast_ref::<NSView>()).map(NSView::retain);
             self.on_tab(|tab| tab.show_work(crate::work::Part::Subagents, view.as_deref()));
         }
 
-        #[unsafe(method(ideAgentBackgroundList:))]
+        #[unsafe(method(termAgentBackgroundList:))]
         fn background_list(&self, sender: Option<&AnyObject>) {
             let view = sender.and_then(|s| s.downcast_ref::<NSView>()).map(NSView::retain);
             self.on_tab(|tab| tab.show_work(crate::work::Part::Background, view.as_deref()));
         }
 
-        #[unsafe(method(ideAgentRemoteControl:))]
+        #[unsafe(method(termAgentRemoteControl:))]
         fn remote_control(&self, sender: Option<&AnyObject>) {
             self.on_menu(sender, AgentTab::remote_control);
         }
 
-        #[unsafe(method(ideAgentRemoteControlAction:))]
+        #[unsafe(method(termAgentRemoteControlAction:))]
         fn remote_control_action(&self, sender: Option<&AnyObject>) {
             let action = tag(sender);
-            self.on_tab(|tab| tab.remote_control_action(action));
+            self.on_tab(|tab| tab.menus.remote_action(tab, action));
         }
 
-        #[unsafe(method(ideAgentFocusView:))]
+        #[unsafe(method(termAgentFocusView:))]
         fn focus_view(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::toggle_focus_view);
         }
 
-        #[unsafe(method(ideAgentCopy:))]
+        #[unsafe(method(termAgentCopy:))]
         fn copy(&self, sender: Option<&AnyObject>) {
             self.on_entry(sender, |tab, id, _| tab.copy_entry(id));
             if let Some(button) = sender.and_then(|s| s.downcast_ref::<objc2_app_kit::NSButton>()) {
@@ -301,19 +301,19 @@ define_class!(
             }
         }
 
-        #[unsafe(method(ideAgentTrust:))]
+        #[unsafe(method(termAgentTrust:))]
         fn trust(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::trust_workspace);
         }
 
-        #[unsafe(method(ideAgentRetry:))]
+        #[unsafe(method(termAgentRetry:))]
         fn retry(&self, _sender: Option<&AnyObject>) {
             self.on_tab(AgentTab::retry);
         }
 
-        #[unsafe(method(ideAgentInstall:))]
+        #[unsafe(method(termAgentInstall:))]
         fn install(&self, _sender: Option<&AnyObject>) {
-            self.on_tab(AgentTab::install_agent);
+            self.on_tab(|tab| tab.launcher.install_agent(tab));
         }
 
     }

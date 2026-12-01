@@ -1,6 +1,6 @@
 //! The overlays of an agent tab for the agent's configuration: `/status`, `/export`, `/mcp` and the others the
 //! CLI shows only as terminal dialogs. Each function has one overlay for every agent, built from the neutral data in
-//! `model`; the agent's backend fetches and writes, and says what it can do (`backend`).
+//! `model`; the agent's management in `term_agents` fetches and writes, and says what it can do (`backend`).
 
 mod account;
 mod aside;
@@ -13,7 +13,7 @@ mod frame;
 mod hooks;
 mod mcp;
 mod memory;
-pub(crate) mod model;
+pub(crate) use term_agents::manage::model;
 mod permissions;
 mod plugins;
 mod resume;
@@ -29,15 +29,10 @@ use std::rc::{Rc, Weak};
 use crate::common::util::main_soon;
 use dispatch2::MainThreadBound;
 use objc2::MainThreadMarker;
-use splat_i18n::t;
+use splat_i18n::{t, tf};
 
 use crate::tab::AgentTab;
 pub use backend::remove_claude_rule;
-
-/// The MCP servers an ACP session in the trusted workspace `cwd` gets when it starts.
-pub(crate) fn mcp_for_launch(cwd: &std::path::Path, env: &[(String, String)]) -> Vec<term_acp::mcp::McpServerSpec> {
-    backend::acp_mcp::servers(cwd, env, true)
-}
 pub(crate) use commands::with_local;
 use frame::Frame;
 
@@ -160,12 +155,12 @@ pub(crate) fn offers(tab: &AgentTab, dialog: &Dialog) -> bool {
     let name = dialog.command();
     let (caps, codex) = {
         let state = tab.state.borrow();
-        (state.acp_caps().cloned(), state.source().codex().is_some())
+        (state.acp_caps().cloned(), state.source().is_codex())
     };
     commands::local_commands(&tab.agent, caps.as_ref(), codex)
         .iter()
         .any(|(offered, _)| offered == name)
-        && !tab.agent_commands().iter().any(|(own, _)| own == name)
+        && !tab.menus.agent_commands(tab).iter().any(|(own, _)| own == name)
 }
 
 /// What a button of an overlay does.
@@ -227,7 +222,7 @@ impl Open {
 
 /// Runs the action of the button tagged `tag` in the open overlay of `tab`.
 pub(crate) fn run_action(tab: &AgentTab, tag: isize) {
-    let act = tab.dialog.borrow().as_ref().and_then(|open| {
+    let act = tab.overlays.current().as_ref().and_then(|open| {
         let index = usize::try_from(tag).ok()?;
         open.actions.borrow().get(index).cloned()
     });
@@ -249,7 +244,7 @@ pub(crate) fn answer<T: Send + 'static>(
             let Some(mtm) = MainThreadMarker::new() else { return };
             let (tab, then) = bound.into_inner(mtm);
             let Some(tab) = tab.upgrade() else { return };
-            let open = tab.dialog.borrow().clone();
+            let open = tab.overlays.current();
             if let Some(open) = open.filter(|open| open.generation == generation) {
                 then(&tab, &open, value);
             }
@@ -257,14 +252,38 @@ pub(crate) fn answer<T: Send + 'static>(
     }
 }
 
-impl AgentTab {
-    /// Opens `dialog` over the tab, in place of an overlay open before.
-    pub(crate) fn open_dialog(&self, dialog: Dialog) {
-        self.close_dialog();
-        let weak = self.me.borrow().clone();
-        let frame = Frame::new(self.mtm, weak.clone(), dialog.title(), dialog.symbol());
-        let generation = self.dialogs_opened.get() + 1;
-        self.dialogs_opened.set(generation);
+/// A tab's overlays: the one open over it, how many it opened, which tells an answer for the open one from one for an
+/// earlier, and the questions asked beside the conversation with `/btw`, which the next one builds on.
+#[derive(Default)]
+pub(crate) struct Overlays {
+    open: RefCell<Option<Rc<Open>>>,
+    opened: Cell<u64>,
+    asides: RefCell<Vec<model::Aside>>,
+}
+
+impl Overlays {
+    /// The overlay open over the tab.
+    pub(crate) fn current(&self) -> Option<Rc<Open>> {
+        self.open.borrow().clone()
+    }
+
+    /// The questions asked beside the conversation so far, with their answers.
+    pub(crate) fn asides(&self) -> Vec<model::Aside> {
+        self.asides.borrow().clone()
+    }
+
+    /// Keeps `aside` for the next question beside the conversation.
+    pub(crate) fn add_aside(&self, aside: model::Aside) {
+        self.asides.borrow_mut().push(aside);
+    }
+
+    /// Opens `dialog` over `tab`, in place of an overlay open before.
+    pub(crate) fn open(&self, tab: &AgentTab, dialog: Dialog) {
+        self.close(tab);
+        let weak = tab.me.borrow().clone();
+        let frame = Frame::new(tab.mtm, weak.clone(), dialog.title(), dialog.symbol());
+        let generation = self.opened.get() + 1;
+        self.opened.set(generation);
         let open = Rc::new(Open {
             dialog: dialog.clone(),
             frame,
@@ -274,50 +293,50 @@ impl AgentTab {
             actions: RefCell::new(Vec::new()),
             fields: RefCell::new(Vec::new()),
         });
-        open.frame.show(&self.root());
+        open.frame.show(&tab.root());
         open.frame
-            .set_asking(!self.state.borrow().thread().pending_requests().is_empty());
-        *self.dialog.borrow_mut() = Some(open.clone());
-        let backend = backend::of(self);
+            .set_asking(!tab.state.borrow().thread().pending_requests().is_empty());
+        *self.open.borrow_mut() = Some(open.clone());
+        let backend = backend::of(tab);
         match dialog {
-            Dialog::Status => status::fill(self, &open, &*backend),
-            Dialog::Export => export::fill(self, &open, &*backend),
-            Dialog::Mcp => mcp::fill(self, &open, &*backend),
-            Dialog::Permissions => permissions::fill(self, &open, &*backend),
-            Dialog::Hooks => hooks::fill(self, &open, &*backend),
-            Dialog::Memory => memory::fill(self, &open, &*backend),
-            Dialog::Config => config::fill(self, &open, &*backend),
-            Dialog::Skills => skills::fill(self, &open, &*backend),
-            Dialog::Plugins => plugins::fill(self, &open, &*backend),
-            Dialog::Account => account::fill(self, &open, &*backend),
-            Dialog::Feedback => feedback::fill(self, &open, &*backend),
-            Dialog::Aside(question) => aside::fill(self, &open, &*backend, &question),
-            Dialog::Resume => resume::fill(self, &open),
+            Dialog::Status => status::fill(tab, &open, &*backend),
+            Dialog::Export => export::fill(tab, &open, &*backend),
+            Dialog::Mcp => mcp::fill(tab, &open, &*backend),
+            Dialog::Permissions => permissions::fill(tab, &open, &*backend),
+            Dialog::Hooks => hooks::fill(tab, &open, &*backend),
+            Dialog::Memory => memory::fill(tab, &open, &*backend),
+            Dialog::Config => config::fill(tab, &open, &*backend),
+            Dialog::Skills => skills::fill(tab, &open, &*backend),
+            Dialog::Plugins => plugins::fill(tab, &open, &*backend),
+            Dialog::Account => account::fill(tab, &open, &*backend),
+            Dialog::Feedback => feedback::fill(tab, &open, &*backend),
+            Dialog::Aside(question) => aside::fill(tab, &open, &*backend, &question),
+            Dialog::Resume => resume::fill(tab, &open),
         }
     }
 
-    /// Closes the tab's overlay, if one is open, and gives the keyboard focus to the composer, where its command
-    /// was typed.
-    pub(crate) fn close_dialog(&self) {
-        let open = self.dialog.borrow_mut().take();
+    /// Closes the overlay over `tab`, if one is open, and gives the keyboard focus to the composer, where its
+    /// command was typed.
+    pub(crate) fn close(&self, tab: &AgentTab) {
+        let open = self.open.borrow_mut().take();
         if let Some(open) = open {
             open.frame.hide();
-            self.focus_composer();
+            tab.focus_composer();
         }
     }
 
     /// Fills the open overlay again, such as after its session started or a change was written.
-    pub(crate) fn refill_dialog(&self) {
-        let dialog = self.dialog.borrow().as_ref().map(|open| open.dialog.clone());
+    pub(crate) fn refill(&self, tab: &AgentTab) {
+        let dialog = self.open.borrow().as_ref().map(|open| open.dialog.clone());
         if let Some(dialog) = dialog {
-            self.open_dialog(dialog);
+            self.open(tab, dialog);
         }
     }
 }
 
 /// Runs a change through the tab's backend; the overlay loads again once it is done, or says why not.
-pub(crate) fn change(tab: &AgentTab, act: impl FnOnce(&dyn backend::Backend, backend::Done<()>)) {
-    let Some(open) = tab.dialog.borrow().clone() else {
+pub(crate) fn change(tab: &AgentTab, act: impl FnOnce(&dyn backend::Manage, backend::Done<()>)) {
+    let Some(open) = tab.overlays.current() else {
         return;
     };
     open.frame.set_notice(Some(t("Wird ausgeführt …")));
@@ -325,7 +344,7 @@ pub(crate) fn change(tab: &AgentTab, act: impl FnOnce(&dyn backend::Backend, bac
         tab.mtm,
         &open,
         |tab, open, result: Result<(), term_base::explain::Explained>| match result {
-            Ok(()) => tab.refill_dialog(),
+            Ok(()) => tab.overlays.refill(tab),
             Err(why) => open.frame.set_notice(Some(&why.0)),
         },
     );
@@ -334,7 +353,7 @@ pub(crate) fn change(tab: &AgentTab, act: impl FnOnce(&dyn backend::Backend, bac
 
 /// Whether the overlay `open` can ask `backend` now: with its session running. Otherwise it says so and offers to
 /// start the session, after which it fills itself (`session_ready`).
-pub(crate) fn needs_session(tab: &AgentTab, open: &Open, backend: &dyn backend::Backend) -> bool {
+pub(crate) fn needs_session(tab: &AgentTab, open: &Open, backend: &dyn backend::Manage) -> bool {
     if backend.live() {
         return true;
     }
@@ -345,11 +364,7 @@ pub(crate) fn needs_session(tab: &AgentTab, open: &Open, backend: &dyn backend::
         use crate::source::Source;
         match tab.state.borrow().source() {
             Source::Starting => true,
-            Source::Session(driven) => {
-                driven.acp().is_some_and(|session| !session.is_ended())
-                    || driven.codex().is_some_and(|session| !session.is_ended())
-                    || driven.opencode().is_some_and(|session| !session.is_ended())
-            }
+            Source::Session(driven) => driven.runs_other_path(),
             _ => false,
         }
     };
@@ -365,9 +380,9 @@ pub(crate) fn needs_session(tab: &AgentTab, open: &Open, backend: &dyn backend::
     let start = rows::button(mtm, open, t("Sitzung starten"), |tab| {
         let idle = matches!(tab.state.borrow().source(), crate::source::Source::Idle);
         if idle {
-            tab.start();
+            tab.launcher.start(tab);
         }
-        tab.refill_dialog();
+        tab.overlays.refill(tab);
     });
     open.frame.set_buttons(&[crate::ui::view(&start)]);
     false
@@ -379,21 +394,21 @@ impl AgentTab {
     pub(crate) fn restart_session(&self) {
         let running = self.state.borrow().thread().status() != term_thread::Status::Idle;
         if running {
-            if let Some(open) = self.dialog.borrow().clone() {
+            if let Some(open) = self.overlays.current() {
                 open.frame.set_notice(Some(t("Erst wenn der Agent fertig ist.")));
             }
             return;
         }
         let source = self.state.borrow_mut().end();
         source.end();
-        self.start();
-        self.refill_dialog();
+        self.launcher.start(self);
+        self.overlays.refill(self);
     }
 }
 
 /// Says in the open overlay of `tab` whether the agent waits for an answer in the conversation.
 pub(crate) fn requests_changed(tab: &AgentTab) {
-    let Some(open) = tab.dialog.borrow().clone() else {
+    let Some(open) = tab.overlays.current() else {
         return;
     };
     let waits = !tab.state.borrow().thread().pending_requests().is_empty();
@@ -402,9 +417,28 @@ pub(crate) fn requests_changed(tab: &AgentTab) {
 
 /// The session of `tab` is ready: an overlay that waited for it fills itself now.
 pub(crate) fn session_ready(tab: &AgentTab) {
-    let waiting = tab.dialog.borrow().as_ref().is_some_and(|open| open.waiting.get());
+    let waiting = tab.overlays.current().as_ref().is_some_and(|open| open.waiting.get());
     if waiting {
-        tab.refill_dialog();
+        tab.overlays.refill(tab);
+    }
+}
+
+/// A sign-in the agent started ended, to an MCP server or with none to its account: the workspace says how it went,
+/// and an open overlay, such as `/mcp`, shows the new state.
+pub(crate) fn signed_in(tab: &AgentTab, server: Option<&str>, outcome: Result<(), Option<String>>) {
+    let text = sign_in_words(server.unwrap_or_else(|| tab.agent.name()), outcome);
+    if let Some(controller) = tab.controller() {
+        term_ui::workspace_host::Notices::show_notice(&controller, &text);
+    }
+    tab.overlays.refill(tab);
+}
+
+/// How a sign-in to `name` went, in the user's words.
+fn sign_in_words(name: &str, outcome: Result<(), Option<String>>) -> String {
+    match outcome {
+        Ok(()) => tf("Bei {} angemeldet.", &[name]),
+        Err(Some(why)) => tf("Die Anmeldung bei {} ist fehlgeschlagen: {}", &[name, &why]),
+        Err(None) => tf("Die Anmeldung bei {} ist fehlgeschlagen.", &[name]),
     }
 }
 
@@ -421,12 +455,25 @@ pub(crate) fn open_terminal(tab: &AgentTab) {
         crate::host::host().open_terminal(controller.id(), &tab.cwd);
         term_ui::workspace_host::Notices::show_notice(&controller, t("„claude“ liegt in der Zwischenablage."));
     }
-    tab.close_dialog();
+    tab.overlays.close(tab);
 }
 
 #[cfg(test)]
 mod tests {
     use super::Dialog;
+
+    #[test]
+    fn the_end_of_a_sign_in_names_the_server_and_why_it_failed() {
+        assert_eq!(super::sign_in_words("docs", Ok(())), "Bei docs angemeldet.");
+        assert_eq!(
+            super::sign_in_words("docs", Err(Some("denied".into()))),
+            "Die Anmeldung bei docs ist fehlgeschlagen: denied"
+        );
+        assert_eq!(
+            super::sign_in_words("Codex", Err(None)),
+            "Die Anmeldung bei Codex ist fehlgeschlagen."
+        );
+    }
 
     #[test]
     fn a_command_alone_opens_its_overlay_and_btw_takes_its_question() {

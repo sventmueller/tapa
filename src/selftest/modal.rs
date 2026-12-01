@@ -47,7 +47,7 @@ pub(super) fn run(step: &str) -> bool {
         return false;
     };
     let Some((answer, inner)) = rest.split_once('=') else {
-        eprintln!("selftest: modal needs <answer>=<step>, not {rest}");
+        crate::selftest::fail(format!("modal needs <answer>=<step>, not {rest}"));
         return true;
     };
     let (answer, inner) = (answer.to_string(), inner.to_string());
@@ -55,7 +55,7 @@ pub(super) fn run(step: &str) -> bool {
     term_base::main_after(SHOWN, move || respond(&shown, &answer));
     term_base::main_thread::main_on_run_loop(move || {
         if !super::perform(&inner) {
-            eprintln!("selftest: unknown step {inner}");
+            crate::selftest::fail(format!("unknown step {inner}"));
         }
         println!("modal {inner}: step over");
     });

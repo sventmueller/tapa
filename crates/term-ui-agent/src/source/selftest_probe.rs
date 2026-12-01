@@ -1,7 +1,6 @@
 //! What the self-test reads from and does with the parts of `source.rs`, kept out of its production code.
 
 use std::rc::Rc;
-use std::time::{Duration, SystemTime};
 
 #[allow(
     unused_imports,
@@ -14,9 +13,8 @@ use crate::driven::{Driven, Sessions};
 /// tab already shows, so it is not taken in again.
 pub(crate) fn replay(sessions: &Rc<dyn Sessions>, thread: Thread) -> Option<Source> {
     let cwd = thread.cwd().to_path_buf();
-    let replay = term_claude::replay::Replay::new(thread, SystemTime::now(), Duration::from_millis(40));
     let launch = term_agents::Launch::new(
-        term_agents::AgentPath::Replay(Box::new(replay)),
+        term_agents::stand_in::replay_path(thread),
         cwd,
         Vec::new(),
         term_agents::UserChoices::default(),
@@ -28,14 +26,6 @@ pub(crate) fn replay(sessions: &Rc<dyn Sessions>, thread: Thread) -> Option<Sour
             None
         }
     }
-}
-
-/// The program the self-test starts as `claude`; process-wide, since the lookup runs on a worker thread.
-pub(super) static TEST_PROGRAM: std::sync::Mutex<Option<PathBuf>> = std::sync::Mutex::new(None);
-
-/// Starts every Claude tab with `program` instead of the `claude` on the Mac, as the self-test runs a stand-in.
-pub fn set_test_program(program: PathBuf) {
-    *TEST_PROGRAM.lock_ignoring_poison() = Some(program);
 }
 
 impl Source {

@@ -1,5 +1,5 @@
 //! The ids the app keeps of sessions, their turns and the views that follow them; answers from other threads carry
-//! these, never the objects (E97, E143).
+//! these, never the objects (E97, Dango E143).
 
 /// The app's id of a session in the [`Registry`](crate::Registry), unique while the registry lives.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -35,7 +35,7 @@ impl std::fmt::Display for TurnId {
     }
 }
 
-/// A view, or the orchestrator, that follows one session's events (C71).
+/// A view, or the orchestrator, that follows one session's events (Dango C71).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct SubscriberId(pub(crate) u64);
 

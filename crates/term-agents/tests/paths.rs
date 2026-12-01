@@ -1,6 +1,6 @@
 //! The driver over the real sessions of each path, against the stand-ins of the session crates and a scripted
 //! `claude`: every kind of turn end, requests answered by the user, a schema for Codex's answer, a lost completion
-//! event of OpenCode (C62), and an ACP agent that cannot start in an untrusted workspace.
+//! event of OpenCode (Dango C62), and an ACP agent that cannot start in an untrusted workspace.
 
 #![allow(clippy::unwrap_used, reason = "test helpers, which allow-unwrap-in-tests misses")]
 
@@ -159,10 +159,10 @@ fn opencode_reports_a_lost_completion_event_ends_the_users_turn_and_reads_the_se
     let driver = harness.registry.get(session).unwrap();
     assert_eq!(*driver.stream(), StreamState::Live);
     assert!(
-        driver.opencode().is_some(),
+        driver.session::<term_opencode::Session>().is_some(),
         "an OpenCode session offers what only OpenCode has"
     );
-    assert!(driver.codex().is_none() && driver.acp().is_none());
+    assert!(driver.session::<term_codex::Session>().is_none() && driver.session::<term_acp::Session>().is_none());
     let answered =
         driver.thread().entries(&Lane::Main).iter().any(
             |e| matches!(&e.kind, EntryKind::AgentMessage(m) if m.markdown == term_opencode::test_server::GAP_ANSWER),
@@ -233,4 +233,41 @@ fn claude_ends_each_kind_of_turn() {
     assert_eq!(cancelled, Outcome::Cancelled);
     let lost = claude_turn("claude-lost", story, Vec::new(), true, false);
     assert_eq!(lost, Outcome::ConnectionLost);
+}
+
+#[test]
+fn codex_tells_how_a_sign_in_it_started_ended() {
+    let scratch = folder("codex-sign-in");
+    let path = AgentPath::Codex {
+        program: stand_in(),
+        version: None,
+        shared: false,
+    };
+    let env = stand_in_env("codex", &scratch.join("codex.ndjson"));
+    let mut harness = Harness::new();
+    let session = start(&mut harness, Launch::new(path, &*scratch, env, user()));
+    let watcher = harness.follow(session);
+    harness.until(watcher, "the open thread", |s| s.contains(&Signal::Ready));
+    let codex = harness
+        .registry
+        .get(session)
+        .unwrap()
+        .session::<term_codex::Session>()
+        .unwrap()
+        .clone();
+    codex.mcp_login("docs").wait().unwrap();
+    codex.mcp_login("gone").wait().unwrap();
+    codex.login(&term_codex::Login::ChatGpt).wait().unwrap();
+    let signed = |server: Option<&str>, outcome: Result<(), Option<String>>| Signal::SignIn {
+        server: server.map(str::to_string),
+        outcome,
+    };
+    let wanted = [
+        signed(Some("docs"), Ok(())),
+        signed(Some("gone"), Err(Some("no such server".into()))),
+        signed(None, Ok(())),
+    ];
+    harness.until(watcher, "the ends of the sign-ins", |s| {
+        wanted.iter().all(|w| s.contains(w))
+    });
 }

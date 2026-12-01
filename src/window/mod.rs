@@ -5,11 +5,13 @@
 mod closing;
 mod delegate;
 mod frame;
+mod frames;
 mod full_screen;
 mod geometry;
 mod group;
 mod hosted;
 mod last;
+mod model;
 mod panels;
 mod plus_menu;
 #[cfg(feature = "selftest")]
@@ -27,15 +29,15 @@ mod workspaces;
 pub(crate) use last::store as store_last_window;
 pub(crate) use session::{start_folder, toggle_field};
 
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
-use term_ui::workspace_host::{TabId, WorkspaceId};
+use term_ui::workspace_host::TabId;
 
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
-use objc2_app_kit::{NSLayoutConstraint, NSView, NSWindow};
+use objc2_app_kit::{NSApplication, NSLayoutConstraint, NSView, NSWindow};
 use objc2_foundation::NSArray;
 use term_session::Program;
 use term_ui::Change;
@@ -43,43 +45,33 @@ use term_ui::kit::WindowId;
 
 use crate::state::app;
 use crate::tab::{Tab, TabContent};
-use crate::workspace::{Ordered, Workspace};
-use delegate::Delegate;
-use frame::{Look, TabWindow};
-
-/// The quick terminal's panel, one workspace with one tab and no lists (F45).
-struct Quick {
-    panel: Retained<NSWindow>,
-    _delegate: Retained<Delegate>,
-}
+use crate::workspace::Workspace;
+use frame::TabWindow;
+use frames::Frames;
+use model::away::Departures;
+use model::reports;
+use quick::Quick;
+use workspaces::Workspaces;
 
 /// A window with its workspaces, shown as the tab windows of the one in front.
 pub(crate) struct Window {
     id: WindowId,
     mtm: MainThreadMarker,
-    workspaces: RefCell<Ordered<Workspace>>,
+    workspaces: Workspaces,
     /// The window of every tab of every workspace, on screen or kept off it while another workspace shows.
-    frames: RefCell<Vec<Rc<TabWindow>>>,
-    /// Geometry for restored tabs whose native window has yet to be built.
-    restored_frames: RefCell<HashMap<u64, restore::RestoredFrame>>,
-    quick: RefCell<Option<Quick>>,
+    frames: Frames,
+    quick: OnceCell<Quick>,
     /// Set while the window closes, so that tabs closing with it do not close it again.
     closing: Cell<bool>,
-    /// Set while a tab group swaps or comes back, so that its windows taking the keyboard in passing pick nothing.
-    arranging: Cell<bool>,
     /// Set while the window opens again from what was stored, so that tabs coming back stay off screen until all are.
     restoring: Cell<bool>,
-    /// The tab whose window had the keyboard last, whose sidebar the next tab of its group takes over.
-    last_key: Cell<Option<u64>>,
     /// The sidebar setting the window last followed, so that reading the settings again changes the sidebar only
     /// when that setting changed.
     sidebar_setting: Cell<bool>,
     /// Session events may arrive in bursts, each asking for the same window and sidebar update.
     refresh_queued: Cell<bool>,
-    /// The workspaces whose windows left the screen, each with the number of its last departure, which lets them go
-    /// once it is still the last after a while.
-    away: RefCell<HashMap<u64, u64>>,
-    next_away: Cell<u64>,
+    /// The workspaces whose windows left the screen, which go once they stayed away for a while.
+    away: RefCell<Departures>,
 }
 
 impl Window {
@@ -90,10 +82,10 @@ impl Window {
         let asleep = app().windows.borrow().iter().find(|window| window.is_asleep()).cloned();
         let window = asleep.clone().unwrap_or_else(|| {
             let window = Window::empty();
-            window.add_scratch();
+            window.workspaces.add_scratch();
             window
         });
-        let Some(scratch) = window.scratch_workspace() else {
+        let Some(scratch) = window.workspaces.scratch() else {
             return window;
         };
         let folder =
@@ -101,11 +93,14 @@ impl Window {
         let tab = window.make_tab(folder, program);
         scratch.tabs.borrow_mut().push(tab.clone());
         scratch.tabs.borrow_mut().select(TabId::new(tab.id));
-        window.workspaces.borrow_mut().select(WorkspaceId::new(scratch.id));
+        window.workspaces.select(scratch.id);
         window.attach(&tab, scratch.id, None, None, Some(last::look(&config)));
         window.show_workspace(scratch.id, None);
-        if asleep.is_none() && last::frame(&config).is_none() {
-            window.fit_rows(&tab, &config);
+        if asleep.is_none()
+            && last::frame(&config).is_none()
+            && let (Some(frame), Some(view)) = (window.frames.of(tab.id), tab.focused_view())
+        {
+            frame.fit_rows(&view, &config);
         }
         window.start_sessions(&tab);
         window.refresh_soon();
@@ -113,42 +108,25 @@ impl Window {
         window
     }
 
-    /// Adds the window's Terminal, in the folder the settings give new sessions; first, as the window has no other
-    /// workspace yet.
-    pub(super) fn add_scratch(&self) -> Rc<Workspace> {
-        let base = session::start_folder(&app().config(), None, false);
-        let workspace = Rc::new(Workspace::scratch(app().next_id(), base));
-        self.workspaces.borrow_mut().push(workspace.clone());
-        workspace
-    }
-
-    /// The window's Terminal.
-    pub(crate) fn scratch_workspace(&self) -> Option<Rc<Workspace>> {
-        self.workspaces().into_iter().find(|workspace| workspace.scratch)
-    }
-
     /// Whether all its tabs were closed, so that no window of it shows, while it keeps its workspaces.
     pub(crate) fn is_asleep(&self) -> bool {
-        !self.is_quick() && self.frames.borrow().is_empty() && !self.closing.get()
+        !self.is_quick() && self.frames.is_empty() && !self.closing.get()
     }
 
     /// A window without workspaces or `NSWindow` yet, which the app knows.
     fn empty() -> Rc<Window> {
         let app = app();
+        let id = app.next_id();
         let window = Rc::new(Window {
-            id: WindowId::new(app.next_id()),
+            id: WindowId::new(id),
             mtm: app.mtm,
-            workspaces: RefCell::new(Ordered::new()),
-            frames: RefCell::new(Vec::new()),
-            restored_frames: RefCell::new(HashMap::new()),
-            quick: RefCell::new(None),
+            workspaces: Workspaces::new(),
+            frames: Frames::new(app.mtm, id),
+            quick: OnceCell::new(),
             closing: Cell::new(false),
-            arranging: Cell::new(false),
             restoring: Cell::new(false),
             refresh_queued: Cell::new(false),
-            away: RefCell::new(HashMap::new()),
-            next_away: Cell::new(0),
-            last_key: Cell::new(None),
+            away: RefCell::new(Departures::default()),
             sidebar_setting: Cell::new(app.config().window.sidebar),
         });
         app.windows.borrow_mut().push(window.clone());
@@ -162,90 +140,68 @@ impl Window {
 
     /// Whether `ns_window` is this window's: one of its tabs' windows or the quick terminal's panel.
     pub(crate) fn owns(&self, ns_window: &NSWindow) -> bool {
-        let own = |window: &NSWindow| std::ptr::eq(window, ns_window);
-        self.quick.borrow().as_ref().is_some_and(|quick| own(&quick.panel))
-            || self.frames.borrow().iter().any(|frame| own(&frame.ns))
+        self.quick.get().is_some_and(|quick| quick.owns(ns_window)) || self.frames.owns(ns_window)
     }
 
     /// Whether the session view `view` is in one of the window's tabs.
     pub(crate) fn holds_view(&self, view: u64) -> bool {
-        self.tab_of_view(view).is_some()
+        self.workspaces.tab_of_view(view).is_some()
     }
 
     /// The `NSWindow` in front: that of the selected workspace's tab in front, or the quick terminal's panel.
     pub(crate) fn front_ns_window(&self) -> Option<Retained<NSWindow>> {
-        if let Some(quick) = self.quick.borrow().as_ref() {
-            return Some(quick.panel.clone());
+        if let Some(quick) = self.quick.get() {
+            return Some(quick.panel());
         }
-        Some(self.frame_of(self.selected_tab_id()?)?.ns.clone())
-    }
-
-    /// The window of tab `id`.
-    fn frame_of(&self, id: u64) -> Option<Rc<TabWindow>> {
-        self.frames.borrow().iter().find(|frame| frame.tab == id).cloned()
+        Some(self.front_frame()?.ns.clone())
     }
 
     /// The window of the tab in front.
-    fn front_frame(&self) -> Option<Rc<TabWindow>> {
-        self.frame_of(self.selected_tab_id()?)
+    pub(super) fn front_frame(&self) -> Option<Rc<TabWindow>> {
+        self.frames.of(self.selected_tab_id()?)
     }
 
     /// The id of the tab in front.
     pub(crate) fn selected_tab_id(&self) -> Option<u64> {
-        self.selected_tab().map(|tab| tab.id)
+        self.workspaces.selected_tab().map(|tab| tab.id)
     }
 
     /// The window's workspaces in their order.
     pub(crate) fn workspaces(&self) -> Vec<Rc<Workspace>> {
-        self.workspaces.borrow().items().to_vec()
+        self.workspaces.all()
     }
 
     /// The workspace of the tab window in front.
     pub(crate) fn selected_workspace(&self) -> Option<Rc<Workspace>> {
-        self.workspaces.borrow().selected()
+        self.workspaces.selected()
     }
 
     /// The tabs of every workspace, workspace by workspace.
     pub(crate) fn tabs(&self) -> Vec<Rc<Tab>> {
-        self.workspaces()
-            .iter()
-            .flat_map(|workspace| workspace.tabs())
-            .collect()
+        self.workspaces.tabs()
     }
 
     /// The quick terminal's panel came to the front: what its tab needed attention for has had it.
     pub(crate) fn front_seen(&self) {
-        if let Some(tab) = self.selected_tab() {
+        if let Some(tab) = self.workspaces.selected_tab() {
             tab.seen();
             self.refresh();
         }
     }
 
-    fn selected_tab(&self) -> Option<Rc<Tab>> {
-        self.selected_workspace()?.selected_tab()
-    }
-
-    fn tab_of_view(&self, view: u64) -> Option<Rc<Tab>> {
-        self.workspaces()
-            .iter()
-            .find_map(|workspace| workspace.tab_of_view(view))
-    }
-
-    /// The workspace that holds tab `id`.
-    fn workspace_of_tab(&self, id: u64) -> Option<Rc<Workspace>> {
-        self.workspaces()
-            .into_iter()
-            .find(|workspace| workspace.tabs.borrow().get(TabId::new(id)).is_some())
-    }
-
     /// The tab `id`, in whichever workspace.
     pub(crate) fn tab(&self, id: u64) -> Option<Rc<Tab>> {
-        self.workspace_of_tab(id)?.tabs.borrow().get(TabId::new(id))
+        self.workspaces.tab(id)
     }
 
     /// The session view of the active pane of the tab in front.
     pub(crate) fn focused_view(&self) -> Option<Retained<term_ui::TerminalView>> {
-        self.selected_tab()?.focused_view()
+        self.workspaces.selected_tab()?.focused_view()
+    }
+
+    /// Where the user types in session `view`.
+    pub(crate) fn context(&self, view: u64) -> Option<term_suggest::Context> {
+        self.workspaces.tab_of_view(view)?.context(view)
     }
 
     /// Whether `view` is in the sidebar of the tab in front, with its panels.
@@ -267,20 +223,9 @@ impl Window {
         Rc::new(Tab::new(app().next_id(), &view, root, folder))
     }
 
-    /// Grows the new window of `tab` until its terminal shows the settings' rows, before its shell starts.
-    fn fit_rows(&self, tab: &Tab, config: &term_config::Config) {
-        let (Some(frame), Some(view)) = (self.frame_of(tab.id), tab.focused_view()) else {
-            return;
-        };
-        frame.ns.layoutIfNeeded();
-        if let Some((_, lines)) = view.grid() {
-            geometry::fit_rows(&frame.ns, config, lines);
-        }
-    }
-
     /// Starts the shells of `tab` that have not started, once their views have their size in the tab's window.
     fn start_sessions(&self, tab: &Tab) {
-        let own = self.frame_of(tab.id).map(|frame| frame.ns.clone());
+        let own = self.frames.of(tab.id).map(|frame| frame.ns.clone());
         if let Some(window) = own.or_else(|| self.front_ns_window()) {
             window.layoutIfNeeded();
         }
@@ -297,7 +242,7 @@ impl Window {
 
     /// Gives the keyboard to the active pane of the tab in front, in its window.
     fn focus_active(&self) {
-        if let (Some(window), Some(editor)) = (self.front_ns_window(), self.front_editor()) {
+        if let (Some(window), Some(editor)) = (self.front_ns_window(), self.workspaces.front_editor()) {
             window.makeFirstResponder(Some(&editor));
             return;
         }
@@ -308,15 +253,6 @@ impl Window {
         self.show_field_state();
     }
 
-    /// The text view of the editor in the tab in front, if it is an editor tab.
-    fn front_editor(&self) -> Option<Retained<objc2_app_kit::NSTextView>> {
-        let workspace = self.selected_workspace()?;
-        let tab = workspace.selected_tab()?;
-        tab.as_hosted()
-            .filter(|hosted| hosted.kind() == term_ui::workspace_host::TabKind::File)?;
-        term_ui_editor::text_view_of_tab(&workspace.handle(), term_ui::workspace_host::TabId::new(tab.id))
-    }
-
     /// Shows the input field's state of the active pane on the toolbar's switch.
     pub(crate) fn show_field_state(&self) {
         let Some(window) = self.front_ns_window() else {
@@ -325,58 +261,18 @@ impl Window {
         toolbar::show_field(&window, self.focused_view().map(|view| view.field_look()));
     }
 
-    /// What the toolbar's input field switch shows, for the self-test.
-    #[cfg(feature = "selftest")]
-    pub(crate) fn field_switch(&self) -> String {
-        self.front_ns_window()
-            .map_or_else(|| "no window".into(), |window| toolbar::field_state(&window))
-    }
-
-    /// The toolbar's items and branch, for the self-test.
-    #[cfg(feature = "selftest")]
-    pub(crate) fn toolbar_state(&self) -> String {
-        self.front_ns_window()
-            .map_or_else(|| "no window".into(), |window| toolbar::state(&window))
-    }
-
-    /// The heading at the toolbar's leading edge and the window's title, for the self-test.
-    #[cfg(feature = "selftest")]
-    pub(crate) fn heading(&self) -> String {
-        self.front_ns_window().map_or_else(
-            || "no window".into(),
-            |window| format!("{} | {}", title::heading(&window), window.title()),
-        )
-    }
-
-    /// The entries of the menu of the `+` in the tab bar of the window in front, for the self-test.
-    #[cfg(feature = "selftest")]
-    pub(crate) fn plus_menu_entries(&self) -> Vec<String> {
-        self.selected_tab_id()
-            .map_or_else(Vec::new, |tab| plus_menu::entries(self.id(), tab))
-    }
-
-    /// Chooses the entry titled `title` of the menu of the `+` in the tab bar of the window in front, for the self-test.
-    #[cfg(feature = "selftest")]
-    pub(crate) fn choose_plus_entry(&self, title: &str) -> bool {
-        self.selected_tab_id()
-            .is_some_and(|tab| plus_menu::choose(self.id(), tab, title))
-    }
-
     /// Follows the settings: the sidebars show or hide where their setting changed and rename on a click or not, and
     /// the tab titles take the interface size.
     pub(crate) fn config_changed(self: &Rc<Self>) {
-        if self.is_quick() {
-            return self.quick_config_changed();
+        if let Some(quick) = self.quick.get() {
+            return quick.follow_config(self.mtm);
         }
         let wanted = app().config().window.sidebar;
-        if self.sidebar_setting.replace(wanted) != wanted && self.sidebar_shown() != wanted {
+        let before = self.sidebar_setting.replace(wanted);
+        if model::sidebar::follows(before, wanted, self.sidebar_shown()) {
             self.flip_sidebar();
         }
-        let click_renames = app().config().window.rename_on_click;
-        for frame in self.frames.borrow().iter() {
-            frame.invalidate_tab_title();
-            frame.sidebar.set_click_renames(click_renames);
-        }
+        self.frames.follow_config(app().config().window.rename_on_click);
         self.refresh();
     }
 
@@ -404,15 +300,7 @@ impl Window {
     /// Shows or hides the sidebar of the window in front and of the other tabs of its group; whether it is now hidden.
     fn flip_sidebar(&self) -> Option<bool> {
         let front = self.front_frame()?;
-        let collapsed = !front.look().collapsed;
-        front.slide_sidebar(collapsed);
-        let width = front.look().width;
-        for frame in self.frames.borrow().iter() {
-            if frame.tab != front.tab && front.groups_with(&frame.ns) {
-                frame.apply(Look { collapsed, width });
-            }
-        }
-        last::remember(&front, Look { collapsed, width });
+        let collapsed = self.frames.flip_sidebar(&front);
         if !collapsed {
             // A panel whose views went while the sidebar was hidden is built again for it.
             self.show_panels();
@@ -429,7 +317,9 @@ impl Window {
 
     /// Takes up what session `view` reported.
     pub(crate) fn session_changed(self: &Rc<Self>, view: u64, change: Change) {
-        let Some(tab) = self.tab_of_view(view) else { return };
+        let Some(tab) = self.workspaces.tab_of_view(view) else {
+            return;
+        };
         if change == Change::Field {
             if self.focused_view().is_some_and(|front| front.id() == view) {
                 self.show_field_state();
@@ -450,7 +340,7 @@ impl Window {
             return;
         }
         if matches!(change, Change::Prompt | Change::Directory(_))
-            && let Some(workspace) = self.workspace_of_tab(tab.id)
+            && let Some(workspace) = self.workspaces.of_tab(tab.id)
         {
             workspace.refresh_branch();
             // A command may have changed the repository, which no watcher sees while the file list is closed.
@@ -462,33 +352,23 @@ impl Window {
             _ => {}
         }
         let selected = self.selected_tab_id() == Some(tab.id);
-        let mut in_front = selected && self.front_ns_window().is_some_and(|window| window.isKeyWindow());
+        let front = self.front_ns_window();
+        let key = front.as_ref().is_some_and(|window| window.isKeyWindow());
+        let mut in_front = selected && key;
         if let Change::Notification(notification) = &change {
-            in_front = self.notice_unwanted(view, selected, notification.occasion);
+            let ns_app = NSApplication::sharedApplication(self.mtm);
+            let seen = reports::Seen {
+                selected,
+                key,
+                app_active: ns_app.isActive(),
+                app_hidden: ns_app.isHidden(),
+                on_screen: front.is_some_and(|window| window.isVisible() && !window.isMiniaturized()),
+                focused: self.focused_view().is_none_or(|focused| focused.id() == view),
+            };
+            in_front = reports::notice_unwanted(notification.occasion, &seen);
         }
         if tab.changed(view, &change, in_front) {
             self.refresh_soon();
-        }
-    }
-
-    /// Whether a notification of session `view` should stay away on `occasion`, as OSC 99 `o` says: never; while the
-    /// session has the keyboard (as OSC 9 and 777 always did, there per tab); or while its tab shows on screen.
-    fn notice_unwanted(&self, view: u64, selected: bool, occasion: term_session::event::Occasion) -> bool {
-        use term_session::event::Occasion;
-        let front = self.front_ns_window();
-        let app_active = objc2_app_kit::NSApplication::sharedApplication(self.mtm).isActive();
-        match occasion {
-            Occasion::Always => false,
-            Occasion::Unfocused => {
-                selected
-                    && app_active
-                    && front.is_some_and(|window| window.isKeyWindow())
-                    && self.focused_view().is_none_or(|focused| focused.id() == view)
-            }
-            Occasion::Invisible => {
-                let hidden = objc2_app_kit::NSApplication::sharedApplication(self.mtm).isHidden();
-                selected && !hidden && front.is_some_and(|window| window.isVisible() && !window.isMiniaturized())
-            }
         }
     }
 
@@ -501,38 +381,28 @@ impl Window {
         term_base::main_soon(move || refresh_queued(id));
     }
 
-    /// `refresh_soon` once the next frame is drawn, which then shows what came to the front without waiting for it.
-    fn refresh_after_frame(&self) {
-        if self.refresh_queued.replace(true) {
-            return;
-        }
-        let id = self.id();
-        term_base::main_thread::after_frame(move || refresh_queued(id));
-    }
-
     /// Shows the workspaces' rows in every sidebar on screen, each tab's title on its window and tab, and the toolbars
     /// as they are now; what shows already stays as it is.
     pub(crate) fn refresh(&self) {
         self.refresh_queued.set(false);
-        if let Some(quick) = self.quick.borrow().as_ref() {
-            if let Some(tab) = self.selected_tab() {
-                quick.panel.setTitle(&term_ui::kit::ns(&tab.title()));
+        if let Some(quick) = self.quick.get() {
+            if let Some(tab) = self.workspaces.selected_tab() {
+                quick.show_title(&tab.title());
             }
             return;
         }
-        let rows = self.rows();
+        let rows = self.workspaces.rows();
         let entries: HashMap<_, _> = rows
             .iter()
             .flat_map(|row| row.tabs.iter().map(move |entry| (entry.id, (row, entry))))
             .collect();
-        let frames = self.frames.borrow().clone();
         let selected = self.selected_tab_id();
         let home = term_base::home();
-        for frame in frames {
+        for frame in self.frames.all() {
             let Some(&(row, entry)) = entries.get(&frame.tab) else {
                 continue;
             };
-            let Some(tab) = self.tab(frame.tab) else {
+            let Some(tab) = self.workspaces.tab(frame.tab) else {
                 continue;
             };
             frame.update_tab_title(&tab, entry, &home);
@@ -545,17 +415,12 @@ impl Window {
         self.show_panels();
     }
 
-    /// The rows of the sidebars, one per workspace; every sidebar shows the same.
-    fn rows(&self) -> Rc<[term_ui_sidebar::Workspace]> {
-        self.workspaces().iter().map(|workspace| workspace.entry()).collect()
-    }
-
     /// What the window of tab `id` needs before it draws as it comes to the front: its heading, the rows of its
     /// sidebar and the panel of its workspace there; titles and the other windows follow with the refresh after it
     /// drew.
     fn show_front(&self, id: u64) {
-        if let (Some(frame), Some(tab)) = (self.frame_of(id), self.tab(id)) {
-            let rows = self.rows();
+        if let (Some(frame), Some(tab)) = (self.frames.of(id), self.workspaces.tab(id)) {
+            let rows = self.workspaces.rows();
             let front = rows
                 .iter()
                 .find_map(|row| Some((row, row.tabs.iter().find(|entry| entry.id == id)?)));
@@ -565,7 +430,10 @@ impl Window {
             show_sidebar(&frame, &rows, &tab);
             self.show_panels();
         }
-        self.refresh_after_frame();
+        if !self.refresh_queued.replace(true) {
+            let window = self.id();
+            term_base::main_thread::after_frame(move || refresh_queued(window));
+        }
     }
 }
 
@@ -580,11 +448,7 @@ fn refresh_queued(id: u64) {
 
 /// Shows in `frame`'s heading the folder of `entry`, a tab of workspace `row`, and its branch.
 fn show_heading(frame: &TabWindow, row: &term_ui_sidebar::Workspace, entry: &term_ui_sidebar::Entry, home: &Path) {
-    let branch = entry
-        .branch
-        .as_deref()
-        .or_else(|| (entry.folder == row.base).then_some(row.branch.as_deref()).flatten())
-        .unwrap_or_default();
+    let branch = model::sidebar::branch(entry.branch.as_deref(), &entry.folder, &row.base, row.branch.as_deref());
     frame.show_heading(&entry.shown_folder(home), branch);
 }
 

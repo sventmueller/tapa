@@ -1,10 +1,9 @@
-//! The Vim mode of the editor (B26, E105, E106), off by default, from Editor ▸ Vim-Modus: `term_vim` decides what a
-//! key does on its copy of the text, and this module feeds it the keys and applies what it hands back. Every key goes
-//! through the input context, so that dead keys of a German keyboard work; in Normal and Visual mode
-//! `insertText:` and `doCommandBySelector:` give their result to Vim instead of the text. Insert mode types as the
-//! editor always does, but through Vim after `I` or `A` in Visual block mode, and a pass from `i` to Esc is one undo
-//! step. ⌃-keys go to Vim before the menu bar while the editor has the focus. The caret is a block outside Insert mode,
-//! drawn by the overlay.
+//! The Vim mode of the editor (Dango B26, E105, E106), off by default, from Editor ▸ Vim-Modus: `term_vim` decides what
+//! a key does on its copy of the text, and this module feeds it the keys and applies what it hands back. Every key goes
+//! through the input context, so that dead keys of a German keyboard work; in Normal and Visual mode `insertText:` and
+//! `doCommandBySelector:` give their result to Vim instead of the text. Insert mode types as the editor always does,
+//! but through Vim after `I` or `A` in Visual block mode, and a pass from `i` to Esc is one undo step. ⌃-keys go to Vim
+//! before the menu bar while the editor has the focus. The caret is a block outside Insert mode, drawn by the overlay.
 
 use std::cell::Cell;
 
@@ -155,8 +154,8 @@ fn in_block(view: &EditorTextView) -> bool {
 }
 
 /// What the character `c`, typed in `mode` on a layout that types ASCII with `latin`, is to Vim: in Normal and Visual
-/// mode on a layout that does not, the key at its place on the US layout (E105); else as typed, such as `π` on a German
-/// layout or a pattern after `/`.
+/// mode on a layout that does not, the key at its place on the US layout (Dango E105); else as typed, such as `π` on a
+/// German layout or a pattern after `/`.
 fn key_of(c: char, mode: Mode, latin: bool) -> char {
     match mode {
         Mode::Normal | Mode::Visual | Mode::VisualLine | Mode::VisualBlock if !latin => ascii_key(c),
@@ -202,7 +201,7 @@ pub(crate) fn command(view: &EditorTextView, command: Sel) -> bool {
     true
 }
 
-/// The letters Vim takes with ⌃ in Normal and Visual mode (E105); the others stay the app's.
+/// The letters Vim takes with ⌃ in Normal and Visual mode (Dango E105); the others stay the app's.
 const NORMAL_CONTROL: &str = "rvodufbeyaxg";
 /// The letters Vim takes with ⌃ in Insert mode.
 const INSERT_CONTROL: &str = "orwu";

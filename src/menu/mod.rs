@@ -15,7 +15,7 @@ use objc2_app_kit::{NSApplication, NSEvent, NSEventMask, NSMenu, NSMenuItem};
 use splat_i18n::t;
 use term_config::{Action, Binding};
 use term_ui::kit::{item, separator, submenu};
-use term_ui_panes::{Direction, Side};
+use term_ui_panes::{Direction, Panes, Side};
 
 use crate::app::AppDelegate;
 use crate::state::{app, try_app};
@@ -168,9 +168,8 @@ pub(crate) fn validate(item: &NSMenuItem) -> bool {
     }
 }
 
-fn bindings() -> Vec<Binding> {
-    let (bindings, _) = app().config().bindings();
-    bindings
+fn bindings() -> std::rc::Rc<[Binding]> {
+    app().bindings()
 }
 
 /// The first chord bound to `action`, as a menu writes it.
@@ -294,7 +293,7 @@ fn handle(event: &NSEvent) -> bool {
     let Some(chord) = term_ui::chord_of(event) else {
         return false;
     };
-    let (bindings, _) = app.config().bindings();
+    let bindings = app.bindings();
     let Some(action) = bindings
         .iter()
         .find(|binding| binding.chord == chord)
@@ -433,10 +432,14 @@ fn on_window(app: &crate::state::App, window: &std::rc::Rc<crate::window::Window
         Action::SplitRight => window.split(Side::Right),
         Action::SplitDown => window.split(Side::Below),
         Action::ClosePane => window.close_pane(),
-        Action::ZoomPane => window.toggle_zoom(),
-        Action::EqualizePanes => window.equalize(),
-        Action::NextPane => window.step_pane(1),
-        Action::PreviousPane => window.step_pane(-1),
+        Action::ZoomPane => window.change_panes(Panes::toggle_zoom),
+        Action::EqualizePanes => window.change_panes(Panes::equalize),
+        Action::NextPane => window.change_panes(|panes| {
+            panes.step(1);
+        }),
+        Action::PreviousPane => window.change_panes(|panes| {
+            panes.step(-1);
+        }),
         Action::NextTab => window.select_relative(1),
         Action::PreviousTab => window.select_relative(-1),
         Action::Tab1 => window.select_index(Some(0)),
@@ -449,10 +452,10 @@ fn on_window(app: &crate::state::App, window: &std::rc::Rc<crate::window::Window
         Action::Tab8 => window.select_index(Some(7)),
         Action::LastTab => window.select_index(None),
         Action::ToggleSidebar => window.toggle_sidebar(),
-        Action::ResizeLeft => window.resize_pane(Direction::Left),
-        Action::ResizeRight => window.resize_pane(Direction::Right),
-        Action::ResizeUp => window.resize_pane(Direction::Up),
-        Action::ResizeDown => window.resize_pane(Direction::Down),
+        Action::ResizeLeft => window.change_panes(|panes| panes.resize(Direction::Left)),
+        Action::ResizeRight => window.change_panes(|panes| panes.resize(Direction::Right)),
+        Action::ResizeUp => window.change_panes(|panes| panes.resize(Direction::Up)),
+        Action::ResizeDown => window.change_panes(|panes| panes.resize(Direction::Down)),
         Action::FontBigger | Action::FontSmaller | Action::FontReset => zoom::run(app, window, action),
         _ => on_view(window.focused_view().as_deref(), action),
     }

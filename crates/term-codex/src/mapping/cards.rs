@@ -6,8 +6,8 @@ use std::time::{Duration, SystemTime};
 use serde_json::{Value, json};
 use term_thread::{ToolCall, ToolKind, ToolOutput, ToolPatch, ToolStatus, ToolView};
 
-use crate::diff;
 use crate::protocol::{CommandAction, FileChange, Item, text};
+use term_agent_core::diff;
 
 /// What a card shows of a tool item at one point of its life.
 #[derive(Debug, Clone, PartialEq)]

@@ -1,6 +1,6 @@
-//! The typed end of a turn (C60). Every path ends a turn in `Idle`, failed or interrupted ones too; what tells the
-//! endings apart is the notice the path puts last into the turn: an interruption, an error, an error of the process,
-//! or OpenCode's notice of a turn its server stopped for another reason than the user, such as its shutdown.
+//! The typed end of a turn (Dango C60). Every path ends a turn in `Idle`, failed or interrupted ones too; what tells
+//! the endings apart is the typed notice the path puts last into the turn: an interruption, an error, an error of the
+//! process, or a turn the agent's server stopped for another reason than the user, such as its shutdown.
 
 use term_thread::{EntryId, EntryKind, ErrorKind, Lane, Notice, Thread};
 
@@ -26,9 +26,7 @@ pub struct TurnEnd {
     pub turn: TurnId,
     /// How it ended.
     pub outcome: Outcome,
-    /// The checkpoint taken before its prompt (I6), when there is one.
-    pub checkpoint: Option<crate::checkpoint::Checkpoint>,
-    /// How many subagents and background items still run (E189); the turn is over only once none does.
+    /// How many subagents and background items still run (Dango E189); the turn is over only once none does.
     pub running_work: usize,
 }
 
@@ -65,11 +63,7 @@ pub(crate) fn outcome(thread: &Thread, after: Option<EntryId>) -> Outcome {
                 ..
             }) => {}
             EntryKind::Notice(Notice::Error { message, .. }) => return Outcome::Failed(message.clone()),
-            EntryKind::Notice(Notice::Info { text, .. })
-                if text.starts_with(term_opencode::mapping::OTHER_INTERRUPTION) =>
-            {
-                return Outcome::ConnectionLost;
-            }
+            EntryKind::Notice(Notice::Stopped { .. }) => return Outcome::ConnectionLost,
             EntryKind::Notice(_) => {}
             _ => return Outcome::Succeeded,
         }
@@ -161,6 +155,16 @@ mod tests {
             outcome(&thread, fourth),
             Outcome::Succeeded,
             "a failed compaction does not fail the turn"
+        );
+        let fifth = last_entry(&thread);
+        let stopped = Notice::Stopped {
+            reason: "shutdown".into(),
+        };
+        put(&mut thread, "s5", EntryKind::Notice(stopped));
+        assert_eq!(
+            outcome(&thread, fifth),
+            Outcome::ConnectionLost,
+            "a turn the server stopped by itself lost its agent"
         );
     }
 }

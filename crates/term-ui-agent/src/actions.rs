@@ -5,21 +5,19 @@ use std::sync::Arc;
 use term_ui::workspace_host::Files;
 
 use crate::common::alert::{Alert, Role, first};
-use objc2::rc::Retained;
-use objc2::runtime::Sel;
 use objc2::{ClassType, MainThreadMarker, sel};
 use objc2_app_kit::{NSMenu, NSModalResponseOK, NSOpenPanel, NSPasteboard, NSView, NSWorkspace};
 use objc2_foundation::{NSArray, NSDictionary, NSPoint, NSURL};
 use splat_i18n::{t, tf};
-use term_claude::{RemoteControl, Session};
+use term_agents::RemoteControl;
 use term_thread::{Attachment, Entry, EntryKind, Status, ToolView, UserMessage};
 
 use super::acp::Agent;
 use super::composer::image_types;
-use super::model::{effort_name, find_entry, model_name, modes};
+use super::model::find_entry;
 use super::tab::AgentTab;
 use super::{format, style, ui};
-use crate::common::util::{item, main_soon, ns, set_target};
+use crate::common::util::{main_soon, ns};
 use crate::work::Part;
 
 /// Whether `agent` gives prompts no id of its own, as ACP agents do, so the app's own id names a prompt.
@@ -35,20 +33,6 @@ pub(super) fn pop_up(menu: &NSMenu, view: &NSView) {
 impl AgentTab {
     pub(super) fn entry(&self, id: u64) -> Option<Arc<Entry>> {
         find_entry(self.state.borrow().thread(), id)
-    }
-
-    pub(super) fn menu_item(
-        &self,
-        menu: &NSMenu,
-        title: &str,
-        action: Sel,
-        tag: isize,
-    ) -> Retained<objc2_app_kit::NSMenuItem> {
-        let entry = item(self.mtm, title, Some(action), "");
-        entry.setTag(tag);
-        set_target(&entry, &self.target);
-        menu.addItem(&entry);
-        entry
     }
 
     /// The send button: sends, or stops the turn when there is nothing to send.
@@ -108,7 +92,7 @@ impl AgentTab {
         match driven.prompt(prompt) {
             Ok(turn) => self.state.borrow_mut().handed_over(turn, message),
             Err(error) => {
-                self.not_sent(&message);
+                self.launcher.not_sent(self, &message);
                 self.state.borrow_mut().delivering();
                 self.delivered(&message.text, Err(error));
             }
@@ -205,7 +189,7 @@ impl AgentTab {
                 t("Aus der Warteschlange nehmen"),
                 style::chat(11.0),
                 &self.target,
-                sel!(ideAgentRemoveQueued:),
+                sel!(termAgentRemoveQueued:),
                 isize::try_from(*n).unwrap_or(-1),
             );
             let spacer = ui::spacer(mtm);
@@ -313,226 +297,9 @@ impl AgentTab {
         self.refresh_chips();
     }
 
-    /// `/`: the agent's slash commands.
-    pub(crate) fn slash_menu(&self, view: &NSView) {
-        pop_up(&self.slash_items(), view);
-    }
-
-    /// The slash commands the agent offers and the overlays' commands, with their descriptions.
-    pub(super) fn known_commands(&self) -> Vec<(String, String)> {
-        let (caps, codex) = {
-            let state = self.state.borrow();
-            (state.acp_caps().cloned(), state.source().codex().is_some())
-        };
-        super::dialogs::with_local(self.agent_commands(), &self.agent, caps.as_ref(), codex)
-    }
-
-    /// The slash commands the agent offers itself.
-    pub(crate) fn agent_commands(&self) -> Vec<(String, String)> {
-        if self.agent.is_acp() {
-            self.acp_commands()
-        } else {
-            let state = self.state.borrow();
-            let Some(caps) = state.claude_caps() else {
-                return Vec::new();
-            };
-            if caps.commands.is_empty() {
-                caps.slash_commands.iter().map(|c| (c.clone(), String::new())).collect()
-            } else {
-                caps.commands
-                    .iter()
-                    .map(|c| (c.name.clone(), c.description.clone()))
-                    .collect()
-            }
-        }
-    }
-
-    /// The slash menu, without showing it.
-    pub(super) fn slash_items(&self) -> Retained<NSMenu> {
-        let menu = NSMenu::new(self.mtm);
-        menu.setAutoenablesItems(false);
-        let commands = self.known_commands();
-        if commands.is_empty() {
-            let none = self.menu_item(&menu, t("Noch keine Befehle bekannt"), sel!(ideAgentPickCommand:), -1);
-            none.setEnabled(false);
-        }
-        for (n, (name, description)) in commands.iter().enumerate() {
-            let entry = self.menu_item(&menu, &format!("/{name}"), sel!(ideAgentPickCommand:), index_tag(n));
-            if !description.is_empty() {
-                entry.setToolTip(Some(&ns(description)));
-            }
-        }
-        self.state.borrow_mut().offered_mut().commands = commands.into_iter().map(|(n, _)| n).collect();
-        menu
-    }
-
-    pub(crate) fn pick_command(&self, index: usize) {
-        let Some(name) = self.state.borrow().offered().commands.get(index).cloned() else {
-            return;
-        };
-        self.composer.set_text(&format!("/{name} "));
-        self.focus_composer();
-        self.refresh_composer();
-    }
-
-    /// The model and effort pill: the models the CLI offers, then the effort levels of the current one.
-    pub(crate) fn model_menu(&self, view: &NSView) {
-        pop_up(&self.model_items(), view);
-    }
-
-    /// The model pill's menu, without showing it.
-    pub(super) fn model_items(&self) -> Retained<NSMenu> {
-        if self.agent.is_acp() {
-            return self.acp_model_items();
-        }
-        let menu = NSMenu::new(self.mtm);
-        menu.setAutoenablesItems(false);
-        let (models, efforts, current, effort) = {
-            let state = self.state.borrow();
-            let current = state
-                .thread()
-                .model()
-                .map(str::to_string)
-                .or_else(|| state.picks().model().map(str::to_string));
-            let known = state.claude_caps().map_or(&[][..], |caps| &caps.models[..]);
-            let models: Vec<(String, String, String)> = known
-                .iter()
-                .map(|m| (m.value.clone(), m.display_name.clone(), m.description.clone()))
-                .collect();
-            let supported = known
-                .iter()
-                .find(|m| Some(&m.value) == current.as_ref())
-                .map(|m| m.supported_effort_levels.clone())
-                .filter(|l| !l.is_empty())
-                .unwrap_or_else(|| ["low", "medium", "high", "xhigh", "max"].map(str::to_string).to_vec());
-            let effort = state
-                .thread()
-                .effort()
-                .map(str::to_string)
-                .or_else(|| state.picks().effort().map(str::to_string));
-            (models, supported, current, effort)
-        };
-        let heading = self.menu_item(&menu, t("Modell"), sel!(ideAgentPickModel:), -1);
-        heading.setEnabled(false);
-        if models.is_empty() {
-            let shown = current
-                .as_deref()
-                .map_or_else(|| t("Standardmodell").to_string(), model_name);
-            let entry = self.menu_item(&menu, &shown, sel!(ideAgentPickModel:), -1);
-            entry.setEnabled(false);
-        }
-        for (n, (value, name, description)) in models.iter().enumerate() {
-            let entry = self.menu_item(&menu, name, sel!(ideAgentPickModel:), index_tag(n));
-            entry.setToolTip(Some(&ns(description)));
-            if Some(value) == current.as_ref() {
-                entry.setState(objc2_app_kit::NSControlStateValueOn);
-            }
-        }
-        menu.addItem(&objc2_app_kit::NSMenuItem::separatorItem(self.mtm));
-        let heading = self.menu_item(&menu, t("Denktiefe"), sel!(ideAgentPickEffort:), -1);
-        heading.setEnabled(false);
-        for (n, level) in efforts.iter().enumerate() {
-            let entry = self.menu_item(&menu, &effort_name(level), sel!(ideAgentPickEffort:), index_tag(n));
-            if Some(level) == effort.as_ref() {
-                entry.setState(objc2_app_kit::NSControlStateValueOn);
-            }
-        }
-        {
-            let mut state = self.state.borrow_mut();
-            state.offered_mut().models = models.into_iter().map(|(v, _, _)| v).collect();
-            state.offered_mut().efforts = efforts;
-        }
-        menu
-    }
-
-    pub(crate) fn pick_model(&self, index: usize) {
-        if self.agent.is_acp() {
-            return self.acp_pick_model(index);
-        }
-        let Some(model) = self.state.borrow().offered().models.get(index).cloned() else {
-            return;
-        };
-        self.state.borrow().source().set_model(&model);
-        super::choices::remember(self.agent.id(), |choice| choice.model = Some(model.clone()));
-        self.state.borrow_mut().pick_model(model);
-        self.refresh_composer();
-    }
-
-    pub(crate) fn pick_effort(&self, index: usize) {
-        let Some(level) = self.state.borrow().offered().efforts.get(index).cloned() else {
-            return;
-        };
-        self.state.borrow().source().set_effort(&level);
-        super::choices::remember(self.agent.id(), |choice| choice.effort = Some(level.clone()));
-        self.state.borrow_mut().pick_effort(level);
-        self.refresh_composer();
-    }
-
-    /// The mode pill: how freely Claude may use tools.
-    pub(crate) fn mode_menu(&self, view: &NSView) {
-        pop_up(&self.mode_items(), view);
-    }
-
-    /// The mode pill's menu, without showing it.
-    pub(super) fn mode_items(&self) -> Retained<NSMenu> {
-        if self.agent.is_acp() {
-            return self.acp_mode_items();
-        }
-        let menu = NSMenu::new(self.mtm);
-        menu.setAutoenablesItems(false);
-        let current = self.state.borrow().mode_id();
-        for (n, (id, title, symbol)) in modes().iter().enumerate() {
-            let entry = self.menu_item(&menu, title, sel!(ideAgentPickMode:), index_tag(n));
-            entry.setImage(crate::common::util::symbol(symbol, title).as_deref());
-            if *id == current {
-                entry.setState(objc2_app_kit::NSControlStateValueOn);
-            }
-        }
-        self.state.borrow_mut().offered_mut().modes = modes().iter().map(|(id, _, _)| (*id).to_string()).collect();
-        menu
-    }
-
-    pub(crate) fn pick_mode(&self, index: usize) {
-        if self.agent.is_acp() {
-            return self.acp_pick_mode(index);
-        }
-        let Some(mode) = self.state.borrow().offered().modes.get(index).cloned() else {
-            return;
-        };
-        self.switch_mode(&mode);
-        super::choices::remember(self.agent.id(), |choice| choice.mode = Some(mode.clone()));
-        self.state.borrow_mut().pick_mode(mode);
-        self.refresh_composer();
-    }
-
-    /// Asks the session to run in `mode`, as the CLI names it.
-    pub(super) fn switch_mode(&self, mode: &str) {
-        let key = self.key;
-        self.state.borrow().source().set_mode(mode, move |why| {
-            crate::common::util::main_soon(move || {
-                if let Some(tab) = super::get(key) {
-                    tab.mode_refused(&why);
-                }
-            });
-        });
-    }
-
-    /// The CLI kept its mode instead of the one picked: the composer shows the mode it runs in, the next sessions start
-    /// with that one, and an alert gives the CLI's reason.
-    pub(super) fn mode_refused(&self, why: &str) {
-        let now = match self.state.borrow().thread().mode() {
-            None | Some("manual") => "default".to_string(),
-            Some(mode) => mode.to_string(),
-        };
-        super::choices::remember(self.agent.id(), |choice| choice.mode = Some(now.clone()));
-        self.state.borrow_mut().pick_mode(now);
-        self.refresh_composer();
-        crate::common::alert::warn(self.mtm, t("Freigabemodus nicht gewechselt"), why);
-    }
-
     /// The sandbox switch: the CLI takes it at start, so a resting session starts again with it.
     pub fn toggle_sandbox(&self) {
-        if self.agent.acp_agent().is_some_and(|a| !a.sandbox.is_available()) {
+        if self.agent.acp_agent().is_some_and(|a| !a.sandbox_available()) {
             return;
         }
         let restart = {
@@ -544,7 +311,7 @@ impl AgentTab {
         if restart {
             let source = self.state.borrow_mut().end();
             source.end();
-            self.start();
+            self.launcher.start(self);
         }
     }
 
@@ -555,44 +322,6 @@ impl AgentTab {
         self.refresh();
         if let Some(controller) = self.controller() {
             super::changed(&controller);
-        }
-    }
-
-    /// The clock: sessions of this folder from the index and, experimentally, from the CLI's own transcripts.
-    pub(crate) fn history_menu(&self, view: &NSView) {
-        pop_up(&self.history_items(), view);
-    }
-
-    /// The clock's menu, without showing it.
-    pub(super) fn history_items(&self) -> Retained<NSMenu> {
-        let menu = NSMenu::new(self.mtm);
-        menu.setAutoenablesItems(false);
-        let past = crate::agent_panel::past_sessions_cached(&self.cwd, 20);
-        if past.is_empty() {
-            let none = self.menu_item(&menu, t("Keine früheren Sitzungen"), sel!(ideAgentOpenPast:), -1);
-            none.setEnabled(false);
-        }
-        for (n, (resume, when)) in past.iter().enumerate() {
-            let title = resume.title.clone().unwrap_or_else(|| resume.session.clone());
-            let entry = self.menu_item(
-                &menu,
-                &tf("{} · {}", &[&format::first_line(&title, 60), &format::age(*when)]),
-                sel!(ideAgentOpenPast:),
-                index_tag(n),
-            );
-            entry.setToolTip(Some(&ns(&title)));
-        }
-        self.state.borrow_mut().offered_mut().past = past.into_iter().map(|(r, _)| r).collect();
-        menu
-    }
-
-    pub(crate) fn open_past(&self, index: usize) {
-        let Some(resume) = self.state.borrow().offered().past.get(index).cloned() else {
-            return;
-        };
-        if let Some(controller) = self.controller() {
-            let agent = resume.agent.as_deref().map_or(Agent::Claude, Agent::of_thread);
-            super::open_agent(&controller, agent, Some(resume));
         }
     }
 
@@ -631,13 +360,13 @@ impl AgentTab {
 
     /// Starts the session again after it could not start or ended.
     pub fn retry(&self) {
-        self.start();
+        self.launcher.start(self);
     }
 
     /// Opens a terminal in the folder, where `claude` signs in by itself.
     pub fn sign_in(&self, index: usize) {
         if self.agent.is_acp() {
-            return self.acp_sign_in(index);
+            return self.launcher.acp_sign_in(self, index);
         }
         if let Some(controller) = self.controller() {
             crate::host::host().open_terminal(controller.id(), &self.cwd);
@@ -658,7 +387,7 @@ impl AgentTab {
     /// Brings the head's buttons for the session's subagents and background processes up to date.
     pub(super) fn refresh_work(&self) {
         let thread = self.view_snapshot();
-        let reports = matches!(self.agent, Agent::Claude) || self.state.borrow().source().codex().is_some();
+        let reports = matches!(self.agent, Agent::Claude) || self.state.borrow().source().is_codex();
         for part in [Part::Subagents, Part::Background] {
             let tally = crate::work::tally(&thread, part);
             let silent = (!reports && tally.listed == 0).then(|| self.agent.name());
@@ -676,59 +405,18 @@ impl AgentTab {
 
     /// The phone in the head: connects the session to Remote Control, or offers its page and its end.
     pub fn remote_control(&self, view: &NSView) {
-        if let Some(session) = self.codex_session() {
-            self.codex_remote_click(&session, view);
+        if let Some(session) = self.codex_remote.session(self) {
+            self.codex_remote.click(self, &session, view);
             return;
         }
         let Some(session) = self.session() else { return };
         match session.remote_control() {
-            RemoteControl::Off | RemoteControl::Failed(_) => self.set_remote_control(&session, true),
-            RemoteControl::Connected(_) => pop_up(&self.remote_items(), view),
+            RemoteControl::Off | RemoteControl::Failed(_) | RemoteControl::Taken(_) => {
+                self.menus.set_remote_control(self, &session, true);
+            }
+            RemoteControl::Connected(_) => pop_up(&self.menus.remote_items(self), view),
             RemoteControl::Connecting | RemoteControl::Unavailable => {}
         }
-    }
-
-    /// What the phone offers while the session is connected: its page and its end.
-    pub(super) fn remote_items(&self) -> Retained<NSMenu> {
-        if self.codex_session().is_some() {
-            return self.codex_remote_items();
-        }
-        let menu = NSMenu::new(self.mtm);
-        menu.setAutoenablesItems(false);
-        let action = sel!(ideAgentRemoteControlAction:);
-        self.menu_item(&menu, t("Im Browser öffnen"), action, REMOTE_OPEN);
-        self.menu_item(&menu, t("Link kopieren"), action, REMOTE_COPY);
-        menu.addItem(&objc2_app_kit::NSMenuItem::separatorItem(self.mtm));
-        self.menu_item(&menu, t("Remote Control beenden"), action, REMOTE_END);
-        menu
-    }
-
-    /// An item of the Remote Control menu.
-    pub(crate) fn remote_control_action(&self, action: isize) {
-        if let Some(session) = self.codex_session() {
-            self.codex_remote_action(&session, action);
-            return;
-        }
-        let Some(session) = self.session() else { return };
-        let RemoteControl::Connected(url) = session.remote_control() else {
-            return;
-        };
-        match action {
-            REMOTE_OPEN => {
-                if let Some(url) = NSURL::URLWithString(&ns(&url)) {
-                    NSWorkspace::sharedWorkspace().openURL(&url);
-                }
-            }
-            REMOTE_COPY => copy_text(&url),
-            REMOTE_END => self.set_remote_control(&session, false),
-            _ => {}
-        }
-    }
-
-    /// Connects or disconnects, and keeps the choice for when the thread's session starts again.
-    fn set_remote_control(&self, session: &Session, on: bool) {
-        self.state.borrow_mut().set_remote(on);
-        session.set_remote_control(on);
     }
 
     /// Copies the answer `id` as markdown.
@@ -773,9 +461,9 @@ impl AgentTab {
     }
 }
 
-const REMOTE_OPEN: isize = 0;
-const REMOTE_COPY: isize = 1;
-const REMOTE_END: isize = 2;
+pub(super) const REMOTE_OPEN: isize = 0;
+pub(super) const REMOTE_COPY: isize = 1;
+pub(super) const REMOTE_END: isize = 2;
 
 /// Puts `text` on the general pasteboard.
 pub(super) fn copy_text(text: &str) {
@@ -788,7 +476,7 @@ pub(super) fn copy_text(text: &str) {
 }
 
 /// The tag of a menu item that stands for the `n`th thing offered.
-fn index_tag(n: usize) -> isize {
+pub(super) fn index_tag(n: usize) -> isize {
     isize::try_from(n).unwrap_or(-1)
 }
 

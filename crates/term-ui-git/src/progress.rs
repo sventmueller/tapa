@@ -8,8 +8,9 @@ use objc2_app_kit::{NSAccessibility, NSControlStateValueOn, NSMenuItem};
 use splat_i18n::{t, tf};
 use term_git::{Operation, Progress};
 
-use super::model::Task;
+use super::model::{State, Task};
 use super::panel::{GitPanel, with_panel};
+use super::ui::Ui;
 use term_ui::kit::{item, main_soon, ns, separator, set_target};
 
 /// How often progress reaches the main thread at most, unless git moves to another phase.
@@ -33,7 +34,15 @@ pub(crate) fn sink(id: u64) -> impl FnMut(&Progress) {
         }
         last = Some((now, progress.phase.clone()));
         let progress = progress.clone();
-        main_soon(move || with_panel(id, |panel| panel.show_progress(&progress)));
+        main_soon(move || {
+            with_panel(id, |panel| {
+                if panel.read().busy.is_some()
+                    && let Some(ui) = panel.ui()
+                {
+                    ui.show_progress(&progress);
+                }
+            });
+        });
     }
 }
 
@@ -61,7 +70,7 @@ impl GitPanel {
         let detached = current.is_none();
         let ahead_behind = state.branch.ahead_behind;
         drop(state);
-        self.update_distance(&ui, ahead_behind);
+        ui.show_distance(ahead_behind);
         ui.pull.setEnabled(!detached);
         ui.push.setEnabled(!detached);
         self.refresh_toolbar();
@@ -136,8 +145,18 @@ impl GitPanel {
         entry
     }
 
-    fn update_distance(&self, ui: &super::ui::Ui, ahead_behind: Option<(u32, u32)>) {
-        let distance = &ui.distance;
+    /// Disables what may not start while something runs and shows the progress row for it.
+    pub(crate) fn update_busy(&self) {
+        if let Some(ui) = self.ui() {
+            ui.show_busy(&self.read());
+        }
+    }
+}
+
+impl Ui {
+    /// How far the branch is ahead of its upstream and behind it, while it is either.
+    fn show_distance(&self, ahead_behind: Option<(u32, u32)>) {
+        let distance = &self.distance;
         match ahead_behind {
             Some((ahead, behind)) if ahead > 0 || behind > 0 => {
                 distance.setStringValue(&ns(&format!("↑{ahead} ↓{behind}")));
@@ -154,35 +173,34 @@ impl GitPanel {
     }
 
     /// Disables what may not start while something runs and shows the progress row for it.
-    pub(crate) fn update_busy(&self) {
-        let Some(ui) = self.ui() else { return };
-        let busy = self.read().busy.as_ref().map(|b| (b.task, b.cancel.is_some()));
+    pub(crate) fn show_busy(&self, state: &State) {
+        let busy = state.busy.as_ref().map(|b| (b.task, b.cancel.is_some()));
         let idle = busy.is_none();
-        let detached = self.read().branch.head.is_none();
+        let detached = state.branch.head.is_none();
         let stepping = matches!(
-            self.read().operation,
+            state.operation,
             Some(Operation::Rebase | Operation::CherryPick | Operation::Revert)
         );
-        ui.fetch.setEnabled(idle);
-        ui.commit.setEnabled(idle && !stepping);
-        let stash_conflict = self.read().stash_apply.is_some();
-        ui.banner
+        self.fetch.setEnabled(idle);
+        self.commit.setEnabled(idle && !stepping);
+        let stash_conflict = state.stash_apply.is_some();
+        self.banner
             .resume
-            .setEnabled(idle && (stash_conflict || self.read().model.conflicts.is_empty()));
-        ui.banner.abort.setEnabled(idle);
-        ui.pull.setEnabled(idle && !detached);
-        ui.push.setEnabled(idle && !detached);
-        ui.branch.setEnabled(idle);
-        ui.progress_row.setHidden(idle);
+            .setEnabled(idle && (stash_conflict || state.model.conflicts.is_empty()));
+        self.banner.abort.setEnabled(idle);
+        self.pull.setEnabled(idle && !detached);
+        self.push.setEnabled(idle && !detached);
+        self.branch.setEnabled(idle);
+        self.progress_row.setHidden(idle);
         let Some((task, cancellable)) = busy else {
             // SAFETY: A nil sender is what AppKit's own callers pass.
-            unsafe { ui.progress.stopAnimation(None) };
+            unsafe { self.progress.stopAnimation(None) };
             return;
         };
-        ui.cancel.setHidden(!cancellable);
-        ui.progress.setIndeterminate(true);
+        self.cancel.setHidden(!cancellable);
+        self.progress.setIndeterminate(true);
         // SAFETY: A nil sender is what AppKit's own callers pass.
-        unsafe { ui.progress.startAnimation(None) };
+        unsafe { self.progress.startAnimation(None) };
         let text = match task {
             Task::Commit => t("Commit läuft …"),
             Task::Fetch => t("Fetch läuft …"),
@@ -194,37 +212,30 @@ impl GitPanel {
             Task::Stash => t("Stash läuft …"),
             Task::Worktree => t("Worktree wird angelegt …"),
         };
-        ui.progress_label.setStringValue(&ns(text));
-        term_ui::kit::set_label(&ui.progress_label, Some(text));
+        self.progress_label.setStringValue(&ns(text));
+        term_ui::kit::set_label(&self.progress_label, Some(text));
     }
 
-    pub(crate) fn show_progress(&self, progress: &Progress) {
-        if self.read().busy.is_none() {
-            return;
-        }
-        let Some(ui) = self.ui() else { return };
+    /// Shows how far git got with what runs.
+    fn show_progress(&self, progress: &Progress) {
         match progress.percent {
             Some(percent) => {
-                ui.progress.setIndeterminate(false);
-                ui.progress.setDoubleValue(f64::from(percent));
-                ui.progress_label
+                self.progress.setIndeterminate(false);
+                self.progress.setDoubleValue(f64::from(percent));
+                self.progress_label
                     .setStringValue(&ns(&format!("{} {percent} %", progress.phase)));
             }
             None => {
-                ui.progress.setIndeterminate(true);
-                ui.progress_label.setStringValue(&ns(&progress.phase));
+                self.progress.setIndeterminate(true);
+                self.progress_label.setStringValue(&ns(&progress.phase));
             }
         }
     }
 
     /// Shows the banner while a merge, rebase or stash apply waits, saying how many conflicts are left.
-    pub(crate) fn update_banner(&self) {
-        let Some(ui) = self.ui() else { return };
-        let banner = &ui.banner;
-        let (operation, stash, open) = {
-            let state = self.read();
-            (state.operation, state.stash_apply.clone(), state.model.conflicts.len())
-        };
+    pub(crate) fn show_banner(&self, state: &State) {
+        let banner = &self.banner;
+        let (operation, stash, open) = (state.operation, state.stash_apply.as_ref(), state.model.conflicts.len());
         let left = match open {
             1 => t("1 Konflikt ist noch offen.").to_string(),
             n => tf("{} Konflikte sind noch offen.", &[&n.to_string()]),
@@ -244,9 +255,9 @@ impl GitPanel {
             banner.detail.setStringValue(&ns(&detail));
             banner
                 .detail
-                .setPreferredMaxLayoutWidth(ui.text_width(super::ui::BANNER_INSET));
+                .setPreferredMaxLayoutWidth(self.text_width(super::ui::BANNER_INSET));
             banner.view.setHidden(false);
-            self.update_busy();
+            self.show_busy(state);
             return;
         }
         let Some(operation) = operation else {
@@ -263,23 +274,22 @@ impl GitPanel {
         banner.detail.setStringValue(&ns(&detail));
         banner
             .detail
-            .setPreferredMaxLayoutWidth(ui.text_width(super::ui::BANNER_INSET));
+            .setPreferredMaxLayoutWidth(self.text_width(super::ui::BANNER_INSET));
         banner.view.setHidden(false);
-        self.update_busy();
+        self.show_busy(state);
     }
 
     /// The placeholder shows while the message is empty and says what an empty message does when amending.
-    pub(crate) fn update_placeholder(&self) {
-        let Some(ui) = self.ui() else { return };
-        let amend = ui.amend.state() == NSControlStateValueOn;
+    pub(crate) fn show_placeholder(&self) {
+        let amend = self.amend.state() == NSControlStateValueOn;
         let text = if amend {
             t("Nachricht (leer: bisherige behalten)")
         } else {
             t("Nachricht (⌘↩ zum Committen)")
         };
-        ui.placeholder.setStringValue(&ns(text));
-        ui.placeholder.setHidden(!ui.message.text().is_empty());
-        ui.message.setAccessibilityPlaceholderValue(Some(&ns(text)));
+        self.placeholder.setStringValue(&ns(text));
+        self.placeholder.setHidden(!self.message.text().is_empty());
+        self.message.setAccessibilityPlaceholderValue(Some(&ns(text)));
     }
 }
 

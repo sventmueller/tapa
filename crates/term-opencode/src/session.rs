@@ -16,16 +16,16 @@ use std::io::BufReader;
 use std::net::{Shutdown, TcpStream};
 use std::path::PathBuf;
 use std::process::{ChildStdin, ChildStdout};
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde_json::{Value, json};
+use term_agent_core::{AgentSession, Core, SendFailure, SessionState};
+use term_base::LockIgnoringPoison;
 use term_process::framing::{self, Line};
-use term_process::tail::{self, Tail};
-use term_process::{Kind, ProcessId, Supervisor};
-use term_thread::{Change, ErrorKind, RequestState, Status, Thread, Update, UserMessage};
+use term_process::{ProcessId, Supervisor};
+use term_thread::{ErrorKind, RequestState, Status, Thread, Update, UserMessage};
 
 use crate::capabilities::Capabilities;
 use crate::http::{Endpoint, HttpError, Response, encode};
@@ -36,38 +36,15 @@ use crate::version::Version;
 
 pub use reply::Reply;
 pub(crate) use reply::{raw, unit};
-
-/// What the stderr tail keeps.
-const STDERR_LIMIT: usize = 64 * 1024;
+pub use term_agent_core::Choice;
 
 /// The longest line of the server's standard output read; a longer one is dropped.
 const STDOUT_LINE_LIMIT: usize = 64 * 1024;
 
-/// How long the end of a session waits for the stderr of a server that exited on its own.
-const LAST_WORDS: Duration = Duration::from_millis(500);
-
-/// What a session tells the UI, on one of the session's threads.
-#[derive(Debug, Clone, PartialEq)]
-pub enum Event {
-    /// The thread changed; read it with `Session::with_thread`.
-    Changed(Vec<Change>),
-    /// What the server or the session offers changed: agents, models, the session's agent or model.
-    Capabilities,
-    /// Something keeps the session from working, such as no connected provider or a release too old.
-    Failed(SessionError),
-    /// The MCP server of this name changed its state; `Session::mcp_servers` tells the new one.
-    McpChanged(String),
-    /// The event stream broke off while the server runs; what happened until it is open again is lost, so the
-    /// thread may lag behind the server until `Session::resync`.
-    StreamGap,
-    /// The event stream is open again after a gap; the events in between stay lost.
-    StreamResumed,
-    /// The process ended; its last error output is attached.
-    Ended {
-        /// The end of what the server wrote to stderr.
-        stderr: String,
-    },
-}
+/// What a session tells the UI, on one of the session's threads: never `RemoteControl`, `Login` or `McpLogin`.
+/// `McpChanged` names an MCP server whose state changed, which `Session::mcp_servers` tells; after `StreamGap` the
+/// thread may lag behind the server until `Session::resync`.
+pub type Event = term_agent_core::Event<SessionError>;
 
 /// An answer of the server with an error status.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -162,16 +139,44 @@ impl std::fmt::Display for SessionError {
 
 impl std::error::Error for SessionError {}
 
-/// The user's answer to a permission request.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Choice {
-    /// The option at this place in the request's list.
-    Option(usize),
-    /// No option: a permission is rejected, a form cancelled.
-    Dismiss,
+impl term_base::explain::Explain for SessionError {
+    fn explain(&self) -> String {
+        use splat_i18n::{t, tf};
+        match self {
+            SessionError::SignIn => {
+                t("OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal.")
+                    .to_string()
+            }
+            SessionError::Unsupported { tested, .. } => {
+                tf("Diese Version von OpenCode ist älter als {}.", &[&tested.to_string()])
+            }
+            other => tf("OpenCode: {}", &[&other.to_string()]),
+        }
+    }
 }
 
-type Sink = Box<dyn Fn(Event) + Send + Sync>;
+impl term_agent_core::Failure for SessionError {
+    fn kind(&self) -> term_agent_core::FailureKind {
+        use term_agent_core::FailureKind;
+        match self {
+            SessionError::NotFound(_) => FailureKind::NotFound,
+            SessionError::Start(why) => FailureKind::Start(why.clone()),
+            SessionError::Unsupported { .. } => FailureKind::Unsupported,
+            SessionError::SignIn => FailureKind::SignIn(None),
+            _ => FailureKind::Other,
+        }
+    }
+}
+
+impl From<term_agent_core::StartError> for SessionError {
+    fn from(error: term_agent_core::StartError) -> SessionError {
+        match error {
+            term_agent_core::StartError::NotFound(path) => SessionError::NotFound(path),
+            term_agent_core::StartError::Start(why) => SessionError::Start(why),
+        }
+    }
+}
+
 type After = Box<dyn FnOnce(&Result<Value, SessionError>, &Arc<Shared>) + Send>;
 /// What a request's thread hands its answer to: the `After` and the reply's sender, taken once.
 type Handoff = Arc<Mutex<Option<(Option<After>, Sender<Result<Value, SessionError>>)>>>;
@@ -190,20 +195,22 @@ struct State {
     interrupt: bool,
 }
 
+impl SessionState for State {
+    fn thread(&self) -> &Arc<Thread> {
+        &self.thread
+    }
+    fn thread_mut(&mut self) -> &mut Arc<Thread> {
+        &mut self.thread
+    }
+}
+
 struct Shared {
-    supervisor: Supervisor,
-    process: ProcessId,
+    core: Core<State, SessionError>,
     launch: Launch,
     password: Secret,
     endpoint: Mutex<Option<Endpoint>>,
     stdin: Mutex<Option<ChildStdin>>,
     stream: Mutex<Option<TcpStream>>,
-    state: Mutex<State>,
-    sink: Sink,
-    stderr: Arc<Mutex<Tail>>,
-    stderr_reader: Mutex<Option<tail::Collecting>>,
-    ended: AtomicBool,
-    stopping: AtomicBool,
 }
 
 /// A running OpenCode session; clones share it. It runs until `stop`, the supervisor ends it or the server exits.
@@ -212,12 +219,8 @@ pub struct Session {
     shared: Arc<Shared>,
 }
 
-fn now() -> SystemTime {
-    SystemTime::now()
-}
-
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
-    mutex.lock().unwrap_or_else(|e| e.into_inner())
+    mutex.lock_ignoring_poison()
 }
 
 /// The address a line of the server's standard output names, `{"url":"http://127.0.0.1:<port>"}`.
@@ -227,32 +230,6 @@ fn address_line(line: &[u8]) -> Option<String> {
 }
 
 impl Shared {
-    fn state(&self) -> MutexGuard<'_, State> {
-        lock(&self.state)
-    }
-
-    fn emit(&self, event: Event) {
-        (self.sink)(event);
-    }
-
-    fn fail(&self, error: SessionError) {
-        self.emit(Event::Failed(error));
-    }
-
-    fn apply(&self, updates: Vec<Update>) {
-        if updates.is_empty() {
-            return;
-        }
-        let changes = Arc::make_mut(&mut self.state().thread).apply_all(updates);
-        if !changes.is_empty() {
-            self.emit(Event::Changed(changes));
-        }
-    }
-
-    fn is_ended(&self) -> bool {
-        self.ended.load(Ordering::SeqCst)
-    }
-
     fn endpoint(&self) -> Result<Endpoint, SessionError> {
         lock(&self.endpoint).clone().ok_or(SessionError::Closed)
     }
@@ -264,16 +241,16 @@ impl Shared {
 
     /// The path of the session's own operation `rest`, such as `/prompt`.
     fn session_path(&self, rest: &str) -> Result<String, SessionError> {
-        if self.is_ended() {
+        if self.core.is_ended() {
             return Err(SessionError::Closed);
         }
-        let id = self.state().session_id.clone().ok_or(SessionError::Closed)?;
+        let id = self.core.state().session_id.clone().ok_or(SessionError::Closed)?;
         Ok(format!("/api/session/{}{rest}", encode(&id)))
     }
 
     /// Sends a request on the calling thread and waits for its answer.
     fn request_now(&self, method: &str, target: &str, body: Option<&Value>) -> Result<Value, SessionError> {
-        if self.is_ended() {
+        if self.core.is_ended() {
             return Err(SessionError::Closed);
         }
         let response = self
@@ -329,7 +306,7 @@ impl Shared {
 
     /// Answers every open request as refused and withdraws its entry.
     fn withdraw_asks(self: &Arc<Self>) {
-        let asks: Vec<(String, Offer)> = self.state().asks.drain().collect();
+        let asks: Vec<(String, Offer)> = self.core.state().asks.drain().collect();
         let mut updates = Vec::new();
         for (id, offer) in asks {
             let answer = match offer.kind {
@@ -348,7 +325,7 @@ impl Shared {
                 state: RequestState::Withdrawn,
             });
         }
-        self.apply(updates);
+        self.core.apply(updates);
     }
 
     /// Closes the server's input, which ends it, and the event stream.
@@ -356,13 +333,6 @@ impl Shared {
         drop(lock(&self.stdin).take());
         if let Some(stream) = lock(&self.stream).take() {
             drop(stream.shutdown(Shutdown::Both));
-        }
-    }
-
-    /// Gives the stderr reader a moment to take in what the server wrote just before it exited.
-    fn await_stderr(&self) {
-        if let Some(reader) = lock(&self.stderr_reader).take() {
-            reader.wait(LAST_WORDS);
         }
     }
 
@@ -391,51 +361,34 @@ impl Shared {
 
     /// The server is gone or was stopped.
     fn finish(&self) {
-        if self.ended.swap(true, Ordering::SeqCst) {
+        if !self.core.begin_end() {
             return;
         }
         self.close();
-        let withdrawn: Vec<Update> = self
-            .state()
-            .asks
-            .drain()
+        let withdrawn: Vec<Update> = (self.core.state().asks.drain())
             .map(|(_, offer)| Update::Resolve {
                 key: offer.key,
                 state: RequestState::Withdrawn,
             })
             .collect();
-        self.apply(withdrawn);
-        let stopping = self.stopping.load(Ordering::SeqCst);
-        if !stopping {
-            self.await_stderr();
-        }
-        let stderr = lock(&self.stderr).text();
-        if self.state().thread.status() != Status::Idle {
-            let updates = {
-                let mut state = self.state();
-                let mut updates = Vec::new();
-                if !stopping {
-                    let last: Vec<&str> = stderr.trim().lines().rev().take(20).collect();
-                    let message = last.into_iter().rev().collect::<Vec<_>>().join("\n");
-                    updates.extend(state.mapper.error(ErrorKind::Process, message, now()));
-                }
-                updates.extend(state.mapper.abandon(now()));
-                updates
-            };
-            self.apply(updates);
-        }
-        self.supervisor.stop(self.process, Duration::from_millis(500));
-        self.emit(Event::Ended { stderr });
+        self.core.apply(withdrawn);
+        self.core.tell_end(|state, ending| {
+            if state.thread.status() == Status::Idle {
+                return Vec::new();
+            }
+            let now = SystemTime::now();
+            let mut updates = Vec::new();
+            if !ending.asked {
+                updates.extend(state.mapper.error(ErrorKind::Process, ending.last_words(), now));
+            }
+            updates.extend(state.mapper.abandon(now));
+            updates
+        });
     }
 
-    /// Ends the session after a panic on one of its reading threads as `finish` does; when the panic came from
-    /// `finish` itself, before it told the end, the server is stopped and the end told here.
+    /// Ends the session after a panic on one of its reading threads, as `finish` does.
     fn end_after_panic(&self) {
-        if self.is_ended() || term_base::lane::contained(|| self.finish()).is_none() {
-            self.supervisor.stop(self.process, Duration::from_millis(500));
-            let stderr = lock(&self.stderr).text();
-            self.emit(Event::Ended { stderr });
-        }
+        self.core.end_after_panic(|| self.finish());
     }
 }
 
@@ -446,7 +399,7 @@ impl Session {
     /// ```no_run
     /// use std::sync::mpsc::channel;
     ///
-    /// use term_opencode::{Event, Launch, Session};
+    /// use term_opencode::{AgentSession, Event, Launch, Session};
     /// use term_process::Supervisor;
     /// use term_thread::{Thread, ThreadId};
     ///
@@ -468,52 +421,43 @@ impl Session {
         thread: Thread,
         sink: impl Fn(Event) + Send + Sync + 'static,
     ) -> Result<Session, SessionError> {
-        if !launch.program.is_file() {
-            return Err(SessionError::NotFound(launch.program.clone()));
-        }
         let password = Secret::generate().map_err(|e| SessionError::Start(e.to_string()))?;
-        let spawned = supervisor
-            .spawn(launch.command(&password), Kind::Agent, launch.name.clone())
-            .map_err(|e| SessionError::Start(e.to_string()))?;
-        let (Some(stdin), Some(stdout), Some(stderr)) = (spawned.stdin, spawned.stdout, spawned.stderr) else {
-            supervisor.stop(spawned.id, Duration::from_millis(500));
-            return Err(SessionError::Start("the pipes are missing".into()));
+        let started = term_agent_core::spawn(
+            supervisor,
+            &launch.program,
+            launch.command(&password),
+            launch.name.clone(),
+        )?;
+        let now = SystemTime::now();
+        let origin = u64::try_from(now.duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos()).unwrap_or_default();
+        let state = State {
+            mapper: Mapper::new(origin),
+            thread: Arc::new(thread),
+            caps: Capabilities::default(),
+            session_id: None,
+            asks: HashMap::new(),
+            starting: false,
+            interrupt: false,
         };
-        let origin = u64::try_from(now().duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos()).unwrap_or_default();
-        let stderr_tail = Arc::new(Mutex::new(Tail::new(STDERR_LIMIT)));
         let shared = Arc::new(Shared {
-            supervisor: supervisor.clone(),
-            process: spawned.id,
+            core: Core::new("opencode", supervisor, started.id, started.stderr, state, sink),
             launch,
             password,
             endpoint: Mutex::new(None),
-            stdin: Mutex::new(Some(stdin)),
+            stdin: Mutex::new(Some(started.stdin)),
             stream: Mutex::new(None),
-            state: Mutex::new(State {
-                mapper: Mapper::new(origin),
-                thread: Arc::new(thread),
-                caps: Capabilities::default(),
-                session_id: None,
-                asks: HashMap::new(),
-                starting: false,
-                interrupt: false,
-            }),
-            sink: Box::new(sink),
-            stderr: stderr_tail.clone(),
-            stderr_reader: Mutex::new(tail::collect(stderr, stderr_tail).ok()),
-            ended: AtomicBool::new(false),
-            stopping: AtomicBool::new(false),
         });
         let weak = Arc::downgrade(&shared);
-        supervisor.on_stop(spawned.id, move || {
+        supervisor.on_stop(started.id, move || {
             if let Some(shared) = weak.upgrade() {
-                shared.stopping.store(true, Ordering::SeqCst);
+                shared.core.set_stopping();
                 shared.close();
             }
         });
+        let stdout = started.stdout;
         let (url_tx, url_rx) = channel();
         let reader = shared.clone();
-        let started = std::thread::Builder::new()
+        let spawned = std::thread::Builder::new()
             .name("opencode-stdout".into())
             .spawn(move || {
                 let read = || reader.clone().read_stdout(stdout, url_tx);
@@ -527,8 +471,8 @@ impl Session {
                     .name("opencode-open".into())
                     .spawn(move || open::open(&opener, &url_rx))
             });
-        if let Err(e) = started {
-            supervisor.stop(spawned.id, Duration::from_millis(500));
+        if let Err(e) = spawned {
+            supervisor.stop(started.id, term_agent_core::END_GRACE);
             return Err(SessionError::Start(e.to_string()));
         }
         Ok(Session { shared })
@@ -536,42 +480,27 @@ impl Session {
 
     /// The thread as it is now.
     pub fn snapshot(&self) -> Thread {
-        Thread::clone(&self.shared.state().thread)
-    }
-
-    /// The thread as it is now, shared with the session, which copies it before its next change.
-    pub fn shared_snapshot(&self) -> Arc<Thread> {
-        Arc::clone(&self.shared.state().thread)
+        Thread::clone(&self.shared.core.state().thread)
     }
 
     /// Reads the thread without copying it.
     pub fn with_thread<R>(&self, read: impl FnOnce(&Thread) -> R) -> R {
-        read(&self.shared.state().thread)
+        self.shared.core.with_thread(read)
     }
 
     /// What the server and the session offer.
     pub fn capabilities(&self) -> Capabilities {
-        self.shared.state().caps.clone()
+        self.shared.core.state().caps.clone()
     }
 
     /// OpenCode's id of the session, once it is open; resuming names it.
     pub fn session_id(&self) -> Option<String> {
-        self.shared.state().session_id.clone()
+        self.shared.core.state().session_id.clone()
     }
 
     /// The supervisor's number for the process.
     pub fn process(&self) -> ProcessId {
-        self.shared.process
-    }
-
-    /// Whether the session is open and takes messages.
-    pub fn is_ready(&self) -> bool {
-        !self.is_ended() && self.shared.state().session_id.is_some()
-    }
-
-    /// Whether the process has ended.
-    pub fn is_ended(&self) -> bool {
-        self.shared.is_ended()
+        self.shared.core.process()
     }
 
     /// Sends `message`: it starts a turn, or while one runs, is added to it (`delivery: steer`).
@@ -581,7 +510,7 @@ impl Session {
         }
         let path = self.shared.session_path("/prompt")?;
         let (running, starting, images) = {
-            let state = self.shared.state();
+            let state = self.shared.core.state();
             (state.mapper.is_running(), state.starting, state.caps.images())
         };
         if starting && !running {
@@ -590,10 +519,10 @@ impl Session {
         // Attached files are read here, so the state stays unlocked for the event stream meanwhile.
         let body = crate::prompt::body(&message, images, &self.shared.launch.cwd, running);
         let updates = {
-            let mut state = self.shared.state();
+            let mut state = self.shared.core.state();
             let mut updates = Vec::new();
             if running {
-                updates.extend(state.mapper.steered(&message, now()));
+                updates.extend(state.mapper.steered(&message, SystemTime::now()));
             } else {
                 if state.thread.title().is_empty() {
                     let title = term_thread::title_from(&message.text);
@@ -601,16 +530,16 @@ impl Session {
                         updates.push(Update::Title(title));
                     }
                 }
-                updates.extend(state.mapper.begin_turn(&message, now()));
+                updates.extend(state.mapper.begin_turn(&message, SystemTime::now()));
                 state.starting = true;
             }
             updates
         };
         let user = crate::mapping::user_key(&updates);
-        self.shared.apply(updates);
+        self.shared.core.apply(updates);
         let after: After = Box::new(move |result, shared| {
             let updates = {
-                let mut state = shared.state();
+                let mut state = shared.core.state();
                 if !running {
                     state.starting = false;
                 }
@@ -623,18 +552,18 @@ impl Session {
                             .collect()
                     }
                     Err(error) => {
-                        let mut updates = state.mapper.error(ErrorKind::Api, error.to_string(), now());
+                        let mut updates = state.mapper.error(ErrorKind::Api, error.to_string(), SystemTime::now());
                         if !running && !state.mapper.is_running() {
                             state.interrupt = false;
-                            updates.extend(state.mapper.abandon(now()));
+                            updates.extend(state.mapper.abandon(SystemTime::now()));
                         }
                         updates
                     }
                 }
             };
-            shared.apply(updates);
+            shared.core.apply(updates);
             let interrupt = {
-                let mut state = shared.state();
+                let mut state = shared.core.state();
                 state.mapper.is_running() && std::mem::take(&mut state.interrupt)
             };
             if interrupt {
@@ -644,15 +573,36 @@ impl Session {
         drop(self.shared.call("POST", path, Some(body), Some(after), unit));
         Ok(())
     }
+}
+
+impl AgentSession for Session {
+    fn thread(&self) -> Arc<Thread> {
+        self.shared.core.snapshot()
+    }
+
+    fn is_ready(&self) -> bool {
+        !self.is_ended() && self.shared.core.state().session_id.is_some()
+    }
+
+    fn is_ended(&self) -> bool {
+        self.shared.core.is_ended()
+    }
+
+    fn submit(&self, message: UserMessage) -> Result<Option<String>, SendFailure> {
+        self.send(message).map(|()| None).map_err(|e| match e {
+            SessionError::Busy => SendFailure::Busy,
+            other => SendFailure::Failed(other.to_string()),
+        })
+    }
 
     /// Asks OpenCode to stop the turn; open requests are refused and withdrawn.
-    pub fn cancel(&self) {
+    fn cancel(&self) {
         if self.is_ended() {
             return;
         }
         self.shared.withdraw_asks();
         let running = {
-            let mut state = self.shared.state();
+            let mut state = self.shared.core.state();
             let running = state.mapper.is_running();
             if !running && state.starting {
                 state.interrupt = true;
@@ -666,9 +616,64 @@ impl Session {
 
     /// Ends the session: the server's input closes, which ends it, then the supervisor stops the process after
     /// `grace`.
-    pub fn stop(&self, grace: Duration) {
-        self.shared.stopping.store(true, Ordering::SeqCst);
+    fn stop(&self, grace: Duration) {
+        self.shared.core.set_stopping();
         self.shared.close();
-        self.shared.supervisor.stop(self.shared.process, grace);
+        self.shared.core.stop(grace);
+    }
+
+    fn answer_option(&self, request: &str, choice: Choice) -> Result<(), String> {
+        self.answer(request, choice).map_err(|e| e.to_string())
+    }
+
+    fn answer_questions(&self, request: &str, answers: Vec<term_thread::Answer>) -> Result<(), String> {
+        Session::answer_questions(self, request, answers).map_err(|e| e.to_string())
+    }
+
+    fn settings(&self) -> Option<term_thread::Capabilities> {
+        Some(self.capabilities().settings())
+    }
+
+    fn set_mode(&self, mode: &str) -> Result<(), String> {
+        Session::set_mode(self, mode).map_err(|e| term_base::explain::Explain::explain(&e))
+    }
+
+    fn set_option(&self, option: &str, value: &str) -> Result<(), String> {
+        Session::set_option(self, option, value).map_err(|e| term_base::explain::Explain::explain(&e))
+    }
+
+    fn resync(&self, done: Box<dyn FnOnce(Result<(), String>) + Send>) -> bool {
+        Session::resync(self).then(move |result| done(result.map_err(|e| e.to_string())));
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::mpsc::channel;
+
+    use term_thread::ThreadId;
+
+    use super::*;
+
+    #[test]
+    fn a_panic_on_a_reading_thread_ends_the_session_and_stops_the_server() {
+        let dir = term_base::testing::scratch("opencode-reader-panic");
+        let script = dir.join("opencode");
+        std::fs::write(&script, "#!/bin/sh\nexec sleep 30\n").unwrap();
+        std::fs::set_permissions(&script, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+        let mut launch = Launch::new(script, vec![("PATH".into(), "/usr/bin:/bin".into())], dir.to_path_buf());
+        launch.version = Some(crate::TESTED);
+        let supervisor = Supervisor::new();
+        let (tx, rx) = channel();
+        let thread = Thread::new(ThreadId::from("t"), crate::AGENT, dir.to_path_buf());
+        let session = Session::start(&supervisor, launch, thread, move |event| drop(tx.send(event))).unwrap();
+        let shared = session.shared.clone();
+        term_base::panic::contain("opencode test", || panic!("in the mapper"), || shared.end_after_panic());
+        let ended = std::iter::from_fn(|| rx.recv_timeout(Duration::from_secs(10)).ok())
+            .any(|event| matches!(event, Event::Ended { .. }));
+        assert!(ended, "the tab hears the end");
+        assert!(session.is_ended());
+        assert!(supervisor.wait(session.process(), Duration::from_secs(10)).is_some());
     }
 }

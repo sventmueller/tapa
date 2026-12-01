@@ -206,11 +206,11 @@ impl Timeline {
         }
         let mut link = self.glide.link.borrow_mut();
         let link = link.get_or_insert_with(|| {
-            // SAFETY: `ideAgentGlide:` takes the link as its one argument; the glide invalidates the link, which
+            // SAFETY: `termAgentGlide:` takes the link as its one argument; the glide invalidates the link, which
             // retains the target, when the timeline goes.
             let link = unsafe {
                 self.scroll
-                    .displayLinkWithTarget_selector(&self.target, sel!(ideAgentGlide:))
+                    .displayLinkWithTarget_selector(&self.target, sel!(termAgentGlide:))
             };
             let modes = constant!(objc2_foundation::NSRunLoopCommonModes);
             // SAFETY: The main run loop in its common modes, so the glide goes on while the user drags a scroller.

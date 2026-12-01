@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 use term_base::testing::scratch;
-use term_claude::{ControlError, Event, Launch, Session, SessionError};
+use term_claude::{AgentSession, ControlError, Event, Launch, Session, SessionError};
 use term_process::Supervisor;
 use term_thread::{EntryKind, Lane, Thread, ThreadId, UserMessage};
 

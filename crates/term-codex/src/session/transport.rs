@@ -2,10 +2,11 @@
 
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
-use std::sync::mpsc::{Sender, TrySendError, channel};
+use std::sync::mpsc::{Sender, channel};
 use std::time::{Duration, Instant};
 
 use serde_json::Value;
+use term_agent_core::WriteError;
 
 use super::{Reply, SessionError, Shared, reply};
 use crate::wire::{Id, Message};
@@ -42,11 +43,9 @@ impl Shared {
     }
 
     pub(super) fn send_bytes(&self, bytes: Vec<u8>) -> Result<(), SessionError> {
-        let writer = self.writer.lock().unwrap_or_else(|e| e.into_inner());
-        let writer = writer.as_ref().ok_or(SessionError::Closed)?;
-        writer.try_send(bytes).map_err(|error| match error {
-            TrySendError::Full(_) => SessionError::Congested,
-            TrySendError::Disconnected(_) => SessionError::Closed,
+        self.writer.send(bytes).map_err(|error| match error {
+            WriteError::Congested => SessionError::Congested,
+            WriteError::Closed => SessionError::Closed,
         })
     }
 
@@ -81,7 +80,7 @@ impl Shared {
         let call = Pending { reply: tx, after };
         // Hold the register until insertion so even an immediate server response finds its request.
         let mut pending = self.pending();
-        let queued = if self.ended.load(Ordering::SeqCst) || self.stopping.load(Ordering::SeqCst) {
+        let queued = if self.core.is_ended() || self.core.is_stopping() {
             Err(SessionError::Closed)
         } else if pending.len() >= REQUEST_LIMIT {
             Err(SessionError::Congested)

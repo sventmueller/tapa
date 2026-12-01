@@ -206,7 +206,7 @@ fn pending_permission(ctx: &Ctx<'_>, id: EntryId, request: &PermissionRequest) -
     {
         note(tf("Pfad: {}", &[&path]));
     }
-    if ctx.thread.agent() == term_claude::AGENT {
+    if ctx.thread.agent() == term_agents::agents::CLAUDE {
         if let Some(ToolView::Edit { edits, .. }) = view
             && let [edit] = edits.as_slice()
         {
@@ -307,7 +307,7 @@ fn permission_buttons(ctx: &Ctx<'_>, id: EntryId, request: &PermissionRequest) -
         mtm,
         t("Einmal erlauben"),
         ctx.target,
-        sel!(ideAgentPermission:),
+        sel!(termAgentPermission:),
         pack(id, ALLOW_ONCE),
     );
     if !request.default_to_no {
@@ -330,7 +330,7 @@ fn permission_buttons(ctx: &Ctx<'_>, id: EntryId, request: &PermissionRequest) -
             mtm,
             &title,
             ctx.target,
-            sel!(ideAgentPermission:),
+            sel!(termAgentPermission:),
             pack(id, ALLOW_ALWAYS),
         );
         if let [PermissionOption::AllowAlways { rule, scope, .. }] = rules.as_slice() {
@@ -343,7 +343,7 @@ fn permission_buttons(ctx: &Ctx<'_>, id: EntryId, request: &PermissionRequest) -
         mtm,
         t("Ablehnen"),
         ctx.target,
-        sel!(ideAgentPermission:),
+        sel!(termAgentPermission:),
         pack(id, DENY),
     )));
     buttons.push(ui::spacer(mtm));
@@ -480,7 +480,7 @@ fn question_item(ctx: &Ctx<'_>, id: EntryId, index: u8, item: &QuestionItem, wai
             checks.push(check.clone());
             check
         } else {
-            let button = ui::button(mtm, &option.label, ctx.target, sel!(ideAgentAnswer:), tag);
+            let button = ui::button(mtm, &option.label, ctx.target, sel!(termAgentAnswer:), tag);
             if chosen.as_deref() == Some(option.label.as_str()) {
                 button.setButtonType(NSButtonType::PushOnPushOff);
                 button.setState(objc2_app_kit::NSControlStateValueOn);
@@ -524,7 +524,7 @@ fn question_item(ctx: &Ctx<'_>, id: EntryId, index: u8, item: &QuestionItem, wai
         mtm,
         t("Senden"),
         ctx.target,
-        sel!(ideAgentAnswerOther:),
+        sel!(termAgentAnswerOther:),
         pack(id, index),
     );
     send.setEnabled(waiting);
@@ -650,7 +650,7 @@ fn plan_answers(ctx: &Ctx<'_>, id: EntryId, waiting: bool) -> Retained<NSStackVi
         mtm,
         t("Plan annehmen"),
         ctx.target,
-        sel!(ideAgentPlan:),
+        sel!(termAgentPlan:),
         pack(id, PLAN_APPROVE),
     );
     approve.setBezelColor(Some(&NSColor::controlAccentColor()));
@@ -658,14 +658,14 @@ fn plan_answers(ctx: &Ctx<'_>, id: EntryId, waiting: bool) -> Retained<NSStackVi
         mtm,
         t("Überarbeiten lassen"),
         ctx.target,
-        sel!(ideAgentPlan:),
+        sel!(termAgentPlan:),
         pack(id, PLAN_REVISE),
     );
     let reject = ui::button(
         mtm,
         t("Plan ablehnen"),
         ctx.target,
-        sel!(ideAgentPlan:),
+        sel!(termAgentPlan:),
         pack(id, PLAN_REJECT),
     );
     reject.setToolTip(Some(&ns(t("Der Plan wird nicht umgesetzt, der Agent hält an"))));

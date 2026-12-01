@@ -71,14 +71,14 @@ impl term_ui_agent::Host for AgentHost {
     fn turn_ended(&self, workspace: WorkspaceId, _cwd: &Path) {
         if let Some((window, workspace)) = find(workspace) {
             workspace.refresh_branch();
-            window.refresh_hosted();
+            window.refresh_soon();
         }
     }
 
     fn trust(&self, workspace: WorkspaceId) {
         if let Some((window, workspace)) = find(workspace) {
             workspace.set_trusted(true);
-            window.refresh_hosted();
+            window.refresh_soon();
         }
     }
 

@@ -165,6 +165,7 @@
 "Befehlspalette …" = "कमांड पैलेट…";
 "Befehlszeile" = "कमांड लाइन";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "डेवलपमेंट सर्वर के प्रमाणपत्र पर आप ऐप बंद होने तक भरोसा कर सकते हैं।";
+"Bei {} angemeldet." = "{} में साइन इन हो गया।";
 "Beide" = "दोनों";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "दोनों में से कोई भी खाली नहीं हो सकता, हाइफ़न से शुरू नहीं हो सकता और उसमें स्पेस या @ नहीं हो सकता।";
 "Benutzer (leer: wie ssh)" = "उपयोगकर्ता (खाली: ssh के अनुसार)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "डेव सर्वर";
 "Diagramm" = "डायग्राम";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "पता “{}” रिज़ॉल्व नहीं किया जा सका।";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "{} में साइन इन विफल रहा।";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "{} में साइन इन विफल रहा: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "रिमोट में साइन इन विफल रहा।";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "ऐप अभी व्यस्त है। थोड़ी देर में फिर से कोशिश करें।";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "रिकॉर्डिंग अपनी अधिकतम अवधि तक पहुँच गई।";

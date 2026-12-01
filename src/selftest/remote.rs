@@ -52,5 +52,5 @@ fn print(name: &str) {
             remote.stand_ins()
         );
     }
-    println!("remote {name}: heading {}", window.heading());
+    println!("remote {name}: heading {}", window.probe().heading());
 }

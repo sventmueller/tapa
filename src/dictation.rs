@@ -24,8 +24,7 @@ mod on {
 
         fn shortcut(&self) -> String {
             let Some(app) = try_app() else { return String::new() };
-            let (bindings, _) = app.config().bindings();
-            bindings
+            app.bindings()
                 .iter()
                 .find(|binding| binding.action == Action::ToggleDictation)
                 .map(|binding| term_ui_dictation::written_shortcut(&binding.chord.to_string()))

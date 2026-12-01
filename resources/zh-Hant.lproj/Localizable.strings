@@ -165,6 +165,7 @@
 "Befehlspalette …" = "指令面板…";
 "Befehlszeile" = "指令列";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "若是開發伺服器，你可以信任此憑證，直到結束 App 為止。";
+"Bei {} angemeldet." = "已登入 {}。";
 "Beide" = "兩側";
 "Beide dürfen nicht leer sein, nicht mit einem Bindestrich beginnen und keine Leerzeichen oder @ enthalten." = "兩者都不能為空、以連字號開頭或包含空格或 @。";
 "Benutzer (leer: wie ssh)" = "使用者(留空:與 ssh 相同)";
@@ -323,6 +324,8 @@
 "Dev-Server" = "開發伺服器";
 "Diagramm" = "圖表";
 "Die Adresse „{}“ ließ sich nicht auflösen." = "無法解析網址「{}」。";
+"Die Anmeldung bei {} ist fehlgeschlagen." = "登入 {} 失敗。";
+"Die Anmeldung bei {} ist fehlgeschlagen: {}" = "登入 {} 失敗：{}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "登入遠端失敗。";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "應用程式目前忙碌中。請稍後再試一次。";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "錄音已達最長時間。";

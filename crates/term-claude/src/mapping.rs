@@ -1,4 +1,4 @@
-//! Turns the CLI's frames into thread updates, as `docs/claude-mapping.md` lays down.
+//! Turns the CLI's frames into thread updates, as Dango's `docs/claude-mapping.md` lays down.
 
 mod assistant;
 mod context;

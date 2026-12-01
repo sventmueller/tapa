@@ -1,6 +1,6 @@
-//! How the server's notifications change the thread (E147, B2); `docs/codex.md` has the table this follows. Items
-//! are keyed by turn and item id, which Codex keeps unique, so a session continuing a thread another one filled never
-//! overwrites its entries; what the thread model has no place for is ignored, never guessed at.
+//! How the server's notifications change the thread (Dango E147, B2); Dango's `docs/codex.md` has the table this
+//! follows. Items are keyed by turn and item id, which Codex keeps unique, so a session continuing a thread another one
+//! filled never overwrites its entries; what the thread model has no place for is ignored, never guessed at.
 
 mod cards;
 mod tasks;

@@ -214,7 +214,7 @@ fn interrupted_and_failed_turns_end_with_one_notice_each() {
     assert!(
         kinds
             .iter()
-            .any(|k| matches!(k, EntryKind::Notice(Notice::Info { text, .. }) if text == "interrupted: shutdown"))
+            .any(|k| matches!(k, EntryKind::Notice(Notice::Stopped { reason }) if reason == "shutdown"))
     );
     assert_eq!(thread.status(), Status::Idle);
     assert_eq!(thread.activity(), None);

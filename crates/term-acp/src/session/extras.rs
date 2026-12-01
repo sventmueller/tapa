@@ -1,6 +1,6 @@
-//! What the overlays ask an ACP session besides the conversation (E146, `docs/acp.md`): the MCP servers handed over
-//! when it opens, signing out, and a question beside the conversation, asked in a fork of the session whose output
-//! the main thread never sees and whose tool calls are refused.
+//! What the overlays ask an ACP session besides the conversation (Dango E146, Dango's `docs/acp.md`): the MCP servers
+//! handed over when it opens, signing out, and a question beside the conversation, asked in a fork of the session whose
+//! output the main thread never sees and whose tool calls are refused.
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -67,7 +67,7 @@ impl Session {
         let (connection, session) = self.ready()?;
         {
             // Taken before the fork is asked for, so a second question waits for this one to end.
-            let mut state = self.shared.state();
+            let mut state = self.shared.core.state();
             if state.side.is_some() {
                 return Err(SessionError::Agent(
                     "a question beside the conversation is still open".to_string(),
@@ -84,7 +84,7 @@ impl Session {
         let fork = acp::ForkSessionRequest::new(session, self.shared.launch.cwd.clone());
         ask(&connection, fork, Some(SETTING), move |result| match result {
             Ok(forked) => {
-                if let Some(side) = shared.state().side.as_mut() {
+                if let Some(side) = shared.core.state().side.as_mut() {
                     side.session = Some(forked.session_id.clone());
                 }
                 let prompt = acp::PromptRequest::new(
@@ -92,13 +92,13 @@ impl Session {
                     vec![acp::ContentBlock::Text(acp::TextContent::new(question))],
                 );
                 let Some(connection) = shared.connection() else {
-                    shared.state().side = None;
+                    shared.core.state().side = None;
                     return done(Err(SessionError::Closed));
                 };
-                let close = shared.state().caps.close;
+                let close = shared.core.state().caps.close;
                 let closing = connection.clone();
                 ask(&connection, prompt, Some(ASIDE), move |result| {
-                    let side = shared.state().side.take_if(|side| side.is(&forked.session_id));
+                    let side = shared.core.state().side.take_if(|side| side.is(&forked.session_id));
                     if close {
                         ask(
                             &closing,
@@ -112,7 +112,7 @@ impl Session {
                 });
             }
             Err(error) => {
-                shared.state().side = None;
+                shared.core.state().side = None;
                 done(Err(SessionError::Agent(error.message)));
             }
         });
