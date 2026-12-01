@@ -1,10 +1,10 @@
-//! The browser tabs in the app (E22): `term-ui-browser` adds them to a workspace through `term_ui::workspace_host`,
+//! The browser tabs in the app (E22): `term-ui-browser` adds them to a workspace through `ide_ui_common::workspace_host`,
 //! and the app is that crate's `Host` for the state of its tabs and the search engine of the settings.
 
 use std::cell::OnceCell;
 use std::rc::Rc;
 
-use term_ui::workspace_host::{TabId, TabKind, WorkspaceId};
+use ide_ui_common::workspace_host::{TabId, TabKind, WorkspaceId};
 
 use crate::state::app;
 use crate::tab::Tab;

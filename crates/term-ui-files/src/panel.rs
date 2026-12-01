@@ -3,6 +3,10 @@
 
 use std::rc::Rc;
 
+use ide_ui_common::panel::{header_button, header_row, source_list_outline};
+use ide_ui_common::registry::Registry;
+use ide_ui_common::workspace_host::Workspace;
+use ide_ui_common::{style, ui_size, util::set_action};
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::{AnyObject, ProtocolObject};
 use objc2::{DefinedClass, MainThreadMarker, sel};
@@ -10,10 +14,6 @@ use objc2_app_kit::{NSMenu, NSOutlineView, NSStackView, NSView};
 use objc2_foundation::NSObjectProtocol;
 use splat_i18n::t;
 use term_project::TreeOptions;
-use term_ui::kit::panel::{header_button, header_row, source_list_outline};
-use term_ui::kit::registry::Registry;
-use term_ui::kit::{set_action, style, ui_size};
-use term_ui::workspace_host::Workspace;
 
 use crate::project::{Listing, Project};
 use crate::view::{FileTreeSource, Pending};
@@ -89,9 +89,9 @@ const TREE_OUTDENT: f64 = 6.0;
 /// The source with its tree view in a scroll view on the page the sidebar shows below the title row.
 fn build(mtm: MainThreadMarker, id: u64, workspace: Workspace, project: Project) -> Retained<FileTreeSource> {
     let source = FileTreeSource::new(mtm, id, workspace.id(), project);
-    let view: Retained<NSOutlineView> = Retained::into_super(term_ui::kit::file_outline::FileOutline::new(
+    let view: Retained<NSOutlineView> = Retained::into_super(ide_ui_common::file_outline::FileOutline::new(
         mtm,
-        term_ui::kit::panel::LIST_FRAME,
+        ide_ui_common::panel::LIST_FRAME,
     ));
     let scroll = source_list_outline(mtm, &view, "name", t("Dateien"));
     view.setUsesAutomaticRowHeights(false);
@@ -123,7 +123,7 @@ fn build(mtm: MainThreadMarker, id: u64, workspace: Workspace, project: Project)
     let page = NSView::new(mtm);
     page.addSubview(&scroll);
     // The source list indents its rows more than the other panels indent theirs.
-    term_ui::kit::pin_inset(
+    ide_ui_common::util::pin_inset(
         &scroll,
         &page,
         objc2_foundation::NSEdgeInsets {

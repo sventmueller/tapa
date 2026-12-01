@@ -5,11 +5,11 @@ use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+use ide_ui_common::workspace_host::{Tabs, Workspace, WorkspaceId as WindowId};
 use objc2::rc::Retained;
 use term_base::lane::{Answer, DISK};
 use term_base::signpost;
 use term_document::Document;
-use term_ui::workspace_host::{Tabs, Workspace, WorkspaceId as WindowId};
 
 use super::EditorTextView;
 use super::opening::opened;

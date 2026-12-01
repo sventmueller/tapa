@@ -8,13 +8,13 @@ use std::cell::RefCell;
 use std::ptr::NonNull;
 
 use block2::RcBlock;
+use ide_ui_common::util::{item, separator, submenu};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, Sel};
 use objc2::{MainThreadMarker, sel};
 use objc2_app_kit::{NSApplication, NSEvent, NSEventMask, NSMenu, NSMenuItem};
 use splat_i18n::t;
 use term_config::{Action, Binding};
-use term_ui::kit::{item, separator, submenu};
 use term_ui_panes::{Direction, Panes, Side};
 
 use crate::app::AppDelegate;
@@ -93,7 +93,7 @@ pub(crate) fn validate(item: &NSMenuItem) -> bool {
     let Some(&action) = usize::try_from(item.tag()).ok().and_then(|tag| Action::ALL.get(tag)) else {
         return false;
     };
-    item.setTitle(&term_ui::kit::ns(&title(action)));
+    item.setTitle(&ide_ui_common::util::ns(&title(action)));
     if action == Action::SecureKeyboardEntry {
         item.setState(if term_ui::secure::manual() {
             objc2_app_kit::NSControlStateValueOn
@@ -193,7 +193,7 @@ fn action_item(mtm: MainThreadMarker, bindings: &[Binding], action: Action) -> R
     entry.setTag(isize::try_from(tag).unwrap_or(0));
     DELEGATE.with(|cell| {
         if let Some(delegate) = cell.borrow().as_ref() {
-            term_ui::kit::set_target(&entry, delegate);
+            ide_ui_common::util::set_target(&entry, delegate);
         }
     });
     entry

@@ -202,6 +202,7 @@
 "Breite: {}" = "Šířka: {}";
 "Browser" = "Prohlížeč";
 "Browser: {}" = "Prohlížeč: {}";
+"CI" = "CI";
 "CI-Log: {}" = "Log CI: {}";
 "Cache gelesen: {}" = "Načteno z mezipaměti: {}";
 "Cache geschrieben: {}" = "Zapsáno do mezipaměti: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Commitnout (⌘↩)";
 "Committen und pushen" = "Commitnout a pushnout";
 "Committen und synchronisieren" = "Commitnout a synchronizovat";
+"Container" = "Kontejnery";
 "Cursor" = "Kurzor";
 "Dafür fehlt die Berechtigung." = "K tomu chybí oprávnění.";
 "Daneben öffnen" = "Otevřít vedle";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Soubory: {}";
 "Dateiliste:" = "Seznam souborů:";
 "Debug-Adapter" = "Ladicí adaptér";
+"Debuggen" = "Ladit";
 "Deine Nachricht: {}" = "Vaše zpráva: {}";
 "Denkaufwand:" = "Úsilí:";
 "Denken" = "Uvažování";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Relace:";
 "Skills" = "Dovednosti";
 "Skills ein- und ausschalten" = "Zapínat a vypínat dovednosti";
+"Software Factory" = "Software Factory";
 "Spalten" = "sloupců";
 "Spalten:" = "Sloupce:";
 "Speicherdateien" = "Soubory paměti";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Subagent „{}“";
 "Subagenten dieser Sitzung" = "Subagenti této relace";
 "Subagenten: {} laufend, {} beendet" = "Subagenti: běží {}, dokončeno {}";
+"Suche" = "Hledání";
 "Suche schließen" = "Zavřít hledání";
 "Suchen" = "Hledat";
 "Suchen oder Adresse eingeben" = "Hledat nebo zadat adresu";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminál: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Terminály a agenti běží na počítači, ke kterému se ssh takto připojí; seznam souborů a Git tam nejsou.";
 "Test" = "Test";
+"Tests" = "Testy";
 "Text mit Steuerzeichen einsetzen?" = "Vložit text s řídicími znaky?";
 "Text mit Zeilenumbruch einsetzen?" = "Vložit text se zalomením řádku?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Vložit text se zalomeními řádků ({})?";

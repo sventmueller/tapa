@@ -1,6 +1,7 @@
 //! The sidebar's place for one panel of a workspace (E22), laid out as Dango's: the way back to the workspaces at the
 //! top, the panel's title with its buttons at the end of that row, and the panel below it down to the sidebar's foot.
 
+use ide_ui_common::{ui_size, util::ns};
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, Sel};
@@ -9,7 +10,6 @@ use objc2_app_kit::{
     NSStackView, NSTextField, NSUserInterfaceLayoutOrientation, NSView,
 };
 use splat_i18n::t;
-use term_ui::kit::{self, ns, ui_size};
 
 /// How far the title and the way back keep from the sidebar's leading edge.
 const HEADER_INSET: f64 = 8.0;
@@ -38,8 +38,8 @@ impl Chrome {
     /// The empty place, whose way back sends `back` to `target`.
     pub(crate) fn new(mtm: MainThreadMarker, target: &AnyObject, back: Sel) -> Chrome {
         let view = NSView::new(mtm);
-        let button = kit::borderless_button(mtm, t("Arbeitsbereiche"), Some(target), back);
-        button.setImage(kit::symbol("chevron.left", "").as_deref());
+        let button = ide_ui_common::util::borderless_button(mtm, t("Arbeitsbereiche"), Some(target), back);
+        button.setImage(ide_ui_common::util::symbol("chevron.left", "").as_deref());
         ui_size::keep(&*button, ui_size::Aspect::Symbol, |button| {
             button.setSymbolConfiguration(Some(&NSImageSymbolConfiguration::configurationWithPointSize_weight(
                 ui_size::scaled(CHEVRON_POINTS),
@@ -52,8 +52,8 @@ impl Chrome {
         button.setContentTintColor(Some(&NSColor::controlAccentColor()));
         ui_size::set_system_font(&button, NSFont::smallSystemFontSize());
         button.setToolTip(Some(&ns(t("Zurück zu den Arbeitsbereichen"))));
-        kit::set_label(&button, Some(t("Zurück zu den Arbeitsbereichen")));
-        let heading = kit::panel::heading(mtm, "");
+        ide_ui_common::util::set_label(&button, Some(t("Zurück zu den Arbeitsbereichen")));
+        let heading = ide_ui_common::panel::heading(mtm, "");
         heading.setLineBreakMode(NSLineBreakMode::ByTruncatingMiddle);
         let accessory = NSStackView::new(mtm);
         accessory.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
@@ -91,8 +91,8 @@ impl Chrome {
         for (constraint, base) in &lengths {
             ui_size::follow_length(constraint, *base);
         }
-        kit::activate(lengths.into_iter().map(|(constraint, _)| constraint));
-        kit::activate([
+        ide_ui_common::util::activate(lengths.into_iter().map(|(constraint, _)| constraint));
+        ide_ui_common::util::activate([
             button
                 .leadingAnchor()
                 .constraintEqualToAnchor_constant(&view.leadingAnchor(), HEADER_INSET - BUTTON_BEARING),
@@ -104,10 +104,11 @@ impl Chrome {
                 .constraintEqualToAnchor_constant(&view.leadingAnchor(), HEADER_INSET),
             accessory
                 .trailingAnchor()
-                .constraintEqualToAnchor_constant(&view.trailingAnchor(), -kit::panel::ACCESSORY_INSET),
-            heading
-                .trailingAnchor()
-                .constraintLessThanOrEqualToAnchor_constant(&accessory.leadingAnchor(), -kit::space::S),
+                .constraintEqualToAnchor_constant(&view.trailingAnchor(), -ide_ui_common::panel::ACCESSORY_INSET),
+            heading.trailingAnchor().constraintLessThanOrEqualToAnchor_constant(
+                &accessory.leadingAnchor(),
+                -ide_ui_common::style::space::S,
+            ),
             page.leadingAnchor().constraintEqualToAnchor(&view.leadingAnchor()),
             page.trailingAnchor().constraintEqualToAnchor(&view.trailingAnchor()),
             page.bottomAnchor().constraintEqualToAnchor(&view.bottomAnchor()),
@@ -144,7 +145,7 @@ impl Chrome {
         if !placed {
             content.removeFromSuperview();
             self.page.addSubview(content);
-            kit::pin_edges(content, &self.page);
+            ide_ui_common::util::pin_edges(content, &self.page);
         }
     }
 

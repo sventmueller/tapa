@@ -6,6 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::SystemTime;
 
+use ide_ui_common::workspace_host::AgentStatus;
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::ProtocolObject;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
@@ -14,7 +15,6 @@ use objc2_foundation::{NSNotificationCenter, NSObjectProtocol, NSRect};
 use splat_i18n::t;
 use term_agents::Handle;
 use term_thread::{Change, Status, Thread, ThreadId};
-use term_ui::workspace_host::AgentStatus;
 
 use super::AgentKey;
 use super::acp::{Agent, AgentLook};
@@ -28,7 +28,7 @@ use super::target::AgentTarget;
 use super::timeline::Timeline;
 use super::{overlay, ui};
 use crate::common::util::{activate, auto_layout, guarded, main_soon};
-use term_ui::workspace_host::{Notices, TabDecor, TabId, TabKind, Tabs, Workspace};
+use ide_ui_common::workspace_host::{Notices, TabDecor, TabId, TabKind, Tabs, Workspace};
 #[cfg(feature = "selftest")]
 mod selftest_probe;
 

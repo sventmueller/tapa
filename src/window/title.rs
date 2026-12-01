@@ -2,6 +2,10 @@
 //! in, so that it lines up with the tab bar and the content: in bold the folder of what the tab in front shows, below
 //! it the branch, for every kind of tab. macOS keeps the window's own title for the Window menu and Mission Control.
 
+use ide_ui_common::{
+    ui_size,
+    util::{label, ns},
+};
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
@@ -9,7 +13,6 @@ use objc2_app_kit::{
     NSUserInterfaceLayoutOrientation, NSView, NSWindow,
 };
 use objc2_foundation::NSString;
-use term_ui::kit::{label, ns, ui_size};
 
 /// How far the title keeps from where the toolbar puts its first item.
 const LEAD: f64 = 4.0;

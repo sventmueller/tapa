@@ -202,6 +202,7 @@
 "Breite: {}" = "ความกว้าง: {}";
 "Browser" = "เบราว์เซอร์";
 "Browser: {}" = "เบราว์เซอร์: {}";
+"CI" = "CI";
 "CI-Log: {}" = "ล็อก CI: {}";
 "Cache gelesen: {}" = "อ่านจากแคช: {}";
 "Cache geschrieben: {}" = "เขียนลงแคช: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "ทำ Commit (⌘↩)";
 "Committen und pushen" = "ทำ Commit และ Push";
 "Committen und synchronisieren" = "ทำ Commit และซิงค์";
+"Container" = "คอนเทนเนอร์";
 "Cursor" = "เคอร์เซอร์";
 "Dafür fehlt die Berechtigung." = "ไม่มีสิทธิ์สำหรับการดำเนินการนี้";
 "Daneben öffnen" = "เปิดไว้ด้านข้าง";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "ไฟล์: {}";
 "Dateiliste:" = "รายการไฟล์:";
 "Debug-Adapter" = "อะแดปเตอร์ดีบัก";
+"Debuggen" = "ดีบัก";
 "Deine Nachricht: {}" = "ข้อความของคุณ: {}";
 "Denkaufwand:" = "ระดับความพยายาม:";
 "Denken" = "การคิด";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "เซสชั่น:";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "เปิดและปิด Skills";
+"Software Factory" = "Software Factory";
 "Spalten" = "คอลัมน์";
 "Spalten:" = "คอลัมน์:";
 "Speicherdateien" = "ไฟล์หน่วยความจำ";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "เอเจนต์ย่อย “{}”";
 "Subagenten dieser Sitzung" = "เอเจนต์ย่อยของเซสชันนี้";
 "Subagenten: {} laufend, {} beendet" = "เอเจนต์ย่อย: กำลังทำงาน {}, เสร็จแล้ว {}";
+"Suche" = "ค้นหา";
 "Suche schließen" = "ปิดการค้นหา";
 "Suchen" = "ค้นหา";
 "Suchen oder Adresse eingeben" = "ค้นหาหรือป้อนที่อยู่";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "เทอร์มินัล: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "เทอร์มินัลและเอเจนต์ทำงานบนคอมพิวเตอร์ที่ ssh เข้าถึงด้วยข้อมูลนี้ ที่นั่นไม่มีรายการไฟล์และ Git";
 "Test" = "การทดสอบ";
+"Tests" = "การทดสอบ";
 "Text mit Steuerzeichen einsetzen?" = "วางข้อความที่มีอักขระควบคุมหรือไม่";
 "Text mit Zeilenumbruch einsetzen?" = "วางข้อความที่มีการขึ้นบรรทัดใหม่หรือไม่";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "วางข้อความที่มีการขึ้นบรรทัดใหม่ {} ครั้งหรือไม่";

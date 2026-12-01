@@ -14,7 +14,10 @@ use objc2_app_kit::{
 use objc2_foundation::{NSArray, NSEdgeInsets, NSObjectProtocol, NSPoint, NSRect, NSSize};
 use splat_i18n::t;
 
-use term_ui::kit::{activate, guarded, label, live, ns, pin_sides};
+use ide_ui_common::{
+    util::live,
+    util::{activate, guarded, label, ns, pin_sides},
+};
 
 /// The margin around the text, as splat's preview has it.
 pub(crate) const INSET: NSSize = NSSize::new(24.0, 20.0);
@@ -200,7 +203,7 @@ fn bar(mtm: MainThreadMarker, page: &Page) -> Retained<NSStackView> {
         mtm,
         t("Der Ordner ist nicht vertraut: Bilder aus dem Netz bleiben ungeladen."),
     );
-    text.setFont(Some(&term_ui::kit::style::small_system()));
+    text.setFont(Some(&ide_ui_common::style::small_system()));
     text.setTextColor(Some(&NSColor::secondaryLabelColor()));
     // The bar is there, at no height, while it is hidden too, so a text that cannot shorten would hold the preview wide.
     text.setLineBreakMode(objc2_app_kit::NSLineBreakMode::ByTruncatingTail);
@@ -219,10 +222,10 @@ fn bar(mtm: MainThreadMarker, page: &Page) -> Retained<NSStackView> {
         )
     };
     button.setControlSize(NSControlSize::Small);
-    button.setFont(Some(&term_ui::kit::style::small_system()));
+    button.setFont(Some(&ide_ui_common::style::small_system()));
     let bar = NSStackView::stackViewWithViews(&NSArray::from_slice(&[&*text as &NSView, &*button]), mtm);
     bar.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    bar.setSpacing(term_ui::kit::style::space::L);
+    bar.setSpacing(ide_ui_common::style::space::L);
     bar.setEdgeInsets(NSEdgeInsets {
         top: 4.0,
         left: 12.0,

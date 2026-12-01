@@ -13,8 +13,8 @@ use objc2_foundation::{NSDateFormatter, NSNotification};
 
 use super::model::{Read, RowKey, Section};
 use super::panel::{GitPanel, key_of};
-use term_ui::kit::ns;
-use term_ui::kit::panel::{KeptCells, RowItem, RowItems};
+use ide_ui_common::panel::{KeptCells, RowItem, RowItems};
+use ide_ui_common::util::ns;
 
 #[derive(Default)]
 pub(crate) struct List {
@@ -119,7 +119,7 @@ impl List {
         }
         let selected = panel.selected_keys();
         self.cells.keep_shown();
-        term_ui::kit::panel::reload(outline);
+        ide_ui_common::panel::reload(outline);
         let (sections, collapsed) = {
             let state = panel.read();
             (state.model.sections(), state.collapsed.clone())
@@ -214,11 +214,11 @@ impl List {
         let mtm = panel.mtm();
         for (title, action) in entries {
             let Some(action) = action else {
-                menu.addItem(&term_ui::kit::separator(mtm));
+                menu.addItem(&ide_ui_common::util::separator(mtm));
                 continue;
             };
-            let entry = term_ui::kit::item(mtm, title, Some(action), "");
-            term_ui::kit::set_target(&entry, panel);
+            let entry = ide_ui_common::util::item(mtm, title, Some(action), "");
+            ide_ui_common::util::set_target(&entry, panel);
             menu.addItem(&entry);
         }
     }

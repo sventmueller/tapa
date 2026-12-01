@@ -6,13 +6,13 @@
 use std::cell::OnceCell;
 use std::time::Duration;
 
+use ide_ui_common::util::{item, ns, set_target};
 use objc2::rc::{Allocated, Retained};
 use objc2::runtime::{AnyClass, AnyObject};
 use objc2::{MainThreadMarker, msg_send, sel};
 use objc2_app_kit::NSMenuItem;
 use objc2_foundation::{NSBundle, NSURL};
 use splat_i18n::t;
-use term_ui::kit::{item, ns, set_target};
 
 thread_local! {
     static CONTROLLER: OnceCell<Option<Retained<AnyObject>>> = const { OnceCell::new() };

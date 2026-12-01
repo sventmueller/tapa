@@ -3,12 +3,12 @@
 
 use std::path::{Path, PathBuf};
 
-use objc2::rc::Retained;
-use objc2_app_kit::{NSColor, NSView, NSWindow};
-use term_ui::workspace_host::{
+use ide_ui_common::workspace_host::{
     AgentStatus, AppEnvHost, FilesHost, IdentityHost, NoticesHost, TabDecorHost, TabId, TabKind, TabsHost, TrustHost,
     WorkspaceId,
 };
+use objc2::rc::Retained;
+use objc2_app_kit::{NSColor, NSView, NSWindow};
 
 use super::find;
 use crate::state::try_app;

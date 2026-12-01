@@ -10,7 +10,7 @@
 //! asked for and kept in memory until the app quits. A login from macOS AutoFill goes only into the main frame of the
 //! host it was asked for (see `autofill`).
 //!
-//! The crate knows workspaces only by their ids (`term_ui::workspace_host`); the app adds and closes their tabs and
+//! The crate knows workspaces only by their ids (`ide_ui_common::workspace_host`); the app adds and closes their tabs and
 //! holds the browser's `State` through `Host`.
 
 mod address;

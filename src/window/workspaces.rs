@@ -2,19 +2,19 @@
 //! each tab is; a new one for a folder the user picks, choosing and stepping through them, which swaps the tab group on
 //! screen, renaming and the menus of the sidebar's rows.
 
+use ide_ui_common::workspace_host::{TabId, TabKind, WorkspaceId};
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
-use term_ui::workspace_host::{TabId, TabKind, WorkspaceId};
 
 use block2::RcBlock;
+use ide_ui_common::alert::{Alert, Role};
+use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSModalResponse, NSModalResponseOK, NSOpenPanel, NSWindow};
 use objc2_foundation::NSURL;
 use splat_i18n::t;
 use term_base::guarded;
-use term_ui::kit::alert::{Alert, Role};
-use term_ui::kit::ns;
 use term_ui_sidebar::RowAction;
 
 use super::model::workspaces::{self as rules, Pinned};

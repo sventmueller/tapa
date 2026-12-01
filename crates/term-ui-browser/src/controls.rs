@@ -14,7 +14,7 @@ use objc2_foundation::NSEdgeInsets;
 use splat_i18n::t;
 
 use super::view::BrowserView;
-use term_ui::kit::{ns, symbol, symbol_button};
+use ide_ui_common::util::{ns, symbol, symbol_button};
 
 pub(crate) struct Controls {
     pub(crate) row: Retained<NSStackView>,
@@ -34,11 +34,11 @@ impl Controls {
                 mtm,
                 name,
                 description,
-                term_ui::kit::style::symbol::MEDIUM,
+                ide_ui_common::style::symbol::MEDIUM,
                 Some(target),
                 action,
             );
-            term_ui::kit::set_label(&button, Some(description));
+            ide_ui_common::util::set_label(&button, Some(description));
             button.widthAnchor().constraintEqualToConstant(26.0).setActive(true);
             button
         };
@@ -60,7 +60,7 @@ impl Controls {
         let row = NSStackView::new(mtm);
         row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
         row.setAlignment(NSLayoutAttribute::CenterY);
-        row.setSpacing(term_ui::kit::style::space::XXS);
+        row.setSpacing(ide_ui_common::style::space::XXS);
         // The back button's symbol lines up with the tabs and the headings of the other tabs, its padding taken off.
         row.setEdgeInsets(NSEdgeInsets {
             top: 5.0,
@@ -80,9 +80,9 @@ impl Controls {
         ] {
             row.addArrangedSubview(view);
         }
-        row.setCustomSpacing_afterView(term_ui::kit::style::space::M, &reload);
-        row.setCustomSpacing_afterView(term_ui::kit::style::space::S, &field);
-        row.setCustomSpacing_afterView(term_ui::kit::style::space::S, &spinner);
+        row.setCustomSpacing_afterView(ide_ui_common::style::space::M, &reload);
+        row.setCustomSpacing_afterView(ide_ui_common::style::space::S, &field);
+        row.setCustomSpacing_afterView(ide_ui_common::style::space::S, &spinner);
         Controls {
             row,
             back,
@@ -104,7 +104,7 @@ impl Controls {
         };
         self.reload.setImage(symbol(name, description).as_deref());
         self.reload.setToolTip(Some(&ns(description)));
-        term_ui::kit::set_label(&self.reload, Some(description));
+        ide_ui_common::util::set_label(&self.reload, Some(description));
         // SAFETY: The indicator is in the view hierarchy on the main thread; a nil sender is allowed.
         unsafe {
             if loading {
@@ -123,7 +123,7 @@ fn address_field(mtm: MainThreadMarker, target: &BrowserView) -> Retained<NSText
     field.setUsesSingleLineMode(true);
     field.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
     field.setBaseWritingDirection(NSWritingDirection::LeftToRight);
-    term_ui::kit::set_label(&field, Some(t("Adresse")));
+    ide_ui_common::util::set_label(&field, Some(t("Adresse")));
     // SAFETY: The field keeps its delegate weakly, and the view, which owns the field, clears it when it goes.
     unsafe { field.setDelegate(Some(ProtocolObject::from_ref(target))) };
     field.setContentHuggingPriority_forOrientation(1.0, NSLayoutConstraintOrientation::Horizontal);

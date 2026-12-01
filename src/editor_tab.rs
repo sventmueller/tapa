@@ -1,4 +1,4 @@
-//! The editor tabs in the app (E22): `term-ui-editor` adds them to a workspace through `term_ui::workspace_host`, and
+//! The editor tabs in the app (E22): `term-ui-editor` adds them to a workspace through `ide_ui_common::workspace_host`, and
 //! the app is that crate's `Host` for the settings, the key that seals its copies of unsaved text (E17) and the
 //! unsaved mark of a tab. Pictures, PDF files and what Quick Look shows open in the preview's tabs instead.
 
@@ -6,12 +6,12 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use block2::RcBlock;
+use ide_ui_common::util::ns;
+use ide_ui_common::workspace_host::{TabId, TabKind, Workspace as Handle, WorkspaceId};
 use objc2_app_kit::{NSModalResponse, NSModalResponseOK, NSOpenPanel, NSView};
 use objc2_foundation::NSURL;
 use splat_i18n::t;
 use term_base::guarded;
-use term_ui::kit::ns;
-use term_ui::workspace_host::{TabId, TabKind, Workspace as Handle, WorkspaceId};
 use term_ui_editor::{EditorSerial, Settings};
 
 use crate::state::{app, try_app};

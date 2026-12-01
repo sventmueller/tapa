@@ -12,6 +12,7 @@ workspace = true
 
 [dependencies]
 term-base.workspace = true
+ide-ui-common.workspace = true
 term-ui.workspace = true
 term-ui-icons.workspace = true
 term-session.workspace = true

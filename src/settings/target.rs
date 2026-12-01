@@ -108,7 +108,10 @@ fn tag_of(sender: Option<&AnyObject>) -> isize {
 }
 
 fn identifiers() -> Retained<NSArray<NSString>> {
-    let ids: Vec<Retained<NSString>> = Pane::ALL.iter().map(|pane| term_ui::kit::ns(pane.id())).collect();
+    let ids: Vec<Retained<NSString>> = Pane::ALL
+        .iter()
+        .map(|pane| ide_ui_common::util::ns(pane.id()))
+        .collect();
     NSArray::from_retained_slice(&ids)
 }
 

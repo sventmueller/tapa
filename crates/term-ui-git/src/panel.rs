@@ -24,10 +24,10 @@ use super::refresh::Watch;
 use super::remote::Remote;
 use super::stashes::Stashes;
 use super::ui::Ui;
-use term_ui::kit::panel::{RowItem, RowItems};
-use term_ui::kit::registry::WorkspacePart;
-use term_ui::kit::{guarded, ns};
-use term_ui::workspace_host::{AsWorkspace, Trust, Workspace};
+use ide_ui_common::panel::{RowItem, RowItems};
+use ide_ui_common::registry::WorkspacePart;
+use ide_ui_common::util::{guarded, ns};
+use ide_ui_common::workspace_host::{AsWorkspace, Trust, Workspace};
 
 pub(crate) struct PanelIvars {
     id: u64,
@@ -519,7 +519,7 @@ impl GitPanel {
         *self.ivars().ui.borrow_mut() = Some(ui.clone());
         let id = self.id();
         let away = move || with_panel(id, GitPanel::drop_ui);
-        term_ui::kit::panel::watch_view(&ui.page, || {}, Some((unused(), Box::new(away))));
+        ide_ui_common::panel::watch_view(&ui.page, || {}, Some((unused(), Box::new(away))));
         ui.show_placeholder();
         self.show_phase();
         ui

@@ -10,7 +10,7 @@ use term_thread::{Thread, ThreadId};
 use super::acp::Agent;
 use super::source;
 use super::tab::AgentTab;
-use term_ui::workspace_host::Workspace;
+use ide_ui_common::workspace_host::Workspace;
 
 /// A menu of the composer or the head, as a click on its button shows it.
 pub enum TabMenu {
@@ -371,7 +371,7 @@ impl Probe<'_> {
     /// Starts the session with `program` standing in for `claude`, as `start` does once it looked for the CLI; with
     /// `None` as when it found none.
     pub fn launch_with(&self, program: Option<PathBuf>) {
-        let env = term_ui::workspace_host::environment_for(&self.tab.cwd, std::time::Duration::ZERO);
+        let env = term_ui::environment_for(&self.tab.cwd, std::time::Duration::ZERO);
         let thread = self.tab.snapshot();
         self.tab.launcher.launch(self.tab, program, env, thread);
     }

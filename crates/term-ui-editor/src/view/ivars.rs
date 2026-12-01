@@ -11,7 +11,7 @@ use term_document::Document;
 use term_document::recovery::RecoveryId;
 
 use super::EditorTextView;
-use term_ui::workspace_host::{TabId, Workspace, WorkspaceId};
+use ide_ui_common::workspace_host::{TabId, Workspace, WorkspaceId};
 
 pub(crate) struct ViewIvars {
     pub(crate) document: RefCell<Document>,

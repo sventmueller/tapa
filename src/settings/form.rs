@@ -4,6 +4,10 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use ide_ui_common::{
+    style::space,
+    util::{label, ns, set_action},
+};
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::{MainThreadMarker, MainThreadOnly, Message, sel};
@@ -13,7 +17,6 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSArray, NSRect};
 use term_config::{Config, Document};
-use term_ui::kit::{label, ns, set_action, space};
 
 /// A control's value: on or off, or a text, for a pop-up the value of the item chosen.
 #[derive(Debug, Clone, PartialEq)]
@@ -222,7 +225,7 @@ impl Fields {
             button.removeAllItems();
             if let Some(menu) = button.menu() {
                 for (title, _) in &items {
-                    menu.addItem(&term_ui::kit::item(self.mtm, title, None, ""));
+                    menu.addItem(&ide_ui_common::util::item(self.mtm, title, None, ""));
                 }
             }
             *values.borrow_mut() = wanted;
@@ -287,7 +290,7 @@ impl Form {
         if let (Some(title), Some(control)) = (&title, view.downcast_ref::<NSControl>())
             && named
         {
-            term_ui::kit::set_title_element(control, title);
+            ide_ui_common::util::set_title_element(control, title);
         }
         self.rows.push(Line::Row(title, view.retain()));
     }
@@ -384,7 +387,7 @@ pub(crate) fn scrolling(view: &NSView) -> Retained<NSView> {
     scroll.setDocumentView(Some(view));
     view.setTranslatesAutoresizingMaskIntoConstraints(false);
     let clip = scroll.contentView();
-    term_ui::kit::activate([
+    ide_ui_common::util::activate([
         view.topAnchor().constraintEqualToAnchor(&clip.topAnchor()),
         view.leadingAnchor().constraintEqualToAnchor(&clip.leadingAnchor()),
         scroll.heightAnchor().constraintEqualToConstant(MAX_HEIGHT),

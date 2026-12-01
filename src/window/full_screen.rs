@@ -6,12 +6,12 @@
 use std::rc::Rc;
 
 use block2::RcBlock;
+use ide_ui_common::util::Observation;
 use objc2::MainThreadMarker;
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::AnyObject;
 use objc2_app_kit::{NSApplication, NSView, NSWindow, NSWindowStyleMask};
 use objc2_foundation::{NSEdgeInsets, NSNotification, NSRect, NSRunLoop};
-use term_ui::kit::Observation;
 
 /// How far two edges may lie apart and still count as one, for rounding in AppKit's layout.
 const SLACK: f64 = 1.0;
@@ -33,7 +33,7 @@ pub(super) fn follow(window: &NSWindow, sidebar: &NSView, content: &NSView) -> V
         let update = update.clone();
         move |_: &NSNotification| {
             let update = update.clone();
-            let block = RcBlock::new(move || term_ui::kit::guarded((), &update));
+            let block = RcBlock::new(move || ide_ui_common::util::guarded((), &update));
             // After AppKit laid the toolbar's window out anew, which it does once the notification is through.
             // SAFETY: Windows and views post on the main thread, whose run loop then calls the block on the same thread.
             unsafe { NSRunLoop::currentRunLoop().performBlock(&block) };
@@ -53,20 +53,25 @@ pub(super) fn follow(window: &NSWindow, sidebar: &NSView, content: &NSView) -> V
     };
     let mut watches: Vec<Observation> = [entered, exited, key]
         .into_iter()
-        .map(|name| term_ui::kit::observe(mtm, name, Some(window_object), later.clone()))
+        .map(|name| ide_ui_common::util::observe(mtm, name, Some(window_object), later.clone()))
         .collect();
     for view in [sidebar, content] {
         view.setPostsFrameChangedNotifications(true);
         let object: &AnyObject = view;
-        watches.push(term_ui::kit::observe(mtm, resized, Some(object), later.clone()));
+        watches.push(ide_ui_common::util::observe(mtm, resized, Some(object), later.clone()));
     }
     let back = views.clone();
-    watches.push(term_ui::kit::observe(mtm, leaving, Some(window_object), move |_| {
-        if let (Some(window), Some(sidebar)) = (back.0.load(), back.1.load()) {
-            clear_above(&window, &sidebar, false);
-        }
-    }));
-    watches.push(term_ui::kit::observe(mtm, moved, None, move |notification| {
+    watches.push(ide_ui_common::util::observe(
+        mtm,
+        leaving,
+        Some(window_object),
+        move |_| {
+            if let (Some(window), Some(sidebar)) = (back.0.load(), back.1.load()) {
+                clear_above(&window, &sidebar, false);
+            }
+        },
+    ));
+    watches.push(ide_ui_common::util::observe(mtm, moved, None, move |notification| {
         let toolbar = notification.object();
         let toolbar = toolbar.as_deref().and_then(|object| object.downcast_ref::<NSWindow>());
         if let (Some(toolbar), Some(window)) = (toolbar, views.0.load())

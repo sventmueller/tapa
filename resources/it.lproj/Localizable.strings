@@ -202,6 +202,7 @@
 "Breite: {}" = "Larghezza: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
+"CI" = "CI";
 "CI-Log: {}" = "Log CI: {}";
 "Cache gelesen: {}" = "Cache letta: {}";
 "Cache geschrieben: {}" = "Cache scritta: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Esegui commit (⌘↩)";
 "Committen und pushen" = "Esegui commit e push";
 "Committen und synchronisieren" = "Esegui commit e sincronizza";
+"Container" = "Container";
 "Cursor" = "Cursore";
 "Dafür fehlt die Berechtigung." = "Manca l’autorizzazione necessaria.";
 "Daneben öffnen" = "Apri a lato";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "File: {}";
 "Dateiliste:" = "Elenco file:";
 "Debug-Adapter" = "Adattatore di debug";
+"Debuggen" = "Debug";
 "Deine Nachricht: {}" = "Il tuo messaggio: {}";
 "Denkaufwand:" = "Impegno:";
 "Denken" = "Ragionamento";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Sessioni:";
 "Skills" = "Skill";
 "Skills ein- und ausschalten" = "Attiva e disattiva le skill";
+"Software Factory" = "Software Factory";
 "Spalten" = "colonne";
 "Spalten:" = "Colonne:";
 "Speicherdateien" = "File di memoria";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Subagente “{}”";
 "Subagenten dieser Sitzung" = "Subagenti di questa sessione";
 "Subagenten: {} laufend, {} beendet" = "Subagenti: {} in esecuzione, {} terminati";
+"Suche" = "Ricerca";
 "Suche schließen" = "Chiudi ricerca";
 "Suchen" = "Trova";
 "Suchen oder Adresse eingeben" = "Cerca o inserisci un indirizzo";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminale: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Terminali e agenti vengono eseguiti sul computer che ssh raggiunge così; l’elenco dei file e Git non sono disponibili lì.";
 "Test" = "Test";
+"Tests" = "Test";
 "Text mit Steuerzeichen einsetzen?" = "Incollare testo con caratteri di controllo?";
 "Text mit Zeilenumbruch einsetzen?" = "Incollare testo con un ritorno a capo?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Incollare testo con {} ritorni a capo?";

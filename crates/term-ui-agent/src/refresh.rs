@@ -2,8 +2,8 @@
 
 use std::cell::RefCell;
 
+use ide_ui_common::workspace_host::AgentStatus;
 use term_thread::{Change, EntryKind, Field, Lane, Thread};
-use term_ui::workspace_host::AgentStatus;
 
 #[derive(Default)]
 pub(super) struct Refresh {

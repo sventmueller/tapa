@@ -71,7 +71,7 @@ fn show(tab: &AgentTab, open: &Open, settings: &Settings) {
         let opened = path.clone();
         let button = rows::button(mtm, open, t("Datei öffnen"), move |tab| {
             if let Some(controller) = tab.controller() {
-                term_ui::workspace_host::Files::open_file(&controller, &opened);
+                ide_ui_common::workspace_host::Files::open_file(&controller, &opened);
             }
             tab.overlays.close(tab);
         });

@@ -1,11 +1,11 @@
-//! The AppKit shorthands of `term_ui::kit` and the main-thread hops of `term_base`, with a thread for one piece of
+//! The AppKit shorthands of `ide_ui_common` and the main-thread hops of `term_base`, with a thread for one piece of
 //! work and one undo step beside them.
 
 use objc2_app_kit::NSTextView;
 use objc2_foundation::NSUndoManager;
 
+pub(crate) use ide_ui_common::util::{guarded, main_after, main_soon, ns, set_action, symbol};
 pub(crate) use term_render::constant;
-pub(crate) use term_ui::kit::{guarded, main_after, main_soon, ns, set_action, symbol};
 
 /// Runs `f` on a new thread called `name`; the error says why the thread did not start.
 pub(crate) fn spawn(name: &str, f: impl FnOnce() + Send + 'static) -> Result<(), String> {

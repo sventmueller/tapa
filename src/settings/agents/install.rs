@@ -9,6 +9,11 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+use ide_ui_common::alert::Alert;
+use ide_ui_common::{
+    style::space,
+    util::{ns, set_action, set_label},
+};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, NSObject, Sel};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send, sel};
@@ -18,8 +23,6 @@ use splat_i18n::{t, tf};
 use term_acp::register::{self, Preset};
 use term_acp::{Installs, Plan};
 use term_base::guarded;
-use term_ui::kit::alert::Alert;
-use term_ui::kit::{ns, set_action, set_label, space};
 use term_ui_agent::{AcpAgent, Agent};
 
 use super::super::form::secondary;
@@ -333,7 +336,7 @@ impl Target {
             .collect();
         let progress = self.ivars().progress.borrow().clone();
         term_base::thread::detach_or_run("agent programs", move || {
-            let env = term_ui::workspace_host::environment(ENVIRONMENT);
+            let env = ide_ui_common::workspace_host::environment(ENVIRONMENT);
             let installs = term_agents::install::installs();
             let states: Vec<LineState> = agents
                 .iter()
@@ -399,7 +402,7 @@ impl Target {
             let Some((installed, _)) = installs.current(agent.id()) else {
                 continue;
             };
-            let name = term_ui::kit::label(self.mtm(), agent.name());
+            let name = ide_ui_common::util::label(self.mtm(), agent.name());
             let state = secondary(self.mtm(), &tf("Bereit · Version {}", &[&installed.version]));
             let mut views = vec![view(&name), view(&state)];
             if let Some(previous) = installs.previous(agent.id()) {
@@ -504,7 +507,7 @@ pub(crate) fn line_state(agent: &Agent, env: &[(String, String)], installs: &Ins
             .or_else(|| preset_of(agent).and_then(|p| p.command(env, nowhere))),
         _ => preset_of(agent).and_then(|p| p.command(env, nowhere)),
     };
-    let ready = |path: &Path| tf("Bereit · {}", &[&term_ui::kit::panel::display_path(path)]);
+    let ready = |path: &Path| tf("Bereit · {}", &[&ide_ui_common::panel::display_path(path)]);
     if let Some(program) = on_path {
         return LineState {
             text: ready(&program),

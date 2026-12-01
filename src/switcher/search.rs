@@ -7,11 +7,11 @@ use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
+use ide_ui_common::workspace_host::WorkspaceId;
 use objc2_app_kit::NSWindow;
 use splat_i18n::t;
 use term_base::{Cancel, LockIgnoringPoison, main_soon};
 use term_ui::palette::{self, Entry, Group, RankQuery, RankText};
-use term_ui::workspace_host::WorkspaceId;
 
 use super::{Destination, entry, places, windows_front_first};
 

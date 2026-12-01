@@ -1,10 +1,10 @@
 //! The app as the file list reaches it: where a file opens and what follows a change on disk; the rest of a workspace
-//! it reaches through `term_ui::workspace_host`.
+//! it reaches through `ide_ui_common::workspace_host`.
 
 use std::path::Path;
 use std::sync::OnceLock;
 
-use term_ui::workspace_host::{Workspace, WorkspaceId};
+use ide_ui_common::workspace_host::{Workspace, WorkspaceId};
 
 /// What the file list needs of the app beyond the workspace it belongs to.
 pub trait Host {

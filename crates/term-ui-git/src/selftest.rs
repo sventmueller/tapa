@@ -6,7 +6,7 @@ use objc2::sel;
 
 use crate::model::{RowKey, Section};
 use crate::panel;
-use term_ui::workspace_host::{AsWorkspace, Workspace};
+use ide_ui_common::workspace_host::{AsWorkspace, Workspace};
 
 pub use crate::model::HISTORY_PAGE;
 pub use crate::work::isolate_git_config;
@@ -114,7 +114,7 @@ pub fn commit(controller: &(impl AsWorkspace + ?Sized), message: &str) {
     let controller = &controller.as_workspace();
     if let Some(panel) = panel::of(controller) {
         let ui = panel.built_ui();
-        ui.message.setString(&term_ui::kit::ns(message));
+        ui.message.setString(&ide_ui_common::util::ns(message));
         ui.show_placeholder();
         panel.composer().commit(&panel, None);
     }

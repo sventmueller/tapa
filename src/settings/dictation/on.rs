@@ -6,6 +6,10 @@ use std::cell::RefCell;
 use std::collections::HashSet;
 use std::rc::Rc;
 
+use ide_ui_common::{
+    style::space,
+    util::{ns, set_action},
+};
 use lowspeak::dictation::Choices;
 use lowspeak::i18n::Texts;
 use lowspeak::models::{ApiProvider, Language, LocalModel, OnlineModel, PostProcessingMode, TranscriptionMode};
@@ -20,7 +24,6 @@ use objc2_foundation::{NSNumber, NSNumberFormatter, NSNumberFormatterStyle, NSOb
 use splat_i18n::{t, tf};
 use term_base::guarded;
 use term_config::{Config, Document, strings};
-use term_ui::kit::{ns, set_action, space};
 use term_ui_dictation::{self as dictation, FnState, PROVIDERS, choices};
 
 use super::super::form::{Fields, Form, Items, Read, Shown, Write, secondary};
@@ -241,7 +244,7 @@ fn views(mtm: MainThreadMarker) -> Views {
         .map(|n| {
             let tag = isize::try_from(n).unwrap_or(-1);
             KeyRow {
-                state: term_ui::kit::label(mtm, ""),
+                state: ide_ui_common::util::label(mtm, ""),
                 change: button(mtm, &actions, "", sel!(termDictationKey:), tag),
                 remove: button(mtm, &actions, t("Entfernen"), sel!(termDictationRemoveKey:), tag),
             }

@@ -6,6 +6,7 @@
 use std::cell::RefCell;
 
 use block2::{DynBlock, RcBlock};
+use ide_ui_common::alert::{Alert, Role, first};
 use objc2::MainThreadOnly;
 use objc2::rc::Retained;
 use objc2::runtime::Bool;
@@ -18,10 +19,9 @@ use objc2_foundation::{
 };
 use objc2_web_kit::{WKFrameInfo, WKOpenPanelParameters};
 use splat_i18n::{t, tf};
-use term_ui::kit::alert::{Alert, Role, first};
 
+use ide_ui_common::util::{guarded, ns};
 use term_render::constant;
-use term_ui::kit::{guarded, ns};
 #[cfg(feature = "selftest")]
 mod selftest_probe;
 #[cfg(feature = "selftest")]
@@ -62,7 +62,7 @@ fn text_field(window: &NSWindow, value: &str, placeholder: &str, secret: bool) -
     };
     field.setStringValue(&ns(value));
     field.setPlaceholderString(Some(&ns(placeholder)));
-    term_ui::kit::set_label(&field, Some(placeholder));
+    ide_ui_common::util::set_label(&field, Some(placeholder));
     field
 }
 

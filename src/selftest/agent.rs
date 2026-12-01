@@ -15,7 +15,7 @@
 use std::path::PathBuf;
 use std::rc::Rc;
 
-use term_ui::workspace_host::{Workspace as Handle, WorkspaceId};
+use ide_ui_common::workspace_host::{Workspace as Handle, WorkspaceId};
 use term_ui_agent::{AcpAgent, Agent, AgentTab};
 
 use super::stand_in;

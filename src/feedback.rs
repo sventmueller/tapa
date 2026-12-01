@@ -1,10 +1,10 @@
 //! The Help menu's way from the app to the project on GitHub, as in Dango and Splat: the problem form filled in with
 //! what the app knows about itself, a new idea among the discussions, and the repository.
 
+use ide_ui_common::util::ns;
 use objc2_app_kit::NSWorkspace;
 use objc2_foundation::{NSBundle, NSProcessInfo, NSString, NSURL};
 use term_product::REPOSITORY;
-use term_ui::kit::ns;
 
 /// A page of the project on GitHub.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

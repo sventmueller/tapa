@@ -1,10 +1,10 @@
 //! A window stored as the app quits and opened again at the next start (F71), with its workspaces, their tabs as
 //! windows of each workspace's tab group, the windows dragged out of a group, and the sidebar.
 
+use ide_ui_common::workspace_host::TabId;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::Duration;
-use term_ui::workspace_host::TabId;
 
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use term_panes::layout::{Layout, Node, WindowTab};

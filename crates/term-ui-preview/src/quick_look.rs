@@ -10,7 +10,7 @@ use objc2_app_kit::{NSAccessibility, NSView};
 use objc2_foundation::{NSPoint, NSRect, NSSize, NSURL};
 use splat_i18n::tf;
 
-use term_ui::kit::ns;
+use ide_ui_common::util::ns;
 
 // QLPreviewView lives in Quartz's QuickLookUI and has no crate here; its class is looked up by name.
 #[link(name = "Quartz", kind = "framework")]

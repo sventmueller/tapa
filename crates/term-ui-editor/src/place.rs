@@ -53,7 +53,7 @@ fn lay_out_whole(
     match view.ivars().laid_out.get() {
         Some((seen, laid)) if seen == revision && laid == size => return,
         // While a size is dragged every frame has another one, and the estimates do until the drag ends (SN-S3).
-        Some((seen, _)) if seen == revision && term_ui::kit::live::dragging(view) => return,
+        Some((seen, _)) if seen == revision && ide_ui_common::util::live::dragging(view) => return,
         _ => {}
     }
     layout.ensureLayoutForRange(&objc2_app_kit::NSTextElementProvider::documentRange(content));

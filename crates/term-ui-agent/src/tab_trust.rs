@@ -4,11 +4,11 @@
 
 use std::cell::Cell;
 
+use ide_ui_common::workspace_host::Trust;
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, sel};
 use objc2_app_kit::{NSColor, NSStackView};
 use splat_i18n::t;
-use term_ui::workspace_host::Trust;
 
 use super::source::{Problem, Source};
 use super::tab::AgentTab;

@@ -1,4 +1,4 @@
-//! The AppKit shorthands of `term_ui::kit` and the main-thread hops of `term_base`, with what only the agent tab
+//! The AppKit shorthands of `ide_ui_common` and the main-thread hops of `term_base`, with what only the agent tab
 //! needs beside them: a thread for one piece of work, one edit of a text storage, and giving memory back.
 
 use std::sync::{Arc, Mutex};
@@ -7,13 +7,16 @@ use objc2_app_kit::NSTextStorage;
 use term_base::LockIgnoringPoison;
 use term_base::explain::{Explain, Explained};
 
-pub use term_base::main_thread::after_frame;
-pub use term_ui::kit::{
-    FlagGuard, acknowledge, activate, auto_layout, borderless_button, center_in, center_y, fixed_size, four_colours,
-    guarded, hide_from_voiceover, item, label, live, main_after, main_soon, ns, pin_edges, pin_inset, pin_sides,
-    separator, set_action, set_label, set_target, set_title_element, submenu, symbol, symbol_at, symbol_button, tagged,
-    tinted,
+pub use ide_ui_common::{
+    util::live,
+    util::{
+        FlagGuard, acknowledge, activate, auto_layout, borderless_button, center_in, center_y, fixed_size,
+        four_colours, guarded, hide_from_voiceover, item, label, main_after, main_soon, ns, pin_edges, pin_inset,
+        pin_sides, separator, set_action, set_label, set_target, set_title_element, submenu, symbol, symbol_at,
+        symbol_button, tagged, tinted,
+    },
 };
+pub use term_base::main_thread::after_frame;
 
 /// Runs `f` on a new thread called `name`; the error says, in the user's words, why the thread did not start.
 pub fn spawn(name: &str, f: impl FnOnce() + Send + 'static) -> Result<(), Explained> {

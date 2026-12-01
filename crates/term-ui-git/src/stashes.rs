@@ -25,8 +25,8 @@ use super::panel::{GitPanel, with_panel};
 use super::rows::{custom_actions, file_text, letter_label};
 use super::text::Problem;
 use super::{sheets, work};
-use term_ui::kit::ui_size::{self, font_like, scaled, system};
-use term_ui::kit::{activate, center_y, label, ns, symbol_at, symbol_button};
+use ide_ui_common::ui_size::{self, font_like, scaled, system};
+use ide_ui_common::util::{activate, center_y, label, ns, symbol_at, symbol_button};
 
 const ACTION_POINTS: f64 = 12.0;
 
@@ -83,18 +83,18 @@ pub(crate) fn entry_cell(panel: &GitPanel, mtm: MainThreadMarker, hash: &CommitI
     let icon = objc2_app_kit::NSImageView::new(mtm);
     icon.setImage(symbol_at("archivebox", "", scaled(ui_size::DEFAULT)).as_deref());
     icon.setContentTintColor(Some(&NSColor::secondaryLabelColor()));
-    term_ui::kit::hide_from_voiceover(&icon);
+    ide_ui_common::util::hide_from_voiceover(&icon);
     let title = label(mtm, &words);
-    title.setFont(Some(&system(term_ui::kit::style::BODY)));
+    title.setFont(Some(&system(ide_ui_common::style::BODY)));
     title.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
     title.setContentCompressionResistancePriority_forOrientation(100.0, NSLayoutConstraintOrientation::Horizontal);
     let when = label(mtm, &age);
-    when.setFont(Some(&font_like(&term_ui::kit::style::small_system())));
+    when.setFont(Some(&font_like(&ide_ui_common::style::small_system())));
     when.setTextColor(Some(&NSColor::secondaryLabelColor()));
     when.setContentHuggingPriority_forOrientation(750.0, NSLayoutConstraintOrientation::Horizontal);
     let text = NSStackView::new(mtm);
     text.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    text.setSpacing(scaled(term_ui::kit::style::space::SNUG));
+    text.setSpacing(scaled(ide_ui_common::style::space::SNUG));
     text.addArrangedSubview(&icon);
     text.addArrangedSubview(&title);
     for view in [&*text as &NSView, &when] {
@@ -132,7 +132,7 @@ pub(crate) fn entry_cell(panel: &GitPanel, mtm: MainThreadMarker, hash: &CommitI
 fn entry_buttons(panel: &GitPanel, mtm: MainThreadMarker) -> Retained<NSStackView> {
     let buttons = NSStackView::new(mtm);
     buttons.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    buttons.setSpacing(scaled(term_ui::kit::style::space::XXS));
+    buttons.setSpacing(scaled(ide_ui_common::style::space::XXS));
     for (name, description, action) in actions() {
         let points = scaled(ACTION_POINTS);
         let button: Retained<NSButton> = symbol_button(mtm, name, description, points, Some(panel), action);

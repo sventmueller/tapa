@@ -9,8 +9,8 @@ use term_git::CommitId;
 
 use super::model::{RowKey, Section};
 use super::panel::{GitPanel, with_panel};
-use term_ui::kit::main_after;
-use term_ui::workspace_host::AsWorkspace;
+use ide_ui_common::util::main_after;
+use ide_ui_common::workspace_host::AsWorkspace;
 
 /// How many further pages a reveal reads before it gives up on a commit.
 const MAX_PAGES: usize = 20;

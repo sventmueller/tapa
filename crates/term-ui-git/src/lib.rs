@@ -34,10 +34,10 @@ mod work;
 
 use std::path::Path;
 
+use ide_ui_common::workspace_host::AsWorkspace;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use term_git::panel as text;
-use term_ui::workspace_host::AsWorkspace;
 
 pub use commands::menu;
 pub use host::{Host, State, install};

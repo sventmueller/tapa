@@ -9,7 +9,7 @@ use objc2_app_kit::{NSEvent, NSOutlineView, NSTrackingArea, NSTrackingAreaOption
 use objc2_foundation::{NSObject, NSObjectProtocol, NSPoint, NSRect, NSSize};
 
 use super::view::path_of;
-use term_ui::kit::guarded;
+use ide_ui_common::util::guarded;
 
 pub(crate) struct HoverIvars {
     outline: Weak<NSOutlineView>,

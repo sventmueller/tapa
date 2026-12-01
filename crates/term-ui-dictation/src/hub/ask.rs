@@ -1,11 +1,11 @@
 //! The questions before a dictation that needs an API key the app lacks: take Lowspeak's over, or enter one.
 
+use ide_ui_common::alert::{Alert, Role, first};
 use lowspeak::models::ApiProvider;
 use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{NSAlertFirstButtonReturn, NSAlertSecondButtonReturn, NSSecureTextField};
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use splat_i18n::{t, tf};
-use term_ui::kit::alert::{Alert, Role, first};
 
 use super::keys::{self, Keys, Question, TakeOver};
 use crate::util::ns;

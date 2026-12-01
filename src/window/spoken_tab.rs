@@ -2,11 +2,11 @@
 //! icon is an attachment and so the object replacement character U+FFFC, which VoiceOver speaks; AppKit offers no
 //! icon before a tab's title other than the attachment, so the button's accessibility title leaves the character out.
 
+use ide_ui_common::util::{guarded, ns};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyClass, AnyObject, Imp, Sel};
 use objc2::{msg_send, sel};
 use objc2_foundation::NSString;
-use term_ui::kit::{guarded, ns};
 
 /// AppKit's private class of a tab's button in the tab bar.
 const BUTTON: &std::ffi::CStr = c"NSTabButton";

@@ -1,5 +1,5 @@
 //! The app as the browser sees it beside the workspaces its tabs belong to, which it reaches through
-//! `term_ui::workspace_host`: the state of every tab, download and accepted certificate, which the app holds, and the
+//! `ide_ui_common::workspace_host`: the state of every tab, download and accepted certificate, which the app holds, and the
 //! settings the tabs follow.
 
 use std::rc::Rc;

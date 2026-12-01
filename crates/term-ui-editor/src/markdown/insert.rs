@@ -3,6 +3,7 @@
 
 use std::path::Path;
 
+use ide_ui_common::alert::{Alert, Role, first};
 use objc2::MainThreadOnly;
 use objc2_app_kit::{
     NSModalResponseOK, NSOpenPanel, NSStackView, NSTextField, NSUserInterfaceLayoutOrientation, NSView,
@@ -10,7 +11,6 @@ use objc2_app_kit::{
 use objc2_foundation::{NSArray, NSPoint, NSRect, NSSize};
 use splat_i18n::{t, tf};
 use splat_markdown::commands;
-use term_ui::kit::alert::{Alert, Role, first};
 
 use super::{apply, doc_dir, text_and_selection};
 use crate::EditorTextView;
@@ -70,7 +70,7 @@ pub(super) fn table(view: &EditorTextView) {
     let columns = number_field(view, "3");
     let form = NSStackView::new(mtm);
     form.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
-    form.setSpacing(term_ui::kit::style::space::S);
+    form.setSpacing(ide_ui_common::style::space::S);
     for (title, field) in [(t("Zeilen (inklusive Kopfzeile):"), &rows), (t("Spalten:"), &columns)] {
         let label = NSTextField::labelWithString(&ns(title), mtm);
         let row = NSStackView::stackViewWithViews(&NSArray::from_slice(&[&*label as &NSView, field]), mtm);

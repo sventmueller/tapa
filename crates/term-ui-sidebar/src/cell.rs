@@ -4,6 +4,10 @@
 use std::cell::{OnceCell, RefCell};
 use std::path::Path;
 
+use ide_ui_common::{
+    ui_size,
+    util::{guarded, label, ns},
+};
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::sel;
@@ -16,7 +20,6 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSArray, NSDictionary, NSObjectProtocol, NSRect, NSString};
 use splat_i18n::{t, tf};
-use term_ui::kit::{self, guarded, label, ns, ui_size};
 
 use crate::model::{Connection, Mark, Panel, Workspace};
 
@@ -215,25 +218,26 @@ impl Cell {
         match &switches {
             Some(switches) => {
                 self.addSubview(&switches.row);
-                kit::activate([
+                ide_ui_common::util::activate([
                     switches
                         .row
                         .trailingAnchor()
-                        .constraintEqualToAnchor_constant(&self.trailingAnchor(), -kit::space::XXS),
+                        .constraintEqualToAnchor_constant(&self.trailingAnchor(), -ide_ui_common::style::space::XXS),
                     switches
                         .row
                         .centerYAnchor()
                         .constraintEqualToAnchor(&self.centerYAnchor()),
-                    lines
-                        .trailingAnchor()
-                        .constraintEqualToAnchor_constant(&switches.row.leadingAnchor(), -kit::space::S),
+                    lines.trailingAnchor().constraintEqualToAnchor_constant(
+                        &switches.row.leadingAnchor(),
+                        -ide_ui_common::style::space::S,
+                    ),
                 ]);
             }
-            None => kit::activate([lines
+            None => ide_ui_common::util::activate([lines
                 .trailingAnchor()
-                .constraintEqualToAnchor_constant(&self.trailingAnchor(), -kit::space::XS)]),
+                .constraintEqualToAnchor_constant(&self.trailingAnchor(), -ide_ui_common::style::space::XS)]),
         }
-        kit::activate([
+        ide_ui_common::util::activate([
             lines.leadingAnchor().constraintEqualToAnchor(&self.leadingAnchor()),
             lines.centerYAnchor().constraintEqualToAnchor(&self.centerYAnchor()),
         ]);
@@ -242,7 +246,7 @@ impl Cell {
         dot.setTranslatesAutoresizingMaskIntoConstraints(false);
         dot.setHidden(true);
         self.addSubview(&dot);
-        kit::activate([
+        ide_ui_common::util::activate([
             dot.centerXAnchor()
                 .constraintEqualToAnchor_constant(&self.trailingAnchor(), -CORNER.0),
             dot.centerYAnchor()
@@ -321,7 +325,7 @@ impl Cell {
 /// The pencil after the name, which turns the name into a field to rename the workspace.
 fn pencil(mtm: MainThreadMarker, size: &Size, target: &AnyObject) -> Retained<NSButton> {
     let title = t("Arbeitsbereich umbenennen");
-    let pencil = kit::symbol_button(
+    let pencil = ide_ui_common::util::symbol_button(
         mtm,
         "pencil",
         title,
@@ -341,7 +345,7 @@ fn switches(mtm: MainThreadMarker, size: &Size, target: &AnyObject) -> Switches 
     row.setTranslatesAutoresizingMaskIntoConstraints(false);
     let side = size.switch + ui_size::scaled(SWITCH_PADDING);
     let button = |symbol: &str, label: &str, action| {
-        let button = kit::symbol_button(mtm, symbol, label, size.switch, Some(target), action);
+        let button = ide_ui_common::util::symbol_button(mtm, symbol, label, size.switch, Some(target), action);
         button.setTranslatesAutoresizingMaskIntoConstraints(false);
         button.setHidden(true);
         row.addArrangedSubview(&button);
@@ -354,7 +358,7 @@ fn switches(mtm: MainThreadMarker, size: &Size, target: &AnyObject) -> Switches 
     let git_counting = git
         .widthAnchor()
         .constraintGreaterThanOrEqualToConstant(size.counting_switch());
-    kit::activate([
+    ide_ui_common::util::activate([
         connection.widthAnchor().constraintEqualToConstant(side),
         connection.heightAnchor().constraintEqualToConstant(side),
         git.heightAnchor().constraintEqualToConstant(side),
@@ -383,9 +387,9 @@ fn show_switches(
 ) {
     let tag = tag(workspace.id);
     switches.row.setSpacing(if size.count_digits > 0 {
-        kit::space::XXS
+        ide_ui_common::style::space::XXS
     } else {
-        kit::space::NONE
+        ide_ui_common::style::space::NONE
     });
     if let Some(remote) = &workspace.remote {
         set_hidden(&switches.git, true);
@@ -497,7 +501,7 @@ fn text(mtm: MainThreadMarker, value: &str, font: &NSFont) -> Retained<NSTextFie
 fn line(mtm: MainThreadMarker, text: &NSTextField) -> Retained<NSStackView> {
     let line = NSStackView::new(mtm);
     line.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    line.setSpacing(kit::space::S);
+    line.setSpacing(ide_ui_common::style::space::S);
     // The stack must not hug its views, so that its trailing views keep to the row's trailing edge.
     line.setHuggingPriority_forOrientation(1.0, NSLayoutConstraintOrientation::Horizontal);
     text.setContentCompressionResistancePriority_forOrientation(250.0, NSLayoutConstraintOrientation::Horizontal);
@@ -516,7 +520,7 @@ pub fn mark_color(mark: Mark) -> Retained<NSColor> {
 /// The dot, tinted for a mark as the row shows one.
 fn dot(mtm: MainThreadMarker) -> Retained<NSImageView> {
     let dot = NSImageView::new(mtm);
-    dot.setImage(kit::symbol_at("circle.fill", "", ui_size::scaled(DOT)).as_deref());
-    kit::hide_from_voiceover(&dot);
+    dot.setImage(ide_ui_common::util::symbol_at("circle.fill", "", ui_size::scaled(DOT)).as_deref());
+    ide_ui_common::util::hide_from_voiceover(&dot);
     dot
 }

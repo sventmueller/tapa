@@ -4,8 +4,8 @@
 
 use std::path::Path;
 
+use ide_ui_common::workspace_host::WorkspaceId;
 use objc2::MainThreadMarker;
-use term_ui::workspace_host::WorkspaceId;
 use term_ui_editor::EditorSerial;
 
 use crate::state::app;

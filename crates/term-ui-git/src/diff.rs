@@ -21,9 +21,9 @@ use term_git::{Change, CommitId, DiffSource, Error, FileDiff, FileState, LineKin
 use super::diff_view::{self, Row, Ui};
 use super::text::{Problem, problem};
 use super::{sheets, work};
+use ide_ui_common::util::{guarded, ns};
+use ide_ui_common::workspace_host::{AsWorkspace, Files, TabId, TabKind, Tabs, Workspace, WorkspaceId};
 use term_render::constant;
-use term_ui::kit::{guarded, ns};
-use term_ui::workspace_host::{AsWorkspace, Files, TabId, TabKind, Tabs, Workspace, WorkspaceId};
 
 /// What a hunk button does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

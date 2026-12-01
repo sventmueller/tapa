@@ -11,8 +11,8 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSObjectProtocol, NSPoint, NSRect, NSSize};
 
-use term_ui::kit::ui_size::scaled;
-use term_ui::kit::{guarded, ns};
+use ide_ui_common::ui_size::scaled;
+use ide_ui_common::util::{guarded, ns};
 
 /// The width of one lane.
 const LANE: f64 = 12.0;

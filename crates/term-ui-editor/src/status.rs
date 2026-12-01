@@ -3,6 +3,7 @@
 
 use std::time::Duration;
 
+use ide_ui_common::style;
 use objc2::rc::Retained;
 use objc2::{DefinedClass, MainThreadMarker};
 use objc2_app_kit::{
@@ -10,7 +11,6 @@ use objc2_app_kit::{
     NSTextField, NSUserInterfaceLayoutOrientation, NSView,
 };
 use objc2_foundation::NSEdgeInsets;
-use term_ui::kit::style;
 
 use super::view::EditorTextView;
 use crate::util::{activate, label, main_after, ns, pin_inset};
@@ -28,7 +28,7 @@ pub(crate) struct Bar {
 /// The bar of `view`, with a line above it.
 pub(crate) fn bar(mtm: MainThreadMarker, view: &EditorTextView) -> Retained<NSView> {
     let note = label(mtm, "");
-    term_ui::kit::ui_size::set_system_font(&note, style::SMALL);
+    ide_ui_common::ui_size::set_system_font(&note, style::SMALL);
     note.setTextColor(Some(&NSColor::secondaryLabelColor()));
     note.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
     note.setContentCompressionResistancePriority_forOrientation(100.0, NSLayoutConstraintOrientation::Horizontal);

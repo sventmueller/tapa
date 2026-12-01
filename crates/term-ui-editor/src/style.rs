@@ -7,15 +7,12 @@ use objc2::rc::Retained;
 use objc2_app_kit::{NSColor, NSFont, NSFontManager, NSFontTraitMask, NSFontWeightBold, NSFontWeightRegular};
 use splat_markdown::code::CodeToken;
 use splat_markdown::highlight::Token;
-use splat_markdown::palette;
-use term_ui::kit::colour::{Appearance, Rgb, dynamic};
 
-pub(crate) use term_ui::kit::style::mono as code_font;
+pub(crate) use ide_ui_common::style::{mono as code_font, token_color as palette_color};
 
 use crate::util::constant;
 
 thread_local! {
-    static TOKEN_COLORS: RefCell<HashMap<Token, Retained<NSColor>>> = RefCell::new(HashMap::new());
     static STYLED_FONTS: RefCell<HashMap<(u64, bool, bool), Retained<NSFont>>> = RefCell::new(HashMap::new());
 }
 
@@ -37,28 +34,6 @@ pub(crate) fn styled_code_font(size: f64, bold: bool, italic: bool) -> Retained<
                         .convertFont_toHaveTrait(&font, NSFontTraitMask::ItalicFontMask),
                     None => font,
                 }
-            })
-            .clone()
-    })
-}
-
-/// The colour of a code token in the current appearance, splat's palette.
-pub(crate) fn palette_color(token: Token) -> Retained<NSColor> {
-    TOKEN_COLORS.with(|cache| {
-        cache
-            .borrow_mut()
-            .entry(token)
-            .or_insert_with(|| {
-                dynamic(move |appearance| {
-                    let appearance = match appearance {
-                        Appearance::Light => palette::Appearance::Light,
-                        Appearance::Dark => palette::Appearance::Dark,
-                        Appearance::LightHighContrast => palette::Appearance::LightHighContrast,
-                        Appearance::DarkHighContrast => palette::Appearance::DarkHighContrast,
-                    };
-                    let palette::Rgb(r, g, b) = palette::color(token, appearance);
-                    Rgb(r, g, b)
-                })
             })
             .clone()
     })

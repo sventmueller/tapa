@@ -10,7 +10,7 @@ use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
-use term_ui::workspace_host::WorkspaceId;
+use ide_ui_common::workspace_host::WorkspaceId;
 
 use crate::state::app;
 

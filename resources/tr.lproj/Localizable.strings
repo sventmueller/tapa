@@ -202,6 +202,7 @@
 "Breite: {}" = "Genişlik: {}";
 "Browser" = "Tarayıcı";
 "Browser: {}" = "Tarayıcı: {}";
+"CI" = "CI";
 "CI-Log: {}" = "CI günlüğü: {}";
 "Cache gelesen: {}" = "Önbellekten okunan: {}";
 "Cache geschrieben: {}" = "Önbelleğe yazılan: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Commit Et (⌘↩)";
 "Committen und pushen" = "Commit Et ve Push Et";
 "Committen und synchronisieren" = "Commit Et ve Eşzamanla";
+"Container" = "Container’lar";
 "Cursor" = "İmleç";
 "Dafür fehlt die Berechtigung." = "Bunun için izin yok.";
 "Daneben öffnen" = "Yanda Aç";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Dosyalar: {}";
 "Dateiliste:" = "Dosya listesi:";
 "Debug-Adapter" = "Hata ayıklama bağdaştırıcısı";
+"Debuggen" = "Hata Ayıkla";
 "Deine Nachricht: {}" = "İletiniz: {}";
 "Denkaufwand:" = "Çaba:";
 "Denken" = "Düşünme";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Oturumlar:";
 "Skills" = "Beceriler";
 "Skills ein- und ausschalten" = "Becerileri açma ve kapatma";
+"Software Factory" = "Software Factory";
 "Spalten" = "sütun";
 "Spalten:" = "Sütunlar:";
 "Speicherdateien" = "Bellek dosyaları";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Alt ajan “{}”";
 "Subagenten dieser Sitzung" = "Bu Oturumdaki Alt Ajanlar";
 "Subagenten: {} laufend, {} beendet" = "Alt ajanlar: {} çalışıyor, {} bitti";
+"Suche" = "Arama";
 "Suche schließen" = "Aramayı Kapat";
 "Suchen" = "Bul";
 "Suchen oder Adresse eingeben" = "Arayın veya adres girin";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Terminaller ve aracılar ssh’nin bu şekilde ulaştığı bilgisayarda çalışır; orada dosya listesi ve Git yoktur.";
 "Test" = "Test";
+"Tests" = "Testler";
 "Text mit Steuerzeichen einsetzen?" = "Denetim karakterleri içeren metin yapıştırılsın mı?";
 "Text mit Zeilenumbruch einsetzen?" = "Satır sonu içeren metin yapıştırılsın mı?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "{} satır sonu içeren metin yapıştırılsın mı?";

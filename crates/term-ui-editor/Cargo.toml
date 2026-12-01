@@ -16,7 +16,7 @@ term-document.workspace = true
 term-project.workspace = true
 term-render.workspace = true
 term-seal.workspace = true
-term-ui.workspace = true
+ide-ui-common.workspace = true
 term-ui-dictation = { workspace = true, optional = true }
 ide-vim.workspace = true
 splat-git.workspace = true

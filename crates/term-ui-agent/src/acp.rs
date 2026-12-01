@@ -5,13 +5,13 @@
 //! their ACP adapter. An agent missing from the PATH runs from the version the app installed on the user's word
 //! (`acp_install`).
 
+use ide_ui_common::workspace_host::Trust;
 use objc2::rc::Retained;
 use objc2_app_kit::NSColor;
 use splat_i18n::{t, tf};
 pub use term_agents::agents::{AcpAgent, Agent, SandboxEffect, agent_name, set_offer};
 use term_agents::{LaunchError, PathKind};
 use term_thread::{OptionValue, Thread};
-use term_ui::workspace_host::Trust;
 
 use super::acp_install::Availability;
 use super::source::{Problem, Source};

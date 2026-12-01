@@ -1,8 +1,8 @@
 //! What a window makes of what its sessions and hosted tabs report: whether a notification stays away, as OSC 99 `o`
 //! asks, and whether a turn that ended asks for attention while its tab is in front anyway.
 
+use ide_ui_common::workspace_host::AgentStatus;
 use term_session::event::Occasion;
-use term_ui::workspace_host::AgentStatus;
 
 /// How a session's tab stands as one of its reports arrives.
 #[derive(Debug, Clone, Copy, Default)]

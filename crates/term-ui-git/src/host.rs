@@ -1,14 +1,14 @@
 //! The app as the Git panel reaches it: its editors and the workspace's entry in the sidebar; the rest of a workspace
-//! it reaches through `term_ui::workspace_host`.
+//! it reaches through `ide_ui_common::workspace_host`.
 
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::OnceLock;
 
+use ide_ui_common::registry::Registry;
+use ide_ui_common::workspace_host::WorkspaceId;
 use objc2::rc::{Retained, Weak};
-use term_ui::kit::registry::Registry;
-use term_ui::workspace_host::WorkspaceId;
 
 /// The Git panels, diff tabs and branch toolbar items of every workspace.
 #[derive(Default)]

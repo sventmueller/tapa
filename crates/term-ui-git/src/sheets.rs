@@ -1,5 +1,6 @@
 //! The sheets of the Git panel and the diff tab: confirmations, git's output and the name of a new branch.
 
+use ide_ui_common::alert::{Alert, Role, first};
 use objc2::MainThreadOnly;
 use objc2::rc::Retained;
 use objc2_app_kit::{
@@ -8,9 +9,8 @@ use objc2_app_kit::{
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use splat_i18n::{t, tf};
 use term_git::PullMode;
-use term_ui::kit::alert::{Alert, Role, first};
 
-use term_ui::kit::ns;
+use ide_ui_common::util::ns;
 
 /// Asks before something that cannot be undone; `then` runs when the user agrees.
 pub(crate) fn confirm(window: &NSWindow, message: &str, info: &str, action: &str, then: impl FnOnce() + 'static) {
@@ -53,7 +53,7 @@ pub(crate) fn stash_options(window: &NSWindow, then: impl FnOnce(String, bool) +
     let mtm = window.mtm();
     let field = NSTextField::textFieldWithString(&ns(""), mtm);
     field.setPlaceholderString(Some(&ns(t("Nachricht (freiwillig)"))));
-    term_ui::kit::set_label(&field, Some(t("Nachricht (freiwillig)")));
+    ide_ui_common::util::set_label(&field, Some(t("Nachricht (freiwillig)")));
     // SAFETY: Without a target and an action the checkbox sends nothing; its state is read when the sheet ends.
     let untracked = unsafe {
         objc2_app_kit::NSButton::checkboxWithTitle_target_action(
@@ -66,7 +66,7 @@ pub(crate) fn stash_options(window: &NSWindow, then: impl FnOnce(String, bool) +
     let stack = objc2_app_kit::NSStackView::new(mtm);
     stack.setOrientation(objc2_app_kit::NSUserInterfaceLayoutOrientation::Vertical);
     stack.setAlignment(objc2_app_kit::NSLayoutAttribute::Leading);
-    stack.setSpacing(term_ui::kit::style::space::M);
+    stack.setSpacing(ide_ui_common::style::space::M);
     stack.addArrangedSubview(&field);
     stack.addArrangedSubview(&untracked);
     field.widthAnchor().constraintEqualToConstant(260.0).setActive(true);
@@ -161,7 +161,7 @@ fn text_box(window: &NSWindow, text: &str) -> Retained<NSScrollView> {
     view.setSelectable(true);
     view.setRichText(false);
     view.setFont(Some(&NSFont::monospacedSystemFontOfSize_weight(
-        term_ui::kit::style::SMALL,
+        ide_ui_common::style::SMALL,
         term_render::constant!(objc2_app_kit::NSFontWeightRegular),
     )));
     view.setString(&ns(text));

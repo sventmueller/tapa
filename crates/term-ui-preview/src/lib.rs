@@ -16,10 +16,10 @@ use std::path::Path;
 use std::rc::Rc;
 use std::time::Duration;
 
+use ide_ui_common::workspace_host::{TabKind, Tabs, Workspace, WorkspaceId};
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
-use term_ui::workspace_host::{TabKind, Tabs, Workspace, WorkspaceId};
 use term_ui_editor::EditorSerial;
 
 use markdown::Preview;
@@ -119,7 +119,7 @@ pub fn open_drawing(workspace: WorkspaceId, path: &Path) {
 }
 
 fn cannot_open(mtm: MainThreadMarker, name: &str, why: &str) {
-    term_ui::kit::alert::warn(mtm, &splat_i18n::tf("„{}“ lässt sich nicht öffnen.", &[name]), why);
+    ide_ui_common::alert::warn(mtm, &splat_i18n::tf("„{}“ lässt sich nicht öffnen.", &[name]), why);
 }
 
 pub(crate) fn display_name(path: &Path) -> String {

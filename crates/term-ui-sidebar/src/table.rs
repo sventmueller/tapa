@@ -1,11 +1,11 @@
 //! The sidebar's table: a click on the name of the selected workspace starts renaming it in place, as a click on the
 //! name of the selected item does in Finder, unless the settings leave renaming to the row's menu.
 
+use ide_ui_common::util::guarded;
 use objc2::rc::{Retained, Weak};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{NSEvent, NSEventMask, NSEventType, NSResponder, NSTableView};
 use objc2_foundation::{NSDate, NSDefaultRunLoopMode, NSObjectProtocol, NSRect};
-use term_ui::kit::guarded;
 
 use crate::view::Sidebar;
 

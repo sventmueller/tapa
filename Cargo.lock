@@ -1400,6 +1400,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-ui-common"
+version = "1.0.7"
+dependencies = [
+ "block2",
+ "dispatch2",
+ "ide-core",
+ "ide-workspace-hack",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-foundation",
+ "objc2-user-notifications",
+ "splat-i18n",
+ "splat-markdown",
+]
+
+[[package]]
 name = "ide-vim"
 version = "1.0.7"
 dependencies = [
@@ -3877,6 +3894,7 @@ version = "1.0.16"
 dependencies = [
  "block2",
  "ide-core",
+ "ide-ui-common",
  "lowspeak",
  "objc2",
  "objc2-app-kit",
@@ -4224,8 +4242,8 @@ name = "term-ui"
 version = "1.0.7"
 dependencies = [
  "block2",
- "dispatch2",
  "ide-core",
+ "ide-ui-common",
  "ide-vim",
  "ide-workspace-hack",
  "libc",
@@ -4249,6 +4267,7 @@ version = "1.0.16"
 dependencies = [
  "block2",
  "dispatch2",
+ "ide-ui-common",
  "objc2",
  "objc2-app-kit",
  "objc2-core-image",
@@ -4279,6 +4298,7 @@ name = "term-ui-browser"
 version = "1.0.16"
 dependencies = [
  "block2",
+ "ide-ui-common",
  "objc2",
  "objc2-app-kit",
  "objc2-core-foundation",
@@ -4289,7 +4309,6 @@ dependencies = [
  "term-base",
  "term-config",
  "term-render",
- "term-ui",
  "term-workspace-hack",
 ]
 
@@ -4298,6 +4317,7 @@ name = "term-ui-dictation"
 version = "1.0.16"
 dependencies = [
  "block2",
+ "ide-ui-common",
  "libc",
  "lowspeak",
  "objc2",
@@ -4311,7 +4331,6 @@ dependencies = [
  "term-config",
  "term-render",
  "term-seal",
- "term-ui",
  "term-workspace-hack",
 ]
 
@@ -4321,6 +4340,7 @@ version = "1.0.16"
 dependencies = [
  "block2",
  "dispatch2",
+ "ide-ui-common",
  "ide-vim",
  "objc2",
  "objc2-app-kit",
@@ -4335,7 +4355,6 @@ dependencies = [
  "term-project",
  "term-render",
  "term-seal",
- "term-ui",
  "term-ui-dictation",
  "term-workspace-hack",
 ]
@@ -4344,6 +4363,7 @@ dependencies = [
 name = "term-ui-files"
 version = "1.0.16"
 dependencies = [
+ "ide-ui-common",
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
@@ -4351,7 +4371,6 @@ dependencies = [
  "term-base",
  "term-project",
  "term-render",
- "term-ui",
  "term-ui-editor",
  "term-ui-icons",
  "term-workspace-hack",
@@ -4362,6 +4381,7 @@ name = "term-ui-git"
 version = "1.0.16"
 dependencies = [
  "block2",
+ "ide-ui-common",
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
@@ -4370,7 +4390,6 @@ dependencies = [
  "term-git",
  "term-process",
  "term-render",
- "term-ui",
  "term-ui-icons",
  "term-workspace-hack",
 ]
@@ -4380,6 +4399,7 @@ name = "term-ui-icons"
 version = "1.0.16"
 dependencies = [
  "block2",
+ "ide-ui-common",
  "kurbo",
  "objc2",
  "objc2-app-kit",
@@ -4388,7 +4408,6 @@ dependencies = [
  "splat-markdown",
  "term-base",
  "term-render",
- "term-ui",
  "term-workspace-hack",
 ]
 
@@ -4410,6 +4429,7 @@ version = "1.0.16"
 dependencies = [
  "block2",
  "dispatch2",
+ "ide-ui-common",
  "libc",
  "objc2",
  "objc2-app-kit",
@@ -4424,7 +4444,6 @@ dependencies = [
  "term-base",
  "term-document",
  "term-render",
- "term-ui",
  "term-ui-editor",
  "term-workspace-hack",
 ]
@@ -4433,6 +4452,7 @@ dependencies = [
 name = "term-ui-sidebar"
 version = "1.0.16"
 dependencies = [
+ "ide-ui-common",
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",

@@ -7,8 +7,8 @@ use objc2_app_kit::{NSBezierPath, NSEvent, NSEventModifierFlags, NSTextView};
 use objc2_foundation::{NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize};
 
 use super::panel::GitPanel;
-use term_ui::kit::guarded;
-use term_ui::kit::ui_size::scaled;
+use ide_ui_common::ui_size::scaled;
+use ide_ui_common::util::guarded;
 
 /// Return and the Return of the number block.
 const RETURN_KEYS: [u16; 2] = [36, 76];

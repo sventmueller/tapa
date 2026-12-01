@@ -1,5 +1,5 @@
 //! The agent tabs in the app (E21): Claude, Codex, OpenCode and ACP agents in the base path of a workspace, in the
-//! view `term-ui-agent` draws. The app hands that crate its workspaces through `term_ui::workspace_host` and the rest
+//! view `term-ui-agent` draws. The app hands that crate its workspaces through `ide_ui_common::workspace_host` and the rest
 //! through `term_ui_agent::Host`; the crate adds its tabs to the workspace, runs their sessions under the app's
 //! supervisor and reports their status.
 
@@ -15,8 +15,8 @@ pub(crate) use stored::rule_folders;
 
 use std::rc::Rc;
 
+use ide_ui_common::workspace_host::{Workspace as Handle, WorkspaceId};
 use splat_i18n::{t, tf};
-use term_ui::workspace_host::{Workspace as Handle, WorkspaceId};
 use term_ui_agent::{Agent, KeptSession};
 
 use crate::state::{app, try_app};
@@ -28,7 +28,7 @@ static HOST: host::AgentHost = host::AgentHost;
 
 /// Hands the UI crates the app's workspaces and the agent tabs their host; once, before the first window opens.
 pub(crate) fn install() {
-    term_ui::workspace_host::install(&WORKSPACES);
+    ide_ui_common::workspace_host::install(&WORKSPACES);
     term_ui_agent::install(&HOST);
     env::start();
     config_changed();

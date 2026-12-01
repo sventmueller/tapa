@@ -31,7 +31,7 @@ fn with_state<R>(f: impl FnOnce(&AgentPanels) -> R) -> R {
 fn reload_all() {
     for tab in crate::all() {
         if let Some(controller) = tab.controller() {
-            term_ui::workspace_host::Notices::refresh_activity(&controller);
+            ide_ui_common::workspace_host::Notices::refresh_activity(&controller);
         }
     }
 }
@@ -107,7 +107,7 @@ pub(crate) fn find_past_session(index: &ThreadIndex, cwd: &Path, session: &str) 
 
 /// The login shell's environment as far as it is known, which names the CLI's configuration folder.
 fn environment() -> Vec<(String, String)> {
-    term_ui::workspace_host::environment(std::time::Duration::ZERO)
+    ide_ui_common::workspace_host::environment(std::time::Duration::ZERO)
 }
 
 #[cfg(test)]

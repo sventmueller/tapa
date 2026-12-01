@@ -8,6 +8,7 @@
 use std::cell::RefCell;
 use std::path::PathBuf;
 
+use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -21,7 +22,6 @@ use objc2_foundation::{NSArray, NSObject, NSObjectProtocol, NSString};
 use splat_i18n::t;
 use term_base::guarded;
 use term_ui::FieldLook;
-use term_ui::kit::{self, ns};
 use term_ui_panes::Side;
 
 use crate::state::try_app;
@@ -321,7 +321,7 @@ impl Toolbar {
         let button = |title: &str, symbol: &str, action: Option<Sel>| {
             let item = NSToolbarItem::initWithItemIdentifier(NSToolbarItem::alloc(mtm), identifier);
             let label = ns(title);
-            item.setImage(kit::symbol(symbol, title).as_deref());
+            item.setImage(ide_ui_common::util::symbol(symbol, title).as_deref());
             item.setLabel(&label);
             item.setPaletteLabel(&label);
             item.setToolTip(Some(&label));
@@ -343,10 +343,10 @@ impl Toolbar {
             NEW_WORKSPACE => return Some(self.new_workspace_item(identifier)),
             super::title::ID => return Some(super::title::item(mtm, identifier)),
             BRANCH => {
-                let workspace = term_ui::workspace_host::WorkspaceId::new(self.ivars().workspace);
-                return Some(term_ui_git::toolbar_item(&term_ui::workspace_host::Workspace::new(
-                    workspace,
-                )));
+                let workspace = ide_ui_common::workspace_host::WorkspaceId::new(self.ivars().workspace);
+                return Some(term_ui_git::toolbar_item(
+                    &ide_ui_common::workspace_host::Workspace::new(workspace),
+                ));
             }
             TAB_SEARCH => button(t("Schnell öffnen …"), "magnifyingglass", Some(sel!(termSearchTabs:))),
             ACTIVITY => button(t("Aktivität"), "list.bullet.rectangle", Some(sel!(termShowActivity:))),
@@ -375,7 +375,7 @@ impl Toolbar {
         let mtm = self.mtm();
         let item = NSMenuToolbarItem::initWithItemIdentifier(NSMenuToolbarItem::alloc(mtm), identifier);
         let label = ns(t("Neuer Arbeitsbereich"));
-        item.setImage(kit::symbol("folder.badge.plus", t("Neuer Arbeitsbereich")).as_deref());
+        item.setImage(ide_ui_common::util::symbol("folder.badge.plus", t("Neuer Arbeitsbereich")).as_deref());
         item.setLabel(&label);
         item.setPaletteLabel(&label);
         item.setToolTip(Some(&label));
@@ -415,13 +415,14 @@ impl Toolbar {
         let home = term_base::home();
         for (at, folder) in folders.iter().enumerate() {
             let title = term_ui_sidebar::model::tilde(&folder.to_string_lossy(), &home);
-            let item = kit::tagged(mtm, &title, sel!(termOpenRecent:), "", isize::try_from(at).unwrap_or(0));
-            item.setImage(kit::symbol("folder", "").as_deref());
-            kit::set_target(&item, self as &AnyObject);
+            let item =
+                ide_ui_common::util::tagged(mtm, &title, sel!(termOpenRecent:), "", isize::try_from(at).unwrap_or(0));
+            item.setImage(ide_ui_common::util::symbol("folder", "").as_deref());
+            ide_ui_common::util::set_target(&item, self as &AnyObject);
             menu.addItem(&item);
         }
         if !folders.is_empty() {
-            menu.addItem(&kit::separator(mtm));
+            menu.addItem(&ide_ui_common::util::separator(mtm));
         }
         self.add_choices(menu);
         *self.ivars().recent.borrow_mut() = folders;
@@ -430,11 +431,11 @@ impl Toolbar {
     /// The folder dialog and a remote machine, below the folders.
     fn add_choices(&self, menu: &NSMenu) {
         let mtm = self.mtm();
-        let choose = kit::item(mtm, t("Ordner wählen …"), Some(sel!(termNewWorkspace:)), "");
-        kit::set_target(&choose, self as &AnyObject);
+        let choose = ide_ui_common::util::item(mtm, t("Ordner wählen …"), Some(sel!(termNewWorkspace:)), "");
+        ide_ui_common::util::set_target(&choose, self as &AnyObject);
         menu.addItem(&choose);
-        let remote = kit::item(mtm, t("Entfernter Rechner …"), Some(sel!(termNewRemoteWorkspace:)), "");
-        kit::set_target(&remote, self as &AnyObject);
+        let remote = ide_ui_common::util::item(mtm, t("Entfernter Rechner …"), Some(sel!(termNewRemoteWorkspace:)), "");
+        ide_ui_common::util::set_target(&remote, self as &AnyObject);
         menu.addItem(&remote);
     }
 }
@@ -480,10 +481,10 @@ pub(crate) fn show_field(ns_window: &NSWindow, look: Option<FieldLook>) {
     if item.image().is_none_or(|image| image.isTemplate() == on) {
         let image = if on {
             // A tinted image is drawn as it is, so it needs the size the toolbar gives its symbols.
-            kit::symbol_at(FIELD_SYMBOL, FieldLook::name(), ON_POINTS)
-                .map(|symbol| kit::tinted(&symbol, &objc2_app_kit::NSColor::controlAccentColor()))
+            ide_ui_common::util::symbol_at(FIELD_SYMBOL, FieldLook::name(), ON_POINTS)
+                .map(|symbol| ide_ui_common::util::tinted(&symbol, &objc2_app_kit::NSColor::controlAccentColor()))
         } else {
-            kit::symbol(FIELD_SYMBOL, FieldLook::name())
+            ide_ui_common::util::symbol(FIELD_SYMBOL, FieldLook::name())
         };
         item.setImage(image.as_deref());
     }
@@ -531,8 +532,8 @@ pub(crate) fn state(ns_window: &NSWindow) -> String {
         .collect();
     let branch = delegate_of(ns_window)
         .map(|delegate| {
-            let workspace = term_ui::workspace_host::WorkspaceId::new(delegate.ivars().workspace);
-            term_ui_git::toolbar_seen(&term_ui::workspace_host::Workspace::new(workspace))
+            let workspace = ide_ui_common::workspace_host::WorkspaceId::new(delegate.ivars().workspace);
+            term_ui_git::toolbar_seen(&ide_ui_common::workspace_host::Workspace::new(workspace))
         })
         .and_then(|seen| seen.into_iter().flatten().next())
         .map(|(head, _)| head);

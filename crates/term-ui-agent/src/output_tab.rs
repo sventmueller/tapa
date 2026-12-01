@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 use crate::common::constant;
 use crate::common::util::{guarded, label, main_after, main_soon, ns, pin_edges, pin_sides, set_action, with_editing};
 use dispatch2::MainThreadBound;
+use ide_ui_common::workspace_host::{Files, TabKind, Tabs};
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::AnyObject;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -19,7 +20,6 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSEdgeInsets, NSObjectProtocol, NSPoint, NSRect, NSSize};
 use splat_i18n::{t, tf};
-use term_ui::workspace_host::{Files, TabKind, Tabs};
 
 use super::cards::status_text;
 use super::tab::AgentTab;

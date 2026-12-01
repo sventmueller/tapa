@@ -3,8 +3,8 @@
 //! screen, the Terminal first; with the last tab of all no window shows, and the window sleeps with its workspaces
 //! until the app is asked for one again. Only the user removes a workspace, never the Terminal.
 
+use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::rc::Rc;
-use term_ui::workspace_host::{TabId, TabKind};
 
 use objc2::MainThreadMarker;
 use splat_i18n::{t, tf};
@@ -288,7 +288,8 @@ fn confirm(mtm: MainThreadMarker, busy: &[String]) -> bool {
 /// Ends `tab` of workspace `workspace` as it closes; an editor first lets go of its document.
 fn end(workspace: u64, tab: &Tab) {
     if tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File) {
-        let handle = term_ui::workspace_host::Workspace::new(term_ui::workspace_host::WorkspaceId::new(workspace));
+        let handle =
+            ide_ui_common::workspace_host::Workspace::new(ide_ui_common::workspace_host::WorkspaceId::new(workspace));
         term_ui_editor::closing(&handle, TabId::new(tab.id));
     }
     tab.close();

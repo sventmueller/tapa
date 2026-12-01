@@ -3,10 +3,10 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_ui_common::util::ns;
 use objc2_app_kit::NSWorkspace;
 use objc2_foundation::{NSArray, NSURL};
 use term_session::Program;
-use term_ui::kit::ns;
 
 use crate::window::Window;
 

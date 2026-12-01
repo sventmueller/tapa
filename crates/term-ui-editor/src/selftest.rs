@@ -4,11 +4,11 @@
 use std::ops::Range;
 use std::path::Path;
 
+use ide_ui_common::workspace_host::{AsWorkspace, TabId};
 use objc2::DefinedClass;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSTextInputClient, NSTextView};
 use objc2_foundation::NSRange;
-use term_ui::workspace_host::{AsWorkspace, TabId};
 
 use crate::{EditorSerial, EditorTextView, find_editor};
 

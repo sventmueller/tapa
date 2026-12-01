@@ -5,6 +5,10 @@
 use std::cell::{OnceCell, RefCell};
 use std::path::PathBuf;
 
+use ide_ui_common::{
+    style::space,
+    util::{ns, set_action},
+};
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -16,7 +20,6 @@ use objc2_foundation::{NSArray, NSNotification, NSObject, NSObjectProtocol};
 use splat_i18n::t;
 use term_base::guarded;
 use term_claude::rules::{self, Scope};
-use term_ui::kit::{ns, set_action, space};
 
 /// The list's height, for about five rules.
 const HEIGHT: f64 = 120.0;
@@ -173,7 +176,7 @@ impl Rules {
         scroll.setHasVerticalScroller(true);
         scroll.setBorderType(objc2_app_kit::NSBorderType::BezelBorder);
         scroll.setTranslatesAutoresizingMaskIntoConstraints(false);
-        term_ui::kit::activate([
+        ide_ui_common::util::activate([
             scroll.heightAnchor().constraintEqualToConstant(HEIGHT),
             scroll.widthAnchor().constraintEqualToConstant(WIDTH),
         ]);
@@ -214,7 +217,7 @@ impl Rules {
         let rows = self.ivars().rows.borrow();
         let row = rows.get(row)?;
         Some(match column {
-            0 => term_ui::kit::panel::display_path(&row.project),
+            0 => ide_ui_common::panel::display_path(&row.project),
             1 => row.rule.clone(),
             _ => scope_name(row.scope).to_string(),
         })
@@ -234,8 +237,8 @@ impl Rules {
     fn remove_selected(&self) {
         let Some(row) = self.selected() else { return };
         if let Err(error) = rules::remove_allow_rule(&row.project, row.scope, &row.rule) {
-            let file = term_ui::kit::panel::display_path(&row.scope.file(&row.project));
-            term_ui::kit::alert::warn(
+            let file = ide_ui_common::panel::display_path(&row.scope.file(&row.project));
+            ide_ui_common::alert::warn(
                 self.mtm(),
                 t("Die Regel ließ sich nicht entfernen."),
                 &format!("{file}\n{error}"),

@@ -16,11 +16,11 @@ mod prewarm;
 mod project;
 mod view;
 
+use ide_ui_common::workspace_host::AsWorkspace;
 use objc2::DefinedClass;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use term_project::TreeOptions;
-use term_ui::workspace_host::AsWorkspace;
 
 pub use host::{Host, install};
 

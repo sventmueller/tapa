@@ -18,7 +18,7 @@ use objc2_web_kit::{
 };
 
 use super::address;
-use term_ui::kit::{guarded, ns};
+use ide_ui_common::util::{guarded, ns};
 #[cfg(feature = "selftest")]
 mod selftest_probe;
 #[cfg(feature = "selftest")]
@@ -65,7 +65,7 @@ pub fn set_local_cookie(
     let cookie = NSHTTPCookie::cookiesWithResponseHeaderFields_forURL(&header, &url).firstObject()?;
     let done = std::cell::Cell::new(Some(done));
     let block = block2::RcBlock::new(move || {
-        term_ui::kit::guarded((), || {
+        ide_ui_common::util::guarded((), || {
             if let Some(done) = done.take() {
                 done();
             }

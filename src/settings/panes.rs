@@ -2,13 +2,16 @@
 
 use std::rc::Rc;
 
+use ide_ui_common::{
+    style::space,
+    util::{label, ns, set_action},
+};
 use objc2::rc::Retained;
 use objc2::sel;
 use objc2_app_kit::{NSButton, NSStackView, NSView};
 use objc2_foundation::NSArray;
 use splat_i18n::{t, tf};
 use term_config::{Config, CursorStyle, OptionAsMeta, QuickPosition, number, strings};
-use term_ui::kit::{label, ns, set_action, space};
 
 use super::form::{Fields, Form, Items, Read, Shown, Write};
 
@@ -199,8 +202,8 @@ fn font_sizes(fields: &Fields, form: &mut Form) {
             amount(
                 |c| c.window.interface_font_size,
                 &["window", "interface_font_size"],
-                term_ui::kit::ui_size::MIN,
-                term_ui::kit::ui_size::MAX,
+                ide_ui_common::ui_size::MIN,
+                ide_ui_common::ui_size::MAX,
                 false,
             ),
         ),
@@ -229,7 +232,7 @@ fn font_sizes(fields: &Fields, form: &mut Form) {
     for (title, caption, (read, write)) in sizes {
         let (field, _) = fields.text(60.0, read, write);
         let caption = label(fields.mtm(), caption);
-        term_ui::kit::set_title_element(&field, &caption);
+        ide_ui_common::util::set_title_element(&field, &caption);
         let views: [Retained<NSView>; 2] = [
             Retained::into_super(Retained::into_super(field)),
             Retained::into_super(Retained::into_super(caption)),
@@ -258,8 +261,8 @@ fn size_row(fields: &Fields, form: &mut Form) {
     let (read, write) = amount(|c| f64::from(c.window.rows), &["window", "rows"], 5.0, 500.0, true);
     let (rows, _) = fields.text(60.0, read, write);
     let (columns_caption, rows_caption) = (label(mtm, t("Spalten")), label(mtm, t("Zeilen")));
-    term_ui::kit::set_title_element(&columns, &columns_caption);
-    term_ui::kit::set_title_element(&rows, &rows_caption);
+    ide_ui_common::util::set_title_element(&columns, &columns_caption);
+    ide_ui_common::util::set_title_element(&rows, &rows_caption);
     let views: [Retained<NSView>; 4] = [
         Retained::into_super(Retained::into_super(columns)),
         Retained::into_super(Retained::into_super(columns_caption)),

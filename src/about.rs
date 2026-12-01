@@ -1,5 +1,6 @@
 //! The standard macOS About panel with the project's address and its linked licenses, as in Dango and Splat.
 
+use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::{AnyThread, MainThreadMarker};
@@ -11,7 +12,6 @@ use objc2_foundation::{NSDictionary, NSMutableAttributedString, NSRange, NSURL};
 use splat_i18n::t;
 use term_product::{LICENSES, REPOSITORY};
 use term_render::constant;
-use term_ui::kit::ns;
 
 /// Shows the About panel.
 pub(crate) fn show(mtm: MainThreadMarker) {

@@ -3,6 +3,7 @@
 
 use std::path::Path;
 
+use ide_ui_common::alert::warn;
 use objc2::rc::{Retained, Weak};
 use objc2::{AllocAnyThread, DefinedClass, MainThreadOnly};
 use objc2_app_kit::{
@@ -14,14 +15,13 @@ use splat_i18n::{t, tf};
 use term_base::signpost;
 use term_document::Document;
 use term_document::recovery::{Recovered, RecoveryId};
-use term_ui::kit::alert::warn;
 
 use super::{
     EditorTextView, changes, container, display_name, highlight, indent, overlay, reading, style, update_dirty, vim,
     whitespace,
 };
 use crate::util::{FlagGuard, constant, ns};
-use term_ui::workspace_host::{TabId, TabKind, Tabs, Workspace, WorkspaceId};
+use ide_ui_common::workspace_host::{TabId, TabKind, Tabs, Workspace, WorkspaceId};
 
 /// Opens `path`, a canonical path, in an editor tab of `controller`, or brings its open tab to the front; with
 /// `preview` in the workspace's preview tab. Shows an alert when the file cannot be read.

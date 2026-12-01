@@ -3,11 +3,11 @@
 use std::path::PathBuf;
 
 use dispatch2::MainThreadBound;
+use ide_ui_common::workspace_host::Trust;
 use objc2::MainThreadMarker;
 use term_agents::manage::model::Scope;
 pub(crate) use term_agents::manage::{Done, Manage};
 use term_base::explain::Explained;
-use term_ui::workspace_host::Trust;
 
 use crate::tab::AgentTab;
 
@@ -21,7 +21,7 @@ pub(crate) fn of(tab: &AgentTab) -> Box<dyn Manage> {
         trusted: tab.controller.is_trusted(),
         caps: state.acp_caps().cloned(),
         offer: state.claude_caps().cloned(),
-        environment: term_ui::workspace_host::environment,
+        environment: ide_ui_common::workspace_host::environment,
     };
     term_agents::manage::open(state.source().handle().as_ref(), place)
 }
@@ -43,5 +43,5 @@ pub fn remove_claude_rule(
             }
         });
     });
-    term_agents::manage::remove_allow_rule(project, scope, rule, term_ui::workspace_host::environment, back);
+    term_agents::manage::remove_allow_rule(project, scope, rule, ide_ui_common::workspace_host::environment, back);
 }

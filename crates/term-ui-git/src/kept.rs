@@ -42,5 +42,5 @@ pub(crate) fn look(state: &State, key: &RowKey) -> Option<(u64, String)> {
             )
         }
     };
-    Some((term_ui::kit::ui_size::current().to_bits(), shown))
+    Some((ide_ui_common::ui_size::current().to_bits(), shown))
 }

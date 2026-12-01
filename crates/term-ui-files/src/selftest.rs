@@ -3,8 +3,8 @@
 
 use std::path::Path;
 
+use ide_ui_common::workspace_host::AsWorkspace;
 use objc2::DefinedClass;
-use term_ui::workspace_host::AsWorkspace;
 
 /// A file of each kind, as the list sorts them after the one folder.
 pub const ICON_FILES: &[&str] = &[

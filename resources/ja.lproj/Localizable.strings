@@ -202,6 +202,7 @@
 "Breite: {}" = "幅: {}";
 "Browser" = "ブラウザ";
 "Browser: {}" = "ブラウザ: {}";
+"CI" = "CI";
 "CI-Log: {}" = "CIログ: {}";
 "Cache gelesen: {}" = "キャッシュ読み込み: {}";
 "Cache geschrieben: {}" = "キャッシュ書き込み: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "コミット（⌘↩）";
 "Committen und pushen" = "コミットしてプッシュ";
 "Committen und synchronisieren" = "コミットして同期";
+"Container" = "コンテナ";
 "Cursor" = "カーソル";
 "Dafür fehlt die Berechtigung." = "この操作を行うためのアクセス権がありません。";
 "Daneben öffnen" = "横に開く";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "ファイル: {}";
 "Dateiliste:" = "ファイルリスト:";
 "Debug-Adapter" = "デバッグアダプタ";
+"Debuggen" = "デバッグ";
 "Deine Nachricht: {}" = "自分のメッセージ: {}";
 "Denkaufwand:" = "推論の深さ:";
 "Denken" = "思考";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "セッション：";
 "Skills" = "スキル";
 "Skills ein- und ausschalten" = "スキルのオン/オフ";
+"Software Factory" = "Software Factory";
 "Spalten" = "列";
 "Spalten:" = "列：";
 "Speicherdateien" = "メモリファイル";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "サブエージェント“{}”";
 "Subagenten dieser Sitzung" = "このセッションのサブエージェント";
 "Subagenten: {} laufend, {} beendet" = "サブエージェント: 実行中 {}、終了 {}";
+"Suche" = "検索";
 "Suche schließen" = "検索を閉じる";
 "Suchen" = "検索";
 "Suchen oder Adresse eingeben" = "検索またはアドレスを入力";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "ターミナル：{}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "ターミナルとエージェントは、ssh がこの設定で接続するコンピュータで動作します。そこではファイルリストと Git は使えません。";
 "Test" = "テスト";
+"Tests" = "テスト";
 "Text mit Steuerzeichen einsetzen?" = "制御文字を含むテキストをペーストしますか？";
 "Text mit Zeilenumbruch einsetzen?" = "改行を含むテキストをペーストしますか？";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "改行を{}個含むテキストをペーストしますか？";

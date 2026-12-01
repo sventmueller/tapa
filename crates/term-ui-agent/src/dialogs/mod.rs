@@ -428,7 +428,7 @@ pub(crate) fn session_ready(tab: &AgentTab) {
 pub(crate) fn signed_in(tab: &AgentTab, server: Option<&str>, outcome: Result<(), Option<String>>) {
     let text = sign_in_words(server.unwrap_or_else(|| tab.agent.name()), outcome);
     if let Some(controller) = tab.controller() {
-        term_ui::workspace_host::Notices::show_notice(&controller, &text);
+        ide_ui_common::workspace_host::Notices::show_notice(&controller, &text);
     }
     tab.overlays.refill(tab);
 }
@@ -453,7 +453,7 @@ pub(crate) fn open_terminal(tab: &AgentTab) {
     );
     if let Some(controller) = tab.controller() {
         crate::host::host().open_terminal(controller.id(), &tab.cwd);
-        term_ui::workspace_host::Notices::show_notice(&controller, t("„claude“ liegt in der Zwischenablage."));
+        ide_ui_common::workspace_host::Notices::show_notice(&controller, t("„claude“ liegt in der Zwischenablage."));
     }
     tab.overlays.close(tab);
 }

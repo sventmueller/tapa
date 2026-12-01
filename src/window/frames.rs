@@ -3,9 +3,9 @@
 //! which come back whole in place of the group on screen, gather on Merge All Windows, share their frame and sidebar,
 //! and keep the order of their workspace's tabs.
 
+use ide_ui_common::workspace_host::{TabId, TabKind, WorkspaceId};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
-use term_ui::workspace_host::{TabId, TabKind, WorkspaceId};
 
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSWindow, NSWindowAnimationBehavior, NSWindowOrderingMode, NSWindowTabbingMode};
@@ -118,7 +118,7 @@ impl Frames {
             own.ns.setInitialFirstResponder(Some(&view));
         } else if tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File)
             && let Some(editor) = term_ui_editor::text_view_of_tab(
-                &term_ui::workspace_host::Workspace::new(WorkspaceId::new(workspace)),
+                &ide_ui_common::workspace_host::Workspace::new(WorkspaceId::new(workspace)),
                 TabId::new(tab.id),
             )
         {
@@ -200,7 +200,7 @@ impl Frames {
 
     /// Runs `arrange`, in which a tab group swaps or comes back.
     pub(super) fn arranging<T>(&self, arrange: impl FnOnce() -> T) -> T {
-        let _arranging = term_ui::kit::FlagGuard::raise(&self.arranging);
+        let _arranging = ide_ui_common::util::FlagGuard::raise(&self.arranging);
         arrange()
     }
 

@@ -202,6 +202,7 @@
 "Breite: {}" = "Širina: {}";
 "Browser" = "Brskalnik";
 "Browser: {}" = "Brskalnik: {}";
+"CI" = "CI";
 "CI-Log: {}" = "Dnevnik CI: {}";
 "Cache gelesen: {}" = "Prebrano iz predpomnilnika: {}";
 "Cache geschrieben: {}" = "Zapisano v predpomnilnik: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Naredi commit (⌘↩)";
 "Committen und pushen" = "Naredi commit in push";
 "Committen und synchronisieren" = "Naredi commit in sinhroniziraj";
+"Container" = "Vsebniki";
 "Cursor" = "Kazalka";
 "Dafür fehlt die Berechtigung." = "Za to manjka dovoljenje.";
 "Daneben öffnen" = "Odpri ob strani";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Datoteke: {}";
 "Dateiliste:" = "Seznam datotek:";
 "Debug-Adapter" = "Adapter za razhroščevanje";
+"Debuggen" = "Odpravljanje napak";
 "Deine Nachricht: {}" = "Vaše sporočilo: {}";
 "Denkaufwand:" = "Trud:";
 "Denken" = "Razmišljanje";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Seje:";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Vklop in izklop skills";
+"Software Factory" = "Software Factory";
 "Spalten" = "stolpcev";
 "Spalten:" = "Stolpci:";
 "Speicherdateien" = "Datoteke spomina";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Podagent »{}«";
 "Subagenten dieser Sitzung" = "Podagenti te seje";
 "Subagenten: {} laufend, {} beendet" = "Podagenti: aktivnih {}, končanih {}";
+"Suche" = "Iskanje";
 "Suche schließen" = "Zapri iskanje";
 "Suchen" = "Najdi";
 "Suchen oder Adresse eingeben" = "Iščite ali vnesite naslov";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Terminali in agenti tečejo na računalniku, do katerega ssh tako dostopa; seznam datotek in Git tam nista na voljo.";
 "Test" = "Test";
+"Tests" = "Testi";
 "Text mit Steuerzeichen einsetzen?" = "Prilepim besedilo s kontrolnimi znaki?";
 "Text mit Zeilenumbruch einsetzen?" = "Prilepim besedilo s prelomom vrstice?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Prilepim besedilo s prelomi vrstic ({})?";

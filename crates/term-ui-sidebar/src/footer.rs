@@ -1,11 +1,11 @@
 //! The sidebar's foot: the settings button at its bottom left, as in Dango, under the list and under a panel alike.
 
+use ide_ui_common::{style, ui_size};
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, Sel};
 use objc2_app_kit::{NSButton, NSColor, NSView};
 use splat_i18n::t;
-use term_ui::kit::{self, style, ui_size};
 
 /// The button's side, a sidebar row's height.
 const SIZE: f64 = 28.0;
@@ -32,7 +32,7 @@ pub(crate) fn place(
         action,
     );
     button.setContentTintColor(Some(&NSColor::secondaryLabelColor()));
-    kit::set_label(&button, Some(t("Einstellungen")));
+    ide_ui_common::util::set_label(&button, Some(t("Einstellungen")));
     button.setTranslatesAutoresizingMaskIntoConstraints(false);
     container.addSubview(&button);
     let safe = container.safeAreaLayoutGuide();
@@ -64,6 +64,6 @@ pub(crate) fn place(
                 .constraintEqualToAnchor_constant(&button.topAnchor(), -GAP),
         ]);
     }
-    kit::activate(constraints);
+    ide_ui_common::util::activate(constraints);
     button
 }

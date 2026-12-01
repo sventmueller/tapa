@@ -13,7 +13,7 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSObjectNSDelayedPerforming, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString};
 
-use term_ui::kit::{center_y, guarded, ns};
+use ide_ui_common::util::{center_y, guarded, ns};
 
 /// How long the pointer stays on a row before the row reads what it tells on hover.
 const REST: Duration = Duration::from_millis(350);
@@ -114,7 +114,7 @@ impl HoverCell {
         let this = HoverCell::alloc(mtm).set_ivars(HoverIvars::default());
         let frame = NSRect::new(
             NSPoint::new(0.0, 0.0),
-            NSSize::new(200.0, term_ui::kit::style::ROW_HEIGHT),
+            NSSize::new(200.0, ide_ui_common::style::ROW_HEIGHT),
         );
         // SAFETY: NSView's designated initializer, called once on the newly allocated object.
         let cell: Retained<HoverCell> = unsafe { msg_send![super(this), initWithFrame: frame] };

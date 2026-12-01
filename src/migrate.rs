@@ -4,8 +4,8 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_ui_common::util::ns;
 use objc2_foundation::NSUserDefaults;
-use term_ui::kit::ns;
 
 /// The folders and files named after the bundle identifier, below the home folder: the folder and the name's suffix.
 const PLACES: &[(&str, &str)] = &[

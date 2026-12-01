@@ -4,9 +4,9 @@
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 
+use ide_ui_common::workspace_host::{AgentStatus, TabKind};
 use objc2::rc::Retained;
 use objc2_app_kit::{NSColor, NSView};
-use term_ui::workspace_host::{AgentStatus, TabKind};
 use term_ui_sidebar::{Entry, Kind, Status};
 
 /// A tab with a view of a UI crate.
@@ -158,7 +158,16 @@ fn kind(kind: TabKind) -> Kind {
         TabKind::Terminal => Kind::Terminal,
         TabKind::Agent => Kind::Agent,
         TabKind::Browser => Kind::Browser,
-        TabKind::File | TabKind::Log => Kind::File,
+        TabKind::File
+        | TabKind::Log
+        | TabKind::Welcome
+        | TabKind::Editor
+        | TabKind::Diff
+        | TabKind::Plan
+        | TabKind::Preview
+        | TabKind::Console
+        | TabKind::Leitstand
+        | TabKind::Order => Kind::File,
     }
 }
 
@@ -178,8 +187,16 @@ fn icon(kind: TabKind, title: &str) -> term_ui_icons::Icon {
     match kind {
         TabKind::Agent => {}
         TabKind::Browser => return term_ui_icons::BROWSER,
-        TabKind::File => return term_ui_icons::icon_of(title),
-        TabKind::Terminal | TabKind::Log => return term_ui_icons::PROGRAM,
+        TabKind::File | TabKind::Editor | TabKind::Diff | TabKind::Preview => {
+            return term_ui_icons::icon_of(title);
+        }
+        TabKind::Terminal
+        | TabKind::Log
+        | TabKind::Welcome
+        | TabKind::Plan
+        | TabKind::Console
+        | TabKind::Leitstand
+        | TabKind::Order => return term_ui_icons::PROGRAM,
     }
     let first = title.split_whitespace().next().unwrap_or_default().to_lowercase();
     let program = match first.as_str() {

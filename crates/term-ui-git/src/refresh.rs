@@ -11,8 +11,8 @@ use super::model::{Loaded, Model, Phase, RowKey, Section};
 use super::panel::{GitPanel, with_panel};
 use super::text::{Problem, problem};
 use super::work;
-use term_ui::kit::main_after;
-use term_ui::workspace_host::{Trust, Workspace};
+use ide_ui_common::util::main_after;
+use ide_ui_common::workspace_host::{Trust, Workspace};
 
 /// How long changes on disk gather before the panel reads git again.
 const DEBOUNCE: Duration = Duration::from_millis(300);

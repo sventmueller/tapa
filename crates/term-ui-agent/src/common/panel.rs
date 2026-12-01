@@ -5,16 +5,16 @@
 use std::cell::{Cell, RefCell};
 use std::time::Duration;
 
+use ide_ui_common::util::{Observation, observe_window_visibility};
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::{AnyObject, NSObject};
 use objc2::{ClassType, DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
 use objc2_app_kit::{NSAccessibilityPostNotificationWithUserInfo, NSApplication, NSView, NSWindowOcclusionState};
 use objc2_foundation::{NSDictionary, NSNumber, NSObjectProtocol};
-use term_ui::kit::{Observation, observe_window_visibility};
 
 use super::constant;
 use super::util::{guarded, ns};
-pub use term_ui::kit::window_in_front as in_front;
+pub use ide_ui_common::util::window_in_front as in_front;
 
 /// `NSAccessibilityPriorityHigh`, which interrupts what VoiceOver is reading.
 const HIGH_PRIORITY: i64 = 90;

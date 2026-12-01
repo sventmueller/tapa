@@ -202,6 +202,7 @@
 "Breite: {}" = "Lebar: {}";
 "Browser" = "Pelayar";
 "Browser: {}" = "Pelayar: {}";
+"CI" = "CI";
 "CI-Log: {}" = "Log CI: {}";
 "Cache gelesen: {}" = "Cache dibaca: {}";
 "Cache geschrieben: {}" = "Cache ditulis: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Commit (⌘↩)";
 "Committen und pushen" = "Commit & Push";
 "Committen und synchronisieren" = "Commit & Segerakkan";
+"Container" = "Container";
 "Cursor" = "Kursor";
 "Dafür fehlt die Berechtigung." = "Kebenaran untuk ini tiada.";
 "Daneben öffnen" = "Buka di Sebelah";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Fail: {}";
 "Dateiliste:" = "Senarai fail:";
 "Debug-Adapter" = "Penyesuai nyahpepijat";
+"Debuggen" = "Nyahpepijat";
 "Deine Nachricht: {}" = "Mesej anda: {}";
 "Denkaufwand:" = "Usaha:";
 "Denken" = "Berfikir";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Sesi:";
 "Skills" = "Skill";
 "Skills ein- und ausschalten" = "Hidupkan dan matikan skill";
+"Software Factory" = "Software Factory";
 "Spalten" = "lajur";
 "Spalten:" = "Lajur:";
 "Speicherdateien" = "Fail memori";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Subejen “{}”";
 "Subagenten dieser Sitzung" = "Subejen Sesi Ini";
 "Subagenten: {} laufend, {} beendet" = "Subejen: {} berjalan, {} selesai";
+"Suche" = "Carian";
 "Suche schließen" = "Tutup Carian";
 "Suchen" = "Cari";
 "Suchen oder Adresse eingeben" = "Cari atau masukkan alamat";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Terminal dan ejen berjalan pada komputer yang dicapai ssh dengan cara ini; senarai fail dan Git tiada di sana.";
 "Test" = "Ujian";
+"Tests" = "Ujian";
 "Text mit Steuerzeichen einsetzen?" = "Tampal teks dengan aksara kawalan?";
 "Text mit Zeilenumbruch einsetzen?" = "Tampal teks dengan pemisah baris?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Tampal teks dengan {} pemisah baris?";

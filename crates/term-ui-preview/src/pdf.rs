@@ -9,7 +9,7 @@ use objc2_app_kit::{NSAccessibility, NSView};
 use objc2_foundation::{NSPoint, NSRect, NSSize, NSURL};
 use splat_i18n::tf;
 
-use term_ui::kit::ns;
+use ide_ui_common::util::ns;
 
 // PDFKit has no crate of its own here; its classes are looked up by name once the framework is loaded.
 #[link(name = "PDFKit", kind = "framework")]

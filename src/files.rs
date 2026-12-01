@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use term_ui::workspace_host::WorkspaceId;
+use ide_ui_common::workspace_host::WorkspaceId;
 
 /// The app as the file lists' host.
 struct FilesHost;
@@ -20,7 +20,7 @@ impl term_ui_files::Host for FilesHost {
     }
 
     fn open_in_browser_tab(&self, workspace: WorkspaceId, path: &Path) {
-        let url = objc2_foundation::NSURL::fileURLWithPath(&term_ui::kit::ns(&path.to_string_lossy()));
+        let url = objc2_foundation::NSURL::fileURLWithPath(&ide_ui_common::util::ns(&path.to_string_lossy()));
         let address = url.absoluteString().map(|address| address.to_string());
         let _ = term_ui_browser::open_tab(crate::state::app().mtm, workspace, address.as_deref());
     }

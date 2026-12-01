@@ -12,10 +12,10 @@ workspace = true
 
 [dependencies]
 term-config.workspace = true
+ide-ui-common = { workspace = true, optional = true }
 term-base = { workspace = true, optional = true }
 term-render = { workspace = true, optional = true }
 term-seal = { workspace = true, optional = true }
-term-ui = { workspace = true, optional = true }
 splat-i18n = { workspace = true, optional = true }
 lowspeak = { workspace = true, optional = true }
 block2 = { workspace = true, optional = true }
@@ -31,10 +31,10 @@ term-workspace-hack.workspace = true
 [features]
 # lowspeak and what talks to it; lowspeak builds whisper.cpp with cmake, so only the app's `dictation` turns it on.
 engine = [
+    "dep:ide-ui-common",
     "dep:term-base",
     "dep:term-render",
     "dep:term-seal",
-    "dep:term-ui",
     "dep:splat-i18n",
     "dep:lowspeak",
     "dep:block2",

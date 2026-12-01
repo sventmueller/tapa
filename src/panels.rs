@@ -8,8 +8,8 @@
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
+use ide_ui_common::workspace_host::{Workspace as Handle, WorkspaceId};
 use splat_i18n::tf;
-use term_ui::workspace_host::{Workspace as Handle, WorkspaceId};
 use term_ui_sidebar::Panel;
 
 use crate::state::try_app;

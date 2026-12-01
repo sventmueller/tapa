@@ -202,6 +202,7 @@
 "Breite: {}" = "宽度：{}";
 "Browser" = "浏览器";
 "Browser: {}" = "浏览器：{}";
+"CI" = "CI";
 "CI-Log: {}" = "CI 日志：{}";
 "Cache gelesen: {}" = "缓存读取：{}";
 "Cache geschrieben: {}" = "缓存写入：{}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "提交（⌘↩）";
 "Committen und pushen" = "提交并推送";
 "Committen und synchronisieren" = "提交并同步";
+"Container" = "容器";
 "Cursor" = "光标";
 "Dafür fehlt die Berechtigung." = "缺少执行此操作的权限。";
 "Daneben öffnen" = "在旁边打开";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "文件：{}";
 "Dateiliste:" = "文件列表：";
 "Debug-Adapter" = "调试适配器";
+"Debuggen" = "调试";
 "Deine Nachricht: {}" = "你的消息：{}";
 "Denkaufwand:" = "推理强度：";
 "Denken" = "思考";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "会话：";
 "Skills" = "技能";
 "Skills ein- und ausschalten" = "打开或关闭技能";
+"Software Factory" = "Software Factory";
 "Spalten" = "列";
 "Spalten:" = "列数：";
 "Speicherdateien" = "记忆文件";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "子智能体“{}”";
 "Subagenten dieser Sitzung" = "此会话的子智能体";
 "Subagenten: {} laufend, {} beendet" = "子智能体：{} 个运行中，{} 个已结束";
+"Suche" = "搜索";
 "Suche schließen" = "关闭搜索";
 "Suchen" = "查找";
 "Suchen oder Adresse eingeben" = "搜索或输入地址";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "终端：{}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "终端和代理在 ssh 以此方式连接的电脑上运行;那里没有文件列表和 Git。";
 "Test" = "测试";
+"Tests" = "测试";
 "Text mit Steuerzeichen einsetzen?" = "要粘贴包含控制字符的文本吗？";
 "Text mit Zeilenumbruch einsetzen?" = "要粘贴包含换行符的文本吗？";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "要粘贴包含 {} 个换行符的文本吗？";

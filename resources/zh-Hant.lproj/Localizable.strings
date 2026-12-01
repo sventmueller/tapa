@@ -202,6 +202,7 @@
 "Breite: {}" = "寬度：{}";
 "Browser" = "瀏覽器";
 "Browser: {}" = "瀏覽器：{}";
+"CI" = "CI";
 "CI-Log: {}" = "CI 記錄：{}";
 "Cache gelesen: {}" = "快取讀取：{}";
 "Cache geschrieben: {}" = "快取寫入：{}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "提交（⌘↩）";
 "Committen und pushen" = "提交並推送";
 "Committen und synchronisieren" = "提交並同步";
+"Container" = "容器";
 "Cursor" = "游標";
 "Dafür fehlt die Berechtigung." = "缺少執行此操作的權限。";
 "Daneben öffnen" = "在旁邊打開";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "檔案：{}";
 "Dateiliste:" = "檔案列表：";
 "Debug-Adapter" = "除錯轉接器";
+"Debuggen" = "除錯";
 "Deine Nachricht: {}" = "你的訊息：{}";
 "Denkaufwand:" = "推理強度：";
 "Denken" = "思考";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "工作階段：";
 "Skills" = "技能";
 "Skills ein- und ausschalten" = "開啟或關閉技能";
+"Software Factory" = "Software Factory";
 "Spalten" = "欄";
 "Spalten:" = "欄數：";
 "Speicherdateien" = "記憶檔案";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "子代理程式「{}」";
 "Subagenten dieser Sitzung" = "此工作階段的子代理程式";
 "Subagenten: {} laufend, {} beendet" = "子代理程式：{} 個執行中，{} 個已結束";
+"Suche" = "搜尋";
 "Suche schließen" = "關閉搜尋";
 "Suchen" = "尋找";
 "Suchen oder Adresse eingeben" = "搜尋或輸入網址";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "終端機：{}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "終端機和代理程式在 ssh 以此方式連線的電腦上執行;該處沒有檔案列表和 Git。";
 "Test" = "測試";
+"Tests" = "測試";
 "Text mit Steuerzeichen einsetzen?" = "要貼上包含控制字元的文字嗎？";
 "Text mit Zeilenumbruch einsetzen?" = "要貼上包含換行的文字嗎？";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "要貼上包含 {} 個換行的文字嗎？";

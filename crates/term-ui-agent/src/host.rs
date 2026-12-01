@@ -7,7 +7,7 @@ use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
 
-use term_ui::workspace_host::WorkspaceId;
+use ide_ui_common::workspace_host::WorkspaceId;
 
 /// A file of a workspace that matches what the user typed after `@`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -32,7 +32,7 @@ pub struct AgentChoice {
     pub mode: Option<String>,
 }
 
-/// What the agent tabs need of the app beside the workspace, which they reach through `term_ui::workspace_host`.
+/// What the agent tabs need of the app beside the workspace, which they reach through `ide_ui_common::workspace_host`.
 pub trait Host {
     /// The agent tabs' state in the running app.
     fn state(&self) -> Rc<crate::State>;

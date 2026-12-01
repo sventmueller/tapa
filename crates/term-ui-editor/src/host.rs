@@ -1,11 +1,11 @@
 //! The app as the editors reach it: their settings, the key of the recovery copies, the unsaved mark of a tab and what
-//! else follows an editor; the rest of a workspace they reach through `term_ui::workspace_host`.
+//! else follows an editor; the rest of a workspace they reach through `ide_ui_common::workspace_host`.
 
 use std::path::Path;
 use std::sync::OnceLock;
 
+use ide_ui_common::workspace_host::{TabId, WorkspaceId};
 use objc2::DefinedClass;
-use term_ui::workspace_host::{TabId, WorkspaceId};
 
 use crate::text_view::EditorSerial;
 

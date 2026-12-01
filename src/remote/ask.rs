@@ -8,6 +8,8 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use ide_ui_common::alert::{Alert, Role};
+use ide_ui_common::util::ns;
 use objc2::MainThreadOnly;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSButton, NSSecureTextField, NSTextField, NSView};
@@ -16,8 +18,6 @@ use splat_i18n::{t, tf};
 use term_base::LockIgnoringPoison;
 use term_remote::askpass::{Kind, Question};
 use term_seal::secrets::{Read, SecretError, SecretStore};
-use term_ui::kit::alert::{Alert, Role};
-use term_ui::kit::ns;
 
 use super::{Remote, account, by_token, keep_password, ns_window_of, secrets};
 
@@ -203,7 +203,7 @@ fn ask_user(remote: &Rc<Remote>, kind: Kind, question: Question) {
     ASKING.with(|asking| *asking.borrow_mut() = Some((objc2::Message::retain(alert.ns()), field.clone())));
     alert.sheet(&window, move |response| {
         ASKING.with(|asking| asking.borrow_mut().take());
-        if !term_ui::kit::alert::first(response) {
+        if !ide_ui_common::alert::first(response) {
             question.answer((kind == Kind::HostKey).then(|| "no".to_string()));
             return;
         }

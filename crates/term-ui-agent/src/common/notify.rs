@@ -3,9 +3,9 @@
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use ide_ui_common::workspace_host::Workspace;
 use objc2::MainThreadMarker;
 use objc2_app_kit::NSApplication;
-use term_ui::workspace_host::Workspace;
 
 static POSTED: AtomicUsize = AtomicUsize::new(0);
 

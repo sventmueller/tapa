@@ -4,12 +4,12 @@
 use std::path::Path;
 
 use dispatch2::MainThreadBound;
+use ide_ui_common::util::{activate, auto_layout, center_in, label, main_soon, ns, pin_edges};
 use objc2::MainThreadMarker;
 use objc2::rc::{Retained, Weak};
 use objc2_app_kit::{NSAccessibility, NSColor, NSImageScaling, NSImageView, NSTextField, NSView};
 use objc2_foundation::NSSize;
 use splat_i18n::{t, tf};
-use term_ui::kit::{activate, auto_layout, center_in, label, main_soon, ns, pin_edges};
 
 /// What the service decodes, by extension; ICNS, ICO and PSD stay with Quick Look, which reads them out of process.
 const EXTENSIONS: &[&str] = &[

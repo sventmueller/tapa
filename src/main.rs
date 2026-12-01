@@ -103,8 +103,8 @@ fn main() {
 fn localized_strings() -> String {
     NSBundle::mainBundle()
         .pathForResource_ofType(
-            Some(&term_ui::kit::ns("Localizable")),
-            Some(&term_ui::kit::ns("strings")),
+            Some(&ide_ui_common::util::ns("Localizable")),
+            Some(&ide_ui_common::util::ns("strings")),
         )
         .and_then(|path| std::fs::read_to_string(path.to_string()).ok())
         .unwrap_or_default()

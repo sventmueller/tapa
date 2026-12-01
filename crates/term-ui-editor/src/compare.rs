@@ -16,7 +16,7 @@ use splat_i18n::{t, tf};
 use term_document::merge::{self, ComparedLine, LineChange};
 
 use crate::util::{constant, ns};
-use term_ui::workspace_host::{TabKind, Tabs, Workspace};
+use ide_ui_common::workspace_host::{TabKind, Tabs, Workspace};
 
 /// Unchanged lines shown around each change.
 const CONTEXT: usize = 3;

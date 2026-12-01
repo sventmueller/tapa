@@ -5,7 +5,7 @@ use std::cell::OnceCell;
 use std::path::Path;
 use std::rc::Rc;
 
-use term_ui::workspace_host::WorkspaceId;
+use ide_ui_common::workspace_host::WorkspaceId;
 use term_ui_agent::{AgentChoice, Hit};
 
 use super::find;

@@ -10,11 +10,11 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use dispatch2::MainThreadBound;
+use ide_ui_common::alert::{Alert, Role, first};
 use objc2::MainThreadMarker;
 use splat_i18n::{t, tf};
 pub(crate) use term_agents::install::Availability;
 use term_agents::install::{Installed, Plan, Progress};
-use term_ui::kit::alert::{Alert, Role, first};
 
 use super::source::Problem;
 use super::tab::AgentTab;
@@ -113,7 +113,7 @@ pub fn install_plan(
                 }
             });
         };
-        let result = term_agents::install::install(plan, term_ui::workspace_host::environment, &step);
+        let result = term_agents::install::install(plan, ide_ui_common::workspace_host::environment, &step);
         main_soon(move || {
             if let Some(mtm) = MainThreadMarker::new() {
                 (done.into_inner(mtm))(result);

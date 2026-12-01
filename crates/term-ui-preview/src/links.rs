@@ -154,7 +154,7 @@ pub(super) fn look(wanted: HashSet<Destination>) -> Vec<(Destination, Option<boo
 
 /// An anchor as the heading has it, or as it stands where it is no valid percent encoding.
 fn decoded_anchor(anchor: &str) -> String {
-    term_ui::kit::ns(anchor)
+    ide_ui_common::util::ns(anchor)
         .stringByRemovingPercentEncoding()
         .map_or_else(|| anchor.to_string(), |s| s.to_string())
 }

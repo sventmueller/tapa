@@ -202,6 +202,7 @@
 "Breite: {}" = "רוחב: {}";
 "Browser" = "דפדפן";
 "Browser: {}" = "דפדפן: {}";
+"CI" = "CI";
 "CI-Log: {}" = "יומן CI: {}";
 "Cache gelesen: {}" = "נקרא מהמטמון: {}";
 "Cache geschrieben: {}" = "נכתב למטמון: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "ביצוע Commit (⌘↩)";
 "Committen und pushen" = "ביצוע Commit ו-Push";
 "Committen und synchronisieren" = "ביצוע Commit וסנכרון";
+"Container" = "Containers";
 "Cursor" = "סמן";
 "Dafür fehlt die Berechtigung." = "חסרה הרשאה לכך.";
 "Daneben öffnen" = "פתיחה לצד";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "קבצים: {}";
 "Dateiliste:" = "רשימת קבצים:";
 "Debug-Adapter" = "מתאם ניפוי באגים";
+"Debuggen" = "ניפוי באגים";
 "Deine Nachricht: {}" = "ההודעה שלך: {}";
 "Denkaufwand:" = "מאמץ:";
 "Denken" = "חשיבה";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "הפעלות:";
 "Skills" = "מיומנויות";
 "Skills ein- und ausschalten" = "הפעלה וכיבוי של מיומנויות";
+"Software Factory" = "Software Factory";
 "Spalten" = "עמודות";
 "Spalten:" = "עמודות:";
 "Speicherdateien" = "קובצי זיכרון";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "סוכן משנה ״{}״";
 "Subagenten dieser Sitzung" = "סוכני המשנה של סשן זה";
 "Subagenten: {} laufend, {} beendet" = "סוכני משנה: {} פועלים, {} הסתיימו";
+"Suche" = "חיפוש";
 "Suche schließen" = "סגור חיפוש";
 "Suchen" = "חיפוש";
 "Suchen oder Adresse eingeben" = "חיפוש או הזנת כתובת";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "מסוף: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "מסופים וסוכנים פועלים במחשב שאליו ssh מגיע כך; רשימת הקבצים ו‑Git אינם זמינים שם.";
 "Test" = "בדיקה";
+"Tests" = "בדיקות";
 "Text mit Steuerzeichen einsetzen?" = "להדביק טקסט עם תווי בקרה?";
 "Text mit Zeilenumbruch einsetzen?" = "להדביק טקסט עם מעבר שורה?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "להדביק טקסט עם {} מעברי שורה?";

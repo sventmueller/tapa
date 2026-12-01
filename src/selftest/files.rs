@@ -15,9 +15,9 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
 
+use ide_ui_common::workspace_host::{TabId, TabKind};
 use objc2::rc::Retained;
 use objc2_app_kit::{NSButton, NSTextField, NSView, NSWindow};
-use term_ui::workspace_host::{TabId, TabKind};
 use term_ui_sidebar::Panel;
 
 use crate::state::app;
@@ -314,7 +314,7 @@ fn answer(sheet: &NSWindow, text: &str) -> bool {
     let Some(field) = fields.into_iter().find(|field| field.isEditable()) else {
         return false;
     };
-    field.setStringValue(&term_ui::kit::ns(text));
+    field.setStringValue(&ide_ui_common::util::ns(text));
     let Some(button) = buttons
         .into_iter()
         .find(|button| button.title().to_string() == splat_i18n::t("Anlegen"))

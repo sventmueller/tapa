@@ -2,8 +2,8 @@
 //! other apps' windows, also over a full-screen space, without making the app active, and slides away again; its
 //! sessions run on while it is hidden.
 
+use ide_ui_common::workspace_host::TabId;
 use std::rc::Rc;
-use term_ui::workspace_host::TabId;
 
 use block2::RcBlock;
 use objc2::rc::Retained;
@@ -113,7 +113,7 @@ impl Quick {
 
     /// Names the panel `title`.
     pub(super) fn show_title(&self, title: &str) {
-        self.panel.setTitle(&term_ui::kit::ns(title));
+        self.panel.setTitle(&ide_ui_common::util::ns(title));
     }
 
     /// Closes the panel, as its window closes.

@@ -2,9 +2,9 @@
 //! choosing among the tabs of the window's tab group as its tab bar does, moving them, splitting and moving between
 //! panes.
 
+use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::path::PathBuf;
 use std::rc::Rc;
-use term_ui::workspace_host::{TabId, TabKind};
 
 use objc2::AnyThread;
 use objc2::rc::Retained;
@@ -17,7 +17,7 @@ use super::model::tabs::{self, Bring};
 use super::{Window, session};
 use crate::state::app;
 use crate::tab::Tab;
-use term_ui::kit::ui_size;
+use ide_ui_common::ui_size;
 
 impl Window {
     /// Opens a tab after the one in front, in the selected workspace's base folder (E20).
@@ -170,7 +170,11 @@ fn attributed(text: &str, font: &objc2_app_kit::NSFont) -> Retained<NSAttributed
     let attributes = NSDictionary::<NSString, AnyObject>::from_slices(&[key], &[font as &AnyObject]);
     // SAFETY: The attributes map an attribute name to a font, which the font attribute takes.
     unsafe {
-        NSAttributedString::initWithString_attributes(AnyThread::alloc(), &term_ui::kit::ns(text), Some(&attributes))
+        NSAttributedString::initWithString_attributes(
+            AnyThread::alloc(),
+            &ide_ui_common::util::ns(text),
+            Some(&attributes),
+        )
     }
 }
 
@@ -184,13 +188,7 @@ fn tab_icon(tab: &Tab, title: &str) -> Option<Retained<objc2_app_kit::NSImage>> 
     {
         return Some(image);
     }
-    let symbol = match kind {
-        TabKind::Terminal => "terminal",
-        TabKind::Agent => "sparkle",
-        TabKind::Browser => "globe",
-        TabKind::File => "doc.text",
-        TabKind::Log => "doc.plaintext",
-    };
+    let symbol = kind.symbol();
     let (tint, four) = tab.as_hosted().map(|hosted| hosted.colours()).unwrap_or_default();
     let color = match (tint, kind) {
         (Some(tint), _) => tint,
@@ -203,9 +201,9 @@ fn tab_icon(tab: &Tab, title: &str) -> Option<Retained<objc2_app_kit::NSImage>> 
     let configuration =
         NSImageSymbolConfiguration::configurationWithPointSize_weight(ui_size::scaled(ICON_POINTS), weight)
             .configurationByApplyingConfiguration(&tint);
-    let image = term_ui::kit::symbol(symbol, "")?.imageWithSymbolConfiguration(&configuration)?;
+    let image = ide_ui_common::util::symbol(symbol, "")?.imageWithSymbolConfiguration(&configuration)?;
     Some(match four {
-        Some(colors) => term_ui::kit::four_colours(&image, &colors),
+        Some(colors) => ide_ui_common::util::four_colours(&image, &colors),
         None => image,
     })
 }

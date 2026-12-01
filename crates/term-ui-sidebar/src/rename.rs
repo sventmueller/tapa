@@ -2,11 +2,11 @@
 //! selected workspace's name turn the name into a field; Return keeps what the user typed, Escape the name it had, and
 //! the Terminal keeps its name.
 
+use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
 use objc2::{DefinedClass, sel};
 use objc2_app_kit::{NSResponder, NSTableView, NSTextField, NSView};
-use term_ui::kit::ns;
 
 use crate::cell::Cell;
 use crate::view::Sidebar;

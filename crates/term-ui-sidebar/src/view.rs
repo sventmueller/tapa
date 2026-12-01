@@ -5,6 +5,7 @@ use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
 
+use ide_ui_common::util::{guarded, ns};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -16,7 +17,6 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSArray, NSIndexSet, NSNotification, NSObject, NSObjectProtocol, NSURL};
 use splat_i18n::t;
-use term_ui::kit::{self, guarded, ns};
 
 use crate::cell::{Cell as RowCell, Size};
 use crate::model::{Panel, Workspace};
@@ -347,7 +347,7 @@ impl Sidebar {
         menu.setDelegate(Some(ProtocolObject::from_ref(&*this)));
         // SAFETY: A plain menu that the table retains; its delegate is the sidebar, which outlives the table's use of it.
         unsafe { table.setMenu(Some(&menu)) };
-        term_ui::kit::ui_size::follow_row_heights(&table);
+        ide_ui_common::ui_size::follow_row_heights(&table);
         let scroll = NSScrollView::new(mtm);
         scroll.setDocumentView(Some(&table));
         scroll.setHasVerticalScroller(true);
@@ -420,7 +420,7 @@ impl Sidebar {
         if (selection_changed || !same_ids)
             && let Some(row) = row
         {
-            let _quiet = kit::FlagGuard::raise(&self.ivars().quiet);
+            let _quiet = ide_ui_common::util::FlagGuard::raise(&self.ivars().quiet);
             table.selectRowIndexes_byExtendingSelection(&NSIndexSet::indexSetWithIndex(row), false);
             table.scrollRowToVisible(isize::try_from(row).unwrap_or(0));
         }
@@ -513,9 +513,9 @@ impl Sidebar {
         };
         let mtm = self.mtm();
         let add = |title: &str, action: Sel| {
-            let item = kit::item(mtm, title, Some(action), "");
+            let item = ide_ui_common::util::item(mtm, title, Some(action), "");
             item.setTag(isize::try_from(id).unwrap_or(isize::MAX));
-            kit::set_target(&item, self as &AnyObject);
+            ide_ui_common::util::set_target(&item, self as &AnyObject);
             menu.addItem(&item);
         };
         let acts = self.ivars().acted.borrow().is_some();
@@ -530,7 +530,7 @@ impl Sidebar {
                 t("Arbeitsbereich vertrauen")
             };
             add(trust, sel!(termSidebarToggleTrust:));
-            menu.addItem(&kit::separator(mtm));
+            menu.addItem(&ide_ui_common::util::separator(mtm));
         }
         if remote {
             if acts {
@@ -541,7 +541,7 @@ impl Sidebar {
             add(t("Pfad kopieren"), sel!(termSidebarCopyPath:));
         }
         if acts && !fixed {
-            menu.addItem(&kit::separator(mtm));
+            menu.addItem(&ide_ui_common::util::separator(mtm));
             add(t("Arbeitsbereich entfernen"), sel!(termSidebarClose:));
         }
     }
@@ -554,9 +554,9 @@ impl Sidebar {
             (t("Trennen"), sel!(termSidebarDisconnect:)),
             (t("Verbindung bearbeiten …"), sel!(termSidebarEditConnection:)),
         ] {
-            let item = kit::item(mtm, title, Some(action), "");
+            let item = ide_ui_common::util::item(mtm, title, Some(action), "");
             item.setTag(isize::try_from(id).unwrap_or(isize::MAX));
-            kit::set_target(&item, self as &AnyObject);
+            ide_ui_common::util::set_target(&item, self as &AnyObject);
             menu.addItem(&item);
         }
     }

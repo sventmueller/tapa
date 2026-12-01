@@ -202,6 +202,7 @@
 "Breite: {}" = "Largeur : {}";
 "Browser" = "Navigateur";
 "Browser: {}" = "Navigateur : {}";
+"CI" = "CI";
 "CI-Log: {}" = "Journal CI : {}";
 "Cache gelesen: {}" = "Cache lu : {}";
 "Cache geschrieben: {}" = "Cache écrit : {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Commiter (⌘↩)";
 "Committen und pushen" = "Commiter et pusher";
 "Committen und synchronisieren" = "Commiter et synchroniser";
+"Container" = "Conteneurs";
 "Cursor" = "Curseur";
 "Dafür fehlt die Berechtigung." = "Vous ne disposez pas de l’autorisation nécessaire.";
 "Daneben öffnen" = "Ouvrir à côté";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Fichiers : {}";
 "Dateiliste:" = "Liste des fichiers :";
 "Debug-Adapter" = "Adaptateur de débogage";
+"Debuggen" = "Déboguer";
 "Deine Nachricht: {}" = "Votre message : {}";
 "Denkaufwand:" = "Effort :";
 "Denken" = "Réflexion";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Sessions :";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Activer ou désactiver les skills";
+"Software Factory" = "Software Factory";
 "Spalten" = "colonnes";
 "Spalten:" = "Colonnes :";
 "Speicherdateien" = "Fichiers de mémoire";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Sous-agent « {} »";
 "Subagenten dieser Sitzung" = "Sous-agents de cette session";
 "Subagenten: {} laufend, {} beendet" = "Sous-agents : {} en cours, {} terminés";
+"Suche" = "Recherche";
 "Suche schließen" = "Fermer la recherche";
 "Suchen" = "Rechercher";
 "Suchen oder Adresse eingeben" = "Rechercher ou saisir une adresse";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal : {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Les terminaux et les agents tournent sur l’ordinateur que ssh atteint ainsi ; la liste des fichiers et Git n’y sont pas disponibles.";
 "Test" = "Test";
+"Tests" = "Tests";
 "Text mit Steuerzeichen einsetzen?" = "Coller du texte contenant des caractères de contrôle ?";
 "Text mit Zeilenumbruch einsetzen?" = "Coller du texte contenant un saut de ligne ?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Coller du texte contenant {} sauts de ligne ?";

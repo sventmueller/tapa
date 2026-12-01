@@ -10,8 +10,8 @@ use splat_i18n::t;
 use super::address::{self, Address};
 use super::host::state;
 use super::view::{BrowserView, Loader, TITLE_LIMIT, Wake};
-use term_ui::kit::main_soon;
-use term_ui::workspace_host::{TabId, TabKind, Tabs, Workspace, WorkspaceId};
+use ide_ui_common::util::main_soon;
+use ide_ui_common::workspace_host::{TabId, TabKind, Tabs, Workspace, WorkspaceId};
 #[cfg(feature = "selftest")]
 mod selftest_probe;
 #[cfg(feature = "selftest")]

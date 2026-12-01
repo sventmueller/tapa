@@ -202,6 +202,7 @@
 "Breite: {}" = "Largura: {}";
 "Browser" = "Navegador";
 "Browser: {}" = "Navegador: {}";
+"CI" = "CI";
 "CI-Log: {}" = "Log de CI: {}";
 "Cache gelesen: {}" = "Cache lida: {}";
 "Cache geschrieben: {}" = "Cache escrita: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Fazer commit (⌘↩)";
 "Committen und pushen" = "Fazer commit e push";
 "Committen und synchronisieren" = "Fazer commit e sincronizar";
+"Container" = "Contentores";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Falta a permissão necessária.";
 "Daneben öffnen" = "Abrir ao lado";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Ficheiros: {}";
 "Dateiliste:" = "Lista de ficheiros:";
 "Debug-Adapter" = "Adaptador de depuração";
+"Debuggen" = "Depurar";
 "Deine Nachricht: {}" = "A sua mensagem: {}";
 "Denkaufwand:" = "Esforço:";
 "Denken" = "Raciocínio";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Sessões:";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Ativar e desativar skills";
+"Software Factory" = "Software Factory";
 "Spalten" = "colunas";
 "Spalten:" = "Colunas:";
 "Speicherdateien" = "Ficheiros de memória";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Subagente “{}”";
 "Subagenten dieser Sitzung" = "Subagentes desta sessão";
 "Subagenten: {} laufend, {} beendet" = "Subagentes: {} em execução, {} terminados";
+"Suche" = "Pesquisa";
 "Suche schließen" = "Fechar pesquisa";
 "Suchen" = "Procurar";
 "Suchen oder Adresse eingeben" = "Pesquisar ou introduzir endereço";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Os terminais e os agentes correm no computador que o ssh alcança assim; a lista de ficheiros e o Git não estão disponíveis lá.";
 "Test" = "Teste";
+"Tests" = "Testes";
 "Text mit Steuerzeichen einsetzen?" = "Colar texto com caracteres de controlo?";
 "Text mit Zeilenumbruch einsetzen?" = "Colar texto com uma quebra de linha?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Colar texto com {} quebras de linha?";

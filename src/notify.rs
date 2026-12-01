@@ -8,6 +8,7 @@ use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 use block2::{DynBlock, RcBlock};
+use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2::runtime::{Bool, ProtocolObject};
 use objc2::{AnyThread, define_class, msg_send};
@@ -21,7 +22,6 @@ use objc2_user_notifications::{
 };
 use term_base::guarded;
 use term_session::event::{Notification, Urgency};
-use term_ui::kit::ns;
 
 /// What starts the identifier of a session's notification; one per session, so a new one replaces the last.
 const PREFIX: &str = "session-";

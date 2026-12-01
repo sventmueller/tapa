@@ -17,6 +17,7 @@ term-process.workspace = true
 term-render.workspace = true
 term-thread.workspace = true
 term-remote.workspace = true
+ide-ui-common.workspace = true
 term-ui.workspace = true
 splat-decoder.workspace = true
 splat-editor-state.workspace = true

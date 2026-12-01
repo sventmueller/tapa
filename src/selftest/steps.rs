@@ -117,7 +117,7 @@ fn frames(name: &str) {
         .filter_map(term_ui::find)
         .map(|view| {
             let shown = if view.isHiddenOrHasHiddenAncestor()
-                || !view.window().is_some_and(|w| term_ui::kit::window_in_front(&w))
+                || !view.window().is_some_and(|w| ide_ui_common::util::window_in_front(&w))
             {
                 "hidden"
             } else {
@@ -245,9 +245,9 @@ fn key(name: &str) {
     let Some(window) = app().front().and_then(|window| window.front_ns_window()) else {
         return;
     };
-    let plain = term_ui::kit::ns(&character.to_string());
+    let plain = ide_ui_common::util::ns(&character.to_string());
     let typed = if flags.contains(Flags::Control) {
-        term_ui::kit::ns(
+        ide_ui_common::util::ns(
             &char::from_u32(u32::from(character) & 0x1f)
                 .unwrap_or(character)
                 .to_string(),
@@ -298,8 +298,8 @@ fn keyboard(step: &str) -> bool {
                     0.0,
                     window.windowNumber(),
                     None,
-                    &term_ui::kit::ns(&c.to_string()),
-                    &term_ui::kit::ns(&c.to_string()),
+                    &ide_ui_common::util::ns(&c.to_string()),
+                    &ide_ui_common::util::ns(&c.to_string()),
                     false,
                     0,
                 );

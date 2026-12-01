@@ -1,15 +1,15 @@
-//! The AppKit shorthands of `term_ui::kit` and the main-thread hops of `term_base`, with what only the editor needs
+//! The AppKit shorthands of `ide_ui_common` and the main-thread hops of `term_base`, with what only the editor needs
 //! beside them: one edit of a text storage, one undo step and a reset that runs when a guard drops.
 
 use objc2_app_kit::{NSTextStorage, NSTextView};
 use objc2_foundation::NSUndoManager;
 
-pub(crate) use term_base::main_thread::{after_frame, main_on_run_loop};
-pub(crate) use term_render::constant;
-pub(crate) use term_ui::kit::{
+pub(crate) use ide_ui_common::util::{
     FlagGuard, Observation, activate, auto_layout, fixed_size, guarded, item, label, main_after, main_soon, ns,
     observe, pin_edges, pin_inset, pin_sides, separator, set_action, set_label, set_target, submenu, symbol, tagged,
 };
+pub(crate) use term_base::main_thread::{after_frame, main_on_run_loop};
+pub(crate) use term_render::constant;
 
 /// One edit of a text storage, which it processes once the guard drops, also when a panic unwinds past it.
 #[must_use = "the edit ends as soon as the guard drops"]

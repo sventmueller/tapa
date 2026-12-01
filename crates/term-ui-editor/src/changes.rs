@@ -361,11 +361,11 @@ fn show(view: &EditorTextView, mark: Mark, committed: &str, column: &NSView, at:
 /// What the popover holds: what happened, the committed lines and the button that puts them back.
 fn content(mtm: MainThreadMarker, view: &EditorTextView, mark: Mark, committed: &str) -> Retained<NSView> {
     let title = label(mtm, mark.description());
-    title.setFont(Some(&NSFont::boldSystemFontOfSize(term_ui::kit::style::LABEL)));
+    title.setFont(Some(&NSFont::boldSystemFontOfSize(ide_ui_common::style::LABEL)));
     let stack = NSStackView::new(mtm);
     stack.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
     stack.setAlignment(objc2_app_kit::NSLayoutAttribute::Leading);
-    stack.setSpacing(term_ui::kit::style::space::M);
+    stack.setSpacing(ide_ui_common::style::space::M);
     stack.addArrangedSubview(&title);
     if mark != Mark::Added {
         stack.addArrangedSubview(&committed_view(mtm, view, committed));

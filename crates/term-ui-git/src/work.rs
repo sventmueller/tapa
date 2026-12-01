@@ -4,11 +4,11 @@
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
+use ide_ui_common::util::main_soon;
 use term_base::LockIgnoringPoison;
 use term_base::lane::Lane;
 use term_git::Git;
 use term_process::Supervisor;
-use term_ui::kit::main_soon;
 
 /// Local git work, one job at a time, so that a status read after a change sees it.
 static LOCAL: Lane = Lane::with_start("term-git", 1, 64, term_base::priority::utility);
@@ -23,7 +23,7 @@ pub fn git() -> Option<Git> {
     if let Some(git) = GIT.get() {
         return Some(git.clone());
     }
-    let environment = term_ui::workspace_host::environment(ENVIRONMENT_WAIT);
+    let environment = ide_ui_common::workspace_host::environment(ENVIRONMENT_WAIT);
     if environment.is_empty() {
         return None;
     }

@@ -1,8 +1,8 @@
 //! `:q`, `:q!`, `:wq` and `:x`: they close the document of the editor they were typed in and no other, once the key
 //! that asked is handled, and `:wq` and `:x` only after the file is written.
 
+use ide_ui_common::workspace_host::Tabs;
 use objc2::DefinedClass;
-use term_ui::workspace_host::Tabs;
 
 use super::EditorTextView;
 

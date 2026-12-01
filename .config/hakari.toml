@@ -21,6 +21,7 @@ third-party = [
     { name = "splat-render", path = "../splat/crates/splat-render" },
     { name = "ide-core", path = "../dango/crates/ide-core" },
     { name = "ide-process", path = "../dango/crates/ide-process" },
+    { name = "ide-ui-common", path = "../dango/crates/ide-ui-common" },
     { name = "ide-vim", path = "../dango/crates/ide-vim" },
     { name = "term-base", path = "../dango/crates/term-base" },
     { name = "term-config", path = "../dango/crates/term-config" },

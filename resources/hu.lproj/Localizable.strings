@@ -202,6 +202,7 @@
 "Breite: {}" = "Szélesség: {}";
 "Browser" = "Böngésző";
 "Browser: {}" = "Böngésző: {}";
+"CI" = "CI";
 "CI-Log: {}" = "CI-napló: {}";
 "Cache gelesen: {}" = "Gyorsítótárból olvasva: {}";
 "Cache geschrieben: {}" = "Gyorsítótárba írva: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Commitolás (⌘↩)";
 "Committen und pushen" = "Commitolás és push";
 "Committen und synchronisieren" = "Commitolás és szinkronizálás";
+"Container" = "Konténerek";
 "Cursor" = "Kurzor";
 "Dafür fehlt die Berechtigung." = "Ehhez nincs jogosultság.";
 "Daneben öffnen" = "Megnyitás mellette";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Fájlok: {}";
 "Dateiliste:" = "Fájllista:";
 "Debug-Adapter" = "Hibakereső adapter";
+"Debuggen" = "Hibakeresés";
 "Deine Nachricht: {}" = "Az Ön üzenete: {}";
 "Denkaufwand:" = "Ráfordítás:";
 "Denken" = "Gondolkodás";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Munkamenetek:";
 "Skills" = "Skillek";
 "Skills ein- und ausschalten" = "Skillek be- és kikapcsolása";
+"Software Factory" = "Software Factory";
 "Spalten" = "oszlop";
 "Spalten:" = "Oszlopok:";
 "Speicherdateien" = "Memóriafájlok";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Alügynök: „{}”";
 "Subagenten dieser Sitzung" = "A munkamenet alügynökei";
 "Subagenten: {} laufend, {} beendet" = "Alügynökök: {} fut, {} befejeződött";
+"Suche" = "Keresés";
 "Suche schließen" = "Keresés bezárása";
 "Suchen" = "Keresés";
 "Suchen oder Adresse eingeben" = "Keresés vagy cím megadása";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminál: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "A terminálok és az ügynökök azon a számítógépen futnak, amelyet az ssh így ér el; a fájllista és a Git ott nem érhető el.";
 "Test" = "Teszt";
+"Tests" = "Tesztek";
 "Text mit Steuerzeichen einsetzen?" = "Beilleszti a vezérlőkaraktereket tartalmazó szöveget?";
 "Text mit Zeilenumbruch einsetzen?" = "Beilleszti a sortörést tartalmazó szöveget?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Beilleszti a(z) {} sortörést tartalmazó szöveget?";

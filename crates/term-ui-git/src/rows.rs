@@ -16,8 +16,8 @@ use splat_i18n::{t, tf};
 use super::hover::HoverCell;
 use super::model::{FileRow, Mark, RowKey, Section};
 use super::panel::{GitPanel, with_panel};
-use term_ui::kit::ui_size::{font_like, scaled, system};
-use term_ui::kit::{activate, center_y, label, ns, symbol_button};
+use ide_ui_common::ui_size::{font_like, scaled, system};
+use ide_ui_common::util::{activate, center_y, label, ns, symbol_button};
 
 const SECTION_HEIGHT: f64 = 26.0;
 const ACTION_POINTS: f64 = 12.0;
@@ -31,7 +31,7 @@ const DELETE_KEY: u16 = 51;
 pub(crate) fn height(key: Option<&RowKey>) -> f64 {
     scaled(match key {
         Some(RowKey::Section(_)) => SECTION_HEIGHT,
-        _ => term_ui::kit::style::ROW_HEIGHT,
+        _ => ide_ui_common::style::ROW_HEIGHT,
     })
 }
 
@@ -62,10 +62,10 @@ define_class!(
         fn did_add_row_view(&self, row_view: &objc2_app_kit::NSTableRowView, row: isize) {
             // SAFETY: The overridden method with arguments of its types, which objc2 checks in debug builds.
             let _: () = unsafe { msg_send![super(self), didAddRowView: row_view, forRow: row] };
-            term_ui::kit::guarded((), || {
+            ide_ui_common::util::guarded((), || {
                 // SAFETY: This class's own method, with its signature.
                 let frame: NSRect = unsafe { msg_send![self, termDisclosureFrameAtRow: row] };
-                term_ui::kit::panel::chevron::place(self, row_view, frame);
+                ide_ui_common::panel::chevron::place(self, row_view, frame);
             });
         }
 
@@ -73,8 +73,8 @@ define_class!(
         fn outline_cell_frame(&self, row: isize) -> NSRect {
             // SAFETY: The superclass's implementation, with this method's signature.
             let frame: NSRect = unsafe { msg_send![super(self), frameOfOutlineCellAtRow: row] };
-            term_ui::kit::guarded(frame, || {
-                let frame = term_ui::kit::panel::outdent(self, frame, OUTDENT, false);
+            ide_ui_common::util::guarded(frame, || {
+                let frame = ide_ui_common::panel::outdent(self, frame, OUTDENT, false);
                 match self.key_at(row) {
                     Some(RowKey::Commit(_)) => NSRect::ZERO,
                     _ if self.levelForRow(row) > 0 => self.toward_leading(frame, false),
@@ -92,7 +92,7 @@ define_class!(
             if column != 0 {
                 return frame;
             }
-            term_ui::kit::guarded(frame, || self.placed_cell(frame, row))
+            ide_ui_common::util::guarded(frame, || self.placed_cell(frame, row))
         }
 
         #[unsafe(method(keyDown:))]
@@ -107,7 +107,7 @@ define_class!(
 );
 
 fn guarded_key(view: &GitOutlineView, event: &NSEvent) -> bool {
-    term_ui::kit::guarded(false, || {
+    ide_ui_common::util::guarded(false, || {
         let Some(panel) = view.panel() else { return false };
         let code = event.keyCode();
         let command = event.modifierFlags().contains(NSEventModifierFlags::Command);
@@ -132,7 +132,7 @@ impl GitOutlineView {
 
     /// The first column's cell `frame` of `row` moved along with the triangles.
     fn placed_cell(&self, frame: NSRect, row: isize) -> NSRect {
-        let frame = term_ui::kit::panel::outdent(self, frame, OUTDENT, true);
+        let frame = ide_ui_common::panel::outdent(self, frame, OUTDENT, true);
         let frame = if self.levelForRow(row) <= 0 {
             frame
         } else {
@@ -330,7 +330,7 @@ fn file_cell(panel: &GitPanel, mtm: MainThreadMarker, section: Section, row: &Fi
 fn file_buttons(panel: &GitPanel, mtm: MainThreadMarker, section: Section) -> Retained<NSStackView> {
     let stack = NSStackView::new(mtm);
     stack.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    stack.setSpacing(scaled(term_ui::kit::style::space::XXS));
+    stack.setSpacing(scaled(ide_ui_common::style::space::XXS));
     for (name, title, action) in file_actions(section) {
         let button: Retained<NSButton> = symbol_button(mtm, name, title, scaled(ACTION_POINTS), Some(panel), action);
         button.setContentTintColor(Some(&NSColor::secondaryLabelColor()));
@@ -370,7 +370,7 @@ pub(super) fn custom_actions(
         .map(|(title, action)| {
             let key = key.clone();
             let handler = RcBlock::new(move || -> Bool {
-                term_ui::kit::guarded((), || with_panel(id, |p| p.run_row_action(action, vec![key.clone()])));
+                ide_ui_common::util::guarded((), || with_panel(id, |p| p.run_row_action(action, vec![key.clone()])));
                 Bool::YES
             });
             NSAccessibilityCustomAction::initWithName_handler(
@@ -427,7 +427,7 @@ fn rest_cell(mtm: MainThreadMarker, left_out: usize) -> Retained<NSView> {
     let cell = NSTableCellView::new(mtm);
     let rest = label(mtm, &tf("… und {} weitere Dateien", &[&left_out.to_string()]));
     rest.setTextColor(Some(&NSColor::secondaryLabelColor()));
-    rest.setFont(Some(&font_like(&term_ui::kit::style::small_system())));
+    rest.setFont(Some(&font_like(&ide_ui_common::style::small_system())));
     cell.addSubview(&rest);
     center_y(&rest, &cell);
     activate([rest.leadingAnchor().constraintEqualToAnchor(&cell.leadingAnchor())]);
@@ -438,7 +438,7 @@ fn rest_cell(mtm: MainThreadMarker, left_out: usize) -> Retained<NSView> {
 
 fn section_cell(mtm: MainThreadMarker, panel: &GitPanel, section: Section, count: usize) -> Retained<NSView> {
     let cell = NSTableCellView::new(mtm);
-    let title = term_ui::kit::panel::heading(mtm, section.title());
+    let title = ide_ui_common::panel::heading(mtm, section.title());
     title.setContentCompressionResistancePriority_forOrientation(
         100.0,
         objc2_app_kit::NSLayoutConstraintOrientation::Horizontal,
@@ -567,7 +567,7 @@ pub(super) fn file_text(
         shown.push('/');
     }
     let name = label(mtm, &shown);
-    name.setFont(Some(&system(term_ui::kit::style::BODY)));
+    name.setFont(Some(&system(ide_ui_common::style::BODY)));
     name.setLineBreakMode(NSLineBreakMode::ByTruncatingMiddle);
     if deleted {
         name.setTextColor(Some(&NSColor::secondaryLabelColor()));
@@ -576,7 +576,7 @@ pub(super) fn file_text(
         mtm,
         &path.parent().map_or_else(String::new, |p| p.display().to_string()),
     );
-    folder.setFont(Some(&font_like(&term_ui::kit::style::small_system())));
+    folder.setFont(Some(&font_like(&ide_ui_common::style::small_system())));
     folder.setTextColor(Some(&NSColor::secondaryLabelColor()));
     folder.setLineBreakMode(NSLineBreakMode::ByTruncatingHead);
     folder.setContentCompressionResistancePriority_forOrientation(
@@ -585,7 +585,7 @@ pub(super) fn file_text(
     );
     let text = NSStackView::new(mtm);
     text.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    text.setSpacing(scaled(term_ui::kit::style::space::SNUG));
+    text.setSpacing(scaled(ide_ui_common::style::space::SNUG));
     for view in [&*icon as &NSView, &name, &folder] {
         text.addArrangedSubview(view);
     }
@@ -609,7 +609,7 @@ pub(super) fn change_mark(change: term_git::Change) -> Mark {
 pub(super) fn letter_label(mtm: MainThreadMarker, mark: Mark) -> Retained<objc2_app_kit::NSTextField> {
     let letter = label(mtm, mark.letter());
     letter.setFont(Some(&NSFont::monospacedSystemFontOfSize_weight(
-        scaled(term_ui::kit::style::SMALL),
+        scaled(ide_ui_common::style::SMALL),
         term_render::constant!(objc2_app_kit::NSFontWeightBold),
     )));
     letter.setTextColor(Some(&mark_color(mark)));
@@ -637,7 +637,7 @@ pub(super) fn pill_with(
 ) -> Retained<NSView> {
     let row = NSStackView::new(mtm);
     row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    row.setSpacing(scaled(term_ui::kit::style::space::XXS));
+    row.setSpacing(scaled(ide_ui_common::style::space::XXS));
     let side = scaled(if symbol_name.is_some() { 4.0 } else { 6.0 });
     row.setEdgeInsets(objc2_foundation::NSEdgeInsets {
         top: scaled(1.0),
@@ -645,7 +645,7 @@ pub(super) fn pill_with(
         bottom: scaled(1.0),
         right: side,
     });
-    if let Some(image) = symbol_name.and_then(|name| term_ui::kit::symbol(name, "")) {
+    if let Some(image) = symbol_name.and_then(|name| ide_ui_common::util::symbol(name, "")) {
         let icon = objc2_app_kit::NSImageView::imageViewWithImage(&image, mtm);
         icon.setSymbolConfiguration(Some(
             &objc2_app_kit::NSImageSymbolConfiguration::configurationWithPointSize_weight(
@@ -654,7 +654,7 @@ pub(super) fn pill_with(
             ),
         ));
         icon.setContentTintColor(Some(color));
-        term_ui::kit::hide_from_voiceover(&icon);
+        ide_ui_common::util::hide_from_voiceover(&icon);
         row.addArrangedSubview(&icon);
     }
     if !text.is_empty() {
@@ -676,7 +676,7 @@ pub(super) fn pill_with(
     pill.setContentViewMargins(NSSize::new(0.0, 0.0));
     if let Some(content) = pill.contentView() {
         content.addSubview(&row);
-        term_ui::kit::pin_edges(&row, &content);
+        ide_ui_common::util::pin_edges(&row, &content);
     }
     pill.setContentHuggingPriority_forOrientation(750.0, objc2_app_kit::NSLayoutConstraintOrientation::Horizontal);
     pill.setContentCompressionResistancePriority_forOrientation(

@@ -29,19 +29,19 @@ mod workspaces;
 pub(crate) use last::store as store_last_window;
 pub(crate) use session::{start_folder, toggle_field};
 
+use ide_ui_common::workspace_host::TabId;
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
-use term_ui::workspace_host::TabId;
 
+use ide_ui_common::workspace_host::WindowId;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSApplication, NSLayoutConstraint, NSView, NSWindow};
 use objc2_foundation::NSArray;
 use term_session::Program;
 use term_ui::Change;
-use term_ui::kit::WindowId;
 
 use crate::state::app;
 use crate::tab::{Tab, TabContent};
@@ -408,7 +408,7 @@ impl Window {
             frame.update_tab_title(&tab, entry, &home);
             frame.show_mark(entry.mark());
             show_heading(&frame, row, entry, &home);
-            if term_ui::kit::window_in_front(&frame.ns) || selected == Some(frame.tab) || !frame.filled.get() {
+            if ide_ui_common::util::window_in_front(&frame.ns) || selected == Some(frame.tab) || !frame.filled.get() {
                 show_sidebar(&frame, &rows, &tab);
             }
         }

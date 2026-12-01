@@ -11,7 +11,7 @@ use term_git::{Operation, Progress};
 use super::model::{State, Task};
 use super::panel::{GitPanel, with_panel};
 use super::ui::Ui;
-use term_ui::kit::{item, main_soon, ns, separator, set_target};
+use ide_ui_common::util::{item, main_soon, ns, separator, set_target};
 
 /// How often progress reaches the main thread at most, unless git moves to another phase.
 const PROGRESS_INTERVAL: Duration = Duration::from_millis(100);
@@ -164,7 +164,7 @@ impl Ui {
                     "{} Commits voraus, {} zurück",
                     &[&ahead.to_string(), &behind.to_string()],
                 );
-                term_ui::kit::set_label(distance, Some(&spoken));
+                ide_ui_common::util::set_label(distance, Some(&spoken));
                 distance.setToolTip(Some(&ns(&spoken)));
                 distance.setHidden(false);
             }
@@ -213,7 +213,7 @@ impl Ui {
             Task::Worktree => t("Worktree wird angelegt …"),
         };
         self.progress_label.setStringValue(&ns(text));
-        term_ui::kit::set_label(&self.progress_label, Some(text));
+        ide_ui_common::util::set_label(&self.progress_label, Some(text));
     }
 
     /// Shows how far git got with what runs.

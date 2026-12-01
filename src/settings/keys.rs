@@ -6,6 +6,10 @@ use std::ptr::NonNull;
 use std::rc::Rc;
 
 use block2::RcBlock;
+use ide_ui_common::{
+    style::space,
+    util::{ns, set_action},
+};
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::sel;
@@ -15,7 +19,6 @@ use objc2_app_kit::{
 use objc2_foundation::NSArray;
 use splat_i18n::{t, tf};
 use term_config::{Action, Chord, Config, chords_text, parse_chords};
-use term_ui::kit::{ns, set_action, space};
 
 use super::form::{Fields, Form, Shown};
 
@@ -205,11 +208,11 @@ pub(super) fn pane(
         bottom: space::M,
         right: space::M,
     };
-    term_ui::kit::pin_inset(&grid, &inset, margins);
+    ide_ui_common::util::pin_inset(&grid, &inset, margins);
     scroll.setDocumentView(Some(&inset));
     inset.setTranslatesAutoresizingMaskIntoConstraints(false);
     let clip = scroll.contentView();
-    term_ui::kit::activate([
+    ide_ui_common::util::activate([
         inset.topAnchor().constraintEqualToAnchor(&clip.topAnchor()),
         inset.leadingAnchor().constraintEqualToAnchor(&clip.leadingAnchor()),
         inset.trailingAnchor().constraintEqualToAnchor(&clip.trailingAnchor()),

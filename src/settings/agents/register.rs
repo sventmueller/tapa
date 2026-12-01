@@ -4,6 +4,10 @@
 
 use std::cell::RefCell;
 
+use ide_ui_common::{
+    style::space,
+    util::{ns, set_action, set_label},
+};
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, MainThreadOnly, sel};
 use objc2_app_kit::{
@@ -15,7 +19,6 @@ use splat_i18n::{t, tf};
 use term_acp::install::Refusal;
 use term_acp::register::{Distribution, Entry, Register};
 use term_acp::{Installs, Plan};
-use term_ui::kit::{ns, set_action, set_label, space};
 
 use super::super::form::secondary;
 use super::install::Target;
@@ -162,7 +165,7 @@ fn fill(target: &Target, panel: &NSPanel, register: &Register) {
         right: 16.0,
     });
     let clip = scroll.contentView();
-    term_ui::kit::activate([
+    ide_ui_common::util::activate([
         rows.topAnchor().constraintEqualToAnchor(&clip.topAnchor()),
         rows.leadingAnchor().constraintEqualToAnchor(&clip.leadingAnchor()),
         rows.widthAnchor().constraintEqualToAnchor(&clip.widthAnchor()),

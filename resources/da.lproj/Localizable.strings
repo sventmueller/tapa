@@ -202,6 +202,7 @@
 "Breite: {}" = "Bredde: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
+"CI" = "CI";
 "CI-Log: {}" = "CI-log: {}";
 "Cache gelesen: {}" = "Cache læst: {}";
 "Cache geschrieben: {}" = "Cache skrevet: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Commit (⌘↩)";
 "Committen und pushen" = "Commit og push";
 "Committen und synchronisieren" = "Commit og synkroniser";
+"Container" = "Containere";
 "Cursor" = "Markør";
 "Dafür fehlt die Berechtigung." = "Tilladelsen hertil mangler.";
 "Daneben öffnen" = "Åbn ved siden af";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Filer: {}";
 "Dateiliste:" = "Filliste:";
 "Debug-Adapter" = "Debug-adapter";
+"Debuggen" = "Fejlfind";
 "Deine Nachricht: {}" = "Din besked: {}";
 "Denkaufwand:" = "Indsats:";
 "Denken" = "Tænkning";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Sessioner:";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Slå skills til og fra";
+"Software Factory" = "Software Factory";
 "Spalten" = "kolonner";
 "Spalten:" = "Kolonner:";
 "Speicherdateien" = "Hukommelsesarkiver";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Subagent “{}”";
 "Subagenten dieser Sitzung" = "Subagenter i denne session";
 "Subagenten: {} laufend, {} beendet" = "Subagenter: {} kører, {} afsluttet";
+"Suche" = "Søgning";
 "Suche schließen" = "Luk søgning";
 "Suchen" = "Find";
 "Suchen oder Adresse eingeben" = "Søg eller skriv adresse";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Terminaler og agenter kører på den computer, ssh når på denne måde; fillisten og Git findes ikke dér.";
 "Test" = "Test";
+"Tests" = "Tests";
 "Text mit Steuerzeichen einsetzen?" = "Indsæt tekst med kontroltegn?";
 "Text mit Zeilenumbruch einsetzen?" = "Indsæt tekst med et linjeskift?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Indsæt tekst med {} linjeskift?";

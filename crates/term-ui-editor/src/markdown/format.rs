@@ -1,6 +1,7 @@
 //! The format commands of splat's toolbar as source edits: a style toggles on the selection or the word at the caret,
 //! a block kind toggles on the selected lines; each is one undo step.
 
+use ide_ui_common::alert::{Alert, Role, first};
 use objc2::MainThreadOnly;
 use objc2_app_kit::{NSPasteboard, NSPasteboardTypeString, NSTextField};
 use objc2_foundation::{NSPoint, NSRect, NSSize};
@@ -8,7 +9,6 @@ use splat_i18n::t;
 use splat_markdown::commands::{self, Edit, InlineStyle, ListStyle};
 use splat_markdown::doc::AlertKind;
 use splat_markdown::text::TextAt;
-use term_ui::kit::alert::{Alert, Role, first};
 
 use super::{Command, apply, insert, text_and_selection};
 use crate::EditorTextView;

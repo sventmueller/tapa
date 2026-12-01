@@ -59,7 +59,7 @@ pub(crate) fn start(mtm: MainThreadMarker) {
     }
     term_ui::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
     apply_appearance(mtm, config.window.appearance);
-    term_ui::kit::ui_size::set(config.window.interface_font_size);
+    ide_ui_common::ui_size::set(config.window.interface_font_size);
     let themes = load_themes();
     if let Some(specs) = bundled_specs() {
         term_suggest::use_specs(specs);
@@ -158,7 +158,7 @@ fn load(always: bool) {
     }
     term_ui::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
     apply_appearance(app.mtm, config.window.appearance);
-    term_ui::kit::ui_size::set(config.window.interface_font_size);
+    ide_ui_common::ui_size::set(config.window.interface_font_size);
     let before = app.config();
     *app.bindings.borrow_mut() = config.bindings().0.into();
     *app.config.borrow_mut() = Rc::new(config);

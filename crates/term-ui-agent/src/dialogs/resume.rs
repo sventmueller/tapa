@@ -95,7 +95,7 @@ fn continue_session(tab: &AgentTab, resume: Resume) {
         && untouched
         && let Some(id) = tab.tab_id.get()
     {
-        use term_ui::workspace_host::Tabs;
+        use ide_ui_common::workspace_host::Tabs;
         controller.close_tab(id);
     }
 }

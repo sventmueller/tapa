@@ -202,6 +202,7 @@
 "Breite: {}" = "Độ rộng: {}";
 "Browser" = "Trình duyệt";
 "Browser: {}" = "Trình duyệt: {}";
+"CI" = "CI";
 "CI-Log: {}" = "Nhật ký CI: {}";
 "Cache gelesen: {}" = "Đã đọc từ bộ nhớ đệm: {}";
 "Cache geschrieben: {}" = "Đã ghi vào bộ nhớ đệm: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Commit (⌘↩)";
 "Committen und pushen" = "Commit và push";
 "Committen und synchronisieren" = "Commit và đồng bộ";
+"Container" = "Container";
 "Cursor" = "Con trỏ";
 "Dafür fehlt die Berechtigung." = "Không có quyền để thực hiện việc này.";
 "Daneben öffnen" = "Mở ở Bên cạnh";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Tệp: {}";
 "Dateiliste:" = "Danh sách tệp:";
 "Debug-Adapter" = "Bộ chuyển đổi gỡ lỗi";
+"Debuggen" = "Gỡ lỗi";
 "Deine Nachricht: {}" = "Tin nhắn của bạn: {}";
 "Denkaufwand:" = "Mức nỗ lực:";
 "Denken" = "Suy nghĩ";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Phiên:";
 "Skills" = "Skill";
 "Skills ein- und ausschalten" = "Bật và tắt skill";
+"Software Factory" = "Software Factory";
 "Spalten" = "cột";
 "Spalten:" = "Cột:";
 "Speicherdateien" = "Tệp bộ nhớ";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Tác nhân phụ “{}”";
 "Subagenten dieser Sitzung" = "Tác nhân phụ của phiên này";
 "Subagenten: {} laufend, {} beendet" = "Tác nhân phụ: {} đang chạy, {} đã kết thúc";
+"Suche" = "Tìm kiếm";
 "Suche schließen" = "Đóng tìm kiếm";
 "Suchen" = "Tìm";
 "Suchen oder Adresse eingeben" = "Tìm kiếm hoặc nhập địa chỉ";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Terminal và tác tử chạy trên máy tính mà ssh kết nối theo cách này; ở đó không có danh sách tệp và Git.";
 "Test" = "Kiểm thử";
+"Tests" = "Kiểm thử";
 "Text mit Steuerzeichen einsetzen?" = "Dán văn bản có ký tự điều khiển?";
 "Text mit Zeilenumbruch einsetzen?" = "Dán văn bản có ngắt dòng?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Dán văn bản có {} ngắt dòng?";

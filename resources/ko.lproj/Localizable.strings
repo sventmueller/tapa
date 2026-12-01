@@ -202,6 +202,7 @@
 "Breite: {}" = "너비: {}";
 "Browser" = "브라우저";
 "Browser: {}" = "브라우저: {}";
+"CI" = "CI";
 "CI-Log: {}" = "CI 로그: {}";
 "Cache gelesen: {}" = "캐시 읽기: {}";
 "Cache geschrieben: {}" = "캐시 쓰기: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "커밋(⌘↩)";
 "Committen und pushen" = "커밋 및 푸시";
 "Committen und synchronisieren" = "커밋 및 동기화";
+"Container" = "컨테이너";
 "Cursor" = "커서";
 "Dafür fehlt die Berechtigung." = "이 작업을 수행할 권한이 없습니다.";
 "Daneben öffnen" = "옆에 열기";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "파일: {}";
 "Dateiliste:" = "파일 목록:";
 "Debug-Adapter" = "디버그 어댑터";
+"Debuggen" = "디버그";
 "Deine Nachricht: {}" = "내 메시지: {}";
 "Denkaufwand:" = "추론 강도:";
 "Denken" = "생각";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "세션:";
 "Skills" = "스킬";
 "Skills ein- und ausschalten" = "스킬 켜기 및 끄기";
+"Software Factory" = "Software Factory";
 "Spalten" = "열";
 "Spalten:" = "열:";
 "Speicherdateien" = "메모리 파일";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "하위 에이전트 ‘{}’";
 "Subagenten dieser Sitzung" = "이 세션의 하위 에이전트";
 "Subagenten: {} laufend, {} beendet" = "하위 에이전트: 실행 중 {}, 종료 {}";
+"Suche" = "검색";
 "Suche schließen" = "검색 닫기";
 "Suchen" = "찾기";
 "Suchen oder Adresse eingeben" = "검색 또는 주소 입력";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "터미널: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "터미널과 에이전트는 ssh가 이렇게 연결하는 컴퓨터에서 실행됩니다. 그곳에서는 파일 목록과 Git을 사용할 수 없습니다.";
 "Test" = "테스트";
+"Tests" = "테스트";
 "Text mit Steuerzeichen einsetzen?" = "제어 문자가 포함된 텍스트를 붙여넣겠습니까?";
 "Text mit Zeilenumbruch einsetzen?" = "줄 바꿈이 포함된 텍스트를 붙여넣겠습니까?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "줄 바꿈이 {}개 포함된 텍스트를 붙여넣겠습니까?";

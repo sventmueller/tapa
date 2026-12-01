@@ -10,6 +10,7 @@ modalkit = { path = "../dango/vendor/modalkit" }
 
 [workspace.dependencies]
 ide-core = { path = "../dango/crates/ide-core" }
+ide-ui-common = { path = "../dango/crates/ide-ui-common" }
 ide-vim = { path = "../dango/crates/ide-vim" }
 term-acp = { path = "crates/term-acp" }
 term-agent-core = { path = "crates/term-agent-core" }
@@ -158,6 +159,7 @@ term-project.workspace = true
 term-seal.workspace = true
 term-session.workspace = true
 term-suggest.workspace = true
+ide-ui-common.workspace = true
 term-ui.workspace = true
 term-ui-icons.workspace = true
 term-ui-panes.workspace = true

@@ -5,7 +5,7 @@ use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
 
-use term_ui::workspace_host::{TabId, WorkspaceId};
+use ide_ui_common::workspace_host::{TabId, WorkspaceId};
 
 use crate::tab::{Tab, TabContent};
 
@@ -240,8 +240,8 @@ impl Workspace {
     }
 
     /// The handle the UI crates know it by.
-    pub(crate) fn handle(&self) -> term_ui::workspace_host::Workspace {
-        term_ui::workspace_host::Workspace::new(term_ui::workspace_host::WorkspaceId::new(self.id))
+    pub(crate) fn handle(&self) -> ide_ui_common::workspace_host::Workspace {
+        ide_ui_common::workspace_host::Workspace::new(ide_ui_common::workspace_host::WorkspaceId::new(self.id))
     }
 
     /// Shows `count` changed files on the Git symbol of its row; whether that changed the number.

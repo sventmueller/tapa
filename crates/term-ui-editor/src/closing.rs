@@ -5,14 +5,14 @@ use std::cell::Cell;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
+use ide_ui_common::alert::{Alert, Role};
 use objc2::rc::Retained;
 use objc2::{DefinedClass, MainThreadMarker};
 use objc2_app_kit::{NSAlertFirstButtonReturn, NSAlertSecondButtonReturn};
 use splat_i18n::{t, tf};
-use term_ui::kit::alert::{Alert, Role};
 
 use super::{EditorTextView, conflict, display_name, editor_of_tab, editors_in, open_editors, recovery, saving};
-use term_ui::workspace_host::{TabId, Workspace};
+use ide_ui_common::workspace_host::{TabId, Workspace};
 
 #[cfg(feature = "selftest")]
 mod selftest_probe;

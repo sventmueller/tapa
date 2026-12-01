@@ -18,7 +18,7 @@ use splat_i18n::{t, tf};
 use term_git::{Change, FileDiff, Hunk, Line, LineKind};
 
 use super::diff::DiffTab;
-use term_ui::kit::{center_in, label, ns, pin_sides, set_action};
+use ide_ui_common::util::{center_in, label, ns, pin_sides, set_action};
 
 pub(crate) const HUNK_HEIGHT: f64 = 30.0;
 const NUMBER_WIDTH: f64 = 46.0;
@@ -145,7 +145,7 @@ pub(crate) struct Ui {
 
 impl Ui {
     pub(crate) fn new(mtm: MainThreadMarker, tab: &DiffTab, path: &Path, side: &str) -> Ui {
-        let size = term_ui::kit::ui_size::scaled(term_ui::kit::style::CODE);
+        let size = ide_ui_common::ui_size::scaled(ide_ui_common::style::CODE);
         let regular = term_render::constant!(objc2_app_kit::NSFontWeightRegular);
         let font = NSFont::monospacedSystemFontOfSize_weight(size, regular);
         let number_font = NSFont::monospacedDigitSystemFontOfSize_weight((size - 1.0).max(9.0), regular);
@@ -164,7 +164,7 @@ impl Ui {
         let stack = NSStackView::new(mtm);
         stack.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
         stack.setAlignment(NSLayoutAttribute::Leading);
-        stack.setSpacing(term_ui::kit::style::space::NONE);
+        stack.setSpacing(ide_ui_common::style::space::NONE);
         stack.setEdgeInsets(NSEdgeInsets {
             top: 0.0,
             left: 0.0,
@@ -182,7 +182,7 @@ impl Ui {
         }
         scroll.setContentHuggingPriority_forOrientation(1.0, objc2_app_kit::NSLayoutConstraintOrientation::Vertical);
         tab.addSubview(&stack);
-        term_ui::kit::pin_edges(&stack, tab);
+        ide_ui_common::util::pin_edges(&stack, tab);
         tab.addSubview(&notice);
         center_in(&notice, &scroll);
         Ui {
@@ -251,7 +251,7 @@ impl Ui {
                 field.setTextColor(Some(&NSColor::secondaryLabelColor()));
                 field.setAlignment(NSTextAlignment::Right);
                 field.setStringValue(&ns(&number(value)));
-                term_ui::kit::set_label(&field, None);
+                ide_ui_common::util::set_label(&field, None);
             }
             "mark" => {
                 field.setFont(Some(&self.font));
@@ -268,14 +268,14 @@ impl Ui {
                     LineKind::Removed => t("entfernt"),
                     LineKind::Context => t("unverändert"),
                 };
-                term_ui::kit::set_label(&field, Some(spoken));
+                ide_ui_common::util::set_label(&field, Some(spoken));
             }
             _ => {
                 field.setFont(Some(&self.font));
                 field.setTextColor(Some(&NSColor::labelColor()));
                 field.setAlignment(NSTextAlignment::Left);
                 field.setStringValue(&ns(&shown(line)));
-                term_ui::kit::set_label(&field, None);
+                ide_ui_common::util::set_label(&field, None);
             }
         }
         field.into_super().into_super()
@@ -295,7 +295,7 @@ fn header(mtm: MainThreadMarker, tab: &DiffTab, path: &Path, side: &str) -> Reta
     let open = button(mtm, tab, t("Im Editor öffnen"), sel!(termDiffOpenFile:), -1);
     let row = NSStackView::new(mtm);
     row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    row.setSpacing(term_ui::kit::style::space::M);
+    row.setSpacing(ide_ui_common::style::space::M);
     row.setEdgeInsets(NSEdgeInsets {
         top: 8.0,
         left: 0.0,
@@ -370,7 +370,7 @@ pub(crate) fn hunk_header(
     let mtm = tab.mtm();
     let row = NSStackView::new(mtm);
     row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    row.setSpacing(term_ui::kit::style::space::S);
+    row.setSpacing(ide_ui_common::style::space::S);
     row.setEdgeInsets(NSEdgeInsets {
         top: 0.0,
         left: 8.0,
@@ -424,7 +424,7 @@ pub(crate) fn hunk_header(
             &hunk.new_start.to_string(),
         ],
     );
-    term_ui::kit::set_label(&title, Some(&spoken));
+    ide_ui_common::util::set_label(&title, Some(&spoken));
     row.addArrangedSubview(&title);
     row.into_super()
 }
@@ -435,7 +435,7 @@ fn button(mtm: MainThreadMarker, tab: &DiffTab, title: &str, action: Sel, tag: i
     set_action(&button, tab, action);
     button.setBezelStyle(NSBezelStyle::Push);
     button.setControlSize(NSControlSize::Small);
-    button.setFont(Some(&term_ui::kit::style::small_system()));
+    button.setFont(Some(&ide_ui_common::style::small_system()));
     button.setTag(tag);
     button
 }

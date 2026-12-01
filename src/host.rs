@@ -4,10 +4,10 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use ide_ui_common::workspace_host::WindowId;
 use term_base::Spawner;
 use term_config::Config;
 use term_config::theme::Themes;
-use term_ui::kit::WindowId;
 use term_ui::{Change, Opened};
 
 use crate::state::{app, try_app};

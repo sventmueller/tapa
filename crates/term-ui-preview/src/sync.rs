@@ -14,9 +14,9 @@ use splat_markdown::text::Byte;
 use splat_preview::layout::Layout;
 use splat_preview::map::{Index, ParaPos, Shown, preview_offset};
 
+use ide_ui_common::util::{guarded, main_soon};
 use objc2_app_kit::NSTextView;
 use term_render::constant;
-use term_ui::kit::{guarded, main_soon};
 use term_ui_editor::EditorSerial;
 
 use super::markdown::Preview;

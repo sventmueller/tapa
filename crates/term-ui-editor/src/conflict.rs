@@ -2,6 +2,8 @@
 //! offers the differences, a three-way merge against the version the text started from, the file's version and the
 //! editor's own, and stays until one is chosen; typing goes on meanwhile, and a further change of the file updates it.
 
+use ide_ui_common::alert::{Alert, Role};
+use ide_ui_common::workspace_host::Tabs;
 use objc2::rc::Retained;
 use objc2::runtime::Sel;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, sel};
@@ -14,8 +16,6 @@ use objc2_foundation::{NSEdgeInsets, NSRange, NSSize};
 use splat_i18n::{t, tf};
 use term_document::merge::{self, Reconciliation};
 use term_document::{DiskCheck, FileContent, Outcome};
-use term_ui::kit::alert::{Alert, Role};
-use term_ui::workspace_host::Tabs;
 
 use super::view::EditorTextView;
 use super::{display_name, update_dirty};
@@ -58,10 +58,10 @@ impl Bar {
             .setContentCompressionResistancePriority_forOrientation(200.0, NSLayoutConstraintOrientation::Horizontal);
         let buttons = NSStackView::new(mtm);
         buttons.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-        buttons.setSpacing(term_ui::kit::style::space::S);
+        buttons.setSpacing(ide_ui_common::style::space::S);
         let row = NSStackView::new(mtm);
         row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-        row.setSpacing(term_ui::kit::style::space::M);
+        row.setSpacing(ide_ui_common::style::space::M);
         row.setEdgeInsets(NSEdgeInsets {
             top: 0.0,
             left: 0.0,
@@ -107,7 +107,7 @@ impl Bar {
         self.collapsed.setActive(false);
         self.view.setHidden(false);
         if changed {
-            term_ui::kit::panel::announce(target.mtm(), message);
+            ide_ui_common::panel::announce(target.mtm(), message);
         }
     }
 
@@ -123,7 +123,7 @@ fn button(target: &EditorTextView, title: &str, action: Sel) -> Retained<NSButto
     set_action(&button, target, action);
     button.setBezelStyle(NSBezelStyle::Push);
     button.setControlSize(NSControlSize::Small);
-    button.setFont(Some(&term_ui::kit::style::small_system()));
+    button.setFont(Some(&ide_ui_common::style::small_system()));
     button
 }
 

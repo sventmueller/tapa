@@ -13,8 +13,8 @@ use splat_i18n::t;
 use super::model::Phase;
 use super::model::RowKey;
 use super::panel::{self, GitPanel};
-use term_ui::kit::{guarded, item, separator, set_target, submenu};
-use term_ui::workspace_host::Workspace;
+use ide_ui_common::util::{guarded, item, separator, set_target, submenu};
+use ide_ui_common::workspace_host::Workspace;
 
 thread_local! {
     static COMMANDS: OnceCell<Retained<GitCommands>> = const { OnceCell::new() };

@@ -9,10 +9,10 @@ use objc2::rc::Weak;
 use objc2_app_kit::NSTextField;
 use std::time::Duration;
 
+use ide_ui_common::workspace_host::Trust;
 use splat_i18n::tf;
 use term_agents::{AgentPath, FailureKind, Launch, LaunchError, UserChoices};
 use term_thread::{Change, Thread};
-use term_ui::workspace_host::Trust;
 
 use super::driven::Driven;
 use super::source::{Problem, Source};
@@ -79,7 +79,7 @@ impl Launcher {
         let mut thread = tab.snapshot();
         thread.apply_all(super::waiting::hidden(tab.state.borrow().queue()));
         if let Err(why) = crate::common::util::spawn("claude-start", move || {
-            let env = term_ui::workspace_host::environment_for(&cwd, Duration::from_secs(15));
+            let env = term_ui::environment_for(&cwd, Duration::from_secs(15));
             let exe = term_agents::prepare::find_claude(&env);
             let empty = thread.entries(&term_thread::Lane::Main).is_empty();
             let thread = match (transcript, session) {

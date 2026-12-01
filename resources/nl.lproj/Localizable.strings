@@ -202,6 +202,7 @@
 "Breite: {}" = "Breedte: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
+"CI" = "CI";
 "CI-Log: {}" = "CI-log: {}";
 "Cache gelesen: {}" = "Cache gelezen: {}";
 "Cache geschrieben: {}" = "Cache geschreven: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Commit (⌘↩)";
 "Committen und pushen" = "Commit en push";
 "Committen und synchronisieren" = "Commit en synchroniseer";
+"Container" = "Containers";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Hiervoor ontbreekt de toestemming.";
 "Daneben öffnen" = "Open ernaast";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Bestanden: {}";
 "Dateiliste:" = "Bestandslijst:";
 "Debug-Adapter" = "Debugadapter";
+"Debuggen" = "Debug";
 "Deine Nachricht: {}" = "Je bericht: {}";
 "Denkaufwand:" = "Inspanning:";
 "Denken" = "Denken";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Sessies:";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Schakel skills in en uit";
+"Software Factory" = "Software Factory";
 "Spalten" = "kolommen";
 "Spalten:" = "Kolommen:";
 "Speicherdateien" = "Geheugenbestanden";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Subagent '{}'";
 "Subagenten dieser Sitzung" = "Subagents van deze sessie";
 "Subagenten: {} laufend, {} beendet" = "Subagents: {} actief, {} beëindigd";
+"Suche" = "Zoeken";
 "Suche schließen" = "Sluit zoeken";
 "Suchen" = "Zoek";
 "Suchen oder Adresse eingeben" = "Zoek of voer adres in";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Terminals en agenten draaien op de computer die ssh zo bereikt; de bestandenlijst en Git zijn daar niet beschikbaar.";
 "Test" = "Test";
+"Tests" = "Tests";
 "Text mit Steuerzeichen einsetzen?" = "Tekst met stuurtekens plakken?";
 "Text mit Zeilenumbruch einsetzen?" = "Tekst met een regeleinde plakken?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Tekst met {} regeleinden plakken?";

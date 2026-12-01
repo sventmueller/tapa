@@ -3,6 +3,7 @@
 
 use std::ops::Range;
 
+use ide_ui_common::alert::{Alert, Role, first};
 use objc2::runtime::AnyObject;
 use objc2::{DefinedClass, MainThreadOnly};
 use objc2_app_kit::NSTextField;
@@ -10,7 +11,6 @@ use objc2_app_kit::NSTextInputClient;
 use objc2_foundation::{NSAttributedString, NSNotFound, NSPoint, NSRange, NSRect, NSSize, NSString};
 use splat_i18n::t;
 use term_document::typing::{self, Step};
-use term_ui::kit::alert::{Alert, Role, first};
 
 use super::view::EditorTextView;
 use crate::util::ns;

@@ -5,6 +5,7 @@
 use std::cell::RefCell;
 use std::path::PathBuf;
 
+use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -12,7 +13,6 @@ use objc2_app_kit::{NSApplication, NSEventType, NSMenu, NSMenuDelegate, NSMenuIt
 use objc2_foundation::{NSObject, NSObjectProtocol, NSPoint, NSString};
 use splat_i18n::t;
 use term_base::guarded;
-use term_ui::kit::{self, ns};
 use term_ui_agent::Agent;
 
 use crate::state::try_app;
@@ -80,7 +80,7 @@ impl AgentMenu {
         let delegate: Retained<AgentMenu> = unsafe { msg_send![super(this), init] };
         let title = t("Neue Agent-Sitzung");
         let label = ns(title);
-        item.setImage(kit::symbol("sparkles", title).as_deref());
+        item.setImage(ide_ui_common::util::symbol("sparkles", title).as_deref());
         item.setLabel(&label);
         item.setPaletteLabel(&label);
         item.setToolTip(Some(&label));
@@ -95,7 +95,7 @@ impl AgentMenu {
         let menu = NSMenu::new(mtm);
         menu.setAutoenablesItems(false);
         // AppKit never opens an empty menu, so it would never ask the delegate to list the agents in place of this.
-        let waiting = kit::item(mtm, "", None, "");
+        let waiting = ide_ui_common::util::item(mtm, "", None, "");
         waiting.setEnabled(false);
         menu.addItem(&waiting);
         menu.setDelegate(Some(ProtocolObject::from_ref(&*delegate)));
@@ -194,13 +194,13 @@ impl AgentMenu {
         menu.removeAllItems();
         let target: &AnyObject = self;
         for (at, (agent, installed)) in offered.iter().enumerate() {
-            let item = kit::item(self.mtm(), agent.name(), Some(sel!(termNewAgent:)), "");
+            let item = ide_ui_common::util::item(self.mtm(), agent.name(), Some(sel!(termNewAgent:)), "");
             item.setTag(isize::try_from(at).unwrap_or(isize::MAX));
             item.setEnabled(*installed);
             if !installed {
                 item.setToolTip(Some(&ns(t("Das Programm ist nicht installiert."))));
             }
-            kit::set_target(&item, target);
+            ide_ui_common::util::set_target(&item, target);
             menu.addItem(&item);
         }
         *self.ivars().agents.borrow_mut() = offered.into_iter().map(|(agent, _)| agent).collect();

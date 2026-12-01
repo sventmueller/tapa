@@ -1,6 +1,6 @@
 //! The agent tab: one Claude, Codex, OpenCode or ACP session per tab in the base path of its workspace, with its
 //! timeline, composer and status (E21), as the official Claude Code extension shows it, drawn natively. The crate
-//! knows a workspace only by its id (`term_ui::workspace_host::Workspace`) and reaches the app's terminals, the files
+//! knows a workspace only by its id (`ide_ui_common::workspace_host::Workspace`) and reaches the app's terminals, the files
 //! of the base path, trust and notifications through its `Host` (E3).
 //!
 //! Every tab runs its session in one `term_agents::Registry` the crate keeps, which starts its processes through
@@ -82,7 +82,7 @@ pub mod work;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use term_ui::workspace_host::{AsWorkspace, Notices, Workspace};
+use ide_ui_common::workspace_host::{AsWorkspace, Notices, Workspace};
 
 pub use acp::{AcpAgent, Agent, AgentLook, agent_name, set_offer};
 pub use acp_install::{confirm_install, fetch_register, install_plan, progress_text};
@@ -93,10 +93,10 @@ pub use dialogs::remove_claude_rule;
 pub use format::{age, elapsed, tokens};
 pub(crate) use format::{iso_time, time_of_day};
 pub use host::{AgentChoice, Hit, Host, host, install, state};
+pub use ide_ui_common::workspace_host::AgentStatus;
 pub use source::Resume;
 pub use stop::Stop;
 pub use tab::AgentTab;
-pub use term_ui::workspace_host::AgentStatus;
 pub use text_size::{CHAT_FONT_MAX, CHAT_FONT_MIN, CHAT_FONT_SIZE, current as text_size, set_text_size};
 pub use ui::{framed, icon, insets, separator};
 
@@ -223,7 +223,7 @@ pub fn agents(base: &std::path::Path) -> Vec<Agent> {
         return found.clone();
     }
     let found = find_agents(base);
-    if term_ui::workspace_host::try_environment(std::time::Duration::ZERO).is_some() {
+    if ide_ui_common::workspace_host::try_environment(std::time::Duration::ZERO).is_some() {
         state.offered.borrow_mut().insert(base.to_path_buf(), found.clone());
     }
     found
@@ -248,7 +248,7 @@ pub fn agent_searches() -> u64 {
 fn find_agents(base: &std::path::Path) -> Vec<Agent> {
     #[cfg(feature = "selftest")]
     SEARCHES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-    let env = &term_ui::workspace_host::environment_for(base, std::time::Duration::ZERO)[..];
+    let env = &term_ui::environment_for(base, std::time::Duration::ZERO)[..];
     let mut agents: Vec<Agent> = [Agent::Claude, Agent::Codex, Agent::OpenCode]
         .into_iter()
         .filter(|agent| agent.offered() && agent.installed(env, base))

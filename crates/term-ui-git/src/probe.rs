@@ -9,7 +9,7 @@ use objc2_app_kit::NSAccessibility;
 
 use super::model::RowKey;
 use super::panel;
-use term_ui::workspace_host::AsWorkspace;
+use ide_ui_common::workspace_host::AsWorkspace;
 
 /// A stash entry as its row shows it: commit, message.
 pub(crate) type StashSeen = (term_git::CommitId, String);

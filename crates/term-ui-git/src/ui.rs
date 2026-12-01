@@ -17,9 +17,9 @@ use super::model::Phase;
 use super::panel::GitPanel;
 use super::rows::GitOutlineView;
 use super::text::Problem;
-use term_ui::kit::panel::{header_button, header_row};
-use term_ui::kit::ui_size::{self, Aspect};
-use term_ui::kit::{activate, borderless_button, label, ns, pin_edges, pin_sides, set_action, symbol};
+use ide_ui_common::panel::{header_button, header_row};
+use ide_ui_common::ui_size::{self, Aspect};
+use ide_ui_common::util::{activate, borderless_button, label, ns, pin_edges, pin_sides, set_action, symbol};
 
 /// How far the panel's content keeps from the sidebar's edges: as far as the panel's title.
 pub(super) const MARGIN: f64 = 8.0;
@@ -66,7 +66,7 @@ impl Ui {
         content.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
         content.setAlignment(NSLayoutAttribute::Leading);
         content.setDistribution(NSStackViewDistribution::Fill);
-        ui_size::follow_spacing(&content, term_ui::kit::style::space::M);
+        ui_size::follow_spacing(&content, ide_ui_common::style::space::M);
         for view in [&*empty, &content as &NSView] {
             page.addSubview(view);
             pin_edges(view, &page);
@@ -247,7 +247,7 @@ impl Banner {
         ui_size::set_font(&title, &NSFont::boldSystemFontOfSize(NSFont::smallSystemFontSize()));
         title.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
         let detail = NSTextField::wrappingLabelWithString(&ns(""), mtm);
-        ui_size::set_font(&detail, &term_ui::kit::style::small_system());
+        ui_size::set_font(&detail, &ide_ui_common::style::small_system());
         detail.setTextColor(Some(&NSColor::secondaryLabelColor()));
         // Text in the sidebar never makes it wider; it wraps or is cut instead.
         for text in [&title, &detail] {
@@ -262,7 +262,7 @@ impl Banner {
             set_action(&button, panel, action);
             button.setBezelStyle(NSBezelStyle::Push);
             ui_size::follow_control_size(&button, NSControlSize::Small);
-            ui_size::set_font(&button, &term_ui::kit::style::small_system());
+            ui_size::set_font(&button, &ide_ui_common::style::small_system());
             button.setContentCompressionResistancePriority_forOrientation(
                 100.0,
                 NSLayoutConstraintOrientation::Horizontal,
@@ -273,13 +273,13 @@ impl Banner {
         let abort = button(t("Vorgang abbrechen …"), sel!(termGitAbort:));
         let buttons = NSStackView::new(mtm);
         buttons.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-        ui_size::follow_spacing(&buttons, term_ui::kit::style::space::S);
+        ui_size::follow_spacing(&buttons, ide_ui_common::style::space::S);
         buttons.addArrangedSubview(&resume);
         buttons.addArrangedSubview(&abort);
         let stack = NSStackView::new(mtm);
         stack.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
         stack.setAlignment(NSLayoutAttribute::Leading);
-        ui_size::follow_spacing(&stack, term_ui::kit::style::space::XS);
+        ui_size::follow_spacing(&stack, ide_ui_common::style::space::XS);
         for row in [&*title as &NSView, &detail, &buttons] {
             stack.addArrangedSubview(row);
         }
@@ -307,8 +307,8 @@ fn branch_row(mtm: MainThreadMarker) -> (Retained<NSStackView>, Retained<NSPopUp
         false,
     );
     ui_size::follow_control_size(&popup, NSControlSize::Small);
-    ui_size::set_font(&popup, &term_ui::kit::style::small_system());
-    term_ui::kit::set_label(&popup, Some(t("Branch")));
+    ui_size::set_font(&popup, &ide_ui_common::style::small_system());
+    ide_ui_common::util::set_label(&popup, Some(t("Branch")));
     popup.setToolTip(Some(&ns(t("Branch wechseln oder anlegen"))));
     popup.setContentCompressionResistancePriority_forOrientation(200.0, NSLayoutConstraintOrientation::Horizontal);
     popup.setContentHuggingPriority_forOrientation(200.0, NSLayoutConstraintOrientation::Horizontal);
@@ -338,7 +338,7 @@ fn header(mtm: MainThreadMarker, panel: &GitPanel) -> Header {
     }
     let before = distance.clone();
     ui_size::keep(&*row, Aspect::Layout, move |row| {
-        row.setCustomSpacing_afterView(ui_size::scaled(term_ui::kit::style::space::S), &before);
+        row.setCustomSpacing_afterView(ui_size::scaled(ide_ui_common::style::space::S), &before);
     });
     (row, distance, [fetch, pull, push])
 }
@@ -363,7 +363,7 @@ fn progress_row(
     ui_size::follow_length(&width, 56.0);
     width.setActive(true);
     let text = label(mtm, "");
-    ui_size::set_font(&text, &term_ui::kit::style::small_system());
+    ui_size::set_font(&text, &ide_ui_common::style::small_system());
     text.setTextColor(Some(&NSColor::secondaryLabelColor()));
     text.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
     text.setContentCompressionResistancePriority_forOrientation(100.0, NSLayoutConstraintOrientation::Horizontal);
@@ -371,14 +371,14 @@ fn progress_row(
         mtm,
         "xmark.circle.fill",
         t("Abbrechen"),
-        term_ui::kit::style::symbol::SMALL,
+        ide_ui_common::style::symbol::SMALL,
         Some(panel),
         sel!(termGitCancel:),
     );
     cancel.setContentTintColor(Some(&NSColor::secondaryLabelColor()));
     let row = NSStackView::new(mtm);
     row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    ui_size::follow_spacing(&row, term_ui::kit::style::space::S);
+    ui_size::follow_spacing(&row, ide_ui_common::style::space::S);
     row.addView_inGravity(&progress, NSStackViewGravity::Leading);
     row.addView_inGravity(&text, NSStackViewGravity::Leading);
     row.addView_inGravity(&cancel, NSStackViewGravity::Trailing);
@@ -390,15 +390,15 @@ fn untrusted_row(mtm: MainThreadMarker, panel: &GitPanel) -> Retained<NSView> {
     let icon = NSImageView::new(mtm);
     ui_size::follow_symbol_image(&icon, "lock.shield", "");
     icon.setContentTintColor(Some(&NSColor::secondaryLabelColor()));
-    term_ui::kit::hide_from_voiceover(&icon);
+    ide_ui_common::util::hide_from_voiceover(&icon);
     icon.setContentHuggingPriority_forOrientation(750.0, NSLayoutConstraintOrientation::Horizontal);
     let text = label(mtm, t("Arbeitsbereich nicht vertraut"));
-    ui_size::set_font(&text, &term_ui::kit::style::small_system());
+    ui_size::set_font(&text, &ide_ui_common::style::small_system());
     text.setTextColor(Some(&NSColor::secondaryLabelColor()));
     text.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
     text.setContentCompressionResistancePriority_forOrientation(100.0, NSLayoutConstraintOrientation::Horizontal);
     let trust = borderless_button(mtm, t("Arbeitsbereich vertrauen"), Some(panel), sel!(termGitTrust:));
-    ui_size::set_font(&trust, &term_ui::kit::style::small_system());
+    ui_size::set_font(&trust, &ide_ui_common::style::small_system());
     trust.setContentTintColor(Some(&NSColor::controlAccentColor()));
     trust.setContentCompressionResistancePriority_forOrientation(100.0, NSLayoutConstraintOrientation::Horizontal);
     let row = NSView::new(mtm);
@@ -408,8 +408,8 @@ fn untrusted_row(mtm: MainThreadMarker, panel: &GitPanel) -> Retained<NSView> {
     }
     let gap = text
         .leadingAnchor()
-        .constraintEqualToAnchor_constant(&icon.trailingAnchor(), term_ui::kit::style::space::S);
-    ui_size::follow_length(&gap, term_ui::kit::style::space::S);
+        .constraintEqualToAnchor_constant(&icon.trailingAnchor(), ide_ui_common::style::space::S);
+    ui_size::follow_length(&gap, ide_ui_common::style::space::S);
     activate([
         icon.leadingAnchor().constraintEqualToAnchor(&row.leadingAnchor()),
         icon.centerYAnchor().constraintEqualToAnchor(&text.centerYAnchor()),
@@ -438,10 +438,10 @@ fn problem_row(
     icon.setContentTintColor(Some(&NSColor::systemOrangeColor()));
     icon.setContentHuggingPriority_forOrientation(750.0, NSLayoutConstraintOrientation::Horizontal);
     let text = NSTextField::wrappingLabelWithString(&ns(""), mtm);
-    ui_size::set_font(&text, &term_ui::kit::style::small_system());
+    ui_size::set_font(&text, &ide_ui_common::style::small_system());
     text.setSelectable(true);
     let output = borderless_button(mtm, t("Details …"), Some(panel), sel!(termGitShowOutput:));
-    ui_size::set_font(&output, &term_ui::kit::style::small_system());
+    ui_size::set_font(&output, &ide_ui_common::style::small_system());
     output.setContentTintColor(Some(&NSColor::controlAccentColor()));
     let dismiss = ui_size::symbol_button(
         mtm,
@@ -455,13 +455,13 @@ fn problem_row(
     let texts = NSStackView::new(mtm);
     texts.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
     texts.setAlignment(NSLayoutAttribute::Leading);
-    ui_size::follow_spacing(&texts, term_ui::kit::style::space::XXS);
+    ui_size::follow_spacing(&texts, ide_ui_common::style::space::XXS);
     texts.addArrangedSubview(&text);
     texts.addArrangedSubview(&output);
     let row = NSStackView::new(mtm);
     row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
     row.setAlignment(NSLayoutAttribute::Top);
-    ui_size::follow_spacing(&row, term_ui::kit::style::space::S);
+    ui_size::follow_spacing(&row, ide_ui_common::style::space::S);
     row.addView_inGravity(&icon, NSStackViewGravity::Leading);
     row.addView_inGravity(&texts, NSStackViewGravity::Leading);
     row.addView_inGravity(&dismiss, NSStackViewGravity::Trailing);
@@ -501,7 +501,7 @@ fn message_box(
     placeholder.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
     placeholder
         .setContentCompressionResistancePriority_forOrientation(100.0, NSLayoutConstraintOrientation::Horizontal);
-    term_ui::kit::hide_from_voiceover(&placeholder);
+    ide_ui_common::util::hide_from_voiceover(&placeholder);
     container.addSubview(&placeholder);
     placeholder.setTranslatesAutoresizingMaskIntoConstraints(false);
     activate([
@@ -526,7 +526,7 @@ fn commit_row(
     let amend = unsafe { NSButton::checkboxWithTitle_target_action(&ns(t("Letzten Commit ändern")), None, None, mtm) };
     set_action(&amend, panel, sel!(termGitAmend:));
     ui_size::follow_control_size(&amend, NSControlSize::Small);
-    ui_size::set_font(&amend, &term_ui::kit::style::small_system());
+    ui_size::set_font(&amend, &ide_ui_common::style::small_system());
     amend.setContentCompressionResistancePriority_forOrientation(100.0, NSLayoutConstraintOrientation::Horizontal);
     // SAFETY: Without a target and an action the button sends nothing until `set_action` gives it both.
     let commit = unsafe { NSButton::buttonWithTitle_target_action(&ns(t("Commit")), None, None, mtm) };
@@ -547,10 +547,10 @@ fn commit_row(
     let width = more.widthAnchor().constraintEqualToConstant(34.0);
     ui_size::follow_length(&width, 34.0);
     width.setActive(true);
-    term_ui::kit::set_label(&more, Some(t("Weitere Commit-Aktionen")));
+    ide_ui_common::util::set_label(&more, Some(t("Weitere Commit-Aktionen")));
     more.setToolTip(Some(&ns(t("Weitere Commit-Aktionen"))));
     if let Some(menu) = more.menu() {
-        menu.addItem(&term_ui::kit::item(mtm, "", None, ""));
+        menu.addItem(&ide_ui_common::util::item(mtm, "", None, ""));
         for (title, action) in [
             (t("Committen und pushen"), Some(sel!(termGitCommitPush:))),
             (t("Committen und synchronisieren"), Some(sel!(termGitCommitSync:))),
@@ -559,25 +559,25 @@ fn commit_row(
             (t("Nur Vorgemerktes stashen"), Some(sel!(termGitStashStaged:))),
         ] {
             let Some(action) = action else {
-                menu.addItem(&term_ui::kit::separator(mtm));
+                menu.addItem(&ide_ui_common::util::separator(mtm));
                 continue;
             };
-            let entry = term_ui::kit::item(mtm, title, Some(action), "");
-            term_ui::kit::set_target(&entry, panel);
+            let entry = ide_ui_common::util::item(mtm, title, Some(action), "");
+            ide_ui_common::util::set_target(&entry, panel);
             menu.addItem(&entry);
         }
     }
     commit.setContentHuggingPriority_forOrientation(1.0, NSLayoutConstraintOrientation::Horizontal);
     let buttons = NSStackView::new(mtm);
     buttons.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    ui_size::follow_spacing(&buttons, term_ui::kit::style::space::XS);
+    ui_size::follow_spacing(&buttons, ide_ui_common::style::space::XS);
     buttons.addArrangedSubview(&commit);
     buttons.addArrangedSubview(&more);
     // Two lines, as the sidebar at its narrowest has no room for the checkbox's whole title beside the buttons.
     let row = NSStackView::new(mtm);
     row.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
     row.setAlignment(NSLayoutAttribute::Leading);
-    ui_size::follow_spacing(&row, term_ui::kit::style::space::M);
+    ui_size::follow_spacing(&row, ide_ui_common::style::space::M);
     row.addArrangedSubview(&amend);
     row.addArrangedSubview(&buttons);
     buttons
@@ -588,8 +588,8 @@ fn commit_row(
 }
 
 fn outline(mtm: MainThreadMarker, panel: &GitPanel) -> (Retained<NSScrollView>, Retained<GitOutlineView>) {
-    let view = GitOutlineView::new(mtm, term_ui::kit::panel::LIST_FRAME);
-    let scroll = term_ui::kit::panel::source_list_outline(mtm, &view, "git", t("Git-Änderungen"));
+    let view = GitOutlineView::new(mtm, ide_ui_common::panel::LIST_FRAME);
+    let scroll = ide_ui_common::panel::source_list_outline(mtm, &view, "git", t("Git-Änderungen"));
     ui_size::follow_row_heights(&view);
     // Without a gap between rows the graph's lines run on from one commit to the next.
     view.setIntercellSpacing(NSSize::new(3.0, 0.0));
@@ -625,7 +625,7 @@ pub fn empty_state(
     let stack = NSStackView::new(mtm);
     stack.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
     stack.setAlignment(NSLayoutAttribute::CenterX);
-    ui_size::follow_spacing(&stack, term_ui::kit::style::space::M);
+    ui_size::follow_spacing(&stack, ide_ui_common::style::space::M);
     stack.setEdgeInsets(NSEdgeInsets {
         top: 0.0,
         left: 0.0,
@@ -646,11 +646,11 @@ pub fn empty_state(
         stack.addArrangedSubview(&view);
     }
     let heading = label(mtm, title);
-    ui_size::set_font(&heading, &NSFont::boldSystemFontOfSize(term_ui::kit::style::HEADING));
+    ui_size::set_font(&heading, &NSFont::boldSystemFontOfSize(ide_ui_common::style::HEADING));
     heading.setAlignment(NSTextAlignment::Center);
     stack.addArrangedSubview(&heading);
     let explanation = NSTextField::wrappingLabelWithString(&ns(detail), mtm);
-    ui_size::set_system_font(&explanation, term_ui::kit::style::BODY);
+    ui_size::set_system_font(&explanation, ide_ui_common::style::BODY);
     explanation.setTextColor(Some(&NSColor::secondaryLabelColor()));
     explanation.setAlignment(NSTextAlignment::Center);
     explanation.setPreferredMaxLayoutWidth(180.0);

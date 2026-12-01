@@ -3,6 +3,8 @@
 
 use std::cell::RefCell;
 
+use ide_ui_common::style::{self, space};
+use ide_ui_common::ui_size;
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::AnyObject;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -13,8 +15,6 @@ use objc2_app_kit::{
 use objc2_foundation::{NSEdgeInsets, NSObjectProtocol, NSRect};
 use splat_i18n::t;
 use splat_markdown::doc::AlertKind;
-use term_ui::kit::style::{self, space};
-use term_ui::kit::ui_size;
 
 use super::Command;
 use super::format::{Choice, languages};
@@ -342,7 +342,7 @@ fn menu_button(mtm: MainThreadMarker, menu: Menu, symbol: &str, target: &BarTarg
     let (name, title) = (symbol.to_owned(), menu.title());
     ui_size::keep(&*head, ui_size::Aspect::Symbol, move |head| {
         let size = ui_size::scaled(style::symbol::SMALL);
-        head.setImage(term_ui::kit::symbol_at(&name, title, size).as_deref());
+        head.setImage(ide_ui_common::util::symbol_at(&name, title, size).as_deref());
     });
     popup.setContentTintColor(Some(&NSColor::secondaryLabelColor()));
     popup.setToolTip(Some(&ns(title)));

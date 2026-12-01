@@ -23,8 +23,8 @@ use splat_render::picture::Rendered;
 use splat_render::remote;
 use splat_render::render::{Drawn, RenderCtx};
 
+use ide_ui_common::workspace_host::{Trust, Workspace, WorkspaceId};
 use term_base::{main_after, main_soon};
-use term_ui::workspace_host::{Trust, Workspace, WorkspaceId};
 use term_ui_editor::EditorSerial;
 
 use super::page::Views;

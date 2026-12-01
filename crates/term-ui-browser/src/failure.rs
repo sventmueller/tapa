@@ -12,7 +12,7 @@ use objc2_foundation::NSError;
 use splat_i18n::{t, tf};
 
 use super::address;
-use term_ui::kit::{activate, label, ns, set_action, symbol};
+use ide_ui_common::util::{activate, label, ns, set_action, symbol};
 #[cfg(feature = "selftest")]
 mod selftest_probe;
 
@@ -158,7 +158,7 @@ impl FailurePage {
         )));
         image.setContentTintColor(Some(&NSColor::tertiaryLabelColor()));
         let heading = label(mtm, "");
-        heading.setFont(Some(&NSFont::boldSystemFontOfSize(term_ui::kit::style::PAGE_HEADING)));
+        heading.setFont(Some(&NSFont::boldSystemFontOfSize(ide_ui_common::style::PAGE_HEADING)));
         heading.setAlignment(NSTextAlignment::Center);
         let detail = NSTextField::wrappingLabelWithString(&ns(""), mtm);
         detail.setTextColor(Some(&NSColor::secondaryLabelColor()));
@@ -176,17 +176,17 @@ impl FailurePage {
         let proceed = button(t("Trotzdem öffnen"), sel!(termBrowserProceed:));
         let buttons = NSStackView::new(mtm);
         buttons.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-        buttons.setSpacing(term_ui::kit::style::space::L);
+        buttons.setSpacing(ide_ui_common::style::space::L);
         buttons.addArrangedSubview(&retry);
         buttons.addArrangedSubview(&proceed);
         let stack = NSStackView::new(mtm);
         stack.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
         stack.setAlignment(NSLayoutAttribute::CenterX);
-        stack.setSpacing(term_ui::kit::style::space::L);
+        stack.setSpacing(ide_ui_common::style::space::L);
         for view in [&*image as &NSView, &heading, &detail, &buttons] {
             stack.addArrangedSubview(view);
         }
-        stack.setCustomSpacing_afterView(term_ui::kit::style::space::SECTION, &detail);
+        stack.setCustomSpacing_afterView(ide_ui_common::style::space::SECTION, &detail);
         let view = NSView::new(mtm);
         view.addSubview(&stack);
         stack.setTranslatesAutoresizingMaskIntoConstraints(false);

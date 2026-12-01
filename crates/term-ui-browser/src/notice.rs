@@ -13,8 +13,8 @@ use objc2_app_kit::{
 use objc2_foundation::{NSArray, NSEdgeInsets, NSURL};
 use splat_i18n::{t, tf};
 
+use ide_ui_common::util::{borderless_button, label, ns, symbol, symbol_button};
 use term_render::constant;
-use term_ui::kit::{borderless_button, label, ns, symbol, symbol_button};
 
 pub(crate) struct Notice {
     view: Retained<NSView>,
@@ -52,7 +52,7 @@ impl Notice {
         let row = NSStackView::new(mtm);
         row.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
         row.setAlignment(NSLayoutAttribute::CenterY);
-        row.setSpacing(term_ui::kit::style::space::M);
+        row.setSpacing(ide_ui_common::style::space::M);
         row.setEdgeInsets(NSEdgeInsets {
             top: 5.0,
             left: 12.0,

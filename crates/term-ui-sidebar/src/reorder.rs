@@ -1,6 +1,7 @@
 //! Dragging a workspace's row to another place in the list; rows marked fixed, the Terminal, keep their place at the
 //! top and cannot be dragged or dropped above.
 
+use ide_ui_common::util::ns;
 use objc2::DefinedClass;
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
@@ -9,7 +10,6 @@ use objc2_app_kit::{
     NSTableViewDraggingDestinationFeedbackStyle, NSTableViewDropOperation,
 };
 use objc2_foundation::NSArray;
-use term_ui::kit::ns;
 
 use crate::view::Sidebar;
 

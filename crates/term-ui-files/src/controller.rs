@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
+use ide_ui_common::alert::{Alert, Role, first, warn};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, NSObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly};
@@ -14,13 +15,12 @@ use objc2_app_kit::{
 use objc2_foundation::{NSArray, NSFileManager, NSMutableIndexSet, NSPoint, NSRect, NSSize, NSURL};
 use splat_i18n::t;
 use term_project::Entry;
-use term_ui::kit::alert::{Alert, Role, first, warn};
 
+use ide_ui_common::util::{FlagGuard, main_after, ns};
 use term_project::files_panel::{
     Changes, Command, Effect, Kind, Live, MenuEntry, Model, Naming, changes, is_inside, valid_name,
 };
 use term_render::constant;
-use term_ui::kit::{FlagGuard, main_after, ns};
 
 use crate::view::{FileTreeSource, Pending, path_of};
 
@@ -136,7 +136,7 @@ impl FileTreeSource {
         // Reloading inside the collapse notification could change rows the outline view is still collapsing.
         if first {
             let panel = ivars.id;
-            term_ui::kit::main_soon(move || {
+            ide_ui_common::util::main_soon(move || {
                 crate::panel::with(panel, |source| {
                     if let Some(view) = source.outline() {
                         source.settle(&view);
@@ -340,10 +340,10 @@ impl FileTreeSource {
 }
 
 /// Opens `path` in a tab of `workspace` as the host does, or in an editor tab without one.
-fn open(workspace: term_ui::workspace_host::WorkspaceId, path: &Path, preview: bool) {
+fn open(workspace: ide_ui_common::workspace_host::WorkspaceId, path: &Path, preview: bool) {
     match crate::host::installed() {
         Some(host) => host.open_file(workspace, path, preview),
-        None => term_ui_editor::open_tab(&term_ui::workspace_host::Workspace::new(workspace), path, preview),
+        None => term_ui_editor::open_tab(&ide_ui_common::workspace_host::Workspace::new(workspace), path, preview),
     }
 }
 

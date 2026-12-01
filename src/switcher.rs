@@ -17,7 +17,7 @@ mod search;
 enum Destination {
     Pane(u64),
     Tab(u64),
-    File(term_ui::workspace_host::WorkspaceId, PathBuf),
+    File(ide_ui_common::workspace_host::WorkspaceId, PathBuf),
 }
 
 impl Destination {

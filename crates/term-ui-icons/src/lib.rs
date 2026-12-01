@@ -47,7 +47,7 @@ pub fn image_view(mtm: MainThreadMarker, path: &Path, folder: bool) -> Retained<
     let view = NSImageView::new(mtm);
     view.setImageScaling(NSImageScaling::ScaleNone);
     show(&view, path, folder);
-    term_ui::kit::hide_from_voiceover(&view);
+    ide_ui_common::util::hide_from_voiceover(&view);
     view
 }
 
@@ -74,13 +74,13 @@ pub fn image(path: &Path) -> Option<Retained<NSImage>> {
 pub fn image_scaled(path: &Path, scale: f64) -> Option<Retained<NSImage>> {
     let icon = icon_of(&file_name(path));
     let template = template_at(&icon, scale)?;
-    Some(term_ui::kit::tinted(&template, &color(icon.tint)))
+    Some(ide_ui_common::util::tinted(&template, &color(icon.tint)))
 }
 
 /// `icon` drawn in its colour at `scale` times its size, for the sidebar's rows and pane bars.
 pub fn icon_image(icon: &Icon, scale: f64) -> Option<Retained<NSImage>> {
     let template = template_at(icon, scale)?;
-    Some(term_ui::kit::tinted(&template, &color(icon.tint)))
+    Some(ide_ui_common::util::tinted(&template, &color(icon.tint)))
 }
 
 fn file_name(path: &Path) -> String {
@@ -129,7 +129,7 @@ fn make_template(icon: &Icon, scale: f64) -> Option<Retained<NSImage>> {
             let weight = term_render::constant!(NSFontWeightRegular);
             let points = SYMBOL_SIZE * scale;
             let configuration = NSImageSymbolConfiguration::configurationWithPointSize_weight(points, weight);
-            term_ui::kit::symbol(name, "")?.imageWithSymbolConfiguration(&configuration)
+            ide_ui_common::util::symbol(name, "")?.imageWithSymbolConfiguration(&configuration)
         }
     }
 }
@@ -151,7 +151,7 @@ fn color(tint: Tint) -> Retained<NSColor> {
         Tint::Teal => Rgb(0x59, 0xAD, 0xC4),
         Tint::Yellow => Rgb(0xFF, 0xCC, 0x00),
     };
-    term_ui::kit::colour::accent(term_ui::kit::colour::Rgb(rgb.0, rgb.1, rgb.2))
+    ide_ui_common::colour::accent(ide_ui_common::colour::Rgb(rgb.0, rgb.1, rgb.2))
 }
 
 #[cfg(test)]

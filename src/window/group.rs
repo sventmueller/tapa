@@ -2,8 +2,8 @@
 //! picking another workspace swaps the group on screen for that workspace's at the same place, Merge All Windows
 //! gathers the windows of one workspace, and the order of a tab bar is the order of the workspace's tabs.
 
+use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::rc::Rc;
-use term_ui::workspace_host::{TabId, TabKind};
 
 use objc2_foundation::NSRect;
 

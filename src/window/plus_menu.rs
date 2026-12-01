@@ -11,7 +11,6 @@ use objc2_app_kit::{NSMenu, NSMenuItem, NSView, NSWindow};
 use objc2_foundation::{NSObject, NSObjectProtocol, NSPoint};
 use splat_i18n::t;
 use term_base::guarded;
-use term_ui::kit;
 use term_ui_agent::Agent;
 
 use super::Window;
@@ -129,17 +128,17 @@ fn menu(mtm: MainThreadMarker, target: &PlusMenu, base: &std::path::Path) -> Ret
     let menu = NSMenu::new(mtm);
     menu.setAutoenablesItems(false);
     let entry = |title: &str, symbol: &str, action: Option<Sel>| {
-        let entry = kit::item(mtm, title, action, "");
-        entry.setImage(kit::symbol(symbol, title).as_deref());
+        let entry = ide_ui_common::util::item(mtm, title, action, "");
+        entry.setImage(ide_ui_common::util::symbol(symbol, title).as_deref());
         entry.setEnabled(action.is_some());
-        kit::set_target(&entry, target as &AnyObject);
+        ide_ui_common::util::set_target(&entry, target as &AnyObject);
         entry
     };
     menu.addItem(&entry(t("Neue Datei"), "doc.badge.plus", Some(sel!(termPlusFile:))));
     menu.addItem(&entry(t("Terminal"), "terminal", Some(sel!(termPlusTerminal:))));
     menu.addItem(&entry(t("Browser"), "globe", Some(sel!(termPlusBrowser:))));
-    menu.addItem(&kit::separator(mtm));
-    let known = term_ui::workspace_host::try_environment(std::time::Duration::ZERO).is_some();
+    menu.addItem(&ide_ui_common::util::separator(mtm));
+    let known = ide_ui_common::workspace_host::try_environment(std::time::Duration::ZERO).is_some();
     let agents: Vec<Agent> = term_ui_agent::agents(base).into_iter().filter(Agent::offered).collect();
     for (at, agent) in agents.iter().enumerate() {
         let symbol = if *agent == Agent::Claude { "sparkle" } else { "sparkles" };

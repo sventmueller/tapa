@@ -10,8 +10,8 @@ use splat_i18n::{t, tf};
 
 use super::model::Phase;
 use super::panel::GitPanel;
-use term_ui::kit::{guarded, ns, symbol};
-use term_ui::workspace_host::{AsWorkspace, Workspace};
+use ide_ui_common::util::{guarded, ns, symbol};
+use ide_ui_common::workspace_host::{AsWorkspace, Workspace};
 
 /// The identifier of the branch's toolbar item.
 pub const TOOLBAR_ID: &str = "term.branch";
@@ -55,7 +55,7 @@ pub fn toolbar_item(controller: &(impl AsWorkspace + ?Sized)) -> Retained<NSTool
         true,
     );
     popup.setBezelStyle(NSBezelStyle::Toolbar);
-    term_ui::kit::set_label(&popup, Some(t("Branch")));
+    ide_ui_common::util::set_label(&popup, Some(t("Branch")));
     popup.setToolTip(Some(&ns(t("Branch wechseln oder anlegen"))));
     item.setView(Some(&popup));
     item.setLabel(&ns(t("Branch")));
@@ -98,7 +98,7 @@ pub(crate) fn shows_branch(controller: Workspace) -> bool {
         .any(|popup| {
             popup
                 .window()
-                .is_some_and(|window| term_ui::kit::window_in_front(&window))
+                .is_some_and(|window| ide_ui_common::util::window_in_front(&window))
         })
 }
 
@@ -162,7 +162,7 @@ impl GitPanel {
             head.setTitle(&ns(&title));
             head.setImage(symbol("arrow.triangle.branch", t("Branch")).as_deref());
             menu.addItem(&head);
-            term_ui::kit::set_label(&popup, Some(&tf("{}: {}", &[t("Branch"), &title])));
+            ide_ui_common::util::set_label(&popup, Some(&tf("{}: {}", &[t("Branch"), &title])));
         }
     }
 }

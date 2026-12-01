@@ -3,14 +3,14 @@
 
 use std::cell::RefCell;
 
+use ide_ui_common::alert::{Alert, Role, first};
+use ide_ui_common::util::ns;
 use objc2::MainThreadOnly;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSComboBox, NSSecureTextField, NSTextField, NSView, NSWindow};
 use objc2_foundation::{NSArray, NSPoint, NSRect, NSSize};
 use splat_i18n::t;
 use term_remote::Target;
-use term_ui::kit::alert::{Alert, Role, first};
-use term_ui::kit::ns;
 
 const FIELD_WIDTH: f64 = 320.0;
 const FIELD_HEIGHT: f64 = 24.0;
@@ -116,7 +116,7 @@ fn fields(mtm: objc2::MainThreadMarker, current: Option<&Target>) -> Vec<Retaine
     ];
     for (field, placeholder) in fields.iter().zip(placeholders) {
         field.setPlaceholderString(Some(&ns(placeholder)));
-        term_ui::kit::set_label(field, Some(placeholder));
+        ide_ui_common::util::set_label(field, Some(placeholder));
     }
     if let Some(current) = current {
         fields[0].setStringValue(&ns(&current.host));

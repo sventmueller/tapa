@@ -4,14 +4,14 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_ui_common::alert::{confirm, warn};
+use ide_ui_common::workspace_host::Tabs;
 use objc2::rc::Retained;
 use objc2::{DefinedClass, MainThreadOnly};
 use objc2_app_kit::{NSModalResponseOK, NSSavePanel};
 use splat_i18n::{t, tf};
 use term_base::explain::Explain;
 use term_document::{ChangedOnDisk, SaveError, SaveJob, Saved};
-use term_ui::kit::alert::{confirm, warn};
-use term_ui::workspace_host::Tabs;
 
 use super::{EditorTextView, display_name, indent};
 use crate::util::{after_frame, main_on_run_loop, ns};

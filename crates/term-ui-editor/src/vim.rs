@@ -479,7 +479,7 @@ fn show(view: &EditorTextView) {
     let changed = view.ivars().vim.borrow().shown != mode;
     view.ivars().vim.borrow_mut().shown = mode;
     if changed && let Some(mode) = mode {
-        term_ui::kit::panel::announce(view.mtm(), mode_name(mode));
+        ide_ui_common::panel::announce(view.mtm(), mode_name(mode));
     }
     super::overlay::redraw(view);
 }
@@ -501,7 +501,7 @@ pub(crate) fn status_items(mtm: MainThreadMarker, view: &EditorTextView, stack: 
     let label = crate::util::label(mtm, "");
     let weight = crate::util::constant!(objc2_app_kit::NSFontWeightSemibold);
     label.setFont(Some(&objc2_app_kit::NSFont::monospacedSystemFontOfSize_weight(
-        term_ui::kit::style::SMALL,
+        ide_ui_common::style::SMALL,
         weight,
     )));
     label.setTextColor(Some(&NSColor::secondaryLabelColor()));

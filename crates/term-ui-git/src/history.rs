@@ -1,10 +1,10 @@
 //! The graph in the Git panel, as VS Code shows it: a row per commit with its dot, subject, author and the branches and
 //! tags at it; a commit opens to the files it changed, each with its diff; details on hover; a row that reads more.
 
+use ide_ui_common::workspace_host::Files;
 use std::cell::RefCell;
 use std::collections::HashSet;
 use std::path::Path;
-use term_ui::workspace_host::Files;
 
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::Sel;
@@ -24,9 +24,9 @@ use super::model::{HISTORY_PAGE, State, Task};
 use super::panel::{GitPanel, with_panel};
 use super::rows::{custom_actions, file_text, letter_label, pill_with};
 use super::{sheets, work};
+use ide_ui_common::ui_size::{font_like, scaled, system};
+use ide_ui_common::util::{activate, center_y, label, ns};
 use term_render::constant;
-use term_ui::kit::ui_size::{font_like, scaled, system};
-use term_ui::kit::{activate, center_y, label, ns};
 
 /// How far a row's text keeps from the graph.
 const AFTER_GRAPH: f64 = 4.0;
@@ -208,18 +208,18 @@ pub(crate) fn commit_cell(panel: &GitPanel, mtm: MainThreadMarker, hash: &Commit
     subject.setFont(Some(&font));
     subject.setContentCompressionResistancePriority_forOrientation(100.0, NSLayoutConstraintOrientation::Horizontal);
     let author = label(mtm, &by);
-    author.setFont(Some(&font_like(&term_ui::kit::style::small_system())));
+    author.setFont(Some(&font_like(&ide_ui_common::style::small_system())));
     author.setTextColor(Some(&NSColor::secondaryLabelColor()));
     author.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
     author.setContentCompressionResistancePriority_forOrientation(90.0, NSLayoutConstraintOrientation::Horizontal);
     let text = NSStackView::new(mtm);
     text.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    text.setSpacing(scaled(term_ui::kit::style::space::S));
+    text.setSpacing(scaled(ide_ui_common::style::space::S));
     text.addArrangedSubview(&subject);
     text.addArrangedSubview(&author);
     let pills = NSStackView::new(mtm);
     pills.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
-    pills.setSpacing(scaled(term_ui::kit::style::space::TIGHT));
+    pills.setSpacing(scaled(ide_ui_common::style::space::TIGHT));
     for (badge, name) in names.iter().take(MAX_BADGES) {
         pills.addArrangedSubview(&badge_view(mtm, *badge, name));
     }
@@ -311,7 +311,7 @@ pub(crate) fn more_cell(mtm: MainThreadMarker, lanes: GraphRow) -> Retained<NSVi
     let graph_view = add_graph(mtm, &cell, lanes);
     let more = label(mtm, &tf("{} weitere laden …", &[&HISTORY_PAGE.to_string()]));
     more.setTextColor(Some(&NSColor::linkColor()));
-    more.setFont(Some(&font_like(&term_ui::kit::style::small_system())));
+    more.setFont(Some(&font_like(&ide_ui_common::style::small_system())));
     cell.addSubview(&more);
     more.setTranslatesAutoresizingMaskIntoConstraints(false);
     activate([

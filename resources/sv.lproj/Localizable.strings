@@ -202,6 +202,7 @@
 "Breite: {}" = "Bredd: {}";
 "Browser" = "Webbläsare";
 "Browser: {}" = "Webbläsare: {}";
+"CI" = "CI";
 "CI-Log: {}" = "CI-logg: {}";
 "Cache gelesen: {}" = "Cache läst: {}";
 "Cache geschrieben: {}" = "Cache skriven: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Committa (⌘↩)";
 "Committen und pushen" = "Committa och pusha";
 "Committen und synchronisieren" = "Committa och synkronisera";
+"Container" = "Containrar";
 "Cursor" = "Markör";
 "Dafür fehlt die Berechtigung." = "Behörighet saknas för detta.";
 "Daneben öffnen" = "Öppna bredvid";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Filer: {}";
 "Dateiliste:" = "Fillista:";
 "Debug-Adapter" = "Felsökningsadapter";
+"Debuggen" = "Felsök";
 "Deine Nachricht: {}" = "Ditt meddelande: {}";
 "Denkaufwand:" = "Ansträngning:";
 "Denken" = "Tänkande";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Sessioner:";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Slå på och av skills";
+"Software Factory" = "Software Factory";
 "Spalten" = "kolumner";
 "Spalten:" = "Kolumner:";
 "Speicherdateien" = "Minnesfiler";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Underagent ”{}”";
 "Subagenten dieser Sitzung" = "Underagenter i den här sessionen";
 "Subagenten: {} laufend, {} beendet" = "Underagenter: {} körs, {} avslutade";
+"Suche" = "Sök";
 "Suche schließen" = "Stäng sökning";
 "Suchen" = "Sök";
 "Suchen oder Adresse eingeben" = "Sök eller ange adress";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Terminaler och agenter körs på datorn som ssh når på det här sättet; fillistan och Git finns inte där.";
 "Test" = "Test";
+"Tests" = "Tester";
 "Text mit Steuerzeichen einsetzen?" = "Klistra in text med styrtecken?";
 "Text mit Zeilenumbruch einsetzen?" = "Klistra in text med en radbrytning?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Klistra in text med {} radbrytningar?";

@@ -4,7 +4,7 @@
 //!
 //! It starts no formatter and no language server (E16); its copies of unsaved text against a crash are sealed with
 //! the key the app hands over (E17). The app installs a [`Host`]; the editor reaches the rest of its workspace through
-//! `term_ui::workspace_host`.
+//! `ide_ui_common::workspace_host`.
 
 mod changes;
 mod closing;
@@ -46,13 +46,13 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
+use ide_ui_common::workspace_host::{AsWorkspace, TabId, Workspace, WorkspaceId};
 use objc2::rc::{Retained, Weak};
 use objc2::{DefinedClass, MainThreadMarker};
 use objc2_app_kit::{NSTextView, NSView};
 use objc2_foundation::NSRect;
 use term_document::Change;
 use term_document::recovery::RecoveryId;
-use term_ui::workspace_host::{AsWorkspace, TabId, Workspace, WorkspaceId};
 
 pub use closing::{Again, Answer};
 pub use host::{Host, Settings, install};
@@ -127,13 +127,13 @@ pub(crate) fn status_items(mtm: MainThreadMarker, view: &EditorTextView, stack: 
 
 /// The editor of a workspace as a field that dictation goes into.
 #[cfg(feature = "dictation")]
-struct EditorField(term_ui::workspace_host::WorkspaceId);
+struct EditorField(ide_ui_common::workspace_host::WorkspaceId);
 
 #[cfg(feature = "dictation")]
 impl term_ui_dictation::DictationField for EditorField {
     fn notice(&self, text: &str) -> bool {
-        use term_ui::workspace_host::Notices;
-        term_ui::workspace_host::Workspace::new(self.0).show_notice(text);
+        use ide_ui_common::workspace_host::Notices;
+        ide_ui_common::workspace_host::Workspace::new(self.0).show_notice(text);
         true
     }
 }

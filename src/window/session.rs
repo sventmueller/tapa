@@ -2,13 +2,13 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_ui_common::workspace_host::WindowId;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use term_config::Config;
 use term_session::Program;
 use term_ui::TerminalView;
-use term_ui::kit::WindowId;
 
 use crate::state::app;
 

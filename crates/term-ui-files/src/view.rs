@@ -6,6 +6,10 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use ide_ui_common::panel::{RowItem, RowItems};
+use ide_ui_common::registry::WorkspacePart;
+use ide_ui_common::ui_size;
+use ide_ui_common::workspace_host::{Workspace, WorkspaceId};
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::{AnyObject, NSObject, Sel};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -18,13 +22,9 @@ use objc2_app_kit::{
 use objc2_foundation::{NSNotification, NSObjectProtocol};
 use term_project::Entry;
 use term_project::files_panel::{Command, Kind, MenuEntry, Model, Row};
-use term_ui::kit::panel::{RowItem, RowItems};
-use term_ui::kit::registry::WorkspacePart;
-use term_ui::kit::ui_size;
-use term_ui::workspace_host::{Workspace, WorkspaceId};
 
 use crate::project::Project;
-use term_ui::kit::{activate, auto_layout, guarded, item, ns, separator, set_target};
+use ide_ui_common::util::{activate, auto_layout, guarded, item, ns, separator, set_target};
 
 pub(crate) struct TreeIvars {
     /// The list's number, which readings from other threads carry.
@@ -430,7 +430,7 @@ fn turn_chevron(notification: &NSNotification, open: bool) {
         .and_then(|cell| cell.downcast::<NSTableCellView>().ok());
     // SAFETY: The cell is one this tree made, whose image view is the icon it set.
     if let Some(image) = cell.and_then(|cell| unsafe { cell.imageView() }) {
-        image.setImage(term_ui::kit::file_outline::chevron(open).as_deref());
+        image.setImage(ide_ui_common::file_outline::chevron(open).as_deref());
     }
 }
 
@@ -476,7 +476,7 @@ fn fill_row(cell: &NSTableCellView, path: &Path, ignored: bool, open: Option<boo
     };
     term_ui_icons::show_scaled(&image, path, open.is_some(), ui_size::scaled(1.0));
     if let Some(open) = open {
-        image.setImage(term_ui::kit::file_outline::chevron(open).as_deref());
+        image.setImage(ide_ui_common::file_outline::chevron(open).as_deref());
         // At the start of the icon's place, where the search panel's chevrons sit under the panel's title.
         let rtl = NSApplication::sharedApplication(mtm).userInterfaceLayoutDirection()
             == NSUserInterfaceLayoutDirection::RightToLeft;
@@ -511,7 +511,7 @@ fn row_view(mtm: MainThreadMarker) -> Retained<NSTableCellView> {
     cell.setIdentifier(Some(&ns(ROW)));
     let image: Retained<NSImageView> = term_ui_icons::image_view(mtm, Path::new(""), true);
     let label = NSTextField::labelWithString(&ns(""), mtm);
-    ui_size::set_system_font(&label, term_ui::kit::style::BODY);
+    ui_size::set_system_font(&label, ide_ui_common::style::BODY);
     label.setLineBreakMode(NSLineBreakMode::ByTruncatingMiddle);
     cell.addSubview(&image);
     cell.addSubview(&label);

@@ -17,7 +17,7 @@
 "API-Schlüssel" = "Clau d’API";
 "API-Schlüssel für {}" = "Clau d’API per a {}";
 "API-Schlüssel:" = "Claus d’API:";
-"Abbrechen" = "Cancel·lar";
+"Abbrechen" = "Cancel·la";
 "Abbrechen …" = "Cancel·la…";
 "Abgebrochen" = "Cancel·lat";
 "Abgebrochen." = "Cancel·lat.";
@@ -202,6 +202,7 @@
 "Breite: {}" = "Amplada: {}";
 "Browser" = "Navegador";
 "Browser: {}" = "Navegador: {}";
+"CI" = "CI";
 "CI-Log: {}" = "Log de CI: {}";
 "Cache gelesen: {}" = "Memòria cau llegida: {}";
 "Cache geschrieben: {}" = "Memòria cau escrita: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Fes commit (⌘↩)";
 "Committen und pushen" = "Fes commit i push";
 "Committen und synchronisieren" = "Fes commit i sincronitza";
+"Container" = "Contenidors";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Falta el permís necessari.";
 "Daneben öffnen" = "Obre al costat";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Fitxers: {}";
 "Dateiliste:" = "Llista de fitxers:";
 "Debug-Adapter" = "Adaptador de depuració";
+"Debuggen" = "Depura";
 "Deine Nachricht: {}" = "El teu missatge: {}";
 "Denkaufwand:" = "Esforç:";
 "Denken" = "Pensament";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Sessions:";
 "Skills" = "Habilitats";
 "Skills ein- und ausschalten" = "Activa o desactiva les habilitats";
+"Software Factory" = "Software Factory";
 "Spalten" = "columnes";
 "Spalten:" = "Columnes:";
 "Speicherdateien" = "Fitxers de memòria";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Subagent “{}”";
 "Subagenten dieser Sitzung" = "Subagents d’aquesta sessió";
 "Subagenten: {} laufend, {} beendet" = "Subagents: {} en execució, {} acabats";
+"Suche" = "Cerca";
 "Suche schließen" = "Tancar la cerca";
 "Suchen" = "Cercar";
 "Suchen oder Adresse eingeben" = "Cerca o introdueix una adreça";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Els terminals i els agents s’executen a l’ordinador que ssh hi arriba així; allà no hi ha llista de fitxers ni Git.";
 "Test" = "Prova";
+"Tests" = "Proves";
 "Text mit Steuerzeichen einsetzen?" = "Vols enganxar text amb caràcters de control?";
 "Text mit Zeilenumbruch einsetzen?" = "Vols enganxar text amb un salt de línia?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "Vols enganxar text amb {} salts de línia?";

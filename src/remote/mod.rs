@@ -15,10 +15,10 @@ use std::sync::Arc;
 
 use objc2::MainThreadOnly;
 
+use ide_ui_common::alert::{Alert, Role};
 use splat_i18n::{t, tf};
 use term_remote::{Connection, State, Target};
 use term_session::Program;
-use term_ui::kit::alert::{Alert, Role};
 
 use crate::state::try_app;
 
@@ -414,7 +414,7 @@ fn report(remote: &Rc<Remote>, message: &str, detail: &str) {
         .button(t("Neu verbinden"), Role::Plain)
         .button(t("Schließen"), Role::CancelOnEscape)
         .sheet(&window, move |response| {
-            if term_ui::kit::alert::first(response)
+            if ide_ui_common::alert::first(response)
                 && let Some(remote) = weak.upgrade()
             {
                 remote.connect();

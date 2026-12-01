@@ -2,11 +2,11 @@
 
 use std::time::Duration;
 
+use ide_ui_common::util::ns;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSAlert, NSAlertFirstButtonReturn, NSAlertStyle};
 use splat_i18n::{t, tf};
-use term_ui::kit::ns;
 
 use crate::state::try_app;
 

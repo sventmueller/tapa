@@ -77,7 +77,7 @@ pub(super) fn editor_container(
         status.bottomAnchor().constraintEqualToAnchor(&container.bottomAnchor()),
     ]);
     let status_height = status.heightAnchor().constraintEqualToConstant(status::HEIGHT);
-    term_ui::kit::ui_size::follow_length(&status_height, status::HEIGHT);
+    ide_ui_common::ui_size::follow_length(&status_height, status::HEIGHT);
     status_height.setActive(true);
     *view.ivars().around.split.borrow_mut() = Some(Weak::from(&*split));
     let width = column.widthAnchor().constraintEqualToConstant(0.0);

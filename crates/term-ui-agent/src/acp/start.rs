@@ -17,7 +17,7 @@ impl Launcher {
         let agent = tab.agent.clone();
         let trusted = tab.controller.is_trusted();
         if let Err(why) = crate::common::util::spawn("acp-start", move || {
-            let env = term_ui::workspace_host::environment_for(&cwd, std::time::Duration::from_secs(15));
+            let env = term_ui::environment_for(&cwd, std::time::Duration::from_secs(15));
             let prepared = term_agents::prepare::prepare(&agent, &env, &cwd, trusted);
             main_soon(move || {
                 if let Some(tab) = crate::get(key) {
@@ -133,7 +133,7 @@ impl Launcher {
 
     pub(crate) fn launch_program(&self, tab: &AgentTab) -> Option<String> {
         let agent = tab.agent.acp_agent()?;
-        let env = &term_ui::workspace_host::environment_for(&tab.cwd, std::time::Duration::ZERO)[..];
+        let env = &term_ui::environment_for(&tab.cwd, std::time::Duration::ZERO)[..];
         term_agents::prepare::acp_program(&agent, env, &tab.cwd, tab.controller.is_trusted())
             .map(|program| program.display().to_string())
     }

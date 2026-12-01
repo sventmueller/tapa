@@ -15,7 +15,7 @@ use super::panel::{GitPanel, with_panel};
 use super::text::Problem;
 use super::ui::Ui;
 use super::work;
-use term_ui::kit::ns;
+use ide_ui_common::util::ns;
 
 pub(crate) struct Composer {
     /// The commit message's own undo, apart from the window's, so its steps stay with the message.

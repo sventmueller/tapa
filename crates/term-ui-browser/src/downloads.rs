@@ -5,6 +5,7 @@
 use std::cell::{OnceCell, RefCell};
 
 use block2::{DynBlock, RcBlock};
+use ide_ui_common::alert::Alert;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, NSObject, ProtocolObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
@@ -15,10 +16,9 @@ use objc2_foundation::{
 };
 use objc2_web_kit::{WKDownload, WKDownloadDelegate, WKWebView};
 use splat_i18n::t;
-use term_ui::kit::alert::Alert;
 
+use ide_ui_common::util::{guarded, ns};
 use term_render::constant;
-use term_ui::kit::{guarded, ns};
 
 #[derive(Default)]
 pub(crate) struct Ivars {

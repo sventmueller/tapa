@@ -2,10 +2,10 @@
 //! front (F189), the editor, the agent tabs or the sidebar with its panels. The zoom lasts until the settings change and
 //! never changes them; ⌘0 goes back to the size in the settings.
 
+use ide_ui_common::ui_size;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use term_config::Action;
-use term_ui::kit::ui_size;
 
 use crate::state::App;
 use crate::window::Window;

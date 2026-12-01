@@ -31,9 +31,9 @@ use super::controls::Controls;
 use super::failure::{Failure, FailurePage};
 use super::notice::Notice;
 use super::{autofill, dialogs, downloads, tabs, trust, web};
+use ide_ui_common::util::{activate, guarded, item, ns, pin_sides, set_target};
+use ide_ui_common::workspace_host::{TabId, Tabs, Trust, Workspace, WorkspaceId};
 use term_render::constant;
-use term_ui::kit::{activate, guarded, item, ns, pin_sides, set_target};
-use term_ui::workspace_host::{TabId, Tabs, Trust, Workspace, WorkspaceId};
 #[cfg(feature = "selftest")]
 mod selftest_probe;
 
@@ -450,7 +450,7 @@ impl BrowserView {
         let this = Self::unbuilt(mtm, workspace, key, Some(asked));
         *this.ivars().waiting.borrow_mut() = Some(wake);
         let view = Weak::from(&*this);
-        term_ui::kit::panel::when_first_shown(&this, move || {
+        ide_ui_common::panel::when_first_shown(&this, move || {
             if let Some(view) = view.load() {
                 view.wake();
             }

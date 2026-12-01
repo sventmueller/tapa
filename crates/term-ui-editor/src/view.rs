@@ -184,7 +184,7 @@ define_class!(
 
         #[unsafe(method(setFrameSize:))]
         fn set_frame_size(&self, size: objc2_foundation::NSSize) {
-            let _interval = term_ui::kit::live::dragging(self)
+            let _interval = ide_ui_common::util::live::dragging(self)
                 .then(|| term_base::signpost::begin(term_base::signpost::name!("resize")));
             // SAFETY: The overridden method with arguments of its types, which objc2 checks in debug builds.
             let _: () = unsafe { msg_send![super(self), setFrameSize: size] };

@@ -2,8 +2,8 @@
 //! switching and making branches and worktrees, carrying on or abandoning a merge or rebase; and what every git
 //! command of the panel shares: one runs at a time, and a problem it meets shows above the list.
 
+use ide_ui_common::workspace_host::Files;
 use std::path::PathBuf;
-use term_ui::workspace_host::Files;
 
 use objc2::runtime::{AnyObject, Sel};
 use objc2::{Message, sel};
@@ -18,7 +18,7 @@ use super::panel::{GitPanel, with_panel};
 use super::progress::{NEW_BRANCH_TAG, NEW_WORKTREE_TAG};
 use super::text::Problem;
 use super::{sheets, work};
-use term_ui::kit::ns;
+use ide_ui_common::util::ns;
 
 impl GitPanel {
     /// The rows of `keys` in `section`.

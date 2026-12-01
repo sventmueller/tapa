@@ -8,7 +8,7 @@ use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_foundation::{NSDictionary, NSError, NSNumber};
 use objc2_web_kit::{WKContentWorld, WKWebView};
 
-use term_ui::kit::{guarded, ns};
+use ide_ui_common::util::{guarded, ns};
 
 /// Finds the form's user name and password fields and sets them as typing would, so the page's scripts see it.
 const SCRIPT: &str = include_str!("fill_login.js");

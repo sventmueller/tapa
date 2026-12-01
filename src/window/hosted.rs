@@ -3,8 +3,8 @@
 //! until the tab closes, also while its workspace is off screen, since an agent's view that leaves its window for good
 //! ends its session.
 
+use ide_ui_common::workspace_host::{AgentStatus, TabId, TabKind};
 use std::rc::Rc;
-use term_ui::workspace_host::{AgentStatus, TabId, TabKind};
 
 use objc2::rc::Retained;
 use objc2_app_kit::{NSColor, NSView};
@@ -64,7 +64,7 @@ impl Window {
         let Some(ns_window) = self.front_ns_window() else {
             return;
         };
-        ns_window.setSubtitle(&term_ui::kit::ns(text));
+        ns_window.setSubtitle(&ide_ui_common::util::ns(text));
         super::title::notice(&ns_window, text);
         term_ui_agent::common::panel::announce(self.mtm, text);
         let id = self.id();

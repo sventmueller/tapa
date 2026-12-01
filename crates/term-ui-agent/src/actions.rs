@@ -1,8 +1,8 @@
 //! What the user does in an agent tab: send, queue, attach, answer requests, pick model and mode.
 
+use ide_ui_common::workspace_host::Files;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use term_ui::workspace_host::Files;
 
 use crate::common::alert::{Alert, Role, first};
 use objc2::{ClassType, MainThreadMarker, sel};

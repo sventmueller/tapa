@@ -202,6 +202,7 @@
 "Breite: {}" = "Ancho: {}";
 "Browser" = "Navegador";
 "Browser: {}" = "Navegador: {}";
+"CI" = "CI";
 "CI-Log: {}" = "Log de CI: {}";
 "Cache gelesen: {}" = "Caché leída: {}";
 "Cache geschrieben: {}" = "Caché escrita: {}";
@@ -236,6 +237,7 @@
 "Committen (⌘↩)" = "Hacer commit (⌘↩)";
 "Committen und pushen" = "Hacer commit y push";
 "Committen und synchronisieren" = "Hacer commit y sincronizar";
+"Container" = "Contenedores";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Falta el permiso necesario.";
 "Daneben öffnen" = "Abrir al lado";
@@ -274,6 +276,7 @@
 "Dateien: {}" = "Archivos: {}";
 "Dateiliste:" = "Lista de archivos:";
 "Debug-Adapter" = "Adaptador de depuración";
+"Debuggen" = "Depurar";
 "Deine Nachricht: {}" = "Tu mensaje: {}";
 "Denkaufwand:" = "Esfuerzo:";
 "Denken" = "Pensamiento";
@@ -1019,6 +1022,7 @@
 "Sitzungen:" = "Sesiones:";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Activar y desactivar skills";
+"Software Factory" = "Software Factory";
 "Spalten" = "columnas";
 "Spalten:" = "Columnas:";
 "Speicherdateien" = "Archivos de memoria";
@@ -1051,6 +1055,7 @@
 "Subagent „{}“" = "Subagente «{}»";
 "Subagenten dieser Sitzung" = "Subagentes de esta sesión";
 "Subagenten: {} laufend, {} beendet" = "Subagentes: {} en ejecución, {} terminados";
+"Suche" = "Búsqueda";
 "Suche schließen" = "Cerrar búsqueda";
 "Suchen" = "Buscar";
 "Suchen oder Adresse eingeben" = "Buscar o introducir dirección";
@@ -1076,6 +1081,7 @@
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; Dateiliste und Git gibt es dort nicht." = "Los terminales y los agentes se ejecutan en el ordenador al que ssh llega así; allí no hay lista de archivos ni Git.";
 "Test" = "Prueba";
+"Tests" = "Pruebas";
 "Text mit Steuerzeichen einsetzen?" = "¿Pegar texto con caracteres de control?";
 "Text mit Zeilenumbruch einsetzen?" = "¿Pegar texto con un salto de línea?";
 "Text mit {} Zeilenumbrüchen einsetzen?" = "¿Pegar texto con {} saltos de línea?";

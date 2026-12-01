@@ -4,6 +4,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send};
@@ -13,7 +14,6 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSPoint, NSRect};
 use term_base::guarded;
-use term_ui::kit::ns;
 use term_ui_sidebar::{Mark, Sidebar};
 
 use super::delegate::Delegate;
@@ -39,7 +39,7 @@ thread_local! {
 /// sight.
 pub(super) fn building<T>(build: impl FnOnce() -> T) -> T {
     BUILDING.with(|building| {
-        let _building = term_ui::kit::FlagGuard::raise(building);
+        let _building = ide_ui_common::util::FlagGuard::raise(building);
         build()
     })
 }
@@ -128,7 +128,7 @@ pub(crate) struct TabWindow {
     /// The sidebar's width while it showed last.
     width: Cell<f64>,
     /// The watch on the sidebar's width, which the other windows of the tab group take over at once.
-    _divider: term_ui::kit::Observation,
+    _divider: ide_ui_common::util::Observation,
     /// The dot at the trailing end of the window's tab while its agent works or waits, as in Dango.
     status: Retained<NSImageView>,
     tab_title: RefCell<Option<String>>,
@@ -139,7 +139,7 @@ pub(crate) struct TabWindow {
     pub(super) filled: Cell<bool>,
     tab_mark: Cell<Option<Mark>>,
     /// The watches that keep the sidebar below the toolbar in full screen.
-    _full_screen: Vec<term_ui::kit::Observation>,
+    _full_screen: Vec<ide_ui_common::util::Observation>,
 }
 
 impl TabWindow {
@@ -305,7 +305,7 @@ impl TabWindow {
         scroll.setDocumentView(Some(&NSView::new(mtm)));
         scroll.setTranslatesAutoresizingMaskIntoConstraints(false);
         body.addSubview_positioned_relativeTo(&scroll, objc2_app_kit::NSWindowOrderingMode::Below, None);
-        term_ui::kit::pin_edges(&scroll, &body);
+        ide_ui_common::util::pin_edges(&scroll, &body);
     }
 
     /// How the sidebar shows now.
@@ -403,7 +403,7 @@ impl TabWindow {
 
 fn status_dot(mtm: MainThreadMarker) -> Retained<NSImageView> {
     let status = NSImageView::new(mtm);
-    status.setImage(term_ui::kit::symbol_at("circle.fill", "", 7.0).as_deref());
+    status.setImage(ide_ui_common::util::symbol_at("circle.fill", "", 7.0).as_deref());
     status
 }
 
@@ -452,12 +452,12 @@ fn watch_divider(
     split: &NSSplitViewController,
     window: u64,
     tab: u64,
-) -> term_ui::kit::Observation {
+) -> ide_ui_common::util::Observation {
     // SAFETY: AppKit sets its exported notification names when it loads and never changes them.
     let name = unsafe { objc2_app_kit::NSSplitViewDidResizeSubviewsNotification };
     let split_view = split.splitView();
     let object: &AnyObject = &split_view;
-    term_ui::kit::observe(mtm, name, Some(object), move |_| {
+    ide_ui_common::util::observe(mtm, name, Some(object), move |_| {
         let Some(window) = try_app().and_then(|app| app.window(window)) else {
             return;
         };

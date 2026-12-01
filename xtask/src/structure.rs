@@ -109,7 +109,6 @@ fn leftover(line: &str) -> bool {
         "ide_session",
         "ide_terminal",
         "ide_thread",
-        "ide_ui_",
         "ide_ui_browser",
         "ide_ui_dictation",
         "ide-acp",
@@ -122,7 +121,6 @@ fn leftover(line: &str) -> bool {
         "ide-project",
         "ide-session",
         "ide-thread",
-        "ide-ui-",
         "ide-ui-browser",
         "ide-ui-dictation",
         "ide-decoder",
@@ -143,6 +141,10 @@ fn leftover(line: &str) -> bool {
     ]
     .iter()
     .any(|name| line.contains(name))
+        || ["ide_ui_", "ide-ui-"].iter().any(|ui| {
+            line.match_indices(ui)
+                .any(|(at, _)| !line[at + ui.len()..].starts_with("common"))
+        })
 }
 
 #[cfg(test)]
@@ -155,6 +157,15 @@ mod tests {
             "shared since phase 15 stage 2"
         );
         assert!(super::leftover("#[unsafe(method(ideBrowserReload:))]"));
+        assert!(
+            !super::leftover("use ide_ui_common::workspace_host::Workspace;"),
+            "shared since phase 15 stage 2 (d)"
+        );
+        assert!(!super::leftover(
+            "ide-ui-common = { path = \"../dango/crates/ide-ui-common\" }"
+        ));
+        assert!(super::leftover("use ide_ui_agent::AgentTab;"));
+        assert!(super::leftover("ide-ui-git.workspace = true"));
         assert!(!super::leftover("IDE_ZSH_ZDOTDIR"));
     }
 }

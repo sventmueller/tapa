@@ -100,7 +100,7 @@ mod on {
         match super::super::agent::front_agent() {
             Some(tab) => {
                 tab.focus_composer();
-                println!("composer {name}: {:?}", tab.composer_text());
+                println!("composer {name}: {:?}", tab.probe().composer_text());
             }
             None => println!("composer {name}: no agent tab in front"),
         }

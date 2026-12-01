@@ -7,10 +7,10 @@
 
 use std::time::Duration;
 
+use ide_ui_common::util::ns;
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSApplication, NSEvent, NSEventModifierFlags, NSEventType, NSMenu};
 use objc2_foundation::NSPoint;
-use term_ui::kit::ns;
 
 thread_local! {
     /// The programs of each closing question since the last `closebutton:`, which the self-test answers yes.

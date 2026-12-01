@@ -18,6 +18,10 @@ use std::cell::{Cell, RefCell};
 use std::path::Path;
 use std::rc::Rc;
 
+use ide_ui_common::{
+    style::space,
+    util::{ns, symbol},
+};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
 use objc2::{MainThreadMarker, MainThreadOnly, sel};
@@ -29,7 +33,6 @@ use objc2_app_kit::{
 use objc2_foundation::{NSPoint, NSRect, NSSize, NSUserDefaults};
 use splat_i18n::{t, tf};
 use term_config::{Action, Chord, Document, unique_profile_name};
-use term_ui::kit::{ns, space, symbol};
 
 use crate::state::app;
 #[cfg(feature = "selftest")]
@@ -416,7 +419,7 @@ impl Settings {
         let content = NSView::new(mtm);
         content.addSubview(&stack);
         stack.setTranslatesAutoresizingMaskIntoConstraints(false);
-        term_ui::kit::activate([
+        ide_ui_common::util::activate([
             stack
                 .topAnchor()
                 .constraintEqualToAnchor_constant(&content.topAnchor(), MARGIN),

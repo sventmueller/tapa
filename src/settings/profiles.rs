@@ -5,12 +5,15 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
+use ide_ui_common::{
+    style::space,
+    util::{ns, set_action},
+};
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, sel};
 use objc2_app_kit::{NSButton, NSStackView, NSView};
 use splat_i18n::{t, tf};
 use term_config::{Config, Document, EditError, Origin, Part, Profile, number, strings};
-use term_ui::kit::{ns, set_action, space};
 
 use super::form::{Fields, Form, Items, Shown, Write};
 use super::panes::{format_number, read_number, themes};
@@ -132,13 +135,13 @@ fn list_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
             Ok(false)
         }),
     );
-    term_ui::kit::set_label(&popup, Some(t("Profil:").trim_end_matches([':', '：', ' ', '\u{a0}'])));
+    ide_ui_common::util::set_label(&popup, Some(t("Profil:").trim_end_matches([':', '：', ' ', '\u{a0}'])));
     let add = button(mtm, fields, "+", sel!(termSettingsAddProfile:));
     add.setToolTip(Some(&ns(t("Profil hinzufügen"))));
-    term_ui::kit::set_label(&add, Some(t("Profil hinzufügen")));
+    ide_ui_common::util::set_label(&add, Some(t("Profil hinzufügen")));
     let delete = button(mtm, fields, "−", sel!(termSettingsDeleteProfile:));
     delete.setToolTip(Some(&ns(t("Profil löschen"))));
-    term_ui::kit::set_label(&delete, Some(t("Profil löschen")));
+    ide_ui_common::util::set_label(&delete, Some(t("Profil löschen")));
     let row = NSStackView::stackViewWithViews(
         &objc2_foundation::NSArray::from_retained_slice(&[
             Retained::into_super(Retained::into_super(Retained::into_super(popup))),
