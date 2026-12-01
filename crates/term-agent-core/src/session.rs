@@ -5,8 +5,8 @@ use std::any::Any;
 use std::sync::Arc;
 use std::time::Duration;
 
+use ide_thread::{Answer, Capabilities, PermissionRequest, Thread, UserMessage};
 use serde_json::Value;
-use term_thread::{Answer, Capabilities, PermissionRequest, Thread, UserMessage};
 
 use crate::answer::{Choice, PermissionAnswer, PlanAnswer};
 

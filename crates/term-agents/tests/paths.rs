@@ -6,13 +6,13 @@
 
 mod support;
 
+use ide_thread::{EntryKind, Lane};
 use serde_json::{Value, json};
 use support::{Harness, claude, failed_with, folder, logged, recorded, stand_in, stand_in_env, waiting};
 use term_agents::rule::UserRule;
 use term_agents::{
     AgentPath, AnswerError, Launch, LaunchError, Outcome, Prompt, Registry, SessionId, Signal, StreamState, UserChoices,
 };
-use term_thread::{EntryKind, Lane};
 
 fn user() -> UserChoices {
     UserChoices::default()

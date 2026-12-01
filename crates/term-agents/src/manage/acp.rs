@@ -5,11 +5,11 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use ide_thread::{Capabilities, Category, EntryKind, Lane, OptionValue, Thread};
 use splat_i18n::{t, tf};
 use term_acp::mcp::{McpServerSpec, McpTransport};
 use term_agent_core::AgentSession;
 use term_base::explain::Explained;
-use term_thread::{Capabilities, Category, EntryKind, Lane, OptionValue, Thread};
 
 use super::model::{
     Account, Aside, Exported, InstructionFile, McpCaps, McpDraft, McpServer, McpState, Memory, Scope, Setting,

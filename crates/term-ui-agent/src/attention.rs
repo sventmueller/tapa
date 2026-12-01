@@ -4,8 +4,8 @@
 use std::cell::Cell;
 use std::time::{Duration, SystemTime};
 
+use ide_thread::Status;
 use splat_i18n::tf;
-use term_thread::Status;
 
 use super::AgentKey;
 use super::notify;

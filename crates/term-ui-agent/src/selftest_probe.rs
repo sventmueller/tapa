@@ -51,7 +51,7 @@ pub use super::cards::request::{ALLOW_ALWAYS, ALLOW_ONCE, DENY};
 pub fn terminal_context(controller: &(impl AsWorkspace + ?Sized)) -> bool {
     let controller = &controller.as_workspace();
     context::terminal(controller)
-        .is_some_and(|a| matches!(a, term_thread::Attachment::External { text, .. } if !text.is_empty()))
+        .is_some_and(|a| matches!(a, ide_thread::Attachment::External { text, .. } if !text.is_empty()))
 }
 
 /// How many notifications sessions posted, or would have where posting is not allowed.

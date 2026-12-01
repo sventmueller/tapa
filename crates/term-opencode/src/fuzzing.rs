@@ -3,9 +3,9 @@
 use std::io::BufReader;
 use std::time::{Duration, SystemTime};
 
+use ide_thread::fuzzing::Replay;
+use ide_thread::{Decision, ErrorKind, RequestState, Status, Thread, ThreadId, Update, UserMessage};
 use serde_json::Value;
-use term_thread::fuzzing::Replay;
-use term_thread::{Decision, ErrorKind, RequestState, Status, Thread, ThreadId, Update, UserMessage};
 
 use crate::capabilities::Capabilities;
 use crate::http;

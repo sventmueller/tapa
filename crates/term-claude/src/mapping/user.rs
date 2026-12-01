@@ -2,10 +2,10 @@
 
 use std::time::{Duration, SystemTime};
 
-use serde_json::Value;
-use term_thread::{
+use ide_thread::{
     Decision, EntryKind, Lane, RequestState, SubagentPatch, TaskStatus, ToolPatch, ToolStatus, Update, UserMessage,
 };
+use serde_json::Value;
 
 use super::tasks::{notification_in, task_status};
 use super::{Mapper, Task, lane, put};
@@ -132,12 +132,12 @@ impl Mapper {
         match tools::shape(&name) {
             Shape::Todos => {}
             Shape::Question => {
-                let answers: Vec<term_thread::Answer> = structured
+                let answers: Vec<ide_thread::Answer> = structured
                     .and_then(|s| s.get("answers"))
                     .and_then(Value::as_object)
                     .map(|map| {
                         map.iter()
-                            .map(|(q, a)| term_thread::Answer {
+                            .map(|(q, a)| ide_thread::Answer {
                                 question: q.clone(),
                                 answer: a.as_str().map_or_else(|| a.to_string(), str::to_string),
                             })
@@ -242,10 +242,10 @@ impl Mapper {
 }
 
 /// The picture a user frame carries, as an attachment.
-pub(crate) fn image(source: &ImageSource) -> Option<term_thread::Attachment> {
+pub(crate) fn image(source: &ImageSource) -> Option<ide_thread::Attachment> {
     use base64::Engine;
     (source.kind == "base64").then_some(())?;
-    Some(term_thread::Attachment::Image {
+    Some(ide_thread::Attachment::Image {
         name: None,
         media_type: source.media_type.clone(),
         data: base64::engine::general_purpose::STANDARD

@@ -5,8 +5,8 @@
 use std::sync::Arc;
 use std::time::SystemTime;
 
+use ide_thread::Update;
 use serde_json::Value;
-use term_thread::Update;
 
 use super::{Reply, Session, SessionError, Shared, open, unit};
 use crate::http::encode;

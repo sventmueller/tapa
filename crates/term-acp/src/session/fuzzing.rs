@@ -5,9 +5,9 @@ use std::time::{Duration, SystemTime};
 
 use agent_client_protocol::v1::schema as acp;
 use agent_client_protocol::{JsonRpcMessage, RawJsonRpcId, RawJsonRpcMessage, RawJsonRpcResponse, TransportFrame};
+use ide_thread::fuzzing::Replay;
+use ide_thread::{Decision, ErrorKind, RequestState, Status, Thread, ThreadId, Update, UserMessage};
 use serde_json::Value;
-use term_thread::fuzzing::Replay;
-use term_thread::{Decision, ErrorKind, RequestState, Status, Thread, ThreadId, Update, UserMessage};
 
 use super::{Choice, LINE_LIMIT, Lines, picked};
 use crate::capabilities::{Capabilities, Learn};

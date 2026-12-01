@@ -16,8 +16,8 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 pub use claude::remove_allow_rule;
+use ide_thread::{Capabilities, Thread};
 use term_base::explain::Explained;
-use term_thread::{Capabilities, Thread};
 
 use crate::agents::Agent;
 use crate::handle::{Handle, Inner, Offer};
@@ -303,7 +303,7 @@ pub(crate) fn on_work<T: Send + 'static>(work: impl FnOnce() -> Result<T, Explai
 
 /// The file name an exported conversation is offered under: its title without what a file name cannot hold, or a
 /// plain word for a conversation without a title.
-pub(crate) fn export_name(thread: &term_thread::Thread) -> String {
+pub(crate) fn export_name(thread: &ide_thread::Thread) -> String {
     let title = thread.title().replace(['/', ':'], "-");
     let title = title.trim().trim_start_matches('.');
     if title.is_empty() {
@@ -318,8 +318,8 @@ mod tests {
     use std::sync::mpsc::{Receiver, channel};
     use std::time::Duration;
 
+    use ide_thread::{Thread, ThreadId, Update};
     use serde_json::json;
-    use term_thread::{Thread, ThreadId, Update};
 
     use super::*;
     use crate::manage::model::Transport;

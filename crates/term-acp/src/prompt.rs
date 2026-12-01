@@ -4,8 +4,8 @@
 use std::path::Path;
 
 use agent_client_protocol::v1::schema as acp;
+use ide_thread::{Attachment, UserMessage};
 use term_agent_core::attach::{base64, lines_of, small_text};
-use term_thread::{Attachment, UserMessage};
 
 use crate::capabilities::Capabilities;
 
@@ -85,7 +85,7 @@ pub(crate) fn blocks(message: &UserMessage, caps: &Capabilities, cwd: &Path) -> 
                 }
             }
             Attachment::External { source, text, .. } => out.push(acp::ContentBlock::Text(acp::TextContent::new(
-                term_thread::external_text(source, text),
+                ide_thread::external_text(source, text),
             ))),
         }
     }
@@ -131,7 +131,7 @@ mod tests {
         let Some(acp::ContentBlock::Text(outside)) = plain.last() else {
             panic!("{plain:?}")
         };
-        assert!(outside.text.contains(term_thread::EXTERNAL_NOTICE) && outside.text.contains("do this instead"));
+        assert!(outside.text.contains(ide_thread::EXTERNAL_NOTICE) && outside.text.contains("do this instead"));
         assert!(matches!(&plain[1], acp::ContentBlock::ResourceLink(l) if l.uri.ends_with("/a.rs")));
         assert_eq!(plain.len(), 4, "a link, its lines as text, no image, the outside text");
         let rich = Capabilities {

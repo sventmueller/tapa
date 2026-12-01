@@ -1,7 +1,7 @@
 //! A file change as hunks: an agent sends a unified diff for a changed file and the whole content for an added or
 //! deleted one.
 
-use term_thread::Hunk;
+use ide_thread::Hunk;
 
 /// The numbers of a `@@ -a,b +c,d @@` header; a missing count is one line.
 fn header(line: &str) -> Option<(u64, u64, u64, u64)> {

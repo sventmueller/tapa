@@ -1,10 +1,10 @@
 //! A subagent's card: what it is to do, how far it got and what it used, and its own timeline once opened.
 
+use ide_thread::{Entry, EntryId, EntryKind, Lane, Subagent, TaskStatus, Thread, ToolCall, ToolView};
 use objc2::rc::Retained;
 use objc2::sel;
 use objc2_app_kit::{NSColor, NSView};
 use splat_i18n::{t, tf};
-use term_thread::{Entry, EntryId, EntryKind, Lane, Subagent, TaskStatus, Thread, ToolCall, ToolView};
 
 use crate::common::util::{activate, pin_edges};
 

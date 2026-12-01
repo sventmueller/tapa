@@ -7,6 +7,7 @@
 
 mod support;
 
+use ide_thread::{EntryKind, Lane, PermissionOption, RuleScope, UserMessage};
 use serde_json::json;
 use support::{Harness, claude, claude_args, claude_read, folder, logged, recorded, stand_in, stand_in_env, waiting};
 use term_agents::{
@@ -14,7 +15,6 @@ use term_agents::{
     TurnId, UserChoices, UserRule,
 };
 use term_claude::PermissionAnswer;
-use term_thread::{EntryKind, Lane, PermissionOption, RuleScope, UserMessage};
 
 fn user() -> UserChoices {
     UserChoices::default()
@@ -151,7 +151,7 @@ fn claude_failure(name: &str, frames: Vec<String>, rewind: bool) -> (Vec<Signal>
     let AgentPath::Claude { program, .. } = path else {
         unreachable!("the stand-in is a claude")
     };
-    let rewind = rewind.then(|| term_thread::Rewind {
+    let rewind = rewind.then(|| ide_thread::Rewind {
         fork_at: "m-kept".into(),
         drops_turn: "p-dropped".into(),
     });

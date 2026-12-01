@@ -24,7 +24,7 @@ required-features = ["testing"]
 
 [features]
 # Entry points for the fuzz targets in `fuzz/`.
-fuzzing = ["term-process/fuzzing", "term-thread/fuzzing"]
+fuzzing = ["term-process/fuzzing", "ide-thread/fuzzing"]
 # The scripted test agent, its program and the recorder, for tests and the self-test; not in the shipped app.
 testing = []
 
@@ -37,7 +37,7 @@ term-agent-core.workspace = true
 term-base.workspace = true
 term-net.workspace = true
 term-process.workspace = true
-term-thread.workspace = true
+ide-thread.workspace = true
 splat-i18n.workspace = true
 serde.workspace = true
 serde_json.workspace = true

@@ -1,5 +1,9 @@
 //! What the agent asks the user: permission to run a tool, questions with options, approval of a plan.
 
+use ide_thread::{
+    Decision, EntryId, EntryKind, Lane, PermissionOption, PermissionRequest, PlanApproval, Question, QuestionItem,
+    RequestState, RuleScope, Subagent, ToolView,
+};
 use objc2::rc::Retained;
 use objc2::{MainThreadOnly, sel};
 use objc2_app_kit::{
@@ -9,10 +13,6 @@ use objc2_app_kit::{
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use serde_json::Value;
 use splat_i18n::{t, tf};
-use term_thread::{
-    Decision, EntryId, EntryKind, Lane, PermissionOption, PermissionRequest, PlanApproval, Question, QuestionItem,
-    RequestState, RuleScope, Subagent, ToolView,
-};
 
 use super::super::format;
 use super::super::markdown::Tone;
@@ -96,10 +96,10 @@ pub(crate) fn edited_input(tool: &str, original: &Value, text: &str) -> Option<V
 
 /// How the request's command throws work away, if it runs a destructive git command, which needs a question every
 /// time: the command of the input, or for an agent that names it only there, of the title.
-pub(crate) fn destructive(request: &PermissionRequest) -> Option<term_thread::shell::Destructive> {
-    match term_thread::shell::command_of(&request.input) {
-        Some(command) => term_thread::shell::destructive_git(&command),
-        None => term_thread::shell::destructive_git(request.title.as_deref()?),
+pub(crate) fn destructive(request: &PermissionRequest) -> Option<ide_thread::shell::Destructive> {
+    match ide_thread::shell::command_of(&request.input) {
+        Some(command) => ide_thread::shell::destructive_git(&command),
+        None => ide_thread::shell::destructive_git(request.title.as_deref()?),
     }
 }
 
@@ -677,8 +677,8 @@ fn plan_answers(ctx: &Ctx<'_>, id: EntryId, waiting: bool) -> Retained<NSStackVi
 }
 
 /// Why a git command in a request cannot be undone, in the user's words.
-fn destructive_text(why: term_thread::shell::Destructive) -> String {
-    use term_thread::shell::Destructive;
+fn destructive_text(why: ide_thread::shell::Destructive) -> String {
+    use ide_thread::shell::Destructive;
     match why {
         Destructive::ForcePush => t("git push --force überschreibt den Verlauf auf dem Server"),
         Destructive::ResetHard => t("git reset --hard verwirft nicht gesicherte Änderungen"),

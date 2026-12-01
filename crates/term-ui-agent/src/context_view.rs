@@ -6,6 +6,7 @@ use std::cell::{OnceCell, RefCell};
 use std::collections::HashMap;
 use std::time::SystemTime;
 
+use ide_thread::{ContextBreakdown, ContextGroup, ContextKind, ContextPart, ContextRow, Usage};
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::{AnyObject, NSObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send, sel};
@@ -15,7 +16,6 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSObjectProtocol, NSPoint, NSRect, NSRectEdge, NSSize};
 use splat_i18n::{t, tf};
-use term_thread::{ContextBreakdown, ContextGroup, ContextKind, ContextPart, ContextRow, Usage};
 
 use super::format::{dollars, elapsed, percent, tokens};
 use super::{style, ui};
@@ -609,7 +609,7 @@ pub fn cost_text(usage: &Usage) -> (String, Option<String>) {
 
 /// What the status line says about spending: on a subscription the plan's usage windows instead of dollars, else
 /// the cost.
-pub(crate) fn spend_text(thread: &term_thread::Thread) -> (String, Option<String>) {
+pub(crate) fn spend_text(thread: &ide_thread::Thread) -> (String, Option<String>) {
     let usage = thread.usage();
     if !usage.subscription {
         return cost_text(usage);

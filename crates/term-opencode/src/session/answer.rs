@@ -3,8 +3,8 @@
 use std::sync::Arc;
 use std::time::SystemTime;
 
+use ide_thread::{Answer, Decision, ErrorKind, Update};
 use serde_json::{Value, json};
-use term_thread::{Answer, Decision, ErrorKind, Update};
 
 use super::{After, Choice, Event, Session, SessionError, Shared, unit};
 use crate::capabilities::ModelRef;

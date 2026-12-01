@@ -4,10 +4,10 @@
 use std::sync::Arc;
 use std::time::Instant;
 
+use ide_thread::{Attachment, Change, Entry, Lane, Status, Thread, UserMessage};
 use splat_i18n::{t, tf};
 use term_agents::{Offer, PlanAnswer};
 use term_base::explain::Explained;
-use term_thread::{Attachment, Change, Entry, Lane, Status, Thread, UserMessage};
 
 use super::acp::Agent;
 use super::source::{Problem, Resume, Source};
@@ -44,7 +44,7 @@ enum Known {
     /// What the CLI offers.
     Claude(Offer),
     /// What the agent and its session offer, once they said.
-    Acp(Option<term_thread::Capabilities>),
+    Acp(Option<ide_thread::Capabilities>),
 }
 
 /// The model, effort and mode the user picked, which the session starts with.
@@ -128,8 +128,8 @@ impl State {
     pub(crate) fn title(&self, untitled: &str) -> String {
         let first_message = || {
             self.thread.entries(&Lane::Main).iter().find_map(|e| match &e.kind {
-                term_thread::EntryKind::UserMessage(m) => {
-                    Some(term_thread::title_from(&m.text)).filter(|t| !t.is_empty())
+                ide_thread::EntryKind::UserMessage(m) => {
+                    Some(ide_thread::title_from(&m.text)).filter(|t| !t.is_empty())
                 }
                 _ => None,
             })
@@ -322,7 +322,7 @@ impl State {
     }
 
     /// What the ACP agent offers, in an ACP tab once it said.
-    pub(crate) fn acp_caps(&self) -> Option<&term_thread::Capabilities> {
+    pub(crate) fn acp_caps(&self) -> Option<&ide_thread::Capabilities> {
         match &self.run.known {
             Known::Acp(caps) => caps.as_ref(),
             _ => None,
@@ -352,7 +352,7 @@ impl State {
 
     /// What the ACP agent offers, for the picks the user made last for it to be put on its session; once per
     /// session, as soon as it offers modes or options.
-    pub(crate) fn apply_picks(&mut self) -> Option<term_thread::Capabilities> {
+    pub(crate) fn apply_picks(&mut self) -> Option<ide_thread::Capabilities> {
         let caps = self
             .acp_caps()
             .filter(|caps| !self.picks.applied && (!caps.modes.is_empty() || !caps.options.is_empty()))
@@ -557,8 +557,8 @@ mod selftest_probe;
 #[cfg(test)]
 mod tests {
     use super::*;
+    use ide_thread::ThreadId;
     use std::rc::Rc;
-    use term_thread::ThreadId;
 
     fn state() -> State {
         let thread = Thread::new(ThreadId::new(), "claude", std::path::Path::new("/p"));

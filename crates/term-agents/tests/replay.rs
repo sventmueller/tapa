@@ -7,10 +7,10 @@ mod support;
 
 use std::time::{Duration, SystemTime};
 
+use ide_thread::{Lane, Thread, ThreadId, UserMessage};
 use support::{Harness, folder};
 use term_agents::{AgentPath, Launch, SendError, UserChoices, UserRule};
 use term_claude::replay::Replay;
-use term_thread::{Lane, Thread, ThreadId, UserMessage};
 
 const RECORDING: &str = include_str!("../../term-claude/tests/fixtures/plan_todos.ndjson");
 

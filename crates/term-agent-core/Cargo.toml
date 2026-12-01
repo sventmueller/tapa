@@ -14,7 +14,7 @@ workspace = true
 base64.workspace = true
 term-base.workspace = true
 term-process.workspace = true
-term-thread.workspace = true
+ide-thread.workspace = true
 serde_json.workspace = true
 term-workspace-hack.workspace = true
 

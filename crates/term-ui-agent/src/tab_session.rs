@@ -9,10 +9,10 @@ use objc2::rc::Weak;
 use objc2_app_kit::NSTextField;
 use std::time::Duration;
 
+use ide_thread::{Change, Thread};
 use ide_ui_common::workspace_host::Trust;
 use splat_i18n::tf;
 use term_agents::{AgentPath, FailureKind, Launch, LaunchError, UserChoices};
-use term_thread::{Change, Thread};
 
 use super::driven::Driven;
 use super::source::{Problem, Source};
@@ -81,7 +81,7 @@ impl Launcher {
         if let Err(why) = crate::common::util::spawn("claude-start", move || {
             let env = term_ui::environment_for(&cwd, Duration::from_secs(15));
             let exe = term_agents::prepare::find_claude(&env);
-            let empty = thread.entries(&term_thread::Lane::Main).is_empty();
+            let empty = thread.entries(&ide_thread::Lane::Main).is_empty();
             let thread = match (transcript, session) {
                 (Some(path), _) if empty => {
                     let rebuilt = term_agents::history::rebuild(thread.clone(), &path).unwrap_or(thread);
@@ -197,10 +197,8 @@ fn acp_problem_of(name: &str, ready: bool, message: String, kind: &FailureKind) 
 
 #[cfg(test)]
 mod tests {
+    use ide_thread::{BackgroundItem, BackgroundKind, OutputTail, SubagentPatch, TaskStatus, Thread, ThreadId, Update};
     use term_agents::FailureKind;
-    use term_thread::{
-        BackgroundItem, BackgroundKind, OutputTail, SubagentPatch, TaskStatus, Thread, ThreadId, Update,
-    };
 
     use std::time::SystemTime;
 

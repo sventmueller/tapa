@@ -5,12 +5,12 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use crate::common::alert::{Alert, Role, first};
+use ide_thread::{Attachment, Entry, EntryKind, Status, ToolView, UserMessage};
 use objc2::{ClassType, MainThreadMarker, sel};
 use objc2_app_kit::{NSMenu, NSModalResponseOK, NSOpenPanel, NSPasteboard, NSView, NSWorkspace};
 use objc2_foundation::{NSArray, NSDictionary, NSPoint, NSURL};
 use splat_i18n::{t, tf};
 use term_agents::RemoteControl;
-use term_thread::{Attachment, Entry, EntryKind, Status, ToolView, UserMessage};
 
 use super::acp::Agent;
 use super::composer::image_types;
@@ -68,7 +68,7 @@ impl AgentTab {
     pub(super) fn deliver(&self, mut message: UserMessage) {
         let app_ids = app_ids(&self.agent);
         if app_ids && message.message_id.is_none() {
-            message.message_id = Some(format!("app-{}", term_thread::ThreadId::new()));
+            message.message_id = Some(format!("app-{}", ide_thread::ThreadId::new()));
         }
         let own_id = message.message_id.clone().filter(|_| app_ids);
         self.state.borrow_mut().delivering();
@@ -81,7 +81,7 @@ impl AgentTab {
     /// out.
     fn hand_over(&self, driven: &crate::driven::Driven, mut message: UserMessage) {
         if app_ids(&self.agent) && message.message_id.is_none() {
-            message.message_id = Some(format!("app-{}", term_thread::ThreadId::new()));
+            message.message_id = Some(format!("app-{}", ide_thread::ThreadId::new()));
         }
         self.state.borrow_mut().begin_send();
         self.refresh_composer();

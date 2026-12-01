@@ -3,7 +3,7 @@
 
 use std::path::PathBuf;
 
-use term_thread::Thread;
+use ide_thread::Thread;
 
 /// The four paths to an agent, and the scripted session of the tests.
 pub enum AgentPath {
@@ -15,7 +15,7 @@ pub enum AgentPath {
         remote_control: Option<bool>,
         /// Where the session `Launch::resume` names branches off: it continues as a new session that ends just
         /// before a prompt, guarded so that the CLI refuses rather than drops more than that prompt's turn (Dango I6).
-        rewind: Option<term_thread::Rewind>,
+        rewind: Option<ide_thread::Rewind>,
     },
     /// Codex over its app server (`term-codex`).
     Codex {

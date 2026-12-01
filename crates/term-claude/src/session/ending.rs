@@ -18,8 +18,8 @@ impl Shared {
 mod tests {
     use std::sync::mpsc::channel;
 
+    use ide_thread::{Thread, ThreadId};
     use term_process::Supervisor;
-    use term_thread::{Thread, ThreadId};
 
     use crate::{AgentSession, Event, Launch, Session};
 

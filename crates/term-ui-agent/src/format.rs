@@ -51,7 +51,7 @@ pub(crate) fn dollars(amount: f64) -> String {
 }
 
 /// A cost in the unit supplied by the agent, without currency conversion.
-pub(crate) fn reported_cost(cost: &term_thread::ReportedCost) -> String {
+pub(crate) fn reported_cost(cost: &ide_thread::ReportedCost) -> String {
     if cost.currency == "USD" {
         return dollars(cost.amount);
     }

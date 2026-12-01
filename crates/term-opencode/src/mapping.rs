@@ -10,11 +10,11 @@ mod usage;
 use std::collections::HashMap;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use serde_json::Value;
-use term_thread::{
+use ide_thread::{
     Activity, AgentMessage, EntryKind, ErrorKind, InfoLevel, Lane, Notice, Status, Thought, ToolCall, ToolOutput,
     ToolPatch, ToolStatus, Update, UserMessage,
 };
+use serde_json::Value;
 
 use crate::capabilities::{Capabilities, ModelRef};
 
@@ -511,7 +511,7 @@ impl Mapper {
         let input = data.get("input").cloned().unwrap_or(Value::Null);
         let mut out = Vec::new();
         if !self.tools.contains_key(&id) {
-            let call = ToolCall::new(id.clone(), "tool", term_thread::ToolKind::Other);
+            let call = ToolCall::new(id.clone(), "tool", ide_thread::ToolKind::Other);
             out.push(put(key.clone(), at, EntryKind::ToolCall(call)));
         }
         let tool = self.tools.entry(id).or_insert_with(|| Tool {
@@ -535,7 +535,7 @@ impl Mapper {
         let patch = ToolPatch {
             input: Some(input),
             title: Some(card.title),
-            view: Some(card.view).filter(|v| *v != term_thread::ToolView::Other),
+            view: Some(card.view).filter(|v| *v != ide_thread::ToolView::Other),
             status: Some(ToolStatus::InProgress),
             started: Some(at),
             ..ToolPatch::default()

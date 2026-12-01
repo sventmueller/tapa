@@ -1,8 +1,8 @@
 //! What the user can hand the agent besides files: the output of the terminal in view and the selection of an
 //! editor. Each becomes an attachment of the message; the terminal's is outside text.
 
+use ide_thread::Attachment;
 use ide_ui_common::workspace_host::AsWorkspace;
-use term_thread::Attachment;
 
 /// How many lines of terminal output go along at most, the latest.
 const TERMINAL_LINES: usize = 200;

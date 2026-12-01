@@ -76,7 +76,7 @@ impl Launcher {
             Ok((driven, first)) => {
                 tab.launcher.run(tab, driven);
                 if let Some(first) = first {
-                    tab.absorb(first.thread, &[term_thread::Change::Cleared]);
+                    tab.absorb(first.thread, &[ide_thread::Change::Cleared]);
                 }
             }
             Err(error) => tab.start_failed(launch_problem(error, kind)),

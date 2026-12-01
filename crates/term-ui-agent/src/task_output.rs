@@ -4,7 +4,7 @@
 use std::io::{Read as _, Seek as _, SeekFrom};
 use std::path::{Path, PathBuf};
 
-use term_thread::{BackgroundItem, EntryKind, Thread, ToolView};
+use ide_thread::{BackgroundItem, EntryKind, Thread, ToolView};
 
 /// The most of a file a tab shows: the end of a longer one, which the editor opens whole.
 pub(crate) const MAX_SHOWN: u64 = 2 * 1024 * 1024;
@@ -200,30 +200,30 @@ mod tests {
 
     #[test]
     fn a_background_task_reads_its_command_from_the_call_that_started_it_also_in_a_subagent() {
-        let mut thread = Thread::new(term_thread::ThreadId::from("t"), "test", "/tmp");
-        let mut call = term_thread::ToolCall::new("toolu_bg", "Bash", term_thread::ToolKind::Execute);
+        let mut thread = Thread::new(ide_thread::ThreadId::from("t"), "test", "/tmp");
+        let mut call = ide_thread::ToolCall::new("toolu_bg", "Bash", ide_thread::ToolKind::Execute);
         call.view = ToolView::Command {
             command: "./batch.sh > batch.log 2>&1".into(),
             description: None,
             background: true,
             timeout: None,
         };
-        thread.apply(term_thread::Update::Put {
-            lane: term_thread::Lane::Subagent("toolu_agent".into()),
+        thread.apply(ide_thread::Update::Put {
+            lane: ide_thread::Lane::Subagent("toolu_agent".into()),
             key: Some("toolu_bg".into()),
             at: std::time::UNIX_EPOCH,
             entry: EntryKind::ToolCall(call),
         });
         let item = |tool_call: Option<&str>| BackgroundItem {
             id: "b1".into(),
-            kind: term_thread::BackgroundKind::Shell,
+            kind: ide_thread::BackgroundKind::Shell,
             label: "Batch".into(),
-            status: term_thread::TaskStatus::Running,
+            status: ide_thread::TaskStatus::Running,
             started: None,
             ended: None,
             tool_call: tool_call.map(str::to_string),
             parent: None,
-            output: term_thread::OutputTail::default(),
+            output: ide_thread::OutputTail::default(),
             is_backgrounded: true,
             ambient: false,
         };

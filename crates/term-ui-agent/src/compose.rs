@@ -3,12 +3,12 @@
 
 mod suggesting;
 
+use ide_thread::{Attachment, Status, UserMessage};
 use objc2::runtime::Sel;
 use objc2::sel;
 use objc2_app_kit::{NSButton, NSColor, NSTextInputClient};
 use objc2_foundation::NSRange;
 use splat_i18n::{t, tf};
-use term_thread::{Attachment, Status, UserMessage};
 
 use super::mention::{self, Mention};
 use super::suggest::Item;

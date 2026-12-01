@@ -9,8 +9,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime};
 
+use ide_thread::{IndexEntry, ThreadId, ThreadIndex};
 use term_base::LockIgnoringPoison;
-use term_thread::{IndexEntry, ThreadId, ThreadIndex};
 
 use crate::common::util::main_soon;
 use crate::{Agent, Resume};

@@ -3,11 +3,11 @@
 
 use std::time::SystemTime;
 
-use serde_json::{Value, json};
-use term_thread::{
+use ide_thread::{
     Decision, EntryKind, PermissionOption, PermissionRequest, Question, QuestionItem, QuestionOption, RequestState,
     Status, ToolPatch, ToolStatus, Update,
 };
+use serde_json::{Value, json};
 
 use crate::mapping::{Mapper, put};
 use crate::protocol::{method, text};
@@ -37,12 +37,12 @@ impl Pick {
             Pick::AcceptForSession | Pick::Grant { session: true } => PermissionOption::AllowAlways {
                 suggestion: n,
                 rule: rule.to_string(),
-                scope: term_thread::RuleScope::Session,
+                scope: ide_thread::RuleScope::Session,
             },
             Pick::Amend(words) => PermissionOption::AllowAlways {
                 suggestion: n,
                 rule: words.join(" "),
-                scope: term_thread::RuleScope::User,
+                scope: ide_thread::RuleScope::User,
             },
             Pick::Decline => PermissionOption::Deny,
         }
@@ -181,7 +181,7 @@ impl Mapper {
         let (kind, picks, entry) = match method {
             method::COMMAND_APPROVAL => {
                 let command = text(params, "command").unwrap_or_default();
-                let destructive = term_thread::shell::destructive_git(command).is_some();
+                let destructive = ide_thread::shell::destructive_git(command).is_some();
                 let picks = command_picks(params, destructive);
                 let entry = permission(ask, &item, "Bash", command, &picks, params, destructive);
                 (AskKind::Command, picks, entry)
@@ -311,7 +311,7 @@ pub(crate) fn decided(offer: &Offer, decision: Decision, still_asking: bool) -> 
 }
 
 /// The answers to questions in the protocol's shape: each question's id with the user's answer.
-pub(crate) fn answers(ids: &[(String, String)], given: &[term_thread::Answer]) -> Value {
+pub(crate) fn answers(ids: &[(String, String)], given: &[ide_thread::Answer]) -> Value {
     let mut map = serde_json::Map::new();
     for answer in given {
         if let Some((_, id)) = ids.iter().find(|(q, _)| *q == answer.question) {
@@ -395,7 +395,7 @@ mod tests {
     #[test]
     fn answers_go_out_by_question_id() {
         let ids = vec![("Which?".to_string(), "q1".to_string())];
-        let given = [term_thread::Answer {
+        let given = [ide_thread::Answer {
             question: "Which?".into(),
             answer: "Red".into(),
         }];

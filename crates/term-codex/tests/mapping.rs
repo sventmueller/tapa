@@ -5,12 +5,12 @@
 
 use std::time::{Duration, UNIX_EPOCH};
 
-use serde_json::Value;
-use term_codex::{Account, Capabilities, Mapper};
-use term_thread::{
+use ide_thread::{
     Activity, EntryKind, ErrorKind, InfoLevel, Lane, Notice, Status, Thread, ThreadId, ToolKind, ToolOutput,
     ToolStatus, ToolView,
 };
+use serde_json::Value;
+use term_codex::{Account, Capabilities, Mapper};
 
 /// Plays the fixture `name` and returns the thread, the capabilities and whether any notification changed them.
 fn play(name: &str) -> (Thread, Capabilities, bool) {
@@ -45,7 +45,7 @@ fn kinds(thread: &Thread) -> Vec<EntryKind> {
     thread.entries(&Lane::Main).iter().map(|e| e.kind.clone()).collect()
 }
 
-fn tool(kinds: &[EntryKind], id: &str) -> term_thread::ToolCall {
+fn tool(kinds: &[EntryKind], id: &str) -> ide_thread::ToolCall {
     kinds
         .iter()
         .find_map(|k| match k {

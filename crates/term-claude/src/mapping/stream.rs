@@ -2,7 +2,7 @@
 
 use std::time::SystemTime;
 
-use term_thread::{AgentMessage, EntryKind, Lane, Thought, Update};
+use ide_thread::{AgentMessage, EntryKind, Lane, Thought, Update};
 
 use super::context::context_used;
 use super::{Mapper, Slot, Stream, Streamed, lane, put};

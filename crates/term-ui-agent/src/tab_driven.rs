@@ -3,9 +3,9 @@
 
 use std::rc::Rc;
 
+use ide_thread::Change;
 use term_agents::{FailureKind, PathKind, SessionId, Signal, TurnId};
 use term_base::explain::Explained;
-use term_thread::Change;
 
 use super::driven::Driven;
 use super::source::{self, Problem};
@@ -91,7 +91,7 @@ impl AgentTab {
     }
 
     /// Takes in what the tab's own Claude session, or the recording that plays instead, reported.
-    fn take_claude(&self, heard: Heard, thread: std::sync::Arc<term_thread::Thread>, changes: &[Change]) {
+    fn take_claude(&self, heard: Heard, thread: std::sync::Arc<ide_thread::Thread>, changes: &[Change]) {
         if heard.learned {
             self.state.borrow_mut().learn();
         }
@@ -109,7 +109,7 @@ impl AgentTab {
     }
 
     /// Takes in what the tab's own session on another path than Claude reported: Codex, OpenCode or ACP.
-    fn take_other(&self, heard: Heard, thread: std::sync::Arc<term_thread::Thread>, changes: &[Change]) {
+    fn take_other(&self, heard: Heard, thread: std::sync::Arc<ide_thread::Thread>, changes: &[Change]) {
         if heard.learned {
             self.state.borrow_mut().learn();
             let handle = self.state.borrow().source().handle();

@@ -2,8 +2,8 @@
 
 use std::cell::RefCell;
 
+use ide_thread::{Change, EntryKind, Field, Lane, Thread};
 use ide_ui_common::workspace_host::AgentStatus;
-use term_thread::{Change, EntryKind, Field, Lane, Thread};
 
 #[derive(Default)]
 pub(super) struct Refresh {
@@ -77,7 +77,7 @@ impl Refresh {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use term_thread::{AgentMessage, ThreadId, Update};
+    use ide_thread::{AgentMessage, ThreadId, Update};
 
     #[test]
     fn streamed_text_does_not_refresh_controls_plans_status_or_the_work() {

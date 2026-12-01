@@ -11,7 +11,7 @@ use std::time::SystemTime;
 use serde_json::Value;
 use term_base::LockIgnoringPoison;
 
-use term_thread::Thread;
+use ide_thread::Thread;
 
 use crate::mapping::Mapper;
 use crate::protocol::{Message, System};
@@ -47,7 +47,7 @@ impl PastSession {
         [&self.title, &self.first_prompt]
             .into_iter()
             .flatten()
-            .map(|text| term_thread::title_from(text))
+            .map(|text| ide_thread::title_from(text))
             .find(|line| !line.is_empty())
     }
 }
@@ -340,19 +340,19 @@ mod tests {
             2,
             "the meta record and the unreadable line are left out"
         );
-        let thread = rebuild(Thread::new(term_thread::ThreadId::from("t"), "claude", cwd), &s.path).unwrap();
+        let thread = rebuild(Thread::new(ide_thread::ThreadId::from("t"), "claude", cwd), &s.path).unwrap();
         let texts: Vec<String> = thread
-            .entries(&term_thread::Lane::Main)
+            .entries(&ide_thread::Lane::Main)
             .iter()
             .map(|e| match &e.kind {
-                term_thread::EntryKind::UserMessage(m) => m.text.clone(),
-                term_thread::EntryKind::AgentMessage(m) => m.markdown.to_string(),
+                ide_thread::EntryKind::UserMessage(m) => m.text.clone(),
+                ide_thread::EntryKind::AgentMessage(m) => m.markdown.to_string(),
                 other => format!("{other:?}"),
             })
             .collect();
         assert_eq!(texts, ["Fix the parser", "Done."]);
         let frames: Vec<(Option<&str>, Option<&str>)> = thread
-            .entries(&term_thread::Lane::Main)
+            .entries(&ide_thread::Lane::Main)
             .iter()
             .map(|e| (e.uuid.as_deref(), e.follows.as_deref()))
             .collect();
@@ -369,16 +369,16 @@ mod tests {
             r#"{"type":"attachment","uuid":"q1","attachment":{"type":"queued_command","commandMode":"task-notification","prompt":"<task-notification>\n<task-id>agent7</task-id>\n<status>completed</status>\n<summary>Agent finished</summary>\n<usage><subagent_tokens>10</subagent_tokens><tool_uses>2</tool_uses><duration_ms>3000</duration_ms></usage>\n</task-notification>"}}"#,
         ];
         std::fs::write(&path, transcript.join("\n")).unwrap();
-        let thread = rebuild(Thread::new(term_thread::ThreadId::from("t"), "claude", &folder), &path).unwrap();
+        let thread = rebuild(Thread::new(ide_thread::ThreadId::from("t"), "claude", &folder), &path).unwrap();
         let agent = thread.subagent("toolu_bg").expect("the call starts a subagent");
-        assert_eq!(agent.status, term_thread::TaskStatus::Completed);
+        assert_eq!(agent.status, ide_thread::TaskStatus::Completed);
         assert_eq!(agent.task_id.as_deref(), Some("agent7"));
         assert_eq!((agent.tokens, agent.elapsed), (10, std::time::Duration::from_secs(3)));
         assert!(
             !thread
-                .entries(&term_thread::Lane::Main)
+                .entries(&ide_thread::Lane::Main)
                 .iter()
-                .any(|e| matches!(e.kind, term_thread::EntryKind::UserMessage(_))),
+                .any(|e| matches!(e.kind, ide_thread::EntryKind::UserMessage(_))),
             "the notification is no message of the user"
         );
     }
@@ -395,13 +395,13 @@ mod tests {
             r#"{"type":"system","subtype":"local_command","uuid":"c4","content":"<local-command-stdout></local-command-stdout>"}"#,
         ];
         std::fs::write(&path, transcript.join("\n")).unwrap();
-        let thread = rebuild(Thread::new(term_thread::ThreadId::from("t"), "claude", &folder), &path).unwrap();
+        let thread = rebuild(Thread::new(ide_thread::ThreadId::from("t"), "claude", &folder), &path).unwrap();
         let texts: Vec<String> = thread
-            .entries(&term_thread::Lane::Main)
+            .entries(&ide_thread::Lane::Main)
             .iter()
             .map(|e| match &e.kind {
-                term_thread::EntryKind::UserMessage(m) => format!("user: {}", m.text),
-                term_thread::EntryKind::AgentMessage(m) => format!("output: {}", m.markdown),
+                ide_thread::EntryKind::UserMessage(m) => format!("user: {}", m.text),
+                ide_thread::EntryKind::AgentMessage(m) => format!("output: {}", m.markdown),
                 other => format!("{other:?}"),
             })
             .collect();
@@ -427,17 +427,17 @@ mod tests {
             r#"{"type":"user","uuid":"p2","message":{"role":"user","content":[{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":"/9j/"}}]}}"#,
         ];
         std::fs::write(&path, transcript.join("\n")).unwrap();
-        let thread = rebuild(Thread::new(term_thread::ThreadId::from("t"), "claude", &folder), &path).unwrap();
+        let thread = rebuild(Thread::new(ide_thread::ThreadId::from("t"), "claude", &folder), &path).unwrap();
         let pictures: Vec<(String, Vec<Picture>)> = thread
-            .entries(&term_thread::Lane::Main)
+            .entries(&ide_thread::Lane::Main)
             .iter()
             .filter_map(|e| match &e.kind {
-                term_thread::EntryKind::UserMessage(m) => Some((
+                ide_thread::EntryKind::UserMessage(m) => Some((
                     m.text.clone(),
                     m.attachments
                         .iter()
                         .filter_map(|a| match a {
-                            term_thread::Attachment::Image { media_type, data, .. } => {
+                            ide_thread::Attachment::Image { media_type, data, .. } => {
                                 Some((media_type.clone(), data.to_vec()))
                             }
                             _ => None,

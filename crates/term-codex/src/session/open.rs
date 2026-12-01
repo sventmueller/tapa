@@ -4,8 +4,8 @@
 use std::sync::Arc;
 use std::time::SystemTime;
 
+use ide_thread::{Status, Update};
 use serde_json::{Value, json};
-use term_thread::{Status, Update};
 
 use super::{After, Event, SessionError, Shared, reply};
 use crate::mapping::{self, Mapper};

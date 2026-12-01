@@ -8,12 +8,12 @@ use std::path::Path;
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
+use ide_thread::{Thread, ThreadId};
 use term_acp::mcp::{McpOrigin, McpServerSpec, McpTransport};
 use term_acp::test_agent::{ASIDE_ANSWER, FORK};
 use term_acp::{AgentSession, Launch, Session, Untrusted};
 use term_base::testing::scratch;
 use term_process::Supervisor;
-use term_thread::{Thread, ThreadId};
 
 fn ready(cwd: &Path, record: &Path, servers: Vec<McpServerSpec>) -> (Session, Supervisor) {
     ready_as(cwd, record, servers, true)

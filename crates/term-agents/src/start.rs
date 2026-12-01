@@ -3,9 +3,9 @@
 
 use std::sync::Arc;
 
+use ide_thread::{Thread, ThreadId};
 use term_base::explain::Explain;
 use term_process::Supervisor;
-use term_thread::{Thread, ThreadId};
 
 use crate::backend::Backend;
 use crate::inbox::Inbox;
@@ -112,7 +112,7 @@ fn agent_id(path: &AgentPath) -> String {
 /// The Claude launch of `common`.
 fn claude_launch(
     program: std::path::PathBuf,
-    (remote_control, rewind): (Option<bool>, Option<term_thread::Rewind>),
+    (remote_control, rewind): (Option<bool>, Option<ide_thread::Rewind>),
     common: &mut Common,
 ) -> term_claude::Launch {
     let mut launch = term_claude::Launch::new(program, std::mem::take(&mut common.env), &common.folder);
@@ -134,7 +134,7 @@ fn claude_launch(
 
 fn claude(
     program: std::path::PathBuf,
-    claude: (Option<bool>, Option<term_thread::Rewind>),
+    claude: (Option<bool>, Option<ide_thread::Rewind>),
     mut common: Common,
     supervisor: &Supervisor,
     inbox: &Arc<Inbox>,

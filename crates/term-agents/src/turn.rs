@@ -2,7 +2,7 @@
 //! the endings apart is the typed notice the path puts last into the turn: an interruption, an error, an error of the
 //! process, or a turn the agent's server stopped for another reason than the user, such as its shutdown.
 
-use term_thread::{EntryId, EntryKind, ErrorKind, Lane, Notice, Thread};
+use ide_thread::{EntryId, EntryKind, ErrorKind, Lane, Notice, Thread};
 
 use crate::id::TurnId;
 
@@ -90,7 +90,7 @@ mod fixtures;
 mod tests {
     use std::time::SystemTime;
 
-    use term_thread::{AgentMessage, ThreadId, Update, UserMessage};
+    use ide_thread::{AgentMessage, ThreadId, Update, UserMessage};
 
     use super::*;
 
@@ -136,7 +136,7 @@ mod tests {
             &mut thread,
             "i1",
             EntryKind::Notice(Notice::Info {
-                level: term_thread::InfoLevel::Info,
+                level: ide_thread::InfoLevel::Info,
                 text: "hint".into(),
             }),
         );

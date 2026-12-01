@@ -4,10 +4,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::SystemTime;
 
-use serde_json::Value;
-use term_thread::{
+use ide_thread::{
     BackgroundItem, BackgroundKind, BackgroundPatch, OutputTail, TaskStatus, ToolPatch, ToolView, Update,
 };
+use serde_json::Value;
 
 use super::{Process, Tasks, agent_key, prefix};
 use crate::Mapper;
@@ -114,7 +114,7 @@ impl Tasks {
         &mut self,
         thread: &str,
         terminals: &[Value],
-        outputs: &BTreeMap<String, term_thread::Text>,
+        outputs: &BTreeMap<String, ide_thread::Text>,
         at: SystemTime,
     ) -> Vec<Update> {
         let mut seen = BTreeSet::new();

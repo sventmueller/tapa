@@ -1,6 +1,6 @@
 //! Adds entries at the end without building the indices of the earlier rows again.
 
-use term_thread::{Change, Lane, Thread};
+use ide_thread::{Change, Lane, Thread};
 
 use super::{Timeline, hidden_in_focus, is_quiet_hook, is_running_hook};
 

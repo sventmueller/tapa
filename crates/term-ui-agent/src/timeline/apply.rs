@@ -4,8 +4,8 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use ide_thread::{Change, Entry, EntryKind, Lane, Thread, ToolStatus};
 use objc2_foundation::NSIndexSet;
-use term_thread::{Change, Entry, EntryKind, Lane, Thread, ToolStatus};
 
 use super::{
     BOTTOM, TOP, Timeline, hidden_in_focus, is_quiet_hook, is_running_hook, owner_row, pace, shown, ui_summary,
@@ -313,7 +313,7 @@ impl Timeline {
 
     /// Whether the row of `id` may be brought up to date now, `every` after it last was; otherwise a timer does it
     /// later, building its card again where `build`.
-    fn pace(&self, id: term_thread::EntryId, every: Duration, build: bool, now: Instant) -> bool {
+    fn pace(&self, id: ide_thread::EntryId, every: Duration, build: bool, now: Instant) -> bool {
         let ask = self.pacer.borrow_mut().ask(id, every, build, now);
         match ask {
             pace::Ask::Now => true,

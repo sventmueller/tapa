@@ -3,9 +3,9 @@
 use std::path::PathBuf;
 use std::rc::Rc;
 
+use ide_thread::{Thread, ThreadId};
 use objc2::rc::Retained;
 use objc2_app_kit::{NSStackView, NSView};
-use term_thread::{Thread, ThreadId};
 
 use super::acp::Agent;
 use super::source;
@@ -231,7 +231,7 @@ impl Probe<'_> {
 
     /// Attaches the files at `paths` as the `+` button's panel would.
     pub fn attach_files(&self, paths: &[PathBuf]) {
-        let picked: Vec<term_thread::Attachment> = paths
+        let picked: Vec<ide_thread::Attachment> = paths
             .iter()
             .map(|path| super::outside::classify(super::actions::file_attachment(path), &self.tab.cwd))
             .collect();
@@ -240,7 +240,7 @@ impl Probe<'_> {
     }
 
     /// What the next message takes along.
-    pub fn pending_attachments(&self) -> Vec<term_thread::Attachment> {
+    pub fn pending_attachments(&self) -> Vec<ide_thread::Attachment> {
         self.tab.state.borrow().attachments().to_vec()
     }
 
@@ -252,7 +252,7 @@ impl Probe<'_> {
             .attachments()
             .iter()
             .filter_map(|a| match a {
-                term_thread::Attachment::External { text, .. } => Some(text.clone()),
+                ide_thread::Attachment::External { text, .. } => Some(text.clone()),
                 _ => None,
             })
             .collect()
@@ -296,11 +296,11 @@ impl Probe<'_> {
             .attachments()
             .iter()
             .map(|a| match a {
-                term_thread::Attachment::Image { .. } => "image".to_string(),
-                term_thread::Attachment::File { path, .. } | term_thread::Attachment::Selection { path, .. } => {
+                ide_thread::Attachment::Image { .. } => "image".to_string(),
+                ide_thread::Attachment::File { path, .. } | ide_thread::Attachment::Selection { path, .. } => {
                     path.display().to_string()
                 }
-                term_thread::Attachment::External { label, .. } => format!("{label} (external)"),
+                ide_thread::Attachment::External { label, .. } => format!("{label} (external)"),
             })
             .collect()
     }
@@ -361,7 +361,7 @@ impl Probe<'_> {
     /// The menu of the rules permission request `id` could store, when it offers several.
     pub fn rule_menu(&self, id: u64) -> Option<Retained<objc2_app_kit::NSMenu>> {
         let entry = self.tab.entry(id)?;
-        let term_thread::EntryKind::PermissionRequest(request) = &entry.kind else {
+        let ide_thread::EntryKind::PermissionRequest(request) = &entry.kind else {
             return None;
         };
         let rules = super::requests::always_rules(&request.options);
@@ -377,10 +377,10 @@ impl Probe<'_> {
     }
 
     /// The ids of the entries of the main timeline that `matches` picks, oldest first.
-    pub fn entry_ids(&self, matches: impl Fn(&term_thread::EntryKind) -> bool) -> Vec<u64> {
+    pub fn entry_ids(&self, matches: impl Fn(&ide_thread::EntryKind) -> bool) -> Vec<u64> {
         self.tab
             .snapshot()
-            .entries(&term_thread::Lane::Main)
+            .entries(&ide_thread::Lane::Main)
             .iter()
             .filter(|e| matches(&e.kind))
             .map(|e| e.id.get())
@@ -483,7 +483,7 @@ impl Probe<'_> {
         let ids: Vec<u64> = self
             .tab
             .snapshot()
-            .entries(&term_thread::Lane::Main)
+            .entries(&ide_thread::Lane::Main)
             .iter()
             .map(|e| e.id.get())
             .collect();

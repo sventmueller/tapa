@@ -1,11 +1,11 @@
 //! The conversation itself: what the user sent, the agent's answer, its thinking and its to-do list.
 
+use ide_thread::{Attachment, Entry, EntryId, Thought, Todo, TodoStatus, UserMessage};
 use objc2::rc::Retained;
 use objc2::sel;
 use objc2_app_kit::{NSButton, NSCellImagePosition, NSColor, NSFont, NSView};
 use objc2_foundation::NSMutableAttributedString;
 use splat_i18n::{t, tf};
-use term_thread::{Attachment, Entry, EntryId, Thought, Todo, TodoStatus, UserMessage};
 
 use super::super::attrs::{Attribute, attributed};
 use super::super::format;

@@ -1,5 +1,5 @@
 use super::*;
-use term_thread::{HookOutcome, Notice, ThreadId, Update, UserMessage};
+use ide_thread::{HookOutcome, Notice, ThreadId, Update, UserMessage};
 
 fn hook(thread: &mut Thread, id: &str, outcome: HookOutcome) {
     thread.apply(Update::Put {

@@ -1,10 +1,10 @@
 //! The management calls of a session: the server, its agents, models and providers, MCP servers, stored sessions,
 //! forking, exporting, reverting, the credentials and the usage limits. Each answers through a `Reply`.
 
+use ide_thread::{RateLimit, Update};
 use serde_json::{Value, json};
 use std::time::SystemTime;
 use term_agent_core::AgentSession;
-use term_thread::{RateLimit, Update};
 
 use super::{After, Event, Reply, Session, SessionError, raw, unit};
 use crate::capabilities::{self, Agent, Model, Provider};
@@ -188,9 +188,9 @@ impl Session {
             {
                 let mut updates = crate::mapping::rate_limits(info, SystemTime::now());
                 if info.get("go").is_some_and(Value::is_object) {
-                    updates.push(Update::Usage(term_thread::UsagePatch {
+                    updates.push(Update::Usage(ide_thread::UsagePatch {
                         subscription: Some(true),
-                        ..term_thread::UsagePatch::default()
+                        ..ide_thread::UsagePatch::default()
                     }));
                 }
                 shared.core.apply(updates);

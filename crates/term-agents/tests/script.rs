@@ -8,13 +8,13 @@ mod support;
 
 use std::time::Duration;
 
+use ide_thread::{Answer, EntryKind, Lane, Notice, Status, UserMessage};
 use serde_json::json;
 use support::{Harness, failed_with, folder};
 use term_agents::{
     AgentPath, End, Launch, Outcome, Prompt, Registry, RequestKind, Script, ScriptTurn, SendError, SessionId, Signal,
     Step, UserChoices, UserRule,
 };
-use term_thread::{Answer, EntryKind, Lane, Notice, Status, UserMessage};
 
 fn scripted(harness: &mut Harness, folder: &std::path::Path, turns: Vec<ScriptTurn>) -> SessionId {
     let script = Script {

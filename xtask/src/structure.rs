@@ -108,7 +108,6 @@ fn leftover(line: &str) -> bool {
         "ide_project",
         "ide_session",
         "ide_terminal",
-        "ide_thread",
         "ide_ui_browser",
         "ide_ui_dictation",
         "ide-acp",
@@ -120,7 +119,6 @@ fn leftover(line: &str) -> bool {
         "ide-opencode",
         "ide-project",
         "ide-session",
-        "ide-thread",
         "ide-ui-browser",
         "ide-ui-dictation",
         "ide-decoder",
@@ -164,6 +162,10 @@ mod tests {
         assert!(!super::leftover(
             "ide-ui-common = { path = \"../dango/crates/ide-ui-common\" }"
         ));
+        assert!(
+            !super::leftover("use ide_thread::Thread;"),
+            "shared since phase 15 stage 3"
+        );
         assert!(super::leftover("use ide_ui_agent::AgentTab;"));
         assert!(super::leftover("ide-ui-git.workspace = true"));
         assert!(!super::leftover("IDE_ZSH_ZDOTDIR"));

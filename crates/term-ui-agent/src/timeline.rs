@@ -12,6 +12,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::SystemTime;
 
+use ide_thread::{Entry, EntryId, EntryKind, Lane, Thread};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send};
@@ -21,7 +22,6 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSIndexSet, NSNotificationCenter, NSObjectProtocol, NSPoint, NSRect, NSSize};
 use splat_i18n::t;
-use term_thread::{Entry, EntryId, EntryKind, Lane, Thread};
 
 use super::cards::{self, Inputs, Live, Part};
 use super::target::AgentTarget;
@@ -332,7 +332,7 @@ impl Timeline {
         };
         let part = match &entry.kind {
             EntryKind::Thought(_) => Part::Thought,
-            EntryKind::ToolCall(call) if matches!(call.view, term_thread::ToolView::Agent { .. }) => Part::Subagent,
+            EntryKind::ToolCall(call) if matches!(call.view, ide_thread::ToolView::Agent { .. }) => Part::Subagent,
             EntryKind::ToolCall(_) => Part::Output,
             EntryKind::PlanApproval(_) => Part::Plan,
             EntryKind::Notice(_) => Part::Detail,
@@ -390,8 +390,8 @@ impl Timeline {
 pub(crate) fn is_quiet_hook(entry: &Entry) -> bool {
     matches!(
         &entry.kind,
-        EntryKind::Notice(term_thread::Notice::Hook {
-            outcome: term_thread::HookOutcome::Success,
+        EntryKind::Notice(ide_thread::Notice::Hook {
+            outcome: ide_thread::HookOutcome::Success,
             ..
         })
     )
@@ -402,8 +402,8 @@ pub(crate) fn is_quiet_hook(entry: &Entry) -> bool {
 fn is_running_hook(entry: &Entry) -> bool {
     matches!(
         &entry.kind,
-        EntryKind::Notice(term_thread::Notice::Hook {
-            outcome: term_thread::HookOutcome::Running,
+        EntryKind::Notice(ide_thread::Notice::Hook {
+            outcome: ide_thread::HookOutcome::Running,
             ..
         })
     )
@@ -418,9 +418,9 @@ pub(crate) fn is_hidden_hook(entry: &Entry) -> bool {
 fn hidden_in_focus(entry: &Entry) -> bool {
     match &entry.kind {
         EntryKind::UserMessage(_) | EntryKind::AgentMessage(_) => false,
-        EntryKind::PermissionRequest(r) => r.state != term_thread::RequestState::Pending,
+        EntryKind::PermissionRequest(r) => r.state != ide_thread::RequestState::Pending,
         EntryKind::Question(_) | EntryKind::PlanApproval(_) => false,
-        EntryKind::Notice(term_thread::Notice::Error { .. }) => false,
+        EntryKind::Notice(ide_thread::Notice::Error { .. }) => false,
         EntryKind::ToolCall(_) | EntryKind::Thought(_) | EntryKind::Todos(_) | EntryKind::Notice(_) => true,
     }
 }

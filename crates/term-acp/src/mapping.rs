@@ -7,12 +7,12 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::SystemTime;
 
 use agent_client_protocol::v1::schema as acp;
-use serde_json::Value;
-use term_thread::{
+use ide_thread::{
     AgentMessage, EntryKind, ErrorKind, Lane, Notice, PermissionOption, PermissionRequest, RequestState, RuleScope,
     Status, TextEdit, Thought, Todo, TodoStatus, ToolCall, ToolKind, ToolOutput, ToolPatch, ToolStatus, ToolView,
     Update, UserMessage,
 };
+use serde_json::Value;
 
 use crate::capabilities::{Capabilities, Category, Learn};
 use crate::diff;
@@ -234,8 +234,8 @@ pub(crate) fn permission_options(options: &[acp::PermissionOption]) -> Vec<Permi
 /// Whether a tool call titled `title` with `input` runs a git command that destroys work (Dango E27); agents name the
 /// command in the input or, without one, in the title.
 pub(crate) fn destructive(title: &str, input: &Value) -> bool {
-    term_thread::shell::destructive_input(input).is_some()
-        || (term_thread::shell::command_of(input).is_none() && term_thread::shell::destructive_git(title).is_some())
+    ide_thread::shell::destructive_input(input).is_some()
+        || (ide_thread::shell::command_of(input).is_none() && ide_thread::shell::destructive_git(title).is_some())
 }
 
 impl Mapper {
@@ -622,10 +622,10 @@ mod tests {
     }
 
     /// The thread after the session updates `updates`, given as their JSON.
-    fn thread_after(updates: &[Value]) -> (term_thread::Thread, Capabilities) {
+    fn thread_after(updates: &[Value]) -> (ide_thread::Thread, Capabilities) {
         let mut mapper = Mapper::new();
         let mut caps = Capabilities::default();
-        let mut thread = term_thread::Thread::new(term_thread::ThreadId::new(), "acp", "/w");
+        let mut thread = ide_thread::Thread::new(ide_thread::ThreadId::new(), "acp", "/w");
         for update in updates {
             let params = json!({"sessionId": "s-1", "update": update});
             let (changes, _) = mapper.apply_json(&params, &mut caps, SystemTime::UNIX_EPOCH);
@@ -634,14 +634,14 @@ mod tests {
         (thread, caps)
     }
 
-    fn call(thread: &term_thread::Thread, id: &str) -> ToolCall {
+    fn call(thread: &ide_thread::Thread, id: &str) -> ToolCall {
         match &thread.entry_by_key(id).map(|e| &e.kind) {
             Some(EntryKind::ToolCall(call)) => call.clone(),
             other => panic!("{other:?}"),
         }
     }
 
-    fn texts(thread: &term_thread::Thread) -> Vec<String> {
+    fn texts(thread: &ide_thread::Thread) -> Vec<String> {
         thread
             .entries(&Lane::Main)
             .iter()
@@ -901,7 +901,7 @@ mod tests {
     #[test]
     fn a_turn_that_stops_early_or_fails_says_why() {
         let mut mapper = Mapper::new();
-        let mut thread = term_thread::Thread::new(term_thread::ThreadId::new(), "acp", "/w");
+        let mut thread = ide_thread::Thread::new(ide_thread::ThreadId::new(), "acp", "/w");
         let at = SystemTime::UNIX_EPOCH;
         for reason in [
             acp::StopReason::EndTurn,

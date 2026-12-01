@@ -2,7 +2,7 @@
 
 use std::time::{Duration, SystemTime};
 
-use term_thread::{
+use ide_thread::{
     BackgroundItem, BackgroundKind, BackgroundPatch, OutputTail, SubagentPatch, TaskStatus, ToolPatch, Update,
 };
 

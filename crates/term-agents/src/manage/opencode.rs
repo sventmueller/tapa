@@ -5,11 +5,11 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use ide_thread::Thread;
 use splat_i18n::t;
 use term_agent_core::AgentSession;
 use term_base::explain::Explained;
 use term_opencode::{McpConfig, McpStatus};
-use term_thread::Thread;
 
 use super::model::{
     Exported, InstructionFile, McpCaps, McpDraft, McpServer, McpState, Memory, Scope, Settings, StatusSection,

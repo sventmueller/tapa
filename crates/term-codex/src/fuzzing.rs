@@ -3,10 +3,10 @@
 use std::collections::BTreeMap;
 use std::time::{Duration, SystemTime};
 
+use ide_thread::fuzzing::Replay;
+use ide_thread::{ErrorKind, RequestState, Status, Thread, ThreadId, Update, UserMessage};
 use serde_json::Value;
 use term_process::framing::{self, Line};
-use term_thread::fuzzing::Replay;
-use term_thread::{ErrorKind, RequestState, Status, Thread, ThreadId, Update, UserMessage};
 
 use crate::capabilities::Capabilities;
 use crate::mapping::Mapper;
@@ -243,7 +243,7 @@ impl Session {
             };
             let pick = choice.parse::<usize>().ok().and_then(|n| offer.picks.get(n));
             let _ = requests::response(&offer.kind, pick);
-            let decision = pick.map_or(term_thread::Decision::Denied { message: None }, |p| p.decision());
+            let decision = pick.map_or(ide_thread::Decision::Denied { message: None }, |p| p.decision());
             let still_asking = !self.asks.is_empty();
             let mut updates = requests::decided(&offer, decision, still_asking);
             if !still_asking && self.mapper.turn().is_none() {

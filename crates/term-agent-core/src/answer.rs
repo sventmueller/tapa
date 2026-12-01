@@ -1,7 +1,7 @@
 //! The user's answers to what an agent asks: a permission, a choice among a request's options, a plan.
 
+use ide_thread::{PermissionOption, PermissionRequest};
 use serde_json::Value;
-use term_thread::{PermissionOption, PermissionRequest};
 
 /// The user's answer to a permission request, as one of its options.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -74,8 +74,8 @@ pub enum PlanAnswer {
 
 #[cfg(test)]
 mod tests {
+    use ide_thread::RequestState;
     use serde_json::json;
-    use term_thread::RequestState;
 
     use super::*;
 

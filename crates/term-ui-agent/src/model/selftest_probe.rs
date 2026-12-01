@@ -1,4 +1,4 @@
-use term_thread::{Change, Thread};
+use ide_thread::{Change, Thread};
 
 use super::State;
 

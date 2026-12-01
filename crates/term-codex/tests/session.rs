@@ -8,14 +8,14 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use ide_thread::{
+    Answer, Decision, EntryKind, Lane, LimitStatus, Notice, RequestState, Status, Thread, ThreadId, TodoStatus,
+    ToolOutput, ToolStatus, ToolView, UserMessage,
+};
 use serde_json::Value;
 use term_codex::test_server::{COMMAND_OUTPUT, CRASH, THREAD};
 use term_codex::{AgentSession, Choice, Event, Launch, LoginStarted, Session, SessionError, TESTED};
 use term_process::Supervisor;
-use term_thread::{
-    Answer, Decision, EntryKind, Lane, LimitStatus, Notice, RequestState, Status, Thread, ThreadId, TodoStatus,
-    ToolOutput, ToolStatus, ToolView, UserMessage,
-};
 
 #[derive(Default)]
 struct Events(Mutex<Vec<Event>>);
@@ -454,7 +454,7 @@ fn a_failed_turn_shows_one_error_and_a_crash_the_end_of_stderr() {
     });
     wait("the process notice", || {
         kinds(&run.session).iter().any(|k| {
-            matches!(k, EntryKind::Notice(Notice::Error { kind: term_thread::ErrorKind::Process, message })
+            matches!(k, EntryKind::Notice(Notice::Error { kind: ide_thread::ErrorKind::Process, message })
                 if message.contains(CRASH))
         })
     });
@@ -708,7 +708,7 @@ fn subagents_and_paginated_terminals_can_be_stopped_individually() {
         run.session.with_thread(|t| {
             t.background()
                 .iter()
-                .any(|b| b.id == process && b.status == term_thread::TaskStatus::Stopped)
+                .any(|b| b.id == process && b.status == ide_thread::TaskStatus::Stopped)
         })
     });
     assert!(
@@ -718,7 +718,7 @@ fn subagents_and_paginated_terminals_can_be_stopped_individually() {
     assert!(run.session.stop_task(child.task_id.as_deref().unwrap()));
     wait("the one subagent stopped", || {
         run.session
-            .with_thread(|t| t.subagents()[0].status == term_thread::TaskStatus::Stopped)
+            .with_thread(|t| t.subagents()[0].status == ide_thread::TaskStatus::Stopped)
     });
     assert!(
         !idle(&run.session),

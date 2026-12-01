@@ -2,11 +2,11 @@
 
 use std::time::SystemTime;
 
+use ide_thread::{EntryId, HookOutcome, LimitStatus, Notice, RateLimit};
 use objc2::rc::Retained;
 use objc2::sel;
 use objc2_app_kit::{NSColor, NSView};
 use splat_i18n::{t, tf};
-use term_thread::{EntryId, HookOutcome, LimitStatus, Notice, RateLimit};
 
 use super::super::format;
 use super::super::style;
@@ -232,7 +232,7 @@ mod tests {
     #[test]
     fn errors_stops_rewinds_and_notes_say_what_happened() {
         let error = |message: &str| Notice::Error {
-            kind: term_thread::ErrorKind::Process,
+            kind: ide_thread::ErrorKind::Process,
             message: message.into(),
         };
         assert_eq!(text(&error("")), "Fehler");
@@ -245,7 +245,7 @@ mod tests {
             "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter"
         );
         let info = Notice::Info {
-            level: term_thread::InfoLevel::Info,
+            level: ide_thread::InfoLevel::Info,
             text: "Model switched".into(),
         };
         assert_eq!(text(&info), "Model switched");

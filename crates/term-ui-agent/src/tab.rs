@@ -6,6 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::SystemTime;
 
+use ide_thread::{Change, Status, Thread, ThreadId};
 use ide_ui_common::workspace_host::AgentStatus;
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::ProtocolObject;
@@ -14,7 +15,6 @@ use objc2_app_kit::{NSColor, NSEvent, NSLayoutConstraint, NSStackView, NSView};
 use objc2_foundation::{NSNotificationCenter, NSObjectProtocol, NSRect};
 use splat_i18n::t;
 use term_agents::Handle;
-use term_thread::{Change, Status, Thread, ThreadId};
 
 use super::AgentKey;
 use super::acp::{Agent, AgentLook};
@@ -550,11 +550,11 @@ impl AgentTab {
     /// Records the session in the thread index, which the past sessions read.
     pub(super) fn persist(&self) {
         let state = self.state.borrow();
-        if state.thread().session().is_none() && state.thread().entries(&term_thread::Lane::Main).is_empty() {
+        if state.thread().session().is_none() && state.thread().entries(&ide_thread::Lane::Main).is_empty() {
             return;
         }
         crate::agent_panel::record(
-            term_thread::IndexEntry::of(state.thread(), SystemTime::now()),
+            ide_thread::IndexEntry::of(state.thread(), SystemTime::now()),
             state.thread().usage().subscription,
             state.custom_title().map(str::to_string),
         );
@@ -686,7 +686,7 @@ impl AgentTab {
     }
 
     /// Adds text from outside to the next message, such as a CI log.
-    pub fn attach_outside(&self, attachment: term_thread::Attachment) {
+    pub fn attach_outside(&self, attachment: ide_thread::Attachment) {
         self.state.borrow_mut().attach([attachment]);
         self.refresh_chips();
     }

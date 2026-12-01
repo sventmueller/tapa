@@ -3,12 +3,12 @@
 
 use std::cell::Cell;
 
+use ide_thread::{Activity, EntryKind, Lane, Notice, Thread};
 use objc2::rc::Retained;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{NSAccessibility, NSBezierPath, NSColor, NSStackView, NSTextField, NSView};
 use objc2_foundation::{NSObjectProtocol, NSPoint, NSRect, NSSize};
 use splat_i18n::{t, tf};
-use term_thread::{Activity, EntryKind, Lane, Notice, Thread};
 
 use super::format;
 use super::style;
@@ -224,7 +224,7 @@ fn turn_notes(thread: &Thread) -> (String, String) {
             }
             Notice::Retrying {
                 attempt, max_attempts, ..
-            } if thread.status() != term_thread::Status::Idle => {
+            } if thread.status() != ide_thread::Status::Idle => {
                 activity.push(tf(
                     "Wiederhole … (Versuch {} von {})",
                     &[&(attempt + 1).to_string(), &max_attempts.to_string()],

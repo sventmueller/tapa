@@ -6,12 +6,12 @@ use std::path::PathBuf;
 use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime};
 
-use serde_json::{Value, json};
-use term_thread::{
+use ide_thread::{
     AgentMessage, Answer, BackgroundItem, BackgroundKind, BackgroundPatch, Decision, EntryKind, ErrorKind, Lane,
     Notice, OutputTail, PermissionOption, PermissionRequest, PlanApproval, Question, QuestionItem, RequestState,
     Status, TaskStatus, Thread, ToolCall, ToolKind, ToolPatch, ToolStatus, Update, UserMessage,
 };
+use serde_json::{Value, json};
 
 use term_agent_core::{AgentSession, PermissionAnswer, PlanAnswer, SendFailure};
 use term_base::{IgnoringPoison, LockIgnoringPoison};
@@ -562,7 +562,7 @@ impl Session {
             state.played += 1;
             turn.unwrap_or_else(|| ScriptTurn::new(Vec::new(), End::Succeed))
         };
-        let title = term_thread::title_from(&message.text);
+        let title = ide_thread::title_from(&message.text);
         let mut updates = vec![put(&self.shared.key("user"), EntryKind::UserMessage(message))];
         if self.thread().title().is_empty() && !title.is_empty() {
             updates.push(Update::Title(title));

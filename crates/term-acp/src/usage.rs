@@ -3,8 +3,8 @@
 //! not a subscription's remaining allowance.
 
 use agent_client_protocol::v1::schema as acp;
+use ide_thread::{ReportedCost, TokenReport, Update, UsagePatch};
 use serde_json::Value;
-use term_thread::{ReportedCost, TokenReport, Update, UsagePatch};
 
 pub(crate) fn context(usage: &acp::UsageUpdate) -> Update {
     let cost = usage
@@ -58,8 +58,8 @@ fn quota(count: &Value) -> Option<TokenReport> {
 
 #[cfg(test)]
 mod tests {
+    use ide_thread::{Thread, ThreadId};
     use serde_json::json;
-    use term_thread::{Thread, ThreadId};
 
     use super::*;
 

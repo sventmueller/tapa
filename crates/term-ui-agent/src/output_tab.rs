@@ -104,7 +104,7 @@ impl AgentTab {
 
 /// What a read takes along from the main thread.
 struct Look {
-    status: Option<term_thread::TaskStatus>,
+    status: Option<ide_thread::TaskStatus>,
     agent_file: Option<PathBuf>,
     streamed: String,
     logs: Vec<PathBuf>,
@@ -178,7 +178,7 @@ impl OutputTab {
                 .unwrap_or_default(),
             logs: item
                 .and_then(|b| task_output::command_line(thread, b))
-                .map(|command| term_thread::shell::output_files(&command, agent.cwd()))
+                .map(|command| ide_thread::shell::output_files(&command, agent.cwd()))
                 .unwrap_or_default(),
             session: None,
         }

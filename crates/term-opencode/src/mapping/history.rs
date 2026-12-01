@@ -2,8 +2,8 @@
 
 use std::time::SystemTime;
 
+use ide_thread::{AgentMessage, EntryKind, ErrorKind, Notice, Thought, ToolCall, ToolStatus, Update, UserMessage};
 use serde_json::Value;
-use term_thread::{AgentMessage, EntryKind, ErrorKind, Notice, Thought, ToolCall, ToolStatus, Update, UserMessage};
 
 use super::{Mapper, cards, error_kind, error_message, millis, put, text, tool_key, usage};
 
@@ -120,7 +120,7 @@ impl Mapper {
         call.ended = Some(millis(time, "completed", created));
         call.output = if call.status == ToolStatus::Failed {
             let error = state.get("error").unwrap_or(&Value::Null);
-            Some(term_thread::ToolOutput::Text(
+            Some(ide_thread::ToolOutput::Text(
                 cards::content_text(state.get("content")).unwrap_or_else(|| error_message(error)),
             ))
         } else {
@@ -185,7 +185,7 @@ fn shell(message: &Value, id: &str, created: SystemTime) -> Update {
         message
             .get("output")
             .and_then(|o| text(o, "output"))
-            .map(|stdout| term_thread::ToolOutput::Terminal {
+            .map(|stdout| ide_thread::ToolOutput::Terminal {
                 stdout: stdout.into(),
                 stderr: String::new(),
                 interrupted: false,

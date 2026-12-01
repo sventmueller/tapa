@@ -18,15 +18,15 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime};
 
+use ide_thread::{
+    Answer as QuestionAnswer, Decision, EntryKind, ErrorKind, Lane, Notice, PermissionRequest, Thread, Update,
+    UserMessage,
+};
 use serde_json::{Value, json};
 use term_agent_core::{AgentSession, Core, END_GRACE, SendFailure, SessionState, WriteError, Writer};
 use term_base::LockIgnoringPoison;
 use term_base::explain::Explain;
 use term_process::{ProcessId, Supervisor};
-use term_thread::{
-    Answer as QuestionAnswer, Decision, EntryKind, ErrorKind, Lane, Notice, PermissionRequest, Thread, Update,
-    UserMessage,
-};
 
 use crate::capabilities::Capabilities;
 use crate::control::{
@@ -457,7 +457,7 @@ impl Session {
         let state = self.shared.lock_state();
         !self.is_ended()
             && state.thread.session().is_some()
-            && state.thread.status() == term_thread::Status::Idle
+            && state.thread.status() == ide_thread::Status::Idle
             && state.asks.is_empty()
             && state.thread.pending_requests().is_empty()
             && matches!(state.remote, RemoteControl::Unavailable | RemoteControl::Off)

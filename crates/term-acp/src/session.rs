@@ -18,12 +18,12 @@ use agent_client_protocol::schema::ProtocolVersion;
 use agent_client_protocol::v1::schema as acp;
 use agent_client_protocol::{Agent, Builder, ByteStreams, Client, ConnectionTo, JsonRpcRequest, Responder};
 use futures::channel::oneshot;
+use ide_thread::{Decision, ErrorKind, RequestState, Status, Thread, Update, UserMessage};
 use term_agent_core::{AgentSession, Core, SendFailure, SessionState};
 use term_base::LockIgnoringPoison;
 use term_base::explain::Explain;
 use term_process::framing::{self, Line};
 use term_process::{ProcessId, Supervisor};
-use term_thread::{Decision, ErrorKind, RequestState, Status, Thread, Update, UserMessage};
 
 use crate::capabilities::{Capabilities, Learn};
 use crate::launch::Launch;
@@ -387,7 +387,7 @@ impl Session {
     ///
     /// use term_acp::{AgentSession, Event, Launch, Session};
     /// use term_process::Supervisor;
-    /// use term_thread::{Thread, ThreadId};
+    /// use ide_thread::{Thread, ThreadId};
     ///
     /// let env: Vec<(String, String)> = std::env::vars().collect();
     /// let launch = Launch::new("gemini", "Gemini CLI", "/opt/homebrew/bin/gemini", vec!["--acp".into()], env, "/work");

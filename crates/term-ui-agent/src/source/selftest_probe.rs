@@ -30,7 +30,7 @@ pub(crate) fn replay(sessions: &Rc<dyn Sessions>, thread: Thread) -> Option<Sour
 
 impl Source {
     /// Plays recorded lines into the replay; what changed, with the thread then.
-    pub(crate) fn feed(&mut self, lines: &str) -> (Vec<term_thread::Change>, Option<std::sync::Arc<Thread>>) {
+    pub(crate) fn feed(&mut self, lines: &str) -> (Vec<ide_thread::Change>, Option<std::sync::Arc<Thread>>) {
         match self.tab_session() {
             Some(driven) => driven.feed(lines),
             None => (Vec::new(), self.snapshot().map(std::sync::Arc::new)),

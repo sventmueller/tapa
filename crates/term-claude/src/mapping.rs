@@ -12,7 +12,7 @@ mod user;
 use std::collections::{HashMap, HashSet};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use term_thread::{
+use ide_thread::{
     BackgroundPatch, EntryKind, ErrorKind, Lane, Notice, Status, SubagentPatch, TaskStatus, Tokens, ToolPatch,
     ToolStatus, Update, UserMessage,
 };
@@ -445,7 +445,7 @@ mod tests {
             r#"{"type":"user","message":{"role":"user","content":"<task-notification>\n<task-id>a1b2</task-id>\n<tool-use-id>toolu_bg</tool-use-id>\n<status>completed</status>\n<summary>Agent \"review code\" finished</summary>\n<result>It quotes <status>failed</status> and <task-id>x</task-id>.</result>\n<usage><subagent_tokens>1234</subagent_tokens><tool_uses>7</tool_uses><duration_ms>65000</duration_ms></usage>\n</task-notification>"},"session_id":"s","uuid":"u2"}"#,
         ];
         let mut mapper = Mapper::for_history();
-        let mut thread = term_thread::Thread::new(term_thread::ThreadId::new(), "claude", "/");
+        let mut thread = ide_thread::Thread::new(ide_thread::ThreadId::new(), "claude", "/");
         for frame in frames {
             let message = crate::protocol::parse(frame).unwrap();
             thread.apply_all(mapper.map(&message, SystemTime::UNIX_EPOCH));

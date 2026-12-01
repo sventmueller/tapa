@@ -27,7 +27,7 @@ fn acp_problem(
     target: &AgentTarget,
     problem: &Problem,
     agent: &str,
-    methods: &[term_thread::AuthMethod],
+    methods: &[ide_thread::AuthMethod],
 ) -> Option<Shown> {
     let mut buttons: Vec<Retained<NSView>> = Vec::new();
     let (symbol, title, detail) = match problem {
@@ -112,7 +112,7 @@ pub(crate) fn problem(
     target: &AgentTarget,
     problem: &Problem,
     agent: &str,
-    methods: &[term_thread::AuthMethod],
+    methods: &[ide_thread::AuthMethod],
 ) -> Shown {
     if let Some(shown) = acp_problem(mtm, target, problem, agent, methods) {
         return shown;

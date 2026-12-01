@@ -20,12 +20,12 @@ use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use ide_thread::{ErrorKind, RequestState, Status, Thread, Update, UserMessage};
 use serde_json::{Value, json};
 use term_agent_core::{AgentSession, Core, SendFailure, SessionState};
 use term_base::LockIgnoringPoison;
 use term_process::framing::{self, Line};
 use term_process::{ProcessId, Supervisor};
-use term_thread::{ErrorKind, RequestState, Status, Thread, Update, UserMessage};
 
 use crate::capabilities::Capabilities;
 use crate::http::{Endpoint, HttpError, Response, encode};
@@ -401,7 +401,7 @@ impl Session {
     ///
     /// use term_opencode::{AgentSession, Event, Launch, Session};
     /// use term_process::Supervisor;
-    /// use term_thread::{Thread, ThreadId};
+    /// use ide_thread::{Thread, ThreadId};
     ///
     /// let env: Vec<(String, String)> = std::env::vars().collect();
     /// let launch = Launch::new("/opt/homebrew/bin/opencode", env, "/work");
@@ -525,7 +525,7 @@ impl Session {
                 updates.extend(state.mapper.steered(&message, SystemTime::now()));
             } else {
                 if state.thread.title().is_empty() {
-                    let title = term_thread::title_from(&message.text);
+                    let title = ide_thread::title_from(&message.text);
                     if !title.is_empty() {
                         updates.push(Update::Title(title));
                     }
@@ -626,11 +626,11 @@ impl AgentSession for Session {
         self.answer(request, choice).map_err(|e| e.to_string())
     }
 
-    fn answer_questions(&self, request: &str, answers: Vec<term_thread::Answer>) -> Result<(), String> {
+    fn answer_questions(&self, request: &str, answers: Vec<ide_thread::Answer>) -> Result<(), String> {
         Session::answer_questions(self, request, answers).map_err(|e| e.to_string())
     }
 
-    fn settings(&self) -> Option<term_thread::Capabilities> {
+    fn settings(&self) -> Option<ide_thread::Capabilities> {
         Some(self.capabilities().settings())
     }
 
@@ -652,7 +652,7 @@ impl AgentSession for Session {
 mod tests {
     use std::sync::mpsc::channel;
 
-    use term_thread::ThreadId;
+    use ide_thread::ThreadId;
 
     use super::*;
 

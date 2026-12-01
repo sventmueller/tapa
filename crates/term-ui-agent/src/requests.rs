@@ -1,12 +1,12 @@
 //! What the user answers in an agent tab's cards: permissions and their rules, questions, plans, and the background tasks a turn started.
 
 use crate::common::alert::Alert;
+use ide_thread::{Answer, EntryKind, PermissionOption, RequestState, RuleScope};
 use objc2::rc::Retained;
 use objc2::sel;
 use objc2_app_kit::{NSMenu, NSView};
 use splat_i18n::{t, tf};
 use term_agents::{PermissionAnswer, PlanAnswer};
-use term_thread::{Answer, EntryKind, PermissionOption, RequestState, RuleScope};
 
 use super::actions::pop_up;
 use super::cards::pack;
@@ -109,11 +109,7 @@ impl RequestCard<'_> {
     }
 
     /// The menu of the rules request `id` could store, each with where it would be stored.
-    pub(super) fn rule_items(
-        &self,
-        id: term_thread::EntryId,
-        rules: &[(usize, String, RuleScope)],
-    ) -> Retained<NSMenu> {
+    pub(super) fn rule_items(&self, id: ide_thread::EntryId, rules: &[(usize, String, RuleScope)]) -> Retained<NSMenu> {
         let menu = NSMenu::new(self.tab.mtm);
         for (suggestion, rule, scope) in rules {
             let tag = pack(id, u8::try_from(*suggestion).unwrap_or(0));

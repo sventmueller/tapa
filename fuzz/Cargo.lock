@@ -818,6 +818,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-thread"
+version = "1.0.7"
+dependencies = [
+ "ide-core",
+ "ide-workspace-hack",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "ide-workspace-hack"
 version = "1.0.7"
 dependencies = [
@@ -2193,6 +2203,7 @@ dependencies = [
  "agent-client-protocol",
  "blocking",
  "futures",
+ "ide-thread",
  "serde",
  "serde_json",
  "splat-i18n",
@@ -2200,7 +2211,6 @@ dependencies = [
  "term-base",
  "term-net",
  "term-process",
- "term-thread",
  "term-workspace-hack",
 ]
 
@@ -2217,10 +2227,10 @@ name = "term-agent-core"
 version = "1.0.16"
 dependencies = [
  "base64",
+ "ide-thread",
  "serde_json",
  "term-base",
  "term-process",
- "term-thread",
  "term-workspace-hack",
 ]
 
@@ -2237,13 +2247,13 @@ name = "term-claude"
 version = "1.0.16"
 dependencies = [
  "base64",
+ "ide-thread",
  "serde",
  "serde_json",
  "splat-i18n",
  "term-agent-core",
  "term-base",
  "term-process",
- "term-thread",
  "term-workspace-hack",
 ]
 
@@ -2259,6 +2269,7 @@ dependencies = [
 name = "term-codex"
 version = "1.0.16"
 dependencies = [
+ "ide-thread",
  "rusqlite",
  "serde",
  "serde_json",
@@ -2266,7 +2277,6 @@ dependencies = [
  "term-agent-core",
  "term-base",
  "term-process",
- "term-thread",
  "term-workspace-hack",
 ]
 
@@ -2314,12 +2324,12 @@ name = "term-opencode"
 version = "1.0.16"
 dependencies = [
  "base64",
+ "ide-thread",
  "serde_json",
  "splat-i18n",
  "term-agent-core",
  "term-base",
  "term-process",
- "term-thread",
  "term-workspace-hack",
 ]
 
@@ -2397,16 +2407,6 @@ version = "0.0.0"
 dependencies = [
  "libfuzzer-sys",
  "term-restore",
-]
-
-[[package]]
-name = "term-thread"
-version = "1.0.16"
-dependencies = [
- "serde",
- "serde_json",
- "term-base",
- "term-workspace-hack",
 ]
 
 [[package]]

@@ -2,7 +2,7 @@
 
 use std::time::{Duration, SystemTime};
 
-use term_thread::{
+use ide_thread::{
     AgentMessage, EntryKind, ErrorKind, HookOutcome, InfoLevel, Lane, LimitStatus, Notice, RateLimit, Status,
     ToolPatch, ToolStatus, Update,
 };
@@ -156,8 +156,8 @@ fn status_frame(
     now: SystemTime,
 ) -> Vec<Update> {
     let mut out = vec![Update::Activity(match status {
-        Some("compacting") => Some(term_thread::Activity::Compacting),
-        Some("requesting") => Some(term_thread::Activity::Requesting),
+        Some("compacting") => Some(ide_thread::Activity::Compacting),
+        Some("requesting") => Some(ide_thread::Activity::Requesting),
         _ => None,
     })];
     if let Some(mode) = mode {
@@ -230,8 +230,8 @@ fn hook_notice(hook: &Hook, now: SystemTime) -> Update {
 mod tests {
     use std::time::UNIX_EPOCH;
 
+    use ide_thread::{Thread, ThreadId};
     use serde_json::{Value, json};
-    use term_thread::{Thread, ThreadId};
 
     use super::*;
 

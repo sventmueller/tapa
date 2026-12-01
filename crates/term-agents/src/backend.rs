@@ -5,8 +5,8 @@ use std::any::Any;
 use std::sync::Arc;
 use std::time::Duration;
 
+use ide_thread::{PermissionRequest, Thread, UserMessage};
 use term_agent_core::{AgentSession, PermissionAnswer, SendFailure};
-use term_thread::{PermissionRequest, Thread, UserMessage};
 
 /// What the model reads when a refusal carries no reason of its own; for the model, so not translated.
 const DENIED: &str = "The user denied this tool call.";
@@ -113,7 +113,7 @@ impl AgentSession for Replaying {
         Err(term_agent_core::unsupported("answers"))
     }
 
-    fn answer_questions(&self, _request: &str, _answers: Vec<term_thread::Answer>) -> Result<(), String> {
+    fn answer_questions(&self, _request: &str, _answers: Vec<ide_thread::Answer>) -> Result<(), String> {
         Err(term_agent_core::unsupported("answers"))
     }
 }
@@ -121,7 +121,7 @@ impl AgentSession for Replaying {
 #[cfg(any(test, feature = "selftest"))]
 impl Backend {
     /// Plays recorded `lines` into a recording's thread; what changed, `None` on the other paths.
-    pub(crate) fn feed(&self, lines: &str) -> Option<Vec<term_thread::Change>> {
+    pub(crate) fn feed(&self, lines: &str) -> Option<Vec<ide_thread::Change>> {
         Some(self.get::<Replaying>()?.0.borrow_mut().feed_all(lines))
     }
 
@@ -131,7 +131,7 @@ impl Backend {
         &self,
         request: &str,
         answer: term_agent_core::PlanAnswer,
-    ) -> Option<Vec<term_thread::Change>> {
+    ) -> Option<Vec<ide_thread::Change>> {
         Some(self.get::<Replaying>()?.0.borrow_mut().answer_plan(request, &answer))
     }
 }

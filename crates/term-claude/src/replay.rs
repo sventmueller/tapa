@@ -7,8 +7,8 @@
 use std::collections::HashMap;
 use std::time::{Duration, SystemTime};
 
+use ide_thread::{Answer as QuestionAnswer, Change, Decision, Thread, Update, UserMessage};
 use serde_json::Value;
-use term_thread::{Answer as QuestionAnswer, Change, Decision, Thread, Update, UserMessage};
 
 use crate::control::{
     self, Answer, AnswerFrame, ContextCount, ContextUsage, Incoming, InitializeResult, PermissionAsk, PlanAnswer,

@@ -1,6 +1,6 @@
 //! Hunks between two versions of a file, for the diffs agents report as old and new text.
 
-use term_thread::Hunk;
+use ide_thread::Hunk;
 
 /// Lines of unchanged context around each change.
 const CONTEXT: usize = 3;

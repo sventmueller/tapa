@@ -5,6 +5,7 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_thread::Thread;
 use splat_i18n::tf;
 use term_acp::register;
 #[cfg(feature = "selftest")]
@@ -13,7 +14,6 @@ use term_base::explain::Explain;
 #[cfg(not(feature = "selftest"))]
 use term_process::Supervisor;
 use term_process::tool;
-use term_thread::Thread;
 
 use crate::agents::{AcpAgent, Agent};
 use crate::install::Availability;
@@ -299,7 +299,7 @@ mod tests {
             trusted: true,
         };
         assert_eq!(prepared.kind(), PathKind::Acp);
-        let thread = Thread::new(term_thread::ThreadId::from("t"), "someone", "/work");
+        let thread = Thread::new(ide_thread::ThreadId::from("t"), "someone", "/work");
         let start = prepared.launch(Some("s1".into()), thread, false);
         assert!(start.trusted, "an agent over ACP keeps the trust it was found with");
         assert_eq!(start.resume.as_deref(), Some("s1"));

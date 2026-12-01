@@ -17,7 +17,7 @@ use super::format;
 use super::model::{effort_name, model_name, modes};
 use super::tab::AgentTab;
 use crate::common::util::{item, ns, set_target};
-use term_thread::OptionValue;
+use ide_thread::OptionValue;
 
 /// What the menus offered, so the picked item's tag can be read.
 #[derive(Debug, Default)]

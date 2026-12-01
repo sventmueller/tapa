@@ -4,11 +4,11 @@
 
 use std::path::Path;
 
+use ide_thread::Attachment;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSAccessibility, NSColor, NSPasteboard, NSPasteboardTypeString, NSView};
 use splat_i18n::{t, tf};
-use term_thread::Attachment;
 
 use super::{format, style, ui};
 use crate::common::constant;

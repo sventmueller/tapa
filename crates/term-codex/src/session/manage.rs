@@ -4,8 +4,8 @@
 use std::path::Path;
 use std::time::SystemTime;
 
+use ide_thread::{RateLimit, Update};
 use serde_json::{Value, json};
-use term_thread::{RateLimit, Update};
 
 use super::{After, Event, Reply, Session, SessionError, reply};
 use crate::capabilities::Model;

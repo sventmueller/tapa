@@ -9,12 +9,12 @@ mod usage;
 use std::collections::HashMap;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use serde::Deserialize;
-use serde_json::Value;
-use term_thread::{
+use ide_thread::{
     Activity, AgentMessage, EntryKind, ErrorKind, InfoLevel, Lane, Notice, Status, Thought, Todo, TodoStatus,
     ToolPatch, Update, UserMessage,
 };
+use serde::Deserialize;
+use serde_json::Value;
 
 use crate::capabilities::{Account, Capabilities};
 use crate::protocol::{FileChange, Item, number, text};
@@ -33,7 +33,7 @@ enum Open {
     /// Reasoning, streaming its summary or, until one comes, its raw text.
     Thought { summary: bool, raw: bool, parts: u64 },
     /// A tool card, with the end of the command output so far, which a command that goes to the background starts with.
-    Tool { output: term_thread::Text },
+    Tool { output: ide_thread::Text },
 }
 
 /// Turns what the server reports into changes of the thread.
@@ -446,7 +446,7 @@ impl Mapper {
                     self.open.insert(
                         key.clone(),
                         Open::Tool {
-                            output: term_thread::Text::new(),
+                            output: ide_thread::Text::new(),
                         },
                     );
                     vec![put(key, at, EntryKind::ToolCall(card.call(at, ended)))]
@@ -619,7 +619,7 @@ impl Mapper {
             return Vec::new();
         };
         output.push(delta);
-        output.keep_last(term_thread::STREAMED_OUTPUT);
+        output.keep_last(ide_thread::STREAMED_OUTPUT);
         let patch = ToolPatch {
             appended: Some(delta.to_string()),
             ..ToolPatch::default()
@@ -709,8 +709,8 @@ fn account_updated(params: &Value, caps: &mut Capabilities) -> Vec<Update> {
 
 #[cfg(test)]
 mod tests {
+    use ide_thread::{Lane, Thread, ThreadId};
     use serde_json::json;
-    use term_thread::{Lane, Thread, ThreadId};
 
     use super::*;
 

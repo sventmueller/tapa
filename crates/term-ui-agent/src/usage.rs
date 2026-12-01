@@ -4,8 +4,8 @@
 use std::cell::{Cell, RefCell};
 use std::time::{Duration, SystemTime};
 
+use ide_thread::Thread;
 use term_agents::{Handle, UsageWindow};
-use term_thread::Thread;
 
 use crate::common::util::main_soon;
 
@@ -88,7 +88,7 @@ pub(crate) fn fetch(session: &Handle) {
 
 #[cfg(test)]
 mod tests {
-    use term_thread::{LimitStatus, RateLimit, ThreadId, Update};
+    use ide_thread::{LimitStatus, RateLimit, ThreadId, Update};
 
     use super::*;
 

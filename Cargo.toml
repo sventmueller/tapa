@@ -10,6 +10,7 @@ modalkit = { path = "../dango/vendor/modalkit" }
 
 [workspace.dependencies]
 ide-core = { path = "../dango/crates/ide-core" }
+ide-thread = { path = "../dango/crates/ide-thread" }
 ide-ui-common = { path = "../dango/crates/ide-ui-common" }
 ide-vim = { path = "../dango/crates/ide-vim" }
 term-acp = { path = "crates/term-acp" }
@@ -33,7 +34,6 @@ term-restore = { path = "crates/term-restore" }
 term-seal = { path = "crates/term-seal" }
 term-session = { path = "../dango/crates/term-session" }
 term-suggest = { path = "../dango/crates/term-suggest" }
-term-thread = { path = "crates/term-thread" }
 term-ui = { path = "../dango/crates/term-ui" }
 term-ui-agent = { path = "crates/term-ui-agent" }
 term-ui-browser = { path = "crates/term-ui-browser" }
@@ -180,7 +180,7 @@ term-acp.workspace = true
 # The stand-ins the self-test's agent tabs talk to.
 term-codex = { workspace = true, optional = true }
 term-opencode = { workspace = true, optional = true }
-term-thread = { workspace = true, optional = true }
+ide-thread = { workspace = true, optional = true }
 splat-i18n.workspace = true
 block2.workspace = true
 objc2 = { workspace = true, features = ["catch-all"] }
@@ -215,7 +215,7 @@ selftest = [
     "splat-decoder/selftest",
     "dep:term-codex",
     "dep:term-opencode",
-    "dep:term-thread",
+    "dep:ide-thread",
     "term-ui-dictation?/selftest",
 ]
 # Dictation through Lowspeak into the agent composer and the editor; release bundles turn it on (xtask bundle --release).

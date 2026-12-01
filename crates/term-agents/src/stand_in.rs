@@ -103,7 +103,7 @@ pub(crate) fn test_net() -> std::sync::Arc<dyn term_net::Net> {
 
 /// A played recording of Claude in `thread`, as the self-test plays one into an AI tab, its lines spaced 40 ms
 /// apart.
-pub fn replay_path(thread: term_thread::Thread) -> crate::AgentPath {
+pub fn replay_path(thread: ide_thread::Thread) -> crate::AgentPath {
     let replay = term_claude::replay::Replay::new(
         thread,
         std::time::SystemTime::now(),

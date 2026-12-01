@@ -8,7 +8,7 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime};
 
-use term_thread::{Thread, ThreadIndex};
+use ide_thread::{Thread, ThreadIndex};
 
 use crate::agents::CODEX_PRESET;
 use crate::handle::{Handle, Inner};
@@ -19,7 +19,7 @@ pub struct Resume {
     /// The CLI's id for it.
     pub session: String,
     /// The app's id for its thread, when the index knows it.
-    pub thread: Option<term_thread::ThreadId>,
+    pub thread: Option<ide_thread::ThreadId>,
     /// The title it had.
     pub title: Option<String>,
     /// The transcript the CLI saved, whose conversation is shown before it continues.
@@ -35,7 +35,7 @@ pub fn past_sessions(env: &[(String, String)], cwd: &Path, limit: usize) -> Vec<
     let config = config_dir(env);
     let index = ThreadIndex::open(&ThreadIndex::default_dir());
     let mut past: Vec<(Resume, SystemTime)> = index
-        .list(&term_thread::Filter::default())
+        .list(&ide_thread::Filter::default())
         .into_iter()
         .filter(|e| e.cwd.as_deref() == Some(cwd))
         .filter_map(|e| {
@@ -79,7 +79,7 @@ fn find_past_in(
     codex: impl FnOnce() -> Vec<(Resume, SystemTime)>,
 ) -> Option<Resume> {
     let entry = index
-        .list(&term_thread::Filter::default())
+        .list(&ide_thread::Filter::default())
         .into_iter()
         .find(|e| e.cwd.as_deref() == Some(cwd) && e.session.as_deref() == Some(session));
     if let Some(entry) = entry {
@@ -95,7 +95,7 @@ fn find_past_in(
         .map(|(resume, _)| resume)
 }
 
-fn indexed(entry: &term_thread::IndexEntry, session: &str, transcript: Option<PathBuf>) -> Resume {
+fn indexed(entry: &ide_thread::IndexEntry, session: &str, transcript: Option<PathBuf>) -> Resume {
     Resume {
         transcript,
         session: session.to_string(),
@@ -311,14 +311,14 @@ mod tests {
             std::fs::write(folder.join(format!("{session}.jsonl")), prompt).unwrap();
         }
         let mut index = ThreadIndex::open(&dir.path().join("threads"));
-        let entry = |id: &str, session: &str, archived: bool| term_thread::IndexEntry {
-            id: term_thread::ThreadId::from(id),
+        let entry = |id: &str, session: &str, archived: bool| ide_thread::IndexEntry {
+            id: ide_thread::ThreadId::from(id),
             title: "Kept".into(),
             agent: "claude".into(),
             group: None,
             archived,
             last_activity: SystemTime::UNIX_EPOCH,
-            status: term_thread::Status::default(),
+            status: ide_thread::Status::default(),
             session: Some(session.into()),
             cwd: Some(cwd.to_path_buf()),
             cost_usd: None,
@@ -338,7 +338,7 @@ mod tests {
         let find = |session: &str| find_past_in(&index, &config, cwd, session, codex);
 
         let indexed = find("indexed").unwrap();
-        assert_eq!(indexed.thread, Some(term_thread::ThreadId::from("t1")));
+        assert_eq!(indexed.thread, Some(ide_thread::ThreadId::from("t1")));
         assert_eq!(indexed.title.as_deref(), Some("Kept"));
         assert_eq!(indexed.transcript, Some(folder.join("indexed.jsonl")));
         let terminal = find("terminal").unwrap();

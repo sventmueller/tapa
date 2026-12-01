@@ -6,10 +6,10 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use ide_thread::{Entry, EntryId, EntryKind, Thought, ToolCall, ToolStatus, ToolView};
 use objc2::Message;
 use objc2::rc::{Retained, Weak};
 use objc2_app_kit::{NSButton, NSView};
-use term_thread::{Entry, EntryId, EntryKind, Thought, ToolCall, ToolStatus, ToolView};
 
 use super::Timeline;
 use crate::cards::{self, Part};
@@ -252,7 +252,7 @@ impl Timeline {
 mod tests {
     use std::time::{Duration, UNIX_EPOCH};
 
-    use term_thread::{Lane, Thread, ThreadId, ToolKind, ToolOutput, Update};
+    use ide_thread::{Lane, Thread, ThreadId, ToolKind, ToolOutput, Update};
 
     use super::*;
 

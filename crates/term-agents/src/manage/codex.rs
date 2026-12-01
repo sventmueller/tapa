@@ -5,12 +5,12 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use ide_thread::Thread;
 use serde_json::{Map, Value, json};
 use splat_i18n::{t, tf};
 use term_agent_core::AgentSession;
 use term_base::explain::Explained;
 use term_codex::{Account as CodexAccount, Feedback, MergeStrategy};
-use term_thread::Thread;
 
 use super::model::{
     Account, Exported, FeedbackKind, InstructionFile, McpCaps, McpDraft, McpServer, McpState, Memory, Scope, Settings,
@@ -252,7 +252,7 @@ impl Manage for Codex {
 fn status(
     caps: &term_codex::Capabilities,
     cwd: &std::path::Path,
-    limits: &[term_thread::RateLimit],
+    limits: &[ide_thread::RateLimit],
 ) -> Vec<StatusSection> {
     let mut codex = vec![(Some(t("Agent").to_string()), "Codex".to_string())];
     if let Some(version) = caps.version {
@@ -309,8 +309,8 @@ fn status(
 mod tests {
     use std::path::Path;
 
+    use ide_thread::{LimitStatus, RateLimit};
     use term_codex::{Account as CodexAccount, Capabilities, Version};
-    use term_thread::{LimitStatus, RateLimit};
 
     use super::*;
 

@@ -13,9 +13,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
+use ide_thread::{EntryId, Status, Thread, UserMessage};
 use serde_json::Value;
 use term_process::Supervisor;
-use term_thread::{EntryId, Status, Thread, UserMessage};
 
 use term_agent_core::SendFailure;
 

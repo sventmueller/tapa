@@ -8,10 +8,10 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
 
+use ide_thread::{Change, Thread, Update};
 use term_base::LockIgnoringPoison;
 use term_process::tail::{self, Tail};
 use term_process::{Kind, ProcessId, Supervisor};
-use term_thread::{Change, Thread, Update};
 
 use crate::event::Event;
 
@@ -275,7 +275,7 @@ impl<S: SessionState, E> Core<S, E> {
 mod tests {
     use std::sync::mpsc::channel;
 
-    use term_thread::{Status, ThreadId};
+    use ide_thread::{Status, ThreadId};
 
     use super::*;
 

@@ -2,11 +2,11 @@
 
 use std::time::SystemTime;
 
-use serde_json::Value;
-use term_thread::{
+use ide_thread::{
     AgentMessage, EntryKind, ErrorKind, Lane, Notice, SubagentPatch, TaskStatus, Thought, ToolCall, ToolPatch,
     ToolStatus, Update,
 };
+use serde_json::Value;
 
 use super::context::context_used;
 use super::requests::{plan, question};

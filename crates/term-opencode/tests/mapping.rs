@@ -8,12 +8,12 @@ mod support;
 
 use std::time::{Duration, UNIX_EPOCH};
 
-use serde_json::Value;
-use term_opencode::{Capabilities, Mapper};
-use term_thread::{
+use ide_thread::{
     EntryKind, ErrorKind, InfoLevel, Lane, Notice, Status, Thread, ThreadId, TodoStatus, ToolKind, ToolOutput,
     ToolStatus, ToolView,
 };
+use serde_json::Value;
+use term_opencode::{Capabilities, Mapper};
 
 fn events(name: &str) -> Vec<Value> {
     let path = format!("{}/tests/fixtures/{name}", env!("CARGO_MANIFEST_DIR"));
@@ -58,7 +58,7 @@ fn kinds(thread: &Thread) -> Vec<EntryKind> {
     thread.entries(&Lane::Main).iter().map(|e| e.kind.clone()).collect()
 }
 
-fn tool(kinds: &[EntryKind], id: &str) -> term_thread::ToolCall {
+fn tool(kinds: &[EntryKind], id: &str) -> ide_thread::ToolCall {
     kinds
         .iter()
         .find_map(|k| match k {

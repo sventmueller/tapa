@@ -3,8 +3,8 @@
 use std::collections::BTreeSet;
 use std::time::SystemTime;
 
+use ide_thread::{EntryKind, Lane, SubagentPatch, TaskStatus, ToolCall, ToolKind, ToolStatus, ToolView, Update};
 use serde_json::Value;
-use term_thread::{EntryKind, Lane, SubagentPatch, TaskStatus, ToolCall, ToolKind, ToolStatus, ToolView, Update};
 
 use super::{Agent, Tasks, agent_key};
 use crate::Mapper;
@@ -113,7 +113,7 @@ impl Tasks {
         };
         let key = agent_key(id);
         let mut call = ToolCall::new(key.clone(), "Agent", ToolKind::Think);
-        call.title = term_thread::title_from(&agent.prompt);
+        call.title = ide_thread::title_from(&agent.prompt);
         call.status = match agent.status {
             TaskStatus::Completed => ToolStatus::Completed,
             TaskStatus::Failed | TaskStatus::Stopped => ToolStatus::Failed,

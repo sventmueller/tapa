@@ -4,9 +4,9 @@
 
 use std::path::Path;
 
+use ide_thread::{Attachment, UserMessage};
 use serde_json::{Value, json};
 use term_agent_core::attach::{data_uri, fenced, file};
-use term_thread::{Attachment, UserMessage};
 
 /// The prompt body for `message`; `images` says whether the model takes them, `steer` adds it to the running turn.
 pub(crate) fn body(message: &UserMessage, images: bool, cwd: &Path, steer: bool) -> Value {
@@ -30,7 +30,7 @@ pub(crate) fn body(message: &UserMessage, images: bool, cwd: &Path, steer: bool)
             } => parts.push(fenced(&format!("{}:{}-{}", path.display(), lines.0, lines.1), selected)),
             Attachment::External {
                 source, text: content, ..
-            } => parts.push(term_thread::external_text(source, content)),
+            } => parts.push(ide_thread::external_text(source, content)),
         }
     }
     let mut body = json!({"text": parts.join("\n\n")});

@@ -1,8 +1,8 @@
 //! What only one path offers to the user's session: its session by type and its handle, for its overlays, models,
 //! modes and management, and permission answers with any option a request offers.
 
+use ide_thread::EntryKind;
 use term_agent_core::{AgentSession, Choice};
-use term_thread::EntryKind;
 
 use super::{AnswerError, Driver};
 
@@ -39,7 +39,7 @@ impl Driver {
 
     /// The modes and settings the session lets the user choose, as an ACP agent's; `None` where the path has its
     /// own, as Claude has.
-    pub fn settings(&self) -> Option<term_thread::Capabilities> {
+    pub fn settings(&self) -> Option<ide_thread::Capabilities> {
         self.backend.settings()
     }
 

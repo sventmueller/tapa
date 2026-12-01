@@ -9,13 +9,13 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use term_base::testing::scratch;
 
-use term_acp::test_agent::{COMMAND_OUTPUT, CRASH, SESSION};
-use term_acp::{AgentSession, Choice, Event, Launch, Session, SessionError};
-use term_process::Supervisor;
-use term_thread::{
+use ide_thread::{
     Decision, EntryKind, Lane, Notice, RequestState, Status, Thread, ThreadId, TodoStatus, ToolOutput, ToolStatus,
     ToolView, UserMessage,
 };
+use term_acp::test_agent::{COMMAND_OUTPUT, CRASH, SESSION};
+use term_acp::{AgentSession, Choice, Event, Launch, Session, SessionError};
+use term_process::Supervisor;
 
 #[derive(Default)]
 struct Events(Mutex<Vec<Event>>);
@@ -100,7 +100,7 @@ fn answered_turn(choice: Choice, cwd: &Path) -> Thread {
     thread
 }
 
-fn tool(thread: &Thread, id: &str) -> term_thread::ToolCall {
+fn tool(thread: &Thread, id: &str) -> ide_thread::ToolCall {
     thread
         .entries(&Lane::Main)
         .iter()
@@ -386,7 +386,7 @@ fn a_session_through_the_recorder_works_and_leaves_both_sides_in_the_recording()
     );
 }
 
-fn permission(thread: &Thread) -> term_thread::PermissionRequest {
+fn permission(thread: &Thread) -> ide_thread::PermissionRequest {
     thread
         .entries(&Lane::Main)
         .iter()

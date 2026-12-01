@@ -3,9 +3,9 @@
 
 use std::path::Path;
 
+use ide_thread::{Attachment, UserMessage};
 use serde_json::{Value, json};
 use term_agent_core::attach::{data_uri, fenced, file};
-use term_thread::{Attachment, UserMessage};
 
 fn text(text: String) -> Value {
     json!({"type": "text", "text": text, "text_elements": []})
@@ -32,7 +32,7 @@ pub(crate) fn input(message: &UserMessage, images: bool, cwd: &Path) -> Vec<Valu
             Attachment::External {
                 source, text: content, ..
             } => {
-                out.push(text(term_thread::external_text(source, content)));
+                out.push(text(ide_thread::external_text(source, content)));
             }
         }
     }

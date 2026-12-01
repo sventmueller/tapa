@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::time::{Duration, SystemTime};
 
+use ide_thread::{BackgroundKind, Status, TaskStatus};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, NSObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -13,7 +14,6 @@ use objc2_app_kit::{
 use objc2_foundation::{NSObjectProtocol, NSSize};
 use splat_i18n::t;
 use term_process::{ProcessId, Supervisor};
-use term_thread::{BackgroundKind, Status, TaskStatus};
 
 use crate::AgentKey;
 use crate::common::util::{guarded, main_after, ns, pin_edges, set_action, set_label, symbol};

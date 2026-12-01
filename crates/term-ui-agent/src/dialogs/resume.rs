@@ -4,10 +4,10 @@
 use std::path::Path;
 use std::time::SystemTime;
 
+use ide_thread::{Lane, ThreadIndex};
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use splat_i18n::t;
-use term_thread::{Lane, ThreadIndex};
 
 use super::{Open, answer, rows};
 use crate::tab::AgentTab;
@@ -88,7 +88,7 @@ fn continue_session(tab: &AgentTab, resume: Resume) {
         let state = tab.state.borrow();
         state.resume().is_none()
             && state.thread().entries(&Lane::Main).is_empty()
-            && state.status() == term_thread::Status::Idle
+            && state.status() == ide_thread::Status::Idle
     };
     tab.overlays.close(tab);
     if crate::open_agent(&controller, tab.agent.clone(), Some(resume)).is_some()

@@ -4,9 +4,9 @@
 use std::collections::HashMap;
 use std::time::Duration;
 
+use ide_thread::{Decision, RuleScope, Update, UsagePatch};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
-use term_thread::{Decision, RuleScope, Update, UsagePatch};
 
 use crate::modes::{Effort, PermissionMode};
 use crate::protocol::{ModelUsage, typed};
@@ -566,7 +566,7 @@ impl PermissionAsk {
     /// command (Dango E27).
     pub(crate) fn keeps_rules(&self) -> bool {
         !self.suppress_always_allow_rule
-            && !(self.tool_name == "Bash" && term_thread::shell::destructive_input(&self.input).is_some())
+            && !(self.tool_name == "Bash" && ide_thread::shell::destructive_input(&self.input).is_some())
     }
 }
 

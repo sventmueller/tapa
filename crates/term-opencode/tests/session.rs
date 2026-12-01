@@ -10,6 +10,10 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use ide_thread::{
+    Answer, Decision, EntryKind, ErrorKind, Lane, LimitStatus, Notice, RequestState, Status, Thread, ThreadId,
+    TodoStatus, ToolOutput, ToolStatus, ToolView, UserMessage,
+};
 use serde_json::{Value, json};
 use term_opencode::test_server::{COMMAND_OUTPUT, CRASH, FORK, FORM, GAP_ANSWER, PERMISSION, SESSION};
 use term_opencode::{
@@ -17,10 +21,6 @@ use term_opencode::{
     SessionQuery, TESTED,
 };
 use term_process::Supervisor;
-use term_thread::{
-    Answer, Decision, EntryKind, ErrorKind, Lane, LimitStatus, Notice, RequestState, Status, Thread, ThreadId,
-    TodoStatus, ToolOutput, ToolStatus, ToolView, UserMessage,
-};
 
 #[derive(Default)]
 struct Events(Mutex<Vec<Event>>);
@@ -159,7 +159,7 @@ fn idle(session: &Session) -> bool {
     session.with_thread(|t| t.status() == Status::Idle)
 }
 
-fn card(session: &Session, name: &str) -> term_thread::ToolCall {
+fn card(session: &Session, name: &str) -> ide_thread::ToolCall {
     kinds(session)
         .into_iter()
         .find_map(|k| match k {

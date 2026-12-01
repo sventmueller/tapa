@@ -3,9 +3,9 @@
 
 use std::time::{Duration, SystemTime};
 
+use ide_thread::{BackgroundItem, Subagent, TaskStatus, Thread};
 use objc2_app_kit::NSColor;
 use splat_i18n::{t, tf};
-use term_thread::{BackgroundItem, Subagent, TaskStatus, Thread};
 
 use super::{Action, Line, background_symbol, task_status};
 use crate::AgentKey;

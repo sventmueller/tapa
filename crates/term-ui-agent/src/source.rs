@@ -3,9 +3,9 @@
 
 use term_base::explain::Explained;
 
+use ide_thread::{Answer, Thread, UserMessage};
 pub use term_agents::history::Resume;
 use term_agents::{FailureKind, Handle, Offer, PathKind, PermissionAnswer, PlanAnswer};
-use term_thread::{Answer, Thread, UserMessage};
 
 use crate::driven::Driven;
 #[cfg(feature = "selftest")]
@@ -85,7 +85,7 @@ impl Source {
     }
 
     /// The modes and settings of a session on another path than Claude, as an ACP agent's.
-    pub(crate) fn acp_capabilities(&self) -> Option<term_thread::Capabilities> {
+    pub(crate) fn acp_capabilities(&self) -> Option<ide_thread::Capabilities> {
         self.tab_session().and_then(Driven::settings)
     }
 
@@ -152,7 +152,7 @@ impl Source {
     }
 
     /// Answers a plan; what a recording played for the self-test changed, which a session reports as an event.
-    pub(crate) fn answer_plan(&self, request: &str, answer: PlanAnswer) -> Result<Vec<term_thread::Change>, Explained> {
+    pub(crate) fn answer_plan(&self, request: &str, answer: PlanAnswer) -> Result<Vec<ide_thread::Change>, Explained> {
         #[cfg(feature = "selftest")]
         if let Some(driven) = self.tab_session().filter(|driven| driven.is_replay()) {
             return Ok(driven.replay_plan(request, answer));

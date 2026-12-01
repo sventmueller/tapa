@@ -3,10 +3,10 @@
 //! kept as text to be shown.
 
 use agent_client_protocol::v1::schema as acp;
-use serde_json::Value;
-pub use term_thread::{
+pub use ide_thread::{
     AuthMethod, Capabilities, Category, ConfigOption, Mode, OptionChoice, OptionValue, SlashCommand, TerminalSignIn,
 };
+use serde_json::Value;
 
 /// Fills `Capabilities` from what the agent sends.
 pub(crate) trait Learn {

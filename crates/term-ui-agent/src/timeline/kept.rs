@@ -6,7 +6,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use term_thread::{Entry, EntryId};
+use ide_thread::{Entry, EntryId};
 
 /// How many entries a timeline keeps a row view or card for beyond those in view and those built ahead of them.
 const KEPT: usize = 40;
@@ -165,7 +165,7 @@ fn trim<R, C>(slots: &mut HashMap<EntryId, Slot<R, C>>, shown: impl Fn(Option<&R
 #[cfg(test)]
 mod tests {
     use super::*;
-    use term_thread::{EntryKind, Lane, Thread, ThreadId, Update, UserMessage};
+    use ide_thread::{EntryKind, Lane, Thread, ThreadId, Update, UserMessage};
 
     fn entries(count: usize) -> Vec<Arc<Entry>> {
         let mut thread = Thread::new(ThreadId::from("t"), "test", "/tmp");

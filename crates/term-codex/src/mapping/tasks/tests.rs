@@ -3,8 +3,8 @@
 
 use std::time::{Duration, UNIX_EPOCH};
 
+use ide_thread::{EntryKind, Lane, Status, TaskStatus, Thread, ThreadId, ToolView};
 use serde_json::{Value, json};
-use term_thread::{EntryKind, Lane, Status, TaskStatus, Thread, ThreadId, ToolView};
 
 use super::agent_key;
 use crate::{Capabilities, Mapper};
@@ -218,13 +218,13 @@ fn a_background_commands_output_goes_out_one_delta_at_a_time_and_stays_at_its_en
         sent += updates
             .iter()
             .map(|update| match update {
-                term_thread::Update::BackgroundItem(patch) => {
+                ide_thread::Update::BackgroundItem(patch) => {
                     patch.appended.as_ref().map_or(0, String::len)
                         + patch
                             .output
                             .as_ref()
                             .and_then(|o| o.text.as_ref())
-                            .map_or(0, term_thread::Text::len)
+                            .map_or(0, ide_thread::Text::len)
                 }
                 _ => 0,
             })
@@ -233,7 +233,7 @@ fn a_background_commands_output_goes_out_one_delta_at_a_time_and_stays_at_its_en
     }
     assert_eq!(sent, 1024 * 1024, "each delta once, not the output so far with it");
     let tail = &run.thread.background()[0].output;
-    assert_eq!(tail.text.as_deref().map(str::len), Some(term_thread::STREAMED_OUTPUT));
+    assert_eq!(tail.text.as_deref().map(str::len), Some(ide_thread::STREAMED_OUTPUT));
     assert!(tail.truncated);
     assert_eq!(tail.total_bytes, Some(1024 * 1024));
 }
@@ -257,9 +257,9 @@ fn a_commands_output_goes_to_its_card_one_delta_at_a_time_and_stays_at_its_end()
         sent += updates
             .iter()
             .map(|update| match update {
-                term_thread::Update::Tool { patch, .. } => {
+                ide_thread::Update::Tool { patch, .. } => {
                     let stdout = match &patch.output {
-                        Some(term_thread::ToolOutput::Terminal { stdout, .. }) => stdout.len(),
+                        Some(ide_thread::ToolOutput::Terminal { stdout, .. }) => stdout.len(),
                         _ => 0,
                     };
                     patch.appended.as_ref().map_or(0, String::len) + stdout
@@ -273,10 +273,10 @@ fn a_commands_output_goes_to_its_card_one_delta_at_a_time_and_stays_at_its_end()
     let Some(EntryKind::ToolCall(call)) = run.thread.entries(&Lane::Main).last().map(|entry| &entry.kind) else {
         panic!("the command's card");
     };
-    let Some(term_thread::ToolOutput::Terminal { stdout, .. }) = &call.output else {
+    let Some(ide_thread::ToolOutput::Terminal { stdout, .. }) = &call.output else {
         panic!("{:?}", call.output);
     };
-    assert_eq!(stdout.len(), term_thread::STREAMED_OUTPUT);
+    assert_eq!(stdout.len(), ide_thread::STREAMED_OUTPUT);
     assert!(stdout.ends_with(&delta));
 }
 

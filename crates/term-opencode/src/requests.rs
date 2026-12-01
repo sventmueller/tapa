@@ -5,11 +5,11 @@
 
 use std::time::SystemTime;
 
-use serde_json::{Map, Value, json};
-use term_thread::{
+use ide_thread::{
     Answer, Decision, EntryKind, PermissionOption, PermissionRequest, Question, QuestionItem, QuestionOption,
     RequestState, RuleScope, Status, ToolPatch, ToolStatus, Update,
 };
+use serde_json::{Map, Value, json};
 
 use crate::mapping::{Mapper, put, text, tool_key};
 
@@ -185,7 +185,7 @@ impl Mapper {
         let destructive = matches!(action, "shell" | "bash")
             && resources
                 .iter()
-                .any(|r| term_thread::shell::destructive_git(r).is_some());
+                .any(|r| ide_thread::shell::destructive_git(r).is_some());
         let picks = if destructive {
             vec![Pick::Once, Pick::Reject]
         } else {

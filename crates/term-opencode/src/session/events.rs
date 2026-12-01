@@ -10,8 +10,8 @@ use std::sync::Arc;
 use std::time::Duration;
 use std::time::SystemTime;
 
+use ide_thread::{Decision, RequestState, Status, Update};
 use serde_json::Value;
-use term_thread::{Decision, RequestState, Status, Update};
 
 use super::{Event, ServerError, SessionError, Shared, lock};
 use crate::http::Events;

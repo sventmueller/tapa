@@ -3,8 +3,8 @@
 
 use std::time::Duration;
 
+use ide_thread::{Hunk, TextEdit, Todo, TodoStatus, ToolKind, ToolOutput, ToolView};
 use serde_json::Value;
-use term_thread::{Hunk, TextEdit, Todo, TodoStatus, ToolKind, ToolOutput, ToolView};
 
 /// How a tool call appears in the timeline.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

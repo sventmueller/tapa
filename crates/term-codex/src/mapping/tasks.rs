@@ -9,8 +9,8 @@ mod tests;
 use std::collections::{BTreeMap, VecDeque};
 use std::time::SystemTime;
 
+use ide_thread::{EntryKind, Lane, TaskStatus, Update};
 use serde_json::Value;
-use term_thread::{EntryKind, Lane, TaskStatus, Update};
 
 use super::Mapper;
 use crate::Capabilities;
@@ -33,7 +33,7 @@ struct Agent {
 struct Process {
     thread: String,
     process: String,
-    item: term_thread::BackgroundItem,
+    item: ide_thread::BackgroundItem,
 }
 
 #[derive(Debug)]
@@ -205,11 +205,11 @@ impl Tasks {
             let item = &mut process.item;
             item.status = TaskStatus::Stopped;
             item.ended = Some(at);
-            out.push(Update::BackgroundItem(term_thread::BackgroundPatch {
+            out.push(Update::BackgroundItem(ide_thread::BackgroundPatch {
                 id: item.id.clone(),
                 status: Some(item.status),
                 ended: Some(at),
-                ..term_thread::BackgroundPatch::default()
+                ..ide_thread::BackgroundPatch::default()
             }));
         }
         self.processes.clear();
@@ -274,7 +274,7 @@ impl Mapper {
         offer.key = prefix(thread, &offer.key);
         offer.item = offer.item.map(|k| prefix(thread, &k));
         let mut out = nested(thread, updates);
-        out.push(Update::Status(term_thread::Status::RequiresAction));
+        out.push(Update::Status(ide_thread::Status::RequiresAction));
         Some((offer, out))
     }
 }

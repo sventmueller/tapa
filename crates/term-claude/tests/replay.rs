@@ -5,14 +5,14 @@
 
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use term_claude::PlanAnswer;
-use term_claude::control::PlanFrame;
-use term_claude::replay::Replay;
-use term_thread::{
+use ide_thread::{
     Activity, BackgroundKind, ContextGroup, ContextKind, Decision, EntryKind, ErrorKind, HookOutcome, Lane,
     LimitStatus, Notice, PermissionOption, RequestState, RuleScope, Status, TaskStatus, Thread, ThreadId, TodoStatus,
     Tokens, ToolCall, ToolOutput, ToolStatus, ToolView, TurnUsage,
 };
+use term_claude::PlanAnswer;
+use term_claude::control::PlanFrame;
+use term_claude::replay::Replay;
 
 const STEP: Duration = Duration::from_millis(100);
 
@@ -254,7 +254,7 @@ fn a_subagent_has_its_own_lane_with_its_nested_tool_calls() {
             .any(|e| matches!(&e.kind, EntryKind::ToolCall(c) if c.call_id == inner.call_id))
     );
     let launcher = tool(&thread, key);
-    assert_eq!(launcher.kind, term_thread::ToolKind::Think);
+    assert_eq!(launcher.kind, ide_thread::ToolKind::Think);
     assert_eq!(launcher.status, ToolStatus::Completed);
 }
 
@@ -704,7 +704,7 @@ fn streamed_entries_and_subagent_launches_get_their_frames_while_subagent_lanes_
     assert_eq!(thread.resume_point(inner), None);
 }
 
-fn prompt(thread: &Thread, uuid: &str) -> term_thread::EntryId {
+fn prompt(thread: &Thread, uuid: &str) -> ide_thread::EntryId {
     thread.entry_by_key(&format!("user:{uuid}")).unwrap().id
 }
 
@@ -714,7 +714,7 @@ fn rewinding_before_a_prompt_forks_at_the_end_of_the_previous_turn_and_drops_its
     let second = prompt(&thread, "d9a6f9ff-59a7-47f0-bde5-53b0f0ea8d1d");
     assert_eq!(
         thread.rewind_before(second),
-        Some(term_thread::Rewind {
+        Some(ide_thread::Rewind {
             fork_at: "2103b56c-877d-4d8a-aad7-b4015128fa10".into(),
             drops_turn: "d9a6f9ff-59a7-47f0-bde5-53b0f0ea8d1d".into(),
         })
@@ -737,7 +737,7 @@ fn after_an_interrupted_turn_the_rewind_keeps_its_tool_results_and_marker() {
     let second = prompt(&thread, "16335700-c748-429b-94e4-69ce2fcc0a70");
     assert_eq!(
         thread.rewind_before(second),
-        Some(term_thread::Rewind {
+        Some(ide_thread::Rewind {
             fork_at: "4ab65f99-e44b-4d74-aded-f7912cc01437".into(),
             drops_turn: "16335700-c748-429b-94e4-69ce2fcc0a70".into(),
         })

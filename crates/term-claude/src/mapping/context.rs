@@ -2,7 +2,7 @@
 
 use std::time::SystemTime;
 
-use term_thread::{ContextBreakdown, ContextGroup, ContextKind, ContextPart, ContextRow, Update, UsagePatch};
+use ide_thread::{ContextBreakdown, ContextGroup, ContextKind, ContextPart, ContextRow, Update, UsagePatch};
 
 use super::Mapper;
 use crate::control::{CategoryKind, ContextCount, ContextUsage};

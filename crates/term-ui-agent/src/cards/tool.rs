@@ -1,5 +1,6 @@
 //! Tool cards: the tool's name and what it does, its input and output, and how far it got.
 
+use ide_thread::{EntryId, Hunk, TextEdit, ToolCall, ToolOutput, ToolStatus, ToolView};
 use objc2::rc::Retained;
 use objc2::sel;
 use objc2_app_kit::{
@@ -7,7 +8,6 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSArray, NSAttributedString, NSMutableAttributedString};
 use splat_i18n::{t, tf};
-use term_thread::{EntryId, Hunk, TextEdit, ToolCall, ToolOutput, ToolStatus, ToolView};
 
 use super::super::attrs::{Attribute, attributed};
 use super::super::format;
@@ -21,9 +21,9 @@ const PREVIEW_LINES: usize = 4;
 /// How many lines of a diff a closed card shows.
 const DIFF_LINES: usize = 12;
 /// How many lines an open card shows at most; the timeline keeps no more once a call has ended.
-const MAX_LINES: usize = term_thread::OUTPUT_LINES;
+const MAX_LINES: usize = ide_thread::OUTPUT_LINES;
 /// How long a line may be before it is cut.
-const MAX_LINE: usize = term_thread::OUTPUT_LINE;
+const MAX_LINE: usize = ide_thread::OUTPUT_LINE;
 /// The width of the IN and OUT labels.
 const LABEL_WIDTH: f64 = 28.0;
 

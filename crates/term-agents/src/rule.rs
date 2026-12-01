@@ -1,7 +1,7 @@
 //! Who answers what the agent asks: the rule a driver is handed decides each permission request, question and plan
 //! as it comes, or leaves it to the user.
 
-use term_thread::{PermissionRequest, PlanApproval, Question};
+use ide_thread::{PermissionRequest, PlanApproval, Question};
 
 /// A request of the agent that waits for an answer.
 #[derive(Debug, Clone, Copy)]
@@ -66,7 +66,7 @@ impl RequestRule for UserRule {
 
 #[cfg(test)]
 mod tests {
-    use term_thread::RequestState;
+    use ide_thread::RequestState;
 
     use super::*;
 

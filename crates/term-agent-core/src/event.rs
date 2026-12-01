@@ -1,7 +1,7 @@
 //! What a session tells the one who started it, on the session's own threads, and what a failure it reports means.
 
+use ide_thread::Change;
 use term_base::explain::Explain;
-use term_thread::Change;
 
 /// What a session tells the one who started it, on one of the session's threads. `E` is the path's error.
 #[derive(Debug, Clone, PartialEq)]

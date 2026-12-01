@@ -3,8 +3,8 @@
 
 use std::time::SystemTime;
 
+use ide_thread::{ErrorKind, Status, Update};
 use term_base::LockIgnoringPoison;
-use term_thread::{ErrorKind, Status, Update};
 
 use super::Shared;
 
@@ -42,8 +42,8 @@ mod tests {
     use std::sync::mpsc::channel;
     use std::time::Duration;
 
+    use ide_thread::{Thread, ThreadId};
     use term_process::Supervisor;
-    use term_thread::{Thread, ThreadId};
 
     use crate::{Event, Launch, Session};
 

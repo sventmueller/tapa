@@ -1,8 +1,8 @@
 //! What a session the user drives in an agent tab needs: messages into the turn that runs, permission answers with
 //! an edited input and rules to keep, and the played recordings of the self-test.
 
+use ide_thread::{EntryKind, PermissionOption, PermissionRequest, UserMessage};
 use serde_json::Value;
-use term_thread::{EntryKind, PermissionOption, PermissionRequest, UserMessage};
 
 use super::{AnswerError, Driver, Prompt, SendError};
 use term_agent_core::{PermissionAnswer, SendFailure};
@@ -18,7 +18,7 @@ fn refused_rules(asked: &PermissionRequest, edited: Option<&Value>, always: &[us
         && [Some(&asked.input), edited]
             .into_iter()
             .flatten()
-            .any(|input| term_thread::shell::destructive_input(input).is_some());
+            .any(|input| ide_thread::shell::destructive_input(input).is_some());
     if destructive {
         return Some("a destructive git command is allowed once at most".into());
     }
@@ -86,7 +86,7 @@ impl Driver {
 impl Driver {
     /// Plays recorded `lines` into the recording the session plays and hands what changed to the subscribers at
     /// once, without a hop to the main thread; what changed, nothing on the other paths.
-    pub fn feed(&mut self, lines: &str) -> Vec<term_thread::Change> {
+    pub fn feed(&mut self, lines: &str) -> Vec<ide_thread::Change> {
         let Some(changes) = self.backend.feed(lines) else {
             return Vec::new();
         };
@@ -96,7 +96,7 @@ impl Driver {
 
     /// Answers the plan `request` of a played recording with the frame a session would send, handed to the
     /// subscribers at once; what changed, nothing on the other paths.
-    pub fn replay_plan(&mut self, request: &str, reply: term_agent_core::PlanAnswer) -> Vec<term_thread::Change> {
+    pub fn replay_plan(&mut self, request: &str, reply: term_agent_core::PlanAnswer) -> Vec<ide_thread::Change> {
         let Some(changes) = self.backend.replay_plan(request, reply) else {
             return Vec::new();
         };
@@ -104,7 +104,7 @@ impl Driver {
         changes
     }
 
-    fn publish_now(&mut self, changes: &[term_thread::Change]) {
+    fn publish_now(&mut self, changes: &[ide_thread::Change]) {
         let mut signals = std::mem::take(&mut self.outbox);
         self.thread = self.backend.snapshot();
         self.decide_requests(&mut signals);
@@ -114,8 +114,8 @@ impl Driver {
 
 #[cfg(test)]
 mod tests {
+    use ide_thread::{RequestState, RuleScope};
     use serde_json::json;
-    use term_thread::{RequestState, RuleScope};
 
     use super::*;
 

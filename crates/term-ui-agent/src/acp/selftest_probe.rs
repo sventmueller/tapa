@@ -9,7 +9,7 @@ use crate::tab_probe::Probe;
 
 impl Probe<'_> {
     /// What the ACP agent offers, as the tab last learned it.
-    pub fn acp_capabilities(&self) -> Option<term_thread::Capabilities> {
+    pub fn acp_capabilities(&self) -> Option<ide_thread::Capabilities> {
         self.tab().state.borrow().acp_caps().cloned()
     }
 

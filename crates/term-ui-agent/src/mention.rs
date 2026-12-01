@@ -3,7 +3,7 @@
 use std::ops::Range;
 use std::path::{Path, PathBuf};
 
-use term_thread::Attachment;
+use ide_thread::Attachment;
 
 /// What a mention names.
 #[derive(Debug, Clone, PartialEq, Eq)]

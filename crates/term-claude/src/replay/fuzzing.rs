@@ -2,10 +2,10 @@
 
 use std::time::{Duration, SystemTime};
 
+use ide_thread::fuzzing::Replay as Checked;
+use ide_thread::{Thread, ThreadId};
 use serde_json::Value;
 use term_process::framing::{self, Line};
-use term_thread::fuzzing::Replay as Checked;
-use term_thread::{Thread, ThreadId};
 
 use super::{Replay, SENT};
 use crate::capabilities::Capabilities;

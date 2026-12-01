@@ -281,9 +281,9 @@ impl Capabilities {
     }
 
     /// OpenCode's settings as an ACP agent's: its agents as modes, the model and the model's variants as options.
-    pub fn settings(&self) -> term_thread::Capabilities {
+    pub fn settings(&self) -> ide_thread::Capabilities {
+        use ide_thread::{Category, ConfigOption, Mode, OptionChoice, OptionValue};
         use splat_i18n::t;
-        use term_thread::{Category, ConfigOption, Mode, OptionChoice, OptionValue};
         let choice = |value: String, name: String| OptionChoice {
             value,
             name,
@@ -336,7 +336,7 @@ impl Capabilities {
                 description: agent.description.clone(),
             })
             .collect();
-        term_thread::Capabilities {
+        ide_thread::Capabilities {
             agent: Some((
                 crate::AGENT.to_string(),
                 Some("OpenCode".to_string()),
@@ -347,7 +347,7 @@ impl Capabilities {
             modes,
             mode: self.mode().map(str::to_string),
             options,
-            ..term_thread::Capabilities::default()
+            ..ide_thread::Capabilities::default()
         }
     }
 

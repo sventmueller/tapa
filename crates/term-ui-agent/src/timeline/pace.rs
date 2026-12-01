@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use term_thread::EntryId;
+use ide_thread::EntryId;
 
 /// How often a streaming row may be brought up to date.
 pub(super) const STREAMING: Duration = Duration::from_millis(150);
@@ -99,7 +99,7 @@ impl Pacer {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use term_thread::{EntryKind, Lane, Thread, ThreadId, Update, UserMessage};
+    use ide_thread::{EntryKind, Lane, Thread, ThreadId, Update, UserMessage};
 
     fn ids(count: usize) -> Vec<EntryId> {
         let mut thread = Thread::new(ThreadId::from("t"), "test", "/tmp");

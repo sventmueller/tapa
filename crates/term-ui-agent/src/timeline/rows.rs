@@ -2,10 +2,10 @@
 
 use std::time::SystemTime;
 
+use ide_thread::{Entry, EntryId};
 use objc2::rc::Retained;
 use objc2_app_kit::{NSAnimationContext, NSTableCellView, NSTableRowView, NSView};
 use objc2_foundation::NSSize;
-use term_thread::{Entry, EntryId};
 
 use super::{BOTTOM, Correction, TOP, TRAILING, Timeline};
 use crate::cards::{self, Ctx};

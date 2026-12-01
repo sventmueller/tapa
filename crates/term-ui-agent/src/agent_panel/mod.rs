@@ -7,10 +7,10 @@ use std::collections::BTreeSet;
 use std::path::Path;
 use std::time::SystemTime;
 
+use ide_thread::ThreadIndex;
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{NSColor, NSTextField, NSView};
-use term_thread::ThreadIndex;
 
 use crate::Resume;
 use crate::common::util::ns;

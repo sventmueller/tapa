@@ -5,8 +5,8 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
+use ide_thread::{Change, Thread};
 use term_agent_core::FailureKind;
-use term_thread::{Change, Thread};
 
 use crate::id::{SubscriberId, TurnId};
 use crate::inbox::Coalesced;
@@ -176,7 +176,7 @@ impl Feeds {
 
 #[cfg(test)]
 mod tests {
-    use term_thread::ThreadId;
+    use ide_thread::ThreadId;
 
     use super::*;
 

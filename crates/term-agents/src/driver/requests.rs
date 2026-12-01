@@ -1,8 +1,8 @@
 //! The requests of the agent: the rule decides each once, and what it leaves to the user, the user answers through
 //! the driver, also without an AI tab (F72).
 
+use ide_thread::{Answer, EntryKind};
 use term_agent_core::PlanAnswer;
-use term_thread::{Answer, EntryKind};
 
 use super::Driver;
 use crate::feed::Signal;

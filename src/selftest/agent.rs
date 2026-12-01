@@ -205,7 +205,7 @@ fn answer(how: &str) {
     };
     let asked = tab
         .probe()
-        .entry_ids(|kind| matches!(kind, term_thread::EntryKind::PermissionRequest(_)));
+        .entry_ids(|kind| matches!(kind, ide_thread::EntryKind::PermissionRequest(_)));
     match asked.last() {
         Some(id) => tab.probe().permission(*id, what),
         None => println!("agentanswer {how}: no approval waits"),

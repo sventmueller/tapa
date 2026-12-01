@@ -21,15 +21,15 @@ use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use std::time::{Duration, SystemTime};
 
+use ide_thread::{
+    Decision, Entry, EntryId, EntryKind, ErrorKind, InfoLevel, LimitStatus, Notice, RequestState, Thread, TodoStatus,
+    ToolOutput, ToolStatus, ToolView,
+};
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::{MainThreadMarker, sel};
 use objc2_app_kit::{NSButton, NSColor, NSFont, NSScrollView, NSStackView, NSTextField, NSTextView, NSView};
 use splat_i18n::{t, tf};
-use term_thread::{
-    Decision, Entry, EntryId, EntryKind, ErrorKind, InfoLevel, LimitStatus, Notice, RequestState, Thread, TodoStatus,
-    ToolOutput, ToolStatus, ToolView,
-};
 
 use super::format;
 use super::markdown::{self, Tone};
@@ -129,12 +129,12 @@ impl Inputs {
 
     /// Forgets the input editors of the permission requests that `changes` answered or withdrew in `thread`, however
     /// they were answered.
-    pub(crate) fn forget_answered(&mut self, thread: &Thread, changes: &[term_thread::Change]) {
+    pub(crate) fn forget_answered(&mut self, thread: &Thread, changes: &[ide_thread::Change]) {
         if self.editors.is_empty() {
             return;
         }
         for change in changes {
-            if let term_thread::Change::Updated { id, .. } = change
+            if let ide_thread::Change::Updated { id, .. } = change
                 && thread.entry(*id).is_some_and(
                     |entry| matches!(&entry.kind, EntryKind::PermissionRequest(r) if r.state != RequestState::Pending),
                 )
@@ -469,16 +469,16 @@ mod tests {
     }
 
     fn thread_entry(n: u64) -> EntryId {
-        let mut thread = Thread::new(term_thread::ThreadId::from("t"), "claude", "/w");
+        let mut thread = Thread::new(ide_thread::ThreadId::from("t"), "claude", "/w");
         let mut id = None;
         for i in 0..n {
-            let changes = thread.apply(term_thread::Update::Put {
-                lane: term_thread::Lane::Main,
+            let changes = thread.apply(ide_thread::Update::Put {
+                lane: ide_thread::Lane::Main,
                 key: Some(format!("k{i}")),
                 at: SystemTime::now(),
-                entry: EntryKind::Thought(term_thread::Thought::default()),
+                entry: EntryKind::Thought(ide_thread::Thought::default()),
             });
-            if let Some(term_thread::Change::Inserted { id: new, .. }) = changes.first() {
+            if let Some(ide_thread::Change::Inserted { id: new, .. }) = changes.first() {
                 id = Some(*new);
             }
         }

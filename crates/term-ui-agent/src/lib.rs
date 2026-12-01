@@ -356,7 +356,7 @@ pub fn running() -> Vec<String> {
 
 fn works(tab: &AgentTab) -> bool {
     let thread = tab.view_snapshot();
-    thread.status() != term_thread::Status::Idle || tab::delegates(&thread)
+    thread.status() != ide_thread::Status::Idle || tab::delegates(&thread)
 }
 
 /// Ends the sessions of a workspace that closes.

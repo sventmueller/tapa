@@ -1,7 +1,7 @@
 //! Which of a session's work the lists of its head show, and how much of it runs.
 
+use ide_thread::{BackgroundKind, TaskStatus, Thread};
 use splat_i18n::t;
-use term_thread::{BackgroundKind, TaskStatus, Thread};
 
 /// Which of a session's work a list shows.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

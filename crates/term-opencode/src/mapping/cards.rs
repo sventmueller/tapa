@@ -5,8 +5,8 @@
 
 use std::time::Duration;
 
+use ide_thread::{TextEdit, Todo, TodoStatus, ToolKind, ToolOutput, ToolView};
 use serde_json::Value;
-use term_thread::{TextEdit, Todo, TodoStatus, ToolKind, ToolOutput, ToolView};
 
 use term_agent_core::diff;
 
@@ -123,7 +123,7 @@ fn subagent(input: &Value) -> Card {
     let prompt = string(input, &["prompt"]);
     let description = field(input, &["description"])
         .map(str::to_string)
-        .unwrap_or_else(|| term_thread::title_from(&prompt));
+        .unwrap_or_else(|| ide_thread::title_from(&prompt));
     let view = ToolView::Agent {
         description: description.clone(),
         agent_type: field(input, &["agent", "subagent_type"]).map(str::to_string),

@@ -7,8 +7,8 @@ use std::sync::mpsc::Receiver;
 use std::time::Duration;
 use std::time::SystemTime;
 
+use ide_thread::{Status, Update};
 use serde_json::Value;
-use term_thread::{Status, Update};
 
 use super::{SessionError, Shared, events, lock};
 use crate::http::{Endpoint, encode};

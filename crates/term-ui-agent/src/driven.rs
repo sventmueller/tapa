@@ -4,12 +4,12 @@
 
 use std::rc::Rc;
 
+use ide_thread::{Answer, Thread, UserMessage};
 use term_agents::{
     AnswerError, Batch, Driver, Handle, Launch, LaunchError, Offer, PathKind, PermissionAnswer, PlanAnswer, Prompt,
     SessionId, SubscriberId, TurnId,
 };
 use term_base::explain::Explained;
-use term_thread::{Answer, Thread, UserMessage};
 
 /// The registry as an agent tab reaches it, by the session's id.
 pub(crate) trait Sessions {
@@ -115,7 +115,7 @@ impl Driven {
     }
 
     /// The modes and settings the session offers, as an ACP agent's; `None` on Claude.
-    pub(crate) fn settings(&self) -> Option<term_thread::Capabilities> {
+    pub(crate) fn settings(&self) -> Option<ide_thread::Capabilities> {
         self.with(|driver| driver.settings()).flatten()
     }
 
@@ -208,7 +208,7 @@ fn after_answer(answered: Option<Result<(), AnswerError>>) -> Result<(), Explain
 impl Driven {
     /// Plays recorded `lines` into the recording the session plays; what they changed, with the thread then, which
     /// the tab takes in itself, so its feed is emptied.
-    pub(crate) fn feed(&self, lines: &str) -> (Vec<term_thread::Change>, Option<std::sync::Arc<Thread>>) {
+    pub(crate) fn feed(&self, lines: &str) -> (Vec<ide_thread::Change>, Option<std::sync::Arc<Thread>>) {
         self.with(|driver| {
             if !driver.is_replay() {
                 return (Vec::new(), Some(std::sync::Arc::new(driver.thread().clone())));
@@ -221,7 +221,7 @@ impl Driven {
     }
 
     /// Answers the plan `request` of the recording the session plays; what changed, which the tab takes in itself.
-    pub(crate) fn replay_plan(&self, request: &str, reply: PlanAnswer) -> Vec<term_thread::Change> {
+    pub(crate) fn replay_plan(&self, request: &str, reply: PlanAnswer) -> Vec<ide_thread::Change> {
         self.with(|driver| {
             let changes = driver.replay_plan(request, reply);
             driver.take(self.subscriber);

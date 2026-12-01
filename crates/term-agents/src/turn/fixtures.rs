@@ -3,8 +3,8 @@
 
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use ide_thread::{EntryKind, ErrorKind, Lane, Notice, Status, Thread, ThreadId, Update, UserMessage};
 use serde_json::{Value, json};
-use term_thread::{EntryKind, ErrorKind, Lane, Notice, Status, Thread, ThreadId, Update, UserMessage};
 
 use super::{Outcome, last_entry, outcome};
 

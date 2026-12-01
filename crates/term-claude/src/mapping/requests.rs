@@ -2,11 +2,11 @@
 
 use std::time::SystemTime;
 
-use serde_json::Value;
-use term_thread::{
+use ide_thread::{
     Decision, EntryKind, Lane, PermissionOption, PermissionRequest, PlanApproval, Question, QuestionItem,
     QuestionOption, RequestState, Status, ToolPatch, ToolStatus, Update,
 };
+use serde_json::Value;
 
 use super::{Ask, Mapper, put};
 use crate::control::{PermissionAsk, Suggestion};
@@ -175,7 +175,7 @@ pub(super) fn plan(call: &str, input: &Value, request: Option<&str>) -> EntryKin
 }
 
 fn permission_request(request_id: &str, ask: &PermissionAsk) -> EntryKind {
-    let destructive = ask.tool_name == "Bash" && term_thread::shell::destructive_input(&ask.input).is_some();
+    let destructive = ask.tool_name == "Bash" && ide_thread::shell::destructive_input(&ask.input).is_some();
     let mut options = vec![PermissionOption::AllowOnce];
     if !ask.suppress_always_allow_rule && !destructive {
         options.extend(ask.permission_suggestions.iter().enumerate().filter_map(|(n, raw)| {

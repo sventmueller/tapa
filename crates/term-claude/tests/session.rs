@@ -8,6 +8,7 @@ use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 use term_base::testing::scratch;
 
+use ide_thread::{Decision, EntryKind, ErrorKind, Lane, Notice, RequestState, Status, Thread, ThreadId, UserMessage};
 use serde_json::{Value, json};
 use term_claude::control::{Backgrounded, ContextCount};
 use term_claude::{
@@ -15,7 +16,6 @@ use term_claude::{
     SessionError,
 };
 use term_process::Supervisor;
-use term_thread::{Decision, EntryKind, ErrorKind, Lane, Notice, RequestState, Status, Thread, ThreadId, UserMessage};
 
 const WAIT: Duration = Duration::from_secs(10);
 
@@ -208,8 +208,8 @@ fn a_destructive_git_command_asks_before_a_stored_rule_or_the_mode_could_allow_i
     assert_eq!(
         request.options,
         vec![
-            term_thread::PermissionOption::AllowOnce,
-            term_thread::PermissionOption::Deny
+            ide_thread::PermissionOption::AllowOnce,
+            ide_thread::PermissionOption::Deny
         ],
         "no rule can be stored for it"
     );
@@ -344,7 +344,7 @@ fn a_refused_rewind_ends_the_session_with_its_own_error_and_no_crash_report() {
     launch.env.push(("THEN_EXIT".into(), "1".into()));
     launch.rewind(
         "s-1",
-        &term_thread::Rewind {
+        &ide_thread::Rewind {
             fork_at: "a-1".into(),
             drops_turn: "p-2".into(),
         },
@@ -358,7 +358,7 @@ fn a_refused_rewind_ends_the_session_with_its_own_error_and_no_crash_report() {
     let errors = thread
         .entries(&Lane::Main)
         .iter()
-        .filter(|e| matches!(e.kind, EntryKind::Notice(term_thread::Notice::Error { .. })))
+        .filter(|e| matches!(e.kind, EntryKind::Notice(ide_thread::Notice::Error { .. })))
         .count();
     assert_eq!(errors, 0, "the refusal is not reported as a crash of the process");
     let args = std::fs::read_to_string(dir.join("written.ndjson.args")).unwrap();
@@ -804,7 +804,7 @@ fn questions_and_plans_are_answered_with_the_users_choice() {
     session
         .answer_questions(
             "cli-q",
-            vec![term_thread::Answer {
+            vec![ide_thread::Answer {
                 question: "Which color?".into(),
                 answer: "blue".into(),
             }],
@@ -870,11 +870,11 @@ fn a_message_that_waited_for_the_start_is_shown_once_with_the_cli_id() {
     let launch = stand_in(&dir, json!({"subscriptionType": "pro"}), &[]);
     let message = UserMessage {
         text: "Hi".into(),
-        message_id: Some(format!("{}1", term_thread::WAITING_ID)),
+        message_id: Some(format!("{}1", ide_thread::WAITING_ID)),
         ..UserMessage::default()
     };
     let mut thread = Thread::new(ThreadId::new(), "claude", launch.cwd.clone());
-    thread.apply(term_thread::Update::Put {
+    thread.apply(ide_thread::Update::Put {
         lane: Lane::Main,
         key: message.waiting_key(),
         at: std::time::SystemTime::now(),

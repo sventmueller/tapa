@@ -12,7 +12,7 @@ workspace = true
 
 [features]
 # Entry points for the fuzz targets in `fuzz/`.
-fuzzing = ["term-process/fuzzing", "term-thread/fuzzing"]
+fuzzing = ["term-process/fuzzing", "ide-thread/fuzzing"]
 
 [dependencies]
 splat-i18n.workspace = true
@@ -20,7 +20,7 @@ base64 = "0.23.1"
 term-agent-core.workspace = true
 term-base.workspace = true
 term-process.workspace = true
-term-thread.workspace = true
+ide-thread.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 term-workspace-hack.workspace = true

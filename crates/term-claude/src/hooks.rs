@@ -31,7 +31,7 @@ pub(crate) fn hook_answer(callback_id: &str, input: &Value) -> Option<Value> {
     let destructive = bash
         && input
             .get("tool_input")
-            .and_then(term_thread::shell::destructive_input)
+            .and_then(ide_thread::shell::destructive_input)
             .is_some();
     if !destructive {
         return Some(json!({}));

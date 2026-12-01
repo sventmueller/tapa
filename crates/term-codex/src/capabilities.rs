@@ -190,9 +190,9 @@ impl Capabilities {
     }
 
     /// Codex's settings as an ACP agent's: its approval presets as modes, the model and the model's efforts as options.
-    pub fn settings(&self) -> term_thread::Capabilities {
+    pub fn settings(&self) -> ide_thread::Capabilities {
+        use ide_thread::{Category, ConfigOption, Mode as Choice, OptionChoice, OptionValue};
         use splat_i18n::t;
-        use term_thread::{Category, ConfigOption, Mode as Choice, OptionChoice, OptionValue};
         let modes = (MODES.iter())
             .map(|mode| Choice {
                 id: mode.id.to_string(),
@@ -237,7 +237,7 @@ impl Capabilities {
             select("model", t("Modell"), Category::Model, &self.model, models),
             select("effort", t("Aufwand"), Category::ThoughtLevel, &self.effort, efforts),
         ];
-        term_thread::Capabilities {
+        ide_thread::Capabilities {
             agent: Some((
                 crate::AGENT.to_string(),
                 Some("Codex".to_string()),
@@ -248,7 +248,7 @@ impl Capabilities {
             modes,
             mode: self.mode().map(str::to_string),
             options: options.into_iter().flatten().collect(),
-            ..term_thread::Capabilities::default()
+            ..ide_thread::Capabilities::default()
         }
     }
 

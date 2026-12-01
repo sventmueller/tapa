@@ -5,9 +5,9 @@ use std::time::{Duration, Instant};
 
 use crate::common::util::{main_after, main_soon};
 use dispatch2::MainThreadBound;
+use ide_thread::{Change, Lane};
 use objc2::MainThreadMarker;
 use term_process::{ProcessId, Supervisor};
-use term_thread::{Change, Lane};
 
 use crate::Agent;
 use crate::tab::AgentTab;

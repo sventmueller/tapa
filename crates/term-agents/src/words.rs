@@ -1,9 +1,9 @@
 //! The app's own words for what the agents it ships with name only in English: their modes and thought levels.
 //! Whatever an agent names that is not here shows as the agent names it.
 
+use ide_thread::{Category, ConfigOption, OptionValue};
 use splat_i18n::t;
 use term_base::explain::Explained;
-use term_thread::{Category, ConfigOption, OptionValue};
 
 /// Why a call did not reach the session: it has ended.
 pub fn gone() -> Explained {
@@ -94,7 +94,7 @@ pub fn heading(option: &ConfigOption) -> String {
 
 #[cfg(test)]
 mod tests {
-    use term_thread::OptionChoice;
+    use ide_thread::OptionChoice;
 
     use super::*;
 

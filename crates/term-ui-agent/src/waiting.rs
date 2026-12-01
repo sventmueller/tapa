@@ -4,7 +4,7 @@
 use crate::tab_session::Launcher;
 use std::time::SystemTime;
 
-use term_thread::{EntryKind, Lane, ThreadId, Update, UserMessage, WAITING_ID};
+use ide_thread::{EntryKind, Lane, ThreadId, Update, UserMessage, WAITING_ID};
 
 use super::acp::Agent;
 use super::tab::AgentTab;
@@ -64,7 +64,7 @@ pub(super) fn hidden(queue: &[UserMessage]) -> Vec<Update> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use term_thread::Thread;
+    use ide_thread::Thread;
 
     fn waiting(text: &str) -> UserMessage {
         UserMessage {

@@ -2,7 +2,7 @@
 
 use std::time::{Duration, SystemTime};
 
-use term_thread::{ErrorKind, ModelCost, Notice, Status, ToolPatch, ToolStatus, TurnUsage, Update, UsagePatch};
+use ide_thread::{ErrorKind, ModelCost, Notice, Status, ToolPatch, ToolStatus, TurnUsage, Update, UsagePatch};
 
 use super::{Mapper, notice, tokens_of, tokens_since};
 use crate::protocol::TurnResult;

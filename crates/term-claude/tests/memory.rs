@@ -5,9 +5,9 @@ use std::alloc::{GlobalAlloc, Layout, System};
 use std::fmt::Write as _;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use ide_thread::{Lane, Thread, ThreadId};
 use serde_json::json;
 use term_base::testing::scratch;
-use term_thread::{Lane, Thread, ThreadId};
 
 struct Counting;
 

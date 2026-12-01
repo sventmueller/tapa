@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::SystemTime;
 
-use term_thread::{Change, Thread, Update, UserMessage};
+use ide_thread::{Change, Thread, Update, UserMessage};
 
 use super::{Capabilities, Launch, RemoteControl, SessionError, State, mapper_for};
 
@@ -37,7 +37,7 @@ impl State {
             .into_iter()
             .collect();
         if self.thread.title().is_empty() {
-            let title = term_thread::title_from(&message.text);
+            let title = ide_thread::title_from(&message.text);
             if !title.is_empty() {
                 updates.push(Update::Title(title));
             }
@@ -50,7 +50,7 @@ impl State {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use term_thread::{Lane, Status, ThreadId};
+    use ide_thread::{Lane, Status, ThreadId};
 
     #[test]
     fn a_refused_line_leaves_the_model_idle_and_can_be_retried() {
