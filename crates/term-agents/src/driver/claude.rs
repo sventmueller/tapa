@@ -5,7 +5,7 @@ use ide_thread::{EntryKind, PermissionOption, PermissionRequest, UserMessage};
 use serde_json::Value;
 
 use super::{AnswerError, Driver, Prompt, SendError};
-use term_agent_core::{PermissionAnswer, SendFailure};
+use ide_agent_core::{PermissionAnswer, SendFailure};
 
 /// Why `always`, the suggestions of `asked` to keep as rules, may not be kept, with `edited` the input the user
 /// changed: a destructive git command is never allowed for good (Dango E27, E33), and only offered suggestions are
@@ -96,7 +96,7 @@ impl Driver {
 
     /// Answers the plan `request` of a played recording with the frame a session would send, handed to the
     /// subscribers at once; what changed, nothing on the other paths.
-    pub fn replay_plan(&mut self, request: &str, reply: term_agent_core::PlanAnswer) -> Vec<ide_thread::Change> {
+    pub fn replay_plan(&mut self, request: &str, reply: ide_agent_core::PlanAnswer) -> Vec<ide_thread::Change> {
         let Some(changes) = self.backend.replay_plan(request, reply) else {
             return Vec::new();
         };

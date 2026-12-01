@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "The app loads the registry only when you ask; it installs only after you confirm, checked against the version’s checksum.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "The registry gives no checksum; the download is not verified.";
 "Das Register wurde nicht geladen" = "The registry was not loaded";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "The release publishes no checksum to check the download against.";
 "Das Repository hat keine Arbeitskopie." = "The repository has no working tree.";
 "Das Repository wird gelesen …" = "Reading the repository…";
 "Das Schreiben der Datei ist abgebrochen." = "Writing the file was aborted.";
 "Das Terminal konnte nicht starten: {}" = "The terminal could not start: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "The certificate of {} is invalid or not trusted, so the page doesn’t load.";
+"Das installierte Programm startet nicht: {}" = "The installed program does not start: {}";
 "Das ist ein Ordner, keine Datei." = "This is a folder, not a file.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "That is not a key from OpenAI (sk-…) or Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Vim mode can’t do that";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "This Mac isn’t connected to the internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "The sidebar, tabs, panels, window title and the editor’s bars follow the interface size.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "The workspace’s folder, in which its tabs start.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "The tools folder could not be written: {}";
 "Der Ordner ist kein Git-Repository." = "The folder is not a Git repository.";
 "Der Ordner ist nicht leer." = "The folder is not empty.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "The folder is untracked; Git cannot restore it or what it holds.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "The settings file cannot be written: {}";
 "Die Frage wurde abgebrochen." = "The question was cancelled.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "The other side refused the connection.";
+"Die Installation wurde abgebrochen." = "The installation was cancelled.";
 "Die Installation wurde nicht bestätigt." = "The installation was not confirmed.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "The file's encoding is unknown; it is never saved.";
 "Die Regel ist leer." = "The rule is empty.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} has no access to the microphone. Allow it in System Settings under Privacy & Security > Microphone.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} took too long and was ended.";
 "{} installieren?" = "Install {}?";
+"{} ist fehlgeschlagen: {}" = "{} failed: {}";
 "{} ist fertig." = "{} is done.";
 "{} ist mehrfach belegt: {}" = "{} is bound more than once: {}";
 "{} ist nicht gestartet" = "{} has not started";
 "{} ist nicht installiert" = "{} is not installed";
+"{} ist nicht installiert." = "{} is not installed.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} cannot be read and stays as it is, so that no installed version is lost.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} could not be rolled back";

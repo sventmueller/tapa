@@ -24,7 +24,7 @@ testing = []
 
 [dependencies]
 splat-i18n.workspace = true
-term-agent-core.workspace = true
+ide-agent-core.workspace = true
 term-base.workspace = true
 term-process.workspace = true
 ide-thread.workspace = true

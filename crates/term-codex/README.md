@@ -5,7 +5,7 @@ Copied from Dango at commit `041f7ca1995c632beed490f033756e12642b65a3`: ide-code
 Remote Control joins Codex’s local shared daemon through `codex app-server proxy`. Only trusted local workspaces use it because the daemon keeps its own configuration. Enabling and disabling Remote Control affects the shared daemon across clients. The daemon's status says only `errored` when it has no connection to OpenAI; the session then reads the daemon's last attempt from Codex's own log (`logs_2.sqlite` in Codex's folder, read-only, on a thread of its own), which tells a `409 Conflict` because another app-server of the Mac, such as the ChatGPT app's, holds Remote Control apart from every other failure.
 
 
-OpenAI Codex over its own app-server protocol (E147, "SDK first, ACP as fallback"): `codex app-server` on stdio, a session that fills the shared thread model (`ide-thread`, shared from Dango) as an ACP session does, and the management calls Codex offers beyond ACP. An older Codex is refused, so the app takes `codex-acp` through `term-acp` instead; `docs/codex.md` lays down the framing, the handshake and how each notification changes a thread.
+OpenAI Codex over its own app-server protocol (E147, "SDK first, ACP as fallback"): `codex app-server` on stdio, a session that fills the shared thread model (`ide-thread`, shared from Dango) as an ACP session does, and the management calls Codex offers beyond ACP. An older Codex is refused, so the app takes `codex-acp` through `ide-acp` instead; `docs/codex.md` lays down the framing, the handshake and how each notification changes a thread.
 
 ```mermaid
 flowchart TB

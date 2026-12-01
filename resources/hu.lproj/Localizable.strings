@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Az app csak akkor tölti be a regisztert, ha kéred; csak a megerősítésed után telepít, a verzió ellenőrzőösszegével ellenőrizve.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "A jegyzék nem ad meg ellenőrzőösszeget; a letöltés nincs ellenőrizve.";
 "Das Register wurde nicht geladen" = "A jegyzék nincs betöltve";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "A kiadás nem tesz közzé ellenőrzőösszeget, amellyel a letöltés ellenőrizhető lenne.";
 "Das Repository hat keine Arbeitskopie." = "A tárolónak nincs munkakönyvtára.";
 "Das Repository wird gelesen …" = "A tároló beolvasása…";
 "Das Schreiben der Datei ist abgebrochen." = "A fájl írása megszakadt.";
 "Das Terminal konnte nicht starten: {}" = "A terminál nem tudott elindulni: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "A(z) {} tanúsítványa érvénytelen vagy nem megbízható, ezért az oldal nem töltődik be.";
+"Das installierte Programm startet nicht: {}" = "A telepített program nem indul el: {}";
 "Das ist ein Ordner, keine Datei." = "Ez egy mappa, nem fájl.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Ez nem OpenAI-kulcs (sk-…) és nem Groq-kulcs (gsk_…).";
 "Das kann der Vim-Modus nicht" = "A Vim mód erre nem képes";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "A Mac nem csatlakozik az internethez.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Az oldalsáv, a lapok, a panelek, az ablak címe és a szerkesztő sávjai a felület méretét követik.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "A munkaterület mappája, amelyben a lapjai indulnak.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Az eszközök mappájába nem sikerült írni: {}";
 "Der Ordner ist kein Git-Repository." = "A mappa nem Git-tároló.";
 "Der Ordner ist nicht leer." = "A mappa nem üres.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "A mappa nincs verziókövetés alatt; a Git sem a mappát, sem a tartalmát nem tudja visszaállítani.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "A beállításfájl nem írható: {}";
 "Die Frage wurde abgebrochen." = "A kérdés megszakítva.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "A másik fél elutasította a kapcsolatot.";
+"Die Installation wurde abgebrochen." = "A telepítés megszakadt.";
 "Die Installation wurde nicht bestätigt." = "A telepítés nem lett megerősítve.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "A fájl kódolása ismeretlen, ezért sosem lesz mentve.";
 "Die Regel ist leer." = "A szabály üres.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} ó";
 "{} h {} min" = "{} ó {} perc";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "A(z) {} nem fér hozzá a mikrofonhoz. Engedélyezze a Rendszerbeállítások Adatvédelem és biztonság > Mikrofon részében.";
+"{} hat zu lange gebraucht und wurde beendet." = "A(z) {} túl sokáig futott, ezért le lett állítva.";
 "{} installieren?" = "Telepíti a következőt: {}?";
+"{} ist fehlgeschlagen: {}" = "A(z) {} futása nem sikerült: {}";
 "{} ist fertig." = "A(z) {} elkészült.";
 "{} ist mehrfach belegt: {}" = "{} többször is hozzá van rendelve: {}";
 "{} ist nicht gestartet" = "A(z) {} nem indult el";
 "{} ist nicht installiert" = "A(z) {} nincs telepítve";
+"{} ist nicht installiert." = "A(z) {} nincs telepítve.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nem olvasható, ezért változatlan marad, hogy egyetlen telepített verzió se vesszen el.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "A(z) {} visszaállítása nem sikerült";

@@ -7,7 +7,7 @@ use term_base::explain::Explained;
 
 /// Why a call did not reach the session: it has ended.
 pub fn gone() -> Explained {
-    Explained::of(&term_claude::SessionError::Closed)
+    Explained::of(&ide_claude::SessionError::Closed)
 }
 
 /// The name of an effort level as the composer shows it.

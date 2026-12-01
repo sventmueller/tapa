@@ -7,17 +7,17 @@ mod support;
 
 use std::time::{Duration, SystemTime};
 
+use ide_claude::replay::Replay;
 use ide_thread::{Lane, Thread, ThreadId, UserMessage};
 use support::{Harness, folder};
 use term_agents::{AgentPath, Launch, SendError, UserChoices, UserRule};
-use term_claude::replay::Replay;
 
-const RECORDING: &str = include_str!("../../term-claude/tests/fixtures/plan_todos.ndjson");
+const RECORDING: &str = include_str!("../../../../dango/crates/ide-claude/tests/fixtures/plan_todos.ndjson");
 
 #[test]
 fn a_played_recording_reaches_its_subscribers_at_once_and_takes_no_prompts() {
     let scratch = folder("replay");
-    let thread = Thread::new(ThreadId::from("t"), term_claude::AGENT, scratch.to_path_buf());
+    let thread = Thread::new(ThreadId::from("t"), ide_claude::AGENT, scratch.to_path_buf());
     let replay = Replay::new(thread, SystemTime::now(), Duration::from_millis(10));
     let launch = Launch::new(
         AgentPath::Replay(Box::new(replay)),
@@ -43,5 +43,5 @@ fn a_played_recording_reaches_its_subscribers_at_once_and_takes_no_prompts() {
         ..UserMessage::default()
     };
     assert!(matches!(driver.steer(message), Err(SendError::Refused(_))));
-    assert!(driver.session::<term_claude::Session>().is_none() && driver.offer().is_none());
+    assert!(driver.session::<ide_claude::Session>().is_none() && driver.offer().is_none());
 }

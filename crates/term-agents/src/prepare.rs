@@ -5,9 +5,9 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_acp::register;
 use ide_thread::Thread;
 use splat_i18n::tf;
-use term_acp::register;
 #[cfg(feature = "selftest")]
 use term_base::LockIgnoringPoison;
 use term_base::explain::Explain;
@@ -90,13 +90,13 @@ pub(crate) fn launch_of(
     env: &[(String, String)],
     cwd: &Path,
     trusted: bool,
-) -> Option<term_acp::Launch> {
+) -> Option<ide_acp::Launch> {
     let preset = register::preset(agent.id());
     #[cfg(feature = "selftest")]
     if let Some(test) = crate::stand_in::TEST_LAUNCH.lock_ignoring_poison().clone() {
         // The self-test's installs live in its own folder, so an entry it installed there may start.
         if test.is_none() && preset.is_none() && crate::stand_in::test_installs().is_some() {
-            return term_acp::Launch::installed(
+            return ide_acp::Launch::installed(
                 agent.id(),
                 agent.name(),
                 &crate::install::installs(),
@@ -110,14 +110,14 @@ pub(crate) fn launch_of(
             launch.name = agent.name().to_string();
             launch.cwd = cwd.to_path_buf();
             launch.trusted = trusted;
-            launch.untrusted = preset.map_or(term_acp::Untrusted::Refused, |p| p.untrusted);
+            launch.untrusted = preset.map_or(ide_acp::Untrusted::Refused, |p| p.untrusted);
             launch
         });
     }
     let installs = crate::install::installs();
     match preset {
-        Some(preset) => term_acp::Launch::of_preset(preset, &installs, env, cwd, trusted),
-        None => term_acp::Launch::installed(agent.id(), agent.name(), &installs, env, cwd, trusted),
+        Some(preset) => ide_acp::Launch::of_preset(preset, &installs, env, cwd, trusted),
+        None => ide_acp::Launch::installed(agent.id(), agent.name(), &installs, env, cwd, trusted),
     }
 }
 
@@ -146,7 +146,7 @@ pub struct Prepared {
 enum Way {
     Codex(term_codex::Launch),
     OpenCode(term_opencode::Launch),
-    Acp(Box<term_acp::Launch>),
+    Acp(Box<ide_acp::Launch>),
 }
 
 /// Finds how `agent`, one beside Claude, starts with the login shell's environment `env` in the workspace `cwd`,
@@ -251,8 +251,8 @@ pub fn start_problem(kind: PathKind, error: LaunchError) -> String {
         }
         (PathKind::OpenCode, LaunchError::Start(why)) => tf("OpenCode: {}", &[&why]),
         (PathKind::OpenCode, other) => tf("OpenCode: {}", &[&other.to_string()]),
-        (_, LaunchError::NotFound(program)) => term_acp::SessionError::NotFound(program).explain(),
-        (_, LaunchError::Start(why)) => term_acp::SessionError::Start(why).explain(),
+        (_, LaunchError::NotFound(program)) => ide_acp::SessionError::NotFound(program).explain(),
+        (_, LaunchError::Start(why)) => ide_acp::SessionError::Start(why).explain(),
         (_, other) => other.to_string(),
     }
 }
@@ -293,7 +293,7 @@ mod tests {
 
     #[test]
     fn an_agent_over_acp_continues_the_session_it_is_given() {
-        let launch = term_acp::Launch::new("someone", "Someone", "/bin/agent", Vec::new(), Vec::new(), "/work");
+        let launch = ide_acp::Launch::new("someone", "Someone", "/bin/agent", Vec::new(), Vec::new(), "/work");
         let prepared = Prepared {
             way: Way::Acp(Box::new(launch)),
             trusted: true,

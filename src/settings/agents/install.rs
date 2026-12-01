@@ -9,6 +9,8 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+use ide_acp::register::{self, Preset};
+use ide_acp::{Installs, Plan};
 use ide_ui_common::alert::Alert;
 use ide_ui_common::{
     style::space,
@@ -20,8 +22,6 @@ use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_clas
 use objc2_app_kit::{NSBezelStyle, NSButton, NSControlSize, NSLayoutAttribute, NSStackView, NSTextField, NSView};
 use objc2_foundation::{NSArray, NSObjectProtocol};
 use splat_i18n::{t, tf};
-use term_acp::register::{self, Preset};
-use term_acp::{Installs, Plan};
 use term_base::guarded;
 use term_ui_agent::{AcpAgent, Agent};
 

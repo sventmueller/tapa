@@ -6,7 +6,7 @@ use std::path::Path;
 use term_process::Supervisor;
 
 use crate::session::SessionError;
-pub use term_agent_core::Version;
+pub use ide_agent_core::Version;
 
 /// The oldest release the protocol here was taken from and tested against (Dango's `docs/codex.md`).
 pub const TESTED: Version = Version {
@@ -26,7 +26,7 @@ pub fn check(found: Option<Version>) -> Result<Version, SessionError> {
 /// Runs `program --version` with the environment `env` through `supervisor` and checks the release it names; this
 /// waits for the process, so it runs off the main thread.
 pub fn probe(supervisor: &Supervisor, program: &Path, env: &[(String, String)]) -> Result<Version, SessionError> {
-    check(term_agent_core::version::probe(
+    check(ide_agent_core::version::probe(
         supervisor,
         program,
         env,

@@ -5,12 +5,12 @@
 
 use std::path::{Path, PathBuf};
 
-use term_acp::register::{self, PRESETS, Preset};
-use term_acp::{Effect, Sandbox};
+use ide_acp::register::{self, PRESETS, Preset};
+use ide_acp::{Effect, Sandbox};
 use term_base::LockIgnoringPoison;
 
 /// The id Claude's threads name as their agent.
-pub const CLAUDE: &str = term_claude::AGENT;
+pub const CLAUDE: &str = ide_claude::AGENT;
 
 /// The id the threads of Codex's own app-server name as their agent.
 pub const CODEX: &str = term_codex::AGENT;
@@ -37,7 +37,7 @@ pub enum SandboxEffect {
     ProjectWritesOnly,
 }
 
-/// An agent spoken to over ACP, as `term_acp`'s register describes it.
+/// An agent spoken to over ACP, as `ide_acp`'s register describes it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AcpAgent {
     /// The register's id, which threads name as their agent.
@@ -75,7 +75,7 @@ impl AcpAgent {
     }
 
     /// The agent a registry entry describes, without a sandbox the app knows how to switch on.
-    pub(crate) fn of_entry(entry: &term_acp::Entry) -> AcpAgent {
+    pub(crate) fn of_entry(entry: &ide_acp::Entry) -> AcpAgent {
         AcpAgent {
             id: entry.id.clone(),
             name: entry.name.clone(),
@@ -319,10 +319,10 @@ mod tests {
 
     #[test]
     fn an_agent_of_the_registry_has_no_sandbox_the_app_switches_on() {
-        let entry = AcpAgent::of_entry(&term_acp::Entry {
+        let entry = AcpAgent::of_entry(&ide_acp::Entry {
             id: "someone".into(),
             name: "Someone".into(),
-            ..term_acp::Entry::default()
+            ..ide_acp::Entry::default()
         });
         assert!(!entry.sandbox_available());
         assert_eq!((entry.effect(), entry.colour()), (SandboxEffect::None, None));

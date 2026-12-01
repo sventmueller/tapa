@@ -7,6 +7,7 @@
 
 mod support;
 
+use ide_claude::PermissionAnswer;
 use ide_thread::{EntryKind, Lane, PermissionOption, RuleScope, UserMessage};
 use serde_json::json;
 use support::{Harness, claude, claude_args, claude_read, folder, logged, recorded, stand_in, stand_in_env, waiting};
@@ -14,7 +15,6 @@ use term_agents::{
     AgentPath, AnswerError, Driver, FailureKind, Launch, Outcome, Prompt, Registry, SessionId, Signal, SubscriberId,
     TurnId, UserChoices, UserRule,
 };
-use term_claude::PermissionAnswer;
 
 fn user() -> UserChoices {
     UserChoices::default()
@@ -316,7 +316,7 @@ fn every_path_tells_its_failure_in_words_and_typed() {
         ("PATH".to_string(), "/usr/bin:/bin".to_string()),
         ("SESSION_STAND_IN".to_string(), "acp".to_string()),
     ];
-    let acp = term_acp::Launch::new(
+    let acp = ide_acp::Launch::new(
         "acp-test-agent",
         "Test Agent",
         stand_in(),

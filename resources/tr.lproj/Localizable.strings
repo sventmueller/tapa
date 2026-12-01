@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Uygulama kayıt defterini yalnızca sen istediğinde yükler; yalnızca onayından sonra, sürümün sağlama toplamına göre denetleyerek kurar.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Kayıt defteri bir sağlama toplamı belirtmiyor; indirilen dosya doğrulanmıyor.";
 "Das Register wurde nicht geladen" = "Kayıt defteri yüklenmedi";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Sürüm, indirilen dosyanın doğrulanabileceği bir sağlama toplamı yayımlamıyor.";
 "Das Repository hat keine Arbeitskopie." = "Deponun çalışma kopyası yok.";
 "Das Repository wird gelesen …" = "Depo okunuyor…";
 "Das Schreiben der Datei ist abgebrochen." = "Dosyanın yazılması yarıda kesildi.";
 "Das Terminal konnte nicht starten: {}" = "Terminal başlatılamadı: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} sertifikası geçersiz veya güvenilir değil, bu yüzden sayfa yüklenmiyor.";
+"Das installierte Programm startet nicht: {}" = "Yüklenen program başlamıyor: {}";
 "Das ist ein Ordner, keine Datei." = "Bu bir dosya değil, klasör.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Bu bir OpenAI (sk-…) veya Groq (gsk_…) anahtarı değil.";
 "Das kann der Vim-Modus nicht" = "Vim Modu bunu yapamaz";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Bu Mac internete bağlı değil.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Kenar çubuğu, sekmeler, paneller, pencere başlığı ve düzenleyicinin çubukları arayüz boyutunu izler.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Çalışma alanının klasörü; sekmeleri burada başlar.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Araçlar klasörüne yazılamadı: {}";
 "Der Ordner ist kein Git-Repository." = "Klasör bir Git deposu değil.";
 "Der Ordner ist nicht leer." = "Klasör boş değil.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Klasör izlenmiyor; Git ne klasörü ne de içindekileri geri yükleyebilir.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Ayarlar dosyası yazılamıyor: {}";
 "Die Frage wurde abgebrochen." = "Soru iptal edildi.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Karşı taraf bağlantıyı reddetti.";
+"Die Installation wurde abgebrochen." = "Yükleme iptal edildi.";
 "Die Installation wurde nicht bestätigt." = "Yükleme onaylanmadı.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Dosyanın kodlaması bilinmiyor; asla kaydedilmez.";
 "Die Regel ist leer." = "Kural boş.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} sa";
 "{} h {} min" = "{} sa {} dk";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} mikrofona erişemiyor. Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon bölümünden izin verin.";
+"{} hat zu lange gebraucht und wurde beendet." = "Çok uzun sürdüğü için durduruldu: {}.";
 "{} installieren?" = "{} yüklensin mi?";
+"{} ist fehlgeschlagen: {}" = "{} başarısız oldu: {}";
 "{} ist fertig." = "{} bitirdi.";
 "{} ist mehrfach belegt: {}" = "{} birden çok kez atanmış: {}";
 "{} ist nicht gestartet" = "{} başlatılmadı";
 "{} ist nicht installiert" = "{} yüklü değil";
+"{} ist nicht installiert." = "Kurulu değil: {}.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} okunamıyor ve yüklü hiçbir sürüm kaybolmasın diye olduğu gibi bırakılıyor.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} önceki sürüme döndürülemedi";

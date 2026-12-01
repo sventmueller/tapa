@@ -15,11 +15,11 @@ pub fn set_test_program(program: PathBuf) {
 }
 
 /// The launch every ACP tab gets in the self-test.
-pub(crate) static TEST_LAUNCH: Mutex<Option<Option<term_acp::Launch>>> = Mutex::new(None);
+pub(crate) static TEST_LAUNCH: Mutex<Option<Option<ide_acp::Launch>>> = Mutex::new(None);
 
 /// Starts every ACP tab with `launch`, as the self-test runs its test agent; with `None` no agent is found at all,
 /// so the self-test never starts an agent installed on the Mac.
-pub fn set_test_launch(launch: Option<term_acp::Launch>) {
+pub fn set_test_launch(launch: Option<ide_acp::Launch>) {
     *TEST_LAUNCH.lock_ignoring_poison() = Some(launch);
 }
 
@@ -56,14 +56,14 @@ pub(crate) fn test_opencode(cwd: &Path) -> Option<term_opencode::Launch> {
 }
 
 /// The registry the self-test stands in for the one fetched from the network.
-static TEST_REGISTER: Mutex<Option<term_acp::Register>> = Mutex::new(None);
+static TEST_REGISTER: Mutex<Option<ide_acp::Register>> = Mutex::new(None);
 /// The folder of the agents the self-test installs, never the app's own.
 static TEST_INSTALLS: Mutex<Option<PathBuf>> = Mutex::new(None);
 /// The files the self-test's stand-in network serves, by address; any other address fails.
 static TEST_FILES: Mutex<Vec<(String, Vec<u8>)>> = Mutex::new(Vec::new());
 
 /// Has the registry read as `register`, as if the user had fetched it.
-pub fn set_test_register(register: term_acp::Register) {
+pub fn set_test_register(register: ide_acp::Register) {
     *TEST_REGISTER.lock_ignoring_poison() = Some(register);
 }
 
@@ -73,7 +73,7 @@ pub fn set_test_installs(root: PathBuf, files: Vec<(String, Vec<u8>)>) {
     *TEST_FILES.lock_ignoring_poison() = files;
 }
 
-pub(crate) fn test_register() -> Option<term_acp::Register> {
+pub(crate) fn test_register() -> Option<ide_acp::Register> {
     TEST_REGISTER.lock_ignoring_poison().clone()
 }
 
@@ -84,27 +84,27 @@ pub(crate) fn test_installs() -> Option<PathBuf> {
 /// The stand-in network: the files `set_test_installs` gave, nothing else.
 struct TestNet;
 
-impl term_net::Net for TestNet {
-    fn get(&self, url: &str, accept: &str) -> std::io::Result<term_net::Download> {
+impl ide_net::Net for TestNet {
+    fn get(&self, url: &str, accept: &str) -> std::io::Result<ide_net::Download> {
         let files = TEST_FILES.lock_ignoring_poison();
         match files.iter().find(|(own, _)| own == url) {
-            Some((_, bytes)) => Ok(term_net::Download {
+            Some((_, bytes)) => Ok(ide_net::Download {
                 length: Some(bytes.len() as u64),
                 body: Box::new(std::io::Cursor::new(bytes.clone())),
             }),
-            None => term_net::Offline.get(url, accept),
+            None => ide_net::Offline.get(url, accept),
         }
     }
 }
 
-pub(crate) fn test_net() -> std::sync::Arc<dyn term_net::Net> {
+pub(crate) fn test_net() -> std::sync::Arc<dyn ide_net::Net> {
     std::sync::Arc::new(TestNet)
 }
 
 /// A played recording of Claude in `thread`, as the self-test plays one into an AI tab, its lines spaced 40 ms
 /// apart.
 pub fn replay_path(thread: ide_thread::Thread) -> crate::AgentPath {
-    let replay = term_claude::replay::Replay::new(
+    let replay = ide_claude::replay::Replay::new(
         thread,
         std::time::SystemTime::now(),
         std::time::Duration::from_millis(40),

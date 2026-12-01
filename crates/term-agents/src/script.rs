@@ -13,7 +13,7 @@ use ide_thread::{
 };
 use serde_json::{Value, json};
 
-use term_agent_core::{AgentSession, PermissionAnswer, PlanAnswer, SendFailure};
+use ide_agent_core::{AgentSession, PermissionAnswer, PlanAnswer, SendFailure};
 use term_base::{IgnoringPoison, LockIgnoringPoison};
 
 /// What a scripted session plays, turn by turn; a prompt past the last turn gets one that just succeeds.
@@ -117,14 +117,14 @@ impl term_base::explain::Explain for Never {
     }
 }
 
-impl term_agent_core::Failure for Never {
-    fn kind(&self) -> term_agent_core::FailureKind {
+impl ide_agent_core::Failure for Never {
+    fn kind(&self) -> ide_agent_core::FailureKind {
         match *self {}
     }
 }
 
 /// What the session reports: only `Changed` and `Ended`.
-pub(crate) type Event = term_agent_core::Event<Never>;
+pub(crate) type Event = ide_agent_core::Event<Never>;
 
 #[derive(Debug)]
 enum Reply {

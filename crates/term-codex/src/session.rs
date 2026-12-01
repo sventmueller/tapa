@@ -21,9 +21,9 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use ide_agent_core::{AgentSession, Core, SendFailure, SessionState, Writer};
 use ide_thread::{ErrorKind, RequestState, Status, Thread, Update, UserMessage};
 use serde_json::{Value, json};
-use term_agent_core::{AgentSession, Core, SendFailure, SessionState, Writer};
 use term_base::LockIgnoringPoison;
 use term_process::{ProcessId, Supervisor};
 
@@ -37,16 +37,16 @@ use crate::version::Version;
 use crate::wire::{Id, Message, RpcError};
 use transport::{After, Pending, WRITE_QUEUE};
 
+pub use ide_agent_core::Choice;
 pub(crate) use open::initialize_params;
 pub use reply::Reply;
 pub(crate) use reply::typed;
-pub use term_agent_core::Choice;
 
 /// The longest message read from the server.
 const MAX_MESSAGE: usize = 256 * 1024 * 1024;
 
 /// What a session tells the UI, on one of the session's threads: never `StreamGap`, `StreamResumed` or `McpChanged`.
-pub type Event = term_agent_core::Event<SessionError>;
+pub type Event = ide_agent_core::Event<SessionError>;
 
 /// Why a session cannot do what was asked.
 #[derive(Debug, Clone, PartialEq)]
@@ -125,9 +125,9 @@ impl term_base::explain::Explain for SessionError {
     }
 }
 
-impl term_agent_core::Failure for SessionError {
-    fn kind(&self) -> term_agent_core::FailureKind {
-        use term_agent_core::FailureKind;
+impl ide_agent_core::Failure for SessionError {
+    fn kind(&self) -> ide_agent_core::FailureKind {
+        use ide_agent_core::FailureKind;
         match self {
             SessionError::NotFound(_) => FailureKind::NotFound,
             SessionError::Start(why) => FailureKind::Start(why.clone()),
@@ -138,11 +138,11 @@ impl term_agent_core::Failure for SessionError {
     }
 }
 
-impl From<term_agent_core::StartError> for SessionError {
-    fn from(error: term_agent_core::StartError) -> SessionError {
+impl From<ide_agent_core::StartError> for SessionError {
+    fn from(error: ide_agent_core::StartError) -> SessionError {
         match error {
-            term_agent_core::StartError::NotFound(path) => SessionError::NotFound(path),
-            term_agent_core::StartError::Start(why) => SessionError::Start(why),
+            ide_agent_core::StartError::NotFound(path) => SessionError::NotFound(path),
+            ide_agent_core::StartError::Start(why) => SessionError::Start(why),
         }
     }
 }
@@ -242,7 +242,7 @@ impl Shared {
             self.finish();
             return;
         }
-        term_agent_core::lines::read_lines(&mut reader, MAX_MESSAGE, "codex", |text| {
+        ide_agent_core::lines::read_lines(&mut reader, MAX_MESSAGE, "codex", |text| {
             if let Some(message) = Message::parse(text) {
                 self.dispatch(message);
             }
@@ -454,7 +454,7 @@ fn write_lines(mut stdin: ChildStdin, queue: &Receiver<Vec<u8>>, upgrade: Option
             return;
         }
     }
-    term_agent_core::writer::write_all(stdin, queue, "codex");
+    ide_agent_core::writer::write_all(stdin, queue, "codex");
 }
 
 impl Session {
@@ -487,7 +487,7 @@ impl Session {
         sink: impl Fn(Event) + Send + Sync + 'static,
     ) -> Result<Session, SessionError> {
         launch.shared = launch.joins_shared();
-        let started = term_agent_core::spawn(supervisor, &launch.program, launch.command(), launch.name.clone())?;
+        let started = ide_agent_core::spawn(supervisor, &launch.program, launch.command(), launch.name.clone())?;
         let now = SystemTime::now();
         let origin = u64::try_from(now.duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos()).unwrap_or_default();
         let (writer, queue) = Writer::new(WRITE_QUEUE);
@@ -540,7 +540,7 @@ impl Session {
                     .spawn(move || open::open(&opener))
             });
         if let Err(e) = spawned {
-            supervisor.stop(started.id, term_agent_core::END_GRACE);
+            supervisor.stop(started.id, ide_agent_core::END_GRACE);
             return Err(SessionError::Start(e.to_string()));
         }
         Ok(Session { shared })

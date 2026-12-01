@@ -1374,6 +1374,51 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "913a7d294ad056474749152107309fdee3ec17d2482d1ab70fdc61a81c64b9a3"
 
 [[package]]
+name = "ide-acp"
+version = "1.0.7"
+dependencies = [
+ "agent-client-protocol",
+ "blocking",
+ "futures",
+ "ide-agent-core",
+ "ide-core",
+ "ide-net",
+ "ide-process",
+ "ide-thread",
+ "ide-workspace-hack",
+ "serde",
+ "serde_json",
+ "splat-i18n",
+]
+
+[[package]]
+name = "ide-agent-core"
+version = "1.0.7"
+dependencies = [
+ "base64 0.23.1",
+ "ide-core",
+ "ide-process",
+ "ide-thread",
+ "ide-workspace-hack",
+ "serde_json",
+]
+
+[[package]]
+name = "ide-claude"
+version = "1.0.7"
+dependencies = [
+ "base64 0.23.1",
+ "ide-agent-core",
+ "ide-core",
+ "ide-process",
+ "ide-thread",
+ "ide-workspace-hack",
+ "serde",
+ "serde_json",
+ "splat-i18n",
+]
+
+[[package]]
 name = "ide-core"
 version = "1.0.7"
 dependencies = [
@@ -1388,6 +1433,20 @@ dependencies = [
  "serde",
  "serde_json",
  "splat-i18n",
+]
+
+[[package]]
+name = "ide-net"
+version = "1.0.7"
+dependencies = [
+ "ide-core",
+ "ide-process",
+ "ide-workspace-hack",
+ "serde",
+ "serde_json",
+ "sha2",
+ "splat-i18n",
+ "ureq",
 ]
 
 [[package]]
@@ -3903,6 +3962,8 @@ name = "tapa"
 version = "1.0.16"
 dependencies = [
  "block2",
+ "ide-acp",
+ "ide-claude",
  "ide-core",
  "ide-thread",
  "ide-ui-common",
@@ -3918,10 +3979,8 @@ dependencies = [
  "serde_json",
  "splat-decoder",
  "splat-i18n",
- "term-acp",
  "term-agents",
  "term-base",
- "term-claude",
  "term-codex",
  "term-config",
  "term-opencode",
@@ -3964,51 +4023,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "term-acp"
-version = "1.0.16"
-dependencies = [
- "agent-client-protocol",
- "blocking",
- "futures",
- "ide-thread",
- "serde",
- "serde_json",
- "sha2",
- "splat-i18n",
- "term-acp",
- "term-agent-core",
- "term-base",
- "term-net",
- "term-process",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-agent-core"
-version = "1.0.16"
-dependencies = [
- "base64 0.23.1",
- "ide-thread",
- "serde_json",
- "term-base",
- "term-process",
- "term-workspace-hack",
-]
-
-[[package]]
 name = "term-agents"
 version = "1.0.16"
 dependencies = [
+ "ide-acp",
+ "ide-agent-core",
+ "ide-claude",
+ "ide-net",
  "ide-thread",
  "serde_json",
  "splat-i18n",
- "term-acp",
- "term-agent-core",
  "term-agents",
  "term-base",
- "term-claude",
  "term-codex",
- "term-net",
  "term-opencode",
  "term-process",
  "term-remote",
@@ -4024,30 +4051,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "term-claude"
-version = "1.0.16"
-dependencies = [
- "base64 0.23.1",
- "ide-thread",
- "serde",
- "serde_json",
- "splat-i18n",
- "term-agent-core",
- "term-base",
- "term-process",
- "term-workspace-hack",
-]
-
-[[package]]
 name = "term-codex"
 version = "1.0.16"
 dependencies = [
+ "ide-agent-core",
  "ide-thread",
  "rusqlite",
  "serde",
  "serde_json",
  "splat-i18n",
- "term-agent-core",
  "term-base",
  "term-codex",
  "term-process",
@@ -4097,24 +4109,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "term-net"
-version = "1.0.16"
-dependencies = [
- "sha2",
- "term-base",
- "term-workspace-hack",
- "ureq",
-]
-
-[[package]]
 name = "term-opencode"
 version = "1.0.16"
 dependencies = [
  "base64 0.23.1",
+ "ide-agent-core",
  "ide-thread",
  "serde_json",
  "splat-i18n",
- "term-agent-core",
  "term-base",
  "term-opencode",
  "term-process",

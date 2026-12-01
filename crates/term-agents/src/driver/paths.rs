@@ -1,13 +1,13 @@
 //! What only one path offers to the user's session: its session by type and its handle, for its overlays, models,
 //! modes and management, and permission answers with any option a request offers.
 
+use ide_agent_core::{AgentSession, Choice};
 use ide_thread::EntryKind;
-use term_agent_core::{AgentSession, Choice};
 
 use super::{AnswerError, Driver};
 
 impl Driver {
-    /// The session as its path's own type `S`, such as `term_claude::Session`, for what only that path offers;
+    /// The session as its path's own type `S`, such as `ide_claude::Session`, for what only that path offers;
     /// `None` on the other paths.
     pub fn session<S: AgentSession>(&self) -> Option<&S> {
         self.backend.get()

@@ -39,7 +39,7 @@ fn random() -> [u8; 4] {
 /// The request that turns the connection into a WebSocket.
 pub(crate) fn upgrade_request() -> Vec<u8> {
     let key: Vec<u8> = (0..4).flat_map(|_| random()).collect();
-    let key = term_agent_core::attach::base64(&key);
+    let key = ide_agent_core::attach::base64(&key);
     format!(
         "GET / HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\
          Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n"

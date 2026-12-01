@@ -162,7 +162,7 @@ fn opencode_reports_a_lost_completion_event_ends_the_users_turn_and_reads_the_se
         driver.session::<term_opencode::Session>().is_some(),
         "an OpenCode session offers what only OpenCode has"
     );
-    assert!(driver.session::<term_codex::Session>().is_none() && driver.session::<term_acp::Session>().is_none());
+    assert!(driver.session::<term_codex::Session>().is_none() && driver.session::<ide_acp::Session>().is_none());
     let answered =
         driver.thread().entries(&Lane::Main).iter().any(
             |e| matches!(&e.kind, EntryKind::AgentMessage(m) if m.markdown == term_opencode::test_server::GAP_ANSWER),
@@ -187,7 +187,7 @@ fn an_acp_agent_that_cannot_skip_the_projects_configuration_starts_nothing_untru
         ("PATH".to_string(), "/usr/bin:/bin".to_string()),
         ("SESSION_STAND_IN".to_string(), "acp".to_string()),
     ];
-    let acp = term_acp::Launch::new("gemini", "Gemini CLI", stand_in(), Vec::new(), env, &*scratch);
+    let acp = ide_acp::Launch::new("gemini", "Gemini CLI", stand_in(), Vec::new(), env, &*scratch);
     let launch = Launch::new(AgentPath::Acp(Box::new(acp)), &*scratch, Vec::new(), user());
     let refused = registry.start(launch, Box::new(UserRule)).err();
     assert!(

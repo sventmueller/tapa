@@ -4,10 +4,10 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
+use ide_claude::Session;
+use ide_claude::cli::{Cli, CliError, HookAt, HookEdit, PermissionEdit};
 use serde_json::{Map, Value, json};
 use term_base::explain::Explained;
-use term_claude::Session;
-use term_claude::cli::{Cli, CliError, HookAt, HookEdit, PermissionEdit};
 
 use super::model::{
     Account, Aside, Behavior, Blocked, Exported, FeedbackKind, Hook, HookDraft, Hooks, MarketChange, McpCaps, McpDraft,
@@ -80,8 +80,8 @@ pub fn remove_allow_rule(
 ) {
     let source = claude_map::settings_source(scope);
     let file = match scope {
-        Scope::Local => Some(term_claude::rules::Scope::Local),
-        Scope::Project => Some(term_claude::rules::Scope::Project),
+        Scope::Local => Some(ide_claude::rules::Scope::Local),
+        Scope::Project => Some(ide_claude::rules::Scope::Project),
         Scope::User => None,
     };
     super::on_work(
@@ -97,7 +97,7 @@ pub fn remove_allow_rule(
             match (written, file) {
                 (Some(Ok(_)), _) => Ok(()),
                 (None | Some(Err(CliError::Unknown)), Some(file)) => {
-                    term_claude::rules::remove_allow_rule(&project, file, &rule)
+                    ide_claude::rules::remove_allow_rule(&project, file, &rule)
                         .map(|_| ())
                         .map_err(|e| Explained::of(&e))
                 }
@@ -110,7 +110,7 @@ pub fn remove_allow_rule(
 }
 
 /// `answer` of a control request in the user's words.
-fn explained<T>(answer: Result<T, term_claude::ControlError>) -> Result<T, Explained> {
+fn explained<T>(answer: Result<T, ide_claude::ControlError>) -> Result<T, Explained> {
     answer.map_err(|e| Explained::of(&e))
 }
 
@@ -118,7 +118,7 @@ fn explained<T>(answer: Result<T, term_claude::ControlError>) -> Result<T, Expla
 /// login shell's environment, which may take seconds to be known, and the report arrives on the session's reader,
 /// which must go on reading the CLI's frames meanwhile.
 fn answer_settings(
-    report: Result<term_claude::control::SettingsReport, Explained>,
+    report: Result<ide_claude::control::SettingsReport, Explained>,
     environment: impl FnOnce() -> Vec<(String, String)> + Send + 'static,
     styles: Option<(String, Vec<String>)>,
     project: PathBuf,
@@ -127,7 +127,7 @@ fn answer_settings(
     super::on_work(
         move || {
             let report = report?;
-            let config = term_claude::history::config_dir(&environment());
+            let config = ide_claude::history::config_dir(&environment());
             Ok(claude_map::settings(&report, styles, &config, &project))
         },
         done,
@@ -172,7 +172,7 @@ impl Manage for Claude {
     fn aside(&self, question: &str, before: &[Aside], done: Done<Aside>) {
         let history = before
             .iter()
-            .map(|aside| term_claude::control::SideExchange {
+            .map(|aside| ide_claude::control::SideExchange {
                 question: aside.question.clone(),
                 answer: aside.answer.clone(),
             })
@@ -467,7 +467,7 @@ fn target(hook: &Hook) -> HookAt {
 }
 
 /// A server as `mcp_status` reports it, in the neutral model.
-fn server(state: term_claude::control::McpServerState) -> McpServer {
+fn server(state: ide_claude::control::McpServerState) -> McpServer {
     let status = match state.status.as_str() {
         "connected" => McpState::Connected,
         "pending" => McpState::Pending,
@@ -581,7 +581,7 @@ mod tests {
 
     #[test]
     fn the_states_map_onto_the_neutral_model() {
-        let failed = server(term_claude::control::McpServerState {
+        let failed = server(ide_claude::control::McpServerState {
             name: "broken".into(),
             status: "failed".into(),
             error: Some("ENOENT".into()),

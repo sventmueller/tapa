@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "لا يحمّل التطبيق الفهرس إلا عندما تطلب ذلك؛ ولا يثبّت إلا بعد تأكيدك، مع التحقق من المجموع الاختباري للإصدار.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "لا يذكر الفهرس مجموعًا اختباريًا؛ لن يتم التحقق من التنزيل.";
 "Das Register wurde nicht geladen" = "لم يتم تحميل الفهرس";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "لا ينشر الإصدار مجموعًا اختباريًا يمكن التحقق من التنزيل بمقارنته به.";
 "Das Repository hat keine Arbeitskopie." = "ليس للمستودع نسخة عمل.";
 "Das Repository wird gelesen …" = "جارٍ قراءة المستودع…";
 "Das Schreiben der Datei ist abgebrochen." = "توقفت كتابة الملف.";
 "Das Terminal konnte nicht starten: {}" = "تعذر تشغيل الطرفية: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "شهادة {} غير صالحة أو غير موثوقة، لذا لا يتم تحميل الصفحة.";
+"Das installierte Programm startet nicht: {}" = "لا يبدأ البرنامج المثبّت: {}";
 "Das ist ein Ordner, keine Datei." = "هذا مجلد وليس ملفًا.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "هذا ليس مفتاحًا من OpenAI (sk-…) أو Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "لا يستطيع وضع Vim فعل ذلك";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "جهاز Mac هذا غير متصل بالإنترنت.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "يتبع الشريط الجانبي وعلامات التبويب واللوحات وعنوان النافذة وأشرطة المحرر حجم الواجهة.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "مجلد مساحة العمل، الذي تبدأ فيه علامات تبويبها.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "تعذّرت الكتابة في مجلد الأدوات: {}";
 "Der Ordner ist kein Git-Repository." = "المجلد ليس مستودع Git.";
 "Der Ordner ist nicht leer." = "المجلد ليس فارغًا.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "المجلد غير متتبَّع؛ لا يمكن لـ Git استعادته ولا ما فيه.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "تعذرت كتابة ملف الإعدادات: {}";
 "Die Frage wurde abgebrochen." = "أُلغي السؤال.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "رفض الطرف الآخر الاتصال.";
+"Die Installation wurde abgebrochen." = "تم إلغاء التثبيت.";
 "Die Installation wurde nicht bestätigt." = "لم يتم تأكيد التثبيت.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "ترميز الملف غير معروف؛ لن يتم حفظه أبدًا.";
 "Die Regel ist leer." = "القاعدة فارغة.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} س";
 "{} h {} min" = "{} س {} د";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "لا يملك {} حق الوصول إلى الميكروفون. اسمح به في إعدادات النظام ضمن الخصوصية والأمن > الميكروفون.";
+"{} hat zu lange gebraucht und wurde beendet." = "استغرق {} وقتًا طويلًا وتم إيقافه.";
 "{} installieren?" = "هل تريد تثبيت {}؟";
+"{} ist fehlgeschlagen: {}" = "فشل {}: {}";
 "{} ist fertig." = "انتهى {}.";
 "{} ist mehrfach belegt: {}" = "{} مُعيَّن أكثر من مرة: {}";
 "{} ist nicht gestartet" = "لم يبدأ {}";
 "{} ist nicht installiert" = "‏{} غير مثبّت";
+"{} ist nicht installiert." = "{} غير مثبّت.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "لا يمكن قراءة {} ويبقى كما هو حتى لا تضيع أي نسخة مثبتة.";
 "{} k" = "{} ألف";
 "{} konnte nicht zurückgesetzt werden" = "تعذّرت إعادة {} إلى الإصدار السابق";

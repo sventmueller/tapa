@@ -21,15 +21,15 @@ required-features = ["selftest"]
 [features]
 # The scripted session, for the self-test and the tests, and the stand-ins of the servers and the ACP agent; not in
 # the shipped app.
-selftest = ["term-acp/testing", "term-codex/testing", "term-opencode/testing"]
+selftest = ["ide-acp/testing", "term-codex/testing", "term-opencode/testing"]
 
 [dependencies]
-term-acp.workspace = true
-term-agent-core.workspace = true
+ide-acp.workspace = true
+ide-agent-core.workspace = true
 term-base.workspace = true
-term-claude.workspace = true
+ide-claude.workspace = true
 term-codex.workspace = true
-term-net.workspace = true
+ide-net.workspace = true
 term-remote.workspace = true
 term-opencode.workspace = true
 term-process.workspace = true

@@ -1,8 +1,8 @@
 //! The user's answers to the server's requests, and the settings the next turn carries.
 
+use ide_agent_core::AgentSession;
 use ide_thread::{Answer, Decision, Status, Update};
 use serde_json::{Value, json};
-use term_agent_core::AgentSession;
 
 use super::{Ask, Choice, Event, Session, SessionError};
 use crate::capabilities::MODES;

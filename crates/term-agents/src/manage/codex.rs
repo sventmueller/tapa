@@ -5,10 +5,10 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use ide_agent_core::AgentSession;
 use ide_thread::Thread;
 use serde_json::{Map, Value, json};
 use splat_i18n::{t, tf};
-use term_agent_core::AgentSession;
 use term_base::explain::Explained;
 use term_codex::{Account as CodexAccount, Feedback, MergeStrategy};
 

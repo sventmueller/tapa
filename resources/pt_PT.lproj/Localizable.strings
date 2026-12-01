@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "A app só carrega o registo quando o pedes; só instala após a tua confirmação, verificando a soma de verificação da versão.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "O registo não indica um checksum; a descarga não é verificada.";
 "Das Register wurde nicht geladen" = "O registo não foi carregado";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "A versão publicada não indica um checksum com o qual verificar a descarga.";
 "Das Repository hat keine Arbeitskopie." = "O repositório não tem uma cópia de trabalho.";
 "Das Repository wird gelesen …" = "A ler o repositório…";
 "Das Schreiben der Datei ist abgebrochen." = "A gravação do ficheiro foi interrompida.";
 "Das Terminal konnte nicht starten: {}" = "Não foi possível iniciar o terminal: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "O certificado de {} é inválido ou não é de confiança, por isso a página não é carregada.";
+"Das installierte Programm startet nicht: {}" = "O programa instalado não arranca: {}";
 "Das ist ein Ordner, keine Datei." = "Isto é uma pasta, não um ficheiro.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Esta não é uma chave da OpenAI (sk-…) nem do Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "O modo Vim não consegue fazer isso";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Este Mac não está ligado à internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "A barra lateral, os separadores, os painéis, o título da janela e as barras do editor seguem o tamanho da interface.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "A pasta do espaço de trabalho, onde começam os seus separadores.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Não foi possível escrever na pasta de ferramentas: {}";
 "Der Ordner ist kein Git-Repository." = "A pasta não é um repositório Git.";
 "Der Ordner ist nicht leer." = "A pasta não está vazia.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "A pasta não é seguida; o Git não a consegue restaurar, nem o que contém.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Não é possível escrever o ficheiro de definições: {}";
 "Die Frage wurde abgebrochen." = "A pergunta foi cancelada.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "O outro lado recusou a ligação.";
+"Die Installation wurde abgebrochen." = "A instalação foi cancelada.";
 "Die Installation wurde nicht bestätigt." = "A instalação não foi confirmada.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "A codificação do ficheiro é desconhecida; nunca é guardado.";
 "Die Regel ist leer." = "A regra está vazia.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} não tem acesso ao microfone. Permita-o em Definições do Sistema > Privacidade e segurança > Microfone.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} demorou demasiado e foi parado.";
 "{} installieren?" = "Instalar {}?";
+"{} ist fehlgeschlagen: {}" = "{} falhou: {}";
 "{} ist fertig." = "{} terminou.";
 "{} ist mehrfach belegt: {}" = "{} está atribuído mais de uma vez: {}";
 "{} ist nicht gestartet" = "{} não foi iniciado";
 "{} ist nicht installiert" = "{} não está instalado";
+"{} ist nicht installiert." = "{} não está instalado.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Não é possível ler {}; fica como está para que nenhuma versão instalada se perca.";
 "{} k" = "{} mil";
 "{} konnte nicht zurückgesetzt werden" = "Não foi possível reverter {}";

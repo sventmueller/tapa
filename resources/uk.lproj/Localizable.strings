@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Застосунок завантажує реєстр лише на твоє прохання; установлює лише після твого підтвердження, перевіряючи контрольну суму версії.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Реєстр не вказує контрольної суми; завантаження не буде перевірено.";
 "Das Register wurde nicht geladen" = "Реєстр не завантажено";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Випуск не публікує контрольної суми, за якою можна було б перевірити завантаження.";
 "Das Repository hat keine Arbeitskopie." = "Репозиторій не має робочої копії.";
 "Das Repository wird gelesen …" = "Читання репозиторію…";
 "Das Schreiben der Datei ist abgebrochen." = "Запис файлу перервано.";
 "Das Terminal konnte nicht starten: {}" = "Не вдалося запустити термінал: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Сертифікат {} недійсний або ненадійний, тому сторінка не завантажується.";
+"Das installierte Programm startet nicht: {}" = "Інстальована програма не запускається: {}";
 "Das ist ein Ordner, keine Datei." = "Це папка, а не файл.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Це не ключ OpenAI (sk-…) і не ключ Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Режим Vim цього не вміє";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Цей Mac не підключено до інтернету.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Бічна панель, вкладки, панелі, заголовок вікна й панелі редактора відповідають розміру інтерфейсу.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Папка робочого простору, в якій відкриваються його вкладки.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Не вдалося записати в папку інструментів: {}";
 "Der Ordner ist kein Git-Repository." = "Папка не є репозиторієм Git.";
 "Der Ordner ist nicht leer." = "Папка не порожня.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Папка не відстежується; Git не може відновити ні її, ні її вміст.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Не вдається записати файл параметрів: {}";
 "Die Frage wurde abgebrochen." = "Запитання скасовано.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Віддалена сторона відхилила з’єднання.";
+"Die Installation wurde abgebrochen." = "Інсталяцію скасовано.";
 "Die Installation wurde nicht bestätigt." = "Інсталяцію не підтверджено.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Кодування файлу невідоме; він ніколи не зберігається.";
 "Die Regel ist leer." = "Правило порожнє.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} год";
 "{} h {} min" = "{} год {} хв";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} не має доступу до мікрофона. Надайте його в Системних параметрах: Приватність і безпека > Мікрофон.";
+"{} hat zu lange gebraucht und wurde beendet." = "{}: перевищено час виконання, процес зупинено.";
 "{} installieren?" = "Інсталювати {}?";
+"{} ist fehlgeschlagen: {}" = "{} — помилка: {}";
 "{} ist fertig." = "{}: роботу завершено.";
 "{} ist mehrfach belegt: {}" = "{} призначено кілька разів: {}";
 "{} ist nicht gestartet" = "{} не запущено";
 "{} ist nicht installiert" = "{} не інстальовано";
+"{} ist nicht installiert." = "{} не інстальовано.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Не вдається прочитати {}; файл лишається без змін, щоб не втратити жодної встановленої версії.";
 "{} k" = "{} тис.";
 "{} konnte nicht zurückgesetzt werden" = "Не вдалося відкотити {}";

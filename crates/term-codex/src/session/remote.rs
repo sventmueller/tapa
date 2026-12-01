@@ -1,9 +1,9 @@
 //! Transport and event routing for sessions attached to the shared Codex daemon.
 
+use ide_agent_core::AgentSession;
 use std::io::BufRead;
 use std::sync::Arc;
 use std::time::Duration;
-use term_agent_core::AgentSession;
 
 use serde_json::{Value, json};
 

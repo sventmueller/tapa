@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "L’app ne charge le registre que lorsque tu le demandes ; elle n’installe qu’après ta confirmation, en vérifiant la somme de contrôle de la version.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Le registre n’indique aucune somme de contrôle ; le téléchargement ne sera pas vérifié.";
 "Das Register wurde nicht geladen" = "Le registre n’a pas été chargé";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "La version publiée n’indique aucune somme de contrôle permettant de vérifier le téléchargement.";
 "Das Repository hat keine Arbeitskopie." = "Le dépôt n’a pas de copie de travail.";
 "Das Repository wird gelesen …" = "Lecture du dépôt…";
 "Das Schreiben der Datei ist abgebrochen." = "L’écriture du fichier a été interrompue.";
 "Das Terminal konnte nicht starten: {}" = "Le terminal n’a pas pu démarrer : {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Le certificat de {} n’est pas valide ou n’est pas fiable ; la page ne se charge donc pas.";
+"Das installierte Programm startet nicht: {}" = "Le programme installé ne démarre pas : {}";
 "Das ist ein Ordner, keine Datei." = "C’est un dossier, pas un fichier.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Ce n’est pas une clé d’OpenAI (sk-…) ni de Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Le mode Vim ne peut pas faire cela";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Ce Mac n’est pas connecté à Internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "La barre latérale, les onglets, les panneaux, le titre de la fenêtre et les barres de l’éditeur suivent la taille de l’interface.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Le dossier de l’espace de travail, dans lequel démarrent ses onglets.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Impossible d’écrire dans le dossier des outils : {}";
 "Der Ordner ist kein Git-Repository." = "Le dossier n’est pas un dépôt Git.";
 "Der Ordner ist nicht leer." = "Le dossier n’est pas vide.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Le dossier n’est pas suivi ; Git ne peut restaurer ni le dossier ni son contenu.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Impossible d’écrire le fichier de réglages : {}";
 "Die Frage wurde abgebrochen." = "La question a été annulée.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "L’hôte distant a refusé la connexion.";
+"Die Installation wurde abgebrochen." = "L’installation a été annulée.";
 "Die Installation wurde nicht bestätigt." = "L’installation n’a pas été confirmée.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "L’encodage du fichier est inconnu ; il n’est jamais enregistré.";
 "Die Regel ist leer." = "La règle est vide.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} n’a pas accès au micro. Autorisez-le dans Réglages Système, sous Confidentialité et sécurité > Micro.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} a mis trop de temps et a été arrêté.";
 "{} installieren?" = "Installer {} ?";
+"{} ist fehlgeschlagen: {}" = "Échec de {} : {}";
 "{} ist fertig." = "{} a terminé.";
 "{} ist mehrfach belegt: {}" = "{} est attribué plusieurs fois : {}";
 "{} ist nicht gestartet" = "{} n’a pas démarré";
 "{} ist nicht installiert" = "{} n’est pas installé";
+"{} ist nicht installiert." = "{} n’est pas installé.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} est illisible et reste tel quel afin qu’aucune version installée ne soit perdue.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "Impossible de rétablir la version précédente de {}";

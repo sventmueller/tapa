@@ -60,7 +60,7 @@ pub(crate) fn run() -> Option<i32> {
         }
         other => match other.strip_prefix("acp:") {
             Some(scenario) => {
-                term_acp::test_agent::run(std::io::stdin().lock(), std::io::stdout().lock(), scenario);
+                ide_acp::test_agent::run(std::io::stdin().lock(), std::io::stdout().lock(), scenario);
                 0
             }
             None => 2,

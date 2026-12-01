@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Ứng dụng chỉ tải sổ đăng ký khi bạn yêu cầu; chỉ cài đặt sau khi bạn xác nhận, có kiểm tra theo mã kiểm tra của phiên bản.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Sổ đăng ký không nêu tổng kiểm tra; bản tải về sẽ không được kiểm tra.";
 "Das Register wurde nicht geladen" = "Sổ đăng ký chưa được tải";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Bản phát hành không công bố tổng kiểm tra để kiểm tra bản tải về.";
 "Das Repository hat keine Arbeitskopie." = "Kho lưu trữ không có bản sao làm việc.";
 "Das Repository wird gelesen …" = "Đang đọc kho lưu trữ…";
 "Das Schreiben der Datei ist abgebrochen." = "Việc ghi tệp đã bị gián đoạn.";
 "Das Terminal konnte nicht starten: {}" = "Không thể khởi động terminal: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Chứng chỉ của {} không hợp lệ hoặc không đáng tin cậy, vì vậy trang không tải được.";
+"Das installierte Programm startet nicht: {}" = "Chương trình đã cài đặt không khởi động: {}";
 "Das ist ein Ordner, keine Datei." = "Đây là thư mục, không phải tệp.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Đây không phải là khóa của OpenAI (sk-…) hoặc Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Chế độ Vim không thể làm điều này";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Máy Mac này chưa kết nối Internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Thanh bên, các tab, bảng, tiêu đề cửa sổ và các thanh của trình soạn thảo theo kích thước giao diện.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Thư mục của không gian làm việc, nơi các tab của nó bắt đầu.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Không thể ghi vào thư mục công cụ: {}";
 "Der Ordner ist kein Git-Repository." = "Thư mục không phải là kho lưu trữ Git.";
 "Der Ordner ist nicht leer." = "Thư mục không trống.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Thư mục chưa được theo dõi; Git không thể khôi phục thư mục này cũng như nội dung bên trong.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Không thể ghi tệp cài đặt: {}";
 "Die Frage wurde abgebrochen." = "Câu hỏi đã bị hủy.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Phía bên kia đã từ chối kết nối.";
+"Die Installation wurde abgebrochen." = "Cài đặt đã bị hủy.";
 "Die Installation wurde nicht bestätigt." = "Cài đặt chưa được xác nhận.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Không rõ mã hóa của tệp; tệp không bao giờ được lưu.";
 "Die Regel ist leer." = "Quy tắc đang trống.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} giờ";
 "{} h {} min" = "{} giờ {} phút";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} không có quyền truy cập micrô. Hãy cho phép trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Micrô.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} mất quá nhiều thời gian và đã bị dừng.";
 "{} installieren?" = "Cài đặt {}?";
+"{} ist fehlgeschlagen: {}" = "{} không thành công: {}";
 "{} ist fertig." = "{} đã xong.";
 "{} ist mehrfach belegt: {}" = "{} được gán nhiều lần: {}";
 "{} ist nicht gestartet" = "{} chưa khởi động";
 "{} ist nicht installiert" = "{} chưa được cài đặt";
+"{} ist nicht installiert." = "{} chưa được cài đặt.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Không thể đọc {} nên tệp được giữ nguyên để không phiên bản đã cài nào bị mất.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "Không thể quay lại phiên bản trước của {}";

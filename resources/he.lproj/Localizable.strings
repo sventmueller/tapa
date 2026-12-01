@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "האפליקציה טוענת את המרשם רק כשאתה מבקש; היא מתקינה רק לאחר אישורך, בבדיקה מול סכום הביקורת של הגרסה.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "המרשם אינו מציין סכום ביקורת; ההורדה לא תיבדק.";
 "Das Register wurde nicht geladen" = "המרשם לא נטען";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "הגרסה אינה מפרסמת סכום ביקורת שבעזרתו ניתן לבדוק את ההורדה.";
 "Das Repository hat keine Arbeitskopie." = "למאגר אין עותק עבודה.";
 "Das Repository wird gelesen …" = "קורא את המאגר…";
 "Das Schreiben der Datei ist abgebrochen." = "כתיבת הקובץ הופסקה.";
 "Das Terminal konnte nicht starten: {}" = "לא ניתן היה להפעיל את המסוף: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "האישור של {} אינו תקף או אינו מהימן, ולכן העמוד לא נטען.";
+"Das installierte Programm startet nicht: {}" = "התוכנית המותקנת אינה מופעלת: {}";
 "Das ist ein Ordner, keine Datei." = "זוהי תיקייה, לא קובץ.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "זה אינו מפתח של OpenAI (sk-…)‎ או של Groq (gsk_…)‎.";
 "Das kann der Vim-Modus nicht" = "מצב Vim אינו יכול לבצע זאת";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "ה-Mac אינו מחובר לאינטרנט.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "סרגל הצד, הכרטיסיות, החלוניות, כותרת החלון וסרגלי העורך עוקבים אחר גודל הממשק.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "תיקיית סביבת העבודה, שבה מתחילות הכרטיסיות שלה.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "לא ניתן היה לכתוב לתיקיית הכלים: {}";
 "Der Ordner ist kein Git-Repository." = "התיקיה אינה מאגר Git.";
 "Der Ordner ist nicht leer." = "התיקייה אינה ריקה.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "התיקייה אינה במעקב; Git לא יכול לשחזר אותה או את תוכנה.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "לא ניתן לכתוב את קובץ ההגדרות: {}";
 "Die Frage wurde abgebrochen." = "השאלה בוטלה.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "הצד השני דחה את החיבור.";
+"Die Installation wurde abgebrochen." = "ההתקנה בוטלה.";
 "Die Installation wurde nicht bestätigt." = "ההתקנה לא אושרה.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "קידוד הקובץ אינו ידוע; הוא לעולם לא יישמר.";
 "Die Regel ist leer." = "הכלל ריק.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} שע׳";
 "{} h {} min" = "{} שע׳ {} דק׳";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "ל-{} אין גישה למיקרופון. ניתן לאשר אותה בהגדרות המערכת, תחת ״פרטיות ואבטחה״ > ״מיקרופון״.";
+"{} hat zu lange gebraucht und wurde beendet." = "‏{} נמשך זמן רב מדי והופסק.";
 "{} installieren?" = "להתקין את {}?";
+"{} ist fehlgeschlagen: {}" = "‏{} נכשל: {}";
 "{} ist fertig." = "‏{} סיים.";
 "{} ist mehrfach belegt: {}" = "{} מוקצה יותר מפעם אחת: {}";
 "{} ist nicht gestartet" = "‏{} לא הופעל";
 "{} ist nicht installiert" = "‏{} אינו מותקן";
+"{} ist nicht installiert." = "{} אינו מותקן.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "לא ניתן לקרוא את {} והוא נשאר כפי שהוא, כדי שאף גרסה מותקנת לא תאבד.";
 "{} k" = "{}K";
 "{} konnte nicht zurückgesetzt werden" = "לא ניתן היה להחזיר את {} לגירסה הקודמת";

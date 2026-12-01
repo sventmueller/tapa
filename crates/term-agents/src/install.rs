@@ -6,11 +6,11 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::SystemTime;
 
+use ide_acp::install::{Progress as Step, Refusal, Source};
+use ide_acp::{Installer, Installs, Register};
+use ide_net::Net;
 use splat_i18n::{t, tf};
-use term_acp::install::{Progress as Step, Refusal, Source};
-use term_acp::{Installer, Installs, Register};
 use term_base::explain::Explain;
-use term_net::Net;
 use term_process::Supervisor;
 
 use crate::agents::AcpAgent;
@@ -32,7 +32,7 @@ fn net() -> Arc<dyn Net> {
     }
     #[cfg(not(feature = "selftest"))]
     {
-        Arc::new(term_net::Http::new("agent register"))
+        Arc::new(ide_net::Http::new("agent register"))
     }
 }
 
@@ -55,10 +55,10 @@ pub fn fetch_register() -> Result<usize, String> {
 
 /// What installing an agent would do, shown to the user before it happens.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Plan(Box<term_acp::Plan>);
+pub struct Plan(Box<ide_acp::Plan>);
 
-impl From<term_acp::Plan> for Plan {
-    fn from(plan: term_acp::Plan) -> Plan {
+impl From<ide_acp::Plan> for Plan {
+    fn from(plan: ide_acp::Plan) -> Plan {
         Plan(Box::new(plan))
     }
 }
@@ -173,13 +173,13 @@ pub fn availability(agent: &AcpAgent, env: &[(String, String)], cwd: &Path) -> A
     if crate::prepare::launch_of(agent, env, cwd, true).is_some() {
         return Availability::Ready;
     }
-    if let Some(preset) = term_acp::register::preset(agent.id()) {
-        return Availability::Installable(term_acp::Plan::of_preset(preset).into());
+    if let Some(preset) = ide_acp::register::preset(agent.id()) {
+        return Availability::Installable(ide_acp::Plan::of_preset(preset).into());
     }
     let Some((register, _)) = cached_register() else {
         return Availability::Unavailable(t("Nicht im geladenen Register").to_string());
     };
-    match register.entry(agent.id()).map(term_acp::Plan::of_entry) {
+    match register.entry(agent.id()).map(ide_acp::Plan::of_entry) {
         Some(Ok(plan)) => Availability::Installable(plan.into()),
         Some(Err(refusal)) => Availability::Unavailable(refusal_text(&refusal)),
         None => Availability::Unavailable(t("Nicht im geladenen Register").to_string()),
@@ -203,12 +203,12 @@ pub fn refusal_text(refusal: &Refusal) -> String {
 
 #[cfg(test)]
 mod tests {
-    use term_acp::install::{InstallError, Runtime};
+    use ide_acp::install::{InstallError, Runtime};
 
     use super::*;
 
     fn plan(source: Source, verified: bool, checksum: bool) -> Plan {
-        Plan::from(term_acp::Plan {
+        Plan::from(ide_acp::Plan {
             id: "test-agent".into(),
             name: "Test".into(),
             version: "1.2.3".into(),

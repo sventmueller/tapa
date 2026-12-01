@@ -5,6 +5,7 @@
 use std::cell::{OnceCell, RefCell};
 use std::path::PathBuf;
 
+use ide_claude::rules::{self, Scope};
 use ide_ui_common::{
     style::space,
     util::{ns, set_action},
@@ -19,7 +20,6 @@ use objc2_app_kit::{
 use objc2_foundation::{NSArray, NSNotification, NSObject, NSObjectProtocol};
 use splat_i18n::t;
 use term_base::guarded;
-use term_claude::rules::{self, Scope};
 
 /// The list's height, for about five rules.
 const HEIGHT: f64 = 120.0;

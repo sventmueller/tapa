@@ -4,6 +4,9 @@
 
 use std::cell::RefCell;
 
+use ide_acp::install::Refusal;
+use ide_acp::register::{Distribution, Entry, Register};
+use ide_acp::{Installs, Plan};
 use ide_ui_common::{
     style::space,
     util::{ns, set_action, set_label},
@@ -16,9 +19,6 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSArray, NSPoint, NSRect, NSSize};
 use splat_i18n::{t, tf};
-use term_acp::install::Refusal;
-use term_acp::register::{Distribution, Entry, Register};
-use term_acp::{Installs, Plan};
 
 use super::super::form::secondary;
 use super::install::Target;

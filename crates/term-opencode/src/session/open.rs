@@ -31,7 +31,7 @@ pub(super) fn open(shared: &Arc<Shared>, url: &Receiver<String>) {
             shared.core.fail(error);
             shared.core.set_stopping();
             shared.close();
-            shared.core.stop(term_agent_core::END_GRACE);
+            shared.core.stop(ide_agent_core::END_GRACE);
             // The end of the server's output can come late: a process started meanwhile may hold its pipe open.
             shared.finish();
         }

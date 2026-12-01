@@ -7,7 +7,7 @@ use ide_thread::{ToolCall, ToolKind, ToolOutput, ToolPatch, ToolStatus, ToolView
 use serde_json::{Value, json};
 
 use crate::protocol::{CommandAction, FileChange, Item, text};
-use term_agent_core::diff;
+use ide_agent_core::diff;
 
 /// What a card shows of a tool item at one point of its life.
 #[derive(Debug, Clone, PartialEq)]

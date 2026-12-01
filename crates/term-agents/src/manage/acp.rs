@@ -5,10 +5,10 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use ide_acp::mcp::{McpServerSpec, McpTransport};
+use ide_agent_core::AgentSession;
 use ide_thread::{Capabilities, Category, EntryKind, Lane, OptionValue, Thread};
 use splat_i18n::{t, tf};
-use term_acp::mcp::{McpServerSpec, McpTransport};
-use term_agent_core::AgentSession;
 use term_base::explain::Explained;
 
 use super::model::{
@@ -21,7 +21,7 @@ use super::{Done, Manage, Place, acp_mcp};
 const INSTRUCTIONS: &str = "AGENTS.md";
 
 pub(super) struct Acp {
-    session: Option<term_acp::Session>,
+    session: Option<ide_acp::Session>,
     caps: Capabilities,
     thread: Arc<Thread>,
     cwd: PathBuf,
@@ -32,7 +32,7 @@ pub(super) struct Acp {
 }
 
 impl Acp {
-    pub(super) fn new(session: Option<term_acp::Session>, place: Place) -> Acp {
+    pub(super) fn new(session: Option<ide_acp::Session>, place: Place) -> Acp {
         Acp {
             session,
             caps: place.caps.unwrap_or_default(),
@@ -44,20 +44,20 @@ impl Acp {
         }
     }
 
-    fn session(&self) -> Result<&term_acp::Session, Explained> {
+    fn session(&self) -> Result<&ide_acp::Session, Explained> {
         self.session
             .as_ref()
             .ok_or_else(|| Explained(t("Die Sitzung läuft nicht.").to_string()))
     }
 }
 
-fn failed(error: &term_acp::SessionError) -> Explained {
+fn failed(error: &ide_acp::SessionError) -> Explained {
     Explained::of(error)
 }
 
 impl Manage for Acp {
     fn live(&self) -> bool {
-        self.session.as_ref().is_some_and(term_acp::Session::is_ready)
+        self.session.as_ref().is_some_and(ide_acp::Session::is_ready)
     }
 
     fn status(&self, done: Done<Vec<StatusSection>>) {

@@ -1,6 +1,6 @@
 //! The agent steps of the self-test (E21): `agent:<claude|codex|opencode|acp:<id>>` opens a workspace in the
 //! self-test's folder with an agent tab that talks to a stand-in (`TAPA_SELFTEST_AGENT=replay:<fixture>` plays a
-//! recording of `term_claude` into a Claude tab instead), `agentsay:<text>` sends a prompt, `agentfocus:` moves the
+//! recording of `ide_claude` into a Claude tab instead), `agentsay:<text>` sends a prompt, `agentfocus:` moves the
 //! keyboard into the composer or out of it as ⌘Esc does, `agentanswer:allow|deny|always` answers the approval that
 //! waits, `agenttext:<name>` prints the timeline, `agentdialog:<name>` the texts of the open overlay,
 //! `agentdialogsearch:<text>` types into its search field, `agentdialogpress:<title>` presses its button so titled, `agentstatus:<name>` the tab's status with the sidebar's,
@@ -168,7 +168,7 @@ fn open(kind: &str) {
                 return;
             };
             let exe = std::env::current_exe().unwrap_or_default();
-            term_agents::stand_in::set_test_launch(Some(term_acp::Launch::new(
+            term_agents::stand_in::set_test_launch(Some(ide_acp::Launch::new(
                 id,
                 id,
                 exe,

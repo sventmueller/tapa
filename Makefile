@@ -30,7 +30,7 @@ lint: ## The pinned compiler, formatting, the workspace-hack (E24), the dependen
 	cargo hakari manage-deps --dry-run --quiet
 	cargo deny --frozen check --hide-inclusion-graph bans licenses sources
 	cargo clippy --workspace --all-targets -- -D warnings
-	cargo clippy --workspace --all-targets --features tapa/selftest,term-session/fuzzing,term-process/fuzzing,term-claude/fuzzing,term-codex/fuzzing,term-opencode/fuzzing,term-acp/fuzzing,term-git/fuzzing,term-ui/fuzzing,term-suggest/fuzzing,term-project/fuzzing,term-restore/fuzzing -- -D warnings
+	cargo clippy --workspace --all-targets --features tapa/selftest,term-session/fuzzing,term-process/fuzzing,term-codex/fuzzing,term-opencode/fuzzing,term-git/fuzzing,term-ui/fuzzing,term-suggest/fuzzing,term-project/fuzzing,term-restore/fuzzing -- -D warnings
 	cargo xtask structure
 	cargo xtask strings
 
@@ -76,8 +76,8 @@ deploy: ## Notarize the next version, commit it in Cargo.toml, upload the draft,
 
 # Every fuzz target as its folder in fuzz/ and its name; each starts from its corpus and its seeds.
 FUZZ_TARGETS := term-session/scan term-session/procargs term-session/terminal term-session/graphics \
-	term-process/framing term-claude/claude_stream term-codex/codex_messages term-opencode/opencode_events \
-	term-acp/acp_messages term-git/git_output term-git/git_config term-ui/git_files term-suggest/git_refs \
+	term-process/framing term-codex/codex_messages term-opencode/opencode_events \
+	term-git/git_output term-git/git_config term-ui/git_files term-suggest/git_refs \
 	term-project/editorconfig term-project/ignore_rules term-restore/restore
 
 fuzz: ## The fuzz targets with cargo-fuzz and the nightly it needs, FUZZ_SECONDS each (60 by default), at most 2 GB and 10 s an input each; the first crash stops it

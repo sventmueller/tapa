@@ -1,4 +1,4 @@
-//! The stand-ins of `term_codex::test_server`, `term_opencode::test_server` and `term_acp::test_agent` as one program,
+//! The stand-ins of `term_codex::test_server`, `term_opencode::test_server` and `ide_acp::test_agent` as one program,
 //! for the driver's tests: `SESSION_STAND_IN` names which; the arguments are those of `codex` or `opencode`, and for
 //! the ACP agent the first one names its scenario.
 
@@ -18,7 +18,7 @@ fn main() {
         }
         Ok("acp") => {
             let scenario = args.first().map_or("basic", String::as_str);
-            term_acp::test_agent::run(std::io::stdin().lock(), std::io::stdout().lock(), scenario);
+            ide_acp::test_agent::run(std::io::stdin().lock(), std::io::stdout().lock(), scenario);
         }
         _ => {
             eprintln!("session-stand-in: set SESSION_STAND_IN to codex, opencode or acp");

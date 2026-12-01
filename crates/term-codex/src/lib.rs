@@ -4,7 +4,7 @@
 //!
 //! The protocol is the app-server's v2 as Codex 0.167 generates its schema; nothing of it leaves this crate but the
 //! thread model's types and the small result types of `manage`. An older Codex is refused with
-//! `SessionError::Unsupported`, so the app can use `codex-acp` through `term-acp` instead. Dango's `docs/codex.md` lays
+//! `SessionError::Unsupported`, so the app can use `codex-acp` through `ide-acp` instead. Dango's `docs/codex.md` lays
 //! down the framing, the handshake and how each notification changes a thread.
 
 #![forbid(unsafe_code)]
@@ -28,6 +28,7 @@ pub mod wire;
 mod ws;
 
 pub use capabilities::{Account, Capabilities, Effort, MODES, Mode, Model};
+pub use ide_agent_core::AgentSession;
 pub use launch::{ApprovalPolicy, Launch, SandboxMode};
 pub use manage::{
     AccountState, ConfigEdit, ConfigWritten, Feedback, FeedbackSent, Login, LoginStarted, McpLogin, McpServer,
@@ -36,7 +37,6 @@ pub use manage::{
 pub use mapping::Mapper;
 pub use remote::RemoteControl;
 pub use session::{Choice, Event, Reply, Session, SessionError};
-pub use term_agent_core::AgentSession;
 pub use version::{TESTED, Version};
 
 /// The id of the app-server connection on its threads; the ACP adapter's preset is `codex-acp`.

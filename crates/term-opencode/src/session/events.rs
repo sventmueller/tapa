@@ -92,7 +92,7 @@ fn read(shared: &Arc<Shared>, mut events: Events) {
                 shared.core.fail(error);
                 shared.core.set_stopping();
                 shared.close();
-                shared.core.stop(term_agent_core::END_GRACE);
+                shared.core.stop(ide_agent_core::END_GRACE);
                 return;
             }
         }

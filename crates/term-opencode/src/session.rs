@@ -20,9 +20,9 @@ use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use ide_agent_core::{AgentSession, Core, SendFailure, SessionState};
 use ide_thread::{ErrorKind, RequestState, Status, Thread, Update, UserMessage};
 use serde_json::{Value, json};
-use term_agent_core::{AgentSession, Core, SendFailure, SessionState};
 use term_base::LockIgnoringPoison;
 use term_process::framing::{self, Line};
 use term_process::{ProcessId, Supervisor};
@@ -34,9 +34,9 @@ use crate::mapping::Mapper;
 use crate::requests::{AskKind, Offer};
 use crate::version::Version;
 
+pub use ide_agent_core::Choice;
 pub use reply::Reply;
 pub(crate) use reply::{raw, unit};
-pub use term_agent_core::Choice;
 
 /// The longest line of the server's standard output read; a longer one is dropped.
 const STDOUT_LINE_LIMIT: usize = 64 * 1024;
@@ -44,7 +44,7 @@ const STDOUT_LINE_LIMIT: usize = 64 * 1024;
 /// What a session tells the UI, on one of the session's threads: never `RemoteControl`, `Login` or `McpLogin`.
 /// `McpChanged` names an MCP server whose state changed, which `Session::mcp_servers` tells; after `StreamGap` the
 /// thread may lag behind the server until `Session::resync`.
-pub type Event = term_agent_core::Event<SessionError>;
+pub type Event = ide_agent_core::Event<SessionError>;
 
 /// An answer of the server with an error status.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -155,9 +155,9 @@ impl term_base::explain::Explain for SessionError {
     }
 }
 
-impl term_agent_core::Failure for SessionError {
-    fn kind(&self) -> term_agent_core::FailureKind {
-        use term_agent_core::FailureKind;
+impl ide_agent_core::Failure for SessionError {
+    fn kind(&self) -> ide_agent_core::FailureKind {
+        use ide_agent_core::FailureKind;
         match self {
             SessionError::NotFound(_) => FailureKind::NotFound,
             SessionError::Start(why) => FailureKind::Start(why.clone()),
@@ -168,11 +168,11 @@ impl term_agent_core::Failure for SessionError {
     }
 }
 
-impl From<term_agent_core::StartError> for SessionError {
-    fn from(error: term_agent_core::StartError) -> SessionError {
+impl From<ide_agent_core::StartError> for SessionError {
+    fn from(error: ide_agent_core::StartError) -> SessionError {
         match error {
-            term_agent_core::StartError::NotFound(path) => SessionError::NotFound(path),
-            term_agent_core::StartError::Start(why) => SessionError::Start(why),
+            ide_agent_core::StartError::NotFound(path) => SessionError::NotFound(path),
+            ide_agent_core::StartError::Start(why) => SessionError::Start(why),
         }
     }
 }
@@ -422,7 +422,7 @@ impl Session {
         sink: impl Fn(Event) + Send + Sync + 'static,
     ) -> Result<Session, SessionError> {
         let password = Secret::generate().map_err(|e| SessionError::Start(e.to_string()))?;
-        let started = term_agent_core::spawn(
+        let started = ide_agent_core::spawn(
             supervisor,
             &launch.program,
             launch.command(&password),
@@ -472,7 +472,7 @@ impl Session {
                     .spawn(move || open::open(&opener, &url_rx))
             });
         if let Err(e) = spawned {
-            supervisor.stop(started.id, term_agent_core::END_GRACE);
+            supervisor.stop(started.id, ide_agent_core::END_GRACE);
             return Err(SessionError::Start(e.to_string()));
         }
         Ok(Session { shared })

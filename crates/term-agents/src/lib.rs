@@ -1,7 +1,7 @@
 //! One driver over every agent session: it starts a session of any of the four paths, sends prompts, answers
 //! requests by a rule it is handed, fans the session's events out to any number of views and ends every turn with a
 //! typed result. It knows no AppKit; the app hands it the hop to the main thread. Each path's session implements
-//! `term_agent_core::AgentSession`, which the driver calls without asking which path it drives; a view reaches what
+//! `ide_agent_core::AgentSession`, which the driver calls without asking which path it drives; a view reaches what
 //! only some paths offer through neutral types of this crate, never through the session crates: a session's
 //! [`Handle`], the overlays' [`manage`]ment, the [`agents`] a tab can run and [`prepare`] to start them, [`install`]
 //! for those the app installs, the past sessions of a folder ([`history`]) and the app's [`words`] for what the agents
@@ -98,12 +98,12 @@ pub use driver::{AnswerError, Driver, Prompt, SendError, StreamState};
 pub use feed::{Batch, Signal};
 pub use handle::{Handle, ModelChoice, Offer, Pairing, RemoteControl, UsageWindow, no_session_to_sign_in};
 pub use id::{SessionId, SubscriberId, TurnId};
+pub use ide_agent_core::{AgentSession, Choice, FailureKind, PermissionAnswer, PlanAnswer};
 pub use launch::{AgentPath, Launch, LaunchError, PathKind, UserChoices};
 pub use registry::{Registry, Wake};
 pub use rule::{Request, RequestKind, RequestRule, UserRule, Verdict};
 #[cfg(any(test, feature = "selftest"))]
 pub use script::{End, Script, ScriptTurn, Step};
-pub use term_agent_core::{AgentSession, Choice, FailureKind, PermissionAnswer, PlanAnswer};
 pub use turn::{Outcome, TurnEnd};
 
 /// The login shell's environment as the app knows it, waiting up to the given time for it; empty while it is not

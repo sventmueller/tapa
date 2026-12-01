@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "App memuatkan daftar hanya apabila anda memintanya; ia memasang hanya selepas pengesahan anda, disemak terhadap checksum versi itu.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Daftar tidak menyatakan checksum; muat turun tidak disahkan.";
 "Das Register wurde nicht geladen" = "Daftar tidak dimuatkan";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Keluaran tidak menerbitkan checksum untuk mengesahkan muat turun.";
 "Das Repository hat keine Arbeitskopie." = "Repositori tidak mempunyai salinan kerja.";
 "Das Repository wird gelesen …" = "Membaca repositori…";
 "Das Schreiben der Datei ist abgebrochen." = "Penulisan fail telah terhenti.";
 "Das Terminal konnte nicht starten: {}" = "Terminal tidak dapat dimulakan: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Sijil {} tidak sah atau tidak dipercayai, jadi halaman tidak dimuatkan.";
+"Das installierte Programm startet nicht: {}" = "Program yang dipasang tidak dapat dimulakan: {}";
 "Das ist ein Ordner, keine Datei." = "Ini ialah folder, bukan fail.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Itu bukan kunci daripada OpenAI (sk-…) atau Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Mod Vim tidak boleh melakukannya";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Mac ini tidak disambungkan ke internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Bar sisi, tab, panel, tajuk tetingkap dan bar editor mengikut saiz antara muka.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Folder ruang kerja, tempat tabnya bermula.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Folder alat tidak dapat ditulis: {}";
 "Der Ordner ist kein Git-Repository." = "Folder ini bukan repositori Git.";
 "Der Ordner ist nicht leer." = "Folder tidak kosong.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Folder tidak dijejak; Git tidak dapat memulihkannya atau kandungannya.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Fail seting tidak dapat ditulis: {}";
 "Die Frage wurde abgebrochen." = "Soalan telah dibatalkan.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Pihak lain menolak sambungan.";
+"Die Installation wurde abgebrochen." = "Pemasangan dibatalkan.";
 "Die Installation wurde nicht bestätigt." = "Pemasangan tidak disahkan.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Pengekodan fail tidak diketahui; fail tidak sekali-kali disimpan.";
 "Die Regel ist leer." = "Peraturan kosong.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} jam";
 "{} h {} min" = "{} jam {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} tidak mempunyai akses kepada mikrofon. Benarkannya dalam Seting Sistem > Privasi & Keselamatan > Mikrofon.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} mengambil masa terlalu lama dan telah dihentikan.";
 "{} installieren?" = "Pasang {}?";
+"{} ist fehlgeschlagen: {}" = "{} gagal: {}";
 "{} ist fertig." = "{} sudah selesai.";
 "{} ist mehrfach belegt: {}" = "{} diumpukkan lebih daripada sekali: {}";
 "{} ist nicht gestartet" = "{} belum dimulakan";
 "{} ist nicht installiert" = "{} tidak dipasang";
+"{} ist nicht installiert." = "{} belum dipasang.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} tidak dapat dibaca dan dibiarkan seperti sedia ada supaya tiada versi terpasang yang hilang.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} tidak dapat dikembalikan";

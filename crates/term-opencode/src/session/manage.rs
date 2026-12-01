@@ -1,10 +1,10 @@
 //! The management calls of a session: the server, its agents, models and providers, MCP servers, stored sessions,
 //! forking, exporting, reverting, the credentials and the usage limits. Each answers through a `Reply`.
 
+use ide_agent_core::AgentSession;
 use ide_thread::{RateLimit, Update};
 use serde_json::{Value, json};
 use std::time::SystemTime;
-use term_agent_core::AgentSession;
 
 use super::{After, Event, Reply, Session, SessionError, raw, unit};
 use crate::capabilities::{self, Agent, Model, Provider};

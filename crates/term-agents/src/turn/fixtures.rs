@@ -37,8 +37,8 @@ fn prompt(thread: &mut Thread, key: &str) {
 #[test]
 fn claude_ends_a_turn_as_its_result_frame_says() {
     for name in ["api_retry.ndjson", "interrupt.ndjson", "recorded_signed_out.ndjson"] {
-        let mut replay = term_claude::replay::Replay::new(thread("claude"), at(), Duration::from_millis(10));
-        replay.feed_all(&fixture("term-claude", name));
+        let mut replay = ide_claude::replay::Replay::new(thread("claude"), at(), Duration::from_millis(10));
+        replay.feed_all(&fixture("../../dango/crates/ide-claude", name));
         let thread = replay.into_thread();
         assert_eq!(thread.status(), Status::Idle, "{name}");
         let ended = outcome(&thread, None);
@@ -147,8 +147,8 @@ fn opencode_ends_turns_as_succeeded_interrupted_or_failed_and_a_shutdown_loses_t
 
 /// The thread of an ACP turn: a prompt, a chunk of the answer, then the agent's answer to `session/prompt`.
 fn acp_turn(answer: Value) -> Outcome {
-    let mut mapper = term_acp::mapping::Mapper::new();
-    let mut caps = term_acp::Capabilities::default();
+    let mut mapper = ide_acp::mapping::Mapper::new();
+    let mut caps = ide_acp::Capabilities::default();
     let mut thread = thread("gemini");
     prompt(&mut thread, "u1");
     let chunk = json!({"sessionId": "s-1", "update": {"sessionUpdate": "agent_message_chunk",

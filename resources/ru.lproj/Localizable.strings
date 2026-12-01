@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Приложение загружает реестр, только когда ты просишь; устанавливает только после твоего подтверждения, сверяя контрольную сумму версии.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "В реестре не указана контрольная сумма; загрузка не проверяется.";
 "Das Register wurde nicht geladen" = "Реестр не загружен";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "В выпуске не опубликована контрольная сумма, по которой можно было бы проверить загрузку.";
 "Das Repository hat keine Arbeitskopie." = "У репозитория нет рабочей копии.";
 "Das Repository wird gelesen …" = "Чтение репозитория…";
 "Das Schreiben der Datei ist abgebrochen." = "Запись файла прервана.";
 "Das Terminal konnte nicht starten: {}" = "Не удалось запустить терминал: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Сертификат {} недействителен или не является доверенным, поэтому страница не загружается.";
+"Das installierte Programm startet nicht: {}" = "Установленная программа не запускается: {}";
 "Das ist ein Ordner, keine Datei." = "Это папка, а не файл.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Это не ключ OpenAI (sk-…) или Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Режим Vim этого не умеет";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Этот Mac не подключен к интернету.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Боковая панель, вкладки, панели, заголовок окна и панели редактора следуют размеру интерфейса.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Папка рабочей области, в которой открываются её вкладки.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Не удалось выполнить запись в папку инструментов: {}";
 "Der Ordner ist kein Git-Repository." = "Эта папка не является репозиторием Git.";
 "Der Ordner ist nicht leer." = "Папка не пуста.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Папка не отслеживается; Git не может восстановить ни её, ни её содержимое.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Не удается записать файл настроек: {}";
 "Die Frage wurde abgebrochen." = "Вопрос отменен.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Удаленная сторона отклонила подключение.";
+"Die Installation wurde abgebrochen." = "Установка отменена.";
 "Die Installation wurde nicht bestätigt." = "Установка не подтверждена.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Кодировка файла неизвестна; он никогда не сохраняется.";
 "Die Regel ist leer." = "Правило пустое.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} ч";
 "{} h {} min" = "{} ч {} мин";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "У {} нет доступа к микрофону. Разрешите доступ: Системные настройки > Конфиденциальность и безопасность > Микрофон.";
+"{} hat zu lange gebraucht und wurde beendet." = "{}: превышено время выполнения, процесс остановлен.";
 "{} installieren?" = "Установить {}?";
+"{} ist fehlgeschlagen: {}" = "{} — ошибка: {}";
 "{} ist fertig." = "{}: готово.";
 "{} ist mehrfach belegt: {}" = "{} назначено несколько раз: {}";
 "{} ist nicht gestartet" = "{} не запущен";
 "{} ist nicht installiert" = "{} не установлен";
+"{} ist nicht installiert." = "Не установлено: {}.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Не удаётся прочитать {}; файл остаётся без изменений, чтобы не потерять ни одной установленной версии.";
 "{} k" = "{} тыс.";
 "{} konnte nicht zurückgesetzt werden" = "Не удалось вернуть прежнюю версию {}";

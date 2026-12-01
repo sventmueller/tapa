@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "앱은 요청할 때만 레지스트리를 불러오며, 확인한 후에만 버전의 체크섬으로 검사하여 설치합니다.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "레지스트리에 체크섬이 없으므로 다운로드를 검증하지 않습니다.";
 "Das Register wurde nicht geladen" = "레지스트리를 불러오지 못했습니다";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "릴리스에 다운로드를 검증할 체크섬이 게시되어 있지 않습니다.";
 "Das Repository hat keine Arbeitskopie." = "저장소에 작업 트리가 없습니다.";
 "Das Repository wird gelesen …" = "저장소 읽는 중…";
 "Das Schreiben der Datei ist abgebrochen." = "파일 쓰기가 중단되었습니다.";
 "Das Terminal konnte nicht starten: {}" = "터미널을 시작할 수 없습니다: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{}의 인증서가 유효하지 않거나 신뢰할 수 없으므로 페이지를 불러오지 않습니다.";
+"Das installierte Programm startet nicht: {}" = "설치된 프로그램이 시작되지 않습니다: {}";
 "Das ist ein Ordner, keine Datei." = "파일이 아니라 폴더입니다.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "OpenAI(sk-…) 또는 Groq(gsk_…)의 키가 아닙니다.";
 "Das kann der Vim-Modus nicht" = "Vim 모드에서는 이 작업을 할 수 없습니다";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "이 Mac이 인터넷에 연결되어 있지 않습니다.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "사이드바, 탭, 패널, 윈도우 제목 및 편집기 막대는 인터페이스 크기를 따릅니다.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "탭이 시작되는 작업 공간의 폴더입니다.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "도구 폴더에 쓸 수 없습니다: {}";
 "Der Ordner ist kein Git-Repository." = "이 폴더는 Git 저장소가 아닙니다.";
 "Der Ordner ist nicht leer." = "폴더가 비어 있지 않습니다.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "추적되지 않는 폴더이므로 Git이 폴더와 그 안의 항목을 복원할 수 없습니다.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "설정 파일에 쓸 수 없습니다: {}";
 "Die Frage wurde abgebrochen." = "질문이 취소되었습니다.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "상대방이 연결을 거부했습니다.";
+"Die Installation wurde abgebrochen." = "설치가 취소되었습니다.";
 "Die Installation wurde nicht bestätigt." = "설치가 확인되지 않았습니다.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "파일의 인코딩을 알 수 없어 저장되지 않습니다.";
 "Die Regel ist leer." = "규칙이 비어 있습니다.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{}시간";
 "{} h {} min" = "{}시간 {}분";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{}에 마이크 접근 권한이 없습니다. 시스템 설정 > 개인정보 보호 및 보안 > 마이크에서 허용하십시오.";
+"{} hat zu lange gebraucht und wurde beendet." = "{}이(가) 너무 오래 걸려 중단되었습니다.";
 "{} installieren?" = "{}을(를) 설치하겠습니까?";
+"{} ist fehlgeschlagen: {}" = "{} 실패: {}";
 "{} ist fertig." = "{}이(가) 완료되었습니다.";
 "{} ist mehrfach belegt: {}" = "{}이(가) 여러 번 지정됨: {}";
 "{} ist nicht gestartet" = "{}이(가) 시작되지 않았습니다";
 "{} ist nicht installiert" = "{}이(가) 설치되지 않았습니다";
+"{} ist nicht installiert." = "{}이(가) 설치되어 있지 않습니다.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{}을(를) 읽을 수 없어 그대로 둡니다. 설치된 버전이 사라지지 않게 하기 위해서입니다.";
 "{} k" = "{}K";
 "{} konnte nicht zurückgesetzt werden" = "{}을(를) 되돌릴 수 없습니다";

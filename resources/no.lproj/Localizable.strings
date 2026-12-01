@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Appen laster registeret bare når du ber om det; den installerer først etter at du har bekreftet, kontrollert mot versjonens sjekksum.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registeret oppgir ingen sjekksum; nedlastingen kontrolleres ikke.";
 "Das Register wurde nicht geladen" = "Registeret ble ikke lastet inn";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Utgivelsen publiserer ingen sjekksum som nedlastingen kan kontrolleres mot.";
 "Das Repository hat keine Arbeitskopie." = "Repositoryet har ingen arbeidskopi.";
 "Das Repository wird gelesen …" = "Leser repositoryet…";
 "Das Schreiben der Datei ist abgebrochen." = "Skrivingen av filen ble avbrutt.";
 "Das Terminal konnte nicht starten: {}" = "Terminalen kunne ikke starte: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Sertifikatet til {} er ugyldig eller ikke klarert, så siden lastes ikke inn.";
+"Das installierte Programm startet nicht: {}" = "Det installerte programmet starter ikke: {}";
 "Das ist ein Ordner, keine Datei." = "Dette er en mappe, ikke en fil.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Dette er ikke en nøkkel fra OpenAI (sk-…) eller Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Vim-modus kan ikke gjøre det";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Macen er ikke koblet til internett.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Sidepanelet, fanene, panelene, vindustittelen og redigererens linjer følger grensesnittstørrelsen.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Arbeidsområdets mappe, der fanene starter.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Kunne ikke skrive til mappen for verktøy: {}";
 "Der Ordner ist kein Git-Repository." = "Mappen er ikke et Git-repository.";
 "Der Ordner ist nicht leer." = "Mappen er ikke tom.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mappen er ikke sporet; Git kan ikke gjenopprette den eller innholdet.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Innstillingsfilen kan ikke skrives: {}";
 "Die Frage wurde abgebrochen." = "Spørsmålet ble avbrutt.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Motparten avviste tilkoblingen.";
+"Die Installation wurde abgebrochen." = "Installeringen ble avbrutt.";
 "Die Installation wurde nicht bestätigt." = "Installeringen ble ikke bekreftet.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Filens tegnkoding er ukjent; den lagres aldri.";
 "Die Regel ist leer." = "Regelen er tom.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} t";
 "{} h {} min" = "{} t {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} har ikke tilgang til mikrofonen. Tillat det under Systeminnstillinger > Personvern og sikkerhet > Mikrofon.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} brukte for lang tid og ble stoppet.";
 "{} installieren?" = "Vil du installere {}?";
+"{} ist fehlgeschlagen: {}" = "{} mislyktes: {}";
 "{} ist fertig." = "{} er ferdig.";
 "{} ist mehrfach belegt: {}" = "{} er tilordnet mer enn én gang: {}";
 "{} ist nicht gestartet" = "{} har ikke startet";
 "{} ist nicht installiert" = "{} er ikke installert";
+"{} ist nicht installiert." = "{} er ikke installert.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} kan ikke leses og forblir uendret, slik at ingen installert versjon går tapt.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "Kunne ikke tilbakestille {}";

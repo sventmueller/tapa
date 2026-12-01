@@ -5,8 +5,8 @@ use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
+use ide_agent_core::{Event, Failure, FailureKind};
 use ide_thread::Change;
-use term_agent_core::{Event, Failure, FailureKind};
 use term_base::LockIgnoringPoison;
 
 use crate::id::SessionId;

@@ -7,7 +7,7 @@ use ide_thread::Thread;
 
 /// The four paths to an agent, and the scripted session of the tests.
 pub enum AgentPath {
-    /// Claude Code in stream-json mode (`term-claude`).
+    /// Claude Code in stream-json mode (`ide-claude`).
     Claude {
         /// The `claude` executable.
         program: PathBuf,
@@ -33,15 +33,15 @@ pub enum AgentPath {
         /// The release already read; the handshake reads it when `None`.
         version: Option<term_opencode::Version>,
     },
-    /// An ACP agent, as the app resolved its preset from the PATH (`term-acp`).
-    Acp(Box<term_acp::Launch>),
+    /// An ACP agent, as the app resolved its preset from the PATH (`ide-acp`).
+    Acp(Box<ide_acp::Launch>),
     /// A session that plays a script, for the self-test and the tests (F61).
     #[cfg(any(test, feature = "selftest"))]
     Scripted(crate::script::Script),
     /// A recording of Claude Code played into its thread by the caller, with no process behind it, for the
     /// self-test's AI tabs; it takes no prompts.
     #[cfg(any(test, feature = "selftest"))]
-    Replay(Box<term_claude::replay::Replay>),
+    Replay(Box<ide_claude::replay::Replay>),
 }
 
 /// Which path a session takes, without what it needs to start.

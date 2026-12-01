@@ -4,8 +4,8 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_acp::mcp::{McpOrigin, McpServerSpec, McpTransport};
 use serde_json::Value;
-use term_acp::mcp::{McpOrigin, McpServerSpec, McpTransport};
 use term_base::explain::Explained;
 
 use super::model::Scope;

@@ -5,8 +5,8 @@ use std::sync::atomic::Ordering;
 use std::sync::mpsc::{Sender, channel};
 use std::time::{Duration, Instant};
 
+use ide_agent_core::WriteError;
 use serde_json::Value;
-use term_agent_core::WriteError;
 
 use super::{Reply, SessionError, Shared, reply};
 use crate::wire::{Id, Message};

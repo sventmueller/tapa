@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "La app solo carga el registro cuando lo pides; solo instala después de tu confirmación, comprobando la suma de verificación de la versión.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "El registro no indica ninguna suma de comprobación; la descarga no se verificará.";
 "Das Register wurde nicht geladen" = "No se ha cargado el registro";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "La versión publicada no indica ninguna suma de comprobación con la que verificar la descarga.";
 "Das Repository hat keine Arbeitskopie." = "El repositorio no tiene copia de trabajo.";
 "Das Repository wird gelesen …" = "Leyendo el repositorio…";
 "Das Schreiben der Datei ist abgebrochen." = "Se ha interrumpido la escritura del archivo.";
 "Das Terminal konnte nicht starten: {}" = "No se ha podido iniciar el terminal: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "El certificado de {} no es válido o no es de confianza, por lo que la página no se carga.";
+"Das installierte Programm startet nicht: {}" = "El programa instalado no se inicia: {}";
 "Das ist ein Ordner, keine Datei." = "Es una carpeta, no un archivo.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Esta no es una clave de OpenAI (sk-…) ni de Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "El modo Vim no puede hacer eso";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Este Mac no está conectado a Internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "La barra lateral, las pestañas, los paneles, el título de la ventana y las barras del editor siguen el tamaño de la interfaz.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "La carpeta del espacio de trabajo, en la que empiezan sus pestañas.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "No se ha podido escribir en la carpeta de herramientas: {}";
 "Der Ordner ist kein Git-Repository." = "La carpeta no es un repositorio de Git.";
 "Der Ordner ist nicht leer." = "La carpeta no está vacía.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "La carpeta no tiene seguimiento; Git no puede restaurarla ni lo que contiene.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "No se puede escribir el archivo de ajustes: {}";
 "Die Frage wurde abgebrochen." = "Se ha cancelado la pregunta.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "El otro extremo ha rechazado la conexión.";
+"Die Installation wurde abgebrochen." = "Se ha cancelado la instalación.";
 "Die Installation wurde nicht bestätigt." = "No se ha confirmado la instalación.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "La codificación del archivo es desconocida; nunca se guarda.";
 "Die Regel ist leer." = "La regla está vacía.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} no tiene acceso al micrófono. Permítelo en Ajustes del Sistema > Privacidad y seguridad > Micrófono.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} ha tardado demasiado y se ha detenido.";
 "{} installieren?" = "¿Instalar {}?";
+"{} ist fehlgeschlagen: {}" = "Ha fallado {}: {}";
 "{} ist fertig." = "{} ha terminado.";
 "{} ist mehrfach belegt: {}" = "{} está asignado más de una vez: {}";
 "{} ist nicht gestartet" = "{} no se ha iniciado";
 "{} ist nicht installiert" = "{} no está instalado";
+"{} ist nicht installiert." = "{} no está instalado.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} no se puede leer y se queda como está para que no se pierda ninguna versión instalada.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "No se ha podido volver a la versión anterior de {}";

@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Appen hämtar registret bara när du ber om det; den installerar först efter din bekräftelse, kontrollerat mot versionens kontrollsumma.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registret anger ingen kontrollsumma; hämtningen kontrolleras inte.";
 "Das Register wurde nicht geladen" = "Registret lästes inte in";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Versionen publicerar ingen kontrollsumma att kontrollera hämtningen mot.";
 "Das Repository hat keine Arbeitskopie." = "Repot har ingen arbetskopia.";
 "Das Repository wird gelesen …" = "Läser repot…";
 "Das Schreiben der Datei ist abgebrochen." = "Skrivningen av filen avbröts.";
 "Das Terminal konnte nicht starten: {}" = "Terminalen kunde inte starta: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikatet för {} är ogiltigt eller inte betrott, så sidan läses inte in.";
+"Das installierte Programm startet nicht: {}" = "Det installerade programmet startar inte: {}";
 "Das ist ein Ordner, keine Datei." = "Detta är en mapp, inte en fil.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Det här är inte en nyckel från OpenAI (sk-…) eller Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Vim-läget kan inte göra det";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Den här Macen är inte ansluten till internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Sidofältet, flikarna, panelerna, fönstrets titel och redigerarens fält följer gränssnittets storlek.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Arbetsytans mapp, där dess flikar startar.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Det gick inte att skriva till mappen för verktyg: {}";
 "Der Ordner ist kein Git-Repository." = "Mappen är inte ett Git-repo.";
 "Der Ordner ist nicht leer." = "Mappen är inte tom.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mappen är ospårad; Git kan inte återställa den eller dess innehåll.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Inställningsfilen kan inte skrivas: {}";
 "Die Frage wurde abgebrochen." = "Frågan avbröts.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Motparten nekade anslutningen.";
+"Die Installation wurde abgebrochen." = "Installationen avbröts.";
 "Die Installation wurde nicht bestätigt." = "Installationen bekräftades inte.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Filens teckenkodning är okänd; den sparas aldrig.";
 "Die Regel ist leer." = "Regeln är tom.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} tim";
 "{} h {} min" = "{} tim {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} har inte åtkomst till mikrofonen. Tillåt det i Systeminställningar under Integritet och säkerhet > Mikrofon.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} tog för lång tid och stoppades.";
 "{} installieren?" = "Vill du installera {}?";
+"{} ist fehlgeschlagen: {}" = "{} misslyckades: {}";
 "{} ist fertig." = "{} är klar.";
 "{} ist mehrfach belegt: {}" = "{} är tilldelat mer än en gång: {}";
 "{} ist nicht gestartet" = "{} har inte startat";
 "{} ist nicht installiert" = "{} är inte installerad";
+"{} ist nicht installiert." = "{} är inte installerat.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} kan inte läsas och lämnas oförändrad så att ingen installerad version går förlorad.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} kunde inte återställas";

@@ -1,9 +1,9 @@
 //! `/plugins` for Claude Code: `claude plugin … --json` and `claude plugin marketplace … --json`, read into the
 //! neutral model, and the running session reading its plugins again after a change.
 
+use ide_claude::Session;
+use ide_claude::cli::{Cli, CliError, PluginAnswer};
 use serde_json::Value;
-use term_claude::Session;
-use term_claude::cli::{Cli, CliError, PluginAnswer};
 
 use super::model::{MarketChange, Marketplace, Plugin, PluginChange, PluginStep, Plugins, Scope};
 

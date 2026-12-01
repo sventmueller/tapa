@@ -11,8 +11,8 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use term_acp::Plan;
-use term_acp::register::{self, Register};
+use ide_acp::Plan;
+use ide_acp::register::{self, Register};
 
 use super::stand_in;
 

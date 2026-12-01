@@ -3,9 +3,9 @@
 
 use std::path::Path;
 
+use ide_agent_core::attach::{data_uri, fenced, file};
 use ide_thread::{Attachment, UserMessage};
 use serde_json::{Value, json};
-use term_agent_core::attach::{data_uri, fenced, file};
 
 fn text(text: String) -> Value {
     json!({"type": "text", "text": text, "text_elements": []})

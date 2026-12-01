@@ -2,9 +2,9 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_claude::control::{HooksListing, MemoryDialog, PermissionRules, SettingsReport, SkillsDialog};
 use serde_json::{Value, json};
 use term_base::explain::Explained;
-use term_claude::control::{HooksListing, MemoryDialog, PermissionRules, SettingsReport, SkillsDialog};
 
 use super::model::{
     Account, Aside, Behavior, Hook, HookDraft, HookEvent, Hooks, InstructionFile, Memory, PermissionRule, Permissions,
@@ -90,7 +90,7 @@ pub(super) fn hook_definition(draft: &HookDraft) -> Value {
 }
 
 /// Who `claude auth status` says is signed in.
-pub(super) fn account(status: term_claude::cli::AuthStatus) -> Account {
+pub(super) fn account(status: ide_claude::cli::AuthStatus) -> Account {
     use splat_i18n::t;
     let method = match status.auth_method.as_str() {
         "claude.ai" => t("Abo bei claude.ai"),
@@ -107,7 +107,7 @@ pub(super) fn account(status: term_claude::cli::AuthStatus) -> Account {
 }
 
 /// What became of a report, in the user's words; why not, where it was neither sent nor saved.
-pub(super) fn feedback(result: term_claude::control::FeedbackResult) -> Result<String, Explained> {
+pub(super) fn feedback(result: ide_claude::control::FeedbackResult) -> Result<String, Explained> {
     use splat_i18n::tf;
     match (result.feedback_id, result.bundle_path) {
         (Some(_), Some(path)) => Ok(tf(
@@ -125,7 +125,7 @@ pub(super) fn feedback(result: term_claude::control::FeedbackResult) -> Result<S
 }
 
 /// The answer to the side question `question`.
-pub(super) fn aside(question: String, answer: term_claude::control::SideAnswer) -> Aside {
+pub(super) fn aside(question: String, answer: ide_claude::control::SideAnswer) -> Aside {
     let mut note = answer.refusal_fallback.map(|fallback| fallback.content);
     if answer.synthetic && note.is_none() {
         note = Some(splat_i18n::t("Diese Antwort kam von Claude Code, nicht vom Modell.").to_string());
@@ -267,9 +267,9 @@ pub(super) fn skills(dialog: SkillsDialog) -> Vec<Skill> {
 mod tests {
     use super::*;
 
-    fn fixture<T: term_claude::control::Answer>(name: &str) -> T {
+    fn fixture<T: ide_claude::control::Answer>(name: &str) -> T {
         let path = format!(
-            "{}/../term-claude/tests/dialog_fixtures/{name}.json",
+            "{}/../../../dango/crates/ide-claude/tests/dialog_fixtures/{name}.json",
             env!("CARGO_MANIFEST_DIR")
         );
         T::read(serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()).unwrap()
@@ -296,14 +296,14 @@ mod tests {
 
     #[test]
     fn a_side_answer_says_when_another_model_or_the_cli_gave_it() {
-        let fallback = term_claude::control::RefusalFallback {
+        let fallback = ide_claude::control::RefusalFallback {
             original_model: "a".into(),
             fallback_model: "b".into(),
             content: "b answered".into(),
         };
         let answered = aside(
             "Why?".into(),
-            term_claude::control::SideAnswer {
+            ide_claude::control::SideAnswer {
                 response: Some("Because.".into()),
                 synthetic: false,
                 refusal_fallback: Some(fallback),
@@ -315,7 +315,7 @@ mod tests {
         );
         let made_up = aside(
             "Why?".into(),
-            term_claude::control::SideAnswer {
+            ide_claude::control::SideAnswer {
                 response: None,
                 synthetic: true,
                 refusal_fallback: None,

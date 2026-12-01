@@ -5,8 +5,8 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
+use ide_agent_core::FailureKind;
 use ide_thread::{Change, Thread};
-use term_agent_core::FailureKind;
 
 use crate::id::{SubscriberId, TurnId};
 use crate::inbox::Coalesced;

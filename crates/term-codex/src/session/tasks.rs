@@ -1,11 +1,11 @@
 //! Background terminals are an experimental management API, with no change notification. One worker per user
 //! session polls complete, paginated snapshots. Errors keep the last known set; ending the session ends the worker.
 
+use ide_agent_core::AgentSession;
 use std::collections::BTreeSet;
 use std::sync::Arc;
 use std::time::Duration;
 use std::time::SystemTime;
-use term_agent_core::AgentSession;
 
 use serde_json::{Value, json};
 

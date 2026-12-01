@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Aplikace načte registr, jen když o to požádáš; instaluje až po tvém potvrzení a ověří kontrolní součet verze.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registr neuvádí kontrolní součet; stažený soubor nebude ověřen.";
 "Das Register wurde nicht geladen" = "Registr nebyl načten";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Vydání nezveřejňuje žádný kontrolní součet, podle kterého by šlo stažený soubor ověřit.";
 "Das Repository hat keine Arbeitskopie." = "Repozitář nemá pracovní kopii.";
 "Das Repository wird gelesen …" = "Načítání repozitáře…";
 "Das Schreiben der Datei ist abgebrochen." = "Zápis souboru byl přerušen.";
 "Das Terminal konnte nicht starten: {}" = "Terminál se nepodařilo spustit: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikát serveru {} je neplatný nebo nedůvěryhodný, proto se stránka nenačte.";
+"Das installierte Programm startet nicht: {}" = "Nainstalovaný program se nespustí: {}";
 "Das ist ein Ordner, keine Datei." = "Toto je složka, ne soubor.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Toto není klíč od OpenAI (sk-…) ani Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Režim Vim tohle neumí";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Tento Mac není připojen k internetu.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Boční panel a jeho části, panely, název okna a lišty editoru se řídí velikostí rozhraní.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Složka pracovního prostoru, ve které začínají jeho panely.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Do složky nástrojů se nepodařilo zapisovat: {}";
 "Der Ordner ist kein Git-Repository." = "Složka není repozitář Git.";
 "Der Ordner ist nicht leer." = "Složka není prázdná.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Složka není sledována; Git ji ani její obsah nemůže obnovit.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Soubor nastavení nelze zapsat: {}";
 "Die Frage wurde abgebrochen." = "Otázka byla zrušena.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Protistrana odmítla spojení.";
+"Die Installation wurde abgebrochen." = "Instalace byla zrušena.";
 "Die Installation wurde nicht bestätigt." = "Instalace nebyla potvrzena.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kódování souboru je neznámé; soubor se nikdy neuloží.";
 "Die Regel ist leer." = "Pravidlo je prázdné.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} nemá přístup k mikrofonu. Povolte ho v Nastavení systému v části Soukromí a zabezpečení > Mikrofon.";
+"{} hat zu lange gebraucht und wurde beendet." = "Program {} trval příliš dlouho a byl ukončen.";
 "{} installieren?" = "Instalovat {}?";
+"{} ist fehlgeschlagen: {}" = "Program {} selhal: {}";
 "{} ist fertig." = "{} dokončil práci.";
 "{} ist mehrfach belegt: {}" = "{} je přiřazeno vícekrát: {}";
 "{} ist nicht gestartet" = "{} se nespustil";
 "{} ist nicht installiert" = "{} není nainstalován";
+"{} ist nicht installiert." = "{} není nainstalován.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nelze přečíst a zůstává beze změny, aby se neztratila žádná nainstalovaná verze.";
 "{} k" = "{} tis.";
 "{} konnte nicht zurückgesetzt werden" = "{} se nepodařilo vrátit na předchozí verzi";

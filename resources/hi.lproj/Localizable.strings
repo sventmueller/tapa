@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "ऐप रजिस्ट्री तभी लोड करता है जब आप कहें; यह आपकी पुष्टि के बाद ही इंस्टॉल करता है, संस्करण के चेकसम से जाँचकर।";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "रजिस्ट्री कोई चेकसम नहीं बताती; डाउनलोड की जाँच नहीं होगी।";
 "Das Register wurde nicht geladen" = "रजिस्ट्री लोड नहीं हुई";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "रिलीज़ कोई चेकसम प्रकाशित नहीं करती, जिससे डाउनलोड की जाँच की जा सके।";
 "Das Repository hat keine Arbeitskopie." = "इस रिपॉज़िटरी में कोई वर्किंग ट्री नहीं है।";
 "Das Repository wird gelesen …" = "रिपॉज़िटरी पढ़ी जा रही है…";
 "Das Schreiben der Datei ist abgebrochen." = "फ़ाइल लिखना बीच में रुक गया।";
 "Das Terminal konnte nicht starten: {}" = "टर्मिनल शुरू नहीं हो सका: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} का प्रमाणपत्र अमान्य है या भरोसेमंद नहीं है, इसलिए पेज लोड नहीं हो रहा।";
+"Das installierte Programm startet nicht: {}" = "इंस्टॉल किया गया प्रोग्राम शुरू नहीं होता : {}";
 "Das ist ein Ordner, keine Datei." = "यह एक फ़ोल्डर है, फ़ाइल नहीं।";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "यह OpenAI (sk-…) या Groq (gsk_…) की कुंजी नहीं है।";
 "Das kann der Vim-Modus nicht" = "Vim मोड यह नहीं कर सकता";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "यह Mac इंटरनेट से कनेक्ट नहीं है।";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "साइडबार, टैब, पैनल, विंडो का शीर्षक और एडिटर की पट्टियाँ इंटरफ़ेस के आकार का पालन करती हैं।";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "वर्कस्पेस का फ़ोल्डर, जिसमें उसके टैब शुरू होते हैं।";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "टूल्स का फ़ोल्डर लिखा नहीं जा सका : {}";
 "Der Ordner ist kein Git-Repository." = "यह फ़ोल्डर Git रिपॉज़िटरी नहीं है।";
 "Der Ordner ist nicht leer." = "फ़ोल्डर खाली नहीं है।";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "यह फ़ोल्डर अनट्रैक्ड है; Git इसे या इसकी सामग्री को पुनर्स्थापित नहीं कर सकता।";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "सेटिंग्ज़ फ़ाइल लिखी नहीं जा सकती: {}";
 "Die Frage wurde abgebrochen." = "सवाल रद्द कर दिया गया।";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "दूसरे पक्ष ने कनेक्शन अस्वीकार कर दिया।";
+"Die Installation wurde abgebrochen." = "इंस्टॉलेशन रद्द कर दिया गया।";
 "Die Installation wurde nicht bestätigt." = "इंस्टॉलेशन की पुष्टि नहीं की गई।";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "फ़ाइल की एन्कोडिंग अज्ञात है; उसे कभी सहेजा नहीं जाता।";
 "Die Regel ist leer." = "नियम खाली है।";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} घं॰";
 "{} h {} min" = "{} घं॰ {} मि॰";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} के पास माइक्रोफ़ोन का ऐक्सेस नहीं है। सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा > माइक्रोफ़ोन के अंतर्गत इसकी अनुमति दें।";
+"{} hat zu lange gebraucht und wurde beendet." = "{} ने बहुत देर लगाई, इसलिए उसे रोक दिया गया।";
 "{} installieren?" = "{} इंस्टॉल करें?";
+"{} ist fehlgeschlagen: {}" = "{} विफल रहा : {}";
 "{} ist fertig." = "{} का काम पूरा हो गया।";
 "{} ist mehrfach belegt: {}" = "{} एक से अधिक बार असाइन है: {}";
 "{} ist nicht gestartet" = "{} शुरू नहीं हुआ";
 "{} ist nicht installiert" = "{} इंस्टॉल नहीं है";
+"{} ist nicht installiert." = "{} इंस्टॉल नहीं है।";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} पढ़ी नहीं जा सकती और जैसी है वैसी ही रहती है, ताकि कोई इंस्टॉल किया गया संस्करण न खोए।";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} को रोल बैक नहीं किया जा सका";

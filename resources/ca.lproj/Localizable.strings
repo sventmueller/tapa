@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "L’app només carrega el registre quan tu ho demanes; només instal·la després de la teva confirmació, comprovant la suma de verificació de la versió.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "El registre no indica cap suma de verificació; la descàrrega no es verificarà.";
 "Das Register wurde nicht geladen" = "No s’ha carregat el registre";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "La versió publicada no indica cap suma de verificació per comprovar la descàrrega.";
 "Das Repository hat keine Arbeitskopie." = "El repositori no té cap còpia de treball.";
 "Das Repository wird gelesen …" = "Llegint el repositori…";
 "Das Schreiben der Datei ist abgebrochen." = "S’ha interromput l’escriptura del fitxer.";
 "Das Terminal konnte nicht starten: {}" = "No s’ha pogut iniciar el terminal: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "El certificat del servidor {} no és vàlid o no és de confiança; per això la pàgina no es carrega.";
+"Das installierte Programm startet nicht: {}" = "El programa instal·lat no s’inicia: {}";
 "Das ist ein Ordner, keine Datei." = "Això és una carpeta, no un fitxer.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Això no és una clau d’OpenAI (sk-…) ni de Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "El mode Vim no pot fer això";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "El Mac no està connectat a internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "La barra lateral, les pestanyes, els panells, el títol de la finestra i les barres de l’editor segueixen la mida de la interfície.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "La carpeta de l’espai de treball, on comencen les seves pestanyes.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "No s’ha pogut escriure a la carpeta d’eines: {}";
 "Der Ordner ist kein Git-Repository." = "La carpeta no és un repositori de Git.";
 "Der Ordner ist nicht leer." = "La carpeta no és buida.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "La carpeta no té seguiment; Git no la pot restaurar, ni tampoc el que conté.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "No es pot escriure el fitxer de configuració: {}";
 "Die Frage wurde abgebrochen." = "S’ha cancel·lat la pregunta.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "L’altre extrem ha rebutjat la connexió.";
+"Die Installation wurde abgebrochen." = "S’ha cancel·lat la instal·lació.";
 "Die Installation wurde nicht bestätigt." = "No s’ha confirmat la instal·lació.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "La codificació del fitxer és desconeguda; no es desa mai.";
 "Die Regel ist leer." = "La regla és buida.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} no té accés al micròfon. Dona‑li accés a Configuració del Sistema, a Privacitat i seguretat > Micròfon.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} ha trigat massa i s’ha aturat.";
 "{} installieren?" = "Vols instal·lar {}?";
+"{} ist fehlgeschlagen: {}" = "{} ha fallat: {}";
 "{} ist fertig." = "{} ha acabat.";
 "{} ist mehrfach belegt: {}" = "{} està assignat més d’una vegada: {}";
 "{} ist nicht gestartet" = "{} no s’ha iniciat";
 "{} ist nicht installiert" = "{} no està instal·lat";
+"{} ist nicht installiert." = "{} no està instal·lat.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} no es pot llegir i es queda com està perquè no es perdi cap versió instal·lada.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "No s’ha pogut revertir {}";

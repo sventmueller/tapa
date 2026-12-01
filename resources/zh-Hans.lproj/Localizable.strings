@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "App 仅在你要求时加载注册表；仅在你确认后安装，并按该版本的校验和进行检查。";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "注册表未提供校验和；下载内容不会经过校验。";
 "Das Register wurde nicht geladen" = "注册表未载入";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "该发行版未公布可用于校验下载内容的校验和。";
 "Das Repository hat keine Arbeitskopie." = "此仓库没有工作区。";
 "Das Repository wird gelesen …" = "正在读取仓库…";
 "Das Schreiben der Datei ist abgebrochen." = "文件写入已中止。";
 "Das Terminal konnte nicht starten: {}" = "终端无法启动：{}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} 的证书无效或不受信任，因此无法载入页面。";
+"Das installierte Programm startet nicht: {}" = "已安装的程序无法启动：{}";
 "Das ist ein Ordner, keine Datei." = "这是文件夹，不是文件。";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "这不是 OpenAI（sk-…）或 Groq（gsk_…）的密钥。";
 "Das kann der Vim-Modus nicht" = "Vim 模式无法执行此操作";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "这台 Mac 未接入互联网。";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "边栏、标签页、面板、窗口标题和编辑器的栏跟随界面大小。";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "工作区的文件夹，其标签页从这里开始。";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "无法写入工具文件夹：{}";
 "Der Ordner ist kein Git-Repository." = "此文件夹不是 Git 仓库。";
 "Der Ordner ist nicht leer." = "文件夹不为空。";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "此文件夹未被跟踪；Git 无法恢复它及其中的内容。";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "无法写入设置文件：{}";
 "Die Frage wurde abgebrochen." = "问题已取消。";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "对方拒绝了连接。";
+"Die Installation wurde abgebrochen." = "安装已取消。";
 "Die Installation wurde nicht bestätigt." = "安装未获确认。";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "该文件的编码未知，永远不会被保存。";
 "Die Regel ist leer." = "规则为空。";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} 小时";
 "{} h {} min" = "{} 小时 {} 分钟";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} 无权访问麦克风。请在“系统设置”>“隐私与安全性”>“麦克风”中允许访问。";
+"{} hat zu lange gebraucht und wurde beendet." = "{} 耗时过长，已被终止。";
 "{} installieren?" = "要安装 {} 吗？";
+"{} ist fehlgeschlagen: {}" = "{} 失败：{}";
 "{} ist fertig." = "{} 已完成。";
 "{} ist mehrfach belegt: {}" = "{}被多次分配：{}";
 "{} ist nicht gestartet" = "{} 尚未启动";
 "{} ist nicht installiert" = "{} 未安装";
+"{} ist nicht installiert." = "{} 未安装。";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "无法读取 {}，它将保持原样，以免丢失任何已安装的版本。";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "无法回滚 {}";

@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "L’app carica il registro solo quando lo chiedi; installa solo dopo la tua conferma, verificando il checksum della versione.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Il registro non indica alcun checksum; il download non viene verificato.";
 "Das Register wurde nicht geladen" = "Il registro non è stato caricato";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "La release non pubblica alcun checksum con cui verificare il download.";
 "Das Repository hat keine Arbeitskopie." = "Il repository non ha una copia di lavoro.";
 "Das Repository wird gelesen …" = "Lettura del repository…";
 "Das Schreiben der Datei ist abgebrochen." = "La scrittura del file è stata interrotta.";
 "Das Terminal konnte nicht starten: {}" = "Impossibile avviare il terminale: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Il certificato di {} non è valido o non è attendibile, quindi la pagina non viene caricata.";
+"Das installierte Programm startet nicht: {}" = "Il programma installato non si avvia: {}";
 "Das ist ein Ordner, keine Datei." = "È una cartella, non un file.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Questa non è una chiave di OpenAI (sk-…) o di Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "La modalità Vim non può farlo";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Il Mac non è connesso a Internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "La barra laterale, le schede, i pannelli, il titolo della finestra e le barre dell’editor seguono la dimensione dell’interfaccia.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "La cartella dello spazio di lavoro, in cui iniziano i suoi pannelli.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Impossibile scrivere nella cartella degli strumenti: {}";
 "Der Ordner ist kein Git-Repository." = "La cartella non è un repository Git.";
 "Der Ordner ist nicht leer." = "La cartella non è vuota.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "La cartella non è tracciata; Git non può ripristinarla né ripristinarne il contenuto.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Impossibile scrivere il file delle impostazioni: {}";
 "Die Frage wurde abgebrochen." = "La domanda è stata annullata.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "L’host remoto ha rifiutato la connessione.";
+"Die Installation wurde abgebrochen." = "L’installazione è stata annullata.";
 "Die Installation wurde nicht bestätigt." = "L’installazione non è stata confermata.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "La codifica del file è sconosciuta; non viene mai salvato.";
 "Die Regel ist leer." = "La regola è vuota.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} non ha accesso al microfono. Consentilo in Impostazioni di Sistema > Privacy e sicurezza > Microfono.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} ha impiegato troppo tempo ed è stato interrotto.";
 "{} installieren?" = "Installare {}?";
+"{} ist fehlgeschlagen: {}" = "{} non è riuscito: {}";
 "{} ist fertig." = "{} ha finito.";
 "{} ist mehrfach belegt: {}" = "{} è assegnato più volte: {}";
 "{} ist nicht gestartet" = "{} non è stato avviato";
 "{} ist nicht installiert" = "{} non è installato";
+"{} ist nicht installiert." = "{} non è installato.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} non è leggibile e resta invariato, così che nessuna versione installata vada persa.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "Impossibile ripristinare {}";

@@ -5,8 +5,8 @@ use std::any::Any;
 use std::sync::Arc;
 use std::time::Duration;
 
+use ide_agent_core::{AgentSession, PermissionAnswer, SendFailure};
 use ide_thread::{PermissionRequest, Thread, UserMessage};
-use term_agent_core::{AgentSession, PermissionAnswer, SendFailure};
 
 /// What the model reads when a refusal carries no reason of its own; for the model, so not translated.
 const DENIED: &str = "The user denied this tool call.";
@@ -85,7 +85,7 @@ impl std::ops::Deref for Backend {
 
 /// A recording of Claude that plays instead of an agent; it takes no prompts.
 #[cfg(any(test, feature = "selftest"))]
-pub(crate) struct Replaying(pub(crate) std::cell::RefCell<term_claude::replay::Replay>);
+pub(crate) struct Replaying(pub(crate) std::cell::RefCell<ide_claude::replay::Replay>);
 
 #[cfg(any(test, feature = "selftest"))]
 impl AgentSession for Replaying {
@@ -102,7 +102,7 @@ impl AgentSession for Replaying {
     }
 
     fn submit(&self, _message: UserMessage) -> Result<Option<String>, SendFailure> {
-        Err(SendFailure::Failed(term_agent_core::unsupported("prompts")))
+        Err(SendFailure::Failed(ide_agent_core::unsupported("prompts")))
     }
 
     fn cancel(&self) {}
@@ -110,11 +110,11 @@ impl AgentSession for Replaying {
     fn stop(&self, _grace: Duration) {}
 
     fn answer_permission(&self, _request: &PermissionRequest, _answer: PermissionAnswer) -> Result<(), String> {
-        Err(term_agent_core::unsupported("answers"))
+        Err(ide_agent_core::unsupported("answers"))
     }
 
     fn answer_questions(&self, _request: &str, _answers: Vec<ide_thread::Answer>) -> Result<(), String> {
-        Err(term_agent_core::unsupported("answers"))
+        Err(ide_agent_core::unsupported("answers"))
     }
 }
 
@@ -130,7 +130,7 @@ impl Backend {
     pub(crate) fn replay_plan(
         &self,
         request: &str,
-        answer: term_agent_core::PlanAnswer,
+        answer: ide_agent_core::PlanAnswer,
     ) -> Option<Vec<ide_thread::Change>> {
         Some(self.get::<Replaying>()?.0.borrow_mut().answer_plan(request, &answer))
     }

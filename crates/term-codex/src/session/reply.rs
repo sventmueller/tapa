@@ -63,7 +63,7 @@ impl<T: Send + 'static> Reply<T> {
     /// Waits on a thread of its own and hands the answer to `f` there.
     pub fn then(self, f: impl FnOnce(Result<T, SessionError>) + Send + 'static) {
         let failed = |error: std::io::Error| Err(SessionError::Start(error.to_string()));
-        term_agent_core::reply::then_on_thread("codex-reply", move || self.wait(), f, failed);
+        ide_agent_core::reply::then_on_thread("codex-reply", move || self.wait(), f, failed);
     }
 
     /// The request's id on the wire.

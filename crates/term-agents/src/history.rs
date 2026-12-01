@@ -47,7 +47,7 @@ pub fn past_sessions(env: &[(String, String)], cwd: &Path, limit: usize) -> Vec<
         })
         .collect();
     let known: BTreeSet<String> = past.iter().map(|(r, _)| r.session.clone()).collect();
-    for session in term_claude::history::list(&config, cwd) {
+    for session in ide_claude::history::list(&config, cwd) {
         if known.contains(&session.id) {
             continue;
         }
@@ -85,7 +85,7 @@ fn find_past_in(
     if let Some(entry) = entry {
         return Some(indexed(entry, session, transcript_in(config, cwd, session)));
     }
-    if let Some(past) = term_claude::history::find(config, cwd, session) {
+    if let Some(past) = ide_claude::history::find(config, cwd, session) {
         return Some(from_terminal(past));
     }
     codex()
@@ -105,7 +105,7 @@ fn indexed(entry: &ide_thread::IndexEntry, session: &str, transcript: Option<Pat
     }
 }
 
-fn from_terminal(session: term_claude::history::PastSession) -> Resume {
+fn from_terminal(session: ide_claude::history::PastSession) -> Resume {
     Resume {
         title: session.heading(),
         session: session.id,
@@ -117,7 +117,7 @@ fn from_terminal(session: term_claude::history::PastSession) -> Resume {
 
 /// Claude Code's configuration folder, as the login shell's `env` names it.
 pub fn config_dir(env: &[(String, String)]) -> PathBuf {
-    term_claude::history::config_dir(env)
+    ide_claude::history::config_dir(env)
 }
 
 fn transcript_in(config: &Path, cwd: &Path, session: &str) -> Option<PathBuf> {
@@ -126,14 +126,14 @@ fn transcript_in(config: &Path, cwd: &Path, session: &str) -> Option<PathBuf> {
     }
     let path = config
         .join("projects")
-        .join(term_claude::history::project_folder(cwd))
+        .join(ide_claude::history::project_folder(cwd))
         .join(format!("{session}.jsonl"));
     path.is_file().then_some(path)
 }
 
 /// `thread` with the conversation of the Claude transcript at `path`.
 pub fn rebuild(thread: Thread, path: &Path) -> std::io::Result<Thread> {
-    term_claude::history::rebuild(thread, path)
+    ide_claude::history::rebuild(thread, path)
 }
 
 const RETRY: Duration = Duration::from_secs(1);
@@ -304,7 +304,7 @@ mod tests {
         let dir = term_base::testing::scratch("find-past");
         let cwd = Path::new("/work/find-past");
         let config = dir.path().join("config");
-        let folder = config.join("projects").join(term_claude::history::project_folder(cwd));
+        let folder = config.join("projects").join(ide_claude::history::project_folder(cwd));
         std::fs::create_dir_all(&folder).unwrap();
         let prompt = r#"{"type":"user","uuid":"u","message":{"role":"user","content":[{"type":"text","text":"From a terminal"}]}}"#;
         for session in ["indexed", "terminal"] {

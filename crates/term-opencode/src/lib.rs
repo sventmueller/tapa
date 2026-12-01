@@ -3,7 +3,7 @@
 //! OpenCode offers beyond ACP. The API is the one OpenCode 2.2.6 describes in its OpenAPI schema
 //! (`tests/fixtures/openapi-2.2.6.json`); nothing of it leaves this crate but the thread model's types and the small
 //! result types of [`manage`]. An older OpenCode is refused with [`SessionError::Unsupported`], so the app can use
-//! `opencode acp` through `term-acp` instead.
+//! `opencode acp` through `ide-acp` instead.
 //!
 //! # Process and framing
 //!
@@ -130,6 +130,7 @@ pub mod version;
 
 pub use capabilities::{Agent, AgentMode, Capabilities, Model, ModelRef, Provider};
 pub use http::HttpError;
+pub use ide_agent_core::AgentSession;
 pub use launch::Launch;
 pub use manage::{
     Credential, CredentialKind, FileChange, McpConfig, McpServer, McpStatus, Revert, ServerInfo, SessionPage,
@@ -137,7 +138,6 @@ pub use manage::{
 };
 pub use mapping::Mapper;
 pub use session::{Choice, Event, Reply, ServerError, Session, SessionError};
-pub use term_agent_core::AgentSession;
 pub use version::{TESTED, Version};
 
 /// The id of the HTTP connection on its threads; the ACP route's preset is `opencode`.

@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "De app laadt het register alleen als je erom vraagt; hij installeert pas na je bevestiging, gecontroleerd tegen de controlesom van de versie.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Het register noemt geen checksum; de download wordt niet gecontroleerd.";
 "Das Register wurde nicht geladen" = "Het register is niet geladen";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "De release publiceert geen checksum waarmee de download kan worden gecontroleerd.";
 "Das Repository hat keine Arbeitskopie." = "De repository heeft geen werkkopie.";
 "Das Repository wird gelesen …" = "Repository lezen…";
 "Das Schreiben der Datei ist abgebrochen." = "Het schrijven van het bestand is afgebroken.";
 "Das Terminal konnte nicht starten: {}" = "De terminal kon niet starten: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Het certificaat van {} is ongeldig of niet vertrouwd, daarom laadt de pagina niet.";
+"Das installierte Programm startet nicht: {}" = "Het geïnstalleerde programma start niet: {}";
 "Das ist ein Ordner, keine Datei." = "Dit is een map, geen bestand.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Dit is geen sleutel van OpenAI (sk-…) of Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Dat kan de Vim-modus niet";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "De Mac is niet verbonden met het internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "De navigatiekolom, tabbladen, panelen, venstertitel en de balken van de editor volgen de interfacegrootte.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "De map van de werkruimte, waarin de tabbladen beginnen.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Er kon niet naar de map voor tools worden geschreven: {}";
 "Der Ordner ist kein Git-Repository." = "De map is geen Git-repository.";
 "Der Ordner ist nicht leer." = "De map is niet leeg.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "De map wordt niet gevolgd; Git kan de map en de inhoud niet herstellen.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Het instellingenbestand kan niet worden geschreven: {}";
 "Die Frage wurde abgebrochen." = "De vraag is geannuleerd.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "De andere kant heeft de verbinding geweigerd.";
+"Die Installation wurde abgebrochen." = "De installatie is geannuleerd.";
 "Die Installation wurde nicht bestätigt." = "De installatie is niet bevestigd.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "De codering van het bestand is onbekend; het wordt nooit bewaard.";
 "Die Regel ist leer." = "De regel is leeg.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} u";
 "{} h {} min" = "{} u {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} heeft geen toegang tot de microfoon. Sta het toe in Systeeminstellingen > Privacy en beveiliging > Microfoon.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} deed er te lang over en is gestopt.";
 "{} installieren?" = "{} installeren?";
+"{} ist fehlgeschlagen: {}" = "{} is mislukt: {}";
 "{} ist fertig." = "{} is klaar.";
 "{} ist mehrfach belegt: {}" = "{} is meer dan eens toegewezen: {}";
 "{} ist nicht gestartet" = "{} is niet gestart";
 "{} ist nicht installiert" = "{} is niet geïnstalleerd";
+"{} ist nicht installiert." = "{} is niet geïnstalleerd.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} is onleesbaar en blijft ongewijzigd, zodat er geen geïnstalleerde versie verloren gaat.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} kon niet worden teruggezet";

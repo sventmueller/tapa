@@ -17,7 +17,7 @@ use ide_thread::{EntryId, Status, Thread, UserMessage};
 use serde_json::Value;
 use term_process::Supervisor;
 
-use term_agent_core::SendFailure;
+use ide_agent_core::SendFailure;
 
 use crate::backend::{Backend, GRACE};
 use crate::feed::{Batch, Feeds, Signal};
@@ -357,7 +357,7 @@ impl Driver {
     /// sessions offer their settings as an ACP agent's.
     pub fn offer(&self) -> Option<crate::Offer> {
         self.backend
-            .get::<term_claude::Session>()
+            .get::<ide_claude::Session>()
             .map(|session| crate::Offer::of_claude(session.capabilities()))
     }
 

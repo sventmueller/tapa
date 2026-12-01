@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Η εφαρμογή φορτώνει το μητρώο μόνο όταν το ζητήσεις· εγκαθιστά μόνο μετά την επιβεβαίωσή σου, με έλεγχο έναντι του αθροίσματος ελέγχου της έκδοσης.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Το μητρώο δεν αναφέρει άθροισμα ελέγχου, οπότε η λήψη δεν θα ελεγχθεί.";
 "Das Register wurde nicht geladen" = "Το μητρώο δεν φορτώθηκε";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Η έκδοση δεν δημοσιεύει άθροισμα ελέγχου με το οποίο θα μπορούσε να ελεγχθεί η λήψη.";
 "Das Repository hat keine Arbeitskopie." = "Το αποθετήριο δεν έχει αντίγραφο εργασίας.";
 "Das Repository wird gelesen …" = "Ανάγνωση του αποθετηρίου…";
 "Das Schreiben der Datei ist abgebrochen." = "Η εγγραφή του αρχείου διακόπηκε.";
 "Das Terminal konnte nicht starten: {}" = "Δεν ήταν δυνατή η εκκίνηση του τερματικού: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Το πιστοποιητικό του {} δεν είναι έγκυρο ή αξιόπιστο, γι’ αυτό η σελίδα δεν φορτώνει.";
+"Das installierte Programm startet nicht: {}" = "Το εγκατεστημένο πρόγραμμα δεν ξεκινά: {}";
 "Das ist ein Ordner, keine Datei." = "Αυτό είναι φάκελος, όχι αρχείο.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Αυτό δεν είναι κλειδί του OpenAI (sk-…) ή του Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Η λειτουργία Vim δεν μπορεί να το κάνει αυτό";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Αυτό το Mac δεν είναι συνδεδεμένο στο Διαδίκτυο.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Η πλαϊνή στήλη, οι καρτέλες, τα πάνελ, ο τίτλος του παραθύρου και οι γραμμές του επεξεργαστή ακολουθούν το μέγεθος του περιβάλλοντος.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Ο φάκελος του χώρου εργασίας, στον οποίο ξεκινούν οι καρτέλες του.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Δεν ήταν δυνατή η εγγραφή στον φάκελο εργαλείων: {}";
 "Der Ordner ist kein Git-Repository." = "Ο φάκελος δεν είναι αποθετήριο Git.";
 "Der Ordner ist nicht leer." = "Ο φάκελος δεν είναι κενός.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Ο φάκελος δεν παρακολουθείται, οπότε το Git δεν μπορεί να επαναφέρει ούτε αυτόν ούτε το περιεχόμενό του.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Δεν είναι δυνατή η εγγραφή του αρχείου ρυθμίσεων: {}";
 "Die Frage wurde abgebrochen." = "Η ερώτηση ακυρώθηκε.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Η άλλη πλευρά απέρριψε τη σύνδεση.";
+"Die Installation wurde abgebrochen." = "Η εγκατάσταση ακυρώθηκε.";
 "Die Installation wurde nicht bestätigt." = "Η εγκατάσταση δεν επιβεβαιώθηκε.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Η κωδικοποίηση του αρχείου είναι άγνωστη, οπότε δεν αποθηκεύεται ποτέ.";
 "Die Regel ist leer." = "Ο κανόνας είναι κενός.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} ώ.";
 "{} h {} min" = "{} ώ. {} λεπ.";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "Το {} δεν έχει πρόσβαση στο μικρόφωνο. Επιτρέψτε την στις Ρυθμίσεις συστήματος, στην ενότητα Απόρρητο και ασφάλεια > Μικρόφωνο.";
+"{} hat zu lange gebraucht und wurde beendet." = "Το {} άργησε πολύ και τερματίστηκε.";
 "{} installieren?" = "Εγκατάσταση του {};";
+"{} ist fehlgeschlagen: {}" = "Το {} απέτυχε: {}";
 "{} ist fertig." = "Το {} τελείωσε.";
 "{} ist mehrfach belegt: {}" = "Το {} έχει αντιστοιχιστεί περισσότερες από μία φορές: {}";
 "{} ist nicht gestartet" = "Το {} δεν έχει ξεκινήσει";
 "{} ist nicht installiert" = "Το {} δεν έχει εγκατασταθεί";
+"{} ist nicht installiert." = "Το {} δεν είναι εγκατεστημένο.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Το {} δεν μπορεί να διαβαστεί και μένει ως έχει, ώστε να μη χαθεί καμία εγκατεστημένη έκδοση.";
 "{} k" = "{} χιλ.";
 "{} konnte nicht zurückgesetzt werden" = "Δεν ήταν δυνατή η επαναφορά του {}";

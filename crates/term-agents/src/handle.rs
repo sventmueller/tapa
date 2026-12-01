@@ -4,8 +4,8 @@
 
 use std::time::SystemTime;
 
+use ide_agent_core::AgentSession;
 use splat_i18n::t;
-use term_agent_core::AgentSession;
 use term_base::explain::{Explain, Explained};
 use term_process::ProcessId;
 
@@ -17,23 +17,23 @@ pub struct Handle(Inner);
 
 #[derive(Clone)]
 pub(crate) enum Inner {
-    Claude(term_claude::Session),
+    Claude(ide_claude::Session),
     Codex(term_codex::Session),
     OpenCode(term_opencode::Session),
-    Acp(term_acp::Session),
+    Acp(ide_acp::Session),
 }
 
 impl Handle {
     /// The handle of the session behind `backend`; none for the scripted session and a played recording.
     pub(crate) fn of(backend: &crate::backend::Backend) -> Option<Handle> {
-        let inner = if let Some(session) = backend.get::<term_claude::Session>() {
+        let inner = if let Some(session) = backend.get::<ide_claude::Session>() {
             Inner::Claude(session.clone())
         } else if let Some(session) = backend.get::<term_codex::Session>() {
             Inner::Codex(session.clone())
         } else if let Some(session) = backend.get::<term_opencode::Session>() {
             Inner::OpenCode(session.clone())
         } else {
-            Inner::Acp(backend.get::<term_acp::Session>()?.clone())
+            Inner::Acp(backend.get::<ide_acp::Session>()?.clone())
         };
         Some(Handle(inner))
     }
@@ -121,7 +121,7 @@ impl Handle {
     /// Has the session count exactly what fills its context window, which it then keeps on the thread.
     pub fn refresh_context(&self) {
         if let Inner::Claude(session) = &self.0 {
-            drop(session.context_usage(term_claude::control::ContextCount::Exact));
+            drop(session.context_usage(ide_claude::control::ContextCount::Exact));
         }
     }
 
@@ -148,7 +148,7 @@ impl Handle {
     pub fn set_permission_mode(&self, mode: &str, refused: impl FnOnce(String) + Send + 'static) {
         if let Inner::Claude(session) = &self.0 {
             session
-                .set_permission_mode(term_claude::PermissionMode::from(mode))
+                .set_permission_mode(ide_claude::PermissionMode::from(mode))
                 .then(move |answer| {
                     if let Err(error) = answer {
                         refused(error.explain());
@@ -160,7 +160,7 @@ impl Handle {
     /// Switches the session's reasoning effort to `level`, where the path can while it runs.
     pub fn set_effort(&self, level: &str) {
         if let Inner::Claude(session) = &self.0 {
-            session.set_effort(term_claude::Effort::from(level)).then(|_| ());
+            session.set_effort(ide_claude::Effort::from(level)).then(|_| ());
         }
     }
 
@@ -251,7 +251,7 @@ impl Handle {
 
 /// What an ACP session that is not there says to a sign-in.
 fn not_signed_in() -> String {
-    term_acp::SessionError::Closed.to_string()
+    ide_acp::SessionError::Closed.to_string()
 }
 
 /// What a sign-in says when no session is there to take it.
@@ -279,13 +279,13 @@ pub enum RemoteControl {
 }
 
 impl RemoteControl {
-    fn of_claude(remote: term_claude::RemoteControl) -> RemoteControl {
+    fn of_claude(remote: ide_claude::RemoteControl) -> RemoteControl {
         match remote {
-            term_claude::RemoteControl::Unavailable => RemoteControl::Unavailable,
-            term_claude::RemoteControl::Off => RemoteControl::Off,
-            term_claude::RemoteControl::Connecting => RemoteControl::Connecting,
-            term_claude::RemoteControl::Connected(url) => RemoteControl::Connected(url),
-            term_claude::RemoteControl::Failed(why) => RemoteControl::Failed(why),
+            ide_claude::RemoteControl::Unavailable => RemoteControl::Unavailable,
+            ide_claude::RemoteControl::Off => RemoteControl::Off,
+            ide_claude::RemoteControl::Connecting => RemoteControl::Connecting,
+            ide_claude::RemoteControl::Connected(url) => RemoteControl::Connected(url),
+            ide_claude::RemoteControl::Failed(why) => RemoteControl::Failed(why),
         }
     }
 
@@ -361,7 +361,7 @@ pub struct Offer {
 }
 
 impl Offer {
-    pub(crate) fn of_claude(caps: term_claude::Capabilities) -> Offer {
+    pub(crate) fn of_claude(caps: ide_claude::Capabilities) -> Offer {
         let commands = if caps.commands.is_empty() {
             caps.slash_commands.into_iter().map(|c| (c, String::new())).collect()
         } else {
@@ -405,20 +405,20 @@ mod tests {
             RemoteControl::Failed("Codex hat keine Verbindung zu OpenAI".into())
         );
         assert_eq!(
-            RemoteControl::of_claude(term_claude::RemoteControl::default()),
+            RemoteControl::of_claude(ide_claude::RemoteControl::default()),
             RemoteControl::Unavailable
         );
     }
 
     #[test]
     fn the_commands_the_cli_describes_go_before_its_bare_list() {
-        let mut caps = term_claude::Capabilities::default();
+        let mut caps = ide_claude::Capabilities::default();
         caps.slash_commands = vec!["compact".into()];
         assert_eq!(
             Offer::of_claude(caps.clone()).commands,
             [("compact".to_string(), String::new())]
         );
-        let mut review = term_claude::control::CommandInfo::default();
+        let mut review = ide_claude::control::CommandInfo::default();
         review.name = "review".into();
         review.description = "Reviews".into();
         caps.commands = vec![review];

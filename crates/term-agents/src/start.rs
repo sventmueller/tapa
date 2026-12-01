@@ -98,14 +98,14 @@ struct Common {
 /// The agent a new thread names, as the agent tab names it for the same path.
 fn agent_id(path: &AgentPath) -> String {
     match path {
-        AgentPath::Claude { .. } => term_claude::AGENT.into(),
+        AgentPath::Claude { .. } => ide_claude::AGENT.into(),
         AgentPath::Codex { .. } => term_codex::AGENT.into(),
         AgentPath::OpenCode { .. } => term_opencode::AGENT.into(),
         AgentPath::Acp(launch) => launch.agent.clone(),
         #[cfg(any(test, feature = "selftest"))]
         AgentPath::Scripted(_) => "script".into(),
         #[cfg(any(test, feature = "selftest"))]
-        AgentPath::Replay(_) => term_claude::AGENT.into(),
+        AgentPath::Replay(_) => ide_claude::AGENT.into(),
     }
 }
 
@@ -114,8 +114,8 @@ fn claude_launch(
     program: std::path::PathBuf,
     (remote_control, rewind): (Option<bool>, Option<ide_thread::Rewind>),
     common: &mut Common,
-) -> term_claude::Launch {
-    let mut launch = term_claude::Launch::new(program, std::mem::take(&mut common.env), &common.folder);
+) -> ide_claude::Launch {
+    let mut launch = ide_claude::Launch::new(program, std::mem::take(&mut common.env), &common.folder);
     launch.model = common.model.take();
     launch.effort = common.effort.take();
     launch.resume = common.resume.take();
@@ -140,10 +140,10 @@ fn claude(
     inbox: &Arc<Inbox>,
 ) -> Result<Backend, LaunchError> {
     let launch = claude_launch(program, claude, &mut common);
-    term_claude::Session::start(supervisor, &launch, common.thread, inbox.sink())
+    ide_claude::Session::start(supervisor, &launch, common.thread, inbox.sink())
         .map(Backend::new)
         .map_err(|error| match error {
-            term_claude::SessionError::NotFound(program) => LaunchError::NotFound(program),
+            ide_claude::SessionError::NotFound(program) => LaunchError::NotFound(program),
             other => LaunchError::Start(other.to_string()),
         })
 }
@@ -200,7 +200,7 @@ fn opencode(
 }
 
 fn acp(
-    mut launch: term_acp::Launch,
+    mut launch: ide_acp::Launch,
     common: Common,
     supervisor: &Supervisor,
     inbox: &Arc<Inbox>,
@@ -210,12 +210,12 @@ fn acp(
     if common.resume.is_some() {
         launch.resume = common.resume;
     }
-    term_acp::Session::start(supervisor, launch, common.thread, inbox.sink())
+    ide_acp::Session::start(supervisor, launch, common.thread, inbox.sink())
         .map(Backend::new)
         .map_err(|error| match error {
-            term_acp::SessionError::NotFound(program) => LaunchError::NotFound(program),
-            term_acp::SessionError::Start(why) => LaunchError::Start(why),
-            error @ term_acp::SessionError::Untrusted(_) => LaunchError::Untrusted(error.explain()),
+            ide_acp::SessionError::NotFound(program) => LaunchError::NotFound(program),
+            ide_acp::SessionError::Start(why) => LaunchError::Start(why),
+            error @ ide_acp::SessionError::Untrusted(_) => LaunchError::Untrusted(error.explain()),
             other => LaunchError::Start(other.to_string()),
         })
 }

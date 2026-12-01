@@ -223,14 +223,17 @@ pub(crate) fn claude_args(dir: &Path) -> Vec<String> {
     args.lines().map(str::to_string).collect()
 }
 
-/// The frames the CLI printed in the recording `name` of `term-claude`, before any line containing `until`.
+/// The frames the CLI printed in the recording `name` of `ide-claude`, before any line containing `until`.
 pub(crate) fn recorded(name: &str, until: Option<&str>) -> Vec<String> {
-    let path = format!("{}/../term-claude/tests/fixtures/{name}", env!("CARGO_MANIFEST_DIR"));
+    let path = format!(
+        "{}/../../../dango/crates/ide-claude/tests/fixtures/{name}",
+        env!("CARGO_MANIFEST_DIR")
+    );
     std::fs::read_to_string(path)
         .unwrap()
         .lines()
         .take_while(|l| until.is_none_or(|u| !l.contains(u)))
-        .filter(|l| !l.starts_with(term_claude::replay::SENT) && !l.contains("control_response"))
+        .filter(|l| !l.starts_with(ide_claude::replay::SENT) && !l.contains("control_response"))
         .map(str::to_string)
         .collect()
 }

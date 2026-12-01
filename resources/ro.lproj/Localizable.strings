@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Aplicația încarcă registrul doar când îl cereți; instalează doar după confirmarea dvs., verificând suma de control a versiunii.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registrul nu indică nicio sumă de control; descărcarea nu este verificată.";
 "Das Register wurde nicht geladen" = "Registrul nu a fost încărcat";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Versiunea publicată nu oferă nicio sumă de control cu care să se poată verifica descărcarea.";
 "Das Repository hat keine Arbeitskopie." = "Depozitul nu are o copie de lucru.";
 "Das Repository wird gelesen …" = "Se citește depozitul…";
 "Das Schreiben der Datei ist abgebrochen." = "Scrierea fișierului a fost întreruptă.";
 "Das Terminal konnte nicht starten: {}" = "Terminalul nu a putut porni: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certificatul pentru {} nu este valid sau nu este de încredere, de aceea pagina nu se încarcă.";
+"Das installierte Programm startet nicht: {}" = "Programul instalat nu pornește: {}";
 "Das ist ein Ordner, keine Datei." = "Acesta este un dosar, nu un fișier.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Aceasta nu este o cheie OpenAI (sk-…) sau Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Modul Vim nu poate face asta";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Acest Mac nu este conectat la internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Bara laterală, filele, panourile, titlul ferestrei și barele editorului urmează dimensiunea interfeței.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Dosarul spațiului de lucru, în care încep filele sale.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Dosarul pentru instrumente nu a putut fi scris: {}";
 "Der Ordner ist kein Git-Repository." = "Dosarul nu este un depozit Git.";
 "Der Ordner ist nicht leer." = "Dosarul nu este gol.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Dosarul nu este versionat; Git nu îl poate restabili, nici conținutul său.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Fișierul de configurări nu poate fi scris: {}";
 "Die Frage wurde abgebrochen." = "Întrebarea a fost anulată.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Cealaltă parte a refuzat conexiunea.";
+"Die Installation wurde abgebrochen." = "Instalarea a fost anulată.";
 "Die Installation wurde nicht bestätigt." = "Instalarea nu a fost confirmată.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Codificarea fișierului este necunoscută; fișierul nu este salvat niciodată.";
 "Die Regel ist leer." = "Regula este goală.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} nu are acces la microfon. Permiteți accesul în Configurări sistem > Intimitate și securitate > Microfon.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} a durat prea mult și a fost oprit.";
 "{} installieren?" = "Instalați {}?";
+"{} ist fehlgeschlagen: {}" = "{} a eșuat: {}";
 "{} ist fertig." = "{} a terminat.";
 "{} ist mehrfach belegt: {}" = "{} este atribuit de mai multe ori: {}";
 "{} ist nicht gestartet" = "{} nu a pornit";
 "{} ist nicht installiert" = "{} nu este instalat";
+"{} ist nicht installiert." = "{} nu este instalat.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nu poate fi citit și rămâne neschimbat, ca să nu se piardă nicio versiune instalată.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} nu a putut fi readus la versiunea anterioară";

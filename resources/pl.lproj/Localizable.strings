@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Aplikacja wczytuje rejestr tylko na twoje żądanie; instaluje dopiero po twoim potwierdzeniu, sprawdzając sumę kontrolną wersji.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Rejestr nie podaje sumy kontrolnej; pobrany plik nie jest sprawdzany.";
 "Das Register wurde nicht geladen" = "Rejestr nie został wczytany";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Wydanie nie publikuje sumy kontrolnej, względem której można by sprawdzić pobrany plik.";
 "Das Repository hat keine Arbeitskopie." = "Repozytorium nie ma kopii roboczej.";
 "Das Repository wird gelesen …" = "Odczytywanie repozytorium…";
 "Das Schreiben der Datei ist abgebrochen." = "Zapis pliku został przerwany.";
 "Das Terminal konnte nicht starten: {}" = "Nie można uruchomić terminala: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certyfikat {} jest nieprawidłowy lub niezaufany, więc strona się nie wczytuje.";
+"Das installierte Programm startet nicht: {}" = "Zainstalowany program się nie uruchamia: {}";
 "Das ist ein Ordner, keine Datei." = "To jest folder, a nie plik.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "To nie jest klucz OpenAI (sk-…) ani Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Tryb Vim tego nie potrafi";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Mac nie jest połączony z internetem.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Pasek boczny, karty, panele, tytuł okna i paski edytora dopasowują się do rozmiaru interfejsu.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Folder obszaru roboczego, w którym zaczynają jego karty.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Nie udało się zapisać w folderze narzędzi: {}";
 "Der Ordner ist kein Git-Repository." = "Ten folder nie jest repozytorium Git.";
 "Der Ordner ist nicht leer." = "Folder nie jest pusty.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Folder nie jest śledzony; Git nie może przywrócić ani jego, ani jego zawartości.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Nie można zapisać pliku ustawień: {}";
 "Die Frage wurde abgebrochen." = "Pytanie zostało anulowane.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Druga strona odrzuciła połączenie.";
+"Die Installation wurde abgebrochen." = "Instalacja została anulowana.";
 "Die Installation wurde nicht bestätigt." = "Instalacja nie została potwierdzona.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kodowanie pliku jest nieznane; plik nigdy nie jest zachowywany.";
 "Die Regel ist leer." = "Reguła jest pusta.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} godz.";
 "{} h {} min" = "{} godz. {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} nie ma dostępu do mikrofonu. Pozwól na to w Ustawieniach systemowych > Prywatność i ochrona > Mikrofon.";
+"{} hat zu lange gebraucht und wurde beendet." = "{} działał zbyt długo i został zatrzymany.";
 "{} installieren?" = "Zainstalować {}?";
+"{} ist fehlgeschlagen: {}" = "{} – niepowodzenie: {}";
 "{} ist fertig." = "{} – gotowe.";
 "{} ist mehrfach belegt: {}" = "{} jest przypisany wielokrotnie: {}";
 "{} ist nicht gestartet" = "{} nie został uruchomiony";
 "{} ist nicht installiert" = "{} nie jest zainstalowany";
+"{} ist nicht installiert." = "Nie zainstalowano: {}.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Nie można odczytać {}; plik pozostaje bez zmian, aby nie utracić żadnej zainstalowanej wersji.";
 "{} k" = "{} tys.";
 "{} konnte nicht zurückgesetzt werden" = "Nie można cofnąć {}";

@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "แอปจะโหลดรีจิสทรีเมื่อคุณขอเท่านั้น และจะติดตั้งหลังจากคุณยืนยันแล้วเท่านั้น โดยตรวจสอบกับเช็กซัมของเวอร์ชัน";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "รีจิสทรีไม่ได้ระบุเช็คซัม การดาวน์โหลดจึงไม่ได้รับการตรวจสอบ";
 "Das Register wurde nicht geladen" = "ไม่ได้โหลดรีจิสทรี";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "รีลีสไม่ได้เผยแพร่เช็คซัมที่ใช้ตรวจสอบการดาวน์โหลดได้";
 "Das Repository hat keine Arbeitskopie." = "Repository ไม่มีสำเนาที่ใช้งาน";
 "Das Repository wird gelesen …" = "กำลังอ่าน Repository…";
 "Das Schreiben der Datei ist abgebrochen." = "การเขียนไฟล์ถูกยกเลิกกลางคัน";
 "Das Terminal konnte nicht starten: {}" = "ไม่สามารถเริ่มเทอร์มินัลได้: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "ใบรับรองของ {} ไม่ถูกต้องหรือไม่น่าเชื่อถือ หน้าเว็บจึงไม่โหลด";
+"Das installierte Programm startet nicht: {}" = "โปรแกรมที่ติดตั้งไม่เริ่มทำงาน: {}";
 "Das ist ein Ordner, keine Datei." = "นี่คือโฟลเดอร์ ไม่ใช่ไฟล์";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "นี่ไม่ใช่คีย์ของ OpenAI (sk-…) หรือ Groq (gsk_…)";
 "Das kann der Vim-Modus nicht" = "โหมด Vim ทำสิ่งนี้ไม่ได้";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Mac เครื่องนี้ไม่ได้เชื่อมต่อกับอินเทอร์เน็ต";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "แถบด้านข้าง แถบ แผง ชื่อหน้าต่าง และแถบของตัวแก้ไขจะใช้ขนาดตามอินเทอร์เฟซ";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "โฟลเดอร์ของพื้นที่ทำงาน ซึ่งแถบต่างๆ จะเริ่มในนั้น";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "ไม่สามารถเขียนโฟลเดอร์เครื่องมือได้: {}";
 "Der Ordner ist kein Git-Repository." = "โฟลเดอร์นี้ไม่ใช่ Git Repository";
 "Der Ordner ist nicht leer." = "โฟลเดอร์ไม่ว่าง";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "โฟลเดอร์นี้ไม่ได้ติดตามโดย Git จึงไม่สามารถกู้คืนโฟลเดอร์และสิ่งที่อยู่ข้างในได้";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "ไม่สามารถเขียนไฟล์การตั้งค่าได้: {}";
 "Die Frage wurde abgebrochen." = "ยกเลิกคำถามแล้ว";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "ปลายทางปฏิเสธการเชื่อมต่อ";
+"Die Installation wurde abgebrochen." = "การติดตั้งถูกยกเลิก";
 "Die Installation wurde nicht bestätigt." = "การติดตั้งไม่ได้รับการยืนยัน";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "ไม่ทราบการเข้ารหัสของไฟล์ ไฟล์จะไม่ถูกบันทึก";
 "Die Regel ist leer." = "กฎว่างเปล่า";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} ชม.";
 "{} h {} min" = "{} ชม. {} นาที";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} ไม่มีสิทธิ์เข้าถึงไมโครโฟน ให้อนุญาตในการตั้งค่าระบบ > ความเป็นส่วนตัวและความปลอดภัย > ไมโครโฟน";
+"{} hat zu lange gebraucht und wurde beendet." = "{} ใช้เวลานานเกินไปและถูกหยุด";
 "{} installieren?" = "ติดตั้ง {} หรือไม่";
+"{} ist fehlgeschlagen: {}" = "{} ล้มเหลว: {}";
 "{} ist fertig." = "{} เสร็จแล้ว";
 "{} ist mehrfach belegt: {}" = "{} ถูกกำหนดไว้มากกว่าหนึ่งครั้ง: {}";
 "{} ist nicht gestartet" = "{} ยังไม่ได้เริ่มทำงาน";
 "{} ist nicht installiert" = "{} ยังไม่ได้ติดตั้ง";
+"{} ist nicht installiert." = "ยังไม่ได้ติดตั้ง {}";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "อ่าน {} ไม่ได้ จึงคงไว้ตามเดิมเพื่อไม่ให้เวอร์ชันที่ติดตั้งไว้สูญหาย";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "ไม่สามารถย้อนกลับ {} ได้";

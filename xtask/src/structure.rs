@@ -97,8 +97,6 @@ fn product_names() -> Result<Vec<String>, String> {
 /// Whether `line` names one of Dango's crates, which the copy renamed.
 fn leftover(line: &str) -> bool {
     [
-        "ide_acp",
-        "ide_claude",
         "ide_codex",
         "ide_document",
         "ide_git",
@@ -110,8 +108,6 @@ fn leftover(line: &str) -> bool {
         "ide_terminal",
         "ide_ui_browser",
         "ide_ui_dictation",
-        "ide-acp",
-        "ide-claude",
         "ide-codex",
         "ide-document",
         "ide-git",
@@ -165,6 +161,10 @@ mod tests {
         assert!(
             !super::leftover("use ide_thread::Thread;"),
             "shared since phase 15 stage 3"
+        );
+        assert!(
+            !super::leftover("use ide_claude::Session;") && !super::leftover("ide-acp.workspace = true"),
+            "shared since phase 15 stage 3 (core, ACP, Claude)"
         );
         assert!(super::leftover("use ide_ui_agent::AgentTab;"));
         assert!(super::leftover("ide-ui-git.workspace = true"));

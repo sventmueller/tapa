@@ -9,20 +9,20 @@ default-members = [".", "crates/*"]
 modalkit = { path = "../dango/vendor/modalkit" }
 
 [workspace.dependencies]
+ide-acp = { path = "../dango/crates/ide-acp" }
+ide-agent-core = { path = "../dango/crates/ide-agent-core" }
+ide-claude = { path = "../dango/crates/ide-claude" }
 ide-core = { path = "../dango/crates/ide-core" }
+ide-net = { path = "../dango/crates/ide-net" }
 ide-thread = { path = "../dango/crates/ide-thread" }
 ide-ui-common = { path = "../dango/crates/ide-ui-common" }
 ide-vim = { path = "../dango/crates/ide-vim" }
-term-acp = { path = "crates/term-acp" }
-term-agent-core = { path = "crates/term-agent-core" }
 term-agents = { path = "crates/term-agents" }
 term-base = { path = "../dango/crates/term-base" }
-term-claude = { path = "crates/term-claude" }
 term-codex = { path = "crates/term-codex" }
 term-config = { path = "../dango/crates/term-config" }
 term-document = { path = "crates/term-document" }
 term-git = { path = "crates/term-git" }
-term-net = { path = "crates/term-net" }
 term-opencode = { path = "crates/term-opencode" }
 term-panes = { path = "crates/term-panes" }
 term-process = { path = "../dango/crates/term-process" }
@@ -57,7 +57,6 @@ splat-editor-state = { path = "../splat/crates/splat-editor-state" }
 splat-render = { path = "../splat/crates/splat-render" }
 # The owner's dictation library; it builds whisper.cpp with cmake, so only the feature `dictation` links it.
 lowspeak = { path = "../lowspeak" }
-base64 = "0.23.1"
 block2 = "0.6.2"
 dispatch2 = "0.3"
 ignore = "0.4.35"
@@ -166,7 +165,7 @@ term-ui-panes.workspace = true
 term-ui-sidebar.workspace = true
 term-ui-agent.workspace = true
 term-agents.workspace = true
-term-claude.workspace = true
+ide-claude.workspace = true
 term-ui-browser.workspace = true
 term-ui-editor.workspace = true
 term-ui-files.workspace = true
@@ -176,7 +175,7 @@ splat-decoder.workspace = true
 # Dictation through Lowspeak, which builds whisper.cpp with cmake; only the feature `dictation` builds it.
 term-ui-dictation = { workspace = true, optional = true }
 lowspeak = { workspace = true, optional = true }
-term-acp.workspace = true
+ide-acp.workspace = true
 # The stand-ins the self-test's agent tabs talk to.
 term-codex = { workspace = true, optional = true }
 term-opencode = { workspace = true, optional = true }

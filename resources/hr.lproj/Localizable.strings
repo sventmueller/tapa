@@ -256,11 +256,13 @@
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Aplikacija učitava registar samo kad to zatražiš; instalira tek nakon tvoje potvrde, uz provjeru kontrolnog zbroja verzije.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registar ne navodi kontrolni zbroj; preuzimanje se neće provjeriti.";
 "Das Register wurde nicht geladen" = "Registar nije učitan";
+"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Izdanje ne objavljuje kontrolni zbroj prema kojem bi se preuzimanje moglo provjeriti.";
 "Das Repository hat keine Arbeitskopie." = "Repozitorij nema radnu kopiju.";
 "Das Repository wird gelesen …" = "Čitanje repozitorija…";
 "Das Schreiben der Datei ist abgebrochen." = "Pisanje datoteke je prekinuto.";
 "Das Terminal konnte nicht starten: {}" = "Terminal se nije mogao pokrenuti: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikat za {} nije valjan ili nije pouzdan pa se stranica ne učitava.";
+"Das installierte Programm startet nicht: {}" = "Instalirani program se ne pokreće: {}";
 "Das ist ein Ordner, keine Datei." = "Ovo je mapa, a ne datoteka.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "To nije ključ za OpenAI (sk-…) ili Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Način rada Vim to ne može učiniti";
@@ -307,6 +309,7 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Ovaj Mac nije spojen na internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Bočna traka, kartice, paneli, naslov prozora i trake uređivača prate veličinu sučelja.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Mapa radnog prostora u kojoj počinju njegove kartice.";
+"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "U mapu za alate nije se moglo pisati: {}";
 "Der Ordner ist kein Git-Repository." = "Mapa nije Git repozitorij.";
 "Der Ordner ist nicht leer." = "Mapa nije prazna.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mapa nije praćena; Git ne može vratiti ni nju ni njezin sadržaj.";
@@ -355,6 +358,7 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Datoteka postavki ne može se zapisati: {}";
 "Die Frage wurde abgebrochen." = "Pitanje je otkazano.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Druga strana odbila je vezu.";
+"Die Installation wurde abgebrochen." = "Instalacija je prekinuta.";
 "Die Installation wurde nicht bestätigt." = "Instalacija nije potvrđena.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kodiranje datoteke nije poznato; datoteka se nikad ne sprema.";
 "Die Regel ist leer." = "Pravilo je prazno.";
@@ -1383,11 +1387,14 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} nema pristup mikrofonu. Dozvolite ga u Postavkama sustava pod Privatnost i sigurnost > Mikrofon.";
+"{} hat zu lange gebraucht und wurde beendet." = "Program {} radio je predugo i zaustavljen je.";
 "{} installieren?" = "Instalirati {}?";
+"{} ist fehlgeschlagen: {}" = "Program {} nije uspio: {}";
 "{} ist fertig." = "{} je završio.";
 "{} ist mehrfach belegt: {}" = "{} je dodijeljeno više puta: {}";
 "{} ist nicht gestartet" = "{} nije pokrenut";
 "{} ist nicht installiert" = "{} nije instaliran";
+"{} ist nicht installiert." = "{} nije instaliran.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nije moguće pročitati i ostaje nepromijenjeno kako se nijedna instalirana verzija ne bi izgubila.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} nije moguće vratiti na prethodnu verziju";
