@@ -11,12 +11,22 @@ platforms = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
 [traversal-excludes]
 workspace-members = ["xtask"]
 
-# Members are simulated with all their features, so the self-test hooks of Splat would reach every build, the release
-# included.
+# Members are simulated with all their features, so the self-test and testing hooks of Splat and of the crates Tapa takes
+# from Dango would reach every build, the release included.
 [final-excludes]
 third-party = [
     { name = "splat-decoder", path = "../splat/crates/splat-decoder" },
     { name = "splat-editor-state", path = "../splat/crates/splat-editor-state" },
     { name = "splat-markdown", path = "../splat/crates/splat-markdown" },
     { name = "splat-render", path = "../splat/crates/splat-render" },
+    { name = "term-base", path = "../dango/crates/term-base" },
+    { name = "term-config", path = "../dango/crates/term-config" },
+    { name = "term-process", path = "../dango/crates/term-process" },
+    { name = "term-remote", path = "../dango/crates/term-remote" },
+    { name = "term-render", path = "../dango/crates/term-render" },
+    { name = "term-session", path = "../dango/crates/term-session" },
+    { name = "term-suggest", path = "../dango/crates/term-suggest" },
+    { name = "term-ui", path = "../dango/crates/term-ui" },
+    { name = "term-vim", path = "../dango/crates/term-vim" },
+    { name = "term-vt", path = "../dango/crates/term-vt" },
 ]

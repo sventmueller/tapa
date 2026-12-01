@@ -13,7 +13,7 @@ use crate::*;
 pub(crate) const BRANCH: &str = "main";
 
 /// The checkouts beside the repository that the workspace builds crates from by path.
-pub(crate) const SIBLINGS: [&str; 2] = ["splat", "lowspeak"];
+pub(crate) const SIBLINGS: [&str; 3] = ["splat", "lowspeak", "dango"];
 
 /// The folder of the fingerprint's tree that records the siblings as gitlinks, which a tree holds without the
 /// objects they name.

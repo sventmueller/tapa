@@ -42,9 +42,8 @@ check-dictation: ## Clippy and the tests of the app and term-ui-dictation with d
 sweep: ## Remove what no build read lately from the build folders shared by all workspaces; DRY=1 only reports
 	cargo xtask sweep $(if $(DRY),--dry-run)
 
-check: sweep lint ## sweep and lint, then all tests and those of the vendored modalkit; needs no window and no network
+check: sweep lint ## sweep and lint, then all tests; needs no window and no network (modalkit's tests run in Dango, which vendors it)
 	cargo test --workspace
-	CARGO_TARGET_DIR=target/modalkit cargo test --locked --manifest-path vendor/modalkit/Cargo.toml --lib
 
 audit: ## The RustSec advisories of every dependency with cargo-deny; needs the network
 	cargo deny check --hide-inclusion-graph advisories

@@ -34,8 +34,11 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
 /// The budgets the crates measure themselves: throughput of the session, the slowest key of the vim copy.
 fn crates() -> Result<(), String> {
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
+    let dango = root().join("../dango/Cargo.toml");
     execute(Command::new(&cargo).current_dir(root()).args([
         "test",
+        "--manifest-path",
+        &dango.to_string_lossy(),
         "--release",
         "-p",
         "term-session",
@@ -47,6 +50,8 @@ fn crates() -> Result<(), String> {
     ]))?;
     execute(Command::new(&cargo).current_dir(root()).args([
         "test",
+        "--manifest-path",
+        &dango.to_string_lossy(),
         "--release",
         "-p",
         "term-vim",

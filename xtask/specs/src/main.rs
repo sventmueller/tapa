@@ -45,7 +45,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     };
     let output = std::env::args().nth(2).map_or_else(
-        || Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/term-suggest/specs/fig.tsv"),
+        || Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../dango/crates/term-suggest/specs/fig.tsv"),
         PathBuf::from,
     );
     match convert(&checkout.join("src"), &output) {

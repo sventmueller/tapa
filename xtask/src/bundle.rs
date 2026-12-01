@@ -434,8 +434,8 @@ pub(crate) const FINDER_STORE: &str = ".DS_Store";
 
 /// The Fig specs, which term-suggest maps from the app's resources (E8), and their license.
 const SPECS: [&str; 2] = [
-    "crates/term-suggest/specs/fig.tsv",
-    "crates/term-suggest/specs/LICENSE-fig",
+    "../dango/crates/term-suggest/specs/fig.tsv",
+    "../dango/crates/term-suggest/specs/LICENSE-fig",
 ];
 
 /// Copies `SPECS` from the workspace at `root` into `resources` under their own names.
@@ -535,7 +535,7 @@ mod tests {
     fn the_fig_specs_lie_in_the_resources_under_their_own_name() {
         let resources = crate::shell::fake::scratch("bundle-specs");
         copy_specs(&root(), &resources).unwrap();
-        let specs = root().join("crates/term-suggest/specs");
+        let specs = root().join("../dango/crates/term-suggest/specs");
         assert_eq!(
             std::fs::read(resources.join("fig.tsv")).unwrap(),
             std::fs::read(specs.join("fig.tsv")).unwrap()

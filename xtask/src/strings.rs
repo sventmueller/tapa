@@ -20,7 +20,8 @@ const SOURCE: &str = "de";
 
 type Entries = BTreeMap<String, String>;
 
-/// The folders whose code and `strings/` count: the app's and each crate's.
+/// The folders whose code and `strings/` count: the app's, each crate's and those of the crates Tapa takes from Dango
+/// (E28), which bring their texts along.
 fn parts() -> Vec<PathBuf> {
     let mut parts = vec![root()];
     if let Ok(entries) = std::fs::read_dir(root().join("crates")) {
@@ -28,7 +29,22 @@ fn parts() -> Vec<PathBuf> {
         crates.sort();
         parts.extend(crates);
     }
+    let manifest = std::fs::read_to_string(root().join("Cargo.toml")).unwrap_or_default();
+    parts.extend(shared_crates(&manifest).into_iter().map(|path| root().join(path)));
     parts
+}
+
+/// The paths of the crates `manifest` takes from `../dango/crates`.
+fn shared_crates(manifest: &str) -> Vec<String> {
+    let mut paths: Vec<String> = manifest
+        .lines()
+        .filter_map(|line| line.split("path = \"").nth(1)?.split('"').next())
+        .filter(|path| path.starts_with("../dango/crates/"))
+        .map(str::to_string)
+        .collect();
+    paths.sort();
+    paths.dedup();
+    paths
 }
 
 /// The entries of a `.strings` file.
@@ -321,6 +337,12 @@ pub(crate) fn print_alike() -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_crates_taken_from_dango_count_with_their_texts() {
+        let manifest = "term-ui = { path = \"../dango/crates/term-ui\" }\nterm-acp = { path = \"crates/term-acp\" }\n";
+        assert_eq!(shared_crates(manifest), ["../dango/crates/term-ui"]);
+    }
 
     #[test]
     fn entries_with_escaped_quotes_read() {

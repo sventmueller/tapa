@@ -1,37 +1,37 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "xtask"]
-exclude = ["fuzz", "vendor/modalkit"]
+exclude = ["fuzz"]
 default-members = [".", "crates/*"]
 
-# modalkit with the patches in vendor/modalkit/PATCHES.md.
+# modalkit with the patches in Dango's vendor/modalkit/PATCHES.md; the terminal crates that use it live there (E28).
 [patch.crates-io]
-modalkit = { path = "vendor/modalkit" }
+modalkit = { path = "../dango/vendor/modalkit" }
 
 [workspace.dependencies]
 term-acp = { path = "crates/term-acp" }
 term-agent-core = { path = "crates/term-agent-core" }
 term-agents = { path = "crates/term-agents" }
-term-base = { path = "crates/term-base" }
+term-base = { path = "../dango/crates/term-base" }
 term-claude = { path = "crates/term-claude" }
 term-codex = { path = "crates/term-codex" }
-term-config = { path = "crates/term-config" }
+term-config = { path = "../dango/crates/term-config" }
 term-document = { path = "crates/term-document" }
 term-git = { path = "crates/term-git" }
 term-net = { path = "crates/term-net" }
 term-opencode = { path = "crates/term-opencode" }
 term-panes = { path = "crates/term-panes" }
-term-process = { path = "crates/term-process" }
+term-process = { path = "../dango/crates/term-process" }
 term-product = { path = "crates/term-product" }
 term-project = { path = "crates/term-project" }
-term-remote = { path = "crates/term-remote" }
-term-render = { path = "crates/term-render" }
+term-remote = { path = "../dango/crates/term-remote" }
+term-render = { path = "../dango/crates/term-render" }
 term-restore = { path = "crates/term-restore" }
 term-seal = { path = "crates/term-seal" }
-term-session = { path = "crates/term-session" }
-term-suggest = { path = "crates/term-suggest" }
+term-session = { path = "../dango/crates/term-session" }
+term-suggest = { path = "../dango/crates/term-suggest" }
 term-thread = { path = "crates/term-thread" }
-term-ui = { path = "crates/term-ui" }
+term-ui = { path = "../dango/crates/term-ui" }
 term-ui-agent = { path = "crates/term-ui-agent" }
 term-ui-browser = { path = "crates/term-ui-browser" }
 term-ui-dictation = { path = "crates/term-ui-dictation" }
@@ -42,8 +42,7 @@ term-ui-icons = { path = "crates/term-ui-icons" }
 term-ui-panes = { path = "crates/term-ui-panes" }
 term-ui-preview = { path = "crates/term-ui-preview" }
 term-ui-sidebar = { path = "crates/term-ui-sidebar" }
-term-vim = { path = "crates/term-vim" }
-term-vt = { path = "crates/term-vt" }
+term-vim = { path = "../dango/crates/term-vim" }
 term-workspace-hack = { path = "crates/term-workspace-hack" }
 splat-decoder = { path = "../splat/crates/splat-decoder" }
 splat-file-state = { path = "../splat/crates/splat-file-state" }
@@ -61,7 +60,6 @@ block2 = "0.6.2"
 dispatch2 = "0.3"
 ignore = "0.4.35"
 libc = "0.2"
-memchr = "2"
 notify = { version = "9.0.0", default-features = false, features = ["macos_fsevent"] }
 objc2 = "0.6.5"
 objc2-app-kit = "0.3.2"
@@ -70,11 +68,9 @@ objc2-av-foundation = "0.3.2"
 objc2-core-foundation = "0.3.2"
 objc2-core-graphics = "0.3.2"
 objc2-core-image = "0.3.2"
-objc2-core-text = "0.3.2"
 objc2-foundation = "0.3.2"
 objc2-security = { version = "0.3.2", default-features = false }
 objc2-web-kit = "0.3.2"
-objc2-metal = "0.3.2"
 objc2-quartz-core = { version = "0.3.2", features = ["objc2-core-graphics", "objc2-metal"] }
 objc2-user-notifications = { version = "0.3.2", default-features = false, features = [
     "std",
@@ -91,11 +87,9 @@ objc2-user-notifications = { version = "0.3.2", default-features = false, featur
     "UNNotificationTrigger",
     "UNUserNotificationCenter",
 ] }
-polling = "3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 similar = { version = "3.2.1", default-features = false, features = ["std"] }
-toml = "1.2"
 toml_edit = "0.25"
 
 [workspace.package]
