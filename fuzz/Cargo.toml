@@ -3,6 +3,6 @@
 resolver = "3"
 members = ["term-*"]
 
-# As in the main workspace, which term-ui's term-vim needs.
+# As in the main workspace, which term-ui's ide-vim needs.
 [patch.crates-io]
 modalkit = { path = "../../dango/vendor/modalkit" }

@@ -569,7 +569,7 @@ mod tests {
         let held = reader.join().unwrap();
         let thread = looked_up.recv_timeout(std::time::Duration::from_secs(10)).unwrap();
         assert!(
-            thread.as_deref().is_some_and(|name| name.starts_with("term-work")),
+            thread.as_deref().is_some_and(|name| name.starts_with("ide-work")),
             "{thread:?}"
         );
         assert!(

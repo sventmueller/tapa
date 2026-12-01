@@ -1,4 +1,4 @@
-//! The Vim mode of the editor (Dango B26, E105, E106), off by default, from Editor ▸ Vim-Modus: `term_vim` decides what
+//! The Vim mode of the editor (Dango B26, E105, E106), off by default, from Editor ▸ Vim-Modus: `ide_vim` decides what
 //! a key does on its copy of the text, and this module feeds it the keys and applies what it hands back. Every key goes
 //! through the input context, so that dead keys of a German keyboard work; in Normal and Visual mode `insertText:` and
 //! `doCommandBySelector:` give their result to Vim instead of the text. Insert mode types as the editor always does,
@@ -7,6 +7,7 @@
 
 use std::cell::Cell;
 
+use ide_vim::{Effect, Mode, Note, Outcome, Vim};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, Sel};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, sel};
@@ -14,7 +15,6 @@ use objc2_app_kit::{NSColor, NSEvent, NSEventModifierFlags, NSMenuItem, NSTextFi
 use objc2_foundation::{NSRange, NSString};
 use splat_i18n::{t, tf};
 use term_document::{Edit, Unit};
-use term_vim::{Effect, Mode, Note, Outcome, Vim};
 
 use super::view::EditorTextView;
 use crate::util::OnDrop;
@@ -302,7 +302,7 @@ fn sync_copy(view: &EditorTextView) {
     let text = view.document().text().rope().clone();
     let (line, column) = line_column(view, view.selectedRange().location);
     let mut state = view.ivars().vim.borrow_mut();
-    state.crlf = term_vim::has_crlf(&text);
+    state.crlf = ide_vim::has_crlf(&text);
     if let Some(vim) = state.vim.as_mut() {
         let _ = vim.resync_rope(&text);
         vim.set_cursor(line, column);
@@ -386,7 +386,7 @@ fn perform(view: &EditorTextView, effect: Effect) {
             // Vim puts the cursor where the undone change began, AppKit after it.
             let text = view.document().text().rope().clone();
             let mut state = view.ivars().vim.borrow_mut();
-            state.crlf = term_vim::has_crlf(&text);
+            state.crlf = ide_vim::has_crlf(&text);
             if let Some(vim) = state.vim.as_mut()
                 && let Some((line, column)) = vim.resync_rope(&text)
             {

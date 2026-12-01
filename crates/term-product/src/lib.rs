@@ -33,6 +33,10 @@ pub const COMMAND: &str = "tapa";
 /// The URL scheme the app answers (F177).
 pub const URL_SCHEME: &str = "tapa";
 
+/// The folder in a project that would hold the app's own settings for it, which the shared crates' identity needs
+/// (Dango's G2); the app keeps nothing there yet.
+pub const PROJECT_DIR: &str = ".tapa";
+
 /// The product's web page, which the cask names.
 pub const HOMEPAGE: &str = "https://github.com/sventmueller/tapa";
 

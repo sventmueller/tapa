@@ -42,6 +42,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         name: "HostApp".into(),
         version: "9.9".into(),
         bundle_id: "example.host".into(),
+        project_dir: ".host".into(),
+        previous_project_dirs: Vec::new(),
+        command: "host".into(),
+        url_scheme: "host".into(),
     });
     let supervisor = Arc::new(HostSupervisor::default());
     let spawner: Arc<dyn Spawner> = supervisor.clone();

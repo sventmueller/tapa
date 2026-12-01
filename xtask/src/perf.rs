@@ -54,7 +54,7 @@ fn crates() -> Result<(), String> {
         &dango.to_string_lossy(),
         "--release",
         "-p",
-        "term-vim",
+        "ide-vim",
         "--",
         "--ignored",
         "--nocapture",

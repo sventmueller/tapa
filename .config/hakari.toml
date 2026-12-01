@@ -19,6 +19,9 @@ third-party = [
     { name = "splat-editor-state", path = "../splat/crates/splat-editor-state" },
     { name = "splat-markdown", path = "../splat/crates/splat-markdown" },
     { name = "splat-render", path = "../splat/crates/splat-render" },
+    { name = "ide-core", path = "../dango/crates/ide-core" },
+    { name = "ide-process", path = "../dango/crates/ide-process" },
+    { name = "ide-vim", path = "../dango/crates/ide-vim" },
     { name = "term-base", path = "../dango/crates/term-base" },
     { name = "term-config", path = "../dango/crates/term-config" },
     { name = "term-process", path = "../dango/crates/term-process" },
@@ -27,6 +30,5 @@ third-party = [
     { name = "term-session", path = "../dango/crates/term-session" },
     { name = "term-suggest", path = "../dango/crates/term-suggest" },
     { name = "term-ui", path = "../dango/crates/term-ui" },
-    { name = "term-vim", path = "../dango/crates/term-vim" },
     { name = "term-vt", path = "../dango/crates/term-vt" },
 ]

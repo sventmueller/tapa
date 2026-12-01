@@ -495,7 +495,7 @@ mod tests {
             }),
         );
         let ran = rx.recv_timeout(Duration::from_secs(10)).expect("an answer");
-        assert!(ran.is_ok_and(|name| name.is_some_and(|n| n.starts_with("term-work"))));
+        assert!(ran.is_ok_and(|name| name.is_some_and(|n| n.starts_with("ide-work"))));
 
         let (done, rx) = answered::<()>();
         on_work(|| panic!("the work fails"), done);

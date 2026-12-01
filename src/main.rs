@@ -63,12 +63,16 @@ fn main() {
     let bundle_id = NSBundle::mainBundle()
         .bundleIdentifier()
         .map_or_else(|| term_product::BUNDLE_ID.to_string(), |id| id.to_string());
-    term_base::set_identity(term_base::Identity {
+    ide_core::set_identity(ide_core::Identity {
         name: term_product::NAME.into(),
         version: env!("CARGO_PKG_VERSION").into(),
         bundle_id,
+        project_dir: term_product::PROJECT_DIR.into(),
+        previous_project_dirs: Vec::new(),
+        command: term_product::COMMAND.into(),
+        url_scheme: term_product::URL_SCHEME.into(),
     });
-    term_base::diag::install(Box::new(diag::report));
+    ide_core::diag::install(Box::new(diag::report));
     panics::install();
     term_render::gpu::warm_up();
     migrate::run();

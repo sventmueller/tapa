@@ -100,12 +100,10 @@ fn leftover(line: &str) -> bool {
         "ide_acp",
         "ide_claude",
         "ide_codex",
-        "ide_core",
         "ide_document",
         "ide_git",
         "ide_lsp",
         "ide_opencode",
-        "ide_process",
         "ide_product",
         "ide_project",
         "ide_session",
@@ -114,16 +112,13 @@ fn leftover(line: &str) -> bool {
         "ide_ui_",
         "ide_ui_browser",
         "ide_ui_dictation",
-        "ide_vim",
         "ide-acp",
         "ide-claude",
         "ide-codex",
-        "ide-core",
         "ide-document",
         "ide-git",
         "ide-lsp",
         "ide-opencode",
-        "ide-process",
         "ide-project",
         "ide-session",
         "ide-thread",
@@ -154,7 +149,11 @@ fn leftover(line: &str) -> bool {
 mod tests {
     #[test]
     fn dangos_crate_names_are_found_and_shell_variables_are_not() {
-        assert!(super::leftover("use ide_core::paths;"));
+        assert!(super::leftover("use ide_git::status;"));
+        assert!(
+            !super::leftover("use ide_core::paths;"),
+            "shared since phase 15 stage 2"
+        );
         assert!(super::leftover("#[unsafe(method(ideBrowserReload:))]"));
         assert!(!super::leftover("IDE_ZSH_ZDOTDIR"));
     }

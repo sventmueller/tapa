@@ -18,7 +18,7 @@ term-render.workspace = true
 term-seal.workspace = true
 term-ui.workspace = true
 term-ui-dictation = { workspace = true, optional = true }
-term-vim.workspace = true
+ide-vim.workspace = true
 splat-git.workspace = true
 splat-i18n.workspace = true
 splat-import.workspace = true

@@ -9,6 +9,8 @@ default-members = [".", "crates/*"]
 modalkit = { path = "../dango/vendor/modalkit" }
 
 [workspace.dependencies]
+ide-core = { path = "../dango/crates/ide-core" }
+ide-vim = { path = "../dango/crates/ide-vim" }
 term-acp = { path = "crates/term-acp" }
 term-agent-core = { path = "crates/term-agent-core" }
 term-agents = { path = "crates/term-agents" }
@@ -42,7 +44,6 @@ term-ui-icons = { path = "crates/term-ui-icons" }
 term-ui-panes = { path = "crates/term-ui-panes" }
 term-ui-preview = { path = "crates/term-ui-preview" }
 term-ui-sidebar = { path = "crates/term-ui-sidebar" }
-term-vim = { path = "../dango/crates/term-vim" }
 term-workspace-hack = { path = "crates/term-workspace-hack" }
 splat-decoder = { path = "../splat/crates/splat-decoder" }
 splat-file-state = { path = "../splat/crates/splat-file-state" }
@@ -144,6 +145,7 @@ path = "src/decoder_main.rs"
 workspace = true
 
 [dependencies]
+ide-core.workspace = true
 term-base.workspace = true
 term-config.workspace = true
 term-panes.workspace = true
