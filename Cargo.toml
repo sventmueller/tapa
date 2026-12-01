@@ -12,18 +12,18 @@ modalkit = { path = "../dango/vendor/modalkit" }
 ide-acp = { path = "../dango/crates/ide-acp" }
 ide-agent-core = { path = "../dango/crates/ide-agent-core" }
 ide-claude = { path = "../dango/crates/ide-claude" }
+ide-codex = { path = "../dango/crates/ide-codex" }
 ide-core = { path = "../dango/crates/ide-core" }
 ide-net = { path = "../dango/crates/ide-net" }
+ide-opencode = { path = "../dango/crates/ide-opencode" }
 ide-thread = { path = "../dango/crates/ide-thread" }
 ide-ui-common = { path = "../dango/crates/ide-ui-common" }
 ide-vim = { path = "../dango/crates/ide-vim" }
 term-agents = { path = "crates/term-agents" }
 term-base = { path = "../dango/crates/term-base" }
-term-codex = { path = "crates/term-codex" }
 term-config = { path = "../dango/crates/term-config" }
 term-document = { path = "crates/term-document" }
 term-git = { path = "crates/term-git" }
-term-opencode = { path = "crates/term-opencode" }
 term-panes = { path = "crates/term-panes" }
 term-process = { path = "../dango/crates/term-process" }
 term-product = { path = "crates/term-product" }
@@ -177,8 +177,8 @@ term-ui-dictation = { workspace = true, optional = true }
 lowspeak = { workspace = true, optional = true }
 ide-acp.workspace = true
 # The stand-ins the self-test's agent tabs talk to.
-term-codex = { workspace = true, optional = true }
-term-opencode = { workspace = true, optional = true }
+ide-codex = { workspace = true, optional = true }
+ide-opencode = { workspace = true, optional = true }
 ide-thread = { workspace = true, optional = true }
 splat-i18n.workspace = true
 block2.workspace = true
@@ -212,8 +212,8 @@ selftest = [
     "term-ui-git/selftest",
     "term-ui-preview/selftest",
     "splat-decoder/selftest",
-    "dep:term-codex",
-    "dep:term-opencode",
+    "dep:ide-codex",
+    "dep:ide-opencode",
     "dep:ide-thread",
     "term-ui-dictation?/selftest",
 ]

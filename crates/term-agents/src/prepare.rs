@@ -44,7 +44,7 @@ pub fn find_claude(env: &[(String, String)]) -> Option<PathBuf> {
 
 /// How the Codex choice starts in `cwd` with the login shell's `env`: the app-server when an installed Codex outside
 /// `cwd` speaks its protocol (E16); none to take the ACP adapter. This runs Codex, so it runs off the main thread.
-fn codex_launch(env: &[(String, String)], cwd: &Path) -> Option<term_codex::Launch> {
+fn codex_launch(env: &[(String, String)], cwd: &Path) -> Option<ide_codex::Launch> {
     #[cfg(feature = "selftest")]
     {
         let _ = env;
@@ -53,8 +53,8 @@ fn codex_launch(env: &[(String, String)], cwd: &Path) -> Option<term_codex::Laun
     #[cfg(not(feature = "selftest"))]
     {
         let program = tool::which_outside("codex", tool::var(env, "PATH"), cwd)?;
-        let version = term_codex::version::probe(Supervisor::global(), &program, env).ok()?;
-        let mut launch = term_codex::Launch::new(program, env.to_vec(), cwd);
+        let version = ide_codex::version::probe(Supervisor::global(), &program, env).ok()?;
+        let mut launch = ide_codex::Launch::new(program, env.to_vec(), cwd);
         launch.version = Some(version);
         Some(launch)
     }
@@ -62,7 +62,7 @@ fn codex_launch(env: &[(String, String)], cwd: &Path) -> Option<term_codex::Laun
 
 /// How the OpenCode choice starts: its server when the program the preset finds on the PATH outside `cwd` speaks the
 /// v2 API (E16); none to take `opencode acp`. This runs `opencode --version`, so it runs off the main thread.
-fn opencode_launch(env: &[(String, String)], cwd: &Path) -> Option<term_opencode::Launch> {
+fn opencode_launch(env: &[(String, String)], cwd: &Path) -> Option<ide_opencode::Launch> {
     // On another machine OpenCode's server would need a port forwarded and its password there; ACP needs neither (E25).
     if term_remote::registry::bin_for(cwd).is_some() {
         return None;
@@ -76,8 +76,8 @@ fn opencode_launch(env: &[(String, String)], cwd: &Path) -> Option<term_opencode
     {
         let installs = crate::install::installs();
         let program = register::preset(crate::agents::OPENCODE_PRESET)?.program(env, cwd, &installs)?;
-        let version = term_opencode::version::probe(Supervisor::global(), &program, env).ok()?;
-        let mut launch = term_opencode::Launch::new(program, env.to_vec(), cwd);
+        let version = ide_opencode::version::probe(Supervisor::global(), &program, env).ok()?;
+        let mut launch = ide_opencode::Launch::new(program, env.to_vec(), cwd);
         launch.version = Some(version);
         Some(launch)
     }
@@ -127,9 +127,9 @@ pub fn acp_program(agent: &AcpAgent, env: &[(String, String)], cwd: &Path, trust
 }
 
 /// Prepares a trusted local launch to join the daemon when Codex's saved setting enables Remote Control.
-fn share(launch: &mut term_codex::Launch) {
-    if term_codex::remote::wanted(&launch.env) {
-        match term_codex::remote::ensure_daemon(term_process::Supervisor::global(), &launch.program, &launch.env) {
+fn share(launch: &mut ide_codex::Launch) {
+    if ide_codex::remote::wanted(&launch.env) {
+        match ide_codex::remote::ensure_daemon(term_process::Supervisor::global(), &launch.program, &launch.env) {
             Ok(()) => launch.shared = true,
             Err(error) => term_base::diag::report("starting Codex's shared server", error),
         }
@@ -144,8 +144,8 @@ pub struct Prepared {
 }
 
 enum Way {
-    Codex(term_codex::Launch),
-    OpenCode(term_opencode::Launch),
+    Codex(ide_codex::Launch),
+    OpenCode(ide_opencode::Launch),
     Acp(Box<ide_acp::Launch>),
 }
 
@@ -243,12 +243,10 @@ impl Prepared {
 /// Why the session of the path `kind` did not start, in the words of the path's own error.
 pub fn start_problem(kind: PathKind, error: LaunchError) -> String {
     match (kind, error) {
-        (PathKind::Codex, LaunchError::NotFound(program)) => term_codex::SessionError::NotFound(program).explain(),
+        (PathKind::Codex, LaunchError::NotFound(program)) => ide_codex::SessionError::NotFound(program).explain(),
         (PathKind::Codex, LaunchError::Start(why)) => tf("Codex: {}", &[&why]),
         (PathKind::Codex, other) => tf("Codex: {}", &[&other.to_string()]),
-        (PathKind::OpenCode, LaunchError::NotFound(program)) => {
-            term_opencode::SessionError::NotFound(program).explain()
-        }
+        (PathKind::OpenCode, LaunchError::NotFound(program)) => ide_opencode::SessionError::NotFound(program).explain(),
         (PathKind::OpenCode, LaunchError::Start(why)) => tf("OpenCode: {}", &[&why]),
         (PathKind::OpenCode, other) => tf("OpenCode: {}", &[&other.to_string()]),
         (_, LaunchError::NotFound(program)) => ide_acp::SessionError::NotFound(program).explain(),

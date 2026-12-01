@@ -55,9 +55,9 @@ fn claude_ends_a_turn_as_its_result_frame_says() {
 
 /// Plays the Codex notifications `recording`, the outcome of each turn as `turn/completed` ends it.
 fn codex_turns(recording: &str) -> Vec<Outcome> {
-    let mut mapper = term_codex::Mapper::new(0);
-    let mut caps = term_codex::Capabilities::default();
-    let mut thread = thread(term_codex::AGENT);
+    let mut mapper = ide_codex::Mapper::new(0);
+    let mut caps = ide_codex::Capabilities::default();
+    let mut thread = thread(ide_codex::AGENT);
     let mut since = None;
     let mut ended = Vec::new();
     for line in recording.lines().filter(|l| !l.trim().is_empty()) {
@@ -83,10 +83,10 @@ fn codex_turns(recording: &str) -> Vec<Outcome> {
 #[test]
 fn codex_ends_turns_as_completed_interrupted_or_failed() {
     assert_eq!(
-        codex_turns(&fixture("term-codex", "tools.ndjson")),
+        codex_turns(&fixture("../../dango/crates/ide-codex", "tools.ndjson")),
         [Outcome::Succeeded]
     );
-    let endings = codex_turns(&fixture("term-codex", "endings.ndjson"));
+    let endings = codex_turns(&fixture("../../dango/crates/ide-codex", "endings.ndjson"));
     let [cancelled, expired, full] = endings.as_slice() else {
         panic!("{endings:?}")
     };
@@ -104,9 +104,9 @@ fn codex_ends_turns_as_completed_interrupted_or_failed() {
 
 /// Plays the OpenCode events `recording`, the outcome of each turn as it rests again.
 fn opencode_turns(recording: &str) -> Vec<Outcome> {
-    let mut mapper = term_opencode::Mapper::new(0);
-    let mut caps = term_opencode::Capabilities::default();
-    let mut thread = thread(term_opencode::AGENT);
+    let mut mapper = ide_opencode::Mapper::new(0);
+    let mut caps = ide_opencode::Capabilities::default();
+    let mut thread = thread(ide_opencode::AGENT);
     let mut since = None;
     let mut ended = Vec::new();
     for line in recording.lines().filter(|l| !l.trim().is_empty()) {
@@ -127,7 +127,7 @@ fn opencode_turns(recording: &str) -> Vec<Outcome> {
 
 #[test]
 fn opencode_ends_turns_as_succeeded_interrupted_or_failed_and_a_shutdown_loses_the_connection() {
-    let endings = opencode_turns(&fixture("term-opencode", "endings.ndjson"));
+    let endings = opencode_turns(&fixture("../../dango/crates/ide-opencode", "endings.ndjson"));
     let [cancelled, key, broke, shutdown] = endings.as_slice() else {
         panic!("{endings:?}")
     };
@@ -138,7 +138,7 @@ fn opencode_ends_turns_as_succeeded_interrupted_or_failed_and_a_shutdown_loses_t
     );
     assert_eq!(*broke, Outcome::Failed("Something broke".into()));
     assert_eq!(*shutdown, Outcome::ConnectionLost);
-    let tools = opencode_turns(&fixture("term-opencode", "tools.ndjson"));
+    let tools = opencode_turns(&fixture("../../dango/crates/ide-opencode", "tools.ndjson"));
     assert!(
         tools.iter().all(|o| *o == Outcome::Succeeded) && !tools.is_empty(),
         "{tools:?}"

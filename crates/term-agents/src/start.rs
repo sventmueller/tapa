@@ -99,8 +99,8 @@ struct Common {
 fn agent_id(path: &AgentPath) -> String {
     match path {
         AgentPath::Claude { .. } => ide_claude::AGENT.into(),
-        AgentPath::Codex { .. } => term_codex::AGENT.into(),
-        AgentPath::OpenCode { .. } => term_opencode::AGENT.into(),
+        AgentPath::Codex { .. } => ide_codex::AGENT.into(),
+        AgentPath::OpenCode { .. } => ide_opencode::AGENT.into(),
         AgentPath::Acp(launch) => launch.agent.clone(),
         #[cfg(any(test, feature = "selftest"))]
         AgentPath::Scripted(_) => "script".into(),
@@ -150,51 +150,51 @@ fn claude(
 
 fn codex(
     program: std::path::PathBuf,
-    version: Option<term_codex::Version>,
+    version: Option<ide_codex::Version>,
     shared: bool,
     common: Common,
     supervisor: &Supervisor,
     inbox: &Arc<Inbox>,
 ) -> Result<Backend, LaunchError> {
-    let mut launch = term_codex::Launch::new(program, common.env, &common.folder);
+    let mut launch = ide_codex::Launch::new(program, common.env, &common.folder);
     launch.version = version;
     launch.model = common.model;
     launch.effort = common.effort;
     launch.resume = common.resume;
     launch.trusted = common.trusted;
     launch.shared = shared;
-    if let Some(mode) = term_codex::MODES
+    if let Some(mode) = ide_codex::MODES
         .iter()
         .find(|m| Some(m.id) == common.choices.mode.as_deref())
     {
         launch.approval = Some(mode.approval);
         launch.sandbox = Some(mode.sandbox);
     }
-    term_codex::Session::start(supervisor, launch, common.thread, inbox.sink())
+    ide_codex::Session::start(supervisor, launch, common.thread, inbox.sink())
         .map(Backend::new)
         .map_err(|error| match error {
-            term_codex::SessionError::NotFound(program) => LaunchError::NotFound(program),
+            ide_codex::SessionError::NotFound(program) => LaunchError::NotFound(program),
             other => LaunchError::Start(other.to_string()),
         })
 }
 
 fn opencode(
     program: std::path::PathBuf,
-    version: Option<term_opencode::Version>,
+    version: Option<ide_opencode::Version>,
     common: Common,
     supervisor: &Supervisor,
     inbox: &Arc<Inbox>,
 ) -> Result<Backend, LaunchError> {
-    let mut launch = term_opencode::Launch::new(program, common.env, &common.folder);
+    let mut launch = ide_opencode::Launch::new(program, common.env, &common.folder);
     launch.version = version;
     launch.model = common.model;
     launch.resume = common.resume;
     launch.agent = common.choices.mode;
     launch.trusted = common.trusted;
-    term_opencode::Session::start(supervisor, launch, common.thread, inbox.sink())
+    ide_opencode::Session::start(supervisor, launch, common.thread, inbox.sink())
         .map(Backend::new)
         .map_err(|error| match error {
-            term_opencode::SessionError::NotFound(program) => LaunchError::NotFound(program),
+            ide_opencode::SessionError::NotFound(program) => LaunchError::NotFound(program),
             other => LaunchError::Start(other.to_string()),
         })
 }

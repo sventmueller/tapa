@@ -1,4 +1,4 @@
-//! The overlays' management for Codex over its app-server: the management calls of `term_codex`, read into the
+//! The overlays' management for Codex over its app-server: the management calls of `ide_codex`, read into the
 //! neutral model; Codex writes its own `config.toml` (`config/value/write`), never the app. What the app-server does
 //! not offer stays greyed with the reason.
 
@@ -6,11 +6,11 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use ide_agent_core::AgentSession;
+use ide_codex::{Account as CodexAccount, Feedback, MergeStrategy};
 use ide_thread::Thread;
 use serde_json::{Map, Value, json};
 use splat_i18n::{t, tf};
 use term_base::explain::Explained;
-use term_codex::{Account as CodexAccount, Feedback, MergeStrategy};
 
 use super::model::{
     Account, Exported, FeedbackKind, InstructionFile, McpCaps, McpDraft, McpServer, McpState, Memory, Scope, Settings,
@@ -19,24 +19,24 @@ use super::model::{
 use super::{Done, Manage, acp};
 
 pub(super) struct Codex {
-    session: term_codex::Session,
+    session: ide_codex::Session,
     thread: Arc<Thread>,
     cwd: PathBuf,
 }
 
 impl Codex {
-    pub(super) fn new(session: term_codex::Session, thread: Arc<Thread>, cwd: PathBuf) -> Codex {
+    pub(super) fn new(session: ide_codex::Session, thread: Arc<Thread>, cwd: PathBuf) -> Codex {
         Codex { session, thread, cwd }
     }
 }
 
-fn failed(error: &term_codex::SessionError) -> Explained {
+fn failed(error: &ide_codex::SessionError) -> Explained {
     Explained::of(error)
 }
 
 /// `reply`'s answer through `done`, mapped by `map`.
 fn answer<T: Send + 'static, U: Send + 'static>(
-    reply: term_codex::Reply<T>,
+    reply: ide_codex::Reply<T>,
     done: Done<U>,
     map: impl FnOnce(T) -> U + Send + 'static,
 ) {
@@ -250,7 +250,7 @@ impl Manage for Codex {
 }
 
 fn status(
-    caps: &term_codex::Capabilities,
+    caps: &ide_codex::Capabilities,
     cwd: &std::path::Path,
     limits: &[ide_thread::RateLimit],
 ) -> Vec<StatusSection> {
@@ -309,8 +309,8 @@ fn status(
 mod tests {
     use std::path::Path;
 
+    use ide_codex::{Account as CodexAccount, Capabilities, Version};
     use ide_thread::{LimitStatus, RateLimit};
-    use term_codex::{Account as CodexAccount, Capabilities, Version};
 
     use super::*;
 

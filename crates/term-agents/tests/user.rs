@@ -304,7 +304,7 @@ fn every_path_tells_its_failure_in_words_and_typed() {
     failed(&signals, |kind| *kind == FailureKind::SignIn(None));
 
     let mut env = stand_in_env("opencode", &scratch.join("opencode.ndjson"));
-    env.push((term_opencode::test_server::SCENARIO_VARIABLE.into(), "nomodel".into()));
+    env.push((ide_opencode::test_server::SCENARIO_VARIABLE.into(), "nomodel".into()));
     let opencode = AgentPath::OpenCode {
         program: stand_in(),
         version: None,

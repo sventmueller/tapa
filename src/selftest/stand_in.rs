@@ -46,15 +46,15 @@ pub(crate) fn run() -> Option<i32> {
     let which = std::env::var(VARIABLE).ok()?;
     let args: Vec<String> = std::env::args().skip(1).collect();
     let code = match which.as_str() {
-        "codex" => term_codex::test_server::main(&args),
+        "codex" => ide_codex::test_server::main(&args),
         "opencode" => {
             let scenario =
-                std::env::var(term_opencode::test_server::SCENARIO_VARIABLE).unwrap_or_else(|_| "basic".into());
+                std::env::var(ide_opencode::test_server::SCENARIO_VARIABLE).unwrap_or_else(|_| "basic".into());
             if args.iter().any(|arg| arg == "--version") {
-                println!("{}", term_opencode::test_server::version(&scenario));
+                println!("{}", ide_opencode::test_server::version(&scenario));
             } else {
-                let log = std::env::var_os(term_opencode::test_server::LOG_VARIABLE).map(PathBuf::from);
-                term_opencode::test_server::run(std::io::stdin(), std::io::stdout().lock(), &scenario, log);
+                let log = std::env::var_os(ide_opencode::test_server::LOG_VARIABLE).map(PathBuf::from);
+                ide_opencode::test_server::run(std::io::stdin(), std::io::stdout().lock(), &scenario, log);
             }
             0
         }

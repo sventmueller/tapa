@@ -97,22 +97,18 @@ fn product_names() -> Result<Vec<String>, String> {
 /// Whether `line` names one of Dango's crates, which the copy renamed.
 fn leftover(line: &str) -> bool {
     [
-        "ide_codex",
         "ide_document",
         "ide_git",
         "ide_lsp",
-        "ide_opencode",
         "ide_product",
         "ide_project",
         "ide_session",
         "ide_terminal",
         "ide_ui_browser",
         "ide_ui_dictation",
-        "ide-codex",
         "ide-document",
         "ide-git",
         "ide-lsp",
-        "ide-opencode",
         "ide-project",
         "ide-session",
         "ide-ui-browser",

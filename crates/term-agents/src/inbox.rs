@@ -149,7 +149,7 @@ impl Inbox {
         let inbox = self.clone();
         move |event| match event {
             Event::Changed(changes) => inbox.changed(changes),
-            Event::Capabilities => inbox.push(Inbound::Capabilities),
+            Event::Capabilities | Event::Goal => inbox.push(Inbound::Capabilities),
             Event::Failed(error) => inbox.push(Inbound::Failed {
                 message: error.explain(),
                 kind: error.kind(),

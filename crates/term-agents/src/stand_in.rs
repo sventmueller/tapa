@@ -25,14 +25,14 @@ pub fn set_test_launch(launch: Option<ide_acp::Launch>) {
 
 /// The app-server every Codex tab starts in the self-test, without its folder. Unset, the Codex choice takes the ACP
 /// adapter, so no Codex on the Mac ever starts.
-static TEST_CODEX: Mutex<Option<term_codex::Launch>> = Mutex::new(None);
+static TEST_CODEX: Mutex<Option<ide_codex::Launch>> = Mutex::new(None);
 
 /// Starts every Codex tab's app-server with `launch`, as the self-test runs its stand-in.
-pub fn set_test_codex(launch: Option<term_codex::Launch>) {
+pub fn set_test_codex(launch: Option<ide_codex::Launch>) {
     *TEST_CODEX.lock_ignoring_poison() = launch;
 }
 
-pub(crate) fn test_codex(cwd: &Path) -> Option<term_codex::Launch> {
+pub(crate) fn test_codex(cwd: &Path) -> Option<ide_codex::Launch> {
     TEST_CODEX.lock_ignoring_poison().clone().map(|mut launch| {
         launch.cwd = cwd.to_path_buf();
         launch
@@ -41,14 +41,14 @@ pub(crate) fn test_codex(cwd: &Path) -> Option<term_codex::Launch> {
 
 /// The server every OpenCode tab starts in the self-test, without its folder. Unset, the OpenCode choice takes
 /// `opencode acp`, so no OpenCode on the Mac ever starts.
-static TEST_OPENCODE: Mutex<Option<term_opencode::Launch>> = Mutex::new(None);
+static TEST_OPENCODE: Mutex<Option<ide_opencode::Launch>> = Mutex::new(None);
 
 /// Starts every OpenCode tab's server with `launch`, as the self-test runs its stand-in.
-pub fn set_test_opencode(launch: Option<term_opencode::Launch>) {
+pub fn set_test_opencode(launch: Option<ide_opencode::Launch>) {
     *TEST_OPENCODE.lock_ignoring_poison() = launch;
 }
 
-pub(crate) fn test_opencode(cwd: &Path) -> Option<term_opencode::Launch> {
+pub(crate) fn test_opencode(cwd: &Path) -> Option<ide_opencode::Launch> {
     TEST_OPENCODE.lock_ignoring_poison().clone().map(|mut launch| {
         launch.cwd = cwd.to_path_buf();
         launch

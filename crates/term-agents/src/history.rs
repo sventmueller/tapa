@@ -181,10 +181,10 @@ pub fn remember_threads(handle: &Handle, cwd: &Path) {
     let Inner::Codex(session) = handle.inner() else {
         return;
     };
-    let query = term_codex::ThreadQuery {
+    let query = ide_codex::ThreadQuery {
         cwd: Some(cwd.to_path_buf()),
         limit: Some(50),
-        ..term_codex::ThreadQuery::default()
+        ..ide_codex::ThreadQuery::default()
     };
     let folder = cwd.to_string_lossy().into_owned();
     session.threads(&query).then(move |page| {

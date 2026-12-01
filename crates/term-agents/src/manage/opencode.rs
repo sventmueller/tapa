@@ -1,4 +1,4 @@
-//! The overlays' management for OpenCode over its v2 HTTP API: the management calls of `term_opencode`, read
+//! The overlays' management for OpenCode over its v2 HTTP API: the management calls of `ide_opencode`, read
 //! into the neutral model; OpenCode writes its own configuration. What the API does not offer stays greyed with the
 //! reason.
 
@@ -6,10 +6,10 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use ide_agent_core::AgentSession;
+use ide_opencode::{McpConfig, McpStatus};
 use ide_thread::Thread;
 use splat_i18n::t;
 use term_base::explain::Explained;
-use term_opencode::{McpConfig, McpStatus};
 
 use super::model::{
     Exported, InstructionFile, McpCaps, McpDraft, McpServer, McpState, Memory, Scope, Settings, StatusSection,
@@ -18,20 +18,20 @@ use super::model::{
 use super::{Done, Manage, acp};
 
 pub(super) struct OpenCode {
-    session: term_opencode::Session,
+    session: ide_opencode::Session,
     thread: Arc<Thread>,
     cwd: PathBuf,
 }
 
 impl OpenCode {
-    pub(super) fn new(session: term_opencode::Session, thread: Arc<Thread>, cwd: PathBuf) -> OpenCode {
+    pub(super) fn new(session: ide_opencode::Session, thread: Arc<Thread>, cwd: PathBuf) -> OpenCode {
         OpenCode { session, thread, cwd }
     }
 }
 
 /// `reply`'s answer through `done`, mapped by `map`.
 fn answer<T: Send + 'static, U: Send + 'static>(
-    reply: term_opencode::Reply<T>,
+    reply: ide_opencode::Reply<T>,
     done: Done<U>,
     map: impl FnOnce(T) -> U + Send + 'static,
 ) {
@@ -170,9 +170,9 @@ impl Manage for OpenCode {
 }
 
 fn status(
-    caps: &term_opencode::Capabilities,
+    caps: &ide_opencode::Capabilities,
     cwd: &std::path::Path,
-    credentials: &[term_opencode::Credential],
+    credentials: &[ide_opencode::Credential],
 ) -> Vec<StatusSection> {
     let mut server = vec![(Some(t("Agent").to_string()), "OpenCode".to_string())];
     if let Some(version) = &caps.server_version {
@@ -227,7 +227,7 @@ fn status(
 mod tests {
     use std::path::Path;
 
-    use term_opencode::{Capabilities, Credential, CredentialKind, ModelRef};
+    use ide_opencode::{Capabilities, Credential, CredentialKind, ModelRef};
 
     use super::*;
 

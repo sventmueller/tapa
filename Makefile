@@ -30,7 +30,7 @@ lint: ## The pinned compiler, formatting, the workspace-hack (E24), the dependen
 	cargo hakari manage-deps --dry-run --quiet
 	cargo deny --frozen check --hide-inclusion-graph bans licenses sources
 	cargo clippy --workspace --all-targets -- -D warnings
-	cargo clippy --workspace --all-targets --features tapa/selftest,term-session/fuzzing,term-process/fuzzing,term-codex/fuzzing,term-opencode/fuzzing,term-git/fuzzing,term-ui/fuzzing,term-suggest/fuzzing,term-project/fuzzing,term-restore/fuzzing -- -D warnings
+	cargo clippy --workspace --all-targets --features tapa/selftest,term-session/fuzzing,term-process/fuzzing,term-git/fuzzing,term-ui/fuzzing,term-suggest/fuzzing,term-project/fuzzing,term-restore/fuzzing -- -D warnings
 	cargo xtask structure
 	cargo xtask strings
 
@@ -76,7 +76,7 @@ deploy: ## Notarize the next version, commit it in Cargo.toml, upload the draft,
 
 # Every fuzz target as its folder in fuzz/ and its name; each starts from its corpus and its seeds.
 FUZZ_TARGETS := term-session/scan term-session/procargs term-session/terminal term-session/graphics \
-	term-process/framing term-codex/codex_messages term-opencode/opencode_events \
+	term-process/framing \
 	term-git/git_output term-git/git_config term-ui/git_files term-suggest/git_refs \
 	term-project/editorconfig term-project/ignore_rules term-restore/restore
 

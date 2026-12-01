@@ -13,7 +13,7 @@ use term_base::LockIgnoringPoison;
 pub const CLAUDE: &str = ide_claude::AGENT;
 
 /// The id the threads of Codex's own app-server name as their agent.
-pub const CODEX: &str = term_codex::AGENT;
+pub const CODEX: &str = ide_codex::AGENT;
 
 /// The id of the preset whose agent Codex is.
 pub const CODEX_PRESET: &str = "codex-acp";

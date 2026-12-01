@@ -159,13 +159,13 @@ fn opencode_reports_a_lost_completion_event_ends_the_users_turn_and_reads_the_se
     let driver = harness.registry.get(session).unwrap();
     assert_eq!(*driver.stream(), StreamState::Live);
     assert!(
-        driver.session::<term_opencode::Session>().is_some(),
+        driver.session::<ide_opencode::Session>().is_some(),
         "an OpenCode session offers what only OpenCode has"
     );
-    assert!(driver.session::<term_codex::Session>().is_none() && driver.session::<ide_acp::Session>().is_none());
+    assert!(driver.session::<ide_codex::Session>().is_none() && driver.session::<ide_acp::Session>().is_none());
     let answered =
         driver.thread().entries(&Lane::Main).iter().any(
-            |e| matches!(&e.kind, EntryKind::AgentMessage(m) if m.markdown == term_opencode::test_server::GAP_ANSWER),
+            |e| matches!(&e.kind, EntryKind::AgentMessage(m) if m.markdown == ide_opencode::test_server::GAP_ANSWER),
         );
     assert!(answered);
     let unknown = (harness.registry.get_mut(session).unwrap()).answer_option("no-such-request", Some(0));
@@ -252,12 +252,12 @@ fn codex_tells_how_a_sign_in_it_started_ended() {
         .registry
         .get(session)
         .unwrap()
-        .session::<term_codex::Session>()
+        .session::<ide_codex::Session>()
         .unwrap()
         .clone();
     codex.mcp_login("docs").wait().unwrap();
     codex.mcp_login("gone").wait().unwrap();
-    codex.login(&term_codex::Login::ChatGpt).wait().unwrap();
+    codex.login(&ide_codex::Login::ChatGpt).wait().unwrap();
     let signed = |server: Option<&str>, outcome: Result<(), Option<String>>| Signal::SignIn {
         server: server.map(str::to_string),
         outcome,

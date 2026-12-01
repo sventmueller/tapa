@@ -17,21 +17,21 @@ pub enum AgentPath {
         /// before a prompt, guarded so that the CLI refuses rather than drops more than that prompt's turn (Dango I6).
         rewind: Option<ide_thread::Rewind>,
     },
-    /// Codex over its app server (`term-codex`).
+    /// Codex over its app server (`ide-codex`).
     Codex {
         /// The `codex` executable.
         program: PathBuf,
         /// The release already read; the handshake reads it when `None`.
-        version: Option<term_codex::Version>,
+        version: Option<ide_codex::Version>,
         /// The app prepared the shared daemon for Remote Control.
         shared: bool,
     },
-    /// OpenCode over its HTTP API (`term-opencode`).
+    /// OpenCode over its HTTP API (`ide-opencode`).
     OpenCode {
         /// The `opencode` executable.
         program: PathBuf,
         /// The release already read; the handshake reads it when `None`.
-        version: Option<term_opencode::Version>,
+        version: Option<ide_opencode::Version>,
     },
     /// An ACP agent, as the app resolved its preset from the PATH (`ide-acp`).
     Acp(Box<ide_acp::Launch>),
@@ -89,7 +89,7 @@ impl AgentPath {
 /// The choices of a session the user drives, as the AI tab makes them today.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct UserChoices {
-    /// The mode: Claude's permission mode, a Codex preset of `term_codex::MODES`, an OpenCode agent; the path's own
+    /// The mode: Claude's permission mode, a Codex preset of `ide_codex::MODES`, an OpenCode agent; the path's own
     /// when `None`.
     pub mode: Option<String>,
     /// Whether Claude's shell commands run in its sandbox.

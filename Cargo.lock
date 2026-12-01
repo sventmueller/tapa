@@ -1419,6 +1419,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-codex"
+version = "1.0.7"
+dependencies = [
+ "base64 0.23.1",
+ "ide-agent-core",
+ "ide-core",
+ "ide-process",
+ "ide-thread",
+ "ide-workspace-hack",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "splat-i18n",
+]
+
+[[package]]
 name = "ide-core"
 version = "1.0.7"
 dependencies = [
@@ -1447,6 +1463,20 @@ dependencies = [
  "sha2",
  "splat-i18n",
  "ureq",
+]
+
+[[package]]
+name = "ide-opencode"
+version = "1.0.7"
+dependencies = [
+ "base64 0.23.1",
+ "ide-agent-core",
+ "ide-core",
+ "ide-process",
+ "ide-thread",
+ "ide-workspace-hack",
+ "serde_json",
+ "splat-i18n",
 ]
 
 [[package]]
@@ -3964,7 +3994,9 @@ dependencies = [
  "block2",
  "ide-acp",
  "ide-claude",
+ "ide-codex",
  "ide-core",
+ "ide-opencode",
  "ide-thread",
  "ide-ui-common",
  "lowspeak",
@@ -3981,9 +4013,7 @@ dependencies = [
  "splat-i18n",
  "term-agents",
  "term-base",
- "term-codex",
  "term-config",
- "term-opencode",
  "term-panes",
  "term-process",
  "term-product",
@@ -4029,14 +4059,14 @@ dependencies = [
  "ide-acp",
  "ide-agent-core",
  "ide-claude",
+ "ide-codex",
  "ide-net",
+ "ide-opencode",
  "ide-thread",
  "serde_json",
  "splat-i18n",
  "term-agents",
  "term-base",
- "term-codex",
- "term-opencode",
  "term-process",
  "term-remote",
  "term-workspace-hack",
@@ -4048,22 +4078,6 @@ version = "1.0.7"
 dependencies = [
  "ide-core",
  "ide-workspace-hack",
-]
-
-[[package]]
-name = "term-codex"
-version = "1.0.16"
-dependencies = [
- "ide-agent-core",
- "ide-thread",
- "rusqlite",
- "serde",
- "serde_json",
- "splat-i18n",
- "term-base",
- "term-codex",
- "term-process",
- "term-workspace-hack",
 ]
 
 [[package]]
@@ -4104,21 +4118,6 @@ dependencies = [
  "serde_json",
  "splat-i18n",
  "term-base",
- "term-process",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-opencode"
-version = "1.0.16"
-dependencies = [
- "base64 0.23.1",
- "ide-agent-core",
- "ide-thread",
- "serde_json",
- "splat-i18n",
- "term-base",
- "term-opencode",
  "term-process",
  "term-workspace-hack",
 ]

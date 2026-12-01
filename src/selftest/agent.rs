@@ -32,12 +32,12 @@ pub(crate) fn prepare() {
         Err(error) => crate::selftest::fail(format!("the claude stand-in: {error}")),
     }
     let exe = std::env::current_exe().unwrap_or_default();
-    term_agents::stand_in::set_test_codex(Some(term_codex::Launch::new(
+    term_agents::stand_in::set_test_codex(Some(ide_codex::Launch::new(
         exe.clone(),
         stand_in::env("codex"),
         &project,
     )));
-    term_agents::stand_in::set_test_opencode(Some(term_opencode::Launch::new(
+    term_agents::stand_in::set_test_opencode(Some(ide_opencode::Launch::new(
         exe,
         stand_in::env("opencode"),
         &project,

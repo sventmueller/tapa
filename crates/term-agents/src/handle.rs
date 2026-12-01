@@ -18,8 +18,8 @@ pub struct Handle(Inner);
 #[derive(Clone)]
 pub(crate) enum Inner {
     Claude(ide_claude::Session),
-    Codex(term_codex::Session),
-    OpenCode(term_opencode::Session),
+    Codex(ide_codex::Session),
+    OpenCode(ide_opencode::Session),
     Acp(ide_acp::Session),
 }
 
@@ -28,9 +28,9 @@ impl Handle {
     pub(crate) fn of(backend: &crate::backend::Backend) -> Option<Handle> {
         let inner = if let Some(session) = backend.get::<ide_claude::Session>() {
             Inner::Claude(session.clone())
-        } else if let Some(session) = backend.get::<term_codex::Session>() {
+        } else if let Some(session) = backend.get::<ide_codex::Session>() {
             Inner::Codex(session.clone())
-        } else if let Some(session) = backend.get::<term_opencode::Session>() {
+        } else if let Some(session) = backend.get::<ide_opencode::Session>() {
             Inner::OpenCode(session.clone())
         } else {
             Inner::Acp(backend.get::<ide_acp::Session>()?.clone())
@@ -206,7 +206,7 @@ impl Handle {
         match &self.0 {
             Inner::Codex(session) => {
                 let launch = session.launch();
-                term_codex::remote::start(term_process::Supervisor::global(), &launch.program, &launch.env)
+                ide_codex::remote::start(term_process::Supervisor::global(), &launch.program, &launch.env)
                     .map(drop)
                     .map_err(|error| Explained::of(&error))
             }
@@ -220,7 +220,7 @@ impl Handle {
         match &self.0 {
             Inner::Codex(session) => {
                 let launch = session.launch();
-                term_codex::remote::pair(term_process::Supervisor::global(), &launch.program, &launch.env)
+                ide_codex::remote::pair(term_process::Supervisor::global(), &launch.program, &launch.env)
                     .map(|pairing| Pairing {
                         code: pairing.code,
                         expires: pairing.expires,
@@ -289,27 +289,27 @@ impl RemoteControl {
         }
     }
 
-    fn of_codex(remote: term_codex::RemoteControl) -> RemoteControl {
-        use term_codex::remote::Failure;
+    fn of_codex(remote: ide_codex::RemoteControl) -> RemoteControl {
+        use ide_codex::remote::Failure;
         match remote {
-            term_codex::RemoteControl::Off => RemoteControl::Off,
-            term_codex::RemoteControl::Connecting => RemoteControl::Connecting,
-            term_codex::RemoteControl::Connected(name) => RemoteControl::Connected(name),
-            term_codex::RemoteControl::Failed(failure @ Failure::Taken) => {
+            ide_codex::RemoteControl::Off => RemoteControl::Off,
+            ide_codex::RemoteControl::Connecting => RemoteControl::Connecting,
+            ide_codex::RemoteControl::Connected(name) => RemoteControl::Connected(name),
+            ide_codex::RemoteControl::Failed(failure @ Failure::Taken) => {
                 RemoteControl::Taken(failure_text(failure).to_string())
             }
-            term_codex::RemoteControl::Failed(failure) => RemoteControl::Failed(failure_text(failure).to_string()),
+            ide_codex::RemoteControl::Failed(failure) => RemoteControl::Failed(failure_text(failure).to_string()),
         }
     }
 }
 
 /// The reason the Remote Control button names for the shared server's `failure`.
-fn failure_text(failure: term_codex::remote::Failure) -> &'static str {
+fn failure_text(failure: ide_codex::remote::Failure) -> &'static str {
     match failure {
-        term_codex::remote::Failure::Taken => {
+        ide_codex::remote::Failure::Taken => {
             t("Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon")
         }
-        term_codex::remote::Failure::Unknown => t("Codex hat keine Verbindung zu OpenAI"),
+        ide_codex::remote::Failure::Unknown => t("Codex hat keine Verbindung zu OpenAI"),
     }
 }
 
@@ -397,11 +397,11 @@ mod tests {
 
     #[test]
     fn a_remote_control_another_app_holds_names_that_app() {
-        use term_codex::remote::Failure;
-        let taken = RemoteControl::of_codex(term_codex::RemoteControl::Failed(Failure::Taken));
+        use ide_codex::remote::Failure;
+        let taken = RemoteControl::of_codex(ide_codex::RemoteControl::Failed(Failure::Taken));
         assert!(matches!(&taken, RemoteControl::Taken(why) if why.contains("ChatGPT-App")));
         assert_eq!(
-            RemoteControl::of_codex(term_codex::RemoteControl::Failed(Failure::Unknown)),
+            RemoteControl::of_codex(ide_codex::RemoteControl::Failed(Failure::Unknown)),
             RemoteControl::Failed("Codex hat keine Verbindung zu OpenAI".into())
         );
         assert_eq!(
