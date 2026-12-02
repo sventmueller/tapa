@@ -1,7 +1,11 @@
-## Codex
+## Spațiu de lucru la distanță
 
-Codex primește suprapunerile pe care le are Claude: /btw pentru o întrebare laterală care nu atinge conversația, /plugins cu piețe, /hooks, /permissions, memoria automată din /memory și utilizarea din /status. Comenzile proprii ale Codex funcționează în fila de agent: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new și /diff.
+Când serverul nu mai acceptă sesiuni pe o conexiune, terminalele și agenții așteaptă un loc, iar Tapa deschide până la trei conexiuni suplimentare în loc de una separată pentru fiecare sesiune. Agenții primesc căile așa cum sunt pe server, iar agenții ACP de acolo nu primesc servere MCP de pe acest Mac.
 
-## OpenCode
+## Imagini
 
-OpenCode primește /btw, /skills, /plugins cu actualizări, permisiunile salvate, deconectarea de la un furnizor, comenzile proprii în meniul / și /compact, /fork, /rename, /archive, /delete și /undo.
+Lipirea unei imagini mari nu mai blochează fereastra; un mesaj trimis între timp pleacă împreună cu imaginea lui.
+
+## Memorie
+
+O filă de agent din fundal nu mai păstrează în memorie o suprafață de desenare proprie la dimensiune completă.

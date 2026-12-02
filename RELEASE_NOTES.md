@@ -1,7 +1,11 @@
-## Codex
+## Remote Workspace
 
-Agent tabs get the overlays Claude has: /btw for a side question that does not touch the conversation, /plugins with marketplaces, /hooks, /permissions, the automatic memory in /memory and usage in /status. Codex's own commands work in the agent tab: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new and /diff.
+When the server accepts no further session on a connection, terminals and agents wait for room, and Tapa opens up to three further connections instead of a separate one for each session. Agents get paths as they are on the server, and ACP agents there get no MCP servers from this Mac.
 
-## OpenCode
+## Pictures
 
-OpenCode gets /btw, /skills, /plugins with updates, saved permissions, signing out of a provider, its own commands in the / menu, and /compact, /fork, /rename, /archive, /delete and /undo.
+Pasting a large picture no longer holds up the window; a message you send meanwhile goes out with its picture.
+
+## Memory
+
+An agent tab in the background no longer keeps a full-size drawing surface of its own in memory.

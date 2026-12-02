@@ -1,7 +1,11 @@
-## Codex
+## Externe werkruimte
 
-Codex krijgt de overlays die Claude heeft: /btw voor een zijvraag die het gesprek niet raakt, /plugins met marktplaatsen, /hooks, /permissions, het automatische geheugen in /memory en het gebruik in /status. De eigen commando’s van Codex werken in het agenttabblad: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new en /diff.
+Als de server op een verbinding geen sessies meer accepteert, wachten terminals en agents op ruimte en opent Tapa maximaal drie extra verbindingen in plaats van een aparte voor elke sessie. Agents krijgen paden zoals ze op de server zijn, en ACP-agents daar krijgen geen MCP-servers van deze Mac.
 
-## OpenCode
+## Afbeeldingen
 
-OpenCode krijgt /btw, /skills, /plugins met updates, bewaarde toestemmingen, uitloggen bij een aanbieder, zijn eigen commando’s in het /-menu en /compact, /fork, /rename, /archive, /delete en /undo.
+Het plakken van een grote afbeelding houdt het venster niet meer op; een bericht dat je intussen verstuurt, gaat met de afbeelding mee.
+
+## Geheugen
+
+Een agenttab op de achtergrond houdt geen eigen tekenvlak op volledige grootte meer in het geheugen.

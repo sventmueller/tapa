@@ -1,7 +1,11 @@
-## Codex
+## Fjärrarbetsyta
 
-Codex får de överlägg som Claude har: /btw för en sidofråga som inte rör samtalet, /plugins med marknadsplatser, /hooks, /permissions, det automatiska minnet i /memory och användning i /status. Codex egna kommandon fungerar i agentfliken: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new och /diff.
+När servern inte tar emot fler sessioner på en anslutning väntar terminaler och agenter på plats, och Tapa öppnar upp till tre anslutningar till i stället för en egen för varje session. Agenter får sökvägar som de är på servern, och ACP-agenter där får inga MCP-servrar från den här Macen.
 
-## OpenCode
+## Bilder
 
-OpenCode får /btw, /skills, /plugins med uppdateringar, sparade behörigheter, utloggning från en leverantör, egna kommandon i /-menyn samt /compact, /fork, /rename, /archive, /delete och /undo.
+Att klistra in en stor bild håller inte längre upp fönstret; ett meddelande som du skickar under tiden går ut med sin bild.
+
+## Minne
+
+En agentflik i bakgrunden behåller inte längre en egen rityta i full storlek i minnet.

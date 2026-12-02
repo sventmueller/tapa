@@ -1,7 +1,11 @@
-## Codex
+## 원격 작업 공간
 
-Codex가 Claude에 있는 오버레이를 얻습니다. 대화에 영향을 주지 않는 곁가지 질문을 위한 /btw, 마켓플레이스가 있는 /plugins, /hooks, /permissions, /memory의 자동 메모리, /status의 사용량입니다. Codex 고유의 명령이 에이전트 탭에서 작동합니다. /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new, /diff입니다.
+서버가 한 연결에서 세션을 더 받지 않으면 터미널과 에이전트는 자리가 날 때까지 기다리며, Tapa는 세션마다 별도의 연결을 여는 대신 최대 세 개의 연결을 추가로 엽니다. 에이전트는 서버에 있는 그대로의 경로를 받고, 그곳의 ACP 에이전트는 이 Mac의 MCP 서버를 받지 않습니다.
 
-## OpenCode
+## 그림
 
-OpenCode가 /btw, /skills, 업데이트가 있는 /plugins, 저장된 권한, 제공업체 로그아웃, / 메뉴의 고유 명령, 그리고 /compact, /fork, /rename, /archive, /delete, /undo를 얻습니다.
+큰 그림을 붙여넣어도 더 이상 윈도우가 멈추지 않습니다. 그동안 보낸 메시지는 그림과 함께 전송됩니다.
+
+## 메모리
+
+백그라운드의 에이전트 탭은 더 이상 전체 크기의 자체 그리기 표면을 메모리에 유지하지 않습니다.

@@ -1,7 +1,11 @@
-## Codex
+## Vzdialený pracovný priestor
 
-Codex dostáva prekrytia, ktoré má Claude: /btw pre vedľajšiu otázku, ktorá sa konverzácie nedotkne, /plugins s trhoviskami, /hooks, /permissions, automatickú pamäť v /memory a využitie v /status. Vlastné príkazy Codexu fungujú v tabe agenta: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new a /diff.
+Keď server na spojení neprijme ďalšiu reláciu, terminály a agenti čakajú na miesto a Tapa otvorí až tri ďalšie spojenia namiesto samostatného pre každú reláciu. Agenti dostávajú cesty tak, ako sú na serveri, a agenti ACP tam nedostávajú servery MCP z tohto Macu.
 
-## OpenCode
+## Obrázky
 
-OpenCode dostáva /btw, /skills, /plugins s aktualizáciami, uložené povolenia, odhlásenie od poskytovateľa, vlastné príkazy v ponuke / a /compact, /fork, /rename, /archive, /delete a /undo.
+Vloženie veľkého obrázka už nezdržiava okno; správa odoslaná medzitým odíde so svojím obrázkom.
+
+## Pamäť
+
+Karta agenta na pozadí si už v pamäti nedrží vlastnú kresliacu plochu v plnej veľkosti.

@@ -1,7 +1,11 @@
-## Codex
+## Etätyötila
 
-Codex saa samat peittokuvat kuin Claude: /btw sivukysymykseen, joka ei koske keskustelua, /plugins markkinapaikkoineen, /hooks, /permissions, automaattinen muisti kohdassa /memory ja käyttö kohdassa /status. Codexin omat komennot toimivat agenttivälilehdellä: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new ja /diff.
+Kun palvelin ei hyväksy yhteydelle enempää istuntoja, päätteet ja agentit odottavat tilaa, ja Tapa avaa enintään kolme lisäyhteyttä sen sijaan, että jokaisella istunnolla olisi omansa. Agentit saavat polut sellaisina kuin ne ovat palvelimella, eivätkä siellä olevat ACP-agentit saa MCP-palvelimia tältä Macilta.
 
-## OpenCode
+## Kuvat
 
-OpenCode saa /btw, /skills, /plugins päivityksineen, tallennetut luvat, uloskirjautumisen palveluntarjoajasta, omat komentonsa /-valikkoon sekä /compact, /fork, /rename, /archive, /delete ja /undo.
+Suuren kuvan sijoittaminen ei enää pysäytä ikkunaa; sillä välin lähetetty viesti lähtee kuvansa kanssa.
+
+## Muisti
+
+Taustalla oleva agenttivälilehti ei enää pidä muistissa omaa täysikokoista piirtopintaansa.

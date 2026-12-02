@@ -1,7 +1,11 @@
-## Codex
+## 遠端工作區
 
-Codex 獲得 Claude 已有的浮層：用於不影響對話的旁支提問的 /btw、附市集的 /plugins、/hooks、/permissions、/memory 中的自動記憶以及 /status 中的用量。Codex 自己的指令可在 代理程式標籤頁中使用：/review、/goal、/apps、/experimental、/compact、/fork、/rename、/init、/archive、/delete、/plan、/new 和 /diff。
+當伺服器在一個連線上不再接受更多工作階段時，終端機和代理會等待空位，Tapa 最多再開啟三個連線，而不是為每個工作階段各開一個。代理取得的路徑與伺服器上的一致，那裡的 ACP 代理不會取得這台 Mac 上的 MCP 伺服器。
 
-## OpenCode
+## 圖片
 
-OpenCode 獲得 /btw、/skills、附更新的 /plugins、已儲存的權限、登出提供者、/ 選單中的專屬指令，以及 /compact、/fork、/rename、/archive、/delete 和 /undo。
+貼上大圖片不再讓視窗停住；期間傳送的訊息會連同圖片一起送出。
+
+## 記憶體
+
+背景中的代理標籤頁不再於記憶體中保留自己的全尺寸繪製表面。

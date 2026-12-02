@@ -1,7 +1,11 @@
-## Codex
+## 远程工作区
 
-Codex 获得 Claude 已有的浮层：用于不影响对话的旁支提问的 /btw、带市场的 /plugins、/hooks、/permissions、/memory 中的自动记忆以及 /status 中的用量。Codex 自己的命令可在 智能体标签页中使用：/review、/goal、/apps、/experimental、/compact、/fork、/rename、/init、/archive、/delete、/plan、/new 和 /diff。
+当服务器在一个连接上不再接受更多会话时，终端和智能体会等待空位，Tapa 最多再打开三个连接，而不是为每个会话单独打开一个。智能体获得的路径与服务器上的一致，那里的 ACP 智能体不会获得此 Mac 上的 MCP 服务器。
 
-## OpenCode
+## 图片
 
-OpenCode 获得 /btw、/skills、带更新的 /plugins、已保存的权限、退出提供商登录、/ 菜单中的自有命令，以及 /compact、/fork、/rename、/archive、/delete 和 /undo。
+粘贴大图片不再让窗口停住；期间发送的信息会连同图片一起发出。
+
+## 内存
+
+后台的智能体标签页不再在内存中保留自己的全尺寸绘制表面。

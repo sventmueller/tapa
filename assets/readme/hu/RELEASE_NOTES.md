@@ -1,7 +1,11 @@
-## Codex
+## Távoli munkaterület
 
-A Codex megkapja a Claude fedőrétegeit: /btw a beszélgetést nem érintő mellékkérdéshez, /plugins piacterekkel, /hooks, /permissions, az automatikus memória a /memory alatt és a használat a /status alatt. A Codex saját parancsai működnek az ügynöklapon: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new és /diff.
+Ha a kiszolgáló nem fogad több munkamenetet egy kapcsolaton, a terminálok és az ügynökök helyre várnak, a Tapa pedig legfeljebb három további kapcsolatot nyit ahelyett, hogy minden munkamenetnek külön kapcsolata lenne. Az ügynökök úgy kapják meg az útvonalakat, ahogy a kiszolgálón szerepelnek, az ottani ACP-ügynökök pedig nem kapnak MCP-kiszolgálókat erről a Macről.
 
-## OpenCode
+## Képek
 
-Az OpenCode megkapja a /btw, /skills, /plugins parancsot frissítésekkel, a mentett engedélyeket, a szolgáltatóból való kijelentkezést, saját parancsait a / menüben, valamint a /compact, /fork, /rename, /archive, /delete és /undo parancsot.
+Egy nagy kép beillesztése már nem akasztja meg az ablakot; a közben elküldött üzenet a képével együtt megy ki.
+
+## Memória
+
+A háttérben lévő ügynöklap már nem tart a memóriában saját, teljes méretű rajzfelületet.

@@ -1,7 +1,11 @@
-## Codex
+## リモートワークスペース
 
-Codexに、Claudeにあるオーバーレイが加わります。会話に影響しないちょっとした質問のための/btw、マーケットプレイス付きの/plugins、/hooks、/permissions、/memoryの自動メモリ、/statusの使用状況です。Codex独自のコマンドがエージェントタブで使えます。/review、/goal、/apps、/experimental、/compact、/fork、/rename、/init、/archive、/delete、/plan、/new、/diffです。
+サーバが1つの接続でこれ以上セッションを受け付けないとき、ターミナルとエージェントは空きを待ち、Tapaはセッションごとに別の接続を開く代わりに、最大3つの接続を追加で開きます。エージェントにはサーバ上のパスがそのまま渡され、そこで動くACPエージェントにはこのMacのMCPサーバは渡されません。
 
-## OpenCode
+## 画像
 
-OpenCodeに、/btw、/skills、アップデート付きの/plugins、保存された権限、プロバイダからのサインアウト、/メニューの独自コマンド、そして/compact、/fork、/rename、/archive、/delete、/undoが加わります。
+大きな画像をペーストしてもウインドウが止まらなくなりました。その間に送ったメッセージは画像と一緒に送られます。
+
+## メモリ
+
+バックグラウンドのエージェントタブは、フルサイズの描画面をメモリに保持しなくなりました。

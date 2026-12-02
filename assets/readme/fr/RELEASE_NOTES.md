@@ -1,7 +1,11 @@
-## Codex
+## Espace de travail distant
 
-Codex reçoit les superpositions de Claude : /btw pour une question annexe qui ne touche pas la conversation, /plugins avec des places de marché, /hooks, /permissions, la mémoire automatique dans /memory et l’utilisation dans /status. Les commandes propres à Codex fonctionnent dans l’onglet d’agent : /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new et /diff.
+Quand le serveur n’accepte plus de session sur une connexion, les terminaux et les agents attendent une place, et Tapa ouvre jusqu’à trois connexions supplémentaires au lieu d’une connexion distincte par session. Les agents reçoivent les chemins tels qu’ils sont sur le serveur, et les agents ACP n’y reçoivent aucun serveur MCP de ce Mac.
 
-## OpenCode
+## Images
 
-OpenCode reçoit /btw, /skills, /plugins avec mises à jour, les autorisations enregistrées, la déconnexion d’un fournisseur, ses propres commandes dans le menu / et /compact, /fork, /rename, /archive, /delete et /undo.
+Coller une grande image ne bloque plus la fenêtre ; un message envoyé entre-temps part avec son image.
+
+## Mémoire
+
+Un onglet d’agent en arrière-plan ne garde plus en mémoire sa propre surface de dessin en taille réelle.

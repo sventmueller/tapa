@@ -1,7 +1,11 @@
-## Codex
+## Udaljeni radni prostor
 
-Codex dobiva preklope koje ima Claude: /btw za usputno pitanje koje ne dira razgovor, /plugins s tržnicama, /hooks, /permissions, automatsku memoriju u /memory i potrošnju u /status. Codexove vlastite naredbe rade u kartici agenta: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new i /diff.
+Kada poslužitelj na vezi ne prihvaća nove sesije, terminali i agenti čekaju mjesto, a Tapa otvara do tri dodatne veze umjesto zasebne za svaku sesiju. Agenti dobivaju putanje onakve kakve su na poslužitelju, a ACP agenti ondje ne dobivaju MCP poslužitelje s ovog Maca.
 
-## OpenCode
+## Slike
 
-OpenCode dobiva /btw, /skills, /plugins s ažuriranjima, spremljene dozvole, odjavu od pružatelja, vlastite naredbe u izborniku / te /compact, /fork, /rename, /archive, /delete i /undo.
+Lijepljenje velike slike više ne zadržava prozor; poruka poslana u međuvremenu odlazi sa svojom slikom.
+
+## Memorija
+
+Kartica agenta u pozadini više ne zadržava u memoriji vlastitu površinu za crtanje u punoj veličini.

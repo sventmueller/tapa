@@ -1,7 +1,11 @@
-## Codex
+## Entfernter Arbeitsbereich
 
-Codex bekommt die Overlays von Claude: /btw für eine Nebenfrage, die die Unterhaltung nicht berührt, /plugins mit Marktplätzen, /hooks, /permissions, das automatische Gedächtnis in /memory und die Nutzung in /status. Die eigenen Befehle von Codex funktionieren im Agenten-Tab: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new und /diff.
+Nimmt der Server auf einer Verbindung keine weitere Sitzung an, warten Terminals und Agenten auf Platz, und Tapa öffnet bis zu drei weitere Verbindungen statt einer eigenen für jede Sitzung. Agenten erhalten Pfade, wie sie auf dem Server lauten, und ACP-Agenten dort bekommen keine MCP-Server von diesem Mac.
 
-## OpenCode
+## Bilder
 
-OpenCode bekommt /btw, /skills, /plugins mit Updates, gespeicherte Berechtigungen, das Abmelden bei einem Anbieter, seine eigenen Befehle im /-Menü sowie /compact, /fork, /rename, /archive, /delete und /undo.
+Das Einfügen eines großen Bildes hält das Fenster nicht mehr auf; eine inzwischen gesendete Nachricht geht mit ihrem Bild hinaus.
+
+## Arbeitsspeicher
+
+Ein Agenten-Tab im Hintergrund behält keine eigene Zeichenfläche in voller Größe mehr im Arbeitsspeicher.

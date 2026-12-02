@@ -1,7 +1,11 @@
-## Codex
+## Ruang Kerja Jarak Jauh
 
-Codex mendapatkan overlay yang dimiliki Claude: /btw untuk pertanyaan sampingan yang tidak menyentuh percakapan, /plugins dengan marketplace, /hooks, /permissions, memori otomatis di /memory, dan penggunaan di /status. Perintah milik Codex bekerja di tab agen: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new, dan /diff.
+Saat server tidak menerima sesi lagi pada suatu sambungan, terminal dan agen menunggu tempat, dan Tapa membuka hingga tiga sambungan tambahan alih-alih sambungan terpisah untuk setiap sesi. Agen menerima jalur sebagaimana adanya di server, dan agen ACP di sana tidak menerima server MCP dari Mac ini.
 
-## OpenCode
+## Gambar
 
-OpenCode mendapatkan /btw, /skills, /plugins dengan pembaruan, izin tersimpan, keluar dari penyedia, perintahnya sendiri di menu /, serta /compact, /fork, /rename, /archive, /delete, dan /undo.
+Menempelkan gambar besar tidak lagi menahan jendela; pesan yang dikirim sementara itu keluar bersama gambarnya.
+
+## Memori
+
+Tab agen di latar belakang tidak lagi menyimpan permukaan gambar berukuran penuh miliknya sendiri di memori.

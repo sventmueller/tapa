@@ -1,7 +1,11 @@
-## Codex
+## Ruang Kerja Jauh
 
-Codex mendapat tindanan yang dimiliki Claude: /btw untuk soalan sampingan yang tidak menyentuh perbualan, /plugins dengan pasar, /hooks, /permissions, memori automatik dalam /memory dan penggunaan dalam /status. Perintah Codex sendiri berfungsi dalam tab ejen: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new dan /diff.
+Apabila pelayan tidak menerima sesi lagi pada satu sambungan, terminal dan ejen menunggu ruang, dan Tapa membuka sehingga tiga sambungan tambahan dan bukannya sambungan berasingan bagi setiap sesi. Ejen menerima laluan seperti di pelayan, dan ejen ACP di sana tidak menerima pelayan MCP daripada Mac ini.
 
-## OpenCode
+## Gambar
 
-OpenCode mendapat /btw, /skills, /plugins dengan kemas kini, keizinan tersimpan, log keluar daripada penyedia, perintahnya sendiri dalam menu / dan /compact, /fork, /rename, /archive, /delete dan /undo.
+Menampal gambar besar tidak lagi menahan tetingkap; mesej yang dihantar sementara itu keluar bersama gambarnya.
+
+## Memori
+
+Tab ejen di latar belakang tidak lagi menyimpan permukaan lukisan bersaiz penuh sendiri dalam memori.

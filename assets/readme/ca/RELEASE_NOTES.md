@@ -1,7 +1,11 @@
-## Codex
+## Espai de treball remot
 
-Codex rep les superposicions que té Claude: /btw per a una pregunta lateral que no toca la conversa, /plugins amb mercats, /hooks, /permissions, la memòria automàtica a /memory i l’ús a /status. Les ordres pròpies de Codex funcionen a la pestanya d’agent: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new i /diff.
+Quan el servidor no accepta cap altra sessió en una connexió, els terminals i els agents esperen que hi hagi lloc, i Tapa obre fins a tres connexions més en lloc d’una de separada per a cada sessió. Els agents reben els camins tal com són al servidor, i els agents ACP d’allà no reben cap servidor MCP d’aquest Mac.
 
-## OpenCode
+## Imatges
 
-OpenCode rep /btw, /skills, /plugins amb actualitzacions, permisos desats, tancar la sessió d’un proveïdor, les seves ordres pròpies al menú / i /compact, /fork, /rename, /archive, /delete i /undo.
+Enganxar una imatge gran ja no atura la finestra; un missatge enviat mentrestant surt amb la seva imatge.
+
+## Memòria
+
+Una pestanya d’agent en segon pla ja no conserva a la memòria una superfície de dibuix pròpia a mida completa.

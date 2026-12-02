@@ -1,7 +1,11 @@
-## Codex
+## Fjernarbejdsområde
 
-Codex får de overlays, Claude har: /btw til et sidespørgsmål, der ikke berører samtalen, /plugins med markedspladser, /hooks, /permissions, den automatiske hukommelse i /memory og forbrug i /status. Codex’ egne kommandoer virker i agentfanen: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new og /diff.
+Når serveren ikke accepterer flere sessioner på en forbindelse, venter terminaler og agenter på plads, og Tapa åbner op til tre forbindelser mere i stedet for en separat til hver session. Agenter får stier, som de er på serveren, og ACP-agenter dér får ingen MCP-servere fra denne Mac.
 
-## OpenCode
+## Billeder
 
-OpenCode får /btw, /skills, /plugins med opdateringer, gemte tilladelser, log ud fra en udbyder, sine egne kommandoer i /-menuen samt /compact, /fork, /rename, /archive, /delete og /undo.
+At indsætte et stort billede holder ikke længere vinduet tilbage; en besked, du sender imens, sendes med sit billede.
+
+## Hukommelse
+
+En agentfane i baggrunden beholder ikke længere sin egen tegneflade i fuld størrelse i hukommelsen.

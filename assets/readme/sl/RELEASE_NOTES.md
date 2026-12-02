@@ -1,7 +1,11 @@
-## Codex
+## Oddaljeni delovni prostor
 
-Codex dobi prekrivanja, ki jih ima Claude: /btw za stransko vprašanje, ki se pogovora ne dotakne, /plugins s tržnicami, /hooks, /permissions, samodejni pomnilnik v /memory in porabo v /status. Codexovi lastni ukazi delujejo v zavihku agenta: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new in /diff.
+Ko strežnik na povezavi ne sprejme več novih sej, terminali in agenti čakajo na prostor, Tapa pa odpre do tri dodatne povezave namesto ločene za vsako sejo. Agenti dobijo poti takšne, kot so na strežniku, agenti ACP tam pa ne dobijo strežnikov MCP s tega Maca.
 
-## OpenCode
+## Slike
 
-OpenCode dobi /btw, /skills, /plugins s posodobitvami, shranjena dovoljenja, odjavo pri ponudniku, lastne ukaze v meniju / ter /compact, /fork, /rename, /archive, /delete in /undo.
+Lepljenje velike slike ne zadržuje več okna; sporočilo, poslano medtem, odide s svojo sliko.
+
+## Pomnilnik
+
+Zavihek agenta v ozadju v pomnilniku ne ohranja več lastne risalne površine v polni velikosti.

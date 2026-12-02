@@ -1,7 +1,11 @@
-## Codex
+## Espaço de trabalho remoto
 
-O Codex recebe as sobreposições que o Claude tem: /btw para uma pergunta paralela que não toca na conversa, /plugins com mercados, /hooks, /permissions, a memória automática em /memory e a utilização em /status. Os comandos próprios do Codex funcionam no separador de agente: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new e /diff.
+Quando o servidor não aceita mais sessões numa ligação, os terminais e os agentes esperam por espaço, e o Tapa abre até três ligações adicionais em vez de uma separada para cada sessão. Os agentes recebem os caminhos tal como são no servidor, e os agentes ACP de lá não recebem servidores MCP deste Mac.
 
-## OpenCode
+## Imagens
 
-O OpenCode recebe /btw, /skills, /plugins com atualizações, permissões guardadas, terminar sessão num fornecedor, os seus próprios comandos no menu / e /compact, /fork, /rename, /archive, /delete e /undo.
+Colar uma imagem grande já não bloqueia a janela; uma mensagem enviada entretanto sai com a sua imagem.
+
+## Memória
+
+Um separador de agente em segundo plano já não mantém na memória uma superfície de desenho própria em tamanho real.

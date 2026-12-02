@@ -1,7 +1,11 @@
-## Codex
+## Uzak Çalışma Alanı
 
-Codex, Claude’un sahip olduğu katmanları alır: sohbete dokunmayan bir yan soru için /btw, pazar yerleriyle /plugins, /hooks, /permissions, /memory içindeki otomatik bellek ve /status içindeki kullanım. Codex’in kendi komutları ajan sekmesinde çalışır: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new ve /diff.
+Sunucu bir bağlantıda başka oturum kabul etmediğinde terminaller ve ajanlar yer açılmasını bekler; Tapa da her oturum için ayrı bir bağlantı yerine en fazla üç ek bağlantı açar. Ajanlar yolları sunucuda oldukları gibi alır ve oradaki ACP ajanları bu Mac’ten MCP sunucusu almaz.
 
-## OpenCode
+## Resimler
 
-OpenCode; /btw, /skills, güncellemelerle /plugins, kayıtlı izinler, bir sağlayıcıdan çıkış, / menüsündeki kendi komutları ve /compact, /fork, /rename, /archive, /delete ve /undo alır.
+Büyük bir resmi yapıştırmak artık pencereyi bekletmiyor; bu sırada gönderdiğiniz mesaj resmiyle birlikte gider.
+
+## Bellek
+
+Arka plandaki bir ajan sekmesi artık bellekte kendine ait tam boyutlu bir çizim yüzeyi tutmaz.

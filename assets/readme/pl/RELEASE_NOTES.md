@@ -1,7 +1,11 @@
-## Codex
+## Zdalny obszar roboczy
 
-Codex dostaje nakładki, które ma Claude: /btw do pytania pobocznego, które nie dotyka rozmowy, /plugins z marketami, /hooks, /permissions, automatyczną pamięć w /memory i zużycie w /status. Własne polecenia Codex działają w karcie agenta: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new i /diff.
+Gdy serwer nie przyjmuje kolejnych sesji na połączeniu, terminale i agenci czekają na miejsce, a Tapa otwiera do trzech dodatkowych połączeń zamiast osobnego dla każdej sesji. Agenci dostają ścieżki takie, jakie są na serwerze, a agenci ACP nie dostają tam serwerów MCP z tego Maca.
 
-## OpenCode
+## Obrazy
 
-OpenCode dostaje /btw, /skills, /plugins z aktualizacjami, zapisane uprawnienia, wylogowanie od dostawcy, własne polecenia w menu / oraz /compact, /fork, /rename, /archive, /delete i /undo.
+Wklejenie dużego obrazka nie zatrzymuje już okna; wiadomość wysłana w tym czasie wychodzi ze swoim obrazkiem.
+
+## Pamięć
+
+Karta agenta w tle nie trzyma już w pamięci własnej powierzchni rysowania w pełnym rozmiarze.

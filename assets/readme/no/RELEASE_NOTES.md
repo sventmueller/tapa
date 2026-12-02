@@ -1,7 +1,11 @@
-## Codex
+## Eksternt arbeidsområde
 
-Codex får overleggene Claude har: /btw for et sidespørsmål som ikke berører samtalen, /plugins med markedsplasser, /hooks, /permissions, det automatiske minnet i /memory og bruk i /status. Codex’ egne kommandoer virker i agentfanen: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new og /diff.
+Når serveren ikke godtar flere økter på en tilkobling, venter terminaler og agenter på plass, og Tapa åpner opptil tre tilkoblinger til i stedet for en egen for hver økt. Agenter får stier slik de er på serveren, og ACP-agenter der får ingen MCP-servere fra denne Macen.
 
-## OpenCode
+## Bilder
 
-OpenCode får /btw, /skills, /plugins med oppdateringer, lagrede tillatelser, utlogging fra en leverandør, egne kommandoer i /-menyen og /compact, /fork, /rename, /archive, /delete og /undo.
+Å lime inn et stort bilde holder ikke lenger vinduet tilbake; en melding du sender i mellomtiden, går ut med bildet.
+
+## Minne
+
+En agentfane i bakgrunnen beholder ikke lenger sin egen tegneflate i full størrelse i minnet.
