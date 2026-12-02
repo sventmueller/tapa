@@ -1,11 +1,7 @@
-## 安全
+## Codex
 
-在未受信任的工作区中，Git 不再运行 `.gitmodules` 未列出的子模块的设置中指定的程序，仓库的设置也不能再让 Tapa 读取数 GB 的数据。Tapa 现在完全按照 Git 的方式读取仓库的 `.git` 文件。
+Codex 获得 Claude 已有的浮层：用于不影响对话的旁支提问的 /btw、带市场的 /plugins、/hooks、/permissions、/memory 中的自动记忆以及 /status 中的用量。Codex 自己的命令可在 智能体标签页中使用：/review、/goal、/apps、/experimental、/compact、/fork、/rename、/init、/archive、/delete、/plan、/new 和 /diff。
 
-## 修复
+## OpenCode
 
-在历史记录向上滚动时调整窗口大小，不会再导致 Tapa 崩溃。向剪贴板发送超过 64 KB 数据的程序，不会再在剪贴板中留下被截断的部分；Tapa 会忽略整个请求。登录 Codex，或通过 Codex 登录 MCP 服务器时，现在会提示是否成功，打开的 MCP 服务器列表也会显示新的状态。如果 Tapa 在询问未保存的文件时出错，窗口会保持打开，而不会在未询问的情况下关闭。修复了一个罕见问题：滚动或调整大小后，终端会短暂显示较旧的画面。
-
-## 更加可靠
-
-Tapa 处理智能体消息时发生的错误不会再结束 Codex 或 OpenCode 会话。后台错误现在会写入系统日志而不再丢失，可在 Console.app 中查看。在设置窗口中所做的更改只应用一次，而不是两次。
+OpenCode 获得 /btw、/skills、带更新的 /plugins、已保存的权限、退出提供商登录、/ 菜单中的自有命令，以及 /compact、/fork、/rename、/archive、/delete 和 /undo。

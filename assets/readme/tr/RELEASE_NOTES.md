@@ -1,11 +1,7 @@
-## Güvenlik
+## Codex
 
-Güvenilmeyen bir çalışma alanında Git artık `.gitmodules` dosyasında listelenmeyen bir alt modülün ayarlarında adı geçen bir programı çalıştırmıyor ve bir deponun ayarları artık Tapa’ya gigabaytlarca veri okutamıyor. Tapa artık bir deponun `.git` dosyalarını tam olarak Git gibi okuyor.
+Codex, Claude’un sahip olduğu katmanları alır: sohbete dokunmayan bir yan soru için /btw, pazar yerleriyle /plugins, /hooks, /permissions, /memory içindeki otomatik bellek ve /status içindeki kullanım. Codex’in kendi komutları ajan sekmesinde çalışır: /review, /goal, /apps, /experimental, /compact, /fork, /rename, /init, /archive, /delete, /plan, /new ve /diff.
 
-## Düzeltmeler
+## OpenCode
 
-Geçmişte geriye kaydırılmışken bir pencereyi yeniden boyutlandırmak artık Tapa’nın çökmesine neden olmuyor. Panoya 64 KB’tan fazla veri gönderen bir program artık orada kesilmiş bir parça bırakmıyor; Tapa isteğin tamamını yok sayıyor. Codex’te veya Codex üzerinden bir MCP sunucusunda oturum açmak artık başarılı olup olmadığını bildiriyor ve açık bir MCP sunucuları listesi yeni durumu gösteriyor. Tapa kaydedilmemiş dosyaları sorarken bir sorun çıkarsa pencere soru sorulmadan kapanmak yerine açık kalıyor. Terminalin kaydırma veya yeniden boyutlandırmadan sonra kısa bir süre daha eski bir ekran gösterdiği nadir bir durum düzeltildi.
-
-## Daha güvenilir
-
-Tapa bir ajanın mesajını işlerken oluşan bir hata artık Codex veya OpenCode oturumunu sonlandırmıyor. Arka plandaki hatalar artık kaybolmak yerine sistem günlüğüne yazılıyor ve Console.app bunları gösteriyor. Ayarlar penceresindeki bir değişiklik iki kez yerine bir kez uygulanıyor.
+OpenCode; /btw, /skills, güncellemelerle /plugins, kayıtlı izinler, bir sağlayıcıdan çıkış, / menüsündeki kendi komutları ve /compact, /fork, /rename, /archive, /delete ve /undo alır.

@@ -1,11 +1,7 @@
-## 安全性
+## Codex
 
-在未受信任的工作區中，Git 不再執行 `.gitmodules` 未列出之子模組的設定中所指定的程式，儲存庫的設定也無法再讓 Tapa 讀取數 GB 的資料。Tapa 現在完全依照 Git 的方式讀取儲存庫的 `.git` 檔案。
+Codex 獲得 Claude 已有的浮層：用於不影響對話的旁支提問的 /btw、附市集的 /plugins、/hooks、/permissions、/memory 中的自動記憶以及 /status 中的用量。Codex 自己的指令可在 代理程式標籤頁中使用：/review、/goal、/apps、/experimental、/compact、/fork、/rename、/init、/archive、/delete、/plan、/new 和 /diff。
 
-## 修正
+## OpenCode
 
-在歷史紀錄向上捲動時調整視窗大小，不會再導致 Tapa 當機。傳送超過 64 KB 資料到剪貼簿的程式，不會再在剪貼簿中留下被截斷的部分；Tapa 會忽略整個要求。登入 Codex，或透過 Codex 登入 MCP 伺服器時，現在會告知是否成功，開啟中的 MCP 伺服器列表也會顯示新的狀態。若 Tapa 在詢問未儲存的檔案時出錯，視窗會保持開啟，而不會在未詢問的情況下關閉。修正了一個罕見問題：捲動或調整大小後，終端機會短暫顯示較舊的畫面。
-
-## 更加可靠
-
-Tapa 處理代理程式訊息時發生的錯誤不會再結束 Codex 或 OpenCode 工作階段。背景錯誤現在會寫入系統記錄而不再遺失，可在 Console.app 中檢視。在設定視窗中所做的變更只套用一次，而不是兩次。
+OpenCode 獲得 /btw、/skills、附更新的 /plugins、已儲存的權限、登出提供者、/ 選單中的專屬指令，以及 /compact、/fork、/rename、/archive、/delete 和 /undo。
