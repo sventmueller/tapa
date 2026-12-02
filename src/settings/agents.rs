@@ -5,12 +5,12 @@
 
 use std::rc::Rc;
 
+use ide_ui_agent::{AcpAgent, Agent};
 use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use splat_i18n::{t, tf};
 use term_config::{ClaudeMode, CodexApproval, Config};
-use term_ui_agent::{AcpAgent, Agent};
 
 use super::form::{Fields, Form, Items, Read, Shown, Write, secondary};
 use super::panes::{fixed, popup_row, word};

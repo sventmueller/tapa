@@ -40,7 +40,7 @@ fn print(name: &str) {
             remote.connect();
         }
         let row = remote.sidebar();
-        let agents: Vec<String> = term_ui_agent::agents(&workspace.base)
+        let agents: Vec<String> = ide_ui_agent::agents(&workspace.base)
             .iter()
             .map(|agent| agent.name().to_string())
             .collect();

@@ -28,7 +28,7 @@ fn target(window: &Window) -> Option<Target> {
         if term_ui_editor::holds_keyboard(&view) {
             return Some(Target::Editor(view));
         }
-        if term_ui_agent::all().iter().any(|tab| view.isDescendantOf(&tab.root())) {
+        if ide_ui_agent::all().iter().any(|tab| view.isDescendantOf(&tab.root())) {
             return Some(Target::Agent);
         }
         if window.sidebar_holds(&view) {
@@ -56,11 +56,11 @@ pub(super) fn run(app: &App, window: &Window, action: Action) {
             view.set_font_size(zoomed(view.font_size(), change, config.face().size, (6.0, 72.0)));
         }
         Some(Target::Editor(view)) => term_ui_editor::zoom(&view, change),
-        Some(Target::Agent) => term_ui_agent::set_text_size(zoomed(
-            term_ui_agent::text_size(),
+        Some(Target::Agent) => ide_ui_agent::set_text_size(zoomed(
+            ide_ui_agent::text_size(),
             change,
             config.agent.font_size,
-            (term_ui_agent::CHAT_FONT_MIN, term_ui_agent::CHAT_FONT_MAX),
+            (ide_ui_agent::CHAT_FONT_MIN, ide_ui_agent::CHAT_FONT_MAX),
         )),
         Some(Target::Interface) => ui_size::set(zoomed(
             ui_size::current(),

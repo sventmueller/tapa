@@ -5,8 +5,11 @@ use std::cell::OnceCell;
 use std::path::Path;
 use std::rc::Rc;
 
+use ide_ui_agent::{AgentChoice, Hit};
 use ide_ui_common::workspace_host::WorkspaceId;
-use term_ui_agent::{AgentChoice, Hit};
+use objc2::MainThreadMarker;
+use objc2::rc::Retained;
+use objc2_app_kit::NSWindow;
 
 use super::find;
 use crate::state::app;
@@ -19,11 +22,11 @@ const RECENT_ROWS: usize = 200;
 pub(crate) struct AgentHost;
 
 thread_local! {
-    static STATE: OnceCell<Rc<term_ui_agent::State>> = const { OnceCell::new() };
+    static STATE: OnceCell<Rc<ide_ui_agent::State>> = const { OnceCell::new() };
 }
 
-impl term_ui_agent::Host for AgentHost {
-    fn state(&self) -> Rc<term_ui_agent::State> {
+impl ide_ui_agent::Host for AgentHost {
+    fn state(&self) -> Rc<ide_ui_agent::State> {
         STATE.with(|state| state.get_or_init(Rc::default).clone())
     }
 
@@ -75,7 +78,7 @@ impl term_ui_agent::Host for AgentHost {
         }
     }
 
-    fn trust(&self, workspace: WorkspaceId) {
+    fn trust(&self, workspace: WorkspaceId, _folder: &Path) {
         if let Some((window, workspace)) = find(workspace) {
             workspace.set_trusted(true);
             window.refresh_soon();
@@ -86,11 +89,64 @@ impl term_ui_agent::Host for AgentHost {
         crate::notify::post_agent(workspace.get(), key, title, body);
     }
 
+    fn tab_windows(&self, workspace: WorkspaceId) -> Vec<Retained<NSWindow>> {
+        find(workspace).map_or_else(Vec::new, |(window, _)| window.workspace_ns_windows(workspace.get()))
+    }
+
+    fn show_changes(&self, workspace: WorkspaceId) {
+        if let Some((window, _)) = find(workspace) {
+            window.set_panel_open(workspace.get(), term_ui_sidebar::Panel::Git, true);
+        }
+    }
+
+    fn show_agents_settings(&self, _mtm: MainThreadMarker) {
+        crate::settings::show_agents();
+    }
+
+    #[cfg(feature = "dictation")]
+    fn dictation(&self, mtm: MainThreadMarker) -> Option<ide_ui_agent::Dictation> {
+        let mic = term_ui_dictation::mic(mtm, 13.0);
+        Some(ide_ui_agent::Dictation {
+            view: Retained::into_super(mic.view.clone()),
+            button: Retained::into_super(Retained::into_super(mic.button.clone())),
+            line: term_ui_dictation::line(mtm),
+            kept: Box::new(mic),
+        })
+    }
+
+    #[cfg(feature = "dictation")]
+    fn dictate_into(
+        &self,
+        dictation: &ide_ui_agent::Dictation,
+        text: &objc2_app_kit::NSTextView,
+        notice: Rc<dyn Fn(&str) -> bool>,
+    ) {
+        if let Some(mic) = dictation.kept.downcast_ref::<term_ui_dictation::Mic>() {
+            term_ui_dictation::register(Rc::new(Composer(notice)), text, mic, &dictation.line);
+        }
+    }
+
+    #[cfg(feature = "dictation")]
+    fn cancel_dictation(&self, text: &objc2_app_kit::NSTextView) -> bool {
+        term_ui_dictation::cancel_in(text)
+    }
+
     fn agent_choice(&self, agent: &str) -> AgentChoice {
         super::stored::choice(agent, &app().config().agent)
     }
 
     fn remember_choice(&self, agent: &str, choice: AgentChoice) {
         super::stored::remember(agent, choice, &app().config().agent);
+    }
+}
+
+/// An agent tab's composer as a field that dictation goes into, which shows a notice in its workspace once it closed.
+#[cfg(feature = "dictation")]
+struct Composer(Rc<dyn Fn(&str) -> bool>);
+
+#[cfg(feature = "dictation")]
+impl term_ui_dictation::DictationField for Composer {
+    fn notice(&self, text: &str) -> bool {
+        (self.0)(text)
     }
 }

@@ -156,6 +156,16 @@ impl Window {
         Some(self.front_frame()?.ns.clone())
     }
 
+    /// The `NSWindow`s of the tabs of the workspace `workspace`, on screen or off it.
+    pub(crate) fn workspace_ns_windows(&self, workspace: u64) -> Vec<Retained<NSWindow>> {
+        self.frames
+            .all()
+            .into_iter()
+            .filter(|frame| frame.workspace == workspace)
+            .map(|frame| frame.ns.clone())
+            .collect()
+    }
+
     /// The window of the tab in front.
     pub(super) fn front_frame(&self) -> Option<Rc<TabWindow>> {
         self.frames.of(self.selected_tab_id()?)
@@ -478,7 +488,7 @@ pub(super) fn fill(body: &NSView, view: &NSView) {
 /// directly; they are looked for again first.
 pub(crate) fn follow_agent_buttons() {
     let Some(mtm) = MainThreadMarker::new() else { return };
-    term_ui_agent::agents_changed();
+    ide_ui_agent::agents_changed();
     for ns_window in objc2_app_kit::NSApplication::sharedApplication(mtm).windows().iter() {
         toolbar::follow_agents(&ns_window);
     }

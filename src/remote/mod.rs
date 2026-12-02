@@ -271,7 +271,7 @@ impl Remote {
                 }
             }
         }
-        term_ui_agent::resume_in(&self.base);
+        ide_ui_agent::resume_in(&self.base);
     }
 
     fn show(&self, state: State) {

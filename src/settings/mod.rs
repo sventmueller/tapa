@@ -210,6 +210,12 @@ pub(crate) fn show() {
     settings.window.makeKeyAndOrderFront(None);
 }
 
+/// Opens the window on the agents' pane, where agents are installed and offered.
+pub(crate) fn show_agents() {
+    show();
+    with_open(|settings| settings.show_pane(Pane::Agents));
+}
+
 /// Opens the window on the pane `id`; whether there is such a pane.
 #[cfg(feature = "selftest")]
 pub(crate) fn show_pane(id: &str) -> bool {

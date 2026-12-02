@@ -66,7 +66,7 @@ impl Window {
         };
         ns_window.setSubtitle(&ide_ui_common::util::ns(text));
         super::title::notice(&ns_window, text);
-        term_ui_agent::common::panel::announce(self.mtm, text);
+        ide_ui_common::panel::announce(self.mtm, text);
         let id = self.id();
         term_base::main_after(NOTICE_SHOWS, move || {
             if let Some(window) = crate::state::try_app().and_then(|app| app.window(id)) {

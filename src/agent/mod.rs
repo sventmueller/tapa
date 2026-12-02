@@ -1,7 +1,7 @@
 //! The agent tabs in the app (E21): Claude, Codex, OpenCode and ACP agents in the base path of a workspace, in the
-//! view `term-ui-agent` draws. The app hands that crate its workspaces through `ide_ui_common::workspace_host` and the rest
-//! through `term_ui_agent::Host`; the crate adds its tabs to the workspace, runs their sessions under the app's
-//! supervisor and reports their status.
+//! view Dango's `ide-ui-agent` draws (E28). The app hands that crate its workspaces through
+//! `ide_ui_common::workspace_host` and the rest through `ide_ui_agent::Host`; the crate adds its tabs to the
+//! workspace, runs their sessions under the app's supervisor and reports their status.
 
 mod env;
 mod files;
@@ -15,9 +15,9 @@ pub(crate) use stored::rule_folders;
 
 use std::rc::Rc;
 
+use ide_ui_agent::{Agent, KeptSession};
 use ide_ui_common::workspace_host::{Workspace as Handle, WorkspaceId};
 use splat_i18n::{t, tf};
-use term_ui_agent::{Agent, KeptSession};
 
 use crate::state::{app, try_app};
 use crate::window::Window;
@@ -29,7 +29,7 @@ static HOST: host::AgentHost = host::AgentHost;
 /// Hands the UI crates the app's workspaces and the agent tabs their host; once, before the first window opens.
 pub(crate) fn install() {
     ide_ui_common::workspace_host::install(&WORKSPACES);
-    term_ui_agent::install(&HOST);
+    ide_ui_agent::install(&HOST);
     env::start();
     config_changed();
 }
@@ -37,8 +37,8 @@ pub(crate) fn install() {
 /// Has the agent tabs follow the settings.
 pub(crate) fn config_changed() {
     let config = app().config();
-    term_ui_agent::set_text_size(config.agent.font_size);
-    term_ui_agent::set_offer(config.agent.offer.clone());
+    ide_ui_agent::set_text_size(config.agent.font_size);
+    ide_ui_agent::set_offer(config.agent.offer.clone());
     crate::window::follow_agent_buttons();
 }
 
@@ -60,7 +60,7 @@ fn handle(workspace: u64) -> Handle {
 /// settings leave them out, greyed where their program is missing, then the ACP agents on the login shell's PATH that
 /// the settings do not leave out.
 pub(crate) fn offered(base: &std::path::Path) -> Vec<(Agent, bool)> {
-    let installed = term_ui_agent::agents(base);
+    let installed = ide_ui_agent::agents(base);
     let mut offered: Vec<(Agent, bool)> = [Agent::Claude, Agent::Codex, Agent::OpenCode]
         .into_iter()
         .filter(Agent::offered)
@@ -85,7 +85,7 @@ pub(crate) fn open(window: &Window, agent: Agent) {
     if window.is_quick() {
         return objc2_app_kit::NSBeep();
     }
-    term_ui_agent::open_agent(&handle(workspace.id), agent, None);
+    ide_ui_agent::open_agent(&handle(workspace.id), agent, None);
 }
 
 /// The agent a menu action opens a tab of.
@@ -103,7 +103,7 @@ pub(crate) fn installed(window: &Window, action: term_config::Action) -> bool {
     let (Some(agent), Some(workspace)) = (agent_of(action), window.selected_workspace()) else {
         return false;
     };
-    term_ui_agent::agents(&workspace.base).contains(&agent)
+    ide_ui_agent::agents(&workspace.base).contains(&agent)
 }
 
 /// Whether `action` opens a tab of an agent the settings no longer offer, which menus and the palette leave out.
@@ -120,7 +120,7 @@ pub(crate) fn perform(window: &Window, action: term_config::Action) {
 
 /// The tab of workspace `workspace` came to the front: its agent tab shows what it held back.
 pub(crate) fn shown(workspace: u64) {
-    term_ui_agent::show_pending(&handle(workspace));
+    ide_ui_agent::show_pending(&handle(workspace));
 }
 
 thread_local! {
@@ -130,7 +130,7 @@ thread_local! {
 
 /// The session the agent tab with `key` shows, which the restore keeps.
 pub(crate) fn kept(key: &str) -> Option<String> {
-    let open = term_ui_agent::all()
+    let open = ide_ui_agent::all()
         .into_iter()
         .find(|tab| tab.tab_key() == key)
         .and_then(|tab| tab.session_id());
@@ -151,7 +151,7 @@ pub(crate) fn reopen(workspace: u64, session: &str) -> Option<u64> {
     let kept = KeptSession {
         session: session.to_string(),
     };
-    let tab = term_ui_agent::restore(&handle(workspace), &kept)?;
+    let tab = ide_ui_agent::restore(&handle(workspace), &kept)?;
     let (window, _) = find(WorkspaceId::new(workspace))?;
     Some(window.hosted_with_key(workspace, &tab.tab_key())?.id)
 }
@@ -190,13 +190,13 @@ fn ask_trust(workspace: WorkspaceId) {
 
 /// Ends every agent's session as the app quits.
 pub(crate) fn quit() {
-    let sessions: Vec<(String, String)> = term_ui_agent::all()
+    let sessions: Vec<(String, String)> = ide_ui_agent::all()
         .into_iter()
         .filter_map(|tab| Some((tab.tab_key(), tab.session_id()?)))
         .collect();
     ENDED.with(|ended| ended.borrow_mut().extend(sessions));
-    term_ui_agent::quit();
-    term_ui_agent::wait_for_writes(WRITES_LIMIT);
+    ide_ui_agent::quit();
+    ide_ui_agent::wait_for_writes(WRITES_LIMIT);
 }
 
 /// How long quitting waits for the threads' index to reach the disk.

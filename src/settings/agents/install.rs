@@ -11,6 +11,7 @@ use std::time::Duration;
 
 use ide_acp::register::{self, Preset};
 use ide_acp::{Installs, Plan};
+use ide_ui_agent::{AcpAgent, Agent};
 use ide_ui_common::alert::Alert;
 use ide_ui_common::{
     style::space,
@@ -23,7 +24,6 @@ use objc2_app_kit::{NSBezelStyle, NSButton, NSControlSize, NSLayoutAttribute, NS
 use objc2_foundation::{NSArray, NSObjectProtocol};
 use splat_i18n::{t, tf};
 use term_base::guarded;
-use term_ui_agent::{AcpAgent, Agent};
 
 use super::super::form::secondary;
 
@@ -242,7 +242,7 @@ impl Target {
     pub(crate) fn install(&self, id: &str, name: &str, plan: Plan, ask: bool) {
         let mtm = self.mtm();
         let plan = ide_session::install::Plan::from(plan);
-        if self.ivars().progress.borrow().contains_key(id) || (ask && !term_ui_agent::confirm_install(mtm, name, &plan))
+        if self.ivars().progress.borrow().contains_key(id) || (ask && !ide_ui_agent::confirm_install(mtm, name, &plan))
         {
             return;
         }
@@ -255,14 +255,14 @@ impl Target {
             }
         };
         let shown = name.to_string();
-        term_ui_agent::install_plan(mtm, plan, name, progress, move |result| {
+        ide_ui_agent::install_plan(mtm, plan, name, progress, move |result| {
             let Some(target) = existing() else { return };
             target.set_progress(&key, None);
             match result {
                 Ok(installed) => println_for_selftest(&format!("installed {key} {}", installed.version)),
                 Err(why) => {
-                    println_for_selftest(&format!("not installed {key}: {why}"));
-                    alert(target.mtm(), &tf("{} wurde nicht installiert", &[&shown]), &why);
+                    println_for_selftest(&format!("not installed {key}: {}", why.0));
+                    alert(target.mtm(), &tf("{} wurde nicht installiert", &[&shown]), &why.0);
                 }
             }
             target.refresh();
@@ -284,11 +284,11 @@ impl Target {
     /// Fetches the registry on the user's request and keeps it.
     pub(crate) fn fetch(&self) {
         self.set_progress("", Some(t("Register wird geladen …").to_string()));
-        term_ui_agent::fetch_register(self.mtm(), |result| {
+        ide_ui_agent::fetch_register(self.mtm(), |result| {
             let Some(target) = existing() else { return };
             target.set_progress("", None);
             if let Err(why) = result {
-                alert(target.mtm(), t("Das Register wurde nicht geladen"), &why);
+                alert(target.mtm(), t("Das Register wurde nicht geladen"), &why.0);
             }
             target.refresh();
         });
@@ -380,7 +380,7 @@ impl Target {
             (Some(busy), _) => busy.clone(),
             (None, Some((register, at))) => tf(
                 "{} Agenten, Stand {}",
-                &[&register.entries.len().to_string(), &term_ui_agent::age(*at)],
+                &[&register.entries.len().to_string(), &ide_ui_agent::age(*at)],
             ),
             (None, None) => t("Noch nicht geladen").to_string(),
         };

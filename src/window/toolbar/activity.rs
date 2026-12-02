@@ -3,16 +3,16 @@
 use std::path::Path;
 use std::time::SystemTime;
 
+use ide_ui_agent::ActivityProcess;
 use objc2_app_kit::NSToolbarItem;
 use splat_i18n::{t, tf};
 use term_process::{Kind, Supervisor};
-use term_ui_agent::ActivityProcess;
 
 use crate::switcher;
 use crate::tab::Tab;
 
 pub(super) fn toggle(item: &NSToolbarItem) {
-    term_ui_agent::toggle_toolbar_activity(item, processes, switcher::bring_forward);
+    ide_ui_agent::toggle_toolbar_activity(item, processes, switcher::bring_forward);
 }
 
 fn processes() -> Vec<ActivityProcess> {

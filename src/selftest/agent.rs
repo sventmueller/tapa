@@ -15,8 +15,8 @@
 use std::path::PathBuf;
 use std::rc::Rc;
 
+use ide_ui_agent::{AcpAgent, Agent, AgentTab};
 use ide_ui_common::workspace_host::{Workspace as Handle, WorkspaceId};
-use term_ui_agent::{AcpAgent, Agent, AgentTab};
 
 use super::stand_in;
 use crate::state::app;
@@ -64,7 +64,7 @@ pub(crate) fn run(step: &str) -> bool {
         }
         "agentfocus" => {
             if let Some(workspace) = app().front().and_then(|window| window.selected_workspace()) {
-                term_ui_agent::toggle_focus(&Handle::new(WorkspaceId::new(workspace.id)));
+                ide_ui_agent::toggle_focus(&Handle::new(WorkspaceId::new(workspace.id)));
             }
         }
         "agentanswer" => answer(argument),
@@ -85,7 +85,7 @@ pub(crate) fn run(step: &str) -> bool {
         "agentstatus" => status(argument),
         "agentwork" => work(argument),
         "agentworklines" => work_lines(argument),
-        "agentworkpress" => println!("agentworkpress {argument}: {}", term_ui_agent::press_activity(argument)),
+        "agentworkpress" => println!("agentworkpress {argument}: {}", ide_ui_agent::press_activity(argument)),
         "agentargs" => println!("agentargs {argument}: {:?}", stand_in::claude_args()),
         "agentsleep" => sleep(argument),
         "agentlink" => {
@@ -93,7 +93,7 @@ pub(crate) fn run(step: &str) -> bool {
             println!("agentlink {argument}: {clicked:?}");
         }
         "processes" => processes(argument),
-        "agentsearches" => println!("agentsearches {argument}: {}", term_ui_agent::agent_searches()),
+        "agentsearches" => println!("agentsearches {argument}: {}", ide_ui_agent::agent_searches()),
         _ => return false,
     }
     true
@@ -106,22 +106,22 @@ fn work(part: &str) {
         return println!("agentwork {part}: no agent tab");
     };
     match part {
-        "subagents" => tab.probe().press_work(term_ui_agent::work::Part::Subagents),
-        "background" => tab.probe().press_work(term_ui_agent::work::Part::Background),
-        "all" => tab.show_work(term_ui_agent::work::Part::All, None),
+        "subagents" => tab.probe().press_work(ide_ui_agent::work::Part::Subagents),
+        "background" => tab.probe().press_work(ide_ui_agent::work::Part::Background),
+        "all" => tab.show_work(ide_ui_agent::work::Part::All, None),
         other => return println!("agentwork {other}: no such part"),
     }
-    println!("agentwork {part}: {:?}", term_ui_agent::activity_lines());
+    println!("agentwork {part}: {:?}", ide_ui_agent::activity_lines());
 }
 
 /// Prints the lines of the open activity view and draws it into `<name>.png`.
 fn work_lines(name: &str) {
     println!(
         "agentworklines {name}: {:?} (updated in place {} times)",
-        term_ui_agent::activity_lines(),
-        term_ui_agent::activity_updated_in_place()
+        ide_ui_agent::activity_lines(),
+        ide_ui_agent::activity_updated_in_place()
     );
-    if let Some(view) = term_ui_agent::activity_view() {
+    if let Some(view) = ide_ui_agent::activity_view() {
         let dir = std::env::var_os("TAPA_SELFTEST_DIR").map_or_else(|| PathBuf::from("target/selftest"), PathBuf::from);
         super::steps::view_picture(&view, &dir.join(format!("{name}.png")));
     }
@@ -142,7 +142,7 @@ fn open(kind: &str) {
             .ok()
             .and_then(|value| value.strip_prefix("replay:").map(PathBuf::from))
     {
-        let tab = term_ui_agent::open_replay_in(&handle, workspace.base.clone(), "Claude");
+        let tab = ide_ui_agent::open_replay_in(&handle, workspace.base.clone(), "Claude");
         match std::fs::read_to_string(&fixture) {
             Ok(lines) => tab.probe().feed(&lines),
             Err(error) => crate::selftest::fail(format!("{}: {error}", fixture.display())),
@@ -162,7 +162,7 @@ fn open(kind: &str) {
                     return crate::selftest::fail(format!("no ACP preset or registry entry {id}"));
                 };
                 ide_session::stand_in::set_test_launch(None);
-                if term_ui_agent::open_agent(&handle, Agent::Acp(entry), None).is_none() {
+                if ide_ui_agent::open_agent(&handle, Agent::Acp(entry), None).is_none() {
                     crate::selftest::fail(format!("agent:{kind} opened no tab"));
                 }
                 return;
@@ -179,7 +179,7 @@ fn open(kind: &str) {
             Agent::Acp(preset)
         }
     };
-    if term_ui_agent::open_agent(&handle, agent, None).is_none() {
+    if ide_ui_agent::open_agent(&handle, agent, None).is_none() {
         crate::selftest::fail(format!("agent:{kind} opened no tab"));
     }
 }
@@ -187,7 +187,7 @@ fn open(kind: &str) {
 /// The agent tab opened last in the selected workspace of the window in front.
 pub(super) fn front_agent() -> Option<Rc<AgentTab>> {
     let workspace = app().front()?.selected_workspace()?;
-    term_ui_agent::of_workspace(&Handle::new(WorkspaceId::new(workspace.id)))
+    ide_ui_agent::of_workspace(&Handle::new(WorkspaceId::new(workspace.id)))
         .into_iter()
         .last()
 }
@@ -198,9 +198,9 @@ fn answer(how: &str) {
         return crate::selftest::fail("no agent tab to answer");
     };
     let what = match how {
-        "allow" => term_ui_agent::ALLOW_ONCE,
-        "always" => term_ui_agent::ALLOW_ALWAYS,
-        "deny" => term_ui_agent::DENY,
+        "allow" => ide_ui_agent::ALLOW_ONCE,
+        "always" => ide_ui_agent::ALLOW_ALWAYS,
+        "deny" => ide_ui_agent::DENY,
         other => return crate::selftest::fail(format!("agentanswer:{other} is not allow, deny or always")),
     };
     let asked = tab
@@ -226,7 +226,7 @@ fn rows(name: &str) {
     let Some(workspace) = app().front().and_then(|window| window.selected_workspace()) else {
         return;
     };
-    let mut rows: Vec<_> = term_ui_agent::of_workspace(&Handle::new(WorkspaceId::new(workspace.id)))
+    let mut rows: Vec<_> = ide_ui_agent::of_workspace(&Handle::new(WorkspaceId::new(workspace.id)))
         .iter()
         .map(|tab| (tab.timeline().count(), tab.timeline().rows_in_table()))
         .collect();

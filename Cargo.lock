@@ -806,6 +806,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "encoding_rs_io"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fba3fe847045ecff794b9c138293a80db914678c453ad63fbf0c6a9eb6e00b22"
+dependencies = [
+ "encoding_rs",
+]
+
+[[package]]
 name = "endian-type"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1195,6 +1204,43 @@ dependencies = [
 ]
 
 [[package]]
+name = "grep-matcher"
+version = "0.1.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2749f3ee57cd8e3ec525b1e7767303128ee83bd19b3ea2e878e3be793f6484c3"
+dependencies = [
+ "memchr",
+]
+
+[[package]]
+name = "grep-regex"
+version = "0.1.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a0697a1fa79c8bcd1c86afa18d7361963e80bc47f0b6e75c24d420ad3aadcc07"
+dependencies = [
+ "bstr",
+ "grep-matcher",
+ "log",
+ "regex-automata",
+ "regex-syntax",
+]
+
+[[package]]
+name = "grep-searcher"
+version = "0.1.18"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "10863a5777b86c61ef2b19bd5f34b9983d5093af1758c7f88036e88c3134bf28"
+dependencies = [
+ "bstr",
+ "encoding_rs",
+ "encoding_rs_io",
+ "grep-matcher",
+ "log",
+ "memchr",
+ "memmap2",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1392,6 +1438,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-agent"
+version = "1.0.7"
+dependencies = [
+ "base64 0.23.1",
+ "globset",
+ "ide-claude",
+ "ide-core",
+ "ide-net",
+ "ide-process",
+ "ide-project",
+ "ide-secrets",
+ "ide-thread",
+ "ide-workspace-hack",
+ "ignore",
+ "rustix",
+ "serde",
+ "serde_json",
+ "similar",
+ "splat-i18n",
+]
+
+[[package]]
 name = "ide-agent-core"
 version = "1.0.7"
 dependencies = [
@@ -1489,6 +1557,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-project"
+version = "1.0.7"
+dependencies = [
+ "grep-matcher",
+ "grep-regex",
+ "grep-searcher",
+ "ide-core",
+ "ide-workspace-hack",
+ "ignore",
+ "notify",
+ "serde",
+ "serde_json",
+ "splat-i18n",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "ide-secrets"
+version = "1.0.7"
+dependencies = [
+ "ide-core",
+ "ide-workspace-hack",
+ "security-framework",
+ "splat-i18n",
+]
+
+[[package]]
 name = "ide-session"
 version = "1.0.7"
 dependencies = [
@@ -1515,6 +1610,37 @@ dependencies = [
  "ide-workspace-hack",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "ide-ui-agent"
+version = "1.0.7"
+dependencies = [
+ "block2",
+ "dispatch2",
+ "ide-agent",
+ "ide-core",
+ "ide-process",
+ "ide-session",
+ "ide-thread",
+ "ide-ui-common",
+ "ide-workspace-hack",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-image",
+ "objc2-foundation",
+ "objc2-quartz-core",
+ "objc2-web-kit",
+ "serde",
+ "serde_json",
+ "splat-decoder",
+ "splat-editor-state",
+ "splat-file-state",
+ "splat-i18n",
+ "splat-markdown",
+ "splat-preview",
+ "splat-render",
+ "term-remote",
 ]
 
 [[package]]
@@ -4018,6 +4144,7 @@ dependencies = [
  "ide-opencode",
  "ide-session",
  "ide-thread",
+ "ide-ui-agent",
  "ide-ui-common",
  "lowspeak",
  "objc2",
@@ -4044,7 +4171,6 @@ dependencies = [
  "term-session",
  "term-suggest",
  "term-ui",
- "term-ui-agent",
  "term-ui-browser",
  "term-ui-dictation",
  "term-ui-editor",
@@ -4259,38 +4385,6 @@ dependencies = [
  "term-render",
  "term-session",
  "term-suggest",
-]
-
-[[package]]
-name = "term-ui-agent"
-version = "1.0.16"
-dependencies = [
- "block2",
- "dispatch2",
- "ide-session",
- "ide-thread",
- "ide-ui-common",
- "objc2",
- "objc2-app-kit",
- "objc2-core-image",
- "objc2-foundation",
- "objc2-quartz-core",
- "serde",
- "serde_json",
- "splat-decoder",
- "splat-editor-state",
- "splat-file-state",
- "splat-i18n",
- "splat-markdown",
- "splat-preview",
- "splat-render",
- "term-base",
- "term-process",
- "term-remote",
- "term-render",
- "term-ui",
- "term-ui-dictation",
- "term-workspace-hack",
 ]
 
 [[package]]

@@ -5,6 +5,7 @@
 use std::cell::RefCell;
 use std::path::PathBuf;
 
+use ide_ui_agent::Agent;
 use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
@@ -13,7 +14,6 @@ use objc2_app_kit::{NSApplication, NSEventType, NSMenu, NSMenuDelegate, NSMenuIt
 use objc2_foundation::{NSObject, NSObjectProtocol, NSPoint, NSString};
 use splat_i18n::t;
 use term_base::guarded;
-use term_ui_agent::Agent;
 
 use crate::state::try_app;
 

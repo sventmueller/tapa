@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use term_ui_agent::Hit;
+use ide_ui_agent::Hit;
 
 /// Folders whose files nobody means after `@`.
 const SKIPPED: [&str; 4] = [".git", "node_modules", "target", ".build"];

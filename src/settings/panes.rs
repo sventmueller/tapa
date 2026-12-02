@@ -223,8 +223,8 @@ fn font_sizes(fields: &Fields, form: &mut Form) {
             amount(
                 |c| c.agent.font_size,
                 &["agent", "font_size"],
-                term_ui_agent::CHAT_FONT_MIN,
-                term_ui_agent::CHAT_FONT_MAX,
+                ide_ui_agent::CHAT_FONT_MIN,
+                ide_ui_agent::CHAT_FONT_MAX,
                 false,
             ),
         ),

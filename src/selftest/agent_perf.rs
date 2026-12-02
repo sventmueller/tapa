@@ -4,8 +4,8 @@ use std::fmt::Write;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
+use ide_ui_agent::AgentTab;
 use serde_json::{Value, json};
-use term_ui_agent::AgentTab;
 
 use crate::state::app;
 
@@ -19,7 +19,7 @@ pub(super) fn run(entries: usize, done: impl FnOnce() + 'static) {
     let history = history(entries.min(10_000));
     let tabs: Vec<_> = (0..4)
         .map(|index| {
-            let tab = term_ui_agent::open_replay_in(
+            let tab = ide_ui_agent::open_replay_in(
                 &workspace.handle(),
                 workspace.base.clone(),
                 &format!("Replay {}", index + 1),

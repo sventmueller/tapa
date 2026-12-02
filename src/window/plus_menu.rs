@@ -4,6 +4,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use ide_ui_agent::Agent;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, Sel};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -11,7 +12,6 @@ use objc2_app_kit::{NSMenu, NSMenuItem, NSView, NSWindow};
 use objc2_foundation::{NSObject, NSObjectProtocol, NSPoint};
 use splat_i18n::t;
 use term_base::guarded;
-use term_ui_agent::Agent;
 
 use super::Window;
 use crate::state::try_app;
@@ -139,7 +139,7 @@ fn menu(mtm: MainThreadMarker, target: &PlusMenu, base: &std::path::Path) -> Ret
     menu.addItem(&entry(t("Browser"), "globe", Some(sel!(termPlusBrowser:))));
     menu.addItem(&ide_ui_common::util::separator(mtm));
     let known = ide_ui_common::workspace_host::try_environment(std::time::Duration::ZERO).is_some();
-    let agents: Vec<Agent> = term_ui_agent::agents(base).into_iter().filter(Agent::offered).collect();
+    let agents: Vec<Agent> = ide_ui_agent::agents(base).into_iter().filter(Agent::offered).collect();
     for (at, agent) in agents.iter().enumerate() {
         let symbol = if *agent == Agent::Claude { "sparkle" } else { "sparkles" };
         let item = entry(agent.name(), symbol, Some(sel!(termPlusAgent:)));

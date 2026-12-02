@@ -235,7 +235,7 @@ impl Workspace {
     pub(crate) fn set_trusted(&self, trusted: bool) {
         if self.trusted.replace(trusted) != trusted {
             term_ui_git::trust_changed(&self.handle());
-            term_ui_agent::trust_changed(&self.handle());
+            ide_ui_agent::trust_changed(&self.handle());
         }
     }
 

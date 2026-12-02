@@ -4,8 +4,8 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+use ide_ui_agent::AgentChoice;
 use serde::{Deserialize, Serialize};
-use term_ui_agent::AgentChoice;
 
 const FILE: &str = "agents.json";
 
@@ -105,7 +105,7 @@ pub(crate) fn remember_rule_folder(folder: PathBuf) {
 
 /// The mode, model and effort the settings give new sessions of agent `agent`; none where they leave it to the agent.
 fn defaults(agent: &str, config: &term_config::Agent) -> AgentChoice {
-    use term_ui_agent::Agent;
+    use ide_ui_agent::Agent;
     let given = |text: &str| (!text.trim().is_empty()).then(|| text.trim().to_string());
     if agent == Agent::Claude.id() {
         AgentChoice {
@@ -140,9 +140,9 @@ mod tests {
         config.claude.model = " opus ".into();
         config.opencode.model = "anthropic/claude".into();
         let (claude, codex, opencode) = (
-            term_ui_agent::Agent::Claude,
-            term_ui_agent::Agent::Codex,
-            term_ui_agent::Agent::OpenCode,
+            ide_ui_agent::Agent::Claude,
+            ide_ui_agent::Agent::Codex,
+            ide_ui_agent::Agent::OpenCode,
         );
         let given = defaults(claude.id(), &config);
         assert_eq!(given.mode.as_deref(), Some("default"));

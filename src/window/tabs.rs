@@ -192,7 +192,7 @@ fn tab_icon(tab: &Tab, title: &str) -> Option<Retained<objc2_app_kit::NSImage>> 
     let (tint, four) = tab.as_hosted().map(|hosted| hosted.colours()).unwrap_or_default();
     let color = match (tint, kind) {
         (Some(tint), _) => tint,
-        (None, TabKind::Agent) => term_ui_agent::AgentLook::colour(&term_ui_agent::Agent::Claude),
+        (None, TabKind::Agent) => ide_ui_agent::AgentLook::colour(&ide_ui_agent::Agent::Claude),
         (None, _) => NSColor::secondaryLabelColor(),
     };
     // SAFETY: AppKit sets its exported font weight constants when it loads and never changes them.

@@ -29,6 +29,7 @@ third-party = [
     { name = "ide-session", path = "../dango/crates/ide-session" },
     { name = "ide-process", path = "../dango/crates/ide-process" },
     { name = "ide-thread", path = "../dango/crates/ide-thread" },
+    { name = "ide-ui-agent", path = "../dango/crates/ide-ui-agent" },
     { name = "ide-ui-common", path = "../dango/crates/ide-ui-common" },
     { name = "ide-vim", path = "../dango/crates/ide-vim" },
     { name = "term-base", path = "../dango/crates/term-base" },

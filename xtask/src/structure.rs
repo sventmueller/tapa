@@ -113,7 +113,6 @@ fn leftover(line: &str) -> bool {
         "ide-ui-dictation",
         "ide-decoder",
         "ide-workspace-hack",
-        "ideAgent",
         "ideBrowser",
         "ideDictat",
         "IDEDictation",
@@ -130,8 +129,11 @@ fn leftover(line: &str) -> bool {
     .iter()
     .any(|name| line.contains(name))
         || ["ide_ui_", "ide-ui-"].iter().any(|ui| {
-            line.match_indices(ui)
-                .any(|(at, _)| !line[at + ui.len()..].starts_with("common"))
+            line.match_indices(ui).any(|(at, _)| {
+                !["common", "agent"]
+                    .iter()
+                    .any(|shared| line[at + ui.len()..].starts_with(shared))
+            })
         })
 }
 
@@ -164,7 +166,10 @@ mod tests {
             !super::leftover("use ide_session::Registry;") && !super::leftover("ide-session.workspace = true"),
             "shared since phase 15 stage 3 (session)"
         );
-        assert!(super::leftover("use ide_ui_agent::AgentTab;"));
+        assert!(
+            !super::leftover("use ide_ui_agent::AgentTab;") && !super::leftover("ide-ui-agent.workspace = true"),
+            "shared since phase 15 stage 3 (agent UI)"
+        );
         assert!(super::leftover("ide-ui-git.workspace = true"));
         assert!(!super::leftover("IDE_ZSH_ZDOTDIR"));
     }

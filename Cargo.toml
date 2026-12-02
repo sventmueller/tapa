@@ -16,6 +16,7 @@ ide-core = { path = "../dango/crates/ide-core" }
 ide-opencode = { path = "../dango/crates/ide-opencode" }
 ide-session = { path = "../dango/crates/ide-session" }
 ide-thread = { path = "../dango/crates/ide-thread" }
+ide-ui-agent = { path = "../dango/crates/ide-ui-agent" }
 ide-ui-common = { path = "../dango/crates/ide-ui-common" }
 ide-vim = { path = "../dango/crates/ide-vim" }
 term-base = { path = "../dango/crates/term-base" }
@@ -33,7 +34,6 @@ term-seal = { path = "crates/term-seal" }
 term-session = { path = "../dango/crates/term-session" }
 term-suggest = { path = "../dango/crates/term-suggest" }
 term-ui = { path = "../dango/crates/term-ui" }
-term-ui-agent = { path = "crates/term-ui-agent" }
 term-ui-browser = { path = "crates/term-ui-browser" }
 term-ui-dictation = { path = "crates/term-ui-dictation" }
 term-ui-git = { path = "crates/term-ui-git" }
@@ -66,7 +66,6 @@ objc2-application-services = "0.3.2"
 objc2-av-foundation = "0.3.2"
 objc2-core-foundation = "0.3.2"
 objc2-core-graphics = "0.3.2"
-objc2-core-image = "0.3.2"
 objc2-foundation = "0.3.2"
 objc2-security = { version = "0.3.2", default-features = false }
 objc2-web-kit = "0.3.2"
@@ -161,7 +160,7 @@ term-ui.workspace = true
 term-ui-icons.workspace = true
 term-ui-panes.workspace = true
 term-ui-sidebar.workspace = true
-term-ui-agent.workspace = true
+ide-ui-agent.workspace = true
 ide-session.workspace = true
 ide-claude.workspace = true
 term-ui-browser.workspace = true
@@ -203,7 +202,7 @@ path = "examples/embed.rs"
 # What the self-test drives in the app's windows.
 selftest = [
     "term-ui/selftest",
-    "term-ui-agent/selftest",
+    "ide-ui-agent/selftest",
     "term-ui-browser/selftest",
     "term-ui-editor/selftest",
     "term-ui-files/selftest",
@@ -220,7 +219,6 @@ dictation = [
     "dep:term-ui-dictation",
     "term-ui-dictation/engine",
     "dep:lowspeak",
-    "term-ui-agent/dictation",
     "term-ui-editor/dictation",
 ]
 
