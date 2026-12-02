@@ -4134,7 +4134,7 @@ dependencies = [
 
 [[package]]
 name = "tapa"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "block2",
  "ide-acp",
@@ -4218,7 +4218,7 @@ dependencies = [
 
 [[package]]
 name = "term-document"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "proptest",
  "ropey",
@@ -4235,7 +4235,7 @@ dependencies = [
 
 [[package]]
 name = "term-git"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "libc",
  "proptest",
@@ -4249,7 +4249,7 @@ dependencies = [
 
 [[package]]
 name = "term-panes"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "serde",
  "serde_json",
@@ -4266,14 +4266,14 @@ dependencies = [
 
 [[package]]
 name = "term-product"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "term-workspace-hack",
 ]
 
 [[package]]
 name = "term-project"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "ignore",
  "notify",
@@ -4316,7 +4316,7 @@ dependencies = [
 
 [[package]]
 name = "term-restore"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "serde",
  "serde_json",
@@ -4329,7 +4329,7 @@ dependencies = [
 
 [[package]]
 name = "term-seal"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "objc2-core-foundation",
  "objc2-security",
@@ -4388,7 +4388,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-browser"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "block2",
  "ide-ui-common",
@@ -4407,7 +4407,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-dictation"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "block2",
  "ide-ui-common",
@@ -4429,7 +4429,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-editor"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "block2",
  "dispatch2",
@@ -4454,7 +4454,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-files"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "ide-ui-common",
  "objc2",
@@ -4471,7 +4471,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-git"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "block2",
  "ide-ui-common",
@@ -4489,7 +4489,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-icons"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "block2",
  "ide-ui-common",
@@ -4506,7 +4506,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-panes"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "objc2",
  "objc2-app-kit",
@@ -4518,7 +4518,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-preview"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "block2",
  "dispatch2",
@@ -4543,7 +4543,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-sidebar"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "ide-ui-common",
  "objc2",
@@ -4573,7 +4573,7 @@ dependencies = [
 
 [[package]]
 name = "term-workspace-hack"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "memchr",
  "objc2-security",
@@ -5408,7 +5408,7 @@ checksum = "9440ea3e5aeabb0ac63af70daf835274065238cdd0cec83418f417eae38bacee"
 
 [[package]]
 name = "xtask"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "serde",
  "serde_json",
