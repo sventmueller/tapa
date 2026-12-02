@@ -4,11 +4,11 @@
 
 use std::rc::Rc;
 
-use ide_thread::{Answer, Thread, UserMessage};
-use term_agents::{
+use ide_session::{
     AnswerError, Batch, Driver, Handle, Launch, LaunchError, Offer, PathKind, PermissionAnswer, PlanAnswer, Prompt,
     SessionId, SubscriberId, TurnId,
 };
+use ide_thread::{Answer, Thread, UserMessage};
 use term_base::explain::Explained;
 
 /// The registry as an agent tab reaches it, by the session's id.
@@ -244,5 +244,5 @@ fn subscribe(sessions: &dyn Sessions, session: SessionId) -> Option<(SubscriberI
 
 /// Why a call did not reach the session: it has ended.
 pub(crate) fn gone() -> Explained {
-    term_agents::words::gone()
+    ide_session::words::gone()
 }

@@ -126,6 +126,7 @@
 "Aufzählung" = "箇条書き";
 "Aus" = "オフ";
 "Aus der Warteschlange nehmen" = "キューから削除";
+"Aus {} Unterhaltungen gelernt." = "{}件の会話から学習しました。";
 "Ausblenden, wenn es den Fokus verliert" = "フォーカスを失ったら隠す";
 "Ausfüllen" = "入力";
 "Ausgabe ausklappen" = "出力を展開";
@@ -222,9 +223,17 @@
 "Code" = "コード";
 "Codeblock" = "コードブロック";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codexにはサインインが必要です。ターミナルで“codex login”を使ってサインインしてください。";
+"Codex hat keine Ausgabestile mehr." = "Codexには出力スタイルがなくなりました。";
 "Codex hat keine Verbindung zu OpenAI" = "CodexはOpenAIに接続されていません";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codexはプラグインをすべてのプロジェクトに対してのみインストールします。";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codexは個別のルールではなく権限プロファイルを使います。プロファイルは/configにあります。";
+"Codex kennt das Plugin „{}“ nicht." = "Codexはプラグイン“{}”を認識していません。";
+"Codex plant ab jetzt zuerst." = "Codexは今後、まず計画を立てます。";
+"Codex plant nicht mehr zuerst." = "Codexはもう先に計画を立てません。";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codexがプラグインのオン/オフを行うのは、自身のconfig.toml内だけです。";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codexがサーバのオン/オフと削除を行うのは、自身のconfig.toml内だけです。";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "CodexはOpenAIに次の内容を送信します: 入力した説明と、このセッションのログ（そこに含まれるコマンドとパスを含む）。";
+"Codex ändert Hooks nur in seinen Dateien." = "Codexがフックを変更するのは、自身のファイル内だけです。";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "コミット";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "書類にはまだファイルがありません。";
 "Das Dokument ist schreibgeschützt." = "書類は読み出し専用です。";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "音声入力のフィールドはもう開いていません。テキストはクリップボードにあります。";
+"Das Gedächtnis wird noch aufgebaut." = "メモリはまだ作成中です。";
 "Das Programm hat sich beim Start beendet: {}" = "プログラムは起動中に終了しました: {}";
 "Das Programm hat sich ohne Meldung beendet." = "プログラムはメッセージなしで終了しました。";
 "Das Programm ist nicht installiert." = "プログラムがインストールされていません。";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "App はリクエストしたときだけレジストリを読み込みます。インストールは確認後にのみ行い、バージョンのチェックサムで検証します。";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "レジストリにチェックサムがないため、ダウンロードは検証されません。";
 "Das Register wurde nicht geladen" = "レジストリが読み込まれていません";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "リリースにはダウンロードを検証するためのチェックサムが公開されていません。";
 "Das Repository hat keine Arbeitskopie." = "リポジトリに作業ツリーがありません。";
 "Das Repository wird gelesen …" = "リポジトリを読み込み中…";
 "Das Schreiben der Datei ist abgebrochen." = "ファイルの書き込みが中断されました。";
 "Das Terminal konnte nicht starten: {}" = "ターミナルを起動できませんでした：{}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{}の証明書が無効か信頼されていないため、ページを読み込めません。";
-"Das installierte Programm startet nicht: {}" = "インストールされたプログラムが起動しません: {}";
 "Das ist ein Ordner, keine Datei." = "これはファイルではなくフォルダです。";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "これはOpenAI（sk-…）またはGroq（gsk_…）のキーではありません。";
 "Das kann der Vim-Modus nicht" = "Vimモードではこの操作はできません";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "このMacはインターネットに接続されていません。";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "サイドバー、タブ、パネル、ウインドウのタイトル、エディタのバーはインターフェイスのサイズに従います。";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "ワークスペースのフォルダ。タブはここで開始します。";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "ツールのフォルダに書き込めませんでした: {}";
 "Der Ordner ist kein Git-Repository." = "このフォルダはGitリポジトリではありません。";
 "Der Ordner ist nicht leer." = "フォルダが空ではありません。";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "フォルダは追跡されていないため、Gitでフォルダとその中身を復元できません。";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "設定ファイルに書き込めません：{}";
 "Die Frage wurde abgebrochen." = "質問はキャンセルされました。";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "接続先が接続を拒否しました。";
-"Die Installation wurde abgebrochen." = "インストールはキャンセルされました。";
 "Die Installation wurde nicht bestätigt." = "インストールは確認されませんでした。";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "ファイルのエンコーディングが不明なため、保存されることはありません。";
 "Die Regel ist leer." = "ルールが空です。";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "このリクエストはもう応答を待っていません。";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "この応答はモデルではなくClaude Codeからのものです。";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "この {} のビルドには音声入力が含まれていません。";
+"Diese Codex-Version kann das nicht." = "このバージョンのCodexではそれを実行できません。";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "このファイルにはステージされていない変更がもうありません。";
+"Diese OpenCode-Version kann das nicht." = "このバージョンのOpenCodeではそれを実行できません。";
 "Diese Programme laufen noch und werden beendet: {}" = "次のプログラムは実行中で、終了されます：{}";
 "Diese Regel lässt sich hier nicht ändern." = "このルールはここでは変更できません。";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "このセッションはまだバックグラウンドプロセスを開始していません";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "このバージョンのOpenCodeは{}より古いです。";
 "Diese Version wurde mit dieser App nicht erprobt." = "このバージョンはこのアプリでテストされていません。";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "この部分を最後のコミットの状態に戻す";
+"Dieser Agent hat keine Ausgabestile." = "このエージェントには出力スタイルがありません。";
 "Dieser Agent kann das hier nicht." = "このエージェントでは、ここでこの操作はできません。";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "このエージェントはセッションを続行できません。";
 "Dieser Agent nimmt keine Berichte an." = "このエージェントはレポートを受け付けません。";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "ファイルを読み書きできませんでした。";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "会話に含まれない別枠の質問";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "別枠の質問: エージェントはここで応答し、質問も応答も会話には加わりません。";
+"Eine neuere Version ist da." = "新しいバージョンがあります。";
 "Einen Fehler oder eine Idee an Anthropic melden" = "不具合やアイデアをAnthropicに報告";
 "Einen Fehler oder eine Idee an OpenAI melden" = "不具合やアイデアをOpenAIに報告";
 "Einen Server mit diesem Namen gibt es schon." = "この名前のサーバはすでに存在します。";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "入力フィールドを非表示";
 "Eingabefeld ein-/ausblenden" = "入力フィールドの表示/非表示";
 "Eingabefeld einblenden" = "入力フィールドを表示";
+"Eingebaut" = "内蔵";
 "Eingeben …" = "入力…";
+"Eingeschaltet" = "オン";
 "Einklappen" = "折りたたむ";
 "Einmal erlauben" = "1回だけ許可";
 "Einrückung für diese Datei ändern" = "このファイルのインデントを変更";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "プロファイル「{}」はありません。";
 "Es gibt schon ein Profil „{}“." = "プロファイル「{}」はすでに存在します。";
 "Etwa {}" = "例: {}";
+"Externe Anmeldung" = "外部サインイン";
 "Extra hoch" = "非常に高い";
 "Familie:" = "ファミリー：";
 "Farben" = "カラー";
@@ -642,6 +655,7 @@
 "Installieren für" = "インストール先";
 "Installieren …" = "インストール…";
 "Installiert" = "インストール済み";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "インストールしました。これらのAppはまだサインインが必要です: {}";
 "Installiert: Version {}" = "インストール済み: バージョン{}";
 "Ja" = "はい";
 "Jede Zeile läuft sofort als eigener Befehl." = "各行はすぐにそれぞれ個別のコマンドとして実行されます。";
@@ -719,6 +733,7 @@
 "Liste" = "リスト";
 "Lizenz: MIT oder Apache 2.0" = "ライセンス: MIT または Apache 2.0";
 "Login-Shell" = "ログインシェル";
+"Lokal" = "ローカル";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "ローカルの変更が上書きされます。先にコミットするか破棄してください。";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "ローカルとリモートのブランチが分岐しています";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "ローカルとリモートのブランチが分岐しているため、早送りできません。";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Lowspeakのキーを読み込めませんでした。キーを自分で入力してください。";
 "Lädt …" = "読み込み中…";
+"Längste Serie" = "最長連続記録";
 "Läuft" = "実行中";
 "Löschen" = "削除";
 "Löschen …" = "削除…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "複数の項目はスペースで区切ります。";
 "Mehrzeiliges Einsetzen vorher zeigen" = "複数行のペーストを先に表示";
 "Meine behalten" = "自分の方を残す";
+"Meiste Tokens an einem Tag" = "1日の最多トークン数";
 "Melde dich an, indem du claude im Terminal startest: {}" = "ターミナルでclaudeを実行してサインインしてください: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "ブラウザでサインインしてください。その後ブラウザが読み込まれないページに移動した場合は、そのアドレスをここにペーストしてください。";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "ターミナルで“claude”を使ってサインインしてください。{}は認証情報を読み込んだり保存したりしません。";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "新規タブ";
 "Neue Terminal-Sitzung" = "新規ターミナルセッション";
 "Neue Version holen" = "アップデート";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "新しいバージョンはマーケットプレイスの“更新”で取得します。";
 "Neuer Arbeitsbereich" = "新規ワークスペース";
 "Neuer Arbeitsbereich …" = "新規ワークスペース…";
 "Neuer Bereich" = "新規ペイン";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "今後確認しない";
 "Nicht sichern" = "保存しない";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "追跡されていないファイルはゴミ箱に入れられます。";
+"Nicht vertraut" = "信頼されていません";
 "Nicht vorgemerkte Änderungen" = "ステージされていない変更";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "ステージされていない変更は失われ、追跡されていないファイルはゴミ箱に入れられます。";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "ステージされていない変更は失われ、追跡されていないファイルとフォルダはゴミ箱に入れられます。";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "まだ検索していません";
 "Noch nicht geladen" = "まだ読み込まれていません";
 "Nummerierte Liste" = "番号付きリスト";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "アップデートできるのはパッケージから入れたプラグインだけです。";
 "Nur Vorgemerktes stashen" = "ステージ済みの変更のみスタッシュ";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "{}としてのみ提供されていますが、ここではサポートされていません";
 "Nur die Dateirechte oder der Name haben sich geändert." = "ファイルのアクセス権または名前だけが変更されました。";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "保存しないと、変更内容は失われます。";
 "Ohne Sprache" = "言語なし";
 "Ohne Titel" = "名称未設定";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCodeにはフックがありません。その役割はプラグインが担います。";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCodeにはまだモデルがありません。ターミナルで“opencode auth login”を使ってプロバイダを接続してください。";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCodeはターミナルで“opencode mcp auth”を使ってサーバにサインインします。";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCodeがスキルのオン/オフを行うのは、自身の設定内だけです。";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCodeは、リクエストを常に許可したときに権限を保存します。";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCodeはプラグインをopencode.jsonで管理します。";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "OpenType機能：";
 "Ordner" = "フォルダ";
@@ -878,6 +902,7 @@
 "Ordner:" = "フォルダ：";
 "Originalgröße" = "実際のサイズ";
 "PDF: {}" = "PDF: {}";
+"Paket" = "パッケージ";
 "Passwort" = "パスワード";
 "Passwort (leer: unverändert)" = "パスワード(空欄: 変更なし)";
 "Passwort (optional, im Schlüsselbund)" = "パスワード(オプション、キーチェーンに保存)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "承認待ちのプラン";
 "Plan zurückgegeben" = "プランが差し戻されました";
 "Plan+" = "プラン+";
+"Planen" = "プラン";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "実行する前にタスクを慎重に計画します。";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "確認せずに計画します。プランを承認すると、“バイパス”で続行します";
 "Plugin suchen" = "プラグインを検索";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "リベースを実行中";
 "Rechte" = "右";
 "Rechte-Modus beim Start" = "起動時の権限モード";
+"Rechteprofile" = "権限プロファイル";
 "Rechts" = "右";
 "Rechts teilen" = "右に分割";
 "Regel" = "ルール";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Controlはオンです：このセッションは電話とclaude.aiでも実行されています";
 "Remote Control ist auf diesem Mac schon belegt" = "このMacのRemote Controlはすでに使用中です";
 "Remote Control ist unterbrochen: {}" = "Remote Controlが中断されました：{}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote ControlはCodexサーバを共有します。これはconfig.tomlで変更してください。";
 "Remote Control verbindet …" = "Remote Controlに接続中…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "エージェントが完了すると、Remote Controlがセッションを引き継ぎます";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control：電話のCodexで続ける";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "最後のコミット以降に削除";
 "Seit dem letzten Commit geändert" = "最後のコミット以降に変更";
 "Seit dem letzten Commit hinzugefügt" = "最後のコミット以降に追加";
+"Seit der Freigabe geändert" = "承認後に変更されました";
 "Seite des Browser-Tabs" = "ブラウザタブのページ";
 "Seite hoch" = "1ページ上へ";
 "Seite lädt" = "ページを読み込み中";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "表…";
 "Tableiste einblenden" = "タブバーを表示";
 "Tabs: {}" = "タブ: {}";
+"Tage in Folge" = "連続日数";
 "Tastatur:" = "キーボード：";
 "Tastenkürzel" = "ショートカット";
 "Terminal" = "ターミナル";
@@ -1098,6 +1128,7 @@
 "Titel" = "タイトル";
 "To-dos" = "To-do";
 "To-dos: {} von {} erledigt" = "To-do: {}/{}件完了";
+"Tokens insgesamt" = "合計トークン数";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "“設定”の“エージェント”で、プロバイダとそのキーを入力してモデルを選択するか、OllamaまたはLM Studioを設定してください。";
 "Transkribiere …" = "文字起こし中…";
 "Transkription:" = "文字起こし:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "{} への接続";
 "Verbindung zu {} fehlgeschlagen" = "{} への接続に失敗しました";
 "Verbindung zu {} getrennt" = "{} との接続が切れました";
+"Verbrauch" = "使用量";
 "Verbunden" = "接続済み";
 "Verdichte …" = "圧縮中…";
 "Verdichtet sich selbst ab {} Tokens" = "{}トークンから自動的に圧縮";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "バージョン{} · {}";
 "Vertrauen" = "信頼";
 "Vertrauen entziehen" = "信頼を取り消す";
+"Vertraut" = "信頼済み";
+"Verwaltet" = "管理対象";
 "Verwerfen" = "破棄";
 "Verwerfen …" = "破棄…";
 "Vim-Register ist die Zwischenablage" = "Vimのレジスタはクリップボード";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "その他の要素";
 "Weitere Ordner" = "その他のフォルダ";
 "Weitersuchen" = "次を検索";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "どのプロバイダからサインアウトするかが不明です。ターミナルで“opencode auth logout”を使ってサインアウトしてください。";
 "Weniger zeigen" = "表示を減らす";
 "Wer angemeldet ist, und abmelden" = "サインイン中のユーザとサインアウト";
 "Werkzeug" = "ツール";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "再試行中…（{}/{}回目）";
 "Wiederholen" = "やり直す";
 "Wird abgebrochen …" = "中止中…";
+"Wird aktualisiert …" = "アップデート中…";
 "Wird ausgeführt …" = "実行中…";
 "Wird fortgesetzt …" = "続行中…";
 "Wird gesucht …" = "検索中 …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "タブで別のものを選ぶまで、新しいセッションが何で始まるか。空欄の項目はエージェント自身の設定に任せます。";
 "Worktree wird angelegt …" = "ワークツリーを作成中…";
 "Worktrees" = "ワークツリー";
+"Wählbar in der config.toml" = "config.tomlで選択可能";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "フィールドで“パスワード”からサインイン情報を選択してください。アプリはその情報をページのフォームに入力し、保持しません。";
 "Zeichensatz laut .editorconfig: {}" = ".editorconfigによる文字セット: {}";
 "Zeigen" = "表示";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "元に戻す";
 "Zurückspulen" = "巻き戻す";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "巻き戻しが拒否されました。セッションは戻らずに続行します";
+"Zusammenarbeit" = "コラボレーション";
 "Zusammenführen" = "マージ";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "マージはマージコミットを作成し、リベースは自分のコミットをリモートの新しいコミットの上に置きます。どちらも何も破棄しません。";
 "Zusammenführung abbrechen?" = "マージを中止しますか?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{}件の競合が未解決です。";
 "{} M" = "{}M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{}件のルール。セッションまたは組織からのルールはここでは変更できません。";
+"{} Tage" = "{}日";
 "{} Tokens" = "{}トークン";
 "{} Tokens Kontext" = "{}トークンのコンテキスト";
 "{} Tokens frei" = "{}トークンを解放";
@@ -1387,14 +1426,11 @@
 "{} h" = "{}時間";
 "{} h {} min" = "{}時間{}分";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{}はマイクにアクセスできません。“システム設定” > “プライバシーとセキュリティ” > “マイク”で許可してください。";
-"{} hat zu lange gebraucht und wurde beendet." = "{}に時間がかかりすぎたため、停止しました。";
 "{} installieren?" = "{}をインストールしますか?";
-"{} ist fehlgeschlagen: {}" = "{}に失敗しました: {}";
 "{} ist fertig." = "{}が完了しました。";
 "{} ist mehrfach belegt: {}" = "{}が複数に割り当てられています：{}";
 "{} ist nicht gestartet" = "{}が起動していません";
 "{} ist nicht installiert" = "{}がインストールされていません";
-"{} ist nicht installiert." = "{}はインストールされていません。";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{}を読み取れません。インストール済みのバージョンが失われないよう、そのままにしてあります。";
 "{} k" = "{}K";
 "{} konnte nicht zurückgesetzt werden" = "{}を元に戻せませんでした";

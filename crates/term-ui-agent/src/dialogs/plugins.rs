@@ -215,6 +215,12 @@ fn install(tab: &AgentTab, id: &str, scope: Scope, update: bool, accept: Option<
         &open,
         move |tab, open, result: Result<PluginStep, Explained>| match result {
             Ok(PluginStep::Done) => tab.overlays.refill(tab),
+            Ok(PluginStep::Note(note)) => {
+                tab.overlays.refill(tab);
+                if let Some(open) = tab.overlays.current() {
+                    open.frame.set_notice(Some(&note));
+                }
+            }
             Ok(PluginStep::Confirm { command, sha256 }) => {
                 open.frame.set_notice(None);
                 let question = tf("„{}“ führt zum Installieren diesen Befehl aus. Zulassen?", &[&asked]);

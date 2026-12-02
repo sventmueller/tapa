@@ -126,6 +126,7 @@
 "Aufzählung" = "Lista com Marcadores";
 "Aus" = "Desativado";
 "Aus der Warteschlange nehmen" = "Remover da Fila";
+"Aus {} Unterhaltungen gelernt." = "Aprendeu com {} conversas.";
 "Ausblenden, wenn es den Fokus verliert" = "Ocultar ao perder o foco";
 "Ausfüllen" = "Preencher";
 "Ausgabe ausklappen" = "Expandir Saída";
@@ -222,9 +223,17 @@
 "Code" = "Código";
 "Codeblock" = "Bloco de Código";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "O Codex precisa de um início de sessão. Inicie sessão no terminal com “codex login”.";
+"Codex hat keine Ausgabestile mehr." = "O Codex não tem mais estilos de saída.";
 "Codex hat keine Verbindung zu OpenAI" = "O Codex não tem conexão com a OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "O Codex instala plug-ins somente para todos os seus projetos.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "O Codex usa perfis de permissão em vez de regras individuais; o perfil fica em /config.";
+"Codex kennt das Plugin „{}“ nicht." = "O Codex não conhece o plug-in “{}”.";
+"Codex plant ab jetzt zuerst." = "O Codex agora planeja primeiro.";
+"Codex plant nicht mehr zuerst." = "O Codex não planeja mais primeiro.";
+"Codex schaltet Plugins nur in seiner config.toml." = "O Codex ativa e desativa plug-ins somente no config.toml dele.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "O Codex ativa, desativa e remove servidores somente no config.toml dele.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "O Codex envia à OpenAI: sua descrição e os logs desta sessão, com os comandos e caminhos neles.";
+"Codex ändert Hooks nur in seinen Dateien." = "O Codex altera hooks somente nos próprios arquivos.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "O documento ainda não tem um arquivo.";
 "Das Dokument ist schreibgeschützt." = "O documento é somente leitura.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "O campo do ditado não está mais aberto. O texto está na área de transferência.";
+"Das Gedächtnis wird noch aufgebaut." = "A memória ainda está sendo criada.";
 "Das Programm hat sich beim Start beendet: {}" = "O programa foi encerrado ao iniciar: {}";
 "Das Programm hat sich ohne Meldung beendet." = "O programa foi encerrado sem mensagem.";
 "Das Programm ist nicht installiert." = "O programa não está instalado.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "O app só carrega o registro quando você pede; só instala após sua confirmação, verificando a soma de verificação da versão.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "O registro não informa uma soma de verificação; o download não é verificado.";
 "Das Register wurde nicht geladen" = "O registro não foi carregado";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "A versão publicada não informa uma soma de verificação para conferir o download.";
 "Das Repository hat keine Arbeitskopie." = "O repositório não tem uma cópia de trabalho.";
 "Das Repository wird gelesen …" = "Lendo o repositório…";
 "Das Schreiben der Datei ist abgebrochen." = "A gravação do arquivo foi interrompida.";
 "Das Terminal konnte nicht starten: {}" = "Não foi possível iniciar o terminal: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "O certificado de {} é inválido ou não é confiável, por isso a página não é carregada.";
-"Das installierte Programm startet nicht: {}" = "O programa instalado não inicia: {}";
 "Das ist ein Ordner, keine Datei." = "Isto é uma pasta, não um arquivo.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Esta não é uma chave da OpenAI (sk-…) nem do Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "O modo Vim não consegue fazer isso";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Este Mac não está conectado à internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "A barra lateral, as abas, os painéis, o título da janela e as barras do editor seguem o tamanho da interface.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "A pasta do espaço de trabalho, na qual suas abas começam.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Não foi possível gravar na pasta de ferramentas: {}";
 "Der Ordner ist kein Git-Repository." = "A pasta não é um repositório Git.";
 "Der Ordner ist nicht leer." = "A pasta não está vazia.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "A pasta não é rastreada; o Git não pode restaurá-la nem o que ela contém.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Não é possível gravar o arquivo de ajustes: {}";
 "Die Frage wurde abgebrochen." = "A pergunta foi cancelada.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "O outro lado recusou a conexão.";
-"Die Installation wurde abgebrochen." = "A instalação foi cancelada.";
 "Die Installation wurde nicht bestätigt." = "A instalação não foi confirmada.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "A codificação do arquivo é desconhecida; ele nunca é salvo.";
 "Die Regel ist leer." = "A regra está vazia.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Esta solicitação não aguarda mais uma resposta.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Esta resposta veio do Claude Code, não do modelo.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Esta versão do {} foi compilada sem ditado.";
+"Diese Codex-Version kann das nicht." = "Esta versão do Codex não consegue fazer isso.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Este arquivo não tem mais alterações não preparadas.";
+"Diese OpenCode-Version kann das nicht." = "Esta versão do OpenCode não consegue fazer isso.";
 "Diese Programme laufen noch und werden beendet: {}" = "Estes programas ainda estão em execução e serão encerrados: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Esta regra não pode ser alterada aqui.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Esta sessão ainda não iniciou nenhum processo em segundo plano";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Esta versão do OpenCode é anterior à {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Esta versão não foi testada com este app.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Reverter esta seção para o último commit";
+"Dieser Agent hat keine Ausgabestile." = "Este agente não tem estilos de saída.";
 "Dieser Agent kann das hier nicht." = "Este agente não pode fazer isso aqui.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Este agente não pode continuar uma sessão.";
 "Dieser Agent nimmt keine Berichte an." = "Este agente não aceita relatórios.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Não foi possível ler ou gravar um arquivo.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Uma pergunta à parte que fica fora da conversa";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Uma pergunta à parte: o agente responde aqui, e nem a pergunta nem a resposta entram na conversa.";
+"Eine neuere Version ist da." = "Há uma versão mais recente.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Relatar um erro ou uma ideia à Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Relatar um erro ou uma ideia à OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "Já existe um servidor com este nome.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Ocultar Campo de Entrada";
 "Eingabefeld ein-/ausblenden" = "Mostrar/Ocultar Campo de Entrada";
 "Eingabefeld einblenden" = "Mostrar Campo de Entrada";
+"Eingebaut" = "Integrado";
 "Eingeben …" = "Digitar…";
+"Eingeschaltet" = "Ativado";
 "Einklappen" = "Recolher";
 "Einmal erlauben" = "Permitir uma Vez";
 "Einrückung für diese Datei ändern" = "Alterar o recuo deste arquivo";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Não existe nenhum perfil “{}”.";
 "Es gibt schon ein Profil „{}“." = "Já existe um perfil “{}”.";
 "Etwa {}" = "Por exemplo {}";
+"Externe Anmeldung" = "Início de sessão externo";
 "Extra hoch" = "Extra alta";
 "Familie:" = "Família:";
 "Farben" = "Cores";
@@ -642,6 +655,7 @@
 "Installieren für" = "Instalar para";
 "Installieren …" = "Instalar…";
 "Installiert" = "Instalados";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Instalado. Estes apps ainda precisam de um início de sessão: {}";
 "Installiert: Version {}" = "Instalado: versão {}";
 "Ja" = "Sim";
 "Jede Zeile läuft sofort als eigener Befehl." = "Cada linha é executada imediatamente como um comando próprio.";
@@ -719,6 +733,7 @@
 "Liste" = "Lista";
 "Lizenz: MIT oder Apache 2.0" = "Licença: MIT ou Apache 2.0";
 "Login-Shell" = "Shell de login";
+"Lokal" = "Local";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "As alterações locais seriam sobrescritas. Faça commit delas ou descarte-as primeiro.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "A Branch Local e a Remota Divergiram";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "A branch local e a remota divergiram; um fast-forward não é possível.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Não foi possível ler a chave do Lowspeak. Digite a chave manualmente.";
 "Lädt …" = "Carregando…";
+"Längste Serie" = "Maior Sequência";
 "Läuft" = "Em execução";
 "Löschen" = "Apagar";
 "Löschen …" = "Apagar…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Separe várias entradas com espaços.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Mostrar antes colagens de várias linhas";
 "Meine behalten" = "Manter a Minha";
+"Meiste Tokens an einem Tag" = "Mais Tokens em um Dia";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Inicie sessão executando claude em um terminal: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Inicie sessão no navegador. Se depois o navegador chegar a uma página que não carrega, cole o endereço dela aqui.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Inicie sessão com “claude” em um terminal; {} nunca lê nem armazena credenciais.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Novas abas";
 "Neue Terminal-Sitzung" = "Nova Sessão de Terminal";
 "Neue Version holen" = "Atualizar";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "“Atualizar” no marketplace busca as novas versões.";
 "Neuer Arbeitsbereich" = "Novo Espaço de Trabalho";
 "Neuer Arbeitsbereich …" = "Novo Espaço de Trabalho…";
 "Neuer Bereich" = "Novo Painel";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Não perguntar novamente";
 "Nicht sichern" = "Não Salvar";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Arquivos não rastreados vão para o Lixo.";
+"Nicht vertraut" = "Não Confiável";
 "Nicht vorgemerkte Änderungen" = "Alterações Não Preparadas";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "As alterações não preparadas serão perdidas; os arquivos não rastreados vão para o Lixo.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "As alterações não preparadas serão perdidas; os arquivos e pastas não rastreados vão para o Lixo.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Nenhuma busca ainda";
 "Noch nicht geladen" = "Ainda não carregado";
 "Nummerierte Liste" = "Lista Numerada";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Somente plug-ins de um pacote podem ser atualizados.";
 "Nur Vorgemerktes stashen" = "Fazer Stash Só das Alterações Preparadas";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Disponível apenas como {}, que não é compatível aqui";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Só as permissões ou o nome do arquivo mudaram.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Suas alterações serão perdidas se você não salvá-las.";
 "Ohne Sprache" = "Sem Linguagem";
 "Ohne Titel" = "Sem Título";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "O OpenCode não tem hooks; os plug-ins dele cumprem essa função.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "O OpenCode ainda não tem um modelo. Conecte um provedor com “opencode auth login” no Terminal.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "O OpenCode inicia sessão em um servidor com “opencode mcp auth” no Terminal.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "O OpenCode ativa e desativa skills somente na configuração dele.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "O OpenCode salva uma permissão quando você sempre permite uma solicitação.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "O OpenCode gerencia os plug-ins dele no opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "Recursos OpenType:";
 "Ordner" = "Pasta";
@@ -878,6 +902,7 @@
 "Ordner:" = "Pasta:";
 "Originalgröße" = "Tamanho Real";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Pacote";
 "Passwort" = "Senha";
 "Passwort (leer: unverändert)" = "Senha (vazio: sem alteração)";
 "Passwort (optional, im Schlüsselbund)" = "Senha (opcional, nas Chaves)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Plano para Aprovação";
 "Plan zurückgegeben" = "Plano devolvido";
 "Plan+" = "Plano+";
+"Planen" = "Planejar";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Planeja a tarefa com cuidado antes de executá-la.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Planeja sem perguntar; você aprova o plano e depois segue em “Ignorar”";
 "Plugin suchen" = "Buscar plug-ins";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase em andamento";
 "Rechte" = "Direita";
 "Rechte-Modus beim Start" = "Modo de permissão ao iniciar";
+"Rechteprofile" = "Perfis de Permissão";
 "Rechts" = "Direita";
 "Rechts teilen" = "Dividir à Direita";
 "Regel" = "Regra";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control ativado: esta sessão também é executada no celular e em claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "O Remote Control já está em uso neste Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control interrompido: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "O Remote Control compartilha o servidor do Codex; altere isso no config.toml.";
 "Remote Control verbindet …" = "Remote Control conectando…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control assumirá a sessão quando o agente terminar";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: continue no Codex do celular";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Apagado desde o último commit";
 "Seit dem letzten Commit geändert" = "Alterado desde o último commit";
 "Seit dem letzten Commit hinzugefügt" = "Adicionado desde o último commit";
+"Seit der Freigabe geändert" = "Alterado desde a aprovação";
 "Seite des Browser-Tabs" = "Página da aba do navegador";
 "Seite hoch" = "Página Acima";
 "Seite lädt" = "Carregando página";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Tabela…";
 "Tableiste einblenden" = "Mostrar Barra de Abas";
 "Tabs: {}" = "Tabulações: {}";
+"Tage in Folge" = "Dias Seguidos";
 "Tastatur:" = "Teclado:";
 "Tastenkürzel" = "Atalhos de Teclado";
 "Terminal" = "Terminal";
@@ -1098,6 +1128,7 @@
 "Titel" = "Título";
 "To-dos" = "Pendências";
 "To-dos: {} von {} erledigt" = "Pendências: {} de {} concluídas";
+"Tokens insgesamt" = "Total de Tokens";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Em Ajustes, em “Agente”, informe um provedor com a chave e escolha um modelo, ou configure o Ollama ou o LM Studio.";
 "Transkribiere …" = "Transcrevendo…";
 "Transkription:" = "Transcrição:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Conexão com {}";
 "Verbindung zu {} fehlgeschlagen" = "Falha na conexão com {}";
 "Verbindung zu {} getrennt" = "Conexão com {} perdida";
+"Verbrauch" = "Consumo";
 "Verbunden" = "Conectado";
 "Verdichte …" = "Compactando…";
 "Verdichtet sich selbst ab {} Tokens" = "Compacta-se sozinho a partir de {} tokens";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Versão {} · {}";
 "Vertrauen" = "Confiar";
 "Vertrauen entziehen" = "Retirar confiança";
+"Vertraut" = "Confiável";
+"Verwaltet" = "Gerenciado";
 "Verwerfen" = "Descartar";
 "Verwerfen …" = "Descartar…";
 "Vim-Register ist die Zwischenablage" = "O registro do Vim é a área de transferência";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Mais Elementos";
 "Weitere Ordner" = "Outras pastas";
 "Weitersuchen" = "Buscar Seguinte";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Não está claro de qual provedor encerrar a sessão. Encerre a sessão com “opencode auth logout” no Terminal.";
 "Weniger zeigen" = "Mostrar Menos";
 "Wer angemeldet ist, und abmelden" = "Quem iniciou sessão, e encerrar sessão";
 "Werkzeug" = "Ferramenta";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Tentando novamente… (tentativa {} de {})";
 "Wiederholen" = "Refazer";
 "Wird abgebrochen …" = "Abortando…";
+"Wird aktualisiert …" = "Atualizando…";
 "Wird ausgeführt …" = "Executando…";
 "Wird fortgesetzt …" = "Continuando…";
 "Wird gesucht …" = "Procurando …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Com o que as novas sessões começam até você escolher outra coisa na aba. Campos vazios deixam a escolha para os ajustes do agente.";
 "Worktree wird angelegt …" = "Criando worktree…";
 "Worktrees" = "Worktrees";
+"Wählbar in der config.toml" = "Selecionável no config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Escolha no campo os dados de início de sessão do app Senhas; o app os preenche no formulário da página e não os mantém.";
 "Zeichensatz laut .editorconfig: {}" = "Conjunto de caracteres conforme o .editorconfig: {}";
 "Zeigen" = "Mostrar";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Reverter";
 "Zurückspulen" = "Retroceder";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Retrocesso recusado; a sessão continua sem voltar";
+"Zusammenarbeit" = "Colaboração";
 "Zusammenführen" = "Mesclar";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Mesclar cria um commit de mesclagem; o rebase coloca seus commits sobre os novos do remoto. Nenhum dos dois descarta nada.";
 "Zusammenführung abbrechen?" = "Abortar a mesclagem?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} conflitos ainda estão em aberto.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} regras. Regras da sessão ou da organização não podem ser alteradas aqui.";
+"{} Tage" = "{} dias";
 "{} Tokens" = "{} tokens";
 "{} Tokens Kontext" = "{} tokens de contexto";
 "{} Tokens frei" = "{} tokens liberados";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} não tem acesso ao microfone. Permita em Ajustes do Sistema > Privacidade e Segurança > Microfone.";
-"{} hat zu lange gebraucht und wurde beendet." = "{} demorou demais e foi interrompido.";
 "{} installieren?" = "Instalar {}?";
-"{} ist fehlgeschlagen: {}" = "{} falhou: {}";
 "{} ist fertig." = "{} terminou.";
 "{} ist mehrfach belegt: {}" = "{} está atribuído mais de uma vez: {}";
 "{} ist nicht gestartet" = "{} não foi iniciado";
 "{} ist nicht installiert" = "{} não está instalado";
-"{} ist nicht installiert." = "{} não está instalado.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} não pode ser lido e permanece como está, para que nenhuma versão instalada se perca.";
 "{} k" = "{} mil";
 "{} konnte nicht zurückgesetzt werden" = "Não foi possível reverter {}";

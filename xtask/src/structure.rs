@@ -102,7 +102,6 @@ fn leftover(line: &str) -> bool {
         "ide_lsp",
         "ide_product",
         "ide_project",
-        "ide_session",
         "ide_terminal",
         "ide_ui_browser",
         "ide_ui_dictation",
@@ -110,7 +109,6 @@ fn leftover(line: &str) -> bool {
         "ide-git",
         "ide-lsp",
         "ide-project",
-        "ide-session",
         "ide-ui-browser",
         "ide-ui-dictation",
         "ide-decoder",
@@ -161,6 +159,10 @@ mod tests {
         assert!(
             !super::leftover("use ide_claude::Session;") && !super::leftover("ide-acp.workspace = true"),
             "shared since phase 15 stage 3 (core, ACP, Claude)"
+        );
+        assert!(
+            !super::leftover("use ide_session::Registry;") && !super::leftover("ide-session.workspace = true"),
+            "shared since phase 15 stage 3 (session)"
         );
         assert!(super::leftover("use ide_ui_agent::AgentTab;"));
         assert!(super::leftover("ide-ui-git.workspace = true"));

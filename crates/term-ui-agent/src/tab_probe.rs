@@ -68,7 +68,7 @@ pub(crate) fn open_replay(controller: &Workspace, state: &crate::State) -> Optio
 
 /// A tab that plays recordings in `cwd`, for the self-test, in the app's session registry.
 pub(crate) fn open_replay_in(controller: &Workspace, state: &crate::State, cwd: PathBuf) -> Rc<AgentTab> {
-    let thread = Thread::new(ThreadId::new(), term_agents::agents::CLAUDE, &cwd);
+    let thread = Thread::new(ThreadId::new(), ide_session::agents::CLAUDE, &cwd);
     let tab = AgentTab::shared(AgentTab::build(
         controller,
         state,

@@ -126,6 +126,7 @@
 "Aufzählung" = "รายการแบบจุด";
 "Aus" = "ปิด";
 "Aus der Warteschlange nehmen" = "นำออกจากคิว";
+"Aus {} Unterhaltungen gelernt." = "เรียนรู้จากบทสนทนา {} รายการ";
 "Ausblenden, wenn es den Fokus verliert" = "ซ่อนเมื่อเสียโฟกัส";
 "Ausfüllen" = "ป้อน";
 "Ausgabe ausklappen" = "ขยายเอาต์พุต";
@@ -222,9 +223,17 @@
 "Code" = "โค้ด";
 "Codeblock" = "บล็อกโค้ด";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex ต้องลงชื่อเข้า ลงชื่อเข้าในเทอร์มินัลด้วย “codex login”";
+"Codex hat keine Ausgabestile mehr." = "Codex ไม่มีรูปแบบเอาต์พุตอีกต่อไป";
 "Codex hat keine Verbindung zu OpenAI" = "Codex ไม่ได้เชื่อมต่อกับ OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex ติดตั้งปลั๊กอินสำหรับทุกโปรเจกต์ของคุณเท่านั้น";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex ใช้โปรไฟล์สิทธิ์แทนกฎแต่ละข้อ โปรไฟล์อยู่ภายใต้ /config";
+"Codex kennt das Plugin „{}“ nicht." = "Codex ไม่รู้จักปลั๊กอิน “{}”";
+"Codex plant ab jetzt zuerst." = "จากนี้ไป Codex จะวางแผนก่อน";
+"Codex plant nicht mehr zuerst." = "Codex จะไม่วางแผนก่อนอีกต่อไป";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex เปิดและปิดปลั๊กอินได้เฉพาะใน config.toml ของตัวเองเท่านั้น";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex สลับและเอาเซิร์ฟเวอร์ออกได้เฉพาะใน config.toml ของตัวเองเท่านั้น";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex จะส่งสิ่งต่อไปนี้ให้ OpenAI: คำอธิบายของคุณและล็อกของเซสชันนี้ พร้อมคำสั่งและพาธในนั้น";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex เปลี่ยน Hook ได้เฉพาะในไฟล์ของตัวเองเท่านั้น";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "เอกสารยังไม่มีไฟล์";
 "Das Dokument ist schreibgeschützt." = "เอกสารเป็นแบบอ่านอย่างเดียว";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "ช่องของการป้อนตามคำบอกไม่ได้เปิดอยู่แล้ว ข้อความอยู่ในคลิปบอร์ดแล้ว";
+"Das Gedächtnis wird noch aufgebaut." = "ยังคงสร้างความจำอยู่";
 "Das Programm hat sich beim Start beendet: {}" = "โปรแกรมสิ้นสุดการทำงานขณะเริ่มต้น: {}";
 "Das Programm hat sich ohne Meldung beendet." = "โปรแกรมสิ้นสุดการทำงานโดยไม่มีข้อความ";
 "Das Programm ist nicht installiert." = "ไม่ได้ติดตั้งโปรแกรม";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "แอปจะโหลดรีจิสทรีเมื่อคุณขอเท่านั้น และจะติดตั้งหลังจากคุณยืนยันแล้วเท่านั้น โดยตรวจสอบกับเช็กซัมของเวอร์ชัน";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "รีจิสทรีไม่ได้ระบุเช็คซัม การดาวน์โหลดจึงไม่ได้รับการตรวจสอบ";
 "Das Register wurde nicht geladen" = "ไม่ได้โหลดรีจิสทรี";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "รีลีสไม่ได้เผยแพร่เช็คซัมที่ใช้ตรวจสอบการดาวน์โหลดได้";
 "Das Repository hat keine Arbeitskopie." = "Repository ไม่มีสำเนาที่ใช้งาน";
 "Das Repository wird gelesen …" = "กำลังอ่าน Repository…";
 "Das Schreiben der Datei ist abgebrochen." = "การเขียนไฟล์ถูกยกเลิกกลางคัน";
 "Das Terminal konnte nicht starten: {}" = "ไม่สามารถเริ่มเทอร์มินัลได้: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "ใบรับรองของ {} ไม่ถูกต้องหรือไม่น่าเชื่อถือ หน้าเว็บจึงไม่โหลด";
-"Das installierte Programm startet nicht: {}" = "โปรแกรมที่ติดตั้งไม่เริ่มทำงาน: {}";
 "Das ist ein Ordner, keine Datei." = "นี่คือโฟลเดอร์ ไม่ใช่ไฟล์";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "นี่ไม่ใช่คีย์ของ OpenAI (sk-…) หรือ Groq (gsk_…)";
 "Das kann der Vim-Modus nicht" = "โหมด Vim ทำสิ่งนี้ไม่ได้";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Mac เครื่องนี้ไม่ได้เชื่อมต่อกับอินเทอร์เน็ต";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "แถบด้านข้าง แถบ แผง ชื่อหน้าต่าง และแถบของตัวแก้ไขจะใช้ขนาดตามอินเทอร์เฟซ";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "โฟลเดอร์ของพื้นที่ทำงาน ซึ่งแถบต่างๆ จะเริ่มในนั้น";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "ไม่สามารถเขียนโฟลเดอร์เครื่องมือได้: {}";
 "Der Ordner ist kein Git-Repository." = "โฟลเดอร์นี้ไม่ใช่ Git Repository";
 "Der Ordner ist nicht leer." = "โฟลเดอร์ไม่ว่าง";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "โฟลเดอร์นี้ไม่ได้ติดตามโดย Git จึงไม่สามารถกู้คืนโฟลเดอร์และสิ่งที่อยู่ข้างในได้";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "ไม่สามารถเขียนไฟล์การตั้งค่าได้: {}";
 "Die Frage wurde abgebrochen." = "ยกเลิกคำถามแล้ว";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "ปลายทางปฏิเสธการเชื่อมต่อ";
-"Die Installation wurde abgebrochen." = "การติดตั้งถูกยกเลิก";
 "Die Installation wurde nicht bestätigt." = "การติดตั้งไม่ได้รับการยืนยัน";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "ไม่ทราบการเข้ารหัสของไฟล์ ไฟล์จะไม่ถูกบันทึก";
 "Die Regel ist leer." = "กฎว่างเปล่า";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "คำขอนี้ไม่ได้รอคำตอบอีกต่อไป";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "คำตอบนี้มาจาก Claude Code ไม่ใช่จากโมเดล";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "บิลด์ {} นี้สร้างโดยไม่มีการป้อนตามคำบอก";
+"Diese Codex-Version kann das nicht." = "Codex เวอร์ชันนี้ทำสิ่งนั้นไม่ได้";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "ไฟล์นี้ไม่มีการเปลี่ยนแปลงที่ยังไม่ได้ Stage แล้ว";
+"Diese OpenCode-Version kann das nicht." = "OpenCode เวอร์ชันนี้ทำสิ่งนั้นไม่ได้";
 "Diese Programme laufen noch und werden beendet: {}" = "โปรแกรมเหล่านี้ยังทำงานอยู่และจะถูกปิด: {}";
 "Diese Regel lässt sich hier nicht ändern." = "เปลี่ยนกฎนี้ที่นี่ไม่ได้";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "เซสชันนี้ยังไม่ได้เริ่มกระบวนการเบื้องหลังใดๆ";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "OpenCode เวอร์ชันนี้เก่ากว่า {}";
 "Diese Version wurde mit dieser App nicht erprobt." = "เวอร์ชั่นนี้ยังไม่ได้ทดสอบกับแอปนี้";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "คืนค่าส่วนนี้เป็นสถานะของ Commit ล่าสุด";
+"Dieser Agent hat keine Ausgabestile." = "เอเจนต์นี้ไม่มีรูปแบบเอาต์พุต";
 "Dieser Agent kann das hier nicht." = "เอเจนต์นี้ทำสิ่งนี้ที่นี่ไม่ได้";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "เอเจนต์นี้ไม่สามารถทำเซสชันต่อได้";
 "Dieser Agent nimmt keine Berichte an." = "เอเจนต์นี้ไม่รับรายงาน";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "ไม่สามารถอ่านหรือเขียนไฟล์ได้";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "คำถามแทรกที่ไม่เข้าไปในบทสนทนา";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "คำถามแทรก: เอเจนต์จะตอบที่นี่ และทั้งคำถามและคำตอบจะไม่เข้าไปในบทสนทนา";
+"Eine neuere Version ist da." = "มีเวอร์ชันที่ใหม่กว่า";
 "Einen Fehler oder eine Idee an Anthropic melden" = "รายงานข้อผิดพลาดหรือแนวคิดไปยัง Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "รายงานข้อผิดพลาดหรือแนวคิดไปยัง OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "มีเซิร์ฟเวอร์ที่ใช้ชื่อนี้อยู่แล้ว";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "ซ่อนช่องป้อนข้อมูล";
 "Eingabefeld ein-/ausblenden" = "แสดง/ซ่อนช่องป้อนข้อมูล";
 "Eingabefeld einblenden" = "แสดงช่องป้อนข้อมูล";
+"Eingebaut" = "ในตัว";
 "Eingeben …" = "ป้อน…";
+"Eingeschaltet" = "เปิดอยู่";
 "Einklappen" = "ยุบ";
 "Einmal erlauben" = "อนุญาตครั้งเดียว";
 "Einrückung für diese Datei ändern" = "เปลี่ยนการเยื้องของไฟล์นี้";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "ไม่มีโปรไฟล์ “{}”";
 "Es gibt schon ein Profil „{}“." = "มีโปรไฟล์ “{}” อยู่แล้ว";
 "Etwa {}" = "เช่น {}";
+"Externe Anmeldung" = "การลงชื่อเข้าภายนอก";
 "Extra hoch" = "สูงพิเศษ";
 "Familie:" = "ตระกูล:";
 "Farben" = "สี";
@@ -642,6 +655,7 @@
 "Installieren für" = "ติดตั้งสำหรับ";
 "Installieren …" = "ติดตั้ง…";
 "Installiert" = "ติดตั้งแล้ว";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "ติดตั้งแล้ว แอปเหล่านี้ยังต้องลงชื่อเข้า: {}";
 "Installiert: Version {}" = "ติดตั้งแล้ว: เวอร์ชั่น {}";
 "Ja" = "ใช่";
 "Jede Zeile läuft sofort als eigener Befehl." = "แต่ละบรรทัดจะทำงานทันทีเป็นคำสั่งแยกกัน";
@@ -719,6 +733,7 @@
 "Liste" = "รายการ";
 "Lizenz: MIT oder Apache 2.0" = "สัญญาอนุญาต: MIT หรือ Apache 2.0";
 "Login-Shell" = "เชลล์การเข้าสู่ระบบ";
+"Lokal" = "ภายในเครื่อง";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "การเปลี่ยนแปลงในเครื่องจะถูกเขียนทับ ให้ทำ Commit หรือละทิ้งการเปลี่ยนแปลงก่อน";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "Branch ในเครื่องและ Branch ของ Remote แยกออกจากกันแล้ว";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "Branch ในเครื่องและ Branch ของ Remote แยกออกจากกันแล้ว จึงไม่สามารถ Fast-Forward ได้";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "ไม่สามารถอ่านคีย์ของ Lowspeak ได้ ป้อนคีย์ด้วยตัวเอง";
 "Lädt …" = "กำลังโหลด…";
+"Längste Serie" = "สถิติต่อเนื่องยาวที่สุด";
 "Läuft" = "กำลังทำงาน";
 "Löschen" = "ลบ";
 "Löschen …" = "ลบ…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "แยกหลายรายการด้วยการเว้นวรรค";
 "Mehrzeiliges Einsetzen vorher zeigen" = "แสดงการวางหลายบรรทัดก่อน";
 "Meine behalten" = "เก็บของฉันไว้";
+"Meiste Tokens an einem Tag" = "โทเค็นมากที่สุดในหนึ่งวัน";
 "Melde dich an, indem du claude im Terminal startest: {}" = "ลงชื่อเข้าโดยเรียกใช้ claude ในเทอร์มินัล: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "ลงชื่อเข้าในเบราว์เซอร์ หากเบราว์เซอร์ไปที่หน้าที่โหลดไม่ขึ้น ให้วางที่อยู่ของหน้านั้นที่นี่";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "ลงชื่อเข้าด้วย “claude” ในเทอร์มินัล {} จะไม่อ่านหรือจัดเก็บข้อมูลรับรอง";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "แถบใหม่";
 "Neue Terminal-Sitzung" = "เซสชันเทอร์มินัลใหม่";
 "Neue Version holen" = "อัปเดต";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "“รีเฟรช” ที่มาร์เก็ตเพลสจะดึงเวอร์ชันใหม่มา";
 "Neuer Arbeitsbereich" = "พื้นที่ทำงานใหม่";
 "Neuer Arbeitsbereich …" = "พื้นที่ทำงานใหม่…";
 "Neuer Bereich" = "บานใหม่";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "ไม่ต้องถามอีก";
 "Nicht sichern" = "ไม่บันทึก";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "ไฟล์ที่ไม่ได้ติดตามจะถูกย้ายไปที่ถังขยะ";
+"Nicht vertraut" = "ไม่ได้เชื่อถือ";
 "Nicht vorgemerkte Änderungen" = "การเปลี่ยนแปลงที่ยังไม่ได้ Stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "การเปลี่ยนแปลงที่ยังไม่ได้ Stage จะสูญหาย และไฟล์ที่ไม่ได้ติดตามจะถูกย้ายไปที่ถังขยะ";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "การเปลี่ยนแปลงที่ยังไม่ได้ Stage จะสูญหาย และไฟล์และโฟลเดอร์ที่ไม่ได้ติดตามจะถูกย้ายไปที่ถังขยะ";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "ยังไม่มีการค้นหา";
 "Noch nicht geladen" = "ยังไม่ได้โหลด";
 "Nummerierte Liste" = "รายการแบบมีหมายเลข";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "อัปเดตได้เฉพาะปลั๊กอินจากแพ็กเกจเท่านั้น";
 "Nur Vorgemerktes stashen" = "Stash เฉพาะที่ Stage แล้ว";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "มีให้เฉพาะในรูปแบบ {} ซึ่งไม่รองรับที่นี่";
 "Nur die Dateirechte oder der Name haben sich geändert." = "มีเพียงสิทธิ์ของไฟล์หรือชื่อที่เปลี่ยนแปลง";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "การเปลี่ยนแปลงของคุณจะสูญหายหากคุณไม่บันทึก";
 "Ohne Sprache" = "ไม่ระบุภาษา";
 "Ohne Titel" = "ไม่มีชื่อ";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode ไม่มี Hook ปลั๊กอินของ OpenCode ทำหน้าที่นี้แทน";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode ยังไม่มีโมเดล เชื่อมต่อผู้ให้บริการด้วย “opencode auth login” ในเทอร์มินัล";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode ลงชื่อเข้าเซิร์ฟเวอร์ด้วย “opencode mcp auth” ในเทอร์มินัล";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode เปิดและปิด Skills ได้เฉพาะในการกำหนดค่าของตัวเองเท่านั้น";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode จะบันทึกสิทธิ์เมื่อคุณอนุญาตคำขอเสมอ";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode จัดการปลั๊กอินของตัวเองใน opencode.json";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "คุณสมบัติ OpenType:";
 "Ordner" = "โฟลเดอร์";
@@ -878,6 +902,7 @@
 "Ordner:" = "โฟลเดอร์:";
 "Originalgröße" = "ขนาดจริง";
 "PDF: {}" = "PDF: {}";
+"Paket" = "แพ็กเกจ";
 "Passwort" = "รหัสผ่าน";
 "Passwort (leer: unverändert)" = "รหัสผ่าน (ว่าง: ไม่เปลี่ยน)";
 "Passwort (optional, im Schlüsselbund)" = "รหัสผ่าน (ไม่บังคับ เก็บในพวงกุญแจ)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "แผนที่รอการอนุมัติ";
 "Plan zurückgegeben" = "ส่งแผนกลับแล้ว";
 "Plan+" = "แผน+";
+"Planen" = "วางแผน";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "วางแผนงานอย่างรอบคอบก่อนลงมือทำ";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "วางแผนโดยไม่ถาม คุณเป็นผู้อนุมัติแผน จากนั้นทำงานต่อในโหมด “ข้ามสิทธิ์”";
 "Plugin suchen" = "ค้นหาปลั๊กอิน";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase กำลังดำเนินการ";
 "Rechte" = "ขวา";
 "Rechte-Modus beim Start" = "โหมดสิทธิ์เมื่อเริ่ม";
+"Rechteprofile" = "โปรไฟล์สิทธิ์";
 "Rechts" = "ขวา";
 "Rechts teilen" = "แบ่งไปทางขวา";
 "Regel" = "กฎ";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control เปิดอยู่: เซสชันนี้ทำงานบนโทรศัพท์และบน claude.ai ด้วย";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control ถูกใช้งานอยู่แล้วบน Mac เครื่องนี้";
 "Remote Control ist unterbrochen: {}" = "Remote Control ถูกขัดจังหวะ: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control ใช้เซิร์ฟเวอร์ Codex ร่วมกัน เปลี่ยนการตั้งค่านี้ใน config.toml";
 "Remote Control verbindet …" = "Remote Control กำลังเชื่อมต่อ…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control จะรับช่วงเซสชันเมื่อเอเจนต์เสร็จแล้ว";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: ทำต่อใน Codex บนโทรศัพท์";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "ลบตั้งแต่ Commit ล่าสุด";
 "Seit dem letzten Commit geändert" = "เปลี่ยนแปลงตั้งแต่ Commit ล่าสุด";
 "Seit dem letzten Commit hinzugefügt" = "เพิ่มตั้งแต่ Commit ล่าสุด";
+"Seit der Freigabe geändert" = "เปลี่ยนแปลงหลังการอนุมัติ";
 "Seite des Browser-Tabs" = "หน้าของแถบเบราว์เซอร์";
 "Seite hoch" = "เลื่อนขึ้นหนึ่งหน้า";
 "Seite lädt" = "กำลังโหลดหน้าเว็บ";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "ตาราง…";
 "Tableiste einblenden" = "แสดงรายการแถบ";
 "Tabs: {}" = "แท็บ: {}";
+"Tage in Folge" = "จำนวนวันติดต่อกัน";
 "Tastatur:" = "แป้นพิมพ์:";
 "Tastenkürzel" = "ปุ่มลัด";
 "Terminal" = "เทอร์มินัล";
@@ -1098,6 +1128,7 @@
 "Titel" = "ชื่อเรื่อง";
 "To-dos" = "สิ่งที่ต้องทำ";
 "To-dos: {} von {} erledigt" = "สิ่งที่ต้องทำ: เสร็จแล้ว {} จาก {}";
+"Tokens insgesamt" = "โทเค็นทั้งหมด";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "ในการตั้งค่า ส่วน “เอเจนต์” ให้ป้อนผู้ให้บริการพร้อมคีย์และเลือกโมเดล หรือตั้งค่า Ollama หรือ LM Studio";
 "Transkribiere …" = "กำลังถอดเสียง…";
 "Transkription:" = "การถอดเสียง:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "การเชื่อมต่อกับ {}";
 "Verbindung zu {} fehlgeschlagen" = "เชื่อมต่อกับ {} ไม่สำเร็จ";
 "Verbindung zu {} getrennt" = "การเชื่อมต่อกับ {} ขาดหาย";
+"Verbrauch" = "การใช้";
 "Verbunden" = "เชื่อมต่อแล้ว";
 "Verdichte …" = "กำลังบีบอัด…";
 "Verdichtet sich selbst ab {} Tokens" = "บีบอัดอัตโนมัติเมื่อถึง {} โทเค็น";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "เวอร์ชั่น {} · {}";
 "Vertrauen" = "ไว้วางใจ";
 "Vertrauen entziehen" = "เพิกถอนความไว้วางใจ";
+"Vertraut" = "เชื่อถือแล้ว";
+"Verwaltet" = "มีการจัดการ";
 "Verwerfen" = "ละทิ้ง";
 "Verwerfen …" = "ละทิ้ง…";
 "Vim-Register ist die Zwischenablage" = "รีจิสเตอร์ของ Vim คือคลิปบอร์ด";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "องค์ประกอบเพิ่มเติม";
 "Weitere Ordner" = "โฟลเดอร์เพิ่มเติม";
 "Weitersuchen" = "ค้นหาถัดไป";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "ไม่ชัดเจนว่าจะลงชื่อออกจากผู้ให้บริการรายใด ลงชื่อออกด้วย “opencode auth logout” ในเทอร์มินัล";
 "Weniger zeigen" = "แสดงน้อยลง";
 "Wer angemeldet ist, und abmelden" = "ใครลงชื่อเข้าอยู่ และการลงชื่อออก";
 "Werkzeug" = "เครื่องมือ";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "กำลังลองใหม่… (ครั้งที่ {} จาก {})";
 "Wiederholen" = "ทำซ้ำ";
 "Wird abgebrochen …" = "กำลังยกเลิก…";
+"Wird aktualisiert …" = "กำลังอัปเดต…";
 "Wird ausgeführt …" = "กำลังเรียกใช้…";
 "Wird fortgesetzt …" = "กำลังดำเนินการต่อ…";
 "Wird gesucht …" = "กำลังค้นหา …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "เซสชันใหม่จะเริ่มด้วยค่าใดจนกว่าคุณจะเลือกอย่างอื่นในแถบ ช่องว่างจะปล่อยให้การตั้งค่าของเอเจนต์เป็นผู้เลือก";
 "Worktree wird angelegt …" = "กำลังสร้าง Worktree…";
 "Worktrees" = "เวิร์กทรี";
+"Wählbar in der config.toml" = "เลือกได้ใน config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "เลือกข้อมูลการลงชื่อเข้าจากแอป “รหัสผ่าน” ในช่อง แอปจะป้อนข้อมูลลงในฟอร์มของหน้าเว็บและไม่เก็บไว้";
 "Zeichensatz laut .editorconfig: {}" = "ชุดอักขระตาม .editorconfig: {}";
 "Zeigen" = "แสดง";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "คืนค่า";
 "Zurückspulen" = "กรอกลับ";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "การกรอกลับถูกปฏิเสธ เซสชันจะดำเนินต่อไปโดยไม่กรอกลับ";
+"Zusammenarbeit" = "การทำงานร่วมกัน";
 "Zusammenführen" = "ผสาน";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "การผสานจะสร้าง Merge Commit ส่วน Rebase จะวาง Commit ของคุณไว้บน Commit ใหม่ของ Remote ทั้งสองแบบไม่ละทิ้งสิ่งใด";
 "Zusammenführung abbrechen?" = "ยกเลิกการผสานหรือไม่";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "ยังมีความขัดแย้งที่ค้างอยู่ {} รายการ";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "กฎ {} รายการ กฎจากเซสชันหรือจากองค์กรเปลี่ยนที่นี่ไม่ได้";
+"{} Tage" = "{} วัน";
 "{} Tokens" = "{} โทเค็น";
 "{} Tokens Kontext" = "บริบท {} โทเค็น";
 "{} Tokens frei" = "คืนพื้นที่ {} โทเค็น";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} ชม.";
 "{} h {} min" = "{} ชม. {} นาที";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} ไม่มีสิทธิ์เข้าถึงไมโครโฟน ให้อนุญาตในการตั้งค่าระบบ > ความเป็นส่วนตัวและความปลอดภัย > ไมโครโฟน";
-"{} hat zu lange gebraucht und wurde beendet." = "{} ใช้เวลานานเกินไปและถูกหยุด";
 "{} installieren?" = "ติดตั้ง {} หรือไม่";
-"{} ist fehlgeschlagen: {}" = "{} ล้มเหลว: {}";
 "{} ist fertig." = "{} เสร็จแล้ว";
 "{} ist mehrfach belegt: {}" = "{} ถูกกำหนดไว้มากกว่าหนึ่งครั้ง: {}";
 "{} ist nicht gestartet" = "{} ยังไม่ได้เริ่มทำงาน";
 "{} ist nicht installiert" = "{} ยังไม่ได้ติดตั้ง";
-"{} ist nicht installiert." = "ยังไม่ได้ติดตั้ง {}";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "อ่าน {} ไม่ได้ จึงคงไว้ตามเดิมเพื่อไม่ให้เวอร์ชันที่ติดตั้งไว้สูญหาย";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "ไม่สามารถย้อนกลับ {} ได้";

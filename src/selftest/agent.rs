@@ -28,21 +28,21 @@ pub(crate) fn prepare() {
     let _ = std::fs::create_dir_all(&project);
     let _ = std::fs::write(project.join("hello.txt"), "hello\n");
     match stand_in::claude(&project) {
-        Ok(program) => term_agents::stand_in::set_test_program(program),
+        Ok(program) => ide_session::stand_in::set_test_program(program),
         Err(error) => crate::selftest::fail(format!("the claude stand-in: {error}")),
     }
     let exe = std::env::current_exe().unwrap_or_default();
-    term_agents::stand_in::set_test_codex(Some(ide_codex::Launch::new(
+    ide_session::stand_in::set_test_codex(Some(ide_codex::Launch::new(
         exe.clone(),
         stand_in::env("codex"),
         &project,
     )));
-    term_agents::stand_in::set_test_opencode(Some(ide_opencode::Launch::new(
+    ide_session::stand_in::set_test_opencode(Some(ide_opencode::Launch::new(
         exe,
         stand_in::env("opencode"),
         &project,
     )));
-    term_agents::stand_in::set_test_launch(None);
+    ide_session::stand_in::set_test_launch(None);
 }
 
 /// The base path of the agents' workspace.
@@ -161,14 +161,14 @@ fn open(kind: &str) {
                 let Some(entry) = AcpAgent::find(id) else {
                     return crate::selftest::fail(format!("no ACP preset or registry entry {id}"));
                 };
-                term_agents::stand_in::set_test_launch(None);
+                ide_session::stand_in::set_test_launch(None);
                 if term_ui_agent::open_agent(&handle, Agent::Acp(entry), None).is_none() {
                     crate::selftest::fail(format!("agent:{kind} opened no tab"));
                 }
                 return;
             };
             let exe = std::env::current_exe().unwrap_or_default();
-            term_agents::stand_in::set_test_launch(Some(ide_acp::Launch::new(
+            ide_session::stand_in::set_test_launch(Some(ide_acp::Launch::new(
                 id,
                 id,
                 exe,

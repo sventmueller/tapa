@@ -126,6 +126,7 @@
 "Aufzählung" = "बुलेट सूची";
 "Aus" = "बंद";
 "Aus der Warteschlange nehmen" = "कतार से हटाएँ";
+"Aus {} Unterhaltungen gelernt." = "{} बातचीत से सीखा।";
 "Ausblenden, wenn es den Fokus verliert" = "फ़ोकस खोने पर छिपाएँ";
 "Ausfüllen" = "भरें";
 "Ausgabe ausklappen" = "आउटपुट विस्तृत करें";
@@ -222,9 +223,17 @@
 "Code" = "कोड";
 "Codeblock" = "कोड ब्लॉक";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex को साइन इन चाहिए। टर्मिनल में “codex login” से साइन इन करें।";
+"Codex hat keine Ausgabestile mehr." = "Codex में अब आउटपुट शैलियाँ नहीं हैं।";
 "Codex hat keine Verbindung zu OpenAI" = "Codex का OpenAI से कनेक्शन नहीं है";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex प्लगइन सिर्फ़ आपके सभी प्रोजेक्ट के लिए इंस्टॉल करता है।";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex अलग-अलग नियमों के बजाय अनुमति प्रोफ़ाइल का उपयोग करता है; प्रोफ़ाइल /config में है।";
+"Codex kennt das Plugin „{}“ nicht." = "Codex प्लगइन “{}” को नहीं जानता।";
+"Codex plant ab jetzt zuerst." = "Codex अब पहले योजना बनाता है।";
+"Codex plant nicht mehr zuerst." = "Codex अब पहले योजना नहीं बनाता।";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex प्लगइन को सिर्फ़ अपनी config.toml में चालू और बंद करता है।";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex सर्वर को सिर्फ़ अपनी config.toml में चालू, बंद और हटाता है।";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex, OpenAI को भेजता है : आपका विवरण और इस सेशन के लॉग, उनमें मौजूद कमांड और पाथ के साथ।";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex हुक सिर्फ़ अपनी फ़ाइलों में बदलता है।";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex : {}";
 "Commit" = "कमिट";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "दस्तावेज़ की अभी कोई फ़ाइल नहीं है।";
 "Das Dokument ist schreibgeschützt." = "दस्तावेज़ केवल पढ़ने के लिए है।";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "डिक्टेशन वाला फ़ील्ड अब खुला नहीं है। टेक्स्ट क्लिपबोर्ड पर है।";
+"Das Gedächtnis wird noch aufgebaut." = "मेमोरी अभी बन रही है।";
 "Das Programm hat sich beim Start beendet: {}" = "प्रोग्राम शुरू होते समय बंद हो गया: {}";
 "Das Programm hat sich ohne Meldung beendet." = "प्रोग्राम बिना किसी संदेश के बंद हो गया।";
 "Das Programm ist nicht installiert." = "प्रोग्राम इंस्टॉल नहीं है।";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "ऐप रजिस्ट्री तभी लोड करता है जब आप कहें; यह आपकी पुष्टि के बाद ही इंस्टॉल करता है, संस्करण के चेकसम से जाँचकर।";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "रजिस्ट्री कोई चेकसम नहीं बताती; डाउनलोड की जाँच नहीं होगी।";
 "Das Register wurde nicht geladen" = "रजिस्ट्री लोड नहीं हुई";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "रिलीज़ कोई चेकसम प्रकाशित नहीं करती, जिससे डाउनलोड की जाँच की जा सके।";
 "Das Repository hat keine Arbeitskopie." = "इस रिपॉज़िटरी में कोई वर्किंग ट्री नहीं है।";
 "Das Repository wird gelesen …" = "रिपॉज़िटरी पढ़ी जा रही है…";
 "Das Schreiben der Datei ist abgebrochen." = "फ़ाइल लिखना बीच में रुक गया।";
 "Das Terminal konnte nicht starten: {}" = "टर्मिनल शुरू नहीं हो सका: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} का प्रमाणपत्र अमान्य है या भरोसेमंद नहीं है, इसलिए पेज लोड नहीं हो रहा।";
-"Das installierte Programm startet nicht: {}" = "इंस्टॉल किया गया प्रोग्राम शुरू नहीं होता : {}";
 "Das ist ein Ordner, keine Datei." = "यह एक फ़ोल्डर है, फ़ाइल नहीं।";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "यह OpenAI (sk-…) या Groq (gsk_…) की कुंजी नहीं है।";
 "Das kann der Vim-Modus nicht" = "Vim मोड यह नहीं कर सकता";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "यह Mac इंटरनेट से कनेक्ट नहीं है।";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "साइडबार, टैब, पैनल, विंडो का शीर्षक और एडिटर की पट्टियाँ इंटरफ़ेस के आकार का पालन करती हैं।";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "वर्कस्पेस का फ़ोल्डर, जिसमें उसके टैब शुरू होते हैं।";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "टूल्स का फ़ोल्डर लिखा नहीं जा सका : {}";
 "Der Ordner ist kein Git-Repository." = "यह फ़ोल्डर Git रिपॉज़िटरी नहीं है।";
 "Der Ordner ist nicht leer." = "फ़ोल्डर खाली नहीं है।";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "यह फ़ोल्डर अनट्रैक्ड है; Git इसे या इसकी सामग्री को पुनर्स्थापित नहीं कर सकता।";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "सेटिंग्ज़ फ़ाइल लिखी नहीं जा सकती: {}";
 "Die Frage wurde abgebrochen." = "सवाल रद्द कर दिया गया।";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "दूसरे पक्ष ने कनेक्शन अस्वीकार कर दिया।";
-"Die Installation wurde abgebrochen." = "इंस्टॉलेशन रद्द कर दिया गया।";
 "Die Installation wurde nicht bestätigt." = "इंस्टॉलेशन की पुष्टि नहीं की गई।";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "फ़ाइल की एन्कोडिंग अज्ञात है; उसे कभी सहेजा नहीं जाता।";
 "Die Regel ist leer." = "नियम खाली है।";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "यह अनुरोध अब किसी जवाब की प्रतीक्षा नहीं कर रहा।";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "यह जवाब Claude Code से आया, मॉडल से नहीं।";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "{} का यह बिल्ड डिक्टेशन के बिना है।";
+"Diese Codex-Version kann das nicht." = "Codex का यह संस्करण ऐसा नहीं कर सकता।";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "इस फ़ाइल में अब स्टेज न किया गया कोई बदलाव नहीं है।";
+"Diese OpenCode-Version kann das nicht." = "OpenCode का यह संस्करण ऐसा नहीं कर सकता।";
 "Diese Programme laufen noch und werden beendet: {}" = "ये प्रोग्राम अभी चल रहे हैं और बंद हो जाएँगे: {}";
 "Diese Regel lässt sich hier nicht ändern." = "यह नियम यहाँ बदला नहीं जा सकता।";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "इस सेशन ने अभी तक कोई बैकग्राउंड प्रोसेस शुरू नहीं की है";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "OpenCode का यह संस्करण {} से पुराना है।";
 "Diese Version wurde mit dieser App nicht erprobt." = "इस संस्करण को इस ऐप के साथ टेस्ट नहीं किया गया है।";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "इस हंक को पिछले कमिट पर रिवर्ट करें";
+"Dieser Agent hat keine Ausgabestile." = "इस एजेंट में कोई आउटपुट शैली नहीं है।";
 "Dieser Agent kann das hier nicht." = "यह एजेंट यहाँ यह नहीं कर सकता।";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "यह एजेंट किसी सेशन को जारी नहीं रख सकता।";
 "Dieser Agent nimmt keine Berichte an." = "यह एजेंट रिपोर्ट स्वीकार नहीं करता।";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "किसी फ़ाइल को पढ़ा या लिखा नहीं जा सका।";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "अलग से एक सवाल, जो बातचीत में नहीं जाता";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "अलग से एक सवाल : एजेंट यहाँ जवाब देता है, और न सवाल न जवाब बातचीत में जाता है।";
+"Eine neuere Version ist da." = "नया संस्करण उपलब्ध है।";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Anthropic को कोई बग या आइडिया रिपोर्ट करें";
 "Einen Fehler oder eine Idee an OpenAI melden" = "OpenAI को कोई बग या आइडिया रिपोर्ट करें";
 "Einen Server mit diesem Namen gibt es schon." = "इस नाम का सर्वर पहले से मौजूद है।";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "इनपुट फ़ील्ड छिपाएँ";
 "Eingabefeld ein-/ausblenden" = "इनपुट फ़ील्ड दिखाएँ/छिपाएँ";
 "Eingabefeld einblenden" = "इनपुट फ़ील्ड दिखाएँ";
+"Eingebaut" = "बिल्ट-इन";
 "Eingeben …" = "दर्ज करें…";
+"Eingeschaltet" = "चालू";
 "Einklappen" = "समेटें";
 "Einmal erlauben" = "एक बार अनुमति दें";
 "Einrückung für diese Datei ändern" = "इस फ़ाइल का इंडेंटेशन बदलें";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "कोई प्रोफ़ाइल “{}” नहीं है।";
 "Es gibt schon ein Profil „{}“." = "प्रोफ़ाइल “{}” पहले से मौजूद है।";
 "Etwa {}" = "जैसे {}";
+"Externe Anmeldung" = "बाहरी साइन इन";
 "Extra hoch" = "बहुत उच्च";
 "Familie:" = "परिवार:";
 "Farben" = "रंग";
@@ -642,6 +655,7 @@
 "Installieren für" = "इसके लिए इंस्टॉल करें";
 "Installieren …" = "इंस्टॉल करें…";
 "Installiert" = "इंस्टॉल किए गए";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "इंस्टॉल हो गया। इन ऐप्स को अभी भी साइन इन चाहिए: {}";
 "Installiert: Version {}" = "इंस्टॉल है : संस्करण {}";
 "Ja" = "हाँ";
 "Jede Zeile läuft sofort als eigener Befehl." = "हर पंक्ति तुरंत अपनी अलग कमांड के रूप में चलती है।";
@@ -719,6 +733,7 @@
 "Liste" = "सूची";
 "Lizenz: MIT oder Apache 2.0" = "लाइसेंस: MIT या Apache 2.0";
 "Login-Shell" = "लॉगिन शेल";
+"Lokal" = "लोकल";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "लोकल बदलाव ओवरराइट हो जाएँगे। पहले उन्हें कमिट करें या त्यागें।";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "लोकल और रिमोट ब्रांच अलग-अलग हो गई हैं";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "लोकल और रिमोट ब्रांच अलग-अलग हो गई हैं; फ़ास्ट-फ़ॉरवर्ड संभव नहीं है।";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak :";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Lowspeak की कुंजी पढ़ी नहीं जा सकी। कुंजी खुद दर्ज करें।";
 "Lädt …" = "लोड हो रहा है…";
+"Längste Serie" = "सबसे लंबा सिलसिला";
 "Läuft" = "चल रहा है";
 "Löschen" = "डिलीट करें";
 "Löschen …" = "डिलीट करें…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "कई प्रविष्टियों को रिक्त स्थान से अलग करें।";
 "Mehrzeiliges Einsetzen vorher zeigen" = "कई पंक्तियों वाला पेस्ट पहले दिखाएँ";
 "Meine behalten" = "अपना संस्करण रखें";
+"Meiste Tokens an einem Tag" = "एक दिन में सबसे ज़्यादा टोकन";
 "Melde dich an, indem du claude im Terminal startest: {}" = "टर्मिनल में claude चलाकर साइन इन करें : {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "ब्राउज़र में साइन इन करें। अगर ब्राउज़र इसके बाद किसी ऐसे पेज पर पहुँचे जो लोड नहीं होता, तो उसका पता यहाँ पेस्ट करें।";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "टर्मिनल में “claude” से साइन इन करें; {} कोई क्रेडेंशियल न पढ़ता है, न सहेजता है।";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "नए टैब";
 "Neue Terminal-Sitzung" = "नया टर्मिनल सत्र";
 "Neue Version holen" = "अपडेट करें";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "मार्केटप्लेस पर “रिफ़्रेश करें” नए संस्करण लाता है।";
 "Neuer Arbeitsbereich" = "नया वर्कस्पेस";
 "Neuer Arbeitsbereich …" = "नया वर्कस्पेस…";
 "Neuer Bereich" = "नया पेन";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "फिर से न पूछें";
 "Nicht sichern" = "सहेजें नहीं";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "अनट्रैक्ड फ़ाइलें ट्रैश में चली जाएँगी।";
+"Nicht vertraut" = "भरोसेमंद नहीं";
 "Nicht vorgemerkte Änderungen" = "स्टेज न किए गए बदलाव";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "स्टेज न किए गए बदलाव खो जाएँगे, अनट्रैक्ड फ़ाइलें ट्रैश में चली जाएँगी।";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "स्टेज न किए गए बदलाव खो जाएँगे, अनट्रैक्ड फ़ाइलें और फ़ोल्डर ट्रैश में चले जाएँगे।";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "अभी तक कोई खोज नहीं";
 "Noch nicht geladen" = "अभी लोड नहीं हुआ";
 "Nummerierte Liste" = "क्रमांकित सूची";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "सिर्फ़ किसी पैकेज से आए प्लगइन अपडेट किए जा सकते हैं।";
 "Nur Vorgemerktes stashen" = "सिर्फ़ स्टेज किए गए बदलाव स्टैश करें";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "केवल {} के रूप में उपलब्ध, जो यहाँ समर्थित नहीं है";
 "Nur die Dateirechte oder der Name haben sich geändert." = "केवल फ़ाइल की अनुमतियाँ या नाम बदला है।";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "सहेजे बिना आपके बदलाव खो जाएँगे।";
 "Ohne Sprache" = "कोई भाषा नहीं";
 "Ohne Titel" = "शीर्षकहीन";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode में हुक नहीं हैं; यह काम उसके प्लगइन करते हैं।";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode के पास अभी कोई मॉडल नहीं है। टर्मिनल में “opencode auth login” से कोई प्रदाता कनेक्ट करें।";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode टर्मिनल में “opencode mcp auth” से किसी सर्वर में साइन इन करता है।";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode स्किल को सिर्फ़ अपने कॉन्फ़िगरेशन में चालू और बंद करता है।";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "जब आप किसी अनुरोध को हमेशा अनुमति देते हैं, तो OpenCode एक अनुमति सहेजता है।";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode अपने प्लगइन opencode.json में प्रबंधित करता है।";
 "OpenCode: {}" = "OpenCode : {}";
 "OpenType-Features:" = "OpenType फ़ीचर:";
 "Ordner" = "फ़ोल्डर";
@@ -878,6 +902,7 @@
 "Ordner:" = "फ़ोल्डर:";
 "Originalgröße" = "वास्तविक आकार";
 "PDF: {}" = "PDF : {}";
+"Paket" = "पैकेज";
 "Passwort" = "पासवर्ड";
 "Passwort (leer: unverändert)" = "पासवर्ड (खाली: अपरिवर्तित)";
 "Passwort (optional, im Schlüsselbund)" = "पासवर्ड (वैकल्पिक, कीचेन में)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "मंज़ूरी के लिए योजना";
 "Plan zurückgegeben" = "योजना लौटाई गई";
 "Plan+" = "योजना+";
+"Planen" = "योजना";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "कार्य को करने से पहले सावधानी से योजना बनाता है।";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "बिना पूछे योजना बनाता है; योजना आप स्वीकृत करते हैं, फिर काम “बायपास” में चलता है";
 "Plugin suchen" = "प्लगइन खोजें";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "रीबेस जारी है";
 "Rechte" = "दायाँ";
 "Rechte-Modus beim Start" = "शुरुआत में अनुमति मोड";
+"Rechteprofile" = "अनुमति प्रोफ़ाइल";
 "Rechts" = "दाएँ";
 "Rechts teilen" = "दाईं ओर विभाजित करें";
 "Regel" = "नियम";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control चालू है: यह सेशन आपके फ़ोन और claude.ai पर भी चलता है";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control इस Mac पर पहले से इस्तेमाल में है";
 "Remote Control ist unterbrochen: {}" = "Remote Control बाधित हुआ: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control, Codex सर्वर साझा करता है; इसे config.toml में बदलें।";
 "Remote Control verbindet …" = "Remote Control कनेक्ट हो रहा है…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "एजेंट का काम पूरा होते ही Remote Control सेशन संभाल लेगा";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: अपने फ़ोन पर Codex में जारी रखें";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "पिछले कमिट के बाद डिलीट किया गया";
 "Seit dem letzten Commit geändert" = "पिछले कमिट के बाद बदला गया";
 "Seit dem letzten Commit hinzugefügt" = "पिछले कमिट के बाद जोड़ा गया";
+"Seit der Freigabe geändert" = "मंज़ूरी के बाद बदला गया";
 "Seite des Browser-Tabs" = "ब्राउज़र टैब का पेज";
 "Seite hoch" = "पेज ऊपर";
 "Seite lädt" = "पेज लोड हो रहा है";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "टेबल…";
 "Tableiste einblenden" = "टैब बार दिखाएँ";
 "Tabs: {}" = "टैब : {}";
+"Tage in Folge" = "लगातार दिन";
 "Tastatur:" = "कीबोर्ड:";
 "Tastenkürzel" = "कीबोर्ड शॉर्टकट";
 "Terminal" = "टर्मिनल";
@@ -1098,6 +1128,7 @@
 "Titel" = "शीर्षक";
 "To-dos" = "टू-डू";
 "To-dos: {} von {} erledigt" = "टू-डू : {} / {} पूरे";
+"Tokens insgesamt" = "कुल टोकन";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "सेटिंग्ज़ में “एजेंट” के अंतर्गत कुंजी के साथ कोई प्रदाता दर्ज करें और मॉडल चुनें, या Ollama या LM Studio सेट अप करें।";
 "Transkribiere …" = "ट्रांसक्राइब हो रहा है…";
 "Transkription:" = "ट्रांसक्रिप्शन :";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "{} से कनेक्शन";
 "Verbindung zu {} fehlgeschlagen" = "{} से कनेक्शन विफल";
 "Verbindung zu {} getrennt" = "{} से कनेक्शन टूट गया";
+"Verbrauch" = "उपयोग";
 "Verbunden" = "कनेक्ट है";
 "Verdichte …" = "कॉम्पैक्ट हो रहा है…";
 "Verdichtet sich selbst ab {} Tokens" = "{} टोकन पर अपने आप कॉम्पैक्ट होता है";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "संस्करण {} · {}";
 "Vertrauen" = "भरोसा करें";
 "Vertrauen entziehen" = "भरोसा वापस लें";
+"Vertraut" = "भरोसेमंद";
+"Verwaltet" = "प्रबंधित";
 "Verwerfen" = "त्यागें";
 "Verwerfen …" = "त्यागें…";
 "Vim-Register ist die Zwischenablage" = "Vim रजिस्टर क्लिपबोर्ड है";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "अधिक एलिमेंट";
 "Weitere Ordner" = "अन्य फ़ोल्डर";
 "Weitersuchen" = "अगला ढूँढें";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "यह साफ़ नहीं है कि किस प्रदाता से साइन आउट करना है। टर्मिनल में “opencode auth logout” से साइन आउट करें।";
 "Weniger zeigen" = "कम दिखाएँ";
 "Wer angemeldet ist, und abmelden" = "कौन साइन इन है, और साइन आउट";
 "Werkzeug" = "टूल";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "फिर से कोशिश हो रही है… (प्रयास {} / {})";
 "Wiederholen" = "फिर से करें";
 "Wird abgebrochen …" = "रद्द किया जा रहा है…";
+"Wird aktualisiert …" = "अपडेट हो रहा है…";
 "Wird ausgeführt …" = "चल रहा है…";
 "Wird fortgesetzt …" = "जारी रखा जा रहा है…";
 "Wird gesucht …" = "खोज रहा है …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "टैब में कुछ और चुनने तक नए सेशन किसके साथ शुरू होते हैं। खाली फ़ील्ड चुनाव एजेंट की अपनी सेटिंग्ज़ पर छोड़ते हैं।";
 "Worktree wird angelegt …" = "वर्कट्री बनाया जा रहा है…";
 "Worktrees" = "वर्कट्री";
+"Wählbar in der config.toml" = "config.toml में चुना जा सकता है";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "फ़ील्ड में “पासवर्ड” से कोई साइन इन चुनें; ऐप उसे पेज के फ़ॉर्म में भरता है और अपने पास नहीं रखता।";
 "Zeichensatz laut .editorconfig: {}" = ".editorconfig के अनुसार कैरेक्टर सेट : {}";
 "Zeigen" = "दिखाएँ";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "रिवर्ट करें";
 "Zurückspulen" = "रिवाइंड करें";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "रिवाइंड अस्वीकार किया गया; सेशन बिना रिवाइंड के जारी है";
+"Zusammenarbeit" = "सहयोग";
 "Zusammenführen" = "मर्ज करें";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "मर्ज करने से एक मर्ज कमिट बनता है; रीबेस आपके कमिट को रिमोट के नए कमिट के ऊपर रखता है। दोनों में से कोई भी कुछ नहीं हटाता।";
 "Zusammenführung abbrechen?" = "मर्ज रद्द करें?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} कॉन्फ़्लिक्ट अभी बाकी हैं।";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} नियम। सेशन या संगठन से आए नियम यहाँ बदले नहीं जा सकते।";
+"{} Tage" = "{} दिन";
 "{} Tokens" = "{} टोकन";
 "{} Tokens Kontext" = "{} टोकन कॉन्टेक्स्ट";
 "{} Tokens frei" = "{} टोकन खाली हुए";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} घं॰";
 "{} h {} min" = "{} घं॰ {} मि॰";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} के पास माइक्रोफ़ोन का ऐक्सेस नहीं है। सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा > माइक्रोफ़ोन के अंतर्गत इसकी अनुमति दें।";
-"{} hat zu lange gebraucht und wurde beendet." = "{} ने बहुत देर लगाई, इसलिए उसे रोक दिया गया।";
 "{} installieren?" = "{} इंस्टॉल करें?";
-"{} ist fehlgeschlagen: {}" = "{} विफल रहा : {}";
 "{} ist fertig." = "{} का काम पूरा हो गया।";
 "{} ist mehrfach belegt: {}" = "{} एक से अधिक बार असाइन है: {}";
 "{} ist nicht gestartet" = "{} शुरू नहीं हुआ";
 "{} ist nicht installiert" = "{} इंस्टॉल नहीं है";
-"{} ist nicht installiert." = "{} इंस्टॉल नहीं है।";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} पढ़ी नहीं जा सकती और जैसी है वैसी ही रहती है, ताकि कोई इंस्टॉल किया गया संस्करण न खोए।";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} को रोल बैक नहीं किया जा सका";

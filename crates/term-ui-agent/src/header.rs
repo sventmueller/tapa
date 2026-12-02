@@ -86,8 +86,8 @@ pub(crate) enum Remote {
 
 impl Remote {
     /// The button for the session's `remote`.
-    pub(crate) fn of(remote: &term_agents::RemoteControl) -> Remote {
-        use term_agents::RemoteControl;
+    pub(crate) fn of(remote: &ide_session::RemoteControl) -> Remote {
+        use ide_session::RemoteControl;
         match remote {
             RemoteControl::Unavailable => Remote::Hidden,
             RemoteControl::Off => Remote::Off,

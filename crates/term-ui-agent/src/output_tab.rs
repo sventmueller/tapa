@@ -108,7 +108,7 @@ struct Look {
     agent_file: Option<PathBuf>,
     streamed: String,
     logs: Vec<PathBuf>,
-    session: Option<term_agents::Handle>,
+    session: Option<ide_session::Handle>,
 }
 
 impl OutputTab {

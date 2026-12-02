@@ -126,6 +126,7 @@
 "Aufzählung" = "Zoznam s odrážkami";
 "Aus" = "Vypnuté";
 "Aus der Warteschlange nehmen" = "Odstrániť z frontu";
+"Aus {} Unterhaltungen gelernt." = "Naučené z {} konverzácií.";
 "Ausblenden, wenn es den Fokus verliert" = "Skryť pri strate fokusu";
 "Ausfüllen" = "Vyplniť";
 "Ausgabe ausklappen" = "Rozbaliť výstup";
@@ -222,9 +223,17 @@
 "Code" = "Kód";
 "Codeblock" = "Blok kódu";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex vyžaduje prihlásenie. Prihláste sa v termináli príkazom „codex login“.";
+"Codex hat keine Ausgabestile mehr." = "Codex už nemá štýly výstupu.";
 "Codex hat keine Verbindung zu OpenAI" = "Codex nemá spojenie s OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex inštaluje pluginy iba pre všetky vaše projekty.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex namiesto jednotlivých pravidiel používa profily povolení; profil nájdete pod /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex nepozná plugin „{}“.";
+"Codex plant ab jetzt zuerst." = "Codex odteraz najprv plánuje.";
+"Codex plant nicht mehr zuerst." = "Codex už najprv neplánuje.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex zapína a vypína pluginy iba vo svojom config.toml.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex prepína a odstraňuje servery iba vo svojom config.toml.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex odošle spoločnosti OpenAI: váš popis a logy tejto relácie s príkazmi a cestami v nich.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex mení hooky iba vo svojich vlastných súboroch.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "Dokument ešte nemá súbor.";
 "Das Dokument ist schreibgeschützt." = "Dokument je len na čítanie.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Pole diktovania už nie je otvorené. Text je v schránke.";
+"Das Gedächtnis wird noch aufgebaut." = "Pamäť sa ešte vytvára.";
 "Das Programm hat sich beim Start beendet: {}" = "Program sa ukončil pri spúšťaní: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Program sa ukončil bez správy.";
 "Das Programm ist nicht installiert." = "Program nie je nainštalovaný.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Aplikácia načíta register, len keď o to požiadaš; inštaluje až po tvojom potvrdení a overí kontrolný súčet verzie.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Register neuvádza kontrolný súčet; stiahnutý súbor sa nekontroluje.";
 "Das Register wurde nicht geladen" = "Register sa nenačítal";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Vydanie nezverejňuje žiadny kontrolný súčet, podľa ktorého by sa dal stiahnutý súbor overiť.";
 "Das Repository hat keine Arbeitskopie." = "Repozitár nemá pracovnú kópiu.";
 "Das Repository wird gelesen …" = "Číta sa repozitár…";
 "Das Schreiben der Datei ist abgebrochen." = "Zápis súboru bol prerušený.";
 "Das Terminal konnte nicht starten: {}" = "Terminál sa nepodarilo spustiť: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikát pre {} je neplatný alebo nedôveryhodný, preto sa stránka nenačíta.";
-"Das installierte Programm startet nicht: {}" = "Nainštalovaný program sa nespustí: {}";
 "Das ist ein Ordner, keine Datei." = "Toto je priečinok, nie súbor.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Toto nie je kľúč od OpenAI (sk-…) ani Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Režim Vim toto nedokáže";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Tento Mac nie je pripojený na internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Bočný panel a jeho časti, taby, názov okna a lišty editora sa riadia veľkosťou rozhrania.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Priečinok pracovného priestoru, v ktorom začínajú jeho taby.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Do priečinka nástrojov sa nepodarilo zapisovať: {}";
 "Der Ordner ist kein Git-Repository." = "Priečinok nie je repozitár Gitu.";
 "Der Ordner ist nicht leer." = "Priečinok nie je prázdny.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Priečinok nie je sledovaný; Git nemôže obnoviť jeho ani jeho obsah.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Súbor nastavení sa nedá zapísať: {}";
 "Die Frage wurde abgebrochen." = "Otázka bola zrušená.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Protistrana odmietla spojenie.";
-"Die Installation wurde abgebrochen." = "Inštalácia bola zrušená.";
 "Die Installation wurde nicht bestätigt." = "Inštalácia nebola potvrdená.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kódovanie súboru je neznáme; súbor sa nikdy neuloží.";
 "Die Regel ist leer." = "Pravidlo je prázdne.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Táto požiadavka už nečaká na odpoveď.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Táto odpoveď prišla od Claude Code, nie od modelu.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Táto zostava {} je bez diktovania.";
+"Diese Codex-Version kann das nicht." = "Táto verzia Codexu to nedokáže.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Tento súbor už nemá zmeny nepripravené na commit.";
+"Diese OpenCode-Version kann das nicht." = "Táto verzia OpenCode to nedokáže.";
 "Diese Programme laufen noch und werden beendet: {}" = "Tieto programy stále bežia a budú ukončené: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Toto pravidlo sa tu nedá zmeniť.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Táto relácia zatiaľ nespustila žiadne procesy na pozadí";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Táto verzia OpenCode je staršia ako {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Táto verzia nebola s touto aplikáciou otestovaná.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Vrátiť tento úsek na stav posledného commitu";
+"Dieser Agent hat keine Ausgabestile." = "Tento agent nemá žiadne štýly výstupu.";
 "Dieser Agent kann das hier nicht." = "Tento agent to tu nedokáže.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Tento agent nedokáže pokračovať v relácii.";
 "Dieser Agent nimmt keine Berichte an." = "Tento agent neprijíma hlásenia.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Súbor sa nepodarilo prečítať alebo zapísať.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Otázka bokom, ktorá sa nedostane do konverzácie";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Otázka bokom: agent odpovie tu a ani otázka, ani odpoveď sa nedostanú do konverzácie.";
+"Eine neuere Version ist da." = "K dispozícii je novšia verzia.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Nahlásiť chybu alebo nápad spoločnosti Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Nahlásiť chybu alebo nápad spoločnosti OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "Server s týmto názvom už existuje.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Skryť vstupné pole";
 "Eingabefeld ein-/ausblenden" = "Zobraziť/skryť vstupné pole";
 "Eingabefeld einblenden" = "Zobraziť vstupné pole";
+"Eingebaut" = "Vstavané";
 "Eingeben …" = "Zadať…";
+"Eingeschaltet" = "Zapnuté";
 "Einklappen" = "Zbaliť";
 "Einmal erlauben" = "Povoliť raz";
 "Einrückung für diese Datei ändern" = "Zmeniť odsadenie tohto súboru";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Profil „{}“ neexistuje.";
 "Es gibt schon ein Profil „{}“." = "Profil „{}“ už existuje.";
 "Etwa {}" = "Napríklad {}";
+"Externe Anmeldung" = "Externé prihlásenie";
 "Extra hoch" = "Extra vysoká";
 "Familie:" = "Rodina:";
 "Farben" = "Farby";
@@ -642,6 +655,7 @@
 "Installieren für" = "Inštalovať pre";
 "Installieren …" = "Inštalovať…";
 "Installiert" = "Nainštalované";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Nainštalované. Tieto aplikácie ešte potrebujú prihlásenie: {}";
 "Installiert: Version {}" = "Nainštalované: verzia {}";
 "Ja" = "Áno";
 "Jede Zeile läuft sofort als eigener Befehl." = "Každý riadok sa okamžite spustí ako samostatný príkaz.";
@@ -719,6 +733,7 @@
 "Liste" = "Zoznam";
 "Lizenz: MIT oder Apache 2.0" = "Licencia: MIT alebo Apache 2.0";
 "Login-Shell" = "Prihlasovací shell";
+"Lokal" = "Lokálne";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Lokálne zmeny by sa prepísali. Najprv ich commitnite alebo zahoďte.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "Lokálna a vzdialená vetva sa rozišli";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "Lokálna a vzdialená vetva sa rozišli; fast-forward nie je možný.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Kľúč aplikácie Lowspeak sa nepodarilo prečítať. Zadajte kľúč ručne.";
 "Lädt …" = "Načítava sa…";
+"Längste Serie" = "Najdlhšia séria";
 "Läuft" = "Beží";
 "Löschen" = "Vymazať";
 "Löschen …" = "Vymazať…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Viac položiek oddeľte medzerami.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Viacriadkové vloženie najprv zobraziť";
 "Meine behalten" = "Ponechať moju verziu";
+"Meiste Tokens an einem Tag" = "Najviac tokenov za deň";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Prihláste sa spustením príkazu claude v termináli: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Prihláste sa v prehliadači. Ak potom prehliadač skončí na stránke, ktorá sa nenačíta, vložte sem jej adresu.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Prihláste sa v termináli príkazom „claude“; {} nikdy nečíta ani neukladá prihlasovacie údaje.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Nové taby";
 "Neue Terminal-Sitzung" = "Nová relácia terminálu";
 "Neue Version holen" = "Aktualizovať";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "Nové verzie stiahne „Obnoviť“ pri trhovisku.";
 "Neuer Arbeitsbereich" = "Nový pracovný priestor";
 "Neuer Arbeitsbereich …" = "Nový pracovný priestor…";
 "Neuer Bereich" = "Nové podokno";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Viac sa nepýtať";
 "Nicht sichern" = "Neukladať";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Nesledované súbory sa presunú do koša.";
+"Nicht vertraut" = "Nedôveryhodné";
 "Nicht vorgemerkte Änderungen" = "Zmeny nepripravené na commit";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Zmeny nepripravené na commit sa stratia, nesledované súbory sa presunú do koša.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Zmeny nepripravené na commit sa stratia, nesledované súbory a priečinky sa presunú do koša.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Zatiaľ žiadne hľadanie";
 "Noch nicht geladen" = "Zatiaľ nenačítané";
 "Nummerierte Liste" = "Číslovaný zoznam";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Aktualizovať sa dajú iba pluginy z balíka.";
 "Nur Vorgemerktes stashen" = "Odložiť do stashu len pripravené zmeny";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Dostupné iba ako {}, čo tu nie je podporované";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Zmenili sa iba prístupové práva alebo názov súboru.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Ak zmeny neuložíte, stratia sa.";
 "Ohne Sprache" = "Bez jazyka";
 "Ohne Titel" = "Bez názvu";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode nemá hooky; túto úlohu preberajú jeho pluginy.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode zatiaľ nemá žiadny model. Pripojte poskytovateľa príkazom „opencode auth login“ v Termináli.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode sa prihlasuje na server príkazom „opencode mcp auth“ v Termináli.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode zapína a vypína skills iba vo svojej konfigurácii.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode uloží povolenie, keď požiadavku povolíte vždy.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode spravuje svoje pluginy v opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "Funkcie OpenType:";
 "Ordner" = "Priečinok";
@@ -878,6 +902,7 @@
 "Ordner:" = "Priečinok:";
 "Originalgröße" = "Skutočná veľkosť";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Balík";
 "Passwort" = "Heslo";
 "Passwort (leer: unverändert)" = "Heslo (prázdne: bez zmeny)";
 "Passwort (optional, im Schlüsselbund)" = "Heslo (voliteľné, v kľúčenke)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Plán na schválenie";
 "Plan zurückgegeben" = "Plán vrátený";
 "Plan+" = "Plán+";
+"Planen" = "Plánovať";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Starostlivo naplánuje úlohu predtým, ako ju vykoná.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Plánuje bez otázok; plán schvaľujete vy, potom sa pokračuje v režime „Obísť“";
 "Plugin suchen" = "Hľadať pluginy";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Prebieha rebase";
 "Rechte" = "Pravý";
 "Rechte-Modus beim Start" = "Režim povolení pri spustení";
+"Rechteprofile" = "Profily povolení";
 "Rechts" = "Vpravo";
 "Rechts teilen" = "Rozdeliť doprava";
 "Regel" = "Pravidlo";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control je zapnutý: táto relácia beží aj v telefóne a na claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control sa na tomto Macu už používa";
 "Remote Control ist unterbrochen: {}" = "Remote Control je prerušený: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control zdieľa server Codexu; zmeňte to v config.toml.";
 "Remote Control verbindet …" = "Remote Control sa pripája…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control prevezme reláciu, keď agent skončí";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: pokračujte v Codexe v telefóne";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Vymazané od posledného commitu";
 "Seit dem letzten Commit geändert" = "Zmenené od posledného commitu";
 "Seit dem letzten Commit hinzugefügt" = "Pridané od posledného commitu";
+"Seit der Freigabe geändert" = "Zmenené od schválenia";
 "Seite des Browser-Tabs" = "Stránka z tabu prehliadača";
 "Seite hoch" = "O stranu vyššie";
 "Seite lädt" = "Stránka sa načítava";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Tabuľka…";
 "Tableiste einblenden" = "Zobraziť lištu s tabmi";
 "Tabs: {}" = "Tabulátory: {}";
+"Tage in Folge" = "Dni po sebe";
 "Tastatur:" = "Klávesnica:";
 "Tastenkürzel" = "Klávesové skratky";
 "Terminal" = "Terminál";
@@ -1098,6 +1128,7 @@
 "Titel" = "Názov";
 "To-dos" = "Zoznam úloh";
 "To-dos: {} von {} erledigt" = "Zoznam úloh: splnené {} z {}";
+"Tokens insgesamt" = "Tokeny celkom";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "V Nastaveniach v časti „Agent“ zadajte poskytovateľa s kľúčom a vyberte model, alebo nastavte Ollama či LM Studio.";
 "Transkribiere …" = "Prepisuje sa…";
 "Transkription:" = "Prepis:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Pripojenie k {}";
 "Verbindung zu {} fehlgeschlagen" = "Pripojenie k {} zlyhalo";
 "Verbindung zu {} getrennt" = "Pripojenie k {} sa prerušilo";
+"Verbrauch" = "Spotreba";
 "Verbunden" = "Pripojené";
 "Verdichte …" = "Zhusťuje sa…";
 "Verdichtet sich selbst ab {} Tokens" = "Kontext sa sám zhustí od {} tokenov";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Verzia {} · {}";
 "Vertrauen" = "Dôverovať";
 "Vertrauen entziehen" = "Odobrať dôveru";
+"Vertraut" = "Dôveryhodné";
+"Verwaltet" = "Spravované";
 "Verwerfen" = "Zahodiť";
 "Verwerfen …" = "Zahodiť…";
 "Vim-Register ist die Zwischenablage" = "Register Vim je schránka";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Ďalšie prvky";
 "Weitere Ordner" = "Ďalšie priečinky";
 "Weitersuchen" = "Hľadať ďalšie";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nie je jasné, od ktorého poskytovateľa sa odhlásiť. Odhláste sa príkazom „opencode auth logout“ v Termináli.";
 "Weniger zeigen" = "Zobraziť menej";
 "Wer angemeldet ist, und abmelden" = "Kto je prihlásený a odhlásenie";
 "Werkzeug" = "Nástroj";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Opakuje sa… (pokus {} z {})";
 "Wiederholen" = "Znova";
 "Wird abgebrochen …" = "Prerušuje sa…";
+"Wird aktualisiert …" = "Aktualizuje sa…";
 "Wird ausgeführt …" = "Beží…";
 "Wird fortgesetzt …" = "Pokračuje sa…";
 "Wird gesucht …" = "Hľadá sa …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "S čím nové relácie začínajú, kým v tabe nezvolíš niečo iné. Prázdne polia nechávajú voľbu na nastaveniach agenta.";
 "Worktree wird angelegt …" = "Vytvára sa worktree…";
 "Worktrees" = "Pracovné stromy";
+"Wählbar in der config.toml" = "Voliteľné v config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Vyberte v poli prihlasovacie údaje z aplikácie Heslá; vyplnia sa do formulára stránky a aplikácia si ich neponechá.";
 "Zeichensatz laut .editorconfig: {}" = "Znaková sada podľa .editorconfig: {}";
 "Zeigen" = "Zobraziť";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Vrátiť";
 "Zurückspulen" = "Pretočiť späť";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Pretočenie späť bolo zamietnuté, relácia pokračuje bez návratu";
+"Zusammenarbeit" = "Spolupráca";
 "Zusammenführen" = "Zlúčiť";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Zlúčenie vytvorí commit zlúčenia; rebase umiestni vaše commity nad nové commity vzdialeného repozitára. Ani jedno nič nezahodí.";
 "Zusammenführung abbrechen?" = "Prerušiť zlúčenie?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "Otvorené konflikty: {}.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "Pravidlá: {}. Pravidlá z relácie alebo od organizácie sa tu nedajú zmeniť.";
+"{} Tage" = "{} dní";
 "{} Tokens" = "tokeny: {}";
 "{} Tokens Kontext" = "tokeny kontextu: {}";
 "{} Tokens frei" = "uvoľnené tokeny: {}";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} nemá prístup k mikrofónu. Povoľte ho v Systémových nastaveniach v časti Súkromie a bezpečnosť > Mikrofón.";
-"{} hat zu lange gebraucht und wurde beendet." = "Program {} trval príliš dlho a bol zastavený.";
 "{} installieren?" = "Nainštalovať {}?";
-"{} ist fehlgeschlagen: {}" = "Program {} zlyhal: {}";
 "{} ist fertig." = "{} skončil.";
 "{} ist mehrfach belegt: {}" = "{} je priradené viackrát: {}";
 "{} ist nicht gestartet" = "{} sa nespustil";
 "{} ist nicht installiert" = "{} nie je nainštalovaný";
-"{} ist nicht installiert." = "{} nie je nainštalovaný.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} sa nedá prečítať a zostáva bez zmeny, aby sa nestratila žiadna nainštalovaná verzia.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} sa nepodarilo vrátiť na predchádzajúcu verziu";

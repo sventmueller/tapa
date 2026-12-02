@@ -126,6 +126,7 @@
 "Aufzählung" = "Popis s predznacima";
 "Aus" = "Isključeno";
 "Aus der Warteschlange nehmen" = "Ukloni iz reda čekanja";
+"Aus {} Unterhaltungen gelernt." = "Naučeno iz razgovora: {}.";
 "Ausblenden, wenn es den Fokus verliert" = "Sakrij kad izgubi fokus";
 "Ausfüllen" = "Ispuni";
 "Ausgabe ausklappen" = "Proširi izlaz";
@@ -222,9 +223,17 @@
 "Code" = "Kod";
 "Codeblock" = "Blok koda";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex zahtijeva prijavu. Prijavite se u terminalu naredbom “codex login”.";
+"Codex hat keine Ausgabestile mehr." = "Codex više nema stilove izlaza.";
 "Codex hat keine Verbindung zu OpenAI" = "Codex nema vezu s OpenAI-jem";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex instalira dodatke samo za sve vaše projekte.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex umjesto pojedinačnih pravila ima profile dozvola; profil se nalazi pod /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex ne poznaje dodatak “{}”.";
+"Codex plant ab jetzt zuerst." = "Codex od sada najprije planira.";
+"Codex plant nicht mehr zuerst." = "Codex više ne planira najprije.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex uključuje i isključuje dodatke samo u svojoj datoteci config.toml.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex uključuje, isključuje i uklanja poslužitelje samo u svojoj datoteci config.toml.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex šalje tvrtki OpenAI: vaš opis i zapisnike ove sesije, s naredbama i putanjama u njima.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex mijenja hookove samo u vlastitim datotekama.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "Dokument još nema datoteku.";
 "Das Dokument ist schreibgeschützt." = "Dokument je samo za čitanje.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Polje diktata više nije otvoreno. Tekst se nalazi u memorijskom pretincu.";
+"Das Gedächtnis wird noch aufgebaut." = "Memorija se još izgrađuje.";
 "Das Programm hat sich beim Start beendet: {}" = "Program je završio pri pokretanju: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Program je završio bez poruke.";
 "Das Programm ist nicht installiert." = "Program nije instaliran.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Aplikacija učitava registar samo kad to zatražiš; instalira tek nakon tvoje potvrde, uz provjeru kontrolnog zbroja verzije.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registar ne navodi kontrolni zbroj; preuzimanje se neće provjeriti.";
 "Das Register wurde nicht geladen" = "Registar nije učitan";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Izdanje ne objavljuje kontrolni zbroj prema kojem bi se preuzimanje moglo provjeriti.";
 "Das Repository hat keine Arbeitskopie." = "Repozitorij nema radnu kopiju.";
 "Das Repository wird gelesen …" = "Čitanje repozitorija…";
 "Das Schreiben der Datei ist abgebrochen." = "Pisanje datoteke je prekinuto.";
 "Das Terminal konnte nicht starten: {}" = "Terminal se nije mogao pokrenuti: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikat za {} nije valjan ili nije pouzdan pa se stranica ne učitava.";
-"Das installierte Programm startet nicht: {}" = "Instalirani program se ne pokreće: {}";
 "Das ist ein Ordner, keine Datei." = "Ovo je mapa, a ne datoteka.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "To nije ključ za OpenAI (sk-…) ili Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Način rada Vim to ne može učiniti";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Ovaj Mac nije spojen na internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Bočna traka, kartice, paneli, naslov prozora i trake uređivača prate veličinu sučelja.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Mapa radnog prostora u kojoj počinju njegove kartice.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "U mapu za alate nije se moglo pisati: {}";
 "Der Ordner ist kein Git-Repository." = "Mapa nije Git repozitorij.";
 "Der Ordner ist nicht leer." = "Mapa nije prazna.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mapa nije praćena; Git ne može vratiti ni nju ni njezin sadržaj.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Datoteka postavki ne može se zapisati: {}";
 "Die Frage wurde abgebrochen." = "Pitanje je otkazano.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Druga strana odbila je vezu.";
-"Die Installation wurde abgebrochen." = "Instalacija je prekinuta.";
 "Die Installation wurde nicht bestätigt." = "Instalacija nije potvrđena.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kodiranje datoteke nije poznato; datoteka se nikad ne sprema.";
 "Die Regel ist leer." = "Pravilo je prazno.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Ovaj zahtjev više ne čeka odgovor.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Ovaj je odgovor došao od Claude Codea, ne od modela.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Ova verzija aplikacije {} izrađena je bez diktiranja.";
+"Diese Codex-Version kann das nicht." = "Ova verzija Codexa to ne može.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Ova datoteka više nema nepripremljenih promjena.";
+"Diese OpenCode-Version kann das nicht." = "Ova verzija OpenCodea to ne može.";
 "Diese Programme laufen noch und werden beendet: {}" = "Ovi programi još rade i bit će zaustavljeni: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Ovo se pravilo ovdje ne može promijeniti.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Ova sesija još nije pokrenula nijedan pozadinski proces";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Ova verzija aplikacije OpenCode starija je od {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Ova verzija nije testirana s ovom aplikacijom.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Vrati ovaj blok na stanje iz zadnjeg commita";
+"Dieser Agent hat keine Ausgabestile." = "Ovaj agent nema stilove izlaza.";
 "Dieser Agent kann das hier nicht." = "Ovaj agent to ovdje ne može.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Ovaj agent ne može nastaviti sesiju.";
 "Dieser Agent nimmt keine Berichte an." = "Ovaj agent ne prima izvješća.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Datoteku nije bilo moguće pročitati ili zapisati.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Usputno pitanje koje ne ulazi u razgovor";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Usputno pitanje: agent odgovara ovdje, a ni pitanje ni odgovor ne ulaze u razgovor.";
+"Eine neuere Version ist da." = "Dostupna je novija verzija.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Dojava pogreške ili ideje tvrtki Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Dojava pogreške ili ideje tvrtki OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "Poslužitelj s tim nazivom već postoji.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Sakrij polje za unos";
 "Eingabefeld ein-/ausblenden" = "Prikaži/sakrij polje za unos";
 "Eingabefeld einblenden" = "Prikaži polje za unos";
+"Eingebaut" = "Ugrađeno";
 "Eingeben …" = "Unesi…";
+"Eingeschaltet" = "Uključeno";
 "Einklappen" = "Sažmi";
 "Einmal erlauben" = "Dozvoli jednom";
 "Einrückung für diese Datei ändern" = "Promijeni uvlaku ove datoteke";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Profil „{}“ ne postoji.";
 "Es gibt schon ein Profil „{}“." = "Profil „{}“ već postoji.";
 "Etwa {}" = "Na primjer {}";
+"Externe Anmeldung" = "Vanjska prijava";
 "Extra hoch" = "Vrlo visoka";
 "Familie:" = "Obitelj:";
 "Farben" = "Boje";
@@ -642,6 +655,7 @@
 "Installieren für" = "Instaliraj za";
 "Installieren …" = "Instaliraj…";
 "Installiert" = "Instalirano";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Instalirano. Ove aplikacije još trebaju prijavu: {}";
 "Installiert: Version {}" = "Instalirano: verzija {}";
 "Ja" = "Da";
 "Jede Zeile läuft sofort als eigener Befehl." = "Svaki se redak odmah izvršava kao zasebna naredba.";
@@ -719,6 +733,7 @@
 "Liste" = "Popis";
 "Lizenz: MIT oder Apache 2.0" = "Licencija: MIT ili Apache 2.0";
 "Login-Shell" = "Ljuska za prijavu";
+"Lokal" = "Lokalno";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Lokalne promjene bile bi prebrisane. Najprije izradite commit ili ih odbacite.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "Lokalna i udaljena grana su se razišle";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "Lokalna i udaljena grana su se razišle; fast-forward nije moguć.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Ključ aplikacije Lowspeak nije moguće pročitati. Unesite ključ ručno.";
 "Lädt …" = "Učitavanje…";
+"Längste Serie" = "Najdulji niz";
 "Läuft" = "Radi";
 "Löschen" = "Obriši";
 "Löschen …" = "Obriši…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Više unosa odvojite razmacima.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Najprije prikaži lijepljenje više redaka";
 "Meine behalten" = "Zadrži moju verziju";
+"Meiste Tokens an einem Tag" = "Najviše tokena u jednom danu";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Prijavite se tako da u terminalu pokrenete claude: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Prijavite se u pregledniku. Ako preglednik zatim završi na stranici koja se ne učitava, ovdje zalijepite njezinu adresu.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Prijavite se u terminalu naredbom “claude”; {} nikad ne čita niti sprema pristupne podatke.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Nove kartice";
 "Neue Terminal-Sitzung" = "Nova sesija terminala";
 "Neue Version holen" = "Ažuriraj";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "Nove verzije dohvaća “Osvježi” kod tržišta.";
 "Neuer Arbeitsbereich" = "Novi radni prostor";
 "Neuer Arbeitsbereich …" = "Novi radni prostor…";
 "Neuer Bereich" = "Novo okno";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Ne pitaj ponovno";
 "Nicht sichern" = "Nemoj spremiti";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Nepraćene datoteke premještaju se u Smeće.";
+"Nicht vertraut" = "Nije pouzdano";
 "Nicht vorgemerkte Änderungen" = "Nepripremljene promjene";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Nepripremljene promjene izgubit će se, a nepraćene datoteke premjestit će se u Smeće.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Nepripremljene promjene izgubit će se, a nepraćene datoteke i mape premjestit će se u Smeće.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Još nema pretraživanja";
 "Noch nicht geladen" = "Još nije učitano";
 "Nummerierte Liste" = "Numerirani popis";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Ažurirati se mogu samo dodaci iz paketa.";
 "Nur Vorgemerktes stashen" = "Spremi samo pripremljeno u stash";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Dostupno samo kao {}, što ovdje nije podržano";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Promijenile su se samo dozvole datoteke ili njezin naziv.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Vaše promjene izgubit će se ako ih ne spremite.";
 "Ohne Sprache" = "Bez jezika";
 "Ohne Titel" = "Bez naziva";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode nema hookove; tu zadaću preuzimaju njegovi dodaci.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode još nema model. Povežite pružatelja naredbom “opencode auth login” u Terminalu.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode se prijavljuje na poslužitelj naredbom “opencode mcp auth” u Terminalu.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode uključuje i isključuje vještine samo u svojoj konfiguraciji.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode sprema dozvolu kad zahtjev uvijek dopustite.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode upravlja svojim dodacima u datoteci opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "OpenType značajke:";
 "Ordner" = "Mapa";
@@ -878,6 +902,7 @@
 "Ordner:" = "Mapa:";
 "Originalgröße" = "Stvarna veličina";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Paket";
 "Passwort" = "Lozinka";
 "Passwort (leer: unverändert)" = "Lozinka (prazno: bez promjene)";
 "Passwort (optional, im Schlüsselbund)" = "Lozinka (neobavezno, u privjesku ključeva)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Plan za odobrenje";
 "Plan zurückgegeben" = "Plan je vraćen";
 "Plan+" = "Plan+";
+"Planen" = "Planiranje";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Pažljivo planira zadatak prije nego što ga izvrši.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Planira bez pitanja; vi odobravate plan, zatim se nastavlja u načinu “Zaobilaženje”";
 "Plugin suchen" = "Pretraži dodatke";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase u tijeku";
 "Rechte" = "Desna";
 "Rechte-Modus beim Start" = "Način dozvola pri pokretanju";
+"Rechteprofile" = "Profili dozvola";
 "Rechts" = "Desno";
 "Rechts teilen" = "Podijeli desno";
 "Regel" = "Pravilo";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control je uključen: ova sesija radi i na telefonu i na claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control se već koristi na ovom Macu";
 "Remote Control ist unterbrochen: {}" = "Remote Control je prekinut: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control dijeli Codex poslužitelj; promijenite to u config.toml.";
 "Remote Control verbindet …" = "Remote Control se povezuje…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control preuzet će sesiju čim agent završi";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: nastavite u Codexu na telefonu";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Obrisano od zadnjeg commita";
 "Seit dem letzten Commit geändert" = "Promijenjeno od zadnjeg commita";
 "Seit dem letzten Commit hinzugefügt" = "Dodano od zadnjeg commita";
+"Seit der Freigabe geändert" = "Promijenjeno nakon odobrenja";
 "Seite des Browser-Tabs" = "Stranica kartice preglednika";
 "Seite hoch" = "Stranica gore";
 "Seite lädt" = "Stranica se učitava";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Tablica…";
 "Tableiste einblenden" = "Prikaži traku s karticama";
 "Tabs: {}" = "Tabulatori: {}";
+"Tage in Folge" = "Dana zaredom";
 "Tastatur:" = "Tipkovnica:";
 "Tastenkürzel" = "Prečaci tipkovnice";
 "Terminal" = "Terminal";
@@ -1098,6 +1128,7 @@
 "Titel" = "Naslov";
 "To-dos" = "Obaveze";
 "To-dos: {} von {} erledigt" = "Obaveze: dovršeno {} od {}";
+"Tokens insgesamt" = "Ukupno tokena";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "U postavkama pod “Agent” unesite pružatelja s ključem i odaberite model ili podesite Ollama ili LM Studio.";
 "Transkribiere …" = "Transkribiranje…";
 "Transkription:" = "Transkripcija:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Veza s {}";
 "Verbindung zu {} fehlgeschlagen" = "Veza s {} nije uspjela";
 "Verbindung zu {} getrennt" = "Veza s {} prekinuta";
+"Verbrauch" = "Potrošnja";
 "Verbunden" = "Povezano";
 "Verdichte …" = "Sažimanje…";
 "Verdichtet sich selbst ab {} Tokens" = "Samostalno se sažima od {} tokena";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Verzija {} · {}";
 "Vertrauen" = "Vjeruj";
 "Vertrauen entziehen" = "Povuci povjerenje";
+"Vertraut" = "Pouzdano";
+"Verwaltet" = "Upravljano";
 "Verwerfen" = "Odbaci";
 "Verwerfen …" = "Odbaci…";
 "Vim-Register ist die Zwischenablage" = "Vim registar je međuspremnik";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Više elemenata";
 "Weitere Ordner" = "Dodatne mape";
 "Weitersuchen" = "Traži sljedeće";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nije jasno od kojeg se pružatelja treba odjaviti. Odjavite se naredbom “opencode auth logout” u Terminalu.";
 "Weniger zeigen" = "Prikaži manje";
 "Wer angemeldet ist, und abmelden" = "Tko je prijavljen i odjava";
 "Werkzeug" = "Alat";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Ponavljanje… (pokušaj {} od {})";
 "Wiederholen" = "Ponovi";
 "Wird abgebrochen …" = "Prekidanje…";
+"Wird aktualisiert …" = "Ažuriranje…";
 "Wird ausgeführt …" = "Izvodi se…";
 "Wird fortgesetzt …" = "Nastavljanje…";
 "Wird gesucht …" = "Traži se …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "S čime nove sesije počinju dok na kartici ne odabereš nešto drugo. Prazna polja prepuštaju izbor postavkama agenta.";
 "Worktree wird angelegt …" = "Stvaranje worktreeja…";
 "Worktrees" = "Radna stabla";
+"Wählbar in der config.toml" = "Može se odabrati u config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Odaberite u polju prijavu iz aplikacije Lozinke; unosi se u obrazac stranice i aplikacija je ne zadržava.";
 "Zeichensatz laut .editorconfig: {}" = "Skup znakova prema .editorconfig: {}";
 "Zeigen" = "Prikaži";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Vrati";
 "Zurückspulen" = "Premotaj";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Premotavanje je odbijeno; sesija se nastavlja bez vraćanja";
+"Zusammenarbeit" = "Suradnja";
 "Zusammenführen" = "Spajanje";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Spajanje izrađuje commit spajanja; rebase postavlja vaše commitove na nove commitove udaljenog repozitorija. Ni jedno ni drugo ništa ne odbacuje.";
 "Zusammenführung abbrechen?" = "Prekinuti spajanje?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "Još otvorenih konflikata: {}.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "Pravila: {}. Pravila iz sesije ili od organizacije ne mogu se ovdje promijeniti.";
+"{} Tage" = "Dana: {}";
 "{} Tokens" = "{} tokena";
 "{} Tokens Kontext" = "{} tokena konteksta";
 "{} Tokens frei" = "oslobođeno {} tokena";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} nema pristup mikrofonu. Dozvolite ga u Postavkama sustava pod Privatnost i sigurnost > Mikrofon.";
-"{} hat zu lange gebraucht und wurde beendet." = "Program {} radio je predugo i zaustavljen je.";
 "{} installieren?" = "Instalirati {}?";
-"{} ist fehlgeschlagen: {}" = "Program {} nije uspio: {}";
 "{} ist fertig." = "{} je završio.";
 "{} ist mehrfach belegt: {}" = "{} je dodijeljeno više puta: {}";
 "{} ist nicht gestartet" = "{} nije pokrenut";
 "{} ist nicht installiert" = "{} nije instaliran";
-"{} ist nicht installiert." = "{} nije instaliran.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nije moguće pročitati i ostaje nepromijenjeno kako se nijedna instalirana verzija ne bi izgubila.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} nije moguće vratiti na prethodnu verziju";

@@ -22,7 +22,7 @@ const AGENT: &str = "selftest-agent";
 /// Points installations at an empty folder of the self-test and the network at a stand-in that has no files yet.
 pub(crate) fn prepare() {
     let _ = std::fs::remove_dir_all(folder());
-    term_agents::stand_in::set_test_installs(folder().join("agents"), Vec::new());
+    ide_session::stand_in::set_test_installs(folder().join("agents"), Vec::new());
 }
 
 fn folder() -> PathBuf {
@@ -118,10 +118,10 @@ fn registry(version: &str) {
         ]
     });
     match Register::parse(&json.to_string()) {
-        Ok(register) => term_agents::stand_in::set_test_register(register),
+        Ok(register) => ide_session::stand_in::set_test_register(register),
         Err(error) => return crate::selftest::fail(format!("the stand-in registry: {error}")),
     }
-    term_agents::stand_in::set_test_installs(folder().join("agents"), vec![(address(version), bytes)]);
+    ide_session::stand_in::set_test_installs(folder().join("agents"), vec![(address(version), bytes)]);
     let Some(target) = crate::settings::installs_target() else {
         return crate::selftest::fail("agentregister needs settings:agents first");
     };
@@ -136,12 +136,12 @@ fn install(id: &str) {
     if let Some(preset) = register::preset(id) {
         return target.install(preset.id, preset.name, Plan::of_preset(preset), false);
     }
-    let entry = term_agents::install::cached_register().and_then(|(register, _)| register.entry(id).cloned());
+    let entry = ide_session::install::cached_register().and_then(|(register, _)| register.entry(id).cloned());
     match entry.map(|entry| (Plan::of_entry(&entry), entry)) {
         Some((Ok(plan), entry)) => target.install(&entry.id, &entry.name, plan, false),
         Some((Err(refusal), _)) => println!(
             "agentinstall refused {id}: {}",
-            term_agents::install::refusal_text(&refusal)
+            ide_session::install::refusal_text(&refusal)
         ),
         None => println!("agentinstall {id}: not in the registry"),
     }
@@ -152,7 +152,7 @@ fn rollback(id: &str) {
         return crate::selftest::fail("agentrollback needs settings:agents first");
     };
     target.rollback(id, id);
-    let current = term_agents::install::installs()
+    let current = ide_session::install::installs()
         .current(id)
         .map(|(installed, program)| {
             let said = Command::new(&program)
@@ -179,7 +179,7 @@ fn problem(name: &str) {
         "agentproblem {name}: {:?} {:?}, installed {:?}",
         tab.probe().problem_name(),
         tab.probe().problem_texts(),
-        term_agents::install::installs()
+        ide_session::install::installs()
             .current(AGENT)
             .map(|(installed, _)| installed.version)
     );

@@ -6,6 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::SystemTime;
 
+use ide_session::Handle;
 use ide_thread::{Change, Status, Thread, ThreadId};
 use ide_ui_common::workspace_host::AgentStatus;
 use objc2::rc::{Retained, Weak};
@@ -14,7 +15,6 @@ use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_se
 use objc2_app_kit::{NSColor, NSEvent, NSLayoutConstraint, NSStackView, NSView};
 use objc2_foundation::{NSNotificationCenter, NSObjectProtocol, NSRect};
 use splat_i18n::t;
-use term_agents::Handle;
 
 use super::AgentKey;
 use super::acp::{Agent, AgentLook};
@@ -709,7 +709,7 @@ impl AgentTab {
 /// Whether work of `thread` runs on beside its turn: a subagent, a workflow or a background command, but not the
 /// agent's own housekeeping.
 pub(crate) fn delegates(thread: &Thread) -> bool {
-    term_agents::turn::running_work(thread) > 0
+    ide_session::turn::running_work(thread) > 0
 }
 
 /// The composer and what stands above and below it at the foot of `column`: as wide as the column but for its inset,

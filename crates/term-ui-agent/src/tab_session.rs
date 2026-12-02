@@ -9,10 +9,10 @@ use objc2::rc::Weak;
 use objc2_app_kit::NSTextField;
 use std::time::Duration;
 
+use ide_session::{AgentPath, FailureKind, Launch, LaunchError, UserChoices};
 use ide_thread::{Change, Thread};
 use ide_ui_common::workspace_host::Trust;
 use splat_i18n::tf;
-use term_agents::{AgentPath, FailureKind, Launch, LaunchError, UserChoices};
 
 use super::driven::Driven;
 use super::source::{Problem, Source};
@@ -80,16 +80,16 @@ impl Launcher {
         thread.apply_all(super::waiting::hidden(tab.state.borrow().queue()));
         if let Err(why) = crate::common::util::spawn("claude-start", move || {
             let env = term_ui::environment_for(&cwd, Duration::from_secs(15));
-            let exe = term_agents::prepare::find_claude(&env);
+            let exe = ide_session::prepare::find_claude(&env);
             let empty = thread.entries(&ide_thread::Lane::Main).is_empty();
             let thread = match (transcript, session) {
                 (Some(path), _) if empty => {
-                    let rebuilt = term_agents::history::rebuild(thread.clone(), &path).unwrap_or(thread);
+                    let rebuilt = ide_session::history::rebuild(thread.clone(), &path).unwrap_or(thread);
                     crate::common::util::give_back_memory_soon();
                     rebuilt
                 }
                 (None, Some(session)) if empty && crate::remote_transcript::is_remote(&cwd) => {
-                    term_agents::history::rebuild_remote(thread.clone(), &cwd, &session, Duration::ZERO)
+                    ide_session::history::rebuild_remote(thread.clone(), &cwd, &session, Duration::ZERO)
                         .unwrap_or(thread)
                 }
                 _ => thread,
@@ -138,7 +138,7 @@ impl Launcher {
     /// Runs `driven`, the tab's own session the registry started, on any path; one a start that overtook this one
     /// began ends.
     pub(super) fn run(&self, tab: &AgentTab, driven: Driven) {
-        let claude = driven.kind() == term_agents::PathKind::Claude;
+        let claude = driven.kind() == ide_session::PathKind::Claude;
         let replaced = tab.state.borrow_mut().started(Source::Session(driven));
         replaced.end();
         if claude {
@@ -197,8 +197,8 @@ fn acp_problem_of(name: &str, ready: bool, message: String, kind: &FailureKind) 
 
 #[cfg(test)]
 mod tests {
+    use ide_session::FailureKind;
     use ide_thread::{BackgroundItem, BackgroundKind, OutputTail, SubagentPatch, TaskStatus, Thread, ThreadId, Update};
-    use term_agents::FailureKind;
 
     use std::time::SystemTime;
 

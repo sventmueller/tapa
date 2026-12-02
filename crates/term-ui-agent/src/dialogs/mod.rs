@@ -1,6 +1,6 @@
 //! The overlays of an agent tab for the agent's configuration: `/status`, `/export`, `/mcp` and the others the
 //! CLI shows only as terminal dialogs. Each function has one overlay for every agent, built from the neutral data in
-//! `model`; the agent's management in `term_agents` fetches and writes, and says what it can do (`backend`).
+//! `model`; the agent's management in `ide_session` fetches and writes, and says what it can do (`backend`).
 
 mod account;
 mod aside;
@@ -13,7 +13,7 @@ mod frame;
 mod hooks;
 mod mcp;
 mod memory;
-pub(crate) use term_agents::manage::model;
+pub(crate) use ide_session::manage::model;
 mod permissions;
 mod plugins;
 mod resume;

@@ -5,12 +5,12 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use crate::common::alert::{Alert, Role, first};
+use ide_session::RemoteControl;
 use ide_thread::{Attachment, Entry, EntryKind, Status, ToolView, UserMessage};
 use objc2::{ClassType, MainThreadMarker, sel};
 use objc2_app_kit::{NSMenu, NSModalResponseOK, NSOpenPanel, NSPasteboard, NSView, NSWorkspace};
 use objc2_foundation::{NSArray, NSDictionary, NSPoint, NSURL};
 use splat_i18n::{t, tf};
-use term_agents::RemoteControl;
 
 use super::acp::Agent;
 use super::composer::image_types;
@@ -85,9 +85,9 @@ impl AgentTab {
         }
         self.state.borrow_mut().begin_send();
         self.refresh_composer();
-        let prompt = term_agents::Prompt {
+        let prompt = ide_session::Prompt {
             message: message.clone(),
-            ..term_agents::Prompt::default()
+            ..ide_session::Prompt::default()
         };
         match driven.prompt(prompt) {
             Ok(turn) => self.state.borrow_mut().handed_over(turn, message),

@@ -126,6 +126,7 @@
 "Aufzählung" = "Listă cu marcatori";
 "Aus" = "Dezactivat";
 "Aus der Warteschlange nehmen" = "Eliminați din coadă";
+"Aus {} Unterhaltungen gelernt." = "A învățat din conversații: {}.";
 "Ausblenden, wenn es den Fokus verliert" = "Ascundeți când pierde focalizarea";
 "Ausfüllen" = "Completați";
 "Ausgabe ausklappen" = "Extindeți ieșirea";
@@ -222,9 +223,17 @@
 "Code" = "Cod";
 "Codeblock" = "Bloc de cod";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex necesită autentificare. Autentificați-vă în terminal cu „codex login”.";
+"Codex hat keine Ausgabestile mehr." = "Codex nu mai are stiluri de ieșire.";
 "Codex hat keine Verbindung zu OpenAI" = "Codex nu are conexiune la OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex instalează pluginuri doar pentru toate proiectele dvs.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex folosește profiluri de permisiuni în loc de reguli individuale; profilul se află sub /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex nu cunoaște pluginul „{}”.";
+"Codex plant ab jetzt zuerst." = "De acum Codex planifică întâi.";
+"Codex plant nicht mehr zuerst." = "Codex nu mai planifică întâi.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex comută pluginurile doar în propriul config.toml.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex comută și elimină servere doar în propriul config.toml.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex trimite la OpenAI: descrierea dvs. și jurnalele acestei sesiuni, cu comenzile și căile din ele.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex modifică hookurile doar în propriile fișiere.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "Documentul nu are încă un fișier.";
 "Das Dokument ist schreibgeschützt." = "Documentul este doar în citire.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Câmpul dictării nu mai este deschis. Textul se află în clipboard.";
+"Das Gedächtnis wird noch aufgebaut." = "Memoria este încă în curs de construire.";
 "Das Programm hat sich beim Start beendet: {}" = "Programul s-a oprit la pornire: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Programul s-a oprit fără niciun mesaj.";
 "Das Programm ist nicht installiert." = "Programul nu este instalat.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Aplicația încarcă registrul doar când îl cereți; instalează doar după confirmarea dvs., verificând suma de control a versiunii.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registrul nu indică nicio sumă de control; descărcarea nu este verificată.";
 "Das Register wurde nicht geladen" = "Registrul nu a fost încărcat";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Versiunea publicată nu oferă nicio sumă de control cu care să se poată verifica descărcarea.";
 "Das Repository hat keine Arbeitskopie." = "Depozitul nu are o copie de lucru.";
 "Das Repository wird gelesen …" = "Se citește depozitul…";
 "Das Schreiben der Datei ist abgebrochen." = "Scrierea fișierului a fost întreruptă.";
 "Das Terminal konnte nicht starten: {}" = "Terminalul nu a putut porni: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certificatul pentru {} nu este valid sau nu este de încredere, de aceea pagina nu se încarcă.";
-"Das installierte Programm startet nicht: {}" = "Programul instalat nu pornește: {}";
 "Das ist ein Ordner, keine Datei." = "Acesta este un dosar, nu un fișier.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Aceasta nu este o cheie OpenAI (sk-…) sau Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Modul Vim nu poate face asta";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Acest Mac nu este conectat la internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Bara laterală, filele, panourile, titlul ferestrei și barele editorului urmează dimensiunea interfeței.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Dosarul spațiului de lucru, în care încep filele sale.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Dosarul pentru instrumente nu a putut fi scris: {}";
 "Der Ordner ist kein Git-Repository." = "Dosarul nu este un depozit Git.";
 "Der Ordner ist nicht leer." = "Dosarul nu este gol.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Dosarul nu este versionat; Git nu îl poate restabili, nici conținutul său.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Fișierul de configurări nu poate fi scris: {}";
 "Die Frage wurde abgebrochen." = "Întrebarea a fost anulată.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Cealaltă parte a refuzat conexiunea.";
-"Die Installation wurde abgebrochen." = "Instalarea a fost anulată.";
 "Die Installation wurde nicht bestätigt." = "Instalarea nu a fost confirmată.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Codificarea fișierului este necunoscută; fișierul nu este salvat niciodată.";
 "Die Regel ist leer." = "Regula este goală.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Această cerere nu mai așteaptă un răspuns.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Acest răspuns a venit de la Claude Code, nu de la model.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Această versiune {} este compilată fără dictare.";
+"Diese Codex-Version kann das nicht." = "Această versiune de Codex nu poate face asta.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Acest fișier nu mai are modificări nepregătite pentru commit.";
+"Diese OpenCode-Version kann das nicht." = "Această versiune de OpenCode nu poate face asta.";
 "Diese Programme laufen noch und werden beendet: {}" = "Aceste programe încă rulează și vor fi oprite: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Această regulă nu poate fi modificată aici.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Această sesiune nu a pornit încă niciun proces în fundal";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Această versiune de OpenCode este mai veche decât {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Această versiune nu a fost testată cu această aplicație.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Readuceți acest fragment la starea din ultimul commit";
+"Dieser Agent hat keine Ausgabestile." = "Acest agent nu are stiluri de ieșire.";
 "Dieser Agent kann das hier nicht." = "Acest agent nu poate face asta aici.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Acest agent nu poate continua o sesiune.";
 "Dieser Agent nimmt keine Berichte an." = "Acest agent nu acceptă rapoarte.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Un fișier nu a putut fi citit sau scris.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "O întrebare separată, care nu intră în discuție";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "O întrebare separată: agentul răspunde aici, iar nici întrebarea, nici răspunsul nu intră în discuție.";
+"Eine neuere Version ist da." = "Este disponibilă o versiune mai nouă.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Raportați o eroare sau o idee la Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Raportați o eroare sau o idee la OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "Există deja un server cu acest nume.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Ascundeți câmpul de introducere";
 "Eingabefeld ein-/ausblenden" = "Afișați/ascundeți câmpul de introducere";
 "Eingabefeld einblenden" = "Afișați câmpul de introducere";
+"Eingebaut" = "Integrat";
 "Eingeben …" = "Introduceți…";
+"Eingeschaltet" = "Activat";
 "Einklappen" = "Restrângeți";
 "Einmal erlauben" = "Permiteți o dată";
 "Einrückung für diese Datei ändern" = "Schimbați indentarea acestui fișier";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Nu există profilul „{}”.";
 "Es gibt schon ein Profil „{}“." = "Există deja un profil „{}”.";
 "Etwa {}" = "De exemplu {}";
+"Externe Anmeldung" = "Autentificare externă";
 "Extra hoch" = "Foarte ridicată";
 "Familie:" = "Familie:";
 "Farben" = "Culori";
@@ -642,6 +655,7 @@
 "Installieren für" = "Instalați pentru";
 "Installieren …" = "Instalați…";
 "Installiert" = "Instalate";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Instalat. Aceste aplicații au încă nevoie de autentificare: {}";
 "Installiert: Version {}" = "Instalat: versiunea {}";
 "Ja" = "Da";
 "Jede Zeile läuft sofort als eigener Befehl." = "Fiecare rând se execută imediat ca o comandă separată.";
@@ -719,6 +733,7 @@
 "Liste" = "Listă";
 "Lizenz: MIT oder Apache 2.0" = "Licență: MIT sau Apache 2.0";
 "Login-Shell" = "Shell de autentificare";
+"Lokal" = "Local";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Modificările locale ar fi suprascrise. Faceți mai întâi commit sau renunțați la ele.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "Ramura locală și cea remote au evoluat diferit";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "Ramura locală și cea remote au evoluat diferit; un fast-forward nu este posibil.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Cheia Lowspeak nu a putut fi citită. Introduceți cheia manual.";
 "Lädt …" = "Se încarcă…";
+"Längste Serie" = "Cea mai lungă serie";
 "Läuft" = "Rulează";
 "Löschen" = "Ștergeți";
 "Löschen …" = "Ștergeți…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Separați mai multe intrări prin spații.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Arătați întâi lipirile pe mai multe linii";
 "Meine behalten" = "Păstrați versiunea mea";
+"Meiste Tokens an einem Tag" = "Cele mai multe tokenuri într-o zi";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Autentificați-vă pornind claude într-un terminal: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Autentificați-vă în browser. Dacă browserul ajunge apoi pe o pagină care nu se încarcă, lipiți aici adresa acesteia.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Autentificați-vă într-un terminal cu „claude”; {} nu citește și nu stochează niciodată date de acces.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "File noi";
 "Neue Terminal-Sitzung" = "Sesiune de terminal nouă";
 "Neue Version holen" = "Actualizați";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "Versiunile noi le aduce „Reîmprospătați” de la piață.";
 "Neuer Arbeitsbereich" = "Spațiu de lucru nou";
 "Neuer Arbeitsbereich …" = "Spațiu de lucru nou…";
 "Neuer Bereich" = "Panou nou";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Nu mai primiți această întrebare";
 "Nicht sichern" = "Nu salvați";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Fișierele neversionate sunt mutate în Coș.";
+"Nicht vertraut" = "Nu este de încredere";
 "Nicht vorgemerkte Änderungen" = "Modificări nepregătite";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Modificările nepregătite se vor pierde, iar fișierele neversionate sunt mutate în Coș.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Modificările nepregătite se vor pierde, iar fișierele și dosarele neversionate sunt mutate în Coș.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Nicio căutare încă";
 "Noch nicht geladen" = "Încă neîncărcat";
 "Nummerierte Liste" = "Listă numerotată";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Doar pluginurile dintr-un pachet pot fi actualizate.";
 "Nur Vorgemerktes stashen" = "Puneți în stash doar modificările pregătite";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Disponibil doar ca {}, care nu este acceptat aici";
 "Nur die Dateirechte oder der Name haben sich geändert." = "S-au modificat doar permisiunile sau numele fișierului.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Modificările vor fi pierdute dacă nu le salvați.";
 "Ohne Sprache" = "Fără limbaj";
 "Ohne Titel" = "Fără titlu";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode nu are hookuri; pluginurile sale preiau această sarcină.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode nu are încă niciun model. Conectați un furnizor cu „opencode auth login” în Terminal.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode se autentifică la un server cu „opencode mcp auth” în Terminal.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode comută skillurile doar în propria configurație.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode salvează o permisiune când permiteți întotdeauna o solicitare.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode își gestionează pluginurile în opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "Funcționalități OpenType:";
 "Ordner" = "Dosar";
@@ -878,6 +902,7 @@
 "Ordner:" = "Dosar:";
 "Originalgröße" = "Dimensiune reală";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Pachet";
 "Passwort" = "Parolă";
 "Passwort (leer: unverändert)" = "Parolă (gol: neschimbată)";
 "Passwort (optional, im Schlüsselbund)" = "Parolă (opțională, în portchei)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Plan spre aprobare";
 "Plan zurückgegeben" = "Plan returnat";
 "Plan+" = "Plan+";
+"Planen" = "Planificare";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Planifică atent sarcina înainte de a o executa.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Planifică fără să întrebe; dvs. aprobați planul, apoi se continuă în „Ocolire”";
 "Plugin suchen" = "Căutați pluginuri";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase în desfășurare";
 "Rechte" = "Dreapta";
 "Rechte-Modus beim Start" = "Mod de permisiuni la pornire";
+"Rechteprofile" = "Profiluri de permisiuni";
 "Rechts" = "Dreapta";
 "Rechts teilen" = "Împărțiți la dreapta";
 "Regel" = "Regulă";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control este activat: această sesiune rulează și pe telefon și pe claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control este deja folosit pe acest Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control s-a întrerupt: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control partajează serverul Codex; modificați acest lucru în config.toml.";
 "Remote Control verbindet …" = "Remote Control se conectează…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control va prelua sesiunea după ce agentul termină";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: continuați în Codex pe telefon";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Șters de la ultimul commit";
 "Seit dem letzten Commit geändert" = "Modificat de la ultimul commit";
 "Seit dem letzten Commit hinzugefügt" = "Adăugat de la ultimul commit";
+"Seit der Freigabe geändert" = "Modificat de la aprobare";
 "Seite des Browser-Tabs" = "Pagina filei de browser";
 "Seite hoch" = "Pagina în sus";
 "Seite lädt" = "Pagina se încarcă";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Tabel…";
 "Tableiste einblenden" = "Afișați bara filelor";
 "Tabs: {}" = "Taburi: {}";
+"Tage in Folge" = "Zile la rând";
 "Tastatur:" = "Tastatură:";
 "Tastenkürzel" = "Scurtături";
 "Terminal" = "Terminal";
@@ -1098,6 +1128,7 @@
 "Titel" = "Titlu";
 "To-dos" = "De făcut";
 "To-dos: {} von {} erledigt" = "De făcut: {} din {} finalizate";
+"Tokens insgesamt" = "Total tokenuri";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "În Configurări, la „Agent”, introduceți un furnizor cu cheia sa și alegeți un model sau configurați Ollama ori LM Studio.";
 "Transkribiere …" = "Se transcrie…";
 "Transkription:" = "Transcriere:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Conexiune la {}";
 "Verbindung zu {} fehlgeschlagen" = "Conexiunea la {} a eșuat";
 "Verbindung zu {} getrennt" = "Conexiunea la {} s-a întrerupt";
+"Verbrauch" = "Consum";
 "Verbunden" = "Conectat";
 "Verdichte …" = "Se compactează…";
 "Verdichtet sich selbst ab {} Tokens" = "Se compactează automat când tokenurile depășesc {}";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Versiunea {} · {}";
 "Vertrauen" = "Acordați încredere";
 "Vertrauen entziehen" = "Retrageți încrederea";
+"Vertraut" = "De încredere";
+"Verwaltet" = "Gestionat";
 "Verwerfen" = "Renunțați";
 "Verwerfen …" = "Renunțați…";
 "Vim-Register ist die Zwischenablage" = "Registrul Vim este clipboardul";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Mai multe elemente";
 "Weitere Ordner" = "Alte dosare";
 "Weitersuchen" = "Găsiți următor";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nu este clar de la ce furnizor trebuie să vă deconectați. Deconectați-vă cu „opencode auth logout” în Terminal.";
 "Weniger zeigen" = "Afișați mai puțin";
 "Wer angemeldet ist, und abmelden" = "Cine este autentificat și deconectarea";
 "Werkzeug" = "Instrument";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Se reîncearcă… (încercarea {} din {})";
 "Wiederholen" = "Refaceți";
 "Wird abgebrochen …" = "Se abandonează…";
+"Wird aktualisiert …" = "Se actualizează…";
 "Wird ausgeführt …" = "Rulează…";
 "Wird fortgesetzt …" = "Se continuă…";
 "Wird gesucht …" = "Se caută …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Cu ce încep sesiunile noi până când alegeți altceva în filă. Câmpurile goale lasă alegerea pe seama configurărilor agentului.";
 "Worktree wird angelegt …" = "Se creează worktree-ul…";
 "Worktrees" = "Worktree-uri";
+"Wählbar in der config.toml" = "Se alege în config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Alegeți în câmp datele de autentificare din aplicația Parole; aplicația le completează în formularul paginii și nu le păstrează.";
 "Zeichensatz laut .editorconfig: {}" = "Set de caractere conform .editorconfig: {}";
 "Zeigen" = "Afișați";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Reveniți";
 "Zurückspulen" = "Derulați înapoi";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Derularea înapoi a fost refuzată; sesiunea continuă fără ea";
+"Zusammenarbeit" = "Colaborare";
 "Zusammenführen" = "Comasare";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Comasarea creează un commit de comasare; rebase-ul așază commiturile dvs. peste cele noi de pe remote. Niciuna dintre ele nu elimină nimic.";
 "Zusammenführung abbrechen?" = "Abandonați comasarea?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "Conflicte încă nerezolvate: {}.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "Reguli: {}. Regulile din sesiune sau de la organizație nu pot fi modificate aici.";
+"{} Tage" = "{} zile";
 "{} Tokens" = "tokenuri: {}";
 "{} Tokens Kontext" = "Tokenuri în context: {}";
 "{} Tokens frei" = "tokenuri eliberate: {}";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} nu are acces la microfon. Permiteți accesul în Configurări sistem > Intimitate și securitate > Microfon.";
-"{} hat zu lange gebraucht und wurde beendet." = "{} a durat prea mult și a fost oprit.";
 "{} installieren?" = "Instalați {}?";
-"{} ist fehlgeschlagen: {}" = "{} a eșuat: {}";
 "{} ist fertig." = "{} a terminat.";
 "{} ist mehrfach belegt: {}" = "{} este atribuit de mai multe ori: {}";
 "{} ist nicht gestartet" = "{} nu a pornit";
 "{} ist nicht installiert" = "{} nu este instalat";
-"{} ist nicht installiert." = "{} nu este instalat.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nu poate fi citit și rămâne neschimbat, ca să nu se piardă nicio versiune instalată.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} nu a putut fi readus la versiunea anterioară";

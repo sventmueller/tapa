@@ -4,9 +4,9 @@
 use std::sync::Arc;
 use std::time::Instant;
 
+use ide_session::{Offer, PlanAnswer};
 use ide_thread::{Attachment, Change, Entry, Lane, Status, Thread, UserMessage};
 use splat_i18n::{t, tf};
-use term_agents::{Offer, PlanAnswer};
 use term_base::explain::Explained;
 
 use super::acp::Agent;
@@ -78,7 +78,7 @@ struct Turn {
     /// When the last message went out, which the stop button waits a moment after.
     sent_at: Option<Instant>,
     /// The message the registry's driver holds until it goes out, with its turn.
-    handed: Option<(term_agents::TurnId, UserMessage)>,
+    handed: Option<(ide_session::TurnId, UserMessage)>,
 }
 
 /// How the sandbox button looks.
@@ -387,17 +387,17 @@ impl State {
     }
 
     /// Notes that the registry's driver took `message`, which begins `turn` once it goes out.
-    pub(crate) fn handed_over(&mut self, turn: term_agents::TurnId, message: UserMessage) {
+    pub(crate) fn handed_over(&mut self, turn: ide_session::TurnId, message: UserMessage) {
         self.turn.handed = Some((turn, message));
     }
 
     /// The turn whose message the registry's driver holds before it goes out.
-    pub(crate) fn handed_turn(&self) -> Option<term_agents::TurnId> {
+    pub(crate) fn handed_turn(&self) -> Option<ide_session::TurnId> {
         self.turn.handed.as_ref().map(|(turn, _)| *turn)
     }
 
     /// The message that began `turn` and went out now, which the driver took from the tab.
-    pub(crate) fn take_handed(&mut self, turn: term_agents::TurnId) -> Option<UserMessage> {
+    pub(crate) fn take_handed(&mut self, turn: ide_session::TurnId) -> Option<UserMessage> {
         match self.turn.handed.take() {
             Some((handed, message)) if handed == turn => Some(message),
             other => {
@@ -517,7 +517,7 @@ pub(crate) fn modes() -> [(&'static str, &'static str, &'static str); 5] {
     ]
 }
 
-pub(crate) use term_agents::words::effort_name;
+pub(crate) use ide_session::words::effort_name;
 
 /// A model's id as people say it: `claude-opus-5-5` as `Opus 5.5`.
 pub(crate) fn model_name(id: &str) -> String {
@@ -578,29 +578,29 @@ mod tests {
     }
 
     /// The app's registry as the tabs reach it.
-    struct Registered(std::cell::RefCell<term_agents::Registry>);
+    struct Registered(std::cell::RefCell<ide_session::Registry>);
 
     impl crate::driven::Sessions for Registered {
-        fn with_driver(&self, session: term_agents::SessionId, f: &mut dyn FnMut(&mut term_agents::Driver)) -> bool {
+        fn with_driver(&self, session: ide_session::SessionId, f: &mut dyn FnMut(&mut ide_session::Driver)) -> bool {
             self.0.borrow_mut().get_mut(session).map(f).is_some()
         }
 
-        fn start(&self, launch: term_agents::Launch) -> Result<term_agents::SessionId, term_agents::LaunchError> {
-            self.0.borrow_mut().start(launch, Box::new(term_agents::UserRule))
+        fn start(&self, launch: ide_session::Launch) -> Result<ide_session::SessionId, ide_session::LaunchError> {
+            self.0.borrow_mut().start(launch, Box::new(ide_session::UserRule))
         }
 
-        fn end(&self, session: term_agents::SessionId) {
+        fn end(&self, session: ide_session::SessionId) {
             self.0.borrow_mut().remove(session);
         }
     }
 
     /// A session of the tab's own in `sessions`; the scripted one stands in for every path.
     fn own_session(sessions: &Rc<dyn crate::driven::Sessions>) -> Source {
-        let launch = term_agents::Launch::new(
-            term_agents::AgentPath::Scripted(term_agents::Script::new(Vec::new())),
+        let launch = ide_session::Launch::new(
+            ide_session::AgentPath::Scripted(ide_session::Script::new(Vec::new())),
             std::env::temp_dir(),
             Vec::new(),
-            term_agents::UserChoices::default(),
+            ide_session::UserChoices::default(),
         );
         let (driven, _) = crate::driven::Driven::start(sessions, launch).unwrap();
         Source::Session(driven)
@@ -608,8 +608,8 @@ mod tests {
 
     #[test]
     fn starting_again_ends_the_session_the_tab_ran_and_one_a_concurrent_start_left() {
-        let wake: Arc<dyn term_agents::Wake> = Arc::new(|_: term_agents::SessionId| {});
-        let registry = term_agents::Registry::new(term_process::Supervisor::new(), wake);
+        let wake: Arc<dyn ide_session::Wake> = Arc::new(|_: ide_session::SessionId| {});
+        let registry = ide_session::Registry::new(term_process::Supervisor::new(), wake);
         let registered = Rc::new(Registered(std::cell::RefCell::new(registry)));
         let sessions: Rc<dyn crate::driven::Sessions> = registered.clone();
         let running = || registered.0.borrow().len();

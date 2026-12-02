@@ -1,4 +1,4 @@
-//! Starting an agent beside Claude in the tab: the launch `term_agents::prepare` finds, its installation when it is
+//! Starting an agent beside Claude in the tab: the launch `ide_session::prepare` finds, its installation when it is
 //! missing, its sign-in, and its end.
 
 use super::*;
@@ -18,7 +18,7 @@ impl Launcher {
         let trusted = tab.controller.is_trusted();
         if let Err(why) = crate::common::util::spawn("acp-start", move || {
             let env = term_ui::environment_for(&cwd, std::time::Duration::from_secs(15));
-            let prepared = term_agents::prepare::prepare(&agent, &env, &cwd, trusted);
+            let prepared = ide_session::prepare::prepare(&agent, &env, &cwd, trusted, &ide_session::manage::AppFile);
             main_soon(move || {
                 if let Some(tab) = crate::get(key) {
                     tab.launcher.launch_prepared(&tab, prepared, thread);
@@ -44,7 +44,7 @@ impl Launcher {
     fn launch_prepared(
         &self,
         tab: &AgentTab,
-        prepared: Result<term_agents::prepare::Prepared, Option<Availability>>,
+        prepared: Result<ide_session::prepare::Prepared, Option<Availability>>,
         thread: Thread,
     ) {
         let mut prepared = match prepared {
@@ -134,7 +134,7 @@ impl Launcher {
     pub(crate) fn launch_program(&self, tab: &AgentTab) -> Option<String> {
         let agent = tab.agent.acp_agent()?;
         let env = &term_ui::environment_for(&tab.cwd, std::time::Duration::ZERO)[..];
-        term_agents::prepare::acp_program(&agent, env, &tab.cwd, tab.controller.is_trusted())
+        ide_session::prepare::acp_program(&agent, env, &tab.cwd, tab.controller.is_trusted())
             .map(|program| program.display().to_string())
     }
 }

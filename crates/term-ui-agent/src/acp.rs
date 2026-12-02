@@ -1,17 +1,17 @@
 //! Agent tabs with Codex, OpenCode and agents over ACP (E21): how each agent looks, starting it, and the composer's
 //! menus filled from what the agent offers instead of Claude's fixed lists. Which agents there are, whether their
-//! programs are on the login shell's PATH outside the workspace (E16) and how they start, `term_agents::agents` and
-//! `term_agents::prepare` find: Codex and OpenCode speak their own protocols where the installed release does, else
+//! programs are on the login shell's PATH outside the workspace (E16) and how they start, `ide_session::agents` and
+//! `ide_session::prepare` find: Codex and OpenCode speak their own protocols where the installed release does, else
 //! their ACP adapter. An agent missing from the PATH runs from the version the app installed on the user's word
 //! (`acp_install`).
 
+pub use ide_session::agents::{AcpAgent, Agent, SandboxEffect, agent_name, set_offer};
+use ide_session::{LaunchError, PathKind};
 use ide_thread::{OptionValue, Thread};
 use ide_ui_common::workspace_host::Trust;
 use objc2::rc::Retained;
 use objc2_app_kit::NSColor;
 use splat_i18n::{t, tf};
-pub use term_agents::agents::{AcpAgent, Agent, SandboxEffect, agent_name, set_offer};
-use term_agents::{LaunchError, PathKind};
 
 use super::acp_install::Availability;
 use super::source::{Problem, Source};
@@ -96,7 +96,7 @@ impl AgentTab {
             .model()
             .map_or_else(|| t("Modell des Agenten").to_string(), |m| m.current_name());
         let pill = match caps.thought_level() {
-            Some(level) => tf("{} · {}", &[&model, &term_agents::words::current(level)]),
+            Some(level) => tf("{} · {}", &[&model, &ide_session::words::current(level)]),
             None => model,
         };
         self.composer.model.setTitle(&ns(&pill));
@@ -110,7 +110,7 @@ impl AgentTab {
             .map_or_else(
                 || t("Standard").to_string(),
                 |m| {
-                    term_agents::words::mode(agent.id(), &m.id)
+                    ide_session::words::mode(agent.id(), &m.id)
                         .map_or_else(|| m.name.clone(), |(name, _)| name.to_string())
                 },
             );
@@ -207,7 +207,7 @@ impl AgentTab {
 pub(crate) fn launch_problem(error: LaunchError, kind: PathKind) -> Problem {
     match error {
         LaunchError::Untrusted(why) => Problem::Untrusted(why),
-        other => Problem::Start(term_agents::prepare::start_problem(kind, other)),
+        other => Problem::Start(ide_session::prepare::start_problem(kind, other)),
     }
 }
 

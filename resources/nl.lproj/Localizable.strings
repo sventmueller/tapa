@@ -126,6 +126,7 @@
 "Aufzählung" = "Opsommingstekenslijst";
 "Aus" = "Uit";
 "Aus der Warteschlange nehmen" = "Haal uit wachtrij";
+"Aus {} Unterhaltungen gelernt." = "Geleerd van {} gesprekken.";
 "Ausblenden, wenn es den Fokus verliert" = "Verbergen bij verlies van focus";
 "Ausfüllen" = "Vul in";
 "Ausgabe ausklappen" = "Klap uitvoer uit";
@@ -222,9 +223,17 @@
 "Code" = "Code";
 "Codeblock" = "Codeblok";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex vereist een inlog. Log in de terminal in met 'codex login'.";
+"Codex hat keine Ausgabestile mehr." = "Codex heeft geen uitvoerstijlen meer.";
 "Codex hat keine Verbindung zu OpenAI" = "Codex heeft geen verbinding met OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex installeert plug-ins alleen voor al je projecten.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex kent toestemmingsprofielen in plaats van losse regels; het profiel staat onder /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex kent de plug-in '{}' niet.";
+"Codex plant ab jetzt zuerst." = "Codex plant voortaan eerst.";
+"Codex plant nicht mehr zuerst." = "Codex plant niet meer eerst.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex schakelt plug-ins alleen in zijn config.toml.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex schakelt servers alleen in zijn config.toml in of uit en verwijdert ze alleen daar.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex stuurt naar OpenAI: je beschrijving en de logs van deze sessie, met de commando's en paden erin.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex wijzigt hooks alleen in zijn eigen bestanden.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "Het document heeft nog geen bestand.";
 "Das Dokument ist schreibgeschützt." = "Het document is alleen-lezen.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Het veld van de dicteerfunctie is niet meer open. De tekst staat op het klembord.";
+"Das Gedächtnis wird noch aufgebaut." = "Het geheugen wordt nog opgebouwd.";
 "Das Programm hat sich beim Start beendet: {}" = "Het programma is gestopt tijdens het starten: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Het programma is gestopt zonder melding.";
 "Das Programm ist nicht installiert." = "Het programma is niet geïnstalleerd.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "De app laadt het register alleen als je erom vraagt; hij installeert pas na je bevestiging, gecontroleerd tegen de controlesom van de versie.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Het register noemt geen checksum; de download wordt niet gecontroleerd.";
 "Das Register wurde nicht geladen" = "Het register is niet geladen";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "De release publiceert geen checksum waarmee de download kan worden gecontroleerd.";
 "Das Repository hat keine Arbeitskopie." = "De repository heeft geen werkkopie.";
 "Das Repository wird gelesen …" = "Repository lezen…";
 "Das Schreiben der Datei ist abgebrochen." = "Het schrijven van het bestand is afgebroken.";
 "Das Terminal konnte nicht starten: {}" = "De terminal kon niet starten: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Het certificaat van {} is ongeldig of niet vertrouwd, daarom laadt de pagina niet.";
-"Das installierte Programm startet nicht: {}" = "Het geïnstalleerde programma start niet: {}";
 "Das ist ein Ordner, keine Datei." = "Dit is een map, geen bestand.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Dit is geen sleutel van OpenAI (sk-…) of Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Dat kan de Vim-modus niet";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "De Mac is niet verbonden met het internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "De navigatiekolom, tabbladen, panelen, venstertitel en de balken van de editor volgen de interfacegrootte.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "De map van de werkruimte, waarin de tabbladen beginnen.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Er kon niet naar de map voor tools worden geschreven: {}";
 "Der Ordner ist kein Git-Repository." = "De map is geen Git-repository.";
 "Der Ordner ist nicht leer." = "De map is niet leeg.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "De map wordt niet gevolgd; Git kan de map en de inhoud niet herstellen.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Het instellingenbestand kan niet worden geschreven: {}";
 "Die Frage wurde abgebrochen." = "De vraag is geannuleerd.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "De andere kant heeft de verbinding geweigerd.";
-"Die Installation wurde abgebrochen." = "De installatie is geannuleerd.";
 "Die Installation wurde nicht bestätigt." = "De installatie is niet bevestigd.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "De codering van het bestand is onbekend; het wordt nooit bewaard.";
 "Die Regel ist leer." = "De regel is leeg.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Dit verzoek wacht niet meer op een antwoord.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Dit antwoord kwam van Claude Code, niet van het model.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Deze versie van {} is gebouwd zonder dicteren.";
+"Diese Codex-Version kann das nicht." = "Deze versie van Codex kan dat niet.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Dit bestand heeft geen niet-gestagede wijzigingen meer.";
+"Diese OpenCode-Version kann das nicht." = "Deze versie van OpenCode kan dat niet.";
 "Diese Programme laufen noch und werden beendet: {}" = "Deze programma’s draaien nog en worden beëindigd: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Deze regel kan hier niet worden gewijzigd.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Deze sessie heeft nog geen achtergrondprocessen gestart";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Deze versie van OpenCode is ouder dan {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Deze versie is niet getest met deze app.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Zet dit gedeelte terug naar de laatste commit";
+"Dieser Agent hat keine Ausgabestile." = "Deze agent heeft geen uitvoerstijlen.";
 "Dieser Agent kann das hier nicht." = "Deze agent kan dit hier niet.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Deze agent kan geen sessie voortzetten.";
 "Dieser Agent nimmt keine Berichte an." = "Deze agent neemt geen rapporten aan.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Een bestand kon niet worden gelezen of geschreven.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Een tussenvraag die buiten het gesprek blijft";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Een tussenvraag: de agent antwoordt hier, en vraag noch antwoord komt in het gesprek.";
+"Eine neuere Version ist da." = "Er is een nieuwere versie.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Meld een fout of idee aan Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Meld een fout of idee aan OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "Er bestaat al een server met deze naam.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Verberg invoerveld";
 "Eingabefeld ein-/ausblenden" = "Toon/verberg invoerveld";
 "Eingabefeld einblenden" = "Toon invoerveld";
+"Eingebaut" = "Ingebouwd";
 "Eingeben …" = "Voer in…";
+"Eingeschaltet" = "Aan";
 "Einklappen" = "Klap in";
 "Einmal erlauben" = "Sta eenmalig toe";
 "Einrückung für diese Datei ändern" = "Wijzig de inspringing van dit bestand";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Er is geen profiel “{}”.";
 "Es gibt schon ein Profil „{}“." = "Er bestaat al een profiel “{}”.";
 "Etwa {}" = "Bijvoorbeeld {}";
+"Externe Anmeldung" = "Externe login";
 "Extra hoch" = "Extra hoog";
 "Familie:" = "Familie:";
 "Farben" = "Kleuren";
@@ -642,6 +655,7 @@
 "Installieren für" = "Installeer voor";
 "Installieren …" = "Installeer…";
 "Installiert" = "Geïnstalleerd";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Geïnstalleerd. Deze apps hebben nog een login nodig: {}";
 "Installiert: Version {}" = "Geïnstalleerd: versie {}";
 "Ja" = "Ja";
 "Jede Zeile läuft sofort als eigener Befehl." = "Elke regel wordt meteen als eigen opdracht uitgevoerd.";
@@ -719,6 +733,7 @@
 "Liste" = "Lijst";
 "Lizenz: MIT oder Apache 2.0" = "Licentie: MIT of Apache 2.0";
 "Login-Shell" = "Login-shell";
+"Lokal" = "Lokaal";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Lokale wijzigingen zouden worden overschreven. Commit of verwijder ze eerst.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "De lokale en de remote branch zijn uit elkaar gegroeid";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "De lokale en de remote branch zijn uit elkaar gegroeid; een fast-forward is niet mogelijk.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "De sleutel van Lowspeak kon niet worden gelezen. Voer de sleutel zelf in.";
 "Lädt …" = "Laden…";
+"Längste Serie" = "Langste reeks";
 "Läuft" = "Bezig";
 "Löschen" = "Verwijder";
 "Löschen …" = "Verwijder…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Scheid meerdere items met spaties.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Toon plakken van meerdere regels eerst";
 "Meine behalten" = "Behoud de mijne";
+"Meiste Tokens an einem Tag" = "Meeste tokens op één dag";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Log in door claude in een terminal te starten: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Log in in de browser. Komt de browser daarna op een pagina die niet laadt, plak het adres daarvan dan hier.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Log in met 'claude' in een terminal; {} leest of bewaart nooit inloggegevens.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Nieuwe tabbladen";
 "Neue Terminal-Sitzung" = "Nieuwe terminalsessie";
 "Neue Version holen" = "Werk bij";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "'Ververs' bij de marketplace haalt nieuwe versies op.";
 "Neuer Arbeitsbereich" = "Nieuwe werkruimte";
 "Neuer Arbeitsbereich …" = "Nieuwe werkruimte…";
 "Neuer Bereich" = "Nieuw paneel";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Vraag dit niet opnieuw";
 "Nicht sichern" = "Bewaar niet";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Niet-gevolgde bestanden gaan naar de prullenmand.";
+"Nicht vertraut" = "Niet vertrouwd";
 "Nicht vorgemerkte Änderungen" = "Niet-gestagede wijzigingen";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Niet-gestagede wijzigingen gaan verloren, niet-gevolgde bestanden gaan naar de prullenmand.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Niet-gestagede wijzigingen gaan verloren, niet-gevolgde bestanden en mappen gaan naar de prullenmand.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Nog geen zoekopdracht";
 "Noch nicht geladen" = "Nog niet geladen";
 "Nummerierte Liste" = "Genummerde lijst";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Alleen plug-ins uit een pakket kunnen worden bijgewerkt.";
 "Nur Vorgemerktes stashen" = "Stash alleen gestagede wijzigingen";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Alleen beschikbaar als {}, wat hier niet wordt ondersteund";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Alleen de bestandsrechten of de naam zijn gewijzigd.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Als je niet bewaart, gaan je wijzigingen verloren.";
 "Ohne Sprache" = "Geen taal";
 "Ohne Titel" = "Naamloos";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode heeft geen hooks; zijn plug-ins nemen die taak over.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode heeft nog geen model. Verbind een aanbieder met 'opencode auth login' in Terminal.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode logt in bij een server met 'opencode mcp auth' in Terminal.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode schakelt skills alleen in zijn configuratie.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode bewaart een toestemming als je een verzoek altijd toestaat.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode beheert zijn plug-ins in opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "OpenType-functies:";
 "Ordner" = "Map";
@@ -878,6 +902,7 @@
 "Ordner:" = "Map:";
 "Originalgröße" = "Ware grootte";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Pakket";
 "Passwort" = "Wachtwoord";
 "Passwort (leer: unverändert)" = "Wachtwoord (leeg: ongewijzigd)";
 "Passwort (optional, im Schlüsselbund)" = "Wachtwoord (optioneel, in sleutelhanger)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Plan ter goedkeuring";
 "Plan zurückgegeben" = "Plan teruggestuurd";
 "Plan+" = "Plan+";
+"Planen" = "Plannen";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Plant de taak zorgvuldig voordat deze wordt uitgevoerd.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Plant zonder te vragen; jij keurt het plan goed, daarna gaat het verder in 'Omzeil'";
 "Plugin suchen" = "Zoek plug-ins";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase bezig";
 "Rechte" = "Rechter";
 "Rechte-Modus beim Start" = "Toestemmingsmodus bij start";
+"Rechteprofile" = "Toestemmingsprofielen";
 "Rechts" = "Rechts";
 "Rechts teilen" = "Splits rechts";
 "Regel" = "Regel";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control staat aan: deze sessie draait ook op je telefoon en op claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control is al in gebruik op deze Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control is onderbroken: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control deelt de Codex-server; wijzig dat in config.toml.";
 "Remote Control verbindet …" = "Remote Control maakt verbinding…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control neemt de sessie over zodra de agent klaar is";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: ga verder in Codex op je telefoon";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Verwijderd sinds de laatste commit";
 "Seit dem letzten Commit geändert" = "Gewijzigd sinds de laatste commit";
 "Seit dem letzten Commit hinzugefügt" = "Toegevoegd sinds de laatste commit";
+"Seit der Freigabe geändert" = "Gewijzigd sinds goedkeuring";
 "Seite des Browser-Tabs" = "Pagina van het browsertabblad";
 "Seite hoch" = "Pagina omhoog";
 "Seite lädt" = "Pagina wordt geladen";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Tabel…";
 "Tableiste einblenden" = "Toon tabbladbalk";
 "Tabs: {}" = "Tabs: {}";
+"Tage in Folge" = "Dagen op rij";
 "Tastatur:" = "Toetsenbord:";
 "Tastenkürzel" = "Toetscombinaties";
 "Terminal" = "Terminal";
@@ -1098,6 +1128,7 @@
 "Titel" = "Titel";
 "To-dos" = "To-do's";
 "To-dos: {} von {} erledigt" = "To-do's: {} van {} gedaan";
+"Tokens insgesamt" = "Tokens in totaal";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Voer in Instellingen onder 'Agent' een aanbieder met zijn sleutel in en kies een model, of stel Ollama of LM Studio in.";
 "Transkribiere …" = "Transcriberen…";
 "Transkription:" = "Transcriptie:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Verbinding met {}";
 "Verbindung zu {} fehlgeschlagen" = "Verbinding met {} mislukt";
 "Verbindung zu {} getrennt" = "Verbinding met {} verbroken";
+"Verbrauch" = "Verbruik";
 "Verbunden" = "Verbonden";
 "Verdichte …" = "Compacteren…";
 "Verdichtet sich selbst ab {} Tokens" = "Compacteert zichzelf vanaf {} tokens";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Versie {} · {}";
 "Vertrauen" = "Vertrouw";
 "Vertrauen entziehen" = "Vertrouwen intrekken";
+"Vertraut" = "Vertrouwd";
+"Verwaltet" = "Beheerd";
 "Verwerfen" = "Gooi weg";
 "Verwerfen …" = "Gooi weg…";
 "Vim-Register ist die Zwischenablage" = "Vim-register is het klembord";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Meer onderdelen";
 "Weitere Ordner" = "Andere mappen";
 "Weitersuchen" = "Zoek volgende";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Het is niet duidelijk bij welke aanbieder je moet uitloggen. Log uit met 'opencode auth logout' in Terminal.";
 "Weniger zeigen" = "Toon minder";
 "Wer angemeldet ist, und abmelden" = "Wie is ingelogd, en uitloggen";
 "Werkzeug" = "Tool";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Opnieuw proberen… (poging {} van {})";
 "Wiederholen" = "Opnieuw";
 "Wird abgebrochen …" = "Afbreken…";
+"Wird aktualisiert …" = "Bijwerken…";
 "Wird ausgeführt …" = "Wordt uitgevoerd…";
 "Wird fortgesetzt …" = "Doorgaan…";
 "Wird gesucht …" = "Zoeken …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Waarmee nieuwe sessies starten totdat je in het tabblad iets anders kiest. Lege velden laten de keuze aan de instellingen van de agent.";
 "Worktree wird angelegt …" = "Worktree aanmaken…";
 "Worktrees" = "Worktrees";
+"Wählbar in der config.toml" = "Te kiezen in config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Kies in het veld inloggegevens uit Wachtwoorden; de app vult ze in het formulier van de pagina in en bewaart ze niet.";
 "Zeichensatz laut .editorconfig: {}" = "Tekenset volgens .editorconfig: {}";
 "Zeigen" = "Toon";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Zet terug";
 "Zurückspulen" = "Spoel terug";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Terugspoelen geweigerd; de sessie gaat door zonder terug te springen";
+"Zusammenarbeit" = "Samenwerking";
 "Zusammenführen" = "Voeg samen";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Samenvoegen maakt een merge-commit aan; rebase zet je commits bovenop de nieuwe van de remote. Geen van beide gooit iets weg.";
 "Zusammenführung abbrechen?" = "Samenvoegen afbreken?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} conflicten zijn nog open.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} regels. Regels uit de sessie of van de organisatie kunnen hier niet worden gewijzigd.";
+"{} Tage" = "{} dagen";
 "{} Tokens" = "{} tokens";
 "{} Tokens Kontext" = "{} tokens context";
 "{} Tokens frei" = "{} tokens vrijgemaakt";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} u";
 "{} h {} min" = "{} u {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} heeft geen toegang tot de microfoon. Sta het toe in Systeeminstellingen > Privacy en beveiliging > Microfoon.";
-"{} hat zu lange gebraucht und wurde beendet." = "{} deed er te lang over en is gestopt.";
 "{} installieren?" = "{} installeren?";
-"{} ist fehlgeschlagen: {}" = "{} is mislukt: {}";
 "{} ist fertig." = "{} is klaar.";
 "{} ist mehrfach belegt: {}" = "{} is meer dan eens toegewezen: {}";
 "{} ist nicht gestartet" = "{} is niet gestart";
 "{} ist nicht installiert" = "{} is niet geïnstalleerd";
-"{} ist nicht installiert." = "{} is niet geïnstalleerd.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} is onleesbaar en blijft ongewijzigd, zodat er geen geïnstalleerde versie verloren gaat.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} kon niet worden teruggezet";

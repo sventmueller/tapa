@@ -109,7 +109,7 @@ fn rows(target: &Target, register: &Register) -> Retained<NSStackView> {
     column.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
     column.setAlignment(NSLayoutAttribute::Leading);
     column.setSpacing(space::L);
-    let installs = term_agents::install::installs();
+    let installs = ide_session::install::installs();
     for (at, entry) in register.entries.iter().enumerate() {
         column.addArrangedSubview(&entry_view(target, entry, at, &installs));
     }
@@ -142,7 +142,7 @@ fn panel(mtm: MainThreadMarker) -> Retained<NSPanel> {
 
 /// Opens the window with the registry's entries, if the user fetched it.
 pub(super) fn show(target: &Target) {
-    let Some((register, _)) = term_agents::install::cached_register() else {
+    let Some((register, _)) = ide_session::install::cached_register() else {
         return;
     };
     let panel = panel(target.mtm());
@@ -178,7 +178,7 @@ pub(super) fn refresh(target: &Target) {
     let open = WINDOW
         .with(|window| window.borrow().clone())
         .filter(|panel| panel.isVisible());
-    if let (Some(panel), Some((register, _))) = (open, term_agents::install::cached_register()) {
+    if let (Some(panel), Some((register, _))) = (open, ide_session::install::cached_register()) {
         fill(target, &panel, &register);
     }
 }
@@ -187,7 +187,7 @@ pub(super) fn refresh(target: &Target) {
 #[cfg(feature = "selftest")]
 pub(crate) fn window_text() -> Option<Vec<String>> {
     let open = WINDOW.with(|window| window.borrow().clone())?;
-    let installs = term_agents::install::installs();
+    let installs = ide_session::install::installs();
     let lines = SHOWN.with(|shown| {
         shown
             .borrow()

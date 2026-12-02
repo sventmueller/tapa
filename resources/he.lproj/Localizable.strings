@@ -126,6 +126,7 @@
 "Aufzählung" = "רשימה עם תבליטים";
 "Aus" = "כבוי";
 "Aus der Warteschlange nehmen" = "הסרה מהתור";
+"Aus {} Unterhaltungen gelernt." = "נלמד מ-{} שיחות.";
 "Ausblenden, wenn es den Fokus verliert" = "הסתרה כשהמיקוד אובד";
 "Ausfüllen" = "מילוי";
 "Ausgabe ausklappen" = "הרחב פלט";
@@ -222,9 +223,17 @@
 "Code" = "קוד";
 "Codeblock" = "בלוק קוד";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "‏Codex דורש התחברות. יש להתחבר במסוף עם ״codex login״.";
+"Codex hat keine Ausgabestile mehr." = "‏Codex כבר לא כולל סגנונות פלט.";
 "Codex hat keine Verbindung zu OpenAI" = "ל‑Codex אין חיבור ל‑OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "‏Codex מתקין תוספים רק עבור כל הפרויקטים שלך.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "‏Codex משתמש בפרופילי הרשאות במקום בכללים בודדים; הפרופיל נמצא תחת ‎/config.";
+"Codex kennt das Plugin „{}“ nicht." = "‏Codex לא מכיר את התוסף ״{}״.";
+"Codex plant ab jetzt zuerst." = "‏Codex מתכנן מעכשיו קודם.";
+"Codex plant nicht mehr zuerst." = "‏Codex כבר לא מתכנן קודם.";
+"Codex schaltet Plugins nur in seiner config.toml." = "‏Codex מפעיל ומכבה תוספים רק בקובץ config.toml שלו.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "‏Codex מפעיל, מכבה ומסיר שרתים רק בקובץ config.toml שלו.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "‏Codex שולח ל-OpenAI: את התיאור ואת היומנים של הסשן הזה, עם הפקודות והנתיבים שבהם.";
+"Codex ändert Hooks nur in seinen Dateien." = "‏Codex משנה Hooks רק בקבצים שלו.";
 "Codex:" = "Codex:";
 "Codex: {}" = "‏Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "למסמך אין עדיין קובץ.";
 "Das Dokument ist schreibgeschützt." = "המסמך מיועד לקריאה בלבד.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "שדה ההכתבה כבר אינו פתוח. המלל נמצא בלוח העריכה.";
+"Das Gedächtnis wird noch aufgebaut." = "הזיכרון עדיין נבנה.";
 "Das Programm hat sich beim Start beendet: {}" = "התוכנה הסתיימה בזמן ההפעלה: {}";
 "Das Programm hat sich ohne Meldung beendet." = "התוכנה הסתיימה ללא הודעה.";
 "Das Programm ist nicht installiert." = "התוכנה אינה מותקנת.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "האפליקציה טוענת את המרשם רק כשאתה מבקש; היא מתקינה רק לאחר אישורך, בבדיקה מול סכום הביקורת של הגרסה.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "המרשם אינו מציין סכום ביקורת; ההורדה לא תיבדק.";
 "Das Register wurde nicht geladen" = "המרשם לא נטען";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "הגרסה אינה מפרסמת סכום ביקורת שבעזרתו ניתן לבדוק את ההורדה.";
 "Das Repository hat keine Arbeitskopie." = "למאגר אין עותק עבודה.";
 "Das Repository wird gelesen …" = "קורא את המאגר…";
 "Das Schreiben der Datei ist abgebrochen." = "כתיבת הקובץ הופסקה.";
 "Das Terminal konnte nicht starten: {}" = "לא ניתן היה להפעיל את המסוף: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "האישור של {} אינו תקף או אינו מהימן, ולכן העמוד לא נטען.";
-"Das installierte Programm startet nicht: {}" = "התוכנית המותקנת אינה מופעלת: {}";
 "Das ist ein Ordner, keine Datei." = "זוהי תיקייה, לא קובץ.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "זה אינו מפתח של OpenAI (sk-…)‎ או של Groq (gsk_…)‎.";
 "Das kann der Vim-Modus nicht" = "מצב Vim אינו יכול לבצע זאת";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "ה-Mac אינו מחובר לאינטרנט.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "סרגל הצד, הכרטיסיות, החלוניות, כותרת החלון וסרגלי העורך עוקבים אחר גודל הממשק.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "תיקיית סביבת העבודה, שבה מתחילות הכרטיסיות שלה.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "לא ניתן היה לכתוב לתיקיית הכלים: {}";
 "Der Ordner ist kein Git-Repository." = "התיקיה אינה מאגר Git.";
 "Der Ordner ist nicht leer." = "התיקייה אינה ריקה.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "התיקייה אינה במעקב; Git לא יכול לשחזר אותה או את תוכנה.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "לא ניתן לכתוב את קובץ ההגדרות: {}";
 "Die Frage wurde abgebrochen." = "השאלה בוטלה.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "הצד השני דחה את החיבור.";
-"Die Installation wurde abgebrochen." = "ההתקנה בוטלה.";
 "Die Installation wurde nicht bestätigt." = "ההתקנה לא אושרה.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "קידוד הקובץ אינו ידוע; הוא לעולם לא יישמר.";
 "Die Regel ist leer." = "הכלל ריק.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "בקשה זו כבר אינה ממתינה לתשובה.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "התשובה הזו הגיעה מ-Claude Code, לא מהמודל.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "גרסה זו של {} נבנתה ללא הכתבה.";
+"Diese Codex-Version kann das nicht." = "הגירסה הזו של Codex לא יכולה לעשות זאת.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "בקובץ זה כבר אין שינויים שלא סומנו ל-Commit.";
+"Diese OpenCode-Version kann das nicht." = "הגירסה הזו של OpenCode לא יכולה לעשות זאת.";
 "Diese Programme laufen noch und werden beendet: {}" = "תוכניות אלה עדיין פועלות ויסתיימו: {}";
 "Diese Regel lässt sich hier nicht ändern." = "לא ניתן לשנות את הכלל הזה כאן.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "סשן זה עדיין לא הפעיל תהליכים ברקע";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "הגירסה הזו של OpenCode ישנה מ-{}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "גירסה זו לא נבדקה עם יישום זה.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "החזרת קטע זה למצבו ב-Commit האחרון";
+"Dieser Agent hat keine Ausgabestile." = "לסוכן הזה אין סגנונות פלט.";
 "Dieser Agent kann das hier nicht." = "הסוכן הזה לא יכול לעשות זאת כאן.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "סוכן זה אינו יכול להמשיך סשן.";
 "Dieser Agent nimmt keine Berichte an." = "הסוכן הזה לא מקבל דיווחים.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "לא ניתן היה לקרוא או לכתוב קובץ.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "שאלה צדדית שלא נכנסת לשיחה";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "שאלה צדדית: הסוכן עונה כאן, והשאלה והתשובה לא נכנסות לשיחה.";
+"Eine neuere Version ist da." = "גירסה חדשה יותר זמינה.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "דיווח על באג או רעיון ל-Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "דיווח על באג או רעיון ל-OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "כבר קיים שרת בשם הזה.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "הסתר שדה קלט";
 "Eingabefeld ein-/ausblenden" = "הצג/הסתר שדה קלט";
 "Eingabefeld einblenden" = "הצג שדה קלט";
+"Eingebaut" = "מובנה";
 "Eingeben …" = "הזנה…";
+"Eingeschaltet" = "מופעל";
 "Einklappen" = "כיווץ";
 "Einmal erlauben" = "אישור חד-פעמי";
 "Einrückung für diese Datei ändern" = "שינוי ההזחה בקובץ זה";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "אין פרופיל “{}”.";
 "Es gibt schon ein Profil „{}“." = "כבר קיים פרופיל “{}”.";
 "Etwa {}" = "לדוגמה {}";
+"Externe Anmeldung" = "התחברות חיצונית";
 "Extra hoch" = "גבוה במיוחד";
 "Familie:" = "משפחה:";
 "Farben" = "צבעים";
@@ -642,6 +655,7 @@
 "Installieren für" = "התקנה עבור";
 "Installieren …" = "התקנה…";
 "Installiert" = "מותקנים";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "הותקן. האפליקציות האלה עדיין דורשות התחברות: {}";
 "Installiert: Version {}" = "מותקן: גירסה {}";
 "Ja" = "כן";
 "Jede Zeile läuft sofort als eigener Befehl." = "כל שורה מופעלת מיד כפקודה נפרדת.";
@@ -719,6 +733,7 @@
 "Liste" = "רשימה";
 "Lizenz: MIT oder Apache 2.0" = "רישיון: MIT או Apache 2.0";
 "Login-Shell" = "מעטפת התחברות";
+"Lokal" = "מקומי";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "שינויים מקומיים עלולים להידרס. יש לבצע להם Commit או לבטל אותם תחילה.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "ה-Branch המקומי וה-Branch המרוחק התפצלו";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "ה-Branch המקומי וה-Branch המרוחק התפצלו; Fast-Forward אינו אפשרי.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "לא ניתן היה לקרוא את המפתח של Lowspeak. יש להזין את המפתח ידנית.";
 "Lädt …" = "טוען…";
+"Längste Serie" = "הרצף הארוך ביותר";
 "Läuft" = "פועל";
 "Löschen" = "מחק";
 "Löschen …" = "מחיקה…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "הפרידו בין כמה רשומות ברווחים.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "הצגה מראש של הדבקה מרובת שורות";
 "Meine behalten" = "השארת הגירסה שלי";
+"Meiste Tokens an einem Tag" = "הכי הרבה טוקנים ביום אחד";
 "Melde dich an, indem du claude im Terminal startest: {}" = "יש להתחבר על ידי הפעלת claude במסוף: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "יש להתחבר בדפדפן. אם הדפדפן מגיע לאחר מכן לדף שלא נטען, יש להדביק כאן את הכתובת שלו.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "יש להתחבר במסוף באמצעות ״claude״; {} אינו קורא ואינו שומר פרטי גישה.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "כרטיסיות חדשות";
 "Neue Terminal-Sitzung" = "הפעלת מסוף חדשה";
 "Neue Version holen" = "עדכון";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "״רענון״ בשוק מביא את הגירסאות החדשות.";
 "Neuer Arbeitsbereich" = "סביבת עבודה חדשה";
 "Neuer Arbeitsbereich …" = "סביבת עבודה חדשה…";
 "Neuer Bereich" = "חלונית חדשה";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "אל תשאל שוב";
 "Nicht sichern" = "לא לשמור";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "קבצים שאינם במעקב יועברו לפח.";
+"Nicht vertraut" = "לא מהימן";
 "Nicht vorgemerkte Änderungen" = "שינויים שלא סומנו";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "שינויים שלא סומנו ל-Commit יאבדו, וקבצים שאינם במעקב יועברו לפח.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "שינויים שלא סומנו ל-Commit יאבדו, וקבצים ותיקיות שאינם במעקב יועברו לפח.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "עדיין אין חיפוש";
 "Noch nicht geladen" = "עדיין לא נטען";
 "Nummerierte Liste" = "רשימה ממוספרת";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "ניתן לעדכן רק תוספים מחבילה.";
 "Nur Vorgemerktes stashen" = "העברת המסומנים ל-Commit בלבד ל-Stash";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "זמין רק כ-{}, שאינו נתמך כאן";
 "Nur die Dateirechte oder der Name haben sich geändert." = "רק ההרשאות או השם של הקובץ השתנו.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "ללא שמירה, השינויים שביצעת יאבדו.";
 "Ohne Sprache" = "ללא שפה";
 "Ohne Titel" = "ללא שם";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "‏OpenCode לא כולל Hooks; התוספים שלו ממלאים את התפקיד הזה.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "ל-OpenCode עדיין אין מודל. יש לחבר ספק עם ״opencode auth login״ במסוף.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "‏OpenCode מתחבר לשרת עם ״opencode mcp auth״ במסוף.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "‏OpenCode מפעיל ומכבה מיומנויות רק בתצורה שלו.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "‏OpenCode שומר הרשאה כשמאשרים בקשה תמיד.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "‏OpenCode מנהל את התוספים שלו בקובץ opencode.json.";
 "OpenCode: {}" = "‏OpenCode: {}";
 "OpenType-Features:" = "תכונות OpenType:";
 "Ordner" = "תיקייה";
@@ -878,6 +902,7 @@
 "Ordner:" = "תיקייה:";
 "Originalgröße" = "גודל אמיתי";
 "PDF: {}" = "‏PDF: {}";
+"Paket" = "חבילה";
 "Passwort" = "סיסמה";
 "Passwort (leer: unverändert)" = "סיסמה (ריק: ללא שינוי)";
 "Passwort (optional, im Schlüsselbund)" = "סיסמה (אופציונלי, במחזיק המפתחות)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "תוכנית לאישור";
 "Plan zurückgegeben" = "התוכנית הוחזרה";
 "Plan+" = "תוכנית+";
+"Planen" = "תכנון";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "מתכנן את המשימה בקפידה לפני שהוא מבצע אותה.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "מתכנן בלי לשאול; אתה מאשר את התוכנית, ואז ממשיכים במצב ״עקיפה״";
 "Plugin suchen" = "חיפוש תוספים";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "‏Rebase בתהליך";
 "Rechte" = "ימני";
 "Rechte-Modus beim Start" = "מצב הרשאות בהפעלה";
+"Rechteprofile" = "פרופילי הרשאות";
 "Rechts" = "ימין";
 "Rechts teilen" = "פצל ימינה";
 "Regel" = "כלל";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control פועל: הסשן הזה רץ גם בטלפון וב‑claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control כבר בשימוש ב‑Mac הזה";
 "Remote Control ist unterbrochen: {}" = "Remote Control נקטע: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "‏Remote Control משתף את שרת Codex; יש לשנות זאת בקובץ config.toml.";
 "Remote Control verbindet …" = "Remote Control מתחבר…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control ייקח את הסשן כשהסוכן יסיים";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: אפשר להמשיך ב‑Codex בטלפון";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "נמחק מאז ה-Commit האחרון";
 "Seit dem letzten Commit geändert" = "שונה מאז ה-Commit האחרון";
 "Seit dem letzten Commit hinzugefügt" = "נוסף מאז ה-Commit האחרון";
+"Seit der Freigabe geändert" = "השתנה מאז האישור";
 "Seite des Browser-Tabs" = "העמוד בכרטיסיית הדפדפן";
 "Seite hoch" = "עמוד למעלה";
 "Seite lädt" = "העמוד בטעינה";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "טבלה…";
 "Tableiste einblenden" = "הצגת שורת הכרטיסיות";
 "Tabs: {}" = "טאבים: {}";
+"Tage in Folge" = "ימים ברצף";
 "Tastatur:" = "מקלדת:";
 "Tastenkürzel" = "קיצורי מקלדת";
 "Terminal" = "מסוף";
@@ -1098,6 +1128,7 @@
 "Titel" = "כותרת";
 "To-dos" = "משימות לביצוע";
 "To-dos: {} von {} erledigt" = "משימות לביצוע: {} מתוך {} הושלמו";
+"Tokens insgesamt" = "סה״כ טוקנים";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "יש להזין בהגדרות, תחת ״סוכן״, ספק עם מפתח ולבחור מודל, או להגדיר את Ollama או LM Studio.";
 "Transkribiere …" = "מתמלל…";
 "Transkription:" = "תמלול:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "חיבור אל {}";
 "Verbindung zu {} fehlgeschlagen" = "החיבור אל {} נכשל";
 "Verbindung zu {} getrennt" = "החיבור אל {} נותק";
+"Verbrauch" = "צריכה";
 "Verbunden" = "מחובר";
 "Verdichte …" = "דוחס…";
 "Verdichtet sich selbst ab {} Tokens" = "נדחס אוטומטית החל מ-{} טוקנים";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "גירסה {} · {}";
 "Vertrauen" = "מתן אמון";
 "Vertrauen entziehen" = "ביטול האמון";
+"Vertraut" = "מהימן";
+"Verwaltet" = "מנוהל";
 "Verwerfen" = "ביטול השינויים";
 "Verwerfen …" = "ביטול השינויים…";
 "Vim-Register ist die Zwischenablage" = "האוגר של Vim הוא הלוח";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "רכיבים נוספים";
 "Weitere Ordner" = "תיקיות נוספות";
 "Weitersuchen" = "חפש את הבא";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "לא ברור מאיזה ספק יש להתנתק. יש להתנתק עם ״opencode auth logout״ במסוף.";
 "Weniger zeigen" = "הצגת פחות";
 "Wer angemeldet ist, und abmelden" = "מי מחובר, והתנתקות";
 "Werkzeug" = "כלי";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "מנסה שוב… (ניסיון {} מתוך {})";
 "Wiederholen" = "בצע שוב";
 "Wird abgebrochen …" = "מפסיק את הפעולה…";
+"Wird aktualisiert …" = "מתבצע עדכון…";
 "Wird ausgeführt …" = "פועל…";
 "Wird fortgesetzt …" = "ממשיך…";
 "Wird gesucht …" = "מחפש …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "עם מה מתחילות הפעלות חדשות עד שתבחר אחרת בכרטיסיה. שדות ריקים משאירים את הבחירה להגדרות של הסוכן.";
 "Worktree wird angelegt …" = "יוצר Worktree…";
 "Worktrees" = "עצי עבודה";
+"Wählbar in der config.toml" = "ניתן לבחירה בקובץ config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "יש לבחור בשדה פרטי התחברות מ״סיסמאות״; היישום ממלא אותם בטופס של הדף ואינו שומר אותם.";
 "Zeichensatz laut .editorconfig: {}" = "קידוד תווים לפי .editorconfig: {}";
 "Zeigen" = "הצגה";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "חזרה למצב הקודם";
 "Zurückspulen" = "חזרה לאחור";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "החזרה לאחור נדחתה; הסשן ממשיך בלעדיה";
+"Zusammenarbeit" = "שיתוף פעולה";
 "Zusammenführen" = "מיזוג";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "מיזוג יוצר Commit מיזוג; Rebase מציב את ה-Commits שלך מעל ה-Commits החדשים של ה-Remote. אף אחת מהאפשרויות לא מוחקת דבר.";
 "Zusammenführung abbrechen?" = "להפסיק את המיזוג?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} התנגשויות עדיין פתוחות.";
 "{} M" = "{}M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "כללים: {}. לא ניתן לשנות כאן כללים מהסשן או מהארגון.";
+"{} Tage" = "‏{} ימים";
 "{} Tokens" = "{} טוקנים";
 "{} Tokens Kontext" = "{} טוקנים בהקשר";
 "{} Tokens frei" = "{} טוקנים פונו";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} שע׳";
 "{} h {} min" = "{} שע׳ {} דק׳";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "ל-{} אין גישה למיקרופון. ניתן לאשר אותה בהגדרות המערכת, תחת ״פרטיות ואבטחה״ > ״מיקרופון״.";
-"{} hat zu lange gebraucht und wurde beendet." = "‏{} נמשך זמן רב מדי והופסק.";
 "{} installieren?" = "להתקין את {}?";
-"{} ist fehlgeschlagen: {}" = "‏{} נכשל: {}";
 "{} ist fertig." = "‏{} סיים.";
 "{} ist mehrfach belegt: {}" = "{} מוקצה יותר מפעם אחת: {}";
 "{} ist nicht gestartet" = "‏{} לא הופעל";
 "{} ist nicht installiert" = "‏{} אינו מותקן";
-"{} ist nicht installiert." = "{} אינו מותקן.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "לא ניתן לקרוא את {} והוא נשאר כפי שהוא, כדי שאף גרסה מותקנת לא תאבד.";
 "{} k" = "{}K";
 "{} konnte nicht zurückgesetzt werden" = "לא ניתן היה להחזיר את {} לגירסה הקודמת";

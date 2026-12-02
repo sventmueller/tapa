@@ -118,7 +118,7 @@ impl Parking {
         );
     }
 
-    fn parkable(&self, tab: &AgentTab) -> Option<term_agents::Handle> {
+    fn parkable(&self, tab: &AgentTab) -> Option<ide_session::Handle> {
         if tab.is_shown() || tab.overlays.current().is_some() {
             return None;
         }
@@ -170,8 +170,8 @@ impl Parking {
         let cwd = tab.cwd.clone();
         let spawned = crate::common::util::spawn("claude-parked", move || {
             let rebuilt = match transcript {
-                Some(path) => term_agents::history::rebuild(thread, &path).ok(),
-                None => term_agents::history::rebuild_remote(
+                Some(path) => ide_session::history::rebuild(thread, &path).ok(),
+                None => ide_session::history::rebuild_remote(
                     thread,
                     &cwd,
                     &session,

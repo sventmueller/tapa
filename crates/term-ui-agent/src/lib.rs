@@ -3,9 +3,9 @@
 //! knows a workspace only by its id (`ide_ui_common::workspace_host::Workspace`) and reaches the app's terminals, the files
 //! of the base path, trust and notifications through its `Host` (E3).
 //!
-//! Every tab runs its session in one `term_agents::Registry` the crate keeps, which starts its processes through
+//! Every tab runs its session in one `ide_session::Registry` the crate keeps, which starts its processes through
 //! `term_process::Supervisor::global()` and flushes on the main thread through `main_soon`; the self-test plays
-//! recordings there through `term_agents::stand_in::replay_path` instead.
+//! recordings there through `ide_session::stand_in::replay_path` instead.
 //!
 //! # Opening
 //!

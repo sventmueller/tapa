@@ -206,7 +206,7 @@ fn pending_permission(ctx: &Ctx<'_>, id: EntryId, request: &PermissionRequest) -
     {
         note(tf("Pfad: {}", &[&path]));
     }
-    if ctx.thread.agent() == term_agents::agents::CLAUDE {
+    if ctx.thread.agent() == ide_session::agents::CLAUDE {
         if let Some(ToolView::Edit { edits, .. }) = view
             && let [edit] = edits.as_slice()
         {

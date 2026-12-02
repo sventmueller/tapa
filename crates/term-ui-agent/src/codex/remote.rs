@@ -2,13 +2,13 @@
 
 use std::cell::RefCell;
 
+use ide_session::{Handle, PathKind, RemoteControl};
 use ide_ui_common::alert::{Alert, Role, first};
 use ide_ui_common::workspace_host::{Notices, Trust};
 use objc2::rc::Retained;
 use objc2::sel;
 use objc2_app_kit::{NSMenu, NSView};
 use splat_i18n::{t, tf};
-use term_agents::{Handle, PathKind, RemoteControl};
 use term_base::explain::Explained;
 use term_base::main_thread::main_on_run_loop;
 

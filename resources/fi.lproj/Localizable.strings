@@ -126,6 +126,7 @@
 "Aufzählung" = "Luettelomerkitty luettelo";
 "Aus" = "Pois";
 "Aus der Warteschlange nehmen" = "Poista jonosta";
+"Aus {} Unterhaltungen gelernt." = "Oppinut {} keskustelusta.";
 "Ausblenden, wenn es den Fokus verliert" = "Piilota, kun kohdistus katoaa";
 "Ausfüllen" = "Täytä";
 "Ausgabe ausklappen" = "Laajenna tuloste";
@@ -222,9 +223,17 @@
 "Code" = "Koodi";
 "Codeblock" = "Koodilohko";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex vaatii kirjautumisen. Kirjaudu päätteessä komennolla ”codex login”.";
+"Codex hat keine Ausgabestile mehr." = "Codexilla ei ole enää tulostustyylejä.";
 "Codex hat keine Verbindung zu OpenAI" = "Codexilla ei ole yhteyttä OpenAI:hin";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex asentaa lisäosat vain kaikkiin projekteihisi.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codexissa on lupaprofiilit yksittäisten sääntöjen sijaan; profiili löytyy kohdasta /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex ei tunne lisäosaa ”{}”.";
+"Codex plant ab jetzt zuerst." = "Codex suunnittelee nyt ensin.";
+"Codex plant nicht mehr zuerst." = "Codex ei enää suunnittele ensin.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex kytkee lisäosia vain omassa config.toml-tiedostossaan.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex kytkee ja poistaa palvelimia vain omassa config.toml-tiedostossaan.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex lähettää OpenAI:lle: kuvauksesi ja tämän istunnon lokit niissä olevine komentoineen ja polkuineen.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex muuttaa hookeja vain omissa tiedostoissaan.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commitoi";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "Dokumentilla ei ole vielä tiedostoa.";
 "Das Dokument ist schreibgeschützt." = "Dokumentti on vain luettavissa.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Sanelun kenttä ei ole enää auki. Teksti on leikepöydällä.";
+"Das Gedächtnis wird noch aufgebaut." = "Muistia rakennetaan vielä.";
 "Das Programm hat sich beim Start beendet: {}" = "Ohjelma päättyi käynnistyessään: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Ohjelma päättyi ilman viestiä.";
 "Das Programm ist nicht installiert." = "Ohjelmaa ei ole asennettu.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Sovellus lataa rekisterin vain pyynnöstäsi; se asentaa vasta vahvistuksesi jälkeen ja tarkistaa version tarkistussumman.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Rekisteri ei ilmoita tarkistussummaa; latausta ei tarkisteta.";
 "Das Register wurde nicht geladen" = "Rekisteriä ei ladattu";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Julkaisu ei julkaise tarkistussummaa, jota vasten latauksen voisi tarkistaa.";
 "Das Repository hat keine Arbeitskopie." = "Repositoriolla ei ole työkopiota.";
 "Das Repository wird gelesen …" = "Luetaan repositoriota…";
 "Das Schreiben der Datei ist abgebrochen." = "Tiedoston kirjoittaminen keskeytyi.";
 "Das Terminal konnte nicht starten: {}" = "Päätettä ei voitu käynnistää: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Palvelimen {} varmenne on virheellinen tai siihen ei luoteta, joten sivua ei ladata.";
-"Das installierte Programm startet nicht: {}" = "Asennettu ohjelma ei käynnisty: {}";
 "Das ist ein Ordner, keine Datei." = "Tämä on kansio, ei tiedosto.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Tämä ei ole OpenAI:n (sk-…) tai Groqin (gsk_…) avain.";
 "Das kann der Vim-Modus nicht" = "Vim-tila ei pysty siihen";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Tämä Mac ei ole yhteydessä internetiin.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Sivupalkki, välilehdet, paneelit, ikkunan otsikko ja editorin palkit seuraavat käyttöliittymän kokoa.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Työtilan kansio, jossa sen välilehdet alkavat.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Työkalujen kansioon ei voitu kirjoittaa: {}";
 "Der Ordner ist kein Git-Repository." = "Kansio ei ole Git-repositorio.";
 "Der Ordner ist nicht leer." = "Kansio ei ole tyhjä.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Kansio on seuraamaton; Git ei voi palauttaa sitä eikä sen sisältöä.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Asetustiedostoon ei voi kirjoittaa: {}";
 "Die Frage wurde abgebrochen." = "Kysymys peruttiin.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Vastapuoli torjui yhteyden.";
-"Die Installation wurde abgebrochen." = "Asennus peruttiin.";
 "Die Installation wurde nicht bestätigt." = "Asennusta ei vahvistettu.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Tiedoston merkistökoodaus on tuntematon; sitä ei koskaan tallenneta.";
 "Die Regel ist leer." = "Sääntö on tyhjä.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Tämä pyyntö ei enää odota vastausta.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Tämä vastaus tuli Claude Codelta, ei mallilta.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Tämä {}-versio on koottu ilman sanelua.";
+"Diese Codex-Version kann das nicht." = "Tämä Codex-versio ei pysty siihen.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Tässä tiedostossa ei ole enää valmistelemattomia muutoksia.";
+"Diese OpenCode-Version kann das nicht." = "Tämä OpenCode-versio ei pysty siihen.";
 "Diese Programme laufen noch und werden beendet: {}" = "Nämä ohjelmat ovat yhä käynnissä ja ne lopetetaan: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Tätä sääntöä ei voi muuttaa tässä.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Tämä istunto ei ole vielä käynnistänyt taustaprosesseja";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Tämä OpenCode-versio on vanhempi kuin {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Tätä versiota ei ole testattu tämän apin kanssa.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Palauta tämä lohko viimeisimmän commitin tilaan";
+"Dieser Agent hat keine Ausgabestile." = "Tällä agentilla ei ole tulostustyylejä.";
 "Dieser Agent kann das hier nicht." = "Tämä agentti ei pysty tähän tässä.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Tämä agentti ei voi jatkaa istuntoa.";
 "Dieser Agent nimmt keine Berichte an." = "Tämä agentti ei vastaanota raportteja.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Tiedostoa ei voitu lukea tai kirjoittaa.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Sivukysymys, joka ei päädy keskusteluun";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Sivukysymys: agentti vastaa tässä, eikä kysymys tai vastaus päädy keskusteluun.";
+"Eine neuere Version ist da." = "Uudempi versio on saatavilla.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Ilmoita Anthropicille virheestä tai ideasta";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Ilmoita OpenAI:lle virheestä tai ideasta";
 "Einen Server mit diesem Namen gibt es schon." = "Tämänniminen palvelin on jo olemassa.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Kätke syötekenttä";
 "Eingabefeld ein-/ausblenden" = "Näytä/kätke syötekenttä";
 "Eingabefeld einblenden" = "Näytä syötekenttä";
+"Eingebaut" = "Sisäänrakennettu";
 "Eingeben …" = "Syötä…";
+"Eingeschaltet" = "Päällä";
 "Einklappen" = "Kutista";
 "Einmal erlauben" = "Salli kerran";
 "Einrückung für diese Datei ändern" = "Muuta tämän tiedoston sisennystä";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Profiilia ”{}” ei ole.";
 "Es gibt schon ein Profil „{}“." = "Profiili ”{}” on jo olemassa.";
 "Etwa {}" = "Esimerkiksi {}";
+"Externe Anmeldung" = "Ulkoinen kirjautuminen";
 "Extra hoch" = "Erittäin korkea";
 "Familie:" = "Perhe:";
 "Farben" = "Värit";
@@ -642,6 +655,7 @@
 "Installieren für" = "Asennuskohde";
 "Installieren …" = "Asenna…";
 "Installiert" = "Asennetut";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Asennettu. Nämä apit tarvitsevat vielä kirjautumisen: {}";
 "Installiert: Version {}" = "Asennettu: versio {}";
 "Ja" = "Kyllä";
 "Jede Zeile läuft sofort als eigener Befehl." = "Jokainen rivi suoritetaan heti omana komentonaan.";
@@ -719,6 +733,7 @@
 "Liste" = "Luettelo";
 "Lizenz: MIT oder Apache 2.0" = "Lisenssi: MIT tai Apache 2.0";
 "Login-Shell" = "Kirjautumiskomentotulkki";
+"Lokal" = "Paikallinen";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Paikalliset muutokset korvattaisiin. Commitoi tai hylkää ne ensin.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "Paikallinen haara ja etähaara ovat erkaantuneet";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "Paikallinen haara ja etähaara ovat erkaantuneet; pikakelaus (fast-forward) ei onnistu.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Lowspeakin avainta ei voitu lukea. Syötä avain itse.";
 "Lädt …" = "Ladataan…";
+"Längste Serie" = "Pisin putki";
 "Läuft" = "Käynnissä";
 "Löschen" = "Poista";
 "Löschen …" = "Poista…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Erota useat merkinnät välilyönneillä.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Näytä monirivinen sijoitus ensin";
 "Meine behalten" = "Säilytä omani";
+"Meiste Tokens an einem Tag" = "Eniten tokeneita yhtenä päivänä";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Kirjaudu sisään käynnistämällä claude päätteessä: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Kirjaudu sisään selaimessa. Jos selain päätyy sen jälkeen sivulle, joka ei lataudu, sijoita sen osoite tähän.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Kirjaudu sisään päätteessä komennolla ”claude”; {} ei lue eikä tallenna tunnistetietoja.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Uudet välilehdet";
 "Neue Terminal-Sitzung" = "Uusi pääteistunto";
 "Neue Version holen" = "Päivitä";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "Markkinapaikan ”Päivitä” hakee uudet versiot.";
 "Neuer Arbeitsbereich" = "Uusi työtila";
 "Neuer Arbeitsbereich …" = "Uusi työtila…";
 "Neuer Bereich" = "Uusi paneeli";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Älä kysy uudelleen";
 "Nicht sichern" = "Älä tallenna";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Seuraamattomat tiedostot siirretään roskakoriin.";
+"Nicht vertraut" = "Ei luotettu";
 "Nicht vorgemerkte Änderungen" = "Valmistelemattomat muutokset";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Valmistelemattomat muutokset menetetään, ja seuraamattomat tiedostot siirretään roskakoriin.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Valmistelemattomat muutokset menetetään, ja seuraamattomat tiedostot ja kansiot siirretään roskakoriin.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Ei vielä hakua";
 "Noch nicht geladen" = "Ei vielä ladattu";
 "Nummerierte Liste" = "Numeroitu luettelo";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Vain paketista asennettuja lisäosia voi päivittää.";
 "Nur Vorgemerktes stashen" = "Siirrä vain valmistellut stashiin";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Saatavilla vain muodossa {}, jota ei tueta tässä";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Vain tiedoston oikeudet tai nimi muuttuivat.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Muutoksesi menetetään, jos et tallenna niitä.";
 "Ohne Sprache" = "Ei kieltä";
 "Ohne Titel" = "Nimetön";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCodessa ei ole hookeja; sen lisäosat hoitavat tämän tehtävän.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCodella ei ole vielä mallia. Yhdistä palveluntarjoaja komennolla ”opencode auth login” Päätteessä.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode kirjautuu palvelimelle komennolla ”opencode mcp auth” Päätteessä.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode kytkee taitoja vain omassa määrityksessään.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode tallentaa luvan, kun sallit pyynnön aina.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode hallitsee lisäosiaan opencode.json-tiedostossa.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "OpenType-ominaisuudet:";
 "Ordner" = "Kansio";
@@ -878,6 +902,7 @@
 "Ordner:" = "Kansio:";
 "Originalgröße" = "Todellinen koko";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Paketti";
 "Passwort" = "Salasana";
 "Passwort (leer: unverändert)" = "Salasana (tyhjä: ennallaan)";
 "Passwort (optional, im Schlüsselbund)" = "Salasana (valinnainen, avainnippuun)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Suunnitelma hyväksyttäväksi";
 "Plan zurückgegeben" = "Suunnitelma palautettu";
 "Plan+" = "Suunnitelma+";
+"Planen" = "Suunnittele";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Suunnittelee tehtävän huolellisesti ennen sen suorittamista.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Suunnittelee kysymättä; sinä hyväksyt suunnitelman, sitten jatketaan tilassa ”Ohita”";
 "Plugin suchen" = "Etsi lisäosia";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase käynnissä";
 "Rechte" = "Oikea";
 "Rechte-Modus beim Start" = "Lupatila käynnistettäessä";
+"Rechteprofile" = "Lupaprofiilit";
 "Rechts" = "Oikealla";
 "Rechts teilen" = "Jaa oikealle";
 "Regel" = "Sääntö";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control on päällä: tämä istunto toimii myös puhelimella ja claude.ai:ssa";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control on jo käytössä tässä Macissa";
 "Remote Control ist unterbrochen: {}" = "Remote Control katkesi: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control jakaa Codex-palvelimen; muuta tätä config.toml-tiedostossa.";
 "Remote Control verbindet …" = "Remote Control yhdistää…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control ottaa istunnon hoitaakseen, kun agentti on valmis";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: jatka Codexissa puhelimella";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Poistettu viimeisimmän commitin jälkeen";
 "Seit dem letzten Commit geändert" = "Muutettu viimeisimmän commitin jälkeen";
 "Seit dem letzten Commit hinzugefügt" = "Lisätty viimeisimmän commitin jälkeen";
+"Seit der Freigabe geändert" = "Muutettu hyväksynnän jälkeen";
 "Seite des Browser-Tabs" = "Selainvälilehden sivu";
 "Seite hoch" = "Sivu ylös";
 "Seite lädt" = "Sivua ladataan";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Taulukko…";
 "Tableiste einblenden" = "Näytä välilehtipalkki";
 "Tabs: {}" = "Sarkaimet: {}";
+"Tage in Folge" = "Päiviä peräkkäin";
 "Tastatur:" = "Näppäimistö:";
 "Tastenkürzel" = "Näppäinoikotiet";
 "Terminal" = "Pääte";
@@ -1098,6 +1128,7 @@
 "Titel" = "Otsikko";
 "To-dos" = "Tehtävälista";
 "To-dos: {} von {} erledigt" = "Tehtävälista: {}/{} tehty";
+"Tokens insgesamt" = "Tokeneita yhteensä";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Lisää asetusten kohdassa ”Agentti” palveluntarjoaja avaimineen ja valitse malli, tai ota käyttöön Ollama tai LM Studio.";
 "Transkribiere …" = "Litteroidaan…";
 "Transkription:" = "Litterointi:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Yhteys kohteeseen {}";
 "Verbindung zu {} fehlgeschlagen" = "Yhteys kohteeseen {} epäonnistui";
 "Verbindung zu {} getrennt" = "Yhteys kohteeseen {} katkesi";
+"Verbrauch" = "Kulutus";
 "Verbunden" = "Yhdistetty";
 "Verdichte …" = "Tiivistetään…";
 "Verdichtet sich selbst ab {} Tokens" = "Tiivistyy itsestään {} tokenin kohdalla";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Versio {} · {}";
 "Vertrauen" = "Luota";
 "Vertrauen entziehen" = "Peru luottamus";
+"Vertraut" = "Luotettu";
+"Verwaltet" = "Hallittu";
 "Verwerfen" = "Hylkää";
 "Verwerfen …" = "Hylkää…";
 "Vim-Register ist die Zwischenablage" = "Vim-rekisteri on leikepöytä";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Muut elementit";
 "Weitere Ordner" = "Muut kansiot";
 "Weitersuchen" = "Etsi seuraava";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "On epäselvää, mistä palveluntarjoajasta kirjaudutaan ulos. Kirjaudu ulos komennolla ”opencode auth logout” Päätteessä.";
 "Weniger zeigen" = "Näytä vähemmän";
 "Wer angemeldet ist, und abmelden" = "Kuka on kirjautunut, ja uloskirjautuminen";
 "Werkzeug" = "Työkalu";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Yritetään uudelleen… (yritys {}/{})";
 "Wiederholen" = "Tee uudelleen";
 "Wird abgebrochen …" = "Keskeytetään…";
+"Wird aktualisiert …" = "Päivitetään…";
 "Wird ausgeführt …" = "Suoritetaan…";
 "Wird fortgesetzt …" = "Jatketaan…";
 "Wird gesucht …" = "Etsitään …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Millä uudet istunnot alkavat, kunnes valitset välilehdellä muuta. Tyhjät kentät jättävät valinnan agentin omiin asetuksiin.";
 "Worktree wird angelegt …" = "Luodaan worktreeta…";
 "Worktrees" = "Työpuut";
+"Wählbar in der config.toml" = "Valittavissa config.toml-tiedostossa";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Valitse kentässä kirjautumistiedot Salasanat-apista; appi täyttää ne sivun lomakkeeseen eikä säilytä niitä.";
 "Zeichensatz laut .editorconfig: {}" = "Merkistö .editorconfigin mukaan: {}";
 "Zeigen" = "Näytä";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Palauta";
 "Zurückspulen" = "Kelaa taaksepäin";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Taaksepäin kelaus hylättiin, istunto jatkuu ilman sitä";
+"Zusammenarbeit" = "Yhteistyö";
 "Zusammenführen" = "Yhdistä";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Yhdistäminen luo merge-commitin; Rebase siirtää commitisi etärepositorion uusien commitien päälle. Kumpikaan ei hylkää mitään.";
 "Zusammenführung abbrechen?" = "Keskeytetäänkö yhdistäminen?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} ristiriitaa on vielä ratkaisematta.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} sääntöä. Istunnosta tai organisaatiolta tulevia sääntöjä ei voi muuttaa tässä.";
+"{} Tage" = "{} päivää";
 "{} Tokens" = "{} tokenia";
 "{} Tokens Kontext" = "{} tokenia kontekstia";
 "{} Tokens frei" = "{} tokenia vapautettu";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} t";
 "{} h {} min" = "{} t {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} ei pääse käyttämään mikrofonia. Salli se kohdassa Järjestelmäasetukset > Tietosuoja ja turvallisuus > Mikrofoni.";
-"{} hat zu lange gebraucht und wurde beendet." = "{} kesti liian kauan, ja se pysäytettiin.";
 "{} installieren?" = "Asennetaanko {}?";
-"{} ist fehlgeschlagen: {}" = "{} epäonnistui: {}";
 "{} ist fertig." = "{} on valmis.";
 "{} ist mehrfach belegt: {}" = "{} on varattu useammin kuin kerran: {}";
 "{} ist nicht gestartet" = "{} ei ole käynnistynyt";
 "{} ist nicht installiert" = "{} ei ole asennettuna";
-"{} ist nicht installiert." = "{} ei ole asennettu.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Tiedostoa {} ei voi lukea, ja se jätetään ennalleen, jotta mikään asennettu versio ei katoa.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{}: palautus edelliseen versioon epäonnistui";

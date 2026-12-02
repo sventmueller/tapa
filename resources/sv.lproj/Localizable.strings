@@ -126,6 +126,7 @@
 "Aufzählung" = "Lista i punktformat";
 "Aus" = "Av";
 "Aus der Warteschlange nehmen" = "Ta bort från kön";
+"Aus {} Unterhaltungen gelernt." = "Har lärt sig av {} konversationer.";
 "Ausblenden, wenn es den Fokus verliert" = "Göm när det tappar fokus";
 "Ausfüllen" = "Fyll i";
 "Ausgabe ausklappen" = "Fäll ut utdata";
@@ -222,9 +223,17 @@
 "Code" = "Kod";
 "Codeblock" = "Kodblock";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex kräver inloggning. Logga in i terminalen med ”codex login”.";
+"Codex hat keine Ausgabestile mehr." = "Codex har inte längre några utdatastilar.";
 "Codex hat keine Verbindung zu OpenAI" = "Codex har ingen anslutning till OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex installerar insticksprogram endast för alla dina projekt.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex har behörighetsprofiler i stället för enskilda regler; profilen finns under /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex känner inte till insticksprogrammet ”{}”.";
+"Codex plant ab jetzt zuerst." = "Codex planerar nu först.";
+"Codex plant nicht mehr zuerst." = "Codex planerar inte längre först.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex slår på och av insticksprogram endast i sin config.toml.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex slår på, slår av och tar bort servrar endast i sin config.toml.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex skickar till OpenAI: din beskrivning och den här sessionens loggar, med kommandona och sökvägarna i dem.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex ändrar hooks endast i sina egna filer.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "Dokumentet har ingen fil ännu.";
 "Das Dokument ist schreibgeschützt." = "Dokumentet är skrivskyddat.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Fältet för dikteringen är inte längre öppet. Texten finns i urklippet.";
+"Das Gedächtnis wird noch aufgebaut." = "Minnet byggs fortfarande upp.";
 "Das Programm hat sich beim Start beendet: {}" = "Programmet avslutades under start: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Programmet avslutades utan meddelande.";
 "Das Programm ist nicht installiert." = "Programmet är inte installerat.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Appen hämtar registret bara när du ber om det; den installerar först efter din bekräftelse, kontrollerat mot versionens kontrollsumma.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registret anger ingen kontrollsumma; hämtningen kontrolleras inte.";
 "Das Register wurde nicht geladen" = "Registret lästes inte in";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Versionen publicerar ingen kontrollsumma att kontrollera hämtningen mot.";
 "Das Repository hat keine Arbeitskopie." = "Repot har ingen arbetskopia.";
 "Das Repository wird gelesen …" = "Läser repot…";
 "Das Schreiben der Datei ist abgebrochen." = "Skrivningen av filen avbröts.";
 "Das Terminal konnte nicht starten: {}" = "Terminalen kunde inte starta: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikatet för {} är ogiltigt eller inte betrott, så sidan läses inte in.";
-"Das installierte Programm startet nicht: {}" = "Det installerade programmet startar inte: {}";
 "Das ist ein Ordner, keine Datei." = "Detta är en mapp, inte en fil.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Det här är inte en nyckel från OpenAI (sk-…) eller Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Vim-läget kan inte göra det";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Den här Macen är inte ansluten till internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Sidofältet, flikarna, panelerna, fönstrets titel och redigerarens fält följer gränssnittets storlek.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Arbetsytans mapp, där dess flikar startar.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Det gick inte att skriva till mappen för verktyg: {}";
 "Der Ordner ist kein Git-Repository." = "Mappen är inte ett Git-repo.";
 "Der Ordner ist nicht leer." = "Mappen är inte tom.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Mappen är ospårad; Git kan inte återställa den eller dess innehåll.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Inställningsfilen kan inte skrivas: {}";
 "Die Frage wurde abgebrochen." = "Frågan avbröts.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Motparten nekade anslutningen.";
-"Die Installation wurde abgebrochen." = "Installationen avbröts.";
 "Die Installation wurde nicht bestätigt." = "Installationen bekräftades inte.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Filens teckenkodning är okänd; den sparas aldrig.";
 "Die Regel ist leer." = "Regeln är tom.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Den här förfrågan väntar inte längre på ett svar.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Det här svaret kom från Claude Code, inte från modellen.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Den här versionen av {} är byggd utan diktering.";
+"Diese Codex-Version kann das nicht." = "Den här versionen av Codex kan inte göra det.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Den här filen har inga ej stageade ändringar längre.";
+"Diese OpenCode-Version kann das nicht." = "Den här versionen av OpenCode kan inte göra det.";
 "Diese Programme laufen noch und werden beendet: {}" = "De här programmen körs fortfarande och avslutas: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Den här regeln kan inte ändras här.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Den här sessionen har inte startat några bakgrundsprocesser än";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Den här versionen av OpenCode är äldre än {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Den här versionen har inte testats med den här appen.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Återställ det här ändringsblocket till senaste commit";
+"Dieser Agent hat keine Ausgabestile." = "Den här agenten har inga utdatastilar.";
 "Dieser Agent kann das hier nicht." = "Den här agenten kan inte göra det här.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Den här agenten kan inte fortsätta en session.";
 "Dieser Agent nimmt keine Berichte an." = "Den här agenten tar inte emot rapporter.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "En fil kunde inte läsas eller skrivas.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "En sidofråga som inte hamnar i konversationen";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "En sidofråga: Agenten svarar här, och varken frågan eller svaret hamnar i konversationen.";
+"Eine neuere Version ist da." = "Det finns en nyare version.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Rapportera en bugg eller en idé till Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Rapportera en bugg eller en idé till OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "Det finns redan en server med det här namnet.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Göm inmatningsfält";
 "Eingabefeld ein-/ausblenden" = "Visa/göm inmatningsfält";
 "Eingabefeld einblenden" = "Visa inmatningsfält";
+"Eingebaut" = "Inbyggt";
 "Eingeben …" = "Ange…";
+"Eingeschaltet" = "Påslaget";
 "Einklappen" = "Fäll ihop";
 "Einmal erlauben" = "Tillåt en gång";
 "Einrückung für diese Datei ändern" = "Ändra indraget för den här filen";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Det finns ingen profil ”{}”.";
 "Es gibt schon ein Profil „{}“." = "Det finns redan en profil ”{}”.";
 "Etwa {}" = "Till exempel {}";
+"Externe Anmeldung" = "Extern inloggning";
 "Extra hoch" = "Extra hög";
 "Familie:" = "Familj:";
 "Farben" = "Färger";
@@ -642,6 +655,7 @@
 "Installieren für" = "Installera för";
 "Installieren …" = "Installera…";
 "Installiert" = "Installerade";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Installerat. De här apparna behöver fortfarande en inloggning: {}";
 "Installiert: Version {}" = "Installerad: version {}";
 "Ja" = "Ja";
 "Jede Zeile läuft sofort als eigener Befehl." = "Varje rad körs direkt som ett eget kommando.";
@@ -719,6 +733,7 @@
 "Liste" = "Lista";
 "Lizenz: MIT oder Apache 2.0" = "Licens: MIT eller Apache 2.0";
 "Login-Shell" = "Inloggningsskal";
+"Lokal" = "Lokalt";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Lokala ändringar skulle skrivas över. Committa eller förkasta dem först.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "Den lokala grenen och remote-grenen har divergerat";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "Den lokala grenen och remote-grenen har divergerat; en fast-forward är inte möjlig.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Det gick inte att läsa Lowspeaks nyckel. Ange nyckeln själv.";
 "Lädt …" = "Läser in…";
+"Längste Serie" = "Längsta svit";
 "Läuft" = "Körs";
 "Löschen" = "Radera";
 "Löschen …" = "Radera…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Skilj flera poster åt med mellanslag.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Visa inklistring av flera rader först";
 "Meine behalten" = "Behåll min";
+"Meiste Tokens an einem Tag" = "Flest tokens på en dag";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Logga in genom att starta claude i en terminal: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Logga in i webbläsaren. Om webbläsaren sedan hamnar på en sida som inte läses in klistrar du in dess adress här.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Logga in med ”claude” i en terminal; {} varken läser eller sparar inloggningsuppgifter.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Nya flikar";
 "Neue Terminal-Sitzung" = "Ny terminalsession";
 "Neue Version holen" = "Uppdatera";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "”Uppdatera” vid marknadsplatsen hämtar nya versioner.";
 "Neuer Arbeitsbereich" = "Ny arbetsyta";
 "Neuer Arbeitsbereich …" = "Ny arbetsyta…";
 "Neuer Bereich" = "Ny panel";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Fråga inte igen";
 "Nicht sichern" = "Spara inte";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Ospårade filer flyttas till papperskorgen.";
+"Nicht vertraut" = "Inte betrodd";
 "Nicht vorgemerkte Änderungen" = "Ej stageade ändringar";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Ej stageade ändringar går förlorade, ospårade filer flyttas till papperskorgen.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Ej stageade ändringar går förlorade, ospårade filer och mappar flyttas till papperskorgen.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Ingen sökning än";
 "Noch nicht geladen" = "Inte inläst än";
 "Nummerierte Liste" = "Numrerad lista";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Endast insticksprogram från ett paket kan uppdateras.";
 "Nur Vorgemerktes stashen" = "Stasha endast stageade ändringar";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Finns bara som {}, vilket inte stöds här";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Bara filens behörigheter eller namn har ändrats.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Dina ändringar går förlorade om du inte sparar dem.";
 "Ohne Sprache" = "Inget språk";
 "Ohne Titel" = "Namnlös";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode har inga hooks; dess insticksprogram sköter den uppgiften.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode har ingen modell än. Anslut en leverantör med ”opencode auth login” i Terminal.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode loggar in på en server med ”opencode mcp auth” i Terminal.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode slår på och av skills endast i sin konfiguration.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode sparar en behörighet när du alltid tillåter en begäran.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode hanterar sina insticksprogram i opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "OpenType-funktioner:";
 "Ordner" = "Mapp";
@@ -878,6 +902,7 @@
 "Ordner:" = "Mapp:";
 "Originalgröße" = "Verklig storlek";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Paket";
 "Passwort" = "Lösenord";
 "Passwort (leer: unverändert)" = "Lösenord (tomt: oförändrat)";
 "Passwort (optional, im Schlüsselbund)" = "Lösenord (valfritt, i nyckelring)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Plan för godkännande";
 "Plan zurückgegeben" = "Planen skickades tillbaka";
 "Plan+" = "Plan+";
+"Planen" = "Planera";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Planerar uppgiften noggrant innan den utförs.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Planerar utan att fråga; du godkänner planen, sedan fortsätter det i ”Kringgå”";
 "Plugin suchen" = "Sök efter insticksprogram";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase pågår";
 "Rechte" = "Höger";
 "Rechte-Modus beim Start" = "Behörighetsläge vid start";
+"Rechteprofile" = "Behörighetsprofiler";
 "Rechts" = "Höger";
 "Rechts teilen" = "Dela åt höger";
 "Regel" = "Regel";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control är på: den här sessionen körs även på telefonen och på claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control används redan på den här Macen";
 "Remote Control ist unterbrochen: {}" = "Remote Control är avbrutet: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control delar Codex-servern; ändra det i config.toml.";
 "Remote Control verbindet …" = "Remote Control ansluter…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control tar över sessionen när agenten är klar";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: fortsätt i Codex på telefonen";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Raderat sedan senaste commit";
 "Seit dem letzten Commit geändert" = "Ändrat sedan senaste commit";
 "Seit dem letzten Commit hinzugefügt" = "Tillagt sedan senaste commit";
+"Seit der Freigabe geändert" = "Ändrat sedan godkännandet";
 "Seite des Browser-Tabs" = "Sida i webbläsarfliken";
 "Seite hoch" = "Sida upp";
 "Seite lädt" = "Sidan läses in";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Tabell…";
 "Tableiste einblenden" = "Visa flikfältet";
 "Tabs: {}" = "Tabbar: {}";
+"Tage in Folge" = "Dagar i rad";
 "Tastatur:" = "Tangentbord:";
 "Tastenkürzel" = "Kortkommandon";
 "Terminal" = "Terminal";
@@ -1098,6 +1128,7 @@
 "Titel" = "Titel";
 "To-dos" = "Att göra";
 "To-dos: {} von {} erledigt" = "Att göra: {} av {} klara";
+"Tokens insgesamt" = "Tokens totalt";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Ange en leverantör med nyckel i Inställningar under ”Agent” och välj en modell, eller konfigurera Ollama eller LM Studio.";
 "Transkribiere …" = "Transkriberar…";
 "Transkription:" = "Transkribering:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Anslutning till {}";
 "Verbindung zu {} fehlgeschlagen" = "Anslutningen till {} misslyckades";
 "Verbindung zu {} getrennt" = "Anslutningen till {} bröts";
+"Verbrauch" = "Förbrukning";
 "Verbunden" = "Ansluten";
 "Verdichte …" = "Komprimerar…";
 "Verdichtet sich selbst ab {} Tokens" = "Komprimeras automatiskt vid {} tokens";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Version {} · {}";
 "Vertrauen" = "Lita på";
 "Vertrauen entziehen" = "Återkalla förtroende";
+"Vertraut" = "Betrodd";
+"Verwaltet" = "Hanterad";
 "Verwerfen" = "Förkasta";
 "Verwerfen …" = "Förkasta…";
 "Vim-Register ist die Zwischenablage" = "Vim-registret är urklipp";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Fler element";
 "Weitere Ordner" = "Fler mappar";
 "Weitersuchen" = "Sök nästa";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Det är oklart vilken leverantör du ska loggas ut från. Logga ut med ”opencode auth logout” i Terminal.";
 "Weniger zeigen" = "Visa mindre";
 "Wer angemeldet ist, und abmelden" = "Vem som är inloggad, och logga ut";
 "Werkzeug" = "Verktyg";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Försöker igen… (försök {} av {})";
 "Wiederholen" = "Gör om";
 "Wird abgebrochen …" = "Avbryter…";
+"Wird aktualisiert …" = "Uppdaterar…";
 "Wird ausgeführt …" = "Körs…";
 "Wird fortgesetzt …" = "Fortsätter…";
 "Wird gesucht …" = "Söker …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Vad nya sessioner startar med tills du väljer något annat i fliken. Tomma fält lämnar valet åt agentens egna inställningar.";
 "Worktree wird angelegt …" = "Skapar worktree…";
 "Worktrees" = "Arbetsträd";
+"Wählbar in der config.toml" = "Kan väljas i config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Välj inloggningsuppgifter från Lösenord-appen i fältet; de fylls i i sidans formulär och appen behåller dem inte.";
 "Zeichensatz laut .editorconfig: {}" = "Teckenuppsättning enligt .editorconfig: {}";
 "Zeigen" = "Visa";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Återställ";
 "Zurückspulen" = "Spola tillbaka";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Tillbakaspolningen avvisades; sessionen fortsätter utan den";
+"Zusammenarbeit" = "Samarbete";
 "Zusammenführen" = "Slå ihop";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "”Slå ihop” skapar en merge-commit; ”Rebase” lägger dina commits ovanpå remotens nya. Inget av dem kastar bort något.";
 "Zusammenführung abbrechen?" = "Vill du avbryta sammanslagningen?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} konflikter är fortfarande öppna.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} regler. Regler från sessionen eller organisationen kan inte ändras här.";
+"{} Tage" = "{} dagar";
 "{} Tokens" = "{} tokens";
 "{} Tokens Kontext" = "{} tokens kontext";
 "{} Tokens frei" = "{} tokens frigjorda";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} tim";
 "{} h {} min" = "{} tim {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} har inte åtkomst till mikrofonen. Tillåt det i Systeminställningar under Integritet och säkerhet > Mikrofon.";
-"{} hat zu lange gebraucht und wurde beendet." = "{} tog för lång tid och stoppades.";
 "{} installieren?" = "Vill du installera {}?";
-"{} ist fehlgeschlagen: {}" = "{} misslyckades: {}";
 "{} ist fertig." = "{} är klar.";
 "{} ist mehrfach belegt: {}" = "{} är tilldelat mer än en gång: {}";
 "{} ist nicht gestartet" = "{} har inte startat";
 "{} ist nicht installiert" = "{} är inte installerad";
-"{} ist nicht installiert." = "{} är inte installerat.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} kan inte läsas och lämnas oförändrad så att ingen installerad version går förlorad.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} kunde inte återställas";

@@ -1,5 +1,5 @@
 //! A Claude session in a remote workspace (E25), whose transcript the CLI keeps on the machine there and
-//! `term_agents::history::rebuild_remote` reads back.
+//! `ide_session::history::rebuild_remote` reads back.
 
 use std::path::Path;
 use std::time::Duration;

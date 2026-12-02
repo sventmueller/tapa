@@ -126,6 +126,7 @@
 "Aufzählung" = "Bulleted List";
 "Aus" = "Off";
 "Aus der Warteschlange nehmen" = "Remove from Queue";
+"Aus {} Unterhaltungen gelernt." = "Learned from {} conversations.";
 "Ausblenden, wenn es den Fokus verliert" = "Hide when it loses focus";
 "Ausfüllen" = "Fill In";
 "Ausgabe ausklappen" = "Expand Output";
@@ -222,9 +223,17 @@
 "Code" = "Code";
 "Codeblock" = "Code Block";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex needs a sign-in. Sign in in the terminal with “codex login”.";
+"Codex hat keine Ausgabestile mehr." = "Codex no longer has output styles.";
 "Codex hat keine Verbindung zu OpenAI" = "Codex has no connection to OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex installs plugins only for all your projects.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex has permission profiles instead of single rules; the profile is under /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex doesn’t know the plugin “{}”.";
+"Codex plant ab jetzt zuerst." = "Codex now plans first.";
+"Codex plant nicht mehr zuerst." = "Codex no longer plans first.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex switches plugins only in its config.toml.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex switches and removes servers only in its config.toml.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex sends to OpenAI: your description and this session’s logs, with the commands and paths in them.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex changes hooks only in its own files.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "The document has no file yet.";
 "Das Dokument ist schreibgeschützt." = "The document is read-only.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "The field of the dictation is no longer open. The text is on the clipboard.";
+"Das Gedächtnis wird noch aufgebaut." = "The memory is still being built.";
 "Das Programm hat sich beim Start beendet: {}" = "The program exited while starting: {}";
 "Das Programm hat sich ohne Meldung beendet." = "The program exited without a message.";
 "Das Programm ist nicht installiert." = "The program is not installed.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "The app loads the registry only when you ask; it installs only after you confirm, checked against the version’s checksum.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "The registry gives no checksum; the download is not verified.";
 "Das Register wurde nicht geladen" = "The registry was not loaded";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "The release publishes no checksum to check the download against.";
 "Das Repository hat keine Arbeitskopie." = "The repository has no working tree.";
 "Das Repository wird gelesen …" = "Reading the repository…";
 "Das Schreiben der Datei ist abgebrochen." = "Writing the file was aborted.";
 "Das Terminal konnte nicht starten: {}" = "The terminal could not start: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "The certificate of {} is invalid or not trusted, so the page doesn’t load.";
-"Das installierte Programm startet nicht: {}" = "The installed program does not start: {}";
 "Das ist ein Ordner, keine Datei." = "This is a folder, not a file.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "That is not a key from OpenAI (sk-…) or Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Vim mode can’t do that";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "This Mac isn’t connected to the internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "The sidebar, tabs, panels, window title and the editor’s bars follow the interface size.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "The workspace’s folder, in which its tabs start.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "The tools folder could not be written: {}";
 "Der Ordner ist kein Git-Repository." = "The folder is not a Git repository.";
 "Der Ordner ist nicht leer." = "The folder is not empty.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "The folder is untracked; Git cannot restore it or what it holds.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "The settings file cannot be written: {}";
 "Die Frage wurde abgebrochen." = "The question was cancelled.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "The other side refused the connection.";
-"Die Installation wurde abgebrochen." = "The installation was cancelled.";
 "Die Installation wurde nicht bestätigt." = "The installation was not confirmed.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "The file's encoding is unknown; it is never saved.";
 "Die Regel ist leer." = "The rule is empty.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "This request no longer waits for an answer.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "This answer came from Claude Code, not from the model.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "This build of {} comes without dictation.";
+"Diese Codex-Version kann das nicht." = "This version of Codex can't do that.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "This file has no unstaged changes any more.";
+"Diese OpenCode-Version kann das nicht." = "This version of OpenCode can't do that.";
 "Diese Programme laufen noch und werden beendet: {}" = "These programs are still running and will be ended: {}";
 "Diese Regel lässt sich hier nicht ändern." = "This rule can’t be changed here.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "This session has not started any background processes yet";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "This version of OpenCode is older than {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "This version has not been tested with this app.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Revert this section to the last commit";
+"Dieser Agent hat keine Ausgabestile." = "This agent has no output styles.";
 "Dieser Agent kann das hier nicht." = "This agent can’t do this here.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "This agent cannot continue a session.";
 "Dieser Agent nimmt keine Berichte an." = "This agent takes no reports.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "A file could not be read or written.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "A question on the side that stays out of the conversation";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "A question on the side: the agent answers here, and neither the question nor the answer joins the conversation.";
+"Eine neuere Version ist da." = "A newer version is available.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Report a bug or an idea to Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Report a bug or an idea to OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "A server with this name already exists.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Hide Input Field";
 "Eingabefeld ein-/ausblenden" = "Show/Hide Input Field";
 "Eingabefeld einblenden" = "Show Input Field";
+"Eingebaut" = "Built In";
 "Eingeben …" = "Enter…";
+"Eingeschaltet" = "On";
 "Einklappen" = "Collapse";
 "Einmal erlauben" = "Allow Once";
 "Einrückung für diese Datei ändern" = "Change the indentation of this file";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "There is no profile “{}”.";
 "Es gibt schon ein Profil „{}“." = "A profile “{}” exists already.";
 "Etwa {}" = "For example {}";
+"Externe Anmeldung" = "External sign-in";
 "Extra hoch" = "Extra high";
 "Familie:" = "Family:";
 "Farben" = "Colors";
@@ -642,6 +655,7 @@
 "Installieren für" = "Install for";
 "Installieren …" = "Install …";
 "Installiert" = "Installed";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Installed. These apps still need a sign-in: {}";
 "Installiert: Version {}" = "Installed: version {}";
 "Ja" = "Yes";
 "Jede Zeile läuft sofort als eigener Befehl." = "Each line runs at once as its own command.";
@@ -719,6 +733,7 @@
 "Liste" = "List";
 "Lizenz: MIT oder Apache 2.0" = "License: MIT or Apache 2.0";
 "Login-Shell" = "Login shell";
+"Lokal" = "Local";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Local changes would be overwritten. Commit or discard them first.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "The Local and Remote Branches Have Diverged";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "The local and remote branches have diverged; a fast-forward is not possible.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Lowspeak’s key could not be read. Enter the key yourself.";
 "Lädt …" = "Loading …";
+"Längste Serie" = "Longest Streak";
 "Läuft" = "Running";
 "Löschen" = "Delete";
 "Löschen …" = "Delete…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Separate several entries with spaces.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Show multi-line pastes first";
 "Meine behalten" = "Keep Mine";
+"Meiste Tokens an einem Tag" = "Most Tokens in a Day";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Sign in by running claude in a terminal: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Sign in in the browser. If the browser then lands on a page that doesn’t load, paste its address here.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Sign in with “claude” in a terminal; {} never reads or stores credentials.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "New tabs";
 "Neue Terminal-Sitzung" = "New Terminal Session";
 "Neue Version holen" = "Update";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "“Refresh” at the marketplace fetches new versions.";
 "Neuer Arbeitsbereich" = "New Workspace";
 "Neuer Arbeitsbereich …" = "New Workspace…";
 "Neuer Bereich" = "New Pane";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Don’t ask again";
 "Nicht sichern" = "Don’t Save";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Untracked files go to the Trash.";
+"Nicht vertraut" = "Not Trusted";
 "Nicht vorgemerkte Änderungen" = "Unstaged Changes";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Unstaged changes will be lost; untracked files go to the Trash.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Unstaged changes will be lost; untracked files and folders go to the Trash.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "No search yet";
 "Noch nicht geladen" = "Not loaded yet";
 "Nummerierte Liste" = "Numbered List";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Only plugins from a package can be updated.";
 "Nur Vorgemerktes stashen" = "Stash Staged Changes Only";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Only available as {}, which is not supported here";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Only the file's permissions or name changed.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Your changes will be lost if you don’t save them.";
 "Ohne Sprache" = "No Language";
 "Ohne Titel" = "Untitled";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode has no hooks; its plugins do that job.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode has no model yet. Connect a provider with “opencode auth login” in the terminal.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode signs in to a server with “opencode mcp auth” in the terminal.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode switches skills only in its configuration.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode saves a permission when you always allow a request.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode manages its plugins in opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "OpenType features:";
 "Ordner" = "Folder";
@@ -878,6 +902,7 @@
 "Ordner:" = "Folder:";
 "Originalgröße" = "Actual Size";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Package";
 "Passwort" = "Password";
 "Passwort (leer: unverändert)" = "Password (empty: unchanged)";
 "Passwort (optional, im Schlüsselbund)" = "Password (optional, in Keychain)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Plan for Approval";
 "Plan zurückgegeben" = "Plan sent back";
 "Plan+" = "Plan+";
+"Planen" = "Plan";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Plans the task carefully before carrying it out.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Plans without asking; you approve the plan, then it goes on in “Bypass”";
 "Plugin suchen" = "Search plugins";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase in progress";
 "Rechte" = "Right";
 "Rechte-Modus beim Start" = "Permission mode at start";
+"Rechteprofile" = "Permission Profiles";
 "Rechts" = "Right";
 "Rechts teilen" = "Split Right";
 "Regel" = "Rule";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control is on: this session also runs on your phone and on claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control Is Already in Use on This Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control is interrupted: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control shares the Codex server; change that in config.toml.";
 "Remote Control verbindet …" = "Remote Control is connecting…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control takes over the session once the agent is done";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: continue in Codex on your phone";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Deleted since the last commit";
 "Seit dem letzten Commit geändert" = "Changed since the last commit";
 "Seit dem letzten Commit hinzugefügt" = "Added since the last commit";
+"Seit der Freigabe geändert" = "Changed since approved";
 "Seite des Browser-Tabs" = "Page of the browser tab";
 "Seite hoch" = "Page Up";
 "Seite lädt" = "Page is loading";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Table…";
 "Tableiste einblenden" = "Show Tab Bar";
 "Tabs: {}" = "Tabs: {}";
+"Tage in Folge" = "Days in a Row";
 "Tastatur:" = "Keyboard:";
 "Tastenkürzel" = "Shortcuts";
 "Terminal" = "Terminal";
@@ -1098,6 +1128,7 @@
 "Titel" = "Title";
 "To-dos" = "To-dos";
 "To-dos: {} von {} erledigt" = "To-dos: {} of {} done";
+"Tokens insgesamt" = "Total Tokens";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "In Settings under “Agent”, enter a provider with its key and choose a model, or set up Ollama or LM Studio.";
 "Transkribiere …" = "Transcribing…";
 "Transkription:" = "Transcription:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Connection to {}";
 "Verbindung zu {} fehlgeschlagen" = "Connection to {} failed";
 "Verbindung zu {} getrennt" = "Connection to {} lost";
+"Verbrauch" = "Usage";
 "Verbunden" = "Connected";
 "Verdichte …" = "Compacting…";
 "Verdichtet sich selbst ab {} Tokens" = "Compacts by itself from {} tokens";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Version {} · {}";
 "Vertrauen" = "Trust";
 "Vertrauen entziehen" = "Revoke Trust";
+"Vertraut" = "Trusted";
+"Verwaltet" = "Managed";
 "Verwerfen" = "Discard";
 "Verwerfen …" = "Discard…";
 "Vim-Register ist die Zwischenablage" = "Vim register is the clipboard";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "More Elements";
 "Weitere Ordner" = "Further folders";
 "Weitersuchen" = "Find Next";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "It's unclear which provider to sign out of. Sign out with “opencode auth logout” in Terminal.";
 "Weniger zeigen" = "Show Less";
 "Wer angemeldet ist, und abmelden" = "Who is signed in, and signing out";
 "Werkzeug" = "Tool";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Retrying… (attempt {} of {})";
 "Wiederholen" = "Redo";
 "Wird abgebrochen …" = "Aborting…";
+"Wird aktualisiert …" = "Updating…";
 "Wird ausgeführt …" = "Running …";
 "Wird fortgesetzt …" = "Continuing…";
 "Wird gesucht …" = "Looking …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "What new sessions start with until you choose otherwise in the tab. Empty fields leave the choice to the agent’s own settings.";
 "Worktree wird angelegt …" = "Creating worktree…";
 "Worktrees" = "Worktrees";
+"Wählbar in der config.toml" = "Chosen in config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Choose a sign-in from Passwords in the field; the app fills it into the page’s form and doesn’t keep it.";
 "Zeichensatz laut .editorconfig: {}" = "Charset per .editorconfig: {}";
 "Zeigen" = "Show";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Revert";
 "Zurückspulen" = "Rewind";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Rewind refused; the session continues without it";
+"Zusammenarbeit" = "Collaboration";
 "Zusammenführen" = "Merge";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Merge creates a merge commit; Rebase puts your commits on top of the remote's new ones. Neither throws anything away.";
 "Zusammenführung abbrechen?" = "Abort merge?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} conflicts are still open.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} rules. Rules from the session or from the organisation can’t be changed here.";
+"{} Tage" = "{} days";
 "{} Tokens" = "{} tokens";
 "{} Tokens Kontext" = "{} tokens of context";
 "{} Tokens frei" = "{} tokens freed";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} has no access to the microphone. Allow it in System Settings under Privacy & Security > Microphone.";
-"{} hat zu lange gebraucht und wurde beendet." = "{} took too long and was ended.";
 "{} installieren?" = "Install {}?";
-"{} ist fehlgeschlagen: {}" = "{} failed: {}";
 "{} ist fertig." = "{} is done.";
 "{} ist mehrfach belegt: {}" = "{} is bound more than once: {}";
 "{} ist nicht gestartet" = "{} has not started";
 "{} ist nicht installiert" = "{} is not installed";
-"{} ist nicht installiert." = "{} is not installed.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} cannot be read and stays as it is, so that no installed version is lost.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} could not be rolled back";

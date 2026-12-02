@@ -126,6 +126,7 @@
 "Aufzählung" = "Madde İşaretli Liste";
 "Aus" = "Kapalı";
 "Aus der Warteschlange nehmen" = "Sıradan Çıkar";
+"Aus {} Unterhaltungen gelernt." = "{} konuşmadan öğrenildi.";
 "Ausblenden, wenn es den Fokus verliert" = "Odağı kaybedince gizle";
 "Ausfüllen" = "Doldur";
 "Ausgabe ausklappen" = "Çıktıyı Genişlet";
@@ -222,9 +223,17 @@
 "Code" = "Kod";
 "Codeblock" = "Kod Bloku";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex’in giriş yapması gerekiyor. Terminalde “codex login” ile giriş yapın.";
+"Codex hat keine Ausgabestile mehr." = "Codex’in artık çıktı stilleri yok.";
 "Codex hat keine Verbindung zu OpenAI" = "Codex’in OpenAI ile bağlantısı yok";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex eklentileri yalnızca tüm projeleriniz için yükler.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex tek tek kurallar yerine izin profillerini kullanır; profil /config altında bulunur.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex “{}” eklentisini tanımıyor.";
+"Codex plant ab jetzt zuerst." = "Codex artık önce plan yapıyor.";
+"Codex plant nicht mehr zuerst." = "Codex artık önce plan yapmıyor.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex eklentileri yalnızca kendi config.toml dosyasında açıp kapatır.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex sunucuları yalnızca kendi config.toml dosyasında açıp kapatır ve kaldırır.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex, OpenAI’ye şunları gönderir: açıklamanız ve bu oturumun içindeki komutlar ve yollarla birlikte günlükleri.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex hook’ları yalnızca kendi dosyalarında değiştirir.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "Belgenin henüz bir dosyası yok.";
 "Das Dokument ist schreibgeschützt." = "Belge salt okunur.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Dikte alanı artık açık değil. Metin panoda.";
+"Das Gedächtnis wird noch aufgebaut." = "Bellek hâlâ oluşturuluyor.";
 "Das Programm hat sich beim Start beendet: {}" = "Program başlatılırken sonlandı: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Program ileti vermeden sonlandı.";
 "Das Programm ist nicht installiert." = "Program yüklü değil.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Uygulama kayıt defterini yalnızca sen istediğinde yükler; yalnızca onayından sonra, sürümün sağlama toplamına göre denetleyerek kurar.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Kayıt defteri bir sağlama toplamı belirtmiyor; indirilen dosya doğrulanmıyor.";
 "Das Register wurde nicht geladen" = "Kayıt defteri yüklenmedi";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Sürüm, indirilen dosyanın doğrulanabileceği bir sağlama toplamı yayımlamıyor.";
 "Das Repository hat keine Arbeitskopie." = "Deponun çalışma kopyası yok.";
 "Das Repository wird gelesen …" = "Depo okunuyor…";
 "Das Schreiben der Datei ist abgebrochen." = "Dosyanın yazılması yarıda kesildi.";
 "Das Terminal konnte nicht starten: {}" = "Terminal başlatılamadı: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} sertifikası geçersiz veya güvenilir değil, bu yüzden sayfa yüklenmiyor.";
-"Das installierte Programm startet nicht: {}" = "Yüklenen program başlamıyor: {}";
 "Das ist ein Ordner, keine Datei." = "Bu bir dosya değil, klasör.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Bu bir OpenAI (sk-…) veya Groq (gsk_…) anahtarı değil.";
 "Das kann der Vim-Modus nicht" = "Vim Modu bunu yapamaz";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Bu Mac internete bağlı değil.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Kenar çubuğu, sekmeler, paneller, pencere başlığı ve düzenleyicinin çubukları arayüz boyutunu izler.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Çalışma alanının klasörü; sekmeleri burada başlar.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Araçlar klasörüne yazılamadı: {}";
 "Der Ordner ist kein Git-Repository." = "Klasör bir Git deposu değil.";
 "Der Ordner ist nicht leer." = "Klasör boş değil.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Klasör izlenmiyor; Git ne klasörü ne de içindekileri geri yükleyebilir.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Ayarlar dosyası yazılamıyor: {}";
 "Die Frage wurde abgebrochen." = "Soru iptal edildi.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Karşı taraf bağlantıyı reddetti.";
-"Die Installation wurde abgebrochen." = "Yükleme iptal edildi.";
 "Die Installation wurde nicht bestätigt." = "Yükleme onaylanmadı.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Dosyanın kodlaması bilinmiyor; asla kaydedilmez.";
 "Die Regel ist leer." = "Kural boş.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Bu istek artık bir yanıt beklemiyor.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Bu yanıt modelden değil, Claude Code’dan geldi.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "{} uygulamasının bu sürümü dikte olmadan derlendi.";
+"Diese Codex-Version kann das nicht." = "Codex’in bu sürümü bunu yapamaz.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Bu dosyada artık hazırlanmamış değişiklik yok.";
+"Diese OpenCode-Version kann das nicht." = "OpenCode’un bu sürümü bunu yapamaz.";
 "Diese Programme laufen noch und werden beendet: {}" = "Bu programlar hâlâ çalışıyor ve sonlandırılacak: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Bu kural burada değiştirilemez.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Bu oturum henüz arka plan işlemi başlatmadı";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "OpenCode’un bu sürümü {} sürümünden eski.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Bu sürüm bu uygulamayla denenmedi.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Bu parçayı son commit’teki haline geri döndür";
+"Dieser Agent hat keine Ausgabestile." = "Bu ajanın çıktı stili yok.";
 "Dieser Agent kann das hier nicht." = "Bu ajan bunu burada yapamaz.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Bu ajan bir oturumu sürdüremez.";
 "Dieser Agent nimmt keine Berichte an." = "Bu ajan rapor kabul etmiyor.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Bir dosya okunamadı veya yazılamadı.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Konuşmaya girmeyen bir yan soru";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Yan soru: Ajan burada yanıtlar ve ne soru ne de yanıt konuşmaya girer.";
+"Eine neuere Version ist da." = "Daha yeni bir sürüm var.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Anthropic’e bir hata veya fikir bildirin";
 "Einen Fehler oder eine Idee an OpenAI melden" = "OpenAI’ye bir hata veya fikir bildirin";
 "Einen Server mit diesem Namen gibt es schon." = "Bu ada sahip bir sunucu zaten var.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Giriş Alanını Gizle";
 "Eingabefeld ein-/ausblenden" = "Giriş Alanını Göster/Gizle";
 "Eingabefeld einblenden" = "Giriş Alanını Göster";
+"Eingebaut" = "Yerleşik";
 "Eingeben …" = "Gir…";
+"Eingeschaltet" = "Açık";
 "Einklappen" = "Daralt";
 "Einmal erlauben" = "Bir Kez İzin Ver";
 "Einrückung für diese Datei ändern" = "Bu dosyanın girintisini değiştir";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "“{}” adlı bir profil yok.";
 "Es gibt schon ein Profil „{}“." = "“{}” adlı bir profil zaten var.";
 "Etwa {}" = "Örneğin {}";
+"Externe Anmeldung" = "Harici giriş";
 "Extra hoch" = "Çok Yüksek";
 "Familie:" = "Aile:";
 "Farben" = "Renkler";
@@ -642,6 +655,7 @@
 "Installieren für" = "Şunun İçin Yükle";
 "Installieren …" = "Yükle…";
 "Installiert" = "Yüklü";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Yüklendi. Bu uygulamaların hâlâ giriş yapması gerekiyor: {}";
 "Installiert: Version {}" = "Yüklü: sürüm {}";
 "Ja" = "Evet";
 "Jede Zeile läuft sofort als eigener Befehl." = "Her satır hemen ayrı bir komut olarak çalışır.";
@@ -719,6 +733,7 @@
 "Liste" = "Liste";
 "Lizenz: MIT oder Apache 2.0" = "Lisans: MIT veya Apache 2.0";
 "Login-Shell" = "Giriş kabuğu";
+"Lokal" = "Yerel";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Yerel değişikliklerin üzerine yazılır. Önce commit edin veya atın.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "Yerel ve Uzak Dal Birbirinden Ayrıldı";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "Yerel ve uzak dal birbirinden ayrıldı; fast-forward yapılamıyor.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Lowspeak’in anahtarı okunamadı. Anahtarı kendiniz girin.";
 "Lädt …" = "Yükleniyor…";
+"Längste Serie" = "En Uzun Seri";
 "Läuft" = "Çalışıyor";
 "Löschen" = "Sil";
 "Löschen …" = "Sil…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Birden çok girişi boşlukla ayırın.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Çok satırlı yapıştırmaları önce göster";
 "Meine behalten" = "Benimkini Koru";
+"Meiste Tokens an einem Tag" = "Bir Günde En Çok Token";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Terminalde claude’u başlatarak giriş yapın: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Tarayıcıda giriş yapın. Tarayıcı daha sonra yüklenmeyen bir sayfaya giderse o sayfanın adresini buraya yapıştırın.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Terminalde “claude” ile giriş yapın; {} kimlik bilgilerini asla okumaz veya saklamaz.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Yeni sekmeler";
 "Neue Terminal-Sitzung" = "Yeni Terminal Oturumu";
 "Neue Version holen" = "Güncelle";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "Yeni sürümleri pazar yerindeki “Yenile” getirir.";
 "Neuer Arbeitsbereich" = "Yeni Çalışma Alanı";
 "Neuer Arbeitsbereich …" = "Yeni Çalışma Alanı…";
 "Neuer Bereich" = "Yeni Bölme";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Bir daha sorma";
 "Nicht sichern" = "Kaydetme";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "İzlenmeyen dosyalar Çöp Sepeti’ne taşınır.";
+"Nicht vertraut" = "Güvenilmiyor";
 "Nicht vorgemerkte Änderungen" = "Hazırlanmamış Değişiklikler";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Hazırlanmamış değişiklikler kaybolacak, izlenmeyen dosyalar Çöp Sepeti’ne taşınacak.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Hazırlanmamış değişiklikler kaybolacak, izlenmeyen dosyalar ve klasörler Çöp Sepeti’ne taşınacak.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Henüz arama yapılmadı";
 "Noch nicht geladen" = "Henüz yüklenmedi";
 "Nummerierte Liste" = "Numaralı Liste";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Yalnızca bir paketten gelen eklentiler güncellenebilir.";
 "Nur Vorgemerktes stashen" = "Yalnızca Hazırlananları Stash’le";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Yalnızca {} olarak sunuluyor, bu da burada desteklenmiyor";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Yalnızca dosyanın izinleri veya adı değişti.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Kaydetmezseniz değişiklikleriniz kaybolur.";
 "Ohne Sprache" = "Dil Yok";
 "Ohne Titel" = "Adsız";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode’un hook’ları yok; bu görevi eklentileri üstlenir.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode’un henüz modeli yok. Terminal’de “opencode auth login” ile bir sağlayıcı bağlayın.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode, Terminal’de “opencode mcp auth” ile bir sunucuya giriş yapar.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode becerileri yalnızca kendi yapılandırmasında açıp kapatır.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "Bir isteğe her zaman izin verdiğinizde OpenCode bir izin kaydeder.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode eklentilerini opencode.json dosyasında yönetir.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "OpenType özellikleri:";
 "Ordner" = "Klasör";
@@ -878,6 +902,7 @@
 "Ordner:" = "Klasör:";
 "Originalgröße" = "Gerçek Boyut";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Paket";
 "Passwort" = "Parola";
 "Passwort (leer: unverändert)" = "Parola (boş: değişmez)";
 "Passwort (optional, im Schlüsselbund)" = "Parola (isteğe bağlı, Anahtar Zinciri’nde)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Onay Bekleyen Plan";
 "Plan zurückgegeben" = "Plan geri gönderildi";
 "Plan+" = "Plan+";
+"Planen" = "Planla";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Görevi yürütmeden önce dikkatle planlar.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Sormadan planlar; planı siz onaylarsınız, ardından “Atla” ile devam eder";
 "Plugin suchen" = "Eklentilerde Ara";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase sürüyor";
 "Rechte" = "Sağ";
 "Rechte-Modus beim Start" = "Başlangıçtaki İzin Modu";
+"Rechteprofile" = "İzin Profilleri";
 "Rechts" = "Sağ";
 "Rechts teilen" = "Sağa Böl";
 "Regel" = "Kural";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control açık: bu oturum telefonunuzda ve claude.ai’da da çalışıyor";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control bu Mac’te zaten kullanımda";
 "Remote Control ist unterbrochen: {}" = "Remote Control kesildi: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control, Codex sunucusunu paylaşır; bunu config.toml dosyasında değiştirin.";
 "Remote Control verbindet …" = "Remote Control bağlanıyor…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Ajan bitirince Remote Control oturumu devralacak";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: telefonunuzdaki Codex’te devam edin";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Son commit’ten beri silindi";
 "Seit dem letzten Commit geändert" = "Son commit’ten beri değiştirildi";
 "Seit dem letzten Commit hinzugefügt" = "Son commit’ten beri eklendi";
+"Seit der Freigabe geändert" = "Onaydan sonra değiştirildi";
 "Seite des Browser-Tabs" = "Tarayıcı sekmesinin sayfası";
 "Seite hoch" = "Sayfa Yukarı";
 "Seite lädt" = "Sayfa yükleniyor";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Tablo…";
 "Tableiste einblenden" = "Sekme Çubuğunu Göster";
 "Tabs: {}" = "Sekme: {}";
+"Tage in Folge" = "Art Arda Günler";
 "Tastatur:" = "Klavye:";
 "Tastenkürzel" = "Klavye Kısayolları";
 "Terminal" = "Terminal";
@@ -1098,6 +1128,7 @@
 "Titel" = "Başlık";
 "To-dos" = "Yapılacaklar";
 "To-dos: {} von {} erledigt" = "Yapılacaklar: {} / {} tamamlandı";
+"Tokens insgesamt" = "Toplam Token";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Ayarlar’da “Ajan” altında anahtarıyla birlikte bir sağlayıcı girin ve bir model seçin ya da Ollama veya LM Studio’yu ayarlayın.";
 "Transkribiere …" = "Metne dönüştürülüyor…";
 "Transkription:" = "Metne dönüştürme:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "{} bağlantısı";
 "Verbindung zu {} fehlgeschlagen" = "{} bağlantısı başarısız";
 "Verbindung zu {} getrennt" = "{} bağlantısı kesildi";
+"Verbrauch" = "Kullanım";
 "Verbunden" = "Bağlı";
 "Verdichte …" = "Sıkıştırılıyor…";
 "Verdichtet sich selbst ab {} Tokens" = "{} token’dan itibaren kendiliğinden sıkıştırılır";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Sürüm {} · {}";
 "Vertrauen" = "Güven";
 "Vertrauen entziehen" = "Güveni Geri Al";
+"Vertraut" = "Güvenilir";
+"Verwaltet" = "Yönetilen";
 "Verwerfen" = "At";
 "Verwerfen …" = "At…";
 "Vim-Register ist die Zwischenablage" = "Vim yazmacı panodur";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Diğer Öğeler";
 "Weitere Ordner" = "Diğer Klasörler";
 "Weitersuchen" = "Sonrakini Bul";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Hangi sağlayıcıdan çıkış yapılacağı belli değil. Terminal’de “opencode auth logout” ile çıkış yapın.";
 "Weniger zeigen" = "Daha Az Göster";
 "Wer angemeldet ist, und abmelden" = "Kimin giriş yaptığı ve çıkış";
 "Werkzeug" = "Araç";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Yeniden deneniyor… (deneme {} / {})";
 "Wiederholen" = "Yinele";
 "Wird abgebrochen …" = "Durduruluyor…";
+"Wird aktualisiert …" = "Güncelleniyor…";
 "Wird ausgeführt …" = "Çalışıyor…";
 "Wird fortgesetzt …" = "Devam ediliyor…";
 "Wird gesucht …" = "Aranıyor …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Sekmede başka bir şey seçene kadar yeni oturumların neyle başladığı. Boş alanlar seçimi ajanın kendi ayarlarına bırakır.";
 "Worktree wird angelegt …" = "Worktree oluşturuluyor…";
 "Worktrees" = "Çalışma Ağaçları";
+"Wählbar in der config.toml" = "config.toml dosyasında seçilebilir";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Alanda Parolalar uygulamasından giriş bilgilerini seçin; bilgiler sayfanın formuna doldurulur ve uygulama bunları saklamaz.";
 "Zeichensatz laut .editorconfig: {}" = ".editorconfig’e göre karakter kümesi: {}";
 "Zeigen" = "Göster";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Geri Döndür";
 "Zurückspulen" = "Geri Sar";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Geri sarma reddedildi; oturum geri dönmeden devam ediyor";
+"Zusammenarbeit" = "İş Birliği";
 "Zusammenführen" = "Birleştir";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Birleştir, bir birleştirme commit’i oluşturur; Rebase, commit’lerinizi uzak deponun yeni commit’lerinin üzerine yerleştirir. İkisi de hiçbir şeyi atmaz.";
 "Zusammenführung abbrechen?" = "Birleştirme durdurulsun mu?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} çakışma hâlâ açık.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} kural. Oturumdan veya kuruluştan gelen kurallar burada değiştirilemez.";
+"{} Tage" = "{} gün";
 "{} Tokens" = "{} token";
 "{} Tokens Kontext" = "{} token bağlam";
 "{} Tokens frei" = "{} token boşaltıldı";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} sa";
 "{} h {} min" = "{} sa {} dk";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} mikrofona erişemiyor. Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon bölümünden izin verin.";
-"{} hat zu lange gebraucht und wurde beendet." = "Çok uzun sürdüğü için durduruldu: {}.";
 "{} installieren?" = "{} yüklensin mi?";
-"{} ist fehlgeschlagen: {}" = "{} başarısız oldu: {}";
 "{} ist fertig." = "{} bitirdi.";
 "{} ist mehrfach belegt: {}" = "{} birden çok kez atanmış: {}";
 "{} ist nicht gestartet" = "{} başlatılmadı";
 "{} ist nicht installiert" = "{} yüklü değil";
-"{} ist nicht installiert." = "Kurulu değil: {}.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} okunamıyor ve yüklü hiçbir sürüm kaybolmasın diye olduğu gibi bırakılıyor.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} önceki sürüme döndürülemedi";

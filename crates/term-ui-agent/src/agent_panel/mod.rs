@@ -97,12 +97,12 @@ fn write_bookmarks_to(file: &Path, marks: &BTreeSet<String>) -> std::io::Result<
 /// The sessions of `cwd` that can be resumed, newest first: the index's, then — experimental — those the CLI saved
 /// from a terminal. Reads the disk; the main thread takes `past_sessions_cached`.
 pub(crate) fn past_sessions(cwd: &Path, limit: usize) -> Vec<(Resume, SystemTime)> {
-    term_agents::history::past_sessions(&environment(), cwd, limit)
+    ide_session::history::past_sessions(&environment(), cwd, limit)
 }
 
 /// The session `session` of `cwd` as `past_sessions` lists it, read without listing the others.
 pub(crate) fn find_past_session(index: &ThreadIndex, cwd: &Path, session: &str) -> Option<Resume> {
-    term_agents::history::find_past_session(index, &environment(), cwd, session)
+    ide_session::history::find_past_session(index, &environment(), cwd, session)
 }
 
 /// The login shell's environment as far as it is known, which names the CLI's configuration folder.

@@ -126,6 +126,7 @@
 "Aufzählung" = "Маркированный список";
 "Aus" = "Выкл.";
 "Aus der Warteschlange nehmen" = "Убрать из очереди";
+"Aus {} Unterhaltungen gelernt." = "Выводы из диалогов: {}.";
 "Ausblenden, wenn es den Fokus verliert" = "Скрывать при потере фокуса";
 "Ausfüllen" = "Заполнить";
 "Ausgabe ausklappen" = "Развернуть вывод";
@@ -222,9 +223,17 @@
 "Code" = "Код";
 "Codeblock" = "Блок кода";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex требует входа. Войдите в терминале командой «codex login».";
+"Codex hat keine Ausgabestile mehr." = "У Codex больше нет стилей вывода.";
 "Codex hat keine Verbindung zu OpenAI" = "У Codex нет подключения к OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex устанавливает плагины только для всех Ваших проектов.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex использует профили разрешений вместо отдельных правил; профиль находится в /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex не знает плагин «{}».";
+"Codex plant ab jetzt zuerst." = "Codex теперь сначала планирует.";
+"Codex plant nicht mehr zuerst." = "Codex больше не планирует сначала.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex включает и выключает плагины только в своем config.toml.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex переключает и удаляет серверы только в своем config.toml.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex отправляет в OpenAI: Ваше описание и журналы этого сеанса с командами и путями в них.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex изменяет хуки только в своих файлах.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Коммит";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "У документа еще нет файла.";
 "Das Dokument ist schreibgeschützt." = "Документ доступен только для чтения.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Поле, в которое шла диктовка, больше не открыто. Текст находится в буфере обмена.";
+"Das Gedächtnis wird noch aufgebaut." = "Память еще формируется.";
 "Das Programm hat sich beim Start beendet: {}" = "Программа завершилась при запуске: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Программа завершилась без сообщения.";
 "Das Programm ist nicht installiert." = "Программа не установлена.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Приложение загружает реестр, только когда ты просишь; устанавливает только после твоего подтверждения, сверяя контрольную сумму версии.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "В реестре не указана контрольная сумма; загрузка не проверяется.";
 "Das Register wurde nicht geladen" = "Реестр не загружен";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "В выпуске не опубликована контрольная сумма, по которой можно было бы проверить загрузку.";
 "Das Repository hat keine Arbeitskopie." = "У репозитория нет рабочей копии.";
 "Das Repository wird gelesen …" = "Чтение репозитория…";
 "Das Schreiben der Datei ist abgebrochen." = "Запись файла прервана.";
 "Das Terminal konnte nicht starten: {}" = "Не удалось запустить терминал: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Сертификат {} недействителен или не является доверенным, поэтому страница не загружается.";
-"Das installierte Programm startet nicht: {}" = "Установленная программа не запускается: {}";
 "Das ist ein Ordner, keine Datei." = "Это папка, а не файл.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Это не ключ OpenAI (sk-…) или Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Режим Vim этого не умеет";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Этот Mac не подключен к интернету.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Боковая панель, вкладки, панели, заголовок окна и панели редактора следуют размеру интерфейса.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Папка рабочей области, в которой открываются её вкладки.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Не удалось выполнить запись в папку инструментов: {}";
 "Der Ordner ist kein Git-Repository." = "Эта папка не является репозиторием Git.";
 "Der Ordner ist nicht leer." = "Папка не пуста.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Папка не отслеживается; Git не может восстановить ни её, ни её содержимое.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Не удается записать файл настроек: {}";
 "Die Frage wurde abgebrochen." = "Вопрос отменен.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Удаленная сторона отклонила подключение.";
-"Die Installation wurde abgebrochen." = "Установка отменена.";
 "Die Installation wurde nicht bestätigt." = "Установка не подтверждена.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Кодировка файла неизвестна; он никогда не сохраняется.";
 "Die Regel ist leer." = "Правило пустое.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Этот запрос больше не ждет ответа.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Этот ответ пришел от Claude Code, а не от модели.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Эта сборка {} собрана без диктовки.";
+"Diese Codex-Version kann das nicht." = "Эта версия Codex этого не умеет.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "В этом файле больше нет неиндексированных изменений.";
+"Diese OpenCode-Version kann das nicht." = "Эта версия OpenCode этого не умеет.";
 "Diese Programme laufen noch und werden beendet: {}" = "Эти программы ещё работают и будут завершены: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Это правило нельзя изменить здесь.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Этот сеанс ещё не запускал фоновых процессов";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Эта версия OpenCode старше {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Эта версия не тестировалась с этим приложением.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Вернуть этот фрагмент к состоянию последнего коммита";
+"Dieser Agent hat keine Ausgabestile." = "У этого агента нет стилей вывода.";
 "Dieser Agent kann das hier nicht." = "Этот агент не может сделать это здесь.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Этот агент не может продолжить сеанс.";
 "Dieser Agent nimmt keine Berichte an." = "Этот агент не принимает отчеты.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Не удалось прочитать или записать файл.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Попутный вопрос, который не попадет в диалог";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Попутный вопрос: агент ответит здесь, и ни вопрос, ни ответ не попадут в диалог.";
+"Eine neuere Version ist da." = "Доступна более новая версия.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Сообщить Anthropic об ошибке или идее";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Сообщить OpenAI об ошибке или идее";
 "Einen Server mit diesem Namen gibt es schon." = "Сервер с таким именем уже существует.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Скрыть поле ввода";
 "Eingabefeld ein-/ausblenden" = "Показать/скрыть поле ввода";
 "Eingabefeld einblenden" = "Показать поле ввода";
+"Eingebaut" = "Встроенный";
 "Eingeben …" = "Ввести…";
+"Eingeschaltet" = "Включено";
 "Einklappen" = "Свернуть";
 "Einmal erlauben" = "Разрешить один раз";
 "Einrückung für diese Datei ändern" = "Изменить отступы для этого файла";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Профиля «{}» не существует.";
 "Es gibt schon ein Profil „{}“." = "Профиль «{}» уже существует.";
 "Etwa {}" = "Например, {}";
+"Externe Anmeldung" = "Внешний вход";
 "Extra hoch" = "Очень высокая";
 "Familie:" = "Семейство:";
 "Farben" = "Цвета";
@@ -642,6 +655,7 @@
 "Installieren für" = "Установить для";
 "Installieren …" = "Установить…";
 "Installiert" = "Установленные";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Установлено. Этим приложениям еще нужен вход: {}";
 "Installiert: Version {}" = "Установлено: версия {}";
 "Ja" = "Да";
 "Jede Zeile läuft sofort als eigener Befehl." = "Каждая строка сразу выполняется как отдельная команда.";
@@ -719,6 +733,7 @@
 "Liste" = "Список";
 "Lizenz: MIT oder Apache 2.0" = "Лицензия: MIT или Apache 2.0";
 "Login-Shell" = "Оболочка входа";
+"Lokal" = "Локальный";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Локальные изменения будут перезаписаны. Сначала закоммитьте или отбросьте их.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "Локальная и удаленная ветки разошлись";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "Локальная и удаленная ветки разошлись; fast-forward невозможен.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Не удалось прочитать ключ Lowspeak. Введите ключ вручную.";
 "Lädt …" = "Загрузка…";
+"Längste Serie" = "Самая длинная серия";
 "Läuft" = "Выполняется";
 "Löschen" = "Удалить";
 "Löschen …" = "Удалить…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Разделяйте несколько записей пробелами.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Сначала показывать многострочную вставку";
 "Meine behalten" = "Оставить мою версию";
+"Meiste Tokens an einem Tag" = "Больше всего токенов за день";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Войдите, запустив claude в терминале: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Войдите в браузере. Если затем браузер откроет страницу, которая не загружается, вставьте ее адрес сюда.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Войдите в терминале с помощью команды «claude»; {} не читает и не хранит учетные данные.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Новые вкладки";
 "Neue Terminal-Sitzung" = "Новый сеанс терминала";
 "Neue Version holen" = "Обновить";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "Новые версии загружает кнопка «Обновить» у маркетплейса.";
 "Neuer Arbeitsbereich" = "Новая рабочая область";
 "Neuer Arbeitsbereich …" = "Новая рабочая область…";
 "Neuer Bereich" = "Новая панель";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Больше не спрашивать";
 "Nicht sichern" = "Не сохранять";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Неотслеживаемые файлы будут перемещены в Корзину.";
+"Nicht vertraut" = "Не доверенный";
 "Nicht vorgemerkte Änderungen" = "Неиндексированные изменения";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Неиндексированные изменения будут потеряны, неотслеживаемые файлы будут перемещены в Корзину.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Неиндексированные изменения будут потеряны, неотслеживаемые файлы и папки будут перемещены в Корзину.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Поиск еще не выполнялся";
 "Noch nicht geladen" = "Еще не загружен";
 "Nummerierte Liste" = "Нумерованный список";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Обновлять можно только плагины из пакета.";
 "Nur Vorgemerktes stashen" = "Сохранить в stash только индексированные";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Доступно только как {}, что здесь не поддерживается";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Изменились только права доступа к файлу или его имя.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Если не сохранить изменения, они будут потеряны.";
 "Ohne Sprache" = "Без языка";
 "Ohne Titel" = "Без названия";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "У OpenCode нет хуков; эту задачу выполняют его плагины.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "У OpenCode еще нет модели. Подключите провайдера командой «opencode auth login» в Терминале.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode входит на сервер с помощью команды «opencode mcp auth» в Терминале.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode включает и выключает навыки только в своей конфигурации.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode сохраняет разрешение, когда Вы всегда разрешаете запрос.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode управляет своими плагинами в opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "Функции OpenType:";
 "Ordner" = "Папка";
@@ -878,6 +902,7 @@
 "Ordner:" = "Папка:";
 "Originalgröße" = "Фактический размер";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Пакет";
 "Passwort" = "Пароль";
 "Passwort (leer: unverändert)" = "Пароль (пусто: без изменений)";
 "Passwort (optional, im Schlüsselbund)" = "Пароль (необязательно, в связке ключей)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "План на утверждение";
 "Plan zurückgegeben" = "План возвращен";
 "Plan+" = "План+";
+"Planen" = "Планирование";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Тщательно планирует задачу перед выполнением.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Планирует без вопросов; план утверждаете вы, затем работа идёт в режиме «Обход разрешений»";
 "Plugin suchen" = "Поиск плагинов";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Выполняется rebase";
 "Rechte" = "Правая";
 "Rechte-Modus beim Start" = "Режим разрешений при запуске";
+"Rechteprofile" = "Профили разрешений";
 "Rechts" = "Справа";
 "Rechts teilen" = "Разделить вправо";
 "Regel" = "Правило";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control включен: этот сеанс работает также на телефоне и на claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control уже используется на этом Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control прерван: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control использует общий сервер Codex; измените это в config.toml.";
 "Remote Control verbindet …" = "Remote Control подключается…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control подхватит сеанс, когда агент закончит работу";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: продолжайте в Codex на телефоне";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Удалено после последнего коммита";
 "Seit dem letzten Commit geändert" = "Изменено после последнего коммита";
 "Seit dem letzten Commit hinzugefügt" = "Добавлено после последнего коммита";
+"Seit der Freigabe geändert" = "Изменено после одобрения";
 "Seite des Browser-Tabs" = "Страница вкладки браузера";
 "Seite hoch" = "На страницу вверх";
 "Seite lädt" = "Страница загружается";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Таблица…";
 "Tableiste einblenden" = "Показать панель вкладок";
 "Tabs: {}" = "Табуляция: {}";
+"Tage in Folge" = "Дней подряд";
 "Tastatur:" = "Клавиатура:";
 "Tastenkürzel" = "Сочетания клавиш";
 "Terminal" = "Терминал";
@@ -1098,6 +1128,7 @@
 "Titel" = "Название";
 "To-dos" = "Список дел";
 "To-dos: {} von {} erledigt" = "Список дел: выполнено {} из {}";
+"Tokens insgesamt" = "Всего токенов";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "В настройках в разделе «Агент» укажите провайдера с ключом и выберите модель или настройте Ollama либо LM Studio.";
 "Transkribiere …" = "Распознавание…";
 "Transkription:" = "Распознавание:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Подключение к {}";
 "Verbindung zu {} fehlgeschlagen" = "Не удалось подключиться к {}";
 "Verbindung zu {} getrennt" = "Подключение к {} прервано";
+"Verbrauch" = "Расход";
 "Verbunden" = "Подключено";
 "Verdichte …" = "Сжатие…";
 "Verdichtet sich selbst ab {} Tokens" = "Автоматическое сжатие с {} токенов";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Версия {} · {}";
 "Vertrauen" = "Доверять";
 "Vertrauen entziehen" = "Отозвать доверие";
+"Vertraut" = "Доверенный";
+"Verwaltet" = "Управляемый";
 "Verwerfen" = "Отбросить";
 "Verwerfen …" = "Отбросить…";
 "Vim-Register ist die Zwischenablage" = "Регистр Vim — буфер обмена";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Другие элементы";
 "Weitere Ordner" = "Другие папки";
 "Weitersuchen" = "Найти далее";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Неясно, из учетной записи какого провайдера выйти. Выйдите командой «opencode auth logout» в Терминале.";
 "Weniger zeigen" = "Показать меньше";
 "Wer angemeldet ist, und abmelden" = "Кто вошел, и выход";
 "Werkzeug" = "Инструмент";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Повтор… (попытка {} из {})";
 "Wiederholen" = "Повторить";
 "Wird abgebrochen …" = "Прерывание…";
+"Wird aktualisiert …" = "Обновление…";
 "Wird ausgeführt …" = "Выполняется…";
 "Wird fortgesetzt …" = "Продолжение…";
 "Wird gesucht …" = "Поиск …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "С чем начинаются новые сеансы, пока вы не выберете другое во вкладке. Пустые поля оставляют выбор настройкам агента.";
 "Worktree wird angelegt …" = "Создание worktree…";
 "Worktrees" = "Рабочие деревья";
+"Wählbar in der config.toml" = "Выбирается в config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Выберите в поле данные для входа из приложения «Пароли»; приложение вводит их в форму страницы и не хранит их.";
 "Zeichensatz laut .editorconfig: {}" = "Кодировка по .editorconfig: {}";
 "Zeigen" = "Показать";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Вернуть";
 "Zurückspulen" = "Откатить";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Откат отклонен, сеанс продолжается без него";
+"Zusammenarbeit" = "Совместная работа";
 "Zusammenführen" = "Слияние";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "«Слияние» создает коммит слияния; «Rebase» переносит Ваши коммиты поверх новых коммитов удаленного репозитория. Ни один из вариантов ничего не удаляет.";
 "Zusammenführung abbrechen?" = "Прервать слияние?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "Неразрешенных конфликтов: {}.";
 "{} M" = "{} млн";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "Правил: {}. Правила из сеанса или от организации нельзя изменить здесь.";
+"{} Tage" = "Дней: {}";
 "{} Tokens" = "токенов: {}";
 "{} Tokens Kontext" = "Токенов в контексте: {}";
 "{} Tokens frei" = "Освобождено токенов: {}";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} ч";
 "{} h {} min" = "{} ч {} мин";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "У {} нет доступа к микрофону. Разрешите доступ: Системные настройки > Конфиденциальность и безопасность > Микрофон.";
-"{} hat zu lange gebraucht und wurde beendet." = "{}: превышено время выполнения, процесс остановлен.";
 "{} installieren?" = "Установить {}?";
-"{} ist fehlgeschlagen: {}" = "{} — ошибка: {}";
 "{} ist fertig." = "{}: готово.";
 "{} ist mehrfach belegt: {}" = "{} назначено несколько раз: {}";
 "{} ist nicht gestartet" = "{} не запущен";
 "{} ist nicht installiert" = "{} не установлен";
-"{} ist nicht installiert." = "Не установлено: {}.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Не удаётся прочитать {}; файл остаётся без изменений, чтобы не потерять ни одной установленной версии.";
 "{} k" = "{} тыс.";
 "{} konnte nicht zurückgesetzt werden" = "Не удалось вернуть прежнюю версию {}";

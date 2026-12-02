@@ -10,16 +10,14 @@ modalkit = { path = "../dango/vendor/modalkit" }
 
 [workspace.dependencies]
 ide-acp = { path = "../dango/crates/ide-acp" }
-ide-agent-core = { path = "../dango/crates/ide-agent-core" }
 ide-claude = { path = "../dango/crates/ide-claude" }
 ide-codex = { path = "../dango/crates/ide-codex" }
 ide-core = { path = "../dango/crates/ide-core" }
-ide-net = { path = "../dango/crates/ide-net" }
 ide-opencode = { path = "../dango/crates/ide-opencode" }
+ide-session = { path = "../dango/crates/ide-session" }
 ide-thread = { path = "../dango/crates/ide-thread" }
 ide-ui-common = { path = "../dango/crates/ide-ui-common" }
 ide-vim = { path = "../dango/crates/ide-vim" }
-term-agents = { path = "crates/term-agents" }
 term-base = { path = "../dango/crates/term-base" }
 term-config = { path = "../dango/crates/term-config" }
 term-document = { path = "crates/term-document" }
@@ -164,7 +162,7 @@ term-ui-icons.workspace = true
 term-ui-panes.workspace = true
 term-ui-sidebar.workspace = true
 term-ui-agent.workspace = true
-term-agents.workspace = true
+ide-session.workspace = true
 ide-claude.workspace = true
 term-ui-browser.workspace = true
 term-ui-editor.workspace = true

@@ -3,9 +3,9 @@
 
 use term_base::explain::Explained;
 
+pub use ide_session::history::Resume;
+use ide_session::{FailureKind, Handle, Offer, PathKind, PermissionAnswer, PlanAnswer};
 use ide_thread::{Answer, Thread, UserMessage};
-pub use term_agents::history::Resume;
-use term_agents::{FailureKind, Handle, Offer, PathKind, PermissionAnswer, PlanAnswer};
 
 use crate::driven::Driven;
 #[cfg(feature = "selftest")]
@@ -27,7 +27,7 @@ pub(crate) enum Problem {
     Start(String),
     /// The agent's program is neither on the login shell's PATH outside the workspace nor installed by the app;
     /// the installation the app offers, if any.
-    Missing(Option<Box<term_agents::install::Plan>>),
+    Missing(Option<Box<ide_session::install::Plan>>),
     /// The app installs the agent; how far it got.
     Installing(String),
     /// The ACP agent wants a sign-in before it opens a session.
@@ -96,7 +96,7 @@ impl Source {
 
     pub(crate) fn authenticate(&self, method: &str) -> Result<(), String> {
         self.handle()
-            .map_or_else(|| Err(term_agents::no_session_to_sign_in()), |s| s.authenticate(method))
+            .map_or_else(|| Err(ide_session::no_session_to_sign_in()), |s| s.authenticate(method))
     }
 
     /// Sets the setting `option` of a session on another path than Claude to `value`.
@@ -115,7 +115,7 @@ impl Source {
     pub(crate) fn answer_option(&self, request: &str, option: Option<usize>) -> Result<(), Explained> {
         match self.tab_session() {
             Some(driven) => driven.answer_option(request, option),
-            None => Err(term_agents::words::gone()),
+            None => Err(ide_session::words::gone()),
         }
     }
 
@@ -124,7 +124,7 @@ impl Source {
     pub(crate) fn send(&self, message: UserMessage) -> Result<Option<String>, Explained> {
         match self {
             Source::Session(driven) => driven.steer(message),
-            _ => Err(term_agents::words::gone()),
+            _ => Err(ide_session::words::gone()),
         }
     }
 
@@ -138,7 +138,7 @@ impl Source {
     pub(crate) fn answer(&self, request: &str, answer: PermissionAnswer) -> Result<(), Explained> {
         match self.tab_session().filter(|driven| !driven.is_replay()) {
             Some(driven) => driven.answer_permission_as(request, answer),
-            None => Err(term_agents::words::gone()),
+            None => Err(ide_session::words::gone()),
         }
     }
 
@@ -147,7 +147,7 @@ impl Source {
     pub(crate) fn answer_questions(&self, request: &str, answers: Vec<Answer>) -> Result<(), Explained> {
         match self.tab_session().filter(|driven| !driven.is_replay()) {
             Some(driven) => driven.answer_questions(request, answers),
-            None => Err(term_agents::words::gone()),
+            None => Err(ide_session::words::gone()),
         }
     }
 
@@ -159,7 +159,7 @@ impl Source {
         }
         match self.tab_session() {
             Some(driven) => driven.answer_plan(request, answer).map(|()| Vec::new()),
-            None => Err(term_agents::words::gone()),
+            None => Err(ide_session::words::gone()),
         }
     }
 

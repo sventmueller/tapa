@@ -1,12 +1,12 @@
 //! What the user answers in an agent tab's cards: permissions and their rules, questions, plans, and the background tasks a turn started.
 
 use crate::common::alert::Alert;
+use ide_session::{PermissionAnswer, PlanAnswer};
 use ide_thread::{Answer, EntryKind, PermissionOption, RequestState, RuleScope};
 use objc2::rc::Retained;
 use objc2::sel;
 use objc2_app_kit::{NSMenu, NSView};
 use splat_i18n::{t, tf};
-use term_agents::{PermissionAnswer, PlanAnswer};
 
 use super::actions::pop_up;
 use super::cards::pack;

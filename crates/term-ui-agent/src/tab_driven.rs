@@ -3,8 +3,8 @@
 
 use std::rc::Rc;
 
+use ide_session::{FailureKind, PathKind, SessionId, Signal, TurnId};
 use ide_thread::Change;
-use term_agents::{FailureKind, PathKind, SessionId, Signal, TurnId};
 use term_base::explain::Explained;
 
 use super::driven::Driven;
@@ -114,7 +114,7 @@ impl AgentTab {
             self.state.borrow_mut().learn();
             let handle = self.state.borrow().source().handle();
             if let Some(handle) = handle {
-                term_agents::history::remember_threads(&handle, &self.cwd);
+                ide_session::history::remember_threads(&handle, &self.cwd);
             }
             if self.agent.is_acp() {
                 self.acp_apply_choice();

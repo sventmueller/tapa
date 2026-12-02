@@ -1,6 +1,6 @@
 //! Installing an agent on the user's word, as Dango does (E21): the question before an installation, the progress
 //! meanwhile and the registry fetched on the user's request, on the main thread; where the app keeps its agents and
-//! what an installation does, `term_agents::install` knows. Nothing here reaches the network unless the user asked
+//! what an installation does, `ide_session::install` knows. Nothing here reaches the network unless the user asked
 //! for it (F179).
 
 use crate::tab_session::Launcher;
@@ -10,11 +10,11 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use dispatch2::MainThreadBound;
+pub(crate) use ide_session::install::Availability;
+use ide_session::install::{Installed, Plan, Progress};
 use ide_ui_common::alert::{Alert, Role, first};
 use objc2::MainThreadMarker;
 use splat_i18n::{t, tf};
-pub(crate) use term_agents::install::Availability;
-use term_agents::install::{Installed, Plan, Progress};
 
 use super::source::Problem;
 use super::tab::AgentTab;
@@ -28,7 +28,7 @@ const PROGRESS_EVERY: Duration = Duration::from_millis(200);
 pub fn fetch_register(mtm: MainThreadMarker, done: impl FnOnce(Result<usize, String>) + 'static) {
     let done = MainThreadBound::new(done, mtm);
     let work = move || {
-        let result = term_agents::install::fetch_register();
+        let result = ide_session::install::fetch_register();
         main_soon(move || {
             if let Some(mtm) = MainThreadMarker::new() {
                 (done.into_inner(mtm))(result);
@@ -113,7 +113,7 @@ pub fn install_plan(
                 }
             });
         };
-        let result = term_agents::install::install(plan, ide_ui_common::workspace_host::environment, &step);
+        let result = ide_session::install::install(plan, ide_ui_common::workspace_host::environment, &step);
         main_soon(move || {
             if let Some(mtm) = MainThreadMarker::new() {
                 (done.into_inner(mtm))(result);

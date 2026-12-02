@@ -126,6 +126,7 @@
 "Aufzählung" = "قائمة تعداد نقطي";
 "Aus" = "متوقف";
 "Aus der Warteschlange nehmen" = "إزالة من قائمة الانتظار";
+"Aus {} Unterhaltungen gelernt." = "تم التعلّم من {} محادثة.";
 "Ausblenden, wenn es den Fokus verliert" = "إخفاء عند فقدان التركيز";
 "Ausfüllen" = "تعبئة";
 "Ausgabe ausklappen" = "توسيع المخرجات";
@@ -222,9 +223,17 @@
 "Code" = "رمز برمجي";
 "Codeblock" = "كتلة رمز برمجي";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "يحتاج Codex إلى تسجيل الدخول. سجّل الدخول في الطرفية باستخدام “codex login”.";
+"Codex hat keine Ausgabestile mehr." = "‏Codex لم يعد يملك أنماط إخراج.";
 "Codex hat keine Verbindung zu OpenAI" = "لا يوجد اتصال بين Codex وOpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "‏Codex يثبّت الإضافات لجميع مشاريعك فقط.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "‏Codex يستخدم ملفات تعريف الأذونات بدلًا من القواعد المنفردة؛ ملف التعريف موجود ضمن ‎/config.";
+"Codex kennt das Plugin „{}“ nicht." = "لا يعرف Codex الإضافة “{}”.";
+"Codex plant ab jetzt zuerst." = "أصبح Codex يخطّط أولًا.";
+"Codex plant nicht mehr zuerst." = "لم يعد Codex يخطّط أولًا.";
+"Codex schaltet Plugins nur in seiner config.toml." = "لا يشغّل Codex الإضافات ولا يوقفها إلا في ملف config.toml الخاص به.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "لا يشغّل Codex الخوادم ولا يوقفها ولا يزيلها إلا في ملف config.toml الخاص به.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "يرسل Codex إلى OpenAI: وصفك وسجلات هذه الجلسة، مع الأوامر والمسارات الواردة فيها.";
+"Codex ändert Hooks nur in seinen Dateien." = "لا يغيّر Codex الخطافات إلا في ملفاته الخاصة.";
 "Codex:" = "Codex:";
 "Codex: {}" = "‏Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "لا يوجد ملف للمستند بعد.";
 "Das Dokument ist schreibgeschützt." = "المستند للقراءة فقط.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "حقل الإملاء لم يعد مفتوحًا. النص موجود في الحافظة.";
+"Das Gedächtnis wird noch aufgebaut." = "لا تزال الذاكرة قيد الإنشاء.";
 "Das Programm hat sich beim Start beendet: {}" = "انتهى البرنامج أثناء بدء التشغيل: {}";
 "Das Programm hat sich ohne Meldung beendet." = "انتهى البرنامج دون رسالة.";
 "Das Programm ist nicht installiert." = "البرنامج غير مثبّت.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "لا يحمّل التطبيق الفهرس إلا عندما تطلب ذلك؛ ولا يثبّت إلا بعد تأكيدك، مع التحقق من المجموع الاختباري للإصدار.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "لا يذكر الفهرس مجموعًا اختباريًا؛ لن يتم التحقق من التنزيل.";
 "Das Register wurde nicht geladen" = "لم يتم تحميل الفهرس";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "لا ينشر الإصدار مجموعًا اختباريًا يمكن التحقق من التنزيل بمقارنته به.";
 "Das Repository hat keine Arbeitskopie." = "ليس للمستودع نسخة عمل.";
 "Das Repository wird gelesen …" = "جارٍ قراءة المستودع…";
 "Das Schreiben der Datei ist abgebrochen." = "توقفت كتابة الملف.";
 "Das Terminal konnte nicht starten: {}" = "تعذر تشغيل الطرفية: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "شهادة {} غير صالحة أو غير موثوقة، لذا لا يتم تحميل الصفحة.";
-"Das installierte Programm startet nicht: {}" = "لا يبدأ البرنامج المثبّت: {}";
 "Das ist ein Ordner, keine Datei." = "هذا مجلد وليس ملفًا.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "هذا ليس مفتاحًا من OpenAI (sk-…) أو Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "لا يستطيع وضع Vim فعل ذلك";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "جهاز Mac هذا غير متصل بالإنترنت.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "يتبع الشريط الجانبي وعلامات التبويب واللوحات وعنوان النافذة وأشرطة المحرر حجم الواجهة.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "مجلد مساحة العمل، الذي تبدأ فيه علامات تبويبها.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "تعذّرت الكتابة في مجلد الأدوات: {}";
 "Der Ordner ist kein Git-Repository." = "المجلد ليس مستودع Git.";
 "Der Ordner ist nicht leer." = "المجلد ليس فارغًا.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "المجلد غير متتبَّع؛ لا يمكن لـ Git استعادته ولا ما فيه.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "تعذرت كتابة ملف الإعدادات: {}";
 "Die Frage wurde abgebrochen." = "أُلغي السؤال.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "رفض الطرف الآخر الاتصال.";
-"Die Installation wurde abgebrochen." = "تم إلغاء التثبيت.";
 "Die Installation wurde nicht bestätigt." = "لم يتم تأكيد التثبيت.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "ترميز الملف غير معروف؛ لن يتم حفظه أبدًا.";
 "Die Regel ist leer." = "القاعدة فارغة.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "لم يعد هذا الطلب ينتظر ردًا.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "جاء هذا الرد من Claude Code، لا من النموذج.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "هذا الإصدار من {} مبني بدون إملاء.";
+"Diese Codex-Version kann das nicht." = "لا يستطيع هذا الإصدار من Codex فعل ذلك.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "لم تعد في هذا الملف تغييرات غير مجهزة.";
+"Diese OpenCode-Version kann das nicht." = "لا يستطيع هذا الإصدار من OpenCode فعل ذلك.";
 "Diese Programme laufen noch und werden beendet: {}" = "هذه البرامج لا تزال قيد التشغيل وسيتم إنهاؤها: {}";
 "Diese Regel lässt sich hier nicht ändern." = "لا يمكن تغيير هذه القاعدة هنا.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "لم تبدأ هذه الجلسة أي عمليات في الخلفية بعد";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "هذا الإصدار من OpenCode أقدم من {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "لم يتم اختبار هذا الإصدار مع هذا التطبيق.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "استعادة هذا المقطع إلى حالته في آخر Commit";
+"Dieser Agent hat keine Ausgabestile." = "لا يملك هذا الوكيل أنماط إخراج.";
 "Dieser Agent kann das hier nicht." = "لا يستطيع هذا الوكيل فعل ذلك هنا.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "لا يمكن لهذا الوكيل متابعة جلسة.";
 "Dieser Agent nimmt keine Berichte an." = "لا يقبل هذا الوكيل التقارير.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "تعذّرت قراءة ملف أو الكتابة فيه.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "سؤال جانبي لا يدخل في المحادثة";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "سؤال جانبي: يجيب الوكيل هنا، ولا يدخل السؤال ولا الرد في المحادثة.";
+"Eine neuere Version ist da." = "يتوفر إصدار أحدث.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "الإبلاغ عن خطأ أو فكرة إلى Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "الإبلاغ عن خطأ أو فكرة إلى OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "يوجد خادم بهذا الاسم بالفعل.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "إخفاء حقل الإدخال";
 "Eingabefeld ein-/ausblenden" = "إظهار/إخفاء حقل الإدخال";
 "Eingabefeld einblenden" = "إظهار حقل الإدخال";
+"Eingebaut" = "مضمّن";
 "Eingeben …" = "إدخال…";
+"Eingeschaltet" = "قيد التشغيل";
 "Einklappen" = "طي";
 "Einmal erlauben" = "السماح مرة واحدة";
 "Einrückung für diese Datei ändern" = "تغيير المسافة البادئة لهذا الملف";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "لا يوجد ملف شخصي «{}».";
 "Es gibt schon ein Profil „{}“." = "يوجد ملف شخصي «{}» بالفعل.";
 "Etwa {}" = "مثلًا {}";
+"Externe Anmeldung" = "تسجيل دخول خارجي";
 "Extra hoch" = "عالٍ جدًا";
 "Familie:" = "العائلة:";
 "Farben" = "الألوان";
@@ -642,6 +655,7 @@
 "Installieren für" = "التثبيت لـ";
 "Installieren …" = "تثبيت…";
 "Installiert" = "مثبّت";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "تم التثبيت. لا تزال هذه التطبيقات تحتاج إلى تسجيل الدخول: {}";
 "Installiert: Version {}" = "مثبّت: الإصدار {}";
 "Ja" = "نعم";
 "Jede Zeile läuft sofort als eigener Befehl." = "يتم تنفيذ كل سطر فورًا كأمر مستقل.";
@@ -719,6 +733,7 @@
 "Liste" = "قائمة";
 "Lizenz: MIT oder Apache 2.0" = "الترخيص: MIT أو Apache 2.0";
 "Login-Shell" = "صدفة تسجيل الدخول";
+"Lokal" = "محلي";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "ستتم الكتابة فوق التغييرات المحلية. أنشئ لها Commit أو تجاهلها أولًا.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "تباعد الفرع المحلي والفرع البعيد";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "تباعد الفرع المحلي والفرع البعيد؛ لا يمكن تنفيذ Fast-Forward.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "تعذّرت قراءة مفتاح Lowspeak. أدخل المفتاح بنفسك.";
 "Lädt …" = "جارٍ التحميل…";
+"Längste Serie" = "أطول سلسلة متتالية";
 "Läuft" = "قيد التشغيل";
 "Löschen" = "حذف";
 "Löschen …" = "حذف…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "افصل بين عدة إدخالات بمسافات.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "عرض اللصق متعدد الأسطر أولًا";
 "Meine behalten" = "الاحتفاظ بنسختي";
+"Meiste Tokens an einem Tag" = "أكبر عدد من الرموز المميزة في يوم واحد";
 "Melde dich an, indem du claude im Terminal startest: {}" = "سجّل الدخول بتشغيل claude في الطرفية: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "سجّل الدخول في المتصفح. إذا انتهى المتصفح بعد ذلك إلى صفحة لا تُحمَّل، فالصق عنوانها هنا.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "سجّل الدخول عبر “claude” في الطرفية؛ لا يقرأ {} بيانات الاعتماد ولا يحفظها أبدًا.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "علامات تبويب جديدة";
 "Neue Terminal-Sitzung" = "جلسة طرفية جديدة";
 "Neue Version holen" = "تحديث";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "يجلب “تحديث” في السوق الإصدارات الجديدة.";
 "Neuer Arbeitsbereich" = "مساحة عمل جديدة";
 "Neuer Arbeitsbereich …" = "مساحة عمل جديدة…";
 "Neuer Bereich" = "جزء جديد";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "عدم السؤال مرة أخرى";
 "Nicht sichern" = "عدم الحفظ";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "تُنقل الملفات غير المتتبَّعة إلى سلة المهملات.";
+"Nicht vertraut" = "غير موثوق";
 "Nicht vorgemerkte Änderungen" = "التغييرات غير المجهزة";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "ستُفقد التغييرات غير المجهزة، وتُنقل الملفات غير المتتبَّعة إلى سلة المهملات.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "ستُفقد التغييرات غير المجهزة، وتُنقل الملفات والمجلدات غير المتتبَّعة إلى سلة المهملات.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "لا يوجد بحث بعد";
 "Noch nicht geladen" = "لم يتم التحميل بعد";
 "Nummerierte Liste" = "قائمة مرقّمة";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "يمكن تحديث الإضافات المثبّتة من حزمة فقط.";
 "Nur Vorgemerktes stashen" = "تنفيذ Stash للتغييرات المجهزة فقط";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "متوفر فقط كـ {}، وهو غير مدعوم هنا";
 "Nur die Dateirechte oder der Name haben sich geändert." = "تغيّرت أذونات الملف أو اسمه فقط.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "ستُفقد تغييراتك إذا لم تحفظها.";
 "Ohne Sprache" = "بدون لغة";
 "Ohne Titel" = "بلا عنوان";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "لا يملك OpenCode خطافات؛ تتولى إضافاته هذه المهمة.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "لا يملك OpenCode نموذجًا بعد. اربط مزوّدًا باستخدام “opencode auth login” في الوحدة الطرفية.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "يسجّل OpenCode الدخول إلى خادم باستخدام “opencode mcp auth” في الوحدة الطرفية.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "لا يشغّل OpenCode المهارات ولا يوقفها إلا في إعداداته.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "يحفظ OpenCode إذنًا عندما تسمح بطلب دائمًا.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "يدير OpenCode إضافاته في opencode.json.";
 "OpenCode: {}" = "‏OpenCode: {}";
 "OpenType-Features:" = "ميزات OpenType:";
 "Ordner" = "المجلد";
@@ -878,6 +902,7 @@
 "Ordner:" = "المجلد:";
 "Originalgröße" = "الحجم الفعلي";
 "PDF: {}" = "‏PDF: {}";
+"Paket" = "حزمة";
 "Passwort" = "كلمة السر";
 "Passwort (leer: unverändert)" = "كلمة السر (فارغة: دون تغيير)";
 "Passwort (optional, im Schlüsselbund)" = "كلمة السر (اختيارية، في سلسلة المفاتيح)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "خطة بانتظار الموافقة";
 "Plan zurückgegeben" = "أُعيدت الخطة";
 "Plan+" = "خطة+";
+"Planen" = "التخطيط";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "يخطط للمهمة بعناية قبل تنفيذها.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "يخطط دون أن يسأل؛ أنت توافق على الخطة، ثم يتابع في وضع “تجاوز”";
 "Plugin suchen" = "البحث عن إضافات";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "عملية Rebase قيد التنفيذ";
 "Rechte" = "اليمنى";
 "Rechte-Modus beim Start" = "وضع الأذونات عند البدء";
+"Rechteprofile" = "ملفات تعريف الأذونات";
 "Rechts" = "يمين";
 "Rechts teilen" = "تقسيم إلى اليمين";
 "Regel" = "القاعدة";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control قيد التشغيل: تعمل هذه الجلسة أيضًا على هاتفك وعلى claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control قيد الاستخدام بالفعل على جهاز Mac هذا";
 "Remote Control ist unterbrochen: {}" = "انقطع Remote Control: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "‏Remote Control يشارك خادم Codex؛ غيّر ذلك في config.toml.";
 "Remote Control verbindet …" = "جارٍ اتصال Remote Control…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "سيتولى Remote Control الجلسة بعد انتهاء الوكيل";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: تابِع في Codex على هاتفك";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "محذوف منذ آخر Commit";
 "Seit dem letzten Commit geändert" = "تم تغييره منذ آخر Commit";
 "Seit dem letzten Commit hinzugefügt" = "تمت إضافته منذ آخر Commit";
+"Seit der Freigabe geändert" = "تم التغيير منذ الموافقة";
 "Seite des Browser-Tabs" = "صفحة علامة تبويب المتصفح";
 "Seite hoch" = "صفحة لأعلى";
 "Seite lädt" = "جارٍ تحميل الصفحة";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "جدول…";
 "Tableiste einblenden" = "إظهار شريط علامات التبويب";
 "Tabs: {}" = "علامات الجدولة: {}";
+"Tage in Folge" = "أيام متتالية";
 "Tastatur:" = "لوحة المفاتيح:";
 "Tastenkürzel" = "اختصارات لوحة المفاتيح";
 "Terminal" = "الطرفية";
@@ -1098,6 +1128,7 @@
 "Titel" = "العنوان";
 "To-dos" = "قائمة المهام";
 "To-dos: {} von {} erledigt" = "قائمة المهام: تم إنجاز {} من {}";
+"Tokens insgesamt" = "إجمالي الرموز المميزة";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "في الإعدادات ضمن “الوكيل”، أدخل مزوّدًا مع مفتاحه واختر نموذجًا، أو قم بإعداد Ollama أو LM Studio.";
 "Transkribiere …" = "جارٍ التفريغ النصي…";
 "Transkription:" = "التفريغ النصي:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "الاتصال بـ {}";
 "Verbindung zu {} fehlgeschlagen" = "فشل الاتصال بـ {}";
 "Verbindung zu {} getrennt" = "انقطع الاتصال بـ {}";
+"Verbrauch" = "الاستهلاك";
 "Verbunden" = "متصل";
 "Verdichte …" = "جارٍ الضغط…";
 "Verdichtet sich selbst ab {} Tokens" = "يُضغط تلقائيًا عند بلوغ {} رمز مميز";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "الإصدار {} · {}";
 "Vertrauen" = "الوثوق";
 "Vertrauen entziehen" = "إلغاء الثقة";
+"Vertraut" = "موثوق";
+"Verwaltet" = "مُدار";
 "Verwerfen" = "تجاهل";
 "Verwerfen …" = "تجاهل…";
 "Vim-Register ist die Zwischenablage" = "سجل Vim هو الحافظة";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "مزيد من العناصر";
 "Weitere Ordner" = "مجلدات إضافية";
 "Weitersuchen" = "بحث عن التالي";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "ليس واضحًا من أي مزوّد يجب تسجيل الخروج. سجّل الخروج باستخدام “opencode auth logout” في الوحدة الطرفية.";
 "Weniger zeigen" = "إظهار أقل";
 "Wer angemeldet ist, und abmelden" = "من سجّل الدخول، وتسجيل الخروج";
 "Werkzeug" = "أداة";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "جارٍ إعادة المحاولة… (المحاولة {} من {})";
 "Wiederholen" = "إعادة";
 "Wird abgebrochen …" = "جارٍ الإلغاء…";
+"Wird aktualisiert …" = "جارٍ التحديث…";
 "Wird ausgeführt …" = "جارٍ التشغيل…";
 "Wird fortgesetzt …" = "جارٍ المتابعة…";
 "Wird gesucht …" = "جارٍ البحث …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "ما تبدأ به الجلسات الجديدة حتى تختار غير ذلك في علامة التبويب. الحقول الفارغة تترك الاختيار لإعدادات الوكيل.";
 "Worktree wird angelegt …" = "جارٍ إنشاء Worktree…";
 "Worktrees" = "أشجار العمل";
+"Wählbar in der config.toml" = "قابل للاختيار في config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "اختر في الحقل بيانات تسجيل دخول من تطبيق كلمات السر؛ يعبّئها التطبيق في نموذج الصفحة ولا يحتفظ بها.";
 "Zeichensatz laut .editorconfig: {}" = "مجموعة الأحرف حسب ‎.editorconfig: {}";
 "Zeigen" = "إظهار";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "استعادة";
 "Zurückspulen" = "إرجاع";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "تم رفض الإرجاع، وتستمر الجلسة دون الرجوع";
+"Zusammenarbeit" = "التعاون";
 "Zusammenführen" = "دمج";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "ينشئ الدمج Commit دمج؛ أما Rebase فيضع عمليات Commit الخاصة بك فوق العمليات الجديدة من المستودع البعيد. ولا يتخلص أي منهما من شيء.";
 "Zusammenführung abbrechen?" = "هل تريد إلغاء الدمج؟";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "تعارضات لا تزال دون حل: {}.";
 "{} M" = "{} مليون";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "القواعد: {}. لا يمكن تغيير القواعد الواردة من الجلسة أو من المؤسسة هنا.";
+"{} Tage" = "‏{} أيام";
 "{} Tokens" = "{} رمز مميز";
 "{} Tokens Kontext" = "{} رمز مميز من السياق";
 "{} Tokens frei" = "تحرّر {} رمز مميز";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} س";
 "{} h {} min" = "{} س {} د";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "لا يملك {} حق الوصول إلى الميكروفون. اسمح به في إعدادات النظام ضمن الخصوصية والأمن > الميكروفون.";
-"{} hat zu lange gebraucht und wurde beendet." = "استغرق {} وقتًا طويلًا وتم إيقافه.";
 "{} installieren?" = "هل تريد تثبيت {}؟";
-"{} ist fehlgeschlagen: {}" = "فشل {}: {}";
 "{} ist fertig." = "انتهى {}.";
 "{} ist mehrfach belegt: {}" = "{} مُعيَّن أكثر من مرة: {}";
 "{} ist nicht gestartet" = "لم يبدأ {}";
 "{} ist nicht installiert" = "‏{} غير مثبّت";
-"{} ist nicht installiert." = "{} غير مثبّت.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "لا يمكن قراءة {} ويبقى كما هو حتى لا تضيع أي نسخة مثبتة.";
 "{} k" = "{} ألف";
 "{} konnte nicht zurückgesetzt werden" = "تعذّرت إعادة {} إلى الإصدار السابق";

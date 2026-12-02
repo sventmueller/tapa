@@ -126,6 +126,7 @@
 "Aufzählung" = "Felsorolásjeles lista";
 "Aus" = "Ki";
 "Aus der Warteschlange nehmen" = "Eltávolítás a sorból";
+"Aus {} Unterhaltungen gelernt." = "{} beszélgetésből tanult.";
 "Ausblenden, wenn es den Fokus verliert" = "Elrejtés, ha elveszti a fókuszt";
 "Ausfüllen" = "Kitöltés";
 "Ausgabe ausklappen" = "Kimenet kibontása";
@@ -222,9 +223,17 @@
 "Code" = "Kód";
 "Codeblock" = "Kódblokk";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "A Codexnek bejelentkezés kell. Jelentkezzen be a terminálban a „codex login” paranccsal.";
+"Codex hat keine Ausgabestile mehr." = "A Codexnek már nincsenek kimeneti stílusai.";
 "Codex hat keine Verbindung zu OpenAI" = "A Codexnek nincs kapcsolata az OpenAI-jal";
+"Codex installiert Plugins nur für alle deine Projekte." = "A Codex csak az összes projektjéhez telepít plug-ineket.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "A Codex egyes szabályok helyett engedélyprofilokat ismer; a profil a /config alatt található.";
+"Codex kennt das Plugin „{}“ nicht." = "A Codex nem ismeri a(z) „{}” plug-int.";
+"Codex plant ab jetzt zuerst." = "A Codex mostantól először tervez.";
+"Codex plant nicht mehr zuerst." = "A Codex már nem tervez először.";
+"Codex schaltet Plugins nur in seiner config.toml." = "A Codex csak a saját config.toml fájljában kapcsolja a plug-ineket.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "A Codex csak a saját config.toml fájljában kapcsol be/ki és távolít el szervereket.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "A Codex elküldi az OpenAI-nak: az Ön leírását és a munkamenet naplóit, a bennük szereplő parancsokkal és útvonalakkal.";
+"Codex ändert Hooks nur in seinen Dateien." = "A Codex csak a saját fájljaiban módosítja a hookokat.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "A dokumentumhoz még nem tartozik fájl.";
 "Das Dokument ist schreibgeschützt." = "A dokumentum csak olvasható.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "A diktálás mezője már nincs nyitva. A szöveg a vágólapon van.";
+"Das Gedächtnis wird noch aufgebaut." = "A memória még épül.";
 "Das Programm hat sich beim Start beendet: {}" = "A program indítás közben leállt: {}";
 "Das Programm hat sich ohne Meldung beendet." = "A program üzenet nélkül leállt.";
 "Das Programm ist nicht installiert." = "A program nincs telepítve.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "Az app csak akkor tölti be a regisztert, ha kéred; csak a megerősítésed után telepít, a verzió ellenőrzőösszegével ellenőrizve.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "A jegyzék nem ad meg ellenőrzőösszeget; a letöltés nincs ellenőrizve.";
 "Das Register wurde nicht geladen" = "A jegyzék nincs betöltve";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "A kiadás nem tesz közzé ellenőrzőösszeget, amellyel a letöltés ellenőrizhető lenne.";
 "Das Repository hat keine Arbeitskopie." = "A tárolónak nincs munkakönyvtára.";
 "Das Repository wird gelesen …" = "A tároló beolvasása…";
 "Das Schreiben der Datei ist abgebrochen." = "A fájl írása megszakadt.";
 "Das Terminal konnte nicht starten: {}" = "A terminál nem tudott elindulni: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "A(z) {} tanúsítványa érvénytelen vagy nem megbízható, ezért az oldal nem töltődik be.";
-"Das installierte Programm startet nicht: {}" = "A telepített program nem indul el: {}";
 "Das ist ein Ordner, keine Datei." = "Ez egy mappa, nem fájl.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Ez nem OpenAI-kulcs (sk-…) és nem Groq-kulcs (gsk_…).";
 "Das kann der Vim-Modus nicht" = "A Vim mód erre nem képes";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "A Mac nem csatlakozik az internethez.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Az oldalsáv, a lapok, a panelek, az ablak címe és a szerkesztő sávjai a felület méretét követik.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "A munkaterület mappája, amelyben a lapjai indulnak.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Az eszközök mappájába nem sikerült írni: {}";
 "Der Ordner ist kein Git-Repository." = "A mappa nem Git-tároló.";
 "Der Ordner ist nicht leer." = "A mappa nem üres.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "A mappa nincs verziókövetés alatt; a Git sem a mappát, sem a tartalmát nem tudja visszaállítani.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "A beállításfájl nem írható: {}";
 "Die Frage wurde abgebrochen." = "A kérdés megszakítva.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "A másik fél elutasította a kapcsolatot.";
-"Die Installation wurde abgebrochen." = "A telepítés megszakadt.";
 "Die Installation wurde nicht bestätigt." = "A telepítés nem lett megerősítve.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "A fájl kódolása ismeretlen, ezért sosem lesz mentve.";
 "Die Regel ist leer." = "A szabály üres.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Ez a kérés már nem vár válaszra.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Ezt a választ a Claude Code adta, nem a modell.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "A(z) {} ezen változata diktálás nélkül készült.";
+"Diese Codex-Version kann das nicht." = "A Codex ezen verziója erre nem képes.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Ebben a fájlban már nincsenek elő nem készített módosítások.";
+"Diese OpenCode-Version kann das nicht." = "Az OpenCode ezen verziója erre nem képes.";
 "Diese Programme laufen noch und werden beendet: {}" = "Ezek a programok még futnak, és leállnak: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Ez a szabály itt nem módosítható.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Ez a munkamenet még nem indított háttérfolyamatot";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Az OpenCode ezen verziója régebbi, mint {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Ezt a verziót nem tesztelték ezzel az appal.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "A szakasz visszaállítása az utolsó commit állapotára";
+"Dieser Agent hat keine Ausgabestile." = "Ennek az ügynöknek nincsenek kimeneti stílusai.";
 "Dieser Agent kann das hier nicht." = "Ez az ügynök itt erre nem képes.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Ez az ügynök nem tud munkamenetet folytatni.";
 "Dieser Agent nimmt keine Berichte an." = "Ez az ügynök nem fogad jelentéseket.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Egy fájl nem olvasható vagy nem írható.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Közbevetett kérdés, amely kimarad a beszélgetésből";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Közbevetett kérdés: az ügynök itt válaszol, és sem a kérdés, sem a válasz nem kerül be a beszélgetésbe.";
+"Eine neuere Version ist da." = "Újabb verzió érhető el.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Hiba vagy ötlet jelentése az Anthropicnak";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Hiba vagy ötlet jelentése az OpenAI-nak";
 "Einen Server mit diesem Namen gibt es schon." = "Már létezik ilyen nevű szerver.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Beviteli mező elrejtése";
 "Eingabefeld ein-/ausblenden" = "Beviteli mező megjelenítése/elrejtése";
 "Eingabefeld einblenden" = "Beviteli mező megjelenítése";
+"Eingebaut" = "Beépített";
 "Eingeben …" = "Megadás…";
+"Eingeschaltet" = "Bekapcsolva";
 "Einklappen" = "Összecsukás";
 "Einmal erlauben" = "Engedélyezés egyszer";
 "Einrückung für diese Datei ändern" = "A fájl behúzásának módosítása";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Nincs „{}” nevű profil.";
 "Es gibt schon ein Profil „{}“." = "Már van „{}” nevű profil.";
 "Etwa {}" = "Például {}";
+"Externe Anmeldung" = "Külső bejelentkezés";
 "Extra hoch" = "Extra magas";
 "Familie:" = "Család:";
 "Farben" = "Színek";
@@ -642,6 +655,7 @@
 "Installieren für" = "Telepítés hatóköre";
 "Installieren …" = "Telepítés…";
 "Installiert" = "Telepítve";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Telepítve. Ezek az appok még bejelentkezést igényelnek: {}";
 "Installiert: Version {}" = "Telepítve: {} verzió";
 "Ja" = "Igen";
 "Jede Zeile läuft sofort als eigener Befehl." = "Minden sor azonnal külön parancsként fut le.";
@@ -719,6 +733,7 @@
 "Liste" = "Lista";
 "Lizenz: MIT oder Apache 2.0" = "Licenc: MIT vagy Apache 2.0";
 "Login-Shell" = "Bejelentkezési shell";
+"Lokal" = "Helyi";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "A helyi módosítások felülíródnának. Előbb commitolja vagy vesse el őket.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "A helyi és a távoli ág eltávolodott egymástól";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "A helyi és a távoli ág eltávolodott egymástól; fast-forward nem lehetséges.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "A Lowspeak kulcsa nem olvasható. Adja meg saját maga a kulcsot.";
 "Lädt …" = "Betöltés…";
+"Längste Serie" = "Leghosszabb sorozat";
 "Läuft" = "Fut";
 "Löschen" = "Törlés";
 "Löschen …" = "Törlés…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Több bejegyzést szóközzel válasszon el.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Többsoros beillesztés előzetes megjelenítése";
 "Meine behalten" = "Saját megtartása";
+"Meiste Tokens an einem Tag" = "Legtöbb token egy nap alatt";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Jelentkezzen be úgy, hogy elindítja a claude parancsot a terminálban: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Jelentkezzen be a böngészőben. Ha a böngésző ezután egy nem betöltődő oldalra jut, illessze be ide annak címét.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Jelentkezzen be a terminálban a „claude” paranccsal; a(z) {} nem olvas és nem tárol hozzáférési adatokat.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Új lapok";
 "Neue Terminal-Sitzung" = "Új terminálmunkamenet";
 "Neue Version holen" = "Frissítés";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "Az új verziókat a piactérnél a „Frissítés” tölti le.";
 "Neuer Arbeitsbereich" = "Új munkaterület";
 "Neuer Arbeitsbereich …" = "Új munkaterület…";
 "Neuer Bereich" = "Új panel";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Ne kérdezze újra";
 "Nicht sichern" = "Ne mentse";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "A verziókövetés alatt nem álló fájlok a kukába kerülnek.";
+"Nicht vertraut" = "Nem megbízható";
 "Nicht vorgemerkte Änderungen" = "Elő nem készített módosítások";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Az elő nem készített módosítások elvesznek, a verziókövetés alatt nem álló fájlok a kukába kerülnek.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Az elő nem készített módosítások elvesznek, a verziókövetés alatt nem álló fájlok és mappák a kukába kerülnek.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Még nincs keresés";
 "Noch nicht geladen" = "Még nincs betöltve";
 "Nummerierte Liste" = "Számozott lista";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Csak csomagból származó plug-inek frissíthetők.";
 "Nur Vorgemerktes stashen" = "Csak az előkészítettek stashelése";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Csak {} formában érhető el, ami itt nem támogatott";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Csak a fájl jogosultságai vagy neve változott.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Ha nem menti, a módosítások elvesznek.";
 "Ohne Sprache" = "Nyelv nélkül";
 "Ohne Titel" = "Névtelen";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "Az OpenCode-nak nincsenek hookjai; ezt a feladatot a plug-injei látják el.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "Az OpenCode-nak még nincs modellje. Csatlakoztasson egy szolgáltatót az „opencode auth login” paranccsal a Terminal alkalmazásban.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "Az OpenCode az „opencode mcp auth” paranccsal jelentkezik be egy szerverre a Terminal alkalmazásban.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "Az OpenCode csak a saját konfigurációjában kapcsolja a skilleket.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "Az OpenCode elment egy engedélyt, ha egy kérést mindig engedélyez.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "Az OpenCode a plug-injeit az opencode.json fájlban kezeli.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "OpenType-funkciók:";
 "Ordner" = "Mappa";
@@ -878,6 +902,7 @@
 "Ordner:" = "Mappa:";
 "Originalgröße" = "Tényleges méret";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Csomag";
 "Passwort" = "Jelszó";
 "Passwort (leer: unverändert)" = "Jelszó (üres: változatlan)";
 "Passwort (optional, im Schlüsselbund)" = "Jelszó (nem kötelező, a kulcskarikában)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Jóváhagyásra váró terv";
 "Plan zurückgegeben" = "Terv visszaküldve";
 "Plan+" = "Terv+";
+"Planen" = "Tervezés";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Gondosan megtervezi a feladatot, mielőtt végrehajtja.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Kérdés nélkül tervez; a tervet Ön hagyja jóvá, utána „Megkerülés” módban folytatódik";
 "Plugin suchen" = "Plug-in keresése";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase folyamatban";
 "Rechte" = "Jobb";
 "Rechte-Modus beim Start" = "Engedélymód induláskor";
+"Rechteprofile" = "Engedélyprofilok";
 "Rechts" = "Jobbra";
 "Rechts teilen" = "Felosztás jobbra";
 "Regel" = "Szabály";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "A Remote Control be van kapcsolva: ez a munkamenet a telefonon és a claude.ai-on is fut";
 "Remote Control ist auf diesem Mac schon belegt" = "A Remote Control már használatban van ezen a Macen";
 "Remote Control ist unterbrochen: {}" = "A Remote Control megszakadt: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "A Remote Control megosztja a Codex-szervert; ezt a config.toml fájlban módosíthatja.";
 "Remote Control verbindet …" = "A Remote Control csatlakozik…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "A Remote Control átveszi a munkamenetet, amint az ügynök elkészült";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: folytatás a Codexben a telefonon";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Az utolsó commit óta törölve";
 "Seit dem letzten Commit geändert" = "Az utolsó commit óta módosítva";
 "Seit dem letzten Commit hinzugefügt" = "Az utolsó commit óta hozzáadva";
+"Seit der Freigabe geändert" = "Módosult a jóváhagyás óta";
 "Seite des Browser-Tabs" = "A böngészőlap oldala";
 "Seite hoch" = "Oldal fel";
 "Seite lädt" = "Az oldal betöltődik";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Táblázat…";
 "Tableiste einblenden" = "Lapsor megjelenítése";
 "Tabs: {}" = "Tabulátorok: {}";
+"Tage in Folge" = "Egymást követő napok";
 "Tastatur:" = "Billentyűzet:";
 "Tastenkürzel" = "Billentyűparancsok";
 "Terminal" = "Terminál";
@@ -1098,6 +1128,7 @@
 "Titel" = "Cím";
 "To-dos" = "Teendők";
 "To-dos: {} von {} erledigt" = "Teendők: {} / {} kész";
+"Tokens insgesamt" = "Összes token";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "A Beállítások „Ügynök” részében adjon meg egy szolgáltatót a kulcsával, és válasszon modellt, vagy állítsa be az Ollamát vagy az LM Studiót.";
 "Transkribiere …" = "Átírás…";
 "Transkription:" = "Átírás:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Kapcsolat: {}";
 "Verbindung zu {} fehlgeschlagen" = "Nem sikerült kapcsolódni: {}";
 "Verbindung zu {} getrennt" = "Megszakadt a kapcsolat: {}";
+"Verbrauch" = "Felhasználás";
 "Verbunden" = "Csatlakozva";
 "Verdichte …" = "Tömörítés…";
 "Verdichtet sich selbst ab {} Tokens" = "{} tokentől magától tömörít";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "{} verzió · {}";
 "Vertrauen" = "Megbízom";
 "Vertrauen entziehen" = "Bizalom visszavonása";
+"Vertraut" = "Megbízható";
+"Verwaltet" = "Felügyelt";
 "Verwerfen" = "Elvetés";
 "Verwerfen …" = "Elvetés…";
 "Vim-Register ist die Zwischenablage" = "A Vim-regiszter a vágólap";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "További elemek";
 "Weitere Ordner" = "További mappák";
 "Weitersuchen" = "Következő keresése";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nem egyértelmű, melyik szolgáltatótól kell kijelentkezni. Jelentkezzen ki az „opencode auth logout” paranccsal a Terminal alkalmazásban.";
 "Weniger zeigen" = "Kevesebb";
 "Wer angemeldet ist, und abmelden" = "Ki van bejelentkezve, és kijelentkezés";
 "Werkzeug" = "Eszköz";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Újrapróbálkozás… ({}. kísérlet / {})";
 "Wiederholen" = "Ismét";
 "Wird abgebrochen …" = "Megszakítás…";
+"Wird aktualisiert …" = "Frissítés…";
 "Wird ausgeführt …" = "Futtatás…";
 "Wird fortgesetzt …" = "Folytatás…";
 "Wird gesucht …" = "Keresés …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Mivel indulnak az új munkamenetek, amíg a lapon mást nem választasz. Az üres mezők az ügynök saját beállításaira bízzák a választást.";
 "Worktree wird angelegt …" = "Worktree létrehozása…";
 "Worktrees" = "Munkafák";
+"Wählbar in der config.toml" = "A config.toml fájlban választható";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Válasszon ki a mezőben egy bejelentkezést a Jelszavak appból; az app beírja az oldal űrlapjába, és nem tárolja.";
 "Zeichensatz laut .editorconfig: {}" = "Karakterkészlet az .editorconfig szerint: {}";
 "Zeigen" = "Megjelenítés";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Visszaállítás";
 "Zurückspulen" = "Visszatekerés";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Visszatekerés elutasítva, a munkamenet visszalépés nélkül folytatódik";
+"Zusammenarbeit" = "Együttműködés";
 "Zusammenführen" = "Összefésülés";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Az összefésülés merge commitot hoz létre; a rebase az Ön commitjait a távoli tároló új commitjaira helyezi. Egyik sem dob el semmit.";
 "Zusammenführung abbrechen?" = "Megszakítja az összefésülést?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} ütközés még feloldatlan.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} szabály. A munkamenetből vagy a szervezettől származó szabályok itt nem módosíthatók.";
+"{} Tage" = "{} nap";
 "{} Tokens" = "{} token";
 "{} Tokens Kontext" = "{} token kontextus";
 "{} Tokens frei" = "{} token felszabadítva";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} ó";
 "{} h {} min" = "{} ó {} perc";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "A(z) {} nem fér hozzá a mikrofonhoz. Engedélyezze a Rendszerbeállítások Adatvédelem és biztonság > Mikrofon részében.";
-"{} hat zu lange gebraucht und wurde beendet." = "A(z) {} túl sokáig futott, ezért le lett állítva.";
 "{} installieren?" = "Telepíti a következőt: {}?";
-"{} ist fehlgeschlagen: {}" = "A(z) {} futása nem sikerült: {}";
 "{} ist fertig." = "A(z) {} elkészült.";
 "{} ist mehrfach belegt: {}" = "{} többször is hozzá van rendelve: {}";
 "{} ist nicht gestartet" = "A(z) {} nem indult el";
 "{} ist nicht installiert" = "A(z) {} nincs telepítve";
-"{} ist nicht installiert." = "A(z) {} nincs telepítve.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nem olvasható, ezért változatlan marad, hogy egyetlen telepített verzió se vesszen el.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "A(z) {} visszaállítása nem sikerült";

@@ -126,6 +126,7 @@
 "Aufzählung" = "Llista amb vinyetes";
 "Aus" = "Desactivat";
 "Aus der Warteschlange nehmen" = "Elimina de la cua";
+"Aus {} Unterhaltungen gelernt." = "Ha après de {} converses.";
 "Ausblenden, wenn es den Fokus verliert" = "Amaga quan perd el focus";
 "Ausfüllen" = "Emplena";
 "Ausgabe ausklappen" = "Desplegar la sortida";
@@ -222,9 +223,17 @@
 "Code" = "Codi";
 "Codeblock" = "Bloc de codi";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex necessita un inici de sessió. Inicia la sessió al terminal amb “codex login”.";
+"Codex hat keine Ausgabestile mehr." = "Codex ja no té estils de sortida.";
 "Codex hat keine Verbindung zu OpenAI" = "Codex no té connexió amb OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex només instal·la connectors per a tots els teus projectes.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex fa servir perfils de permisos en lloc de regles individuals; el perfil és a /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex no coneix el connector “{}”.";
+"Codex plant ab jetzt zuerst." = "Ara Codex planifica primer.";
+"Codex plant nicht mehr zuerst." = "Codex ja no planifica primer.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex només activa i desactiva connectors al seu config.toml.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex només activa, desactiva i elimina servidors al seu config.toml.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex envia a OpenAI: la teva descripció i els logs d’aquesta sessió, amb les ordres i els camins que contenen.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex només modifica hooks als seus propis fitxers.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "El document encara no té cap fitxer.";
 "Das Dokument ist schreibgeschützt." = "El document és només de lectura.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "El camp del dictat ja no és obert. El text és al porta-retalls.";
+"Das Gedächtnis wird noch aufgebaut." = "La memòria encara s’està creant.";
 "Das Programm hat sich beim Start beendet: {}" = "El programa s’ha aturat en iniciar-se: {}";
 "Das Programm hat sich ohne Meldung beendet." = "El programa s’ha aturat sense cap missatge.";
 "Das Programm ist nicht installiert." = "El programa no està instal·lat.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "L’app només carrega el registre quan tu ho demanes; només instal·la després de la teva confirmació, comprovant la suma de verificació de la versió.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "El registre no indica cap suma de verificació; la descàrrega no es verificarà.";
 "Das Register wurde nicht geladen" = "No s’ha carregat el registre";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "La versió publicada no indica cap suma de verificació per comprovar la descàrrega.";
 "Das Repository hat keine Arbeitskopie." = "El repositori no té cap còpia de treball.";
 "Das Repository wird gelesen …" = "Llegint el repositori…";
 "Das Schreiben der Datei ist abgebrochen." = "S’ha interromput l’escriptura del fitxer.";
 "Das Terminal konnte nicht starten: {}" = "No s’ha pogut iniciar el terminal: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "El certificat del servidor {} no és vàlid o no és de confiança; per això la pàgina no es carrega.";
-"Das installierte Programm startet nicht: {}" = "El programa instal·lat no s’inicia: {}";
 "Das ist ein Ordner, keine Datei." = "Això és una carpeta, no un fitxer.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Això no és una clau d’OpenAI (sk-…) ni de Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "El mode Vim no pot fer això";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "El Mac no està connectat a internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "La barra lateral, les pestanyes, els panells, el títol de la finestra i les barres de l’editor segueixen la mida de la interfície.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "La carpeta de l’espai de treball, on comencen les seves pestanyes.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "No s’ha pogut escriure a la carpeta d’eines: {}";
 "Der Ordner ist kein Git-Repository." = "La carpeta no és un repositori de Git.";
 "Der Ordner ist nicht leer." = "La carpeta no és buida.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "La carpeta no té seguiment; Git no la pot restaurar, ni tampoc el que conté.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "No es pot escriure el fitxer de configuració: {}";
 "Die Frage wurde abgebrochen." = "S’ha cancel·lat la pregunta.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "L’altre extrem ha rebutjat la connexió.";
-"Die Installation wurde abgebrochen." = "S’ha cancel·lat la instal·lació.";
 "Die Installation wurde nicht bestätigt." = "No s’ha confirmat la instal·lació.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "La codificació del fitxer és desconeguda; no es desa mai.";
 "Die Regel ist leer." = "La regla és buida.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Aquesta sol·licitud ja no espera cap resposta.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Aquesta resposta l’ha donat Claude Code, no el model.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Aquesta compilació de {} no inclou el dictat.";
+"Diese Codex-Version kann das nicht." = "Aquesta versió de Codex no pot fer això.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Aquest fitxer ja no té canvis no preparats.";
+"Diese OpenCode-Version kann das nicht." = "Aquesta versió d’OpenCode no pot fer això.";
 "Diese Programme laufen noch und werden beendet: {}" = "Aquests programes encara s’estan executant i es tancaran: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Aquesta regla no es pot canviar aquí.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Aquesta sessió encara no ha iniciat cap procés en segon pla";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Aquesta versió d’OpenCode és anterior a {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Aquesta versió no s’ha provat amb aquesta app.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Reverteix aquest fragment a l’estat de l’últim commit";
+"Dieser Agent hat keine Ausgabestile." = "Aquest agent no té estils de sortida.";
 "Dieser Agent kann das hier nicht." = "Aquest agent no pot fer això aquí.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Aquest agent no pot continuar una sessió.";
 "Dieser Agent nimmt keine Berichte an." = "Aquest agent no accepta informes.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "No s’ha pogut llegir o escriure un fitxer.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Una pregunta al marge que no entra a la conversa";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Una pregunta al marge: l’agent respon aquí, i ni la pregunta ni la resposta entren a la conversa.";
+"Eine neuere Version ist da." = "Hi ha una versió més nova.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Informa Anthropic d’un error o d’una idea";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Informa OpenAI d’un error o d’una idea";
 "Einen Server mit diesem Namen gibt es schon." = "Ja hi ha un servidor amb aquest nom.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Ocultar el camp d’entrada";
 "Eingabefeld ein-/ausblenden" = "Mostrar/ocultar el camp d’entrada";
 "Eingabefeld einblenden" = "Mostrar el camp d’entrada";
+"Eingebaut" = "Integrat";
 "Eingeben …" = "Introdueix…";
+"Eingeschaltet" = "Activat";
 "Einklappen" = "Contreu";
 "Einmal erlauben" = "Permet una vegada";
 "Einrückung für diese Datei ändern" = "Canvia el sagnat d’aquest fitxer";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "No hi ha cap perfil «{}».";
 "Es gibt schon ein Profil „{}“." = "Ja existeix un perfil «{}».";
 "Etwa {}" = "Per exemple {}";
+"Externe Anmeldung" = "Inici de sessió extern";
 "Extra hoch" = "Molt alt";
 "Familie:" = "Família:";
 "Farben" = "Colors";
@@ -642,6 +655,7 @@
 "Installieren für" = "Instal·la per a";
 "Installieren …" = "Instal·la…";
 "Installiert" = "Instal·lats";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Instal·lat. Aquestes apps encara necessiten un inici de sessió: {}";
 "Installiert: Version {}" = "Instal·lat: versió {}";
 "Ja" = "Sí";
 "Jede Zeile läuft sofort als eigener Befehl." = "Cada línia s’executa immediatament com a ordre pròpia.";
@@ -719,6 +733,7 @@
 "Liste" = "Llista";
 "Lizenz: MIT oder Apache 2.0" = "Llicència: MIT o Apache 2.0";
 "Login-Shell" = "Shell d’inici de sessió";
+"Lokal" = "Local";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Se sobreescriurien canvis locals. Primer fes‑ne commit o descarta’ls.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "La branca local i la remota han divergit";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "La branca local i la remota han divergit; no es pot fer un fast-forward.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "No s’ha pogut llegir la clau de Lowspeak. Introdueix la clau tu mateix.";
 "Lädt …" = "Carregant…";
+"Längste Serie" = "Ratxa més llarga";
 "Läuft" = "En execució";
 "Löschen" = "Eliminar";
 "Löschen …" = "Elimina…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Separa diverses entrades amb espais.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Mostrar primer els enganxaments de diverses línies";
 "Meine behalten" = "Conserva la meva";
+"Meiste Tokens an einem Tag" = "Més tokens en un dia";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Inicia la sessió executant claude en un terminal: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Inicia la sessió al navegador. Si després el navegador acaba en una pàgina que no es carrega, enganxa’n l’adreça aquí.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Inicia la sessió en un terminal amb “claude”; {} no llegeix ni desa cap credencial.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Pestanyes noves";
 "Neue Terminal-Sitzung" = "Sessió de terminal nova";
 "Neue Version holen" = "Actualitza";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "“Actualitza” al mercat obté les versions noves.";
 "Neuer Arbeitsbereich" = "Espai de treball nou";
 "Neuer Arbeitsbereich …" = "Espai de treball nou…";
 "Neuer Bereich" = "Panell nou";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "No tornis a preguntar-ho";
 "Nicht sichern" = "No desis";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "Els fitxers sense seguiment es traslladaran a la paperera.";
+"Nicht vertraut" = "No és de confiança";
 "Nicht vorgemerkte Änderungen" = "Canvis no preparats";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Es perdran els canvis no preparats i els fitxers sense seguiment es traslladaran a la paperera.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Es perdran els canvis no preparats i els fitxers i les carpetes sense seguiment es traslladaran a la paperera.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Encara no hi ha cap cerca";
 "Noch nicht geladen" = "Encara no s’ha carregat";
 "Nummerierte Liste" = "Llista numerada";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Només es poden actualitzar els connectors d’un paquet.";
 "Nur Vorgemerktes stashen" = "Fes stash només dels canvis preparats";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Només disponible com a {}, que aquí no és compatible";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Només han canviat els permisos o el nom del fitxer.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Els canvis es perdran si no els deses.";
 "Ohne Sprache" = "Sense llenguatge";
 "Ohne Titel" = "Sense títol";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode no té hooks; els seus connectors fan aquesta feina.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode encara no té cap model. Connecta un proveïdor amb “opencode auth login” al Terminal.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode inicia la sessió en un servidor amb “opencode mcp auth” al Terminal.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode només activa i desactiva les habilitats a la seva configuració.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode desa un permís quan permets sempre una sol·licitud.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode gestiona els seus connectors a opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "Funcions OpenType:";
 "Ordner" = "Carpeta";
@@ -878,6 +902,7 @@
 "Ordner:" = "Carpeta:";
 "Originalgröße" = "Mida real";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Paquet";
 "Passwort" = "Contrasenya";
 "Passwort (leer: unverändert)" = "Contrasenya (buit: sense canvis)";
 "Passwort (optional, im Schlüsselbund)" = "Contrasenya (opcional, al clauer)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Pla per aprovar";
 "Plan zurückgegeben" = "Pla retornat";
 "Plan+" = "Pla+";
+"Planen" = "Planifica";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Planifica la tasca amb cura abans d’executar-la.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Planifica sense preguntar; tu aproves el pla i després continua amb “Omet els permisos”";
 "Plugin suchen" = "Cerca connectors";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase en curs";
 "Rechte" = "Dreta";
 "Rechte-Modus beim Start" = "Mode de permisos en engegar";
+"Rechteprofile" = "Perfils de permisos";
 "Rechts" = "Dreta";
 "Rechts teilen" = "Dividir a la dreta";
 "Regel" = "Regla";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control està activat: aquesta sessió també s’executa al telèfon i a claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control ja està en ús en aquest Mac";
 "Remote Control ist unterbrochen: {}" = "Remote Control s’ha interromput: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control comparteix el servidor de Codex; canvia-ho a config.toml.";
 "Remote Control verbindet …" = "Remote Control s’està connectant…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control assumirà la sessió quan l’agent hagi acabat";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: continua a Codex al telèfon";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Eliminat des de l’últim commit";
 "Seit dem letzten Commit geändert" = "Modificat des de l’últim commit";
 "Seit dem letzten Commit hinzugefügt" = "Afegit des de l’últim commit";
+"Seit der Freigabe geändert" = "Modificat des de l’aprovació";
 "Seite des Browser-Tabs" = "Pàgina de la pestanya del navegador";
 "Seite hoch" = "Pàgina amunt";
 "Seite lädt" = "Carregant la pàgina";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Taula…";
 "Tableiste einblenden" = "Mostra la barra de pestanyes";
 "Tabs: {}" = "Tabulacions: {}";
+"Tage in Folge" = "Dies seguits";
 "Tastatur:" = "Teclat:";
 "Tastenkürzel" = "Dreceres de teclat";
 "Terminal" = "Terminal";
@@ -1098,6 +1128,7 @@
 "Titel" = "Títol";
 "To-dos" = "Tasques pendents";
 "To-dos: {} von {} erledigt" = "Tasques pendents: {} de {} fetes";
+"Tokens insgesamt" = "Tokens en total";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "A la configuració, a “Agent”, introdueix un proveïdor amb la seva clau i tria un model, o configura Ollama o LM Studio.";
 "Transkribiere …" = "Transcrivint…";
 "Transkription:" = "Transcripció:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Connexió amb {}";
 "Verbindung zu {} fehlgeschlagen" = "Ha fallat la connexió amb {}";
 "Verbindung zu {} getrennt" = "S’ha perdut la connexió amb {}";
+"Verbrauch" = "Consum";
 "Verbunden" = "Connectat";
 "Verdichte …" = "Compactant…";
 "Verdichtet sich selbst ab {} Tokens" = "Es compacta automàticament a partir de {} tokens";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Versió {} · {}";
 "Vertrauen" = "Confia";
 "Vertrauen entziehen" = "Retira la confiança";
+"Vertraut" = "De confiança";
+"Verwaltet" = "Gestionat";
 "Verwerfen" = "Descarta";
 "Verwerfen …" = "Descarta…";
 "Vim-Register ist die Zwischenablage" = "El registre de Vim és el porta-retalls";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Més elements";
 "Weitere Ordner" = "Altres carpetes";
 "Weitersuchen" = "Buscar el següent";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "No queda clar de quin proveïdor s’ha de tancar la sessió. Tanca la sessió amb “opencode auth logout” al Terminal.";
 "Weniger zeigen" = "Mostra’n menys";
 "Wer angemeldet ist, und abmelden" = "Qui té la sessió iniciada, i tancar la sessió";
 "Werkzeug" = "Eina";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Tornant‑ho a provar… (intent {} de {})";
 "Wiederholen" = "Refer";
 "Wird abgebrochen …" = "Anul·lant…";
+"Wird aktualisiert …" = "Actualitzant…";
 "Wird ausgeführt …" = "Executant…";
 "Wird fortgesetzt …" = "Continuant…";
 "Wird gesucht …" = "Cercant …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Amb què comencen les sessions noves fins que triïs una altra cosa a la pestanya. Els camps buits deixen l’elecció a la configuració de l’agent.";
 "Worktree wird angelegt …" = "Creant el worktree…";
 "Worktrees" = "Worktrees";
+"Wählbar in der config.toml" = "Seleccionable a config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Tria al camp un inici de sessió de Contrasenyes; l’app l’emplena al formulari de la pàgina i no el conserva.";
 "Zeichensatz laut .editorconfig: {}" = "Joc de caràcters segons .editorconfig: {}";
 "Zeigen" = "Mostra";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Reverteix";
 "Zurückspulen" = "Retrocedeix";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "S’ha rebutjat el retrocés; la sessió continua sense retrocedir";
+"Zusammenarbeit" = "Col·laboració";
 "Zusammenführen" = "Fusiona";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "“Fusiona” crea un commit de fusió; “Rebase” posa els teus commits damunt dels nous del remot. Cap de les dues opcions descarta res.";
 "Zusammenführung abbrechen?" = "Vols anul·lar la fusió?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "Encara hi ha {} conflictes oberts.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} regles. Les regles de la sessió o de l’organització no es poden canviar aquí.";
+"{} Tage" = "{} dies";
 "{} Tokens" = "{} tokens";
 "{} Tokens Kontext" = "{} tokens de context";
 "{} Tokens frei" = "{} tokens alliberats";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} h";
 "{} h {} min" = "{} h {} min";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} no té accés al micròfon. Dona‑li accés a Configuració del Sistema, a Privacitat i seguretat > Micròfon.";
-"{} hat zu lange gebraucht und wurde beendet." = "{} ha trigat massa i s’ha aturat.";
 "{} installieren?" = "Vols instal·lar {}?";
-"{} ist fehlgeschlagen: {}" = "{} ha fallat: {}";
 "{} ist fertig." = "{} ha acabat.";
 "{} ist mehrfach belegt: {}" = "{} està assignat més d’una vegada: {}";
 "{} ist nicht gestartet" = "{} no s’ha iniciat";
 "{} ist nicht installiert" = "{} no està instal·lat";
-"{} ist nicht installiert." = "{} no està instal·lat.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} no es pot llegir i es queda com està perquè no es perdi cap versió instal·lada.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "No s’ha pogut revertir {}";

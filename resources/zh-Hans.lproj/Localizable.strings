@@ -126,6 +126,7 @@
 "Aufzählung" = "项目符号列表";
 "Aus" = "关";
 "Aus der Warteschlange nehmen" = "从队列中移除";
+"Aus {} Unterhaltungen gelernt." = "已从 {} 次对话中学习。";
 "Ausblenden, wenn es den Fokus verliert" = "失去焦点时隐藏";
 "Ausfüllen" = "填充";
 "Ausgabe ausklappen" = "展开输出";
@@ -222,9 +223,17 @@
 "Code" = "代码";
 "Codeblock" = "代码块";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex 需要登录。请在终端中使用“codex login”登录。";
+"Codex hat keine Ausgabestile mehr." = "Codex 不再有输出样式。";
 "Codex hat keine Verbindung zu OpenAI" = "Codex 未连接到 OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex 只能为你的所有项目安装插件。";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex 使用权限配置文件而非单独的规则；配置文件位于 /config 下。";
+"Codex kennt das Plugin „{}“ nicht." = "Codex 不认识插件“{}”。";
+"Codex plant ab jetzt zuerst." = "Codex 现在会先做计划。";
+"Codex plant nicht mehr zuerst." = "Codex 不再先做计划。";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex 仅在其 config.toml 中打开或关闭插件。";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex 仅在其 config.toml 中切换和移除服务器。";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex 会向 OpenAI 发送：你的描述和此会话的日志，包括其中的命令和路径。";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex 仅在自己的文件中更改钩子。";
 "Codex:" = "Codex：";
 "Codex: {}" = "Codex：{}";
 "Commit" = "提交";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "该文稿还没有文件。";
 "Das Dokument ist schreibgeschützt." = "该文稿为只读。";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "接收听写的输入栏已关闭。文本已在剪贴板中。";
+"Das Gedächtnis wird noch aufgebaut." = "记忆仍在建立中。";
 "Das Programm hat sich beim Start beendet: {}" = "程序在启动时退出：{}";
 "Das Programm hat sich ohne Meldung beendet." = "程序已退出，没有留下消息。";
 "Das Programm ist nicht installiert." = "此程序未安装。";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "App 仅在你要求时加载注册表；仅在你确认后安装，并按该版本的校验和进行检查。";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "注册表未提供校验和；下载内容不会经过校验。";
 "Das Register wurde nicht geladen" = "注册表未载入";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "该发行版未公布可用于校验下载内容的校验和。";
 "Das Repository hat keine Arbeitskopie." = "此仓库没有工作区。";
 "Das Repository wird gelesen …" = "正在读取仓库…";
 "Das Schreiben der Datei ist abgebrochen." = "文件写入已中止。";
 "Das Terminal konnte nicht starten: {}" = "终端无法启动：{}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} 的证书无效或不受信任，因此无法载入页面。";
-"Das installierte Programm startet nicht: {}" = "已安装的程序无法启动：{}";
 "Das ist ein Ordner, keine Datei." = "这是文件夹，不是文件。";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "这不是 OpenAI（sk-…）或 Groq（gsk_…）的密钥。";
 "Das kann der Vim-Modus nicht" = "Vim 模式无法执行此操作";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "这台 Mac 未接入互联网。";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "边栏、标签页、面板、窗口标题和编辑器的栏跟随界面大小。";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "工作区的文件夹，其标签页从这里开始。";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "无法写入工具文件夹：{}";
 "Der Ordner ist kein Git-Repository." = "此文件夹不是 Git 仓库。";
 "Der Ordner ist nicht leer." = "文件夹不为空。";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "此文件夹未被跟踪；Git 无法恢复它及其中的内容。";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "无法写入设置文件：{}";
 "Die Frage wurde abgebrochen." = "问题已取消。";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "对方拒绝了连接。";
-"Die Installation wurde abgebrochen." = "安装已取消。";
 "Die Installation wurde nicht bestätigt." = "安装未获确认。";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "该文件的编码未知，永远不会被保存。";
 "Die Regel ist leer." = "规则为空。";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "此请求已不再等待回复。";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "此回答来自 Claude Code，而不是模型。";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "此 {} 版本未包含听写功能。";
+"Diese Codex-Version kann das nicht." = "此版本的 Codex 无法执行此操作。";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "此文件已没有未暂存的更改。";
+"Diese OpenCode-Version kann das nicht." = "此版本的 OpenCode 无法执行此操作。";
 "Diese Programme laufen noch und werden beendet: {}" = "以下程序仍在运行，将被结束：{}";
 "Diese Regel lässt sich hier nicht ändern." = "无法在这里更改此规则。";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "此会话尚未启动任何后台进程";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "此版本的 OpenCode 早于 {}。";
 "Diese Version wurde mit dieser App nicht erprobt." = "此版本未经此 App 测试。";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "将此变更块还原为上次提交时的状态";
+"Dieser Agent hat keine Ausgabestile." = "此智能体没有输出样式。";
 "Dieser Agent kann das hier nicht." = "此智能体无法在这里执行此操作。";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "此智能体无法继续会话。";
 "Dieser Agent nimmt keine Berichte an." = "此智能体不接受报告。";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "无法读取或写入某个文件。";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "不会进入对话内容的顺便提问";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "顺便提问：智能体会在这里回答，问题和回答都不会进入对话内容。";
+"Eine neuere Version ist da." = "有更新的版本可用。";
 "Einen Fehler oder eine Idee an Anthropic melden" = "向 Anthropic 报告错误或想法";
 "Einen Fehler oder eine Idee an OpenAI melden" = "向 OpenAI 报告错误或想法";
 "Einen Server mit diesem Namen gibt es schon." = "已存在同名服务器。";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "隐藏输入栏";
 "Eingabefeld ein-/ausblenden" = "显示/隐藏输入栏";
 "Eingabefeld einblenden" = "显示输入栏";
+"Eingebaut" = "内建";
 "Eingeben …" = "输入…";
+"Eingeschaltet" = "已开启";
 "Einklappen" = "折叠";
 "Einmal erlauben" = "允许一次";
 "Einrückung für diese Datei ändern" = "更改此文件的缩进";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "没有描述文件“{}”。";
 "Es gibt schon ein Profil „{}“." = "描述文件“{}”已存在。";
 "Etwa {}" = "例如 {}";
+"Externe Anmeldung" = "外部登录";
 "Extra hoch" = "超高";
 "Familie:" = "字体系列：";
 "Farben" = "颜色";
@@ -642,6 +655,7 @@
 "Installieren für" = "安装范围";
 "Installieren …" = "安装…";
 "Installiert" = "已安装";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "已安装。这些 App 仍需登录：{}";
 "Installiert: Version {}" = "已安装：版本 {}";
 "Ja" = "是";
 "Jede Zeile läuft sofort als eigener Befehl." = "每一行都会立即作为单独的命令运行。";
@@ -719,6 +733,7 @@
 "Liste" = "列表";
 "Lizenz: MIT oder Apache 2.0" = "许可证：MIT 或 Apache 2.0";
 "Login-Shell" = "登录 Shell";
+"Lokal" = "本地";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "本地更改将被覆盖。请先提交或放弃这些更改。";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "本地分支和远程分支已分叉";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "本地分支和远程分支已分叉；无法快进。";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak：";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "无法读取 Lowspeak 的密钥。请自行输入密钥。";
 "Lädt …" = "正在载入…";
+"Längste Serie" = "最长连续记录";
 "Läuft" = "正在运行";
 "Löschen" = "删除";
 "Löschen …" = "删除…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "多个条目用空格分隔。";
 "Mehrzeiliges Einsetzen vorher zeigen" = "先显示多行粘贴";
 "Meine behalten" = "保留我的版本";
+"Meiste Tokens an einem Tag" = "单日最多 Token";
 "Melde dich an, indem du claude im Terminal startest: {}" = "请在终端中运行 claude 进行登录：{}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "请在浏览器中登录。如果浏览器随后停在一个无法载入的页面上，请将该页面的地址粘贴到这里。";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "请在终端中运行“claude”进行登录；{} 从不读取或存储访问凭证。";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "新标签页";
 "Neue Terminal-Sitzung" = "新建终端会话";
 "Neue Version holen" = "更新";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "在市场处点按“刷新”可获取新版本。";
 "Neuer Arbeitsbereich" = "新建工作区";
 "Neuer Arbeitsbereich …" = "新建工作区…";
 "Neuer Bereich" = "新建窗格";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "不再询问";
 "Nicht sichern" = "不保存";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "未跟踪的文件将移到废纸篓。";
+"Nicht vertraut" = "未受信任";
 "Nicht vorgemerkte Änderungen" = "未暂存的更改";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "未暂存的更改将会丢失，未跟踪的文件将移到废纸篓。";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "未暂存的更改将会丢失，未跟踪的文件和文件夹将移到废纸篓。";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "尚未搜索";
 "Noch nicht geladen" = "尚未载入";
 "Nummerierte Liste" = "编号列表";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "只有来自软件包的插件才能更新。";
 "Nur Vorgemerktes stashen" = "仅储藏已暂存的更改";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "仅以 {} 形式提供，此处不支持";
 "Nur die Dateirechte oder der Name haben sich geändert." = "只有文件权限或名称发生了更改。";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "如果不保存，你的更改将会丢失。";
 "Ohne Sprache" = "无语言";
 "Ohne Titel" = "未命名";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode 没有钩子；由其插件承担这项任务。";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode 还没有模型。请在“终端”中使用“opencode auth login”连接提供商。";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode 在“终端”中通过“opencode mcp auth”登录服务器。";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode 仅在其配置中打开或关闭技能。";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "当你始终允许某个请求时，OpenCode 会保存一项权限。";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode 在 opencode.json 中管理其插件。";
 "OpenCode: {}" = "OpenCode：{}";
 "OpenType-Features:" = "OpenType 功能：";
 "Ordner" = "文件夹";
@@ -878,6 +902,7 @@
 "Ordner:" = "文件夹：";
 "Originalgröße" = "实际大小";
 "PDF: {}" = "PDF：{}";
+"Paket" = "软件包";
 "Passwort" = "密码";
 "Passwort (leer: unverändert)" = "密码(留空:不变)";
 "Passwort (optional, im Schlüsselbund)" = "密码(可选,存储在钥匙串中)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "待批准的计划";
 "Plan zurückgegeben" = "已退回计划";
 "Plan+" = "计划+";
+"Planen" = "计划";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "在执行前仔细规划任务。";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "规划时不再询问；计划由你批准，之后以“绕过”模式继续";
 "Plugin suchen" = "搜索插件";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "正在变基";
 "Rechte" = "右侧";
 "Rechte-Modus beim Start" = "启动时的权限模式";
+"Rechteprofile" = "权限配置文件";
 "Rechts" = "右侧";
 "Rechts teilen" = "向右拆分";
 "Regel" = "规则";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control 已打开：此会话也在手机和 claude.ai 上运行";
 "Remote Control ist auf diesem Mac schon belegt" = "此 Mac 上的 Remote Control 已被占用";
 "Remote Control ist unterbrochen: {}" = "Remote Control 已中断：{}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control 共享 Codex 服务器；请在 config.toml 中更改。";
 "Remote Control verbindet …" = "Remote Control 正在连接…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "智能体完成后，Remote Control 将接管此会话";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control：在手机上的 Codex 中继续";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "自上次提交以来已删除";
 "Seit dem letzten Commit geändert" = "自上次提交以来已更改";
 "Seit dem letzten Commit hinzugefügt" = "自上次提交以来已添加";
+"Seit der Freigabe geändert" = "批准后已更改";
 "Seite des Browser-Tabs" = "浏览器标签页的页面";
 "Seite hoch" = "向上翻页";
 "Seite lädt" = "页面正在载入";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "表格…";
 "Tableiste einblenden" = "显示标签页栏";
 "Tabs: {}" = "制表符：{}";
+"Tage in Folge" = "连续天数";
 "Tastatur:" = "键盘：";
 "Tastenkürzel" = "快捷键";
 "Terminal" = "终端";
@@ -1098,6 +1128,7 @@
 "Titel" = "标题";
 "To-dos" = "待办事项";
 "To-dos: {} von {} erledigt" = "待办事项：已完成 {}/{}";
+"Tokens insgesamt" = "Token 总数";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "请在“设置”的“智能体”中填入一个提供商及其密钥并选取模型，或者设置 Ollama 或 LM Studio。";
 "Transkribiere …" = "正在转写…";
 "Transkription:" = "转写：";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "与 {} 的连接";
 "Verbindung zu {} fehlgeschlagen" = "连接到 {} 失败";
 "Verbindung zu {} getrennt" = "与 {} 的连接已断开";
+"Verbrauch" = "用量";
 "Verbunden" = "已连接";
 "Verdichte …" = "正在压缩…";
 "Verdichtet sich selbst ab {} Tokens" = "达到 {} Token 时自动压缩";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "版本 {} · {}";
 "Vertrauen" = "信任";
 "Vertrauen entziehen" = "撤销信任";
+"Vertraut" = "受信任";
+"Verwaltet" = "受管理";
 "Verwerfen" = "放弃";
 "Verwerfen …" = "放弃…";
 "Vim-Register ist die Zwischenablage" = "Vim 寄存器即剪贴板";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "更多元素";
 "Weitere Ordner" = "其他文件夹";
 "Weitersuchen" = "查找下一个";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "不清楚要退出哪个提供商的登录。请在“终端”中使用“opencode auth logout”退出登录。";
 "Weniger zeigen" = "显示更少";
 "Wer angemeldet ist, und abmelden" = "当前登录者及退出登录";
 "Werkzeug" = "工具";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "正在重试…（第 {} 次，共 {} 次）";
 "Wiederholen" = "重做";
 "Wird abgebrochen …" = "正在中止…";
+"Wird aktualisiert …" = "正在更新…";
 "Wird ausgeführt …" = "正在运行…";
 "Wird fortgesetzt …" = "正在继续…";
 "Wird gesucht …" = "正在查找 …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "在你于标签页中另行选择之前，新会话以此开始。留空的字段由智能体自身的设置决定。";
 "Worktree wird angelegt …" = "正在创建工作树…";
 "Worktrees" = "工作树";
+"Wählbar in der config.toml" = "可在 config.toml 中选择";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "在输入栏中从“密码”App 选择登录信息；此 App 会将其填入页面表单，且不会保留。";
 "Zeichensatz laut .editorconfig: {}" = ".editorconfig 指定的字符集：{}";
 "Zeigen" = "显示";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "还原";
 "Zurückspulen" = "回退";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "回退请求被拒绝，会话继续进行，不回退";
+"Zusammenarbeit" = "协作";
 "Zusammenführen" = "合并";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "合并会创建一个合并提交；变基会把你的提交放到远程仓库的新提交之上。两者都不会丢弃任何内容。";
 "Zusammenführung abbrechen?" = "要中止合并吗？";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "仍有 {} 个冲突未解决。";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} 条规则。来自会话或组织的规则无法在这里更改。";
+"{} Tage" = "{} 天";
 "{} Tokens" = "{} Token";
 "{} Tokens Kontext" = "上下文 {} Token";
 "{} Tokens frei" = "释放了 {} Token";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} 小时";
 "{} h {} min" = "{} 小时 {} 分钟";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} 无权访问麦克风。请在“系统设置”>“隐私与安全性”>“麦克风”中允许访问。";
-"{} hat zu lange gebraucht und wurde beendet." = "{} 耗时过长，已被终止。";
 "{} installieren?" = "要安装 {} 吗？";
-"{} ist fehlgeschlagen: {}" = "{} 失败：{}";
 "{} ist fertig." = "{} 已完成。";
 "{} ist mehrfach belegt: {}" = "{}被多次分配：{}";
 "{} ist nicht gestartet" = "{} 尚未启动";
 "{} ist nicht installiert" = "{} 未安装";
-"{} ist nicht installiert." = "{} 未安装。";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "无法读取 {}，它将保持原样，以免丢失任何已安装的版本。";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "无法回滚 {}";

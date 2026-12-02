@@ -3,13 +3,13 @@
 
 use std::cell::RefCell;
 
+use ide_session::{Handle, RemoteControl};
 use objc2::rc::Retained;
 use objc2::runtime::Sel;
 use objc2::sel;
 use objc2_app_kit::{NSMenu, NSView, NSWorkspace};
 use objc2_foundation::NSURL;
 use splat_i18n::{t, tf};
-use term_agents::{Handle, RemoteControl};
 
 use super::acp::Agent;
 use super::actions::{REMOTE_COPY, REMOTE_END, REMOTE_OPEN, copy_text, index_tag, pop_up};
@@ -382,7 +382,7 @@ impl Menus {
             let heading = menu_item(
                 tab,
                 &menu,
-                &term_agents::words::heading(option),
+                &ide_session::words::heading(option),
                 sel!(termAgentPickModel:),
                 -1,
             );
@@ -400,7 +400,7 @@ impl Menus {
                 }
                 group.clone_from(&choice.group);
                 let tag = isize::try_from(offered.len()).unwrap_or(-1);
-                let name = term_agents::words::choice(option, &choice.value, &choice.name);
+                let name = ide_session::words::choice(option, &choice.value, &choice.name);
                 let entry = menu_item(tab, &menu, &name, sel!(termAgentPickModel:), tag);
                 if let Some(description) = &choice.description {
                     entry.setToolTip(Some(&ns(description)));
@@ -432,7 +432,7 @@ impl Menus {
         let caps = tab.state.borrow().acp_caps().cloned().unwrap_or_default();
         let agent = tab.agent.id().to_string();
         for (n, mode) in caps.modes.iter().enumerate() {
-            let own = term_agents::words::mode(&agent, &mode.id);
+            let own = ide_session::words::mode(&agent, &mode.id);
             let name = own.map_or_else(|| mode.name.clone(), |(name, _)| name.to_string());
             let entry = menu_item(
                 tab,

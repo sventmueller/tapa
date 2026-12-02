@@ -13,11 +13,11 @@ use crate::driven::{Driven, Sessions};
 /// tab already shows, so it is not taken in again.
 pub(crate) fn replay(sessions: &Rc<dyn Sessions>, thread: Thread) -> Option<Source> {
     let cwd = thread.cwd().to_path_buf();
-    let launch = term_agents::Launch::new(
-        term_agents::stand_in::replay_path(thread),
+    let launch = ide_session::Launch::new(
+        ide_session::stand_in::replay_path(thread),
         cwd,
         Vec::new(),
-        term_agents::UserChoices::default(),
+        ide_session::UserChoices::default(),
     );
     match Driven::start(sessions, launch) {
         Ok((driven, _first)) => Some(Source::Session(driven)),

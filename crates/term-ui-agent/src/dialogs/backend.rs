@@ -1,12 +1,12 @@
-//! The management of the tab's agent the overlays ask, which `term_agents::manage` runs for every path.
+//! The management of the tab's agent the overlays ask, which `ide_session::manage` runs for every path.
 
 use std::path::PathBuf;
 
 use dispatch2::MainThreadBound;
+use ide_session::manage::model::Scope;
+pub(crate) use ide_session::manage::{Done, Manage};
 use ide_ui_common::workspace_host::Trust;
 use objc2::MainThreadMarker;
-use term_agents::manage::model::Scope;
-pub(crate) use term_agents::manage::{Done, Manage};
 use term_base::explain::Explained;
 
 use crate::tab::AgentTab;
@@ -14,7 +14,7 @@ use crate::tab::AgentTab;
 /// The management of `tab`'s agent.
 pub(crate) fn of(tab: &AgentTab) -> Box<dyn Manage> {
     let state = tab.state.borrow();
-    let place = term_agents::manage::Place {
+    let place = ide_session::manage::Place {
         agent: tab.agent.clone(),
         cwd: tab.cwd.clone(),
         thread: state.thread().clone(),
@@ -22,8 +22,9 @@ pub(crate) fn of(tab: &AgentTab) -> Box<dyn Manage> {
         caps: state.acp_caps().cloned(),
         offer: state.claude_caps().cloned(),
         environment: ide_ui_common::workspace_host::environment,
+        mcp: std::sync::Arc::new(ide_session::manage::AppFile),
     };
-    term_agents::manage::open(state.source().handle().as_ref(), place)
+    ide_session::manage::open(state.source().handle().as_ref(), place)
 }
 
 /// Removes the allow rule `rule` Claude stored in `scope` of `project` through Claude's own writer, or straight from
@@ -43,5 +44,5 @@ pub fn remove_claude_rule(
             }
         });
     });
-    term_agents::manage::remove_allow_rule(project, scope, rule, ide_ui_common::workspace_host::environment, back);
+    ide_session::manage::remove_allow_rule(project, scope, rule, ide_ui_common::workspace_host::environment, back);
 }

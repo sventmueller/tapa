@@ -126,6 +126,7 @@
 "Aufzählung" = "Daftar Berpoin";
 "Aus" = "Nonaktif";
 "Aus der Warteschlange nehmen" = "Hapus dari Antrean";
+"Aus {} Unterhaltungen gelernt." = "Belajar dari {} percakapan.";
 "Ausblenden, wenn es den Fokus verliert" = "Sembunyikan saat kehilangan fokus";
 "Ausfüllen" = "Isi";
 "Ausgabe ausklappen" = "Bentangkan Output";
@@ -222,9 +223,17 @@
 "Code" = "Kode";
 "Codeblock" = "Blok Kode";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex memerlukan proses masuk. Masuk di terminal dengan “codex login”.";
+"Codex hat keine Ausgabestile mehr." = "Codex tidak lagi memiliki gaya keluaran.";
 "Codex hat keine Verbindung zu OpenAI" = "Codex tidak terhubung ke OpenAI";
+"Codex installiert Plugins nur für alle deine Projekte." = "Codex hanya menginstal plugin untuk semua proyek Anda.";
+"Codex kennt Rechteprofile statt einzelner Regeln; das Profil steht unter /config." = "Codex menggunakan profil izin sebagai pengganti aturan satu per satu; profilnya ada di /config.";
+"Codex kennt das Plugin „{}“ nicht." = "Codex tidak mengenal plugin “{}”.";
+"Codex plant ab jetzt zuerst." = "Codex kini membuat rencana terlebih dahulu.";
+"Codex plant nicht mehr zuerst." = "Codex tidak lagi membuat rencana terlebih dahulu.";
+"Codex schaltet Plugins nur in seiner config.toml." = "Codex hanya mengaktifkan dan menonaktifkan plugin di config.toml miliknya.";
 "Codex schaltet und entfernt Server nur in seiner config.toml." = "Codex mengaktifkan, menonaktifkan, dan menghapus server hanya di config.toml miliknya.";
 "Codex sendet an OpenAI: deine Beschreibung und die Protokolle dieser Sitzung, mit den Befehlen und Pfaden darin." = "Codex mengirim ke OpenAI: deskripsi Anda dan log sesi ini, beserta perintah dan jalur di dalamnya.";
+"Codex ändert Hooks nur in seinen Dateien." = "Codex hanya mengubah hook di filenya sendiri.";
 "Codex:" = "Codex:";
 "Codex: {}" = "Codex: {}";
 "Commit" = "Commit";
@@ -250,19 +259,18 @@
 "Das Dokument hat noch keine Datei." = "Dokumen belum memiliki file.";
 "Das Dokument ist schreibgeschützt." = "Dokumen ini hanya-baca.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Kolom dikte sudah tidak terbuka. Teks ada di papan klip.";
+"Das Gedächtnis wird noch aufgebaut." = "Memori masih dibangun.";
 "Das Programm hat sich beim Start beendet: {}" = "Program berhenti saat dimulai: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Program berhenti tanpa pesan.";
 "Das Programm ist nicht installiert." = "Program tidak terpasang.";
 "Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "App hanya memuat registri saat kamu memintanya; app memasang hanya setelah kamu mengonfirmasi, diperiksa terhadap checksum versinya.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registri tidak menyebutkan checksum; unduhan tidak diverifikasi.";
 "Das Register wurde nicht geladen" = "Registri tidak dimuat";
-"Das Release veröffentlicht keine Prüfsumme, gegen die sich der Download prüfen ließe." = "Rilis tidak menerbitkan checksum untuk memverifikasi unduhan.";
 "Das Repository hat keine Arbeitskopie." = "Repositori tidak memiliki salinan kerja.";
 "Das Repository wird gelesen …" = "Membaca repositori…";
 "Das Schreiben der Datei ist abgebrochen." = "Penulisan file terhenti.";
 "Das Terminal konnte nicht starten: {}" = "Terminal tidak dapat dimulai: {}";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Sertifikat {} tidak valid atau tidak tepercaya, sehingga halaman tidak dimuat.";
-"Das installierte Programm startet nicht: {}" = "Program yang terinstal tidak dapat dimulai: {}";
 "Das ist ein Ordner, keine Datei." = "Ini adalah folder, bukan file.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Ini bukan kunci dari OpenAI (sk-…) atau Groq (gsk_…).";
 "Das kann der Vim-Modus nicht" = "Mode Vim tidak dapat melakukannya";
@@ -309,7 +317,6 @@
 "Der Mac ist nicht mit dem Internet verbunden." = "Mac ini tidak terhubung ke internet.";
 "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors." = "Bar samping, tab, panel, judul jendela, dan bilah editor mengikuti ukuran antarmuka.";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Folder ruang kerja, tempat tab-tabnya dimulai.";
-"Der Ordner für Werkzeuge ließ sich nicht schreiben: {}" = "Folder alat tidak dapat ditulisi: {}";
 "Der Ordner ist kein Git-Repository." = "Folder ini bukan repositori Git.";
 "Der Ordner ist nicht leer." = "Folder tidak kosong.";
 "Der Ordner ist nicht versioniert; Git kann ihn und was darin liegt nicht wiederherstellen." = "Folder tidak dilacak; Git tidak dapat memulihkannya maupun isinya.";
@@ -358,7 +365,6 @@
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "File pengaturan tidak dapat ditulis: {}";
 "Die Frage wurde abgebrochen." = "Pertanyaan dibatalkan.";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Pihak lain menolak koneksi.";
-"Die Installation wurde abgebrochen." = "Instalasi dibatalkan.";
 "Die Installation wurde nicht bestätigt." = "Instalasi tidak dikonfirmasi.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Enkode file tidak diketahui; file tidak pernah disimpan.";
 "Die Regel ist leer." = "Aturan kosong.";
@@ -387,7 +393,9 @@
 "Diese Anfrage wartet nicht mehr auf eine Antwort." = "Permintaan ini tidak lagi menunggu jawaban.";
 "Diese Antwort kam von Claude Code, nicht vom Modell." = "Jawaban ini berasal dari Claude Code, bukan dari model.";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Build {} ini dibuat tanpa dikte.";
+"Diese Codex-Version kann das nicht." = "Versi Codex ini tidak dapat melakukannya.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "File ini tidak lagi memiliki perubahan yang belum di-stage.";
+"Diese OpenCode-Version kann das nicht." = "Versi OpenCode ini tidak dapat melakukannya.";
 "Diese Programme laufen noch und werden beendet: {}" = "Program ini masih berjalan dan akan dihentikan: {}";
 "Diese Regel lässt sich hier nicht ändern." = "Aturan ini tidak dapat diubah di sini.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Sesi ini belum memulai proses latar belakang apa pun";
@@ -397,6 +405,7 @@
 "Diese Version von OpenCode ist älter als {}." = "Versi OpenCode ini lebih lama dari {}.";
 "Diese Version wurde mit dieser App nicht erprobt." = "Versi ini belum diuji dengan aplikasi ini.";
 "Diesen Abschnitt auf den Stand des letzten Commits zurücksetzen" = "Kembalikan bagian ini ke commit terakhir";
+"Dieser Agent hat keine Ausgabestile." = "Agen ini tidak memiliki gaya keluaran.";
 "Dieser Agent kann das hier nicht." = "Agen ini tidak dapat melakukannya di sini.";
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Agen ini tidak dapat melanjutkan sesi.";
 "Dieser Agent nimmt keine Berichte an." = "Agen ini tidak menerima laporan.";
@@ -448,6 +457,7 @@
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Sebuah file tidak dapat dibaca atau ditulis.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Pertanyaan sampingan yang tidak masuk ke percakapan";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Pertanyaan sampingan: agen menjawab di sini, dan pertanyaan maupun jawabannya tidak masuk ke percakapan.";
+"Eine neuere Version ist da." = "Versi yang lebih baru tersedia.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Laporkan kesalahan atau ide ke Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Laporkan kesalahan atau ide ke OpenAI";
 "Einen Server mit diesem Namen gibt es schon." = "Server dengan nama ini sudah ada.";
@@ -462,7 +472,9 @@
 "Eingabefeld ausblenden" = "Sembunyikan Bidang Input";
 "Eingabefeld ein-/ausblenden" = "Tampilkan/Sembunyikan Bidang Input";
 "Eingabefeld einblenden" = "Tampilkan Bidang Input";
+"Eingebaut" = "Bawaan";
 "Eingeben …" = "Masukkan…";
+"Eingeschaltet" = "Aktif";
 "Einklappen" = "Ciutkan";
 "Einmal erlauben" = "Izinkan Sekali";
 "Einrückung für diese Datei ändern" = "Ubah indentasi file ini";
@@ -498,6 +510,7 @@
 "Es gibt kein Profil „{}“." = "Tidak ada profil “{}”.";
 "Es gibt schon ein Profil „{}“." = "Profil “{}” sudah ada.";
 "Etwa {}" = "Misalnya {}";
+"Externe Anmeldung" = "Proses masuk eksternal";
 "Extra hoch" = "Ekstra tinggi";
 "Familie:" = "Keluarga:";
 "Farben" = "Warna";
@@ -642,6 +655,7 @@
 "Installieren für" = "Instal untuk";
 "Installieren …" = "Instal…";
 "Installiert" = "Terinstal";
+"Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Terinstal. App ini masih memerlukan proses masuk: {}";
 "Installiert: Version {}" = "Terinstal: versi {}";
 "Ja" = "Ya";
 "Jede Zeile läuft sofort als eigener Befehl." = "Setiap baris langsung berjalan sebagai perintah tersendiri.";
@@ -719,6 +733,7 @@
 "Liste" = "Daftar";
 "Lizenz: MIT oder Apache 2.0" = "Lisensi: MIT atau Apache 2.0";
 "Login-Shell" = "Shell login";
+"Lokal" = "Lokal";
 "Lokale Änderungen würden überschrieben. Committe oder verwirf sie zuerst." = "Perubahan lokal akan ditimpa. Lakukan commit atau buang terlebih dahulu.";
 "Lokaler und entfernter Branch sind auseinandergelaufen" = "Branch Lokal dan Remote Telah Menyimpang";
 "Lokaler und entfernter Branch sind auseinandergelaufen; ein Fast-Forward geht nicht." = "Branch lokal dan remote telah menyimpang; fast-forward tidak mungkin dilakukan.";
@@ -732,6 +747,7 @@
 "Lowspeak:" = "Lowspeak:";
 "Lowspeaks Schlüssel ließ sich nicht lesen. Gib den Schlüssel selbst ein." = "Kunci Lowspeak tidak dapat dibaca. Masukkan kunci sendiri.";
 "Lädt …" = "Memuat…";
+"Längste Serie" = "Rentetan Terpanjang";
 "Läuft" = "Berjalan";
 "Löschen" = "Hapus";
 "Löschen …" = "Hapus…";
@@ -751,6 +767,7 @@
 "Mehrere Einträge durch Leerzeichen trennen." = "Pisahkan beberapa entri dengan spasi.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Tampilkan dulu tempelan multibaris";
 "Meine behalten" = "Pertahankan Milik Saya";
+"Meiste Tokens an einem Tag" = "Token Terbanyak dalam Sehari";
 "Melde dich an, indem du claude im Terminal startest: {}" = "Masuk dengan menjalankan claude di terminal: {}";
 "Melde dich im Browser an. Landet der Browser danach auf einer Seite, die nicht lädt, füge ihre Adresse hier ein." = "Masuk di browser. Jika browser kemudian membuka halaman yang tidak dimuat, tempelkan alamatnya di sini.";
 "Melde dich im Terminal mit „claude“ an; {} liest und speichert keine Zugangsdaten." = "Masuk dengan “claude” di terminal; {} tidak pernah membaca atau menyimpan kredensial.";
@@ -797,6 +814,7 @@
 "Neue Tabs" = "Tab baru";
 "Neue Terminal-Sitzung" = "Sesi Terminal Baru";
 "Neue Version holen" = "Perbarui";
+"Neue Versionen holt „Aktualisieren“ beim Marktplatz." = "“Segarkan” di marketplace mengambil versi baru.";
 "Neuer Arbeitsbereich" = "Ruang Kerja Baru";
 "Neuer Arbeitsbereich …" = "Ruang Kerja Baru…";
 "Neuer Bereich" = "Panel Baru";
@@ -826,6 +844,7 @@
 "Nicht mehr fragen" = "Jangan tanya lagi";
 "Nicht sichern" = "Jangan Simpan";
 "Nicht versionierte Dateien kommen in den Papierkorb." = "File yang tidak dilacak dipindahkan ke Tong Sampah.";
+"Nicht vertraut" = "Tidak Tepercaya";
 "Nicht vorgemerkte Änderungen" = "Perubahan yang Belum Di-stage";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Perubahan yang belum di-stage akan hilang; file yang tidak dilacak dipindahkan ke Tong Sampah.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Perubahan yang belum di-stage akan hilang; file dan folder yang tidak dilacak dipindahkan ke Tong Sampah.";
@@ -840,6 +859,7 @@
 "Noch keine Suche" = "Belum ada pencarian";
 "Noch nicht geladen" = "Belum dimuat";
 "Nummerierte Liste" = "Daftar Bernomor";
+"Nur Plugins aus einem Paket lassen sich aktualisieren." = "Hanya plugin dari paket yang dapat diperbarui.";
 "Nur Vorgemerktes stashen" = "Stash Hanya Perubahan yang Di-stage";
 "Nur als {} erhältlich, was hier nicht unterstützt wird" = "Hanya tersedia sebagai {}, yang tidak didukung di sini";
 "Nur die Dateirechte oder der Name haben sich geändert." = "Hanya izin atau nama file yang berubah.";
@@ -864,8 +884,12 @@
 "Ohne Sichern gehen deine Änderungen verloren." = "Perubahan Anda akan hilang jika Anda tidak menyimpannya.";
 "Ohne Sprache" = "Tanpa Bahasa";
 "Ohne Titel" = "Tanpa Judul";
+"OpenCode hat keine Hooks; seine Plugins übernehmen diese Aufgabe." = "OpenCode tidak memiliki hook; plugin-nya mengambil alih tugas tersebut.";
 "OpenCode hat noch kein Modell. Verbinde einen Anbieter mit „opencode auth login“ im Terminal." = "OpenCode belum memiliki model. Hubungkan penyedia dengan “opencode auth login” di Terminal.";
 "OpenCode meldet sich bei einem Server mit „opencode mcp auth“ im Terminal an." = "OpenCode masuk ke server dengan “opencode mcp auth” di Terminal.";
+"OpenCode schaltet Skills nur in seiner Konfiguration." = "OpenCode hanya mengaktifkan dan menonaktifkan skill di konfigurasinya.";
+"OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode menyimpan izin saat Anda selalu mengizinkan suatu permintaan.";
+"OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode mengelola plugin-nya di opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
 "OpenType-Features:" = "Fitur OpenType:";
 "Ordner" = "Folder";
@@ -878,6 +902,7 @@
 "Ordner:" = "Folder:";
 "Originalgröße" = "Ukuran Sebenarnya";
 "PDF: {}" = "PDF: {}";
+"Paket" = "Paket";
 "Passwort" = "Kata Sandi";
 "Passwort (leer: unverändert)" = "Kata Sandi (kosong: tidak berubah)";
 "Passwort (optional, im Schlüsselbund)" = "Kata Sandi (opsional, di rantai kunci)";
@@ -896,6 +921,7 @@
 "Plan zur Freigabe" = "Rencana untuk Disetujui";
 "Plan zurückgegeben" = "Rencana dikembalikan";
 "Plan+" = "Rencana+";
+"Planen" = "Rencana";
 "Plant die Aufgabe sorgfältig, bevor es sie ausführt." = "Merencanakan tugas dengan cermat sebelum menjalankannya.";
 "Plant ohne Rückfragen; den Plan gibst du frei, danach geht es mit „Umgehen“ weiter" = "Merencanakan tanpa bertanya; Anda menyetujui rencananya, lalu berlanjut dalam “Lewati”";
 "Plugin suchen" = "Cari plugin";
@@ -934,6 +960,7 @@
 "Rebase läuft" = "Rebase sedang berlangsung";
 "Rechte" = "Kanan";
 "Rechte-Modus beim Start" = "Mode izin saat mulai";
+"Rechteprofile" = "Profil Izin";
 "Rechts" = "Kanan";
 "Rechts teilen" = "Pisah ke Kanan";
 "Regel" = "Aturan";
@@ -950,6 +977,7 @@
 "Remote Control ist an: diese Sitzung läuft auch auf dem Handy und auf claude.ai" = "Remote Control aktif: sesi ini juga berjalan di ponsel dan di claude.ai";
 "Remote Control ist auf diesem Mac schon belegt" = "Remote Control sudah dipakai di Mac ini";
 "Remote Control ist unterbrochen: {}" = "Remote Control terputus: {}";
+"Remote Control teilt den Codex-Server; ändere das in config.toml." = "Remote Control berbagi server Codex; ubah hal itu di config.toml.";
 "Remote Control verbindet …" = "Remote Control sedang terhubung…";
 "Remote Control übernimmt die Sitzung, sobald der Agent fertig ist" = "Remote Control akan mengambil alih sesi setelah agen selesai";
 "Remote Control: auf dem Handy in Codex weiterarbeiten" = "Remote Control: lanjutkan di Codex pada ponsel";
@@ -988,6 +1016,7 @@
 "Seit dem letzten Commit gelöscht" = "Dihapus sejak commit terakhir";
 "Seit dem letzten Commit geändert" = "Diubah sejak commit terakhir";
 "Seit dem letzten Commit hinzugefügt" = "Ditambahkan sejak commit terakhir";
+"Seit der Freigabe geändert" = "Diubah sejak disetujui";
 "Seite des Browser-Tabs" = "Halaman tab browser";
 "Seite hoch" = "Halaman Atas";
 "Seite lädt" = "Halaman sedang dimuat";
@@ -1078,6 +1107,7 @@
 "Tabelle …" = "Tabel…";
 "Tableiste einblenden" = "Tampilkan Bar Tab";
 "Tabs: {}" = "Tab: {}";
+"Tage in Folge" = "Hari Berturut-turut";
 "Tastatur:" = "Papan ketik:";
 "Tastenkürzel" = "Pintasan";
 "Terminal" = "Terminal";
@@ -1098,6 +1128,7 @@
 "Titel" = "Judul";
 "To-dos" = "Daftar Tugas";
 "To-dos: {} von {} erledigt" = "Daftar tugas: {} dari {} selesai";
+"Tokens insgesamt" = "Total Token";
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Di Pengaturan bagian “Agen”, masukkan penyedia beserta kuncinya dan pilih model, atau siapkan Ollama atau LM Studio.";
 "Transkribiere …" = "Mentranskripsi…";
 "Transkription:" = "Transkripsi:";
@@ -1146,6 +1177,7 @@
 "Verbindung zu {}" = "Sambungan ke {}";
 "Verbindung zu {} fehlgeschlagen" = "Sambungan ke {} gagal";
 "Verbindung zu {} getrennt" = "Sambungan ke {} terputus";
+"Verbrauch" = "Penggunaan";
 "Verbunden" = "Tersambung";
 "Verdichte …" = "Memadatkan…";
 "Verdichtet sich selbst ab {} Tokens" = "Memadatkan sendiri mulai {} token";
@@ -1161,6 +1193,8 @@
 "Version {} · {}" = "Versi {} · {}";
 "Vertrauen" = "Percayai";
 "Vertrauen entziehen" = "Cabut Kepercayaan";
+"Vertraut" = "Tepercaya";
+"Verwaltet" = "Dikelola";
 "Verwerfen" = "Buang";
 "Verwerfen …" = "Buang…";
 "Vim-Register ist die Zwischenablage" = "Register Vim adalah papan klip";
@@ -1216,6 +1250,7 @@
 "Weitere Elemente" = "Elemen Lainnya";
 "Weitere Ordner" = "Folder lainnya";
 "Weitersuchen" = "Cari Berikutnya";
+"Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Tidak jelas penyedia mana yang harus dikeluarkan. Keluar dengan “opencode auth logout” di Terminal.";
 "Weniger zeigen" = "Tampilkan Lebih Sedikit";
 "Wer angemeldet ist, und abmelden" = "Siapa yang masuk, dan keluar";
 "Werkzeug" = "Alat";
@@ -1231,6 +1266,7 @@
 "Wiederhole … (Versuch {} von {})" = "Mencoba lagi… (percobaan {} dari {})";
 "Wiederholen" = "Ulangi";
 "Wird abgebrochen …" = "Membatalkan…";
+"Wird aktualisiert …" = "Memperbarui…";
 "Wird ausgeführt …" = "Menjalankan…";
 "Wird fortgesetzt …" = "Melanjutkan…";
 "Wird gesucht …" = "Mencari …";
@@ -1240,6 +1276,7 @@
 "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Apa yang dipakai sesi baru saat dimulai sampai kamu memilih yang lain di tab. Kolom kosong menyerahkan pilihan ke pengaturan agen sendiri.";
 "Worktree wird angelegt …" = "Membuat worktree…";
 "Worktrees" = "Worktree";
+"Wählbar in der config.toml" = "Dapat dipilih di config.toml";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Di bidang tersebut, pilih data masuk dari aplikasi Kata Sandi; data itu diisikan ke formulir halaman dan tidak disimpan oleh aplikasi.";
 "Zeichensatz laut .editorconfig: {}" = "Charset menurut .editorconfig: {}";
 "Zeigen" = "Tampilkan";
@@ -1268,6 +1305,7 @@
 "Zurücksetzen" = "Kembalikan";
 "Zurückspulen" = "Putar Balik";
 "Zurückspulen abgelehnt, die Sitzung geht ohne Rücksprung weiter" = "Putar balik ditolak; sesi berlanjut tanpa kembali";
+"Zusammenarbeit" = "Kolaborasi";
 "Zusammenführen" = "Gabungkan";
 "Zusammenführen legt einen Merge-Commit an; Rebase setzt deine Commits auf die neuen des Remotes. Beides verwirft nichts." = "Gabungkan membuat commit merge; rebase menempatkan commit Anda di atas commit baru dari remote. Keduanya tidak membuang apa pun.";
 "Zusammenführung abbrechen?" = "Batalkan penggabungan?";
@@ -1365,6 +1403,7 @@
 "{} Konflikte sind noch offen." = "{} konflik masih terbuka.";
 "{} M" = "{} M";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} aturan. Aturan dari sesi atau dari organisasi tidak dapat diubah di sini.";
+"{} Tage" = "{} hari";
 "{} Tokens" = "{} token";
 "{} Tokens Kontext" = "{} token konteks";
 "{} Tokens frei" = "{} token dibebaskan";
@@ -1387,14 +1426,11 @@
 "{} h" = "{} jam";
 "{} h {} min" = "{} jam {} mnt";
 "{} hat keinen Zugriff auf das Mikrofon. Erlaube ihn in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon." = "{} tidak memiliki akses ke mikrofon. Izinkan di Pengaturan Sistem > Privasi & Keamanan > Mikrofon.";
-"{} hat zu lange gebraucht und wurde beendet." = "{} terlalu lama dan dihentikan.";
 "{} installieren?" = "Instal {}?";
-"{} ist fehlgeschlagen: {}" = "{} gagal: {}";
 "{} ist fertig." = "{} selesai.";
 "{} ist mehrfach belegt: {}" = "{} ditetapkan lebih dari sekali: {}";
 "{} ist nicht gestartet" = "{} belum dimulai";
 "{} ist nicht installiert" = "{} tidak terinstal";
-"{} ist nicht installiert." = "{} belum terinstal.";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} tidak dapat dibaca dan dibiarkan apa adanya agar tidak ada versi terpasang yang hilang.";
 "{} k" = "{} k";
 "{} konnte nicht zurückgesetzt werden" = "{} tidak dapat dikembalikan";

@@ -1,6 +1,5 @@
 # Line coverage each crate's tests keep at least, in percent; `cargo xtask coverage --raise` lifts them.
 "src" = 24.2
-"term-agents" = 61.3
 "term-document" = 94.7
 "term-git" = 93.8
 "term-panes" = 93.8

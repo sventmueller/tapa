@@ -11,7 +11,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-term-agents.workspace = true
+ide-session.workspace = true
 term-base.workspace = true
 term-process.workspace = true
 term-render.workspace = true
@@ -41,10 +41,10 @@ term-workspace-hack.workspace = true
 [dev-dependencies]
 term-base = { workspace = true, features = ["testing"] }
 # The scripted session, so the tests run a tab's session in a real registry.
-term-agents = { workspace = true, features = ["selftest"] }
+ide-session = { workspace = true, features = ["selftest"] }
 
 [features]
 # The microphone in the composer, which dictates into it through lowspeak.
 dictation = ["dep:term-ui-dictation", "term-ui-dictation/engine"]
 # What the self-test reads of a tab and does with it, and the recordings and stand-ins it plays.
-selftest = ["term-agents/selftest", "splat-decoder/selftest"]
+selftest = ["ide-session/selftest", "splat-decoder/selftest"]

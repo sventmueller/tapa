@@ -5,7 +5,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use term_agents::{Driver, Launch, LaunchError, Registry, SessionId, UserRule};
+use ide_session::{Driver, Launch, LaunchError, Registry, SessionId, UserRule};
 use term_process::Supervisor;
 
 use crate::common::util::main_soon;

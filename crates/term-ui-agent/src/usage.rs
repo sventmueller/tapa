@@ -4,8 +4,8 @@
 use std::cell::{Cell, RefCell};
 use std::time::{Duration, SystemTime};
 
+use ide_session::{Handle, UsageWindow};
 use ide_thread::Thread;
-use term_agents::{Handle, UsageWindow};
 
 use crate::common::util::main_soon;
 
@@ -36,7 +36,7 @@ pub(crate) fn windows(thread: &Thread) -> Vec<Workspace> {
 
 /// `windows` with `report` as the latest answer to `get_usage`.
 fn windows_of(thread: &Thread, report: Option<Vec<UsageWindow>>) -> Vec<Workspace> {
-    let report = report.filter(|_| thread.agent() == term_agents::agents::CLAUDE);
+    let report = report.filter(|_| thread.agent() == ide_session::agents::CLAUDE);
     let mut windows: Vec<Workspace> = match report.filter(|r| !r.is_empty()) {
         Some(report) => report
             .iter()
@@ -107,7 +107,7 @@ mod tests {
             resets_at: None,
         }));
         assert_eq!(windows_of(&acp, Some(report.clone()))[0].used, 0.2);
-        let claude = Thread::new(ThreadId::from("claude"), term_agents::agents::CLAUDE, "/work");
+        let claude = Thread::new(ThreadId::from("claude"), ide_session::agents::CLAUDE, "/work");
         assert_eq!(windows_of(&claude, Some(report))[0].used, 0.8);
     }
 }
