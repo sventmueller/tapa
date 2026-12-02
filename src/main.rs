@@ -48,6 +48,10 @@ fn main() {
     if args.get(1).map(String::as_str) == Some(term_remote::stand_in::MODE) {
         std::process::exit(term_remote::stand_in::run(&args[2..]));
     }
+    // A terminal of a remote workspace runs its session there through the app too (E25).
+    if args.get(1).map(String::as_str) == Some(term_remote::stand_in::TERMINAL_MODE) {
+        std::process::exit(term_remote::stand_in::run_terminal(&args[2..]));
+    }
     // ssh starts the app's own executable as its askpass with the question as the only argument (E25).
     if std::env::var_os(term_remote::askpass::SOCKET_VAR).is_some()
         && let Some(prompt) = std::env::args().nth(1)

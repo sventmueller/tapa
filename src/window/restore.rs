@@ -162,7 +162,7 @@ impl Reopen<'_> {
         let window = self.window;
         let workspace = match &stored.remote {
             Some(target) => {
-                let remote = crate::remote::Remote::at(target.clone(), stored.base.clone());
+                let remote = app().remotes.at(target.clone(), stored.base.clone());
                 remote.connect();
                 let workspace = Rc::new(Workspace::remote(app().next_id(), remote, stored.name.clone()));
                 window.workspaces.insert(workspace.clone());

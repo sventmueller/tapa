@@ -17,6 +17,7 @@ ide-opencode = { path = "../dango/crates/ide-opencode" }
 ide-session = { path = "../dango/crates/ide-session" }
 ide-thread = { path = "../dango/crates/ide-thread" }
 ide-ui-agent = { path = "../dango/crates/ide-ui-agent" }
+ide-ui-remote = { path = "../dango/crates/ide-ui-remote" }
 ide-ui-common = { path = "../dango/crates/ide-ui-common" }
 ide-vim = { path = "../dango/crates/ide-vim" }
 term-base = { path = "../dango/crates/term-base" }
@@ -161,6 +162,7 @@ term-ui-icons.workspace = true
 term-ui-panes.workspace = true
 term-ui-sidebar.workspace = true
 ide-ui-agent.workspace = true
+ide-ui-remote.workspace = true
 ide-session.workspace = true
 ide-claude.workspace = true
 term-ui-browser.workspace = true
@@ -203,6 +205,7 @@ path = "examples/embed.rs"
 selftest = [
     "term-ui/selftest",
     "ide-ui-agent/selftest",
+    "ide-ui-remote/selftest",
     "term-ui-browser/selftest",
     "term-ui-editor/selftest",
     "term-ui-files/selftest",

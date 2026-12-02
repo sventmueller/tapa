@@ -24,6 +24,8 @@ pub(crate) struct App {
     pub(crate) processes: Arc<term_process::Supervisor>,
     pub(crate) views: Rc<term_ui::State>,
     pub(crate) windows: RefCell<Vec<Rc<Window>>>,
+    /// The remote workspaces' machines (E25).
+    pub(crate) remotes: ide_ui_remote::Remotes,
     next_id: Cell<u64>,
     watcher: RefCell<Option<term_config::Watcher>>,
     /// What reading the settings file last complained about, shown in the settings window.
@@ -74,6 +76,7 @@ pub(crate) fn start(mtm: MainThreadMarker) {
         processes: Arc::new(term_process::Supervisor::global().clone()),
         views: Rc::new(term_ui::State::default()),
         windows: RefCell::new(Vec::new()),
+        remotes: ide_ui_remote::Remotes::default(),
         next_id: Cell::new(1),
         watcher: RefCell::new(None),
         warnings: RefCell::new(warnings),

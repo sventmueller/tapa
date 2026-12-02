@@ -142,7 +142,7 @@ pub(crate) struct Workspace {
     /// How many files of its repository have changes, as its Git panel counted them last.
     changes: Cell<usize>,
     /// The machine of a remote workspace, whose base is a placeholder folder on this Mac (E25).
-    remote: Option<Rc<crate::remote::Remote>>,
+    remote: Option<Rc<ide_ui_remote::Remote>>,
 }
 
 impl Keyed for Workspace {
@@ -180,7 +180,7 @@ impl Workspace {
     }
 
     /// A remote workspace without tabs on `remote`'s machine, named `name` or after the folder there (E25).
-    pub(crate) fn remote(id: u64, remote: Rc<crate::remote::Remote>, name: Option<String>) -> Workspace {
+    pub(crate) fn remote(id: u64, remote: Rc<ide_ui_remote::Remote>, name: Option<String>) -> Workspace {
         Workspace {
             branch: RefCell::new(None),
             remote: Some(remote.clone()),
@@ -189,7 +189,7 @@ impl Workspace {
     }
 
     /// The machine of a remote workspace.
-    pub(crate) fn remote_machine(&self) -> Option<Rc<crate::remote::Remote>> {
+    pub(crate) fn remote_machine(&self) -> Option<Rc<ide_ui_remote::Remote>> {
         self.remote.clone()
     }
 
@@ -291,7 +291,7 @@ impl Workspace {
             fixed: self.scratch,
             panels: self.panels.borrow().open(),
             changes: self.changes.get(),
-            remote: self.remote.as_ref().map(|remote| remote.sidebar()),
+            remote: self.remote.as_ref().map(|remote| crate::remote::sidebar(remote)),
         }
     }
 }

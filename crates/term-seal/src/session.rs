@@ -23,8 +23,8 @@ static KEY: LazyLock<Arc<Once<Answer>>> = LazyLock::new(|| {
     )
 });
 
-/// The lane that asks the keychain.
-pub(crate) fn lane() -> &'static Lane {
+/// The lane that asks the keychain, for what may hold up neither the main thread nor the shared lanes.
+pub fn lane() -> &'static Lane {
     &KEYCHAIN
 }
 

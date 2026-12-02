@@ -14,10 +14,10 @@ pub(super) fn run(step: &str) -> bool {
         }
     } else if let Some(values) = step.strip_prefix("remotefill:") {
         let values: Vec<&str> = values.split('|').collect();
-        let filled = crate::remote::sheet::fill_shown((values.len() > 1).then_some(&values[..]));
+        let filled = app().remotes.fill_shown((values.len() > 1).then_some(&values[..]));
         println!("remotefill: sheet {filled}");
     } else if let Some(text) = step.strip_prefix("askpass:") {
-        let answered = crate::remote::answer_shown((!text.is_empty()).then_some(text));
+        let answered = app().remotes.answer_shown((!text.is_empty()).then_some(text));
         println!("askpass: {answered:?}");
     } else if let Some(name) = step.strip_prefix("remote:") {
         print(name);
@@ -39,7 +39,7 @@ fn print(name: &str) {
         if name == "reconnect" {
             remote.connect();
         }
-        let row = remote.sidebar();
+        let row = crate::remote::sidebar(&remote);
         let agents: Vec<String> = ide_ui_agent::agents(&workspace.base)
             .iter()
             .map(|agent| agent.name().to_string())

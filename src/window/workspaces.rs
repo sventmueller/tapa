@@ -154,7 +154,7 @@ impl Workspaces {
     }
 
     /// The machine of remote workspace `id`.
-    pub(super) fn remote_of(&self, id: u64) -> Option<Rc<crate::remote::Remote>> {
+    pub(super) fn remote_of(&self, id: u64) -> Option<Rc<ide_ui_remote::Remote>> {
         self.get(id).and_then(|workspace| workspace.remote_machine())
     }
 
@@ -244,10 +244,10 @@ impl Window {
             return;
         };
         let id = self.id();
-        crate::remote::sheet::ask(&ns_window, None, move |target, password| {
+        app().remotes.ask(&ns_window, None, move |target, password| {
             if let Some(window) = try_app().and_then(|app| app.window(id)) {
                 if !password.is_empty() {
-                    crate::remote::keep_password(&target, &password);
+                    app().remotes.keep_password(&target, &password);
                 }
                 window.open_remote_workspace(target);
             }
@@ -259,7 +259,7 @@ impl Window {
         if let Some(workspace) = self.workspaces.on_machine(&target) {
             return self.select_workspace(workspace.id);
         }
-        let remote = crate::remote::Remote::new(target);
+        let remote = app().remotes.create(target);
         remote.connect();
         let workspace = Rc::new(Workspace::remote(app().next_id(), remote, None));
         self.workspaces.insert(workspace.clone());
@@ -397,17 +397,19 @@ impl Window {
 }
 
 /// Changes where `remote`'s workspace connects to, in a sheet on `ns_window` filled with its machine now.
-fn edit_connection(remote: &Rc<crate::remote::Remote>, ns_window: &NSWindow) {
+fn edit_connection(remote: &Rc<ide_ui_remote::Remote>, ns_window: &NSWindow) {
     let weak = Rc::downgrade(remote);
-    crate::remote::sheet::ask(ns_window, Some(&remote.target()), move |target, password| {
-        if !password.is_empty() {
-            crate::remote::keep_password(&target, &password);
-        }
-        if let Some(remote) = weak.upgrade() {
-            remote.retarget(target);
-        }
-        crate::restore::save();
-    });
+    app()
+        .remotes
+        .ask(ns_window, Some(&remote.target()), move |target, password| {
+            if !password.is_empty() {
+                app().remotes.keep_password(&target, &password);
+            }
+            if let Some(remote) = weak.upgrade() {
+                remote.retarget(target);
+            }
+            crate::restore::save();
+        });
 }
 
 /// The folder a new workspace's panel starts in without a workspace: the default profile's, else the home folder.

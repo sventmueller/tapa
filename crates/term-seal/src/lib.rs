@@ -11,6 +11,7 @@ mod once;
 pub mod secrets;
 mod session;
 
+pub use session::lane as keychain_lane;
 pub use session::{key, key_within, on_keychain_lane, on_keychain_lane_within, when_key};
 
 /// What a sealed file starts with, and the version of its layout.

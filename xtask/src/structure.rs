@@ -130,7 +130,7 @@ fn leftover(line: &str) -> bool {
     .any(|name| line.contains(name))
         || ["ide_ui_", "ide-ui-"].iter().any(|ui| {
             line.match_indices(ui).any(|(at, _)| {
-                !["common", "agent"]
+                !["common", "agent", "remote"]
                     .iter()
                     .any(|shared| line[at + ui.len()..].starts_with(shared))
             })
@@ -169,6 +169,10 @@ mod tests {
         assert!(
             !super::leftover("use ide_ui_agent::AgentTab;") && !super::leftover("ide-ui-agent.workspace = true"),
             "shared since phase 15 stage 3 (agent UI)"
+        );
+        assert!(
+            !super::leftover("use ide_ui_remote::Remote;") && !super::leftover("ide-ui-remote.workspace = true"),
+            "shared since phase 16 stage 1"
         );
         assert!(super::leftover("ide-ui-git.workspace = true"));
         assert!(!super::leftover("IDE_ZSH_ZDOTDIR"));
