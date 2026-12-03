@@ -161,12 +161,12 @@ impl NoticesHost for Workspaces {
 
 impl FilesHost for Workspaces {
     fn open_file(&self, workspace: WorkspaceId, path: &Path) {
-        // The files of a remote workspace are on the other machine, not in its placeholder folder (E25).
-        if crate::remote::is_remote(path) {
-            objc2_app_kit::NSBeep();
+        let found = find(workspace);
+        if let Some(remote) = found.as_ref().and_then(|(_, own)| own.remote_machine()) {
+            crate::remote::open_in_copy(&remote, workspace, path);
             return;
         }
-        if find(workspace).is_some() {
+        if found.is_some() {
             crate::editor_tab::open_in(workspace, path, false);
         } else {
             crate::open::file(path);

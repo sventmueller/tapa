@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Program tidak dipasang.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Ambil pintasan seterusnya yang ditekan; Escape membatalkan";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Folder ruang kerja, tempat tabnya bermula.";
+"Der Schlüsselbund lehnt ab: {}" = "Rantai Kunci menolak: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Fail tidak menulis profilnya sebagai jadual [[profile]]; sila ubahnya dalam editor teks.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Fail seting bukan TOML yang sah dan dibiarkan seperti sedia ada: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Fail seting tidak dapat dibaca: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Folder pada Mac Ini…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Di manakah ruang kerja baharu bekerja?";
 "Vorschlagsliste beim Tippen öffnen" = "Buka senarai cadangan semasa menaip";
-"Sprachserver" = "Pelayan bahasa";
-"Dev-Server" = "Pelayan Pembangunan";
-"Debug-Adapter" = "Penyesuai nyahpepijat";
-"Test" = "Ujian";
-"Werkzeug" = "Alat";
-"Agent-Befehl" = "Perintah ejen";
-"Prüfstation" = "Gerbang";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} jam";
 "Schnell öffnen" = "Buka Dengan Pantas";
 "Schnell öffnen …" = "Buka Dengan Pantas…";
 "Datei suchen" = "Cari Fail";
 "3D-Ansicht wechseln" = "Tukar Paparan 3D";
+"Prozesse" = "Proses";

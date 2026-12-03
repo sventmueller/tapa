@@ -1,11 +1,8 @@
 ## Fjärrarbetsyta
 
-När servern inte tar emot fler sessioner på en anslutning väntar terminaler och agenter på plats, och Tapa öppnar upp till tre anslutningar till i stället för en egen för varje session. Agenter får sökvägar som de är på servern, och ACP-agenter där får inga MCP-servrar från den här Macen.
-
-## Bilder
-
-Att klistra in en stor bild håller inte längre upp fönstret; ett meddelande som du skickar under tiden går ut med sin bild.
+- Fillistan, Öppna snabbt, redigeraren och förhandsvisningen arbetar på en skrivskyddad kopia av mappen på den här Macen som följer servern; en länk i en agents svar öppnar filen där. Spara, skapa, byta namn och radera sker på servern, och sparandet ersätter bara en fil som inte ändrats där under tiden.
+- Git körs på servern: status, köa, commit och push.
 
 ## Minne
 
-En agentflik i bakgrunden behåller inte längre en egen rityta i full storlek i minnet.
+- När en arbetsyta, flik eller ett fönster stängs lämnas det använda minnet tillbaka till macOS: med sex arbetsytor återstår efter att fem stängts ungefär 96 MB i stället för 127 MB.

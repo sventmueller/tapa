@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Programmet er ikke installert.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Bruk neste hurtigtast som trykkes; Escape avbryter";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Arbeidsområdets mappe, der fanene starter.";
+"Der Schlüsselbund lehnt ab: {}" = "Nøkkelringen avslår: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Filen skriver ikke profilene sine som [[profile]]-tabeller; endre dem i et tekstredigeringsprogram.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Innstillingsfilen er ikke gyldig TOML og forblir som den er: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Innstillingsfilen kan ikke leses: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Mappe på denne Macen…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Hvor jobber det nye arbeidsområdet?";
 "Vorschlagsliste beim Tippen öffnen" = "Åpne forslagslisten mens du skriver";
-"Sprachserver" = "Språktjener";
-"Dev-Server" = "Utviklingstjener";
-"Debug-Adapter" = "Feilsøkingsadapter";
-"Test" = "Test";
-"Werkzeug" = "Verktøy";
-"Agent-Befehl" = "Agentkommando";
-"Prüfstation" = "Kontrollpunkt";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} t";
 "Schnell öffnen" = "Åpne raskt";
 "Schnell öffnen …" = "Åpne raskt…";
 "Datei suchen" = "Finn fil";
 "3D-Ansicht wechseln" = "Bytt 3D-visning";
+"Prozesse" = "Prosesser";

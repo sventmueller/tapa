@@ -11,9 +11,9 @@ use splat_i18n::{t, tf};
 
 use super::Window;
 use super::frame::TabWindow;
-use super::model::closing::{self as rules, Active};
 use crate::state::app;
 use crate::tab::{Tab, TabContent};
+use ide_workspaces::closing::{self as rules, Active};
 
 impl Window {
     /// What ⌘W does: closes the active pane, the tab with its last pane, and with the last tab what holds it.
@@ -83,6 +83,7 @@ impl Window {
         }
         self.refresh();
         crate::restore::save();
+        ide_core::memory::give_back_soon();
     }
 
     /// The close button and Close Window: closing the app's last window quits it, which keeps every workspace, tab
@@ -94,7 +95,7 @@ impl Window {
             .borrow()
             .iter()
             .any(|window| window.id() != self.id() && !window.is_quick() && !window.is_asleep());
-        match rules::window(self.is_quick(), others) {
+        match rules::window(&crate::workspace::POLICY, true, self.is_quick(), others) {
             rules::Window::Quick => {
                 if self.may_close_window() {
                     self.close_all();
@@ -102,7 +103,7 @@ impl Window {
             }
             rules::Window::Quit => {
                 #[cfg(feature = "selftest")]
-                if term_base::unattended::is() {
+                if ide_core::unattended::is() {
                     crate::quit::may_quit(self.mtm);
                     return crate::selftest::menus::quits();
                 }
@@ -135,9 +136,9 @@ impl Window {
                 continue;
             };
             let window = self.id();
-            let again: term_ui_editor::Again = Rc::new(move |saved| {
+            let again: ide_ui_editor::Again = Rc::new(move |saved| {
                 if saved {
-                    term_base::main_soon(move || {
+                    ide_core::main_soon(move || {
                         if let Some(window) = crate::state::try_app().and_then(|app| app.window(window)) {
                             retry.close_again(&window);
                         }
@@ -145,9 +146,9 @@ impl Window {
                 }
             });
             let handle = workspace.handle();
-            match term_ui_editor::may_close(&handle, TabId::new(tab.id), &again) {
-                term_ui_editor::Answer::Yes => {}
-                term_ui_editor::Answer::No | term_ui_editor::Answer::Later => return false,
+            match ide_ui_editor::may_close(&handle, TabId::new(tab.id), &again) {
+                ide_ui_editor::Answer::Yes => {}
+                ide_ui_editor::Answer::No | ide_ui_editor::Answer::Later => return false,
             }
         }
         true
@@ -165,8 +166,8 @@ impl Window {
         let empty = terminal.panes.remove(view);
         terminal.sessions.borrow_mut().remove(&view);
         drop(crate::restore::take_rows(view));
-        if let Some(view) = term_ui::find(view) {
-            view.with_session(term_session::Session::close);
+        if let Some(view) = ide_ui_terminal::find(view) {
+            view.with_session(ide_terminal::Session::close);
         }
         if empty {
             self.remove_tab(tab, true);
@@ -189,12 +190,15 @@ impl Window {
         let in_place = self.frames.of(tab.id).filter(|frame| frame.is_shown());
         end(workspace.id, tab);
         workspace.tabs.borrow_mut().remove(TabId::new(tab.id));
-        if workspace.tabs.borrow().is_empty() {
+        if workspace.tabs.borrow().is_empty()
+            && rules::last_tab(&crate::workspace::POLICY, true, false) == rules::LastTabClosed::GiveWay
+        {
             self.show_in_place(in_place, self.workspaces.next_with_tabs());
         }
         self.frames.forget(tab.id, close);
         self.refresh();
         self.tabs_changed();
+        ide_core::memory::give_back_soon();
     }
 
     /// Workspace `next` comes to the front at `replaced`'s place, as the workspace `replaced` showed went or has no
@@ -220,6 +224,7 @@ impl Window {
         }
         self.workspaces.clear();
         app().forget_window(self.id());
+        ide_core::memory::give_back_soon();
     }
 
     /// The user closed the quick terminal's panel, which `windowShouldClose:` agreed to.
@@ -272,7 +277,7 @@ fn confirm(mtm: MainThreadMarker, busy: &[String]) -> bool {
     if !rules::asks(busy, app().config().window.confirm_close) {
         return true;
     }
-    if term_base::unattended::is() {
+    if ide_core::unattended::is() {
         #[cfg(feature = "selftest")]
         crate::selftest::menus::asked(busy);
         return true;
@@ -290,7 +295,7 @@ fn end(workspace: u64, tab: &Tab) {
     if tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File) {
         let handle =
             ide_ui_common::workspace_host::Workspace::new(ide_ui_common::workspace_host::WorkspaceId::new(workspace));
-        term_ui_editor::closing(&handle, TabId::new(tab.id));
+        ide_ui_editor::closing(&handle, TabId::new(tab.id));
     }
     tab.close();
 }

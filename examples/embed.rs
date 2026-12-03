@@ -6,8 +6,8 @@ use std::sync::mpsc::channel;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use term_base::{Identity, OnStop, ProcessId, Spawner};
-use term_session::{Event, Options, Program, Session};
+use ide_core::{Identity, OnStop, ProcessId, Spawner};
+use ide_terminal::{Event, Options, Program, Session};
 
 /// The host's own register of processes, standing in for Dango's supervisor.
 #[derive(Default)]
@@ -38,7 +38,7 @@ impl Spawner for HostSupervisor {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    term_base::set_identity(Identity {
+    ide_core::set_identity(Identity {
         name: "HostApp".into(),
         version: "9.9".into(),
         bundle_id: "example.host".into(),
@@ -69,8 +69,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
     );
-    println!("data folder: {}", term_base::data_dir().display());
+    println!("data folder: {}", ide_core::data_dir().display());
     assert_eq!(printed, "HostApp 9.9");
-    assert!(term_base::data_dir().ends_with("example.host"));
+    assert!(ide_core::data_dir().ends_with("example.host"));
     Ok(())
 }

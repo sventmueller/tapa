@@ -1,29 +1,67 @@
-//! The editor tabs in the app (E22): `term-ui-editor` adds them to a workspace through `ide_ui_common::workspace_host`, and
+//! The editor tabs in the app (E22): `ide-ui-editor` adds them to a workspace through `ide_ui_common::workspace_host`, and
 //! the app is that crate's `Host` for the settings, the key that seals its copies of unsaved text (E17) and the
 //! unsaved mark of a tab. Pictures, PDF files and what Quick Look shows open in the preview's tabs instead.
 
+use std::io;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
+use std::sync::Arc;
 
 use block2::RcBlock;
+use ide_core::guarded;
+use ide_document::recovery::{Recovery, RecoveryId, Sealer};
+use ide_ui_common::text_view::EditorSerial;
 use ide_ui_common::util::ns;
 use ide_ui_common::workspace_host::{TabId, TabKind, Workspace as Handle, WorkspaceId};
+use ide_ui_editor::{NoCopies, Settings, State, Style};
 use objc2_app_kit::{NSModalResponse, NSModalResponseOK, NSOpenPanel, NSView};
 use objc2_foundation::NSURL;
 use splat_i18n::t;
-use term_base::guarded;
-use term_ui_editor::{EditorSerial, Settings};
+use term_seal::SealError;
 
 use crate::state::{app, try_app};
 use crate::tab::Tab;
 use crate::window::Window;
+
+thread_local! {
+    static STATE: Rc<State> = Rc::new(State::default());
+}
+
+/// Seals the copies of unsaved text with the key and scheme of the restored state (E17).
+struct Key([u8; term_seal::KEY_LEN]);
+
+impl Sealer for Key {
+    fn seal(&self, plain: &[u8]) -> io::Result<Vec<u8>> {
+        term_seal::seal(&self.0, plain).map_err(io::Error::other)
+    }
+
+    fn open(&self, sealed: &[u8]) -> io::Result<Vec<u8>> {
+        term_seal::open(&self.0, sealed).map_err(io::Error::other)
+    }
+}
 
 /// The app as the editors' host.
 struct EditorHost;
 
 static HOST: EditorHost = EditorHost;
 
-impl term_ui_editor::Host for EditorHost {
+impl ide_ui_editor::Host for EditorHost {
+    fn state(&self) -> Rc<State> {
+        STATE.with(Rc::clone)
+    }
+
+    fn style(&self) -> Style {
+        Style {
+            tab: TabKind::File,
+            comparison: TabKind::File,
+            canonical_paths: true,
+            own_format_bar: true,
+            fixed_insets: true,
+            splat_in_context_menu: true,
+            redraw_painted_lines: true,
+        }
+    }
+
     fn settings(&self) -> Settings {
         let editor = app().config().editor.clone();
         Settings {
@@ -43,8 +81,15 @@ impl term_ui_editor::Host for EditorHost {
         write(&["editor", "show_whitespace"], on);
     }
 
-    fn recovery_key(&self) -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> {
-        crate::restore::seal_key()
+    fn copies(&self) -> Result<Recovery, NoCopies> {
+        match crate::restore::seal_key() {
+            Ok(key) => Ok(Recovery::sealed(
+                ide_core::data_dir().join("recovery"),
+                Arc::new(Key(key)),
+            )),
+            Err(SealError::Waiting) => Err(NoCopies::Waiting),
+            Err(error) => Err(NoCopies::Never(error.to_string())),
+        }
     }
 
     fn set_tab_dirty(&self, workspace: WorkspaceId, tab: TabId, dirty: bool) {
@@ -55,11 +100,11 @@ impl term_ui_editor::Host for EditorHost {
         }
     }
 
-    fn saved(&self, workspace: WorkspaceId, path: &Path) {
+    fn saved(&self, workspace: WorkspaceId, path: &Path, _renamed: bool) {
         if let Some((_, workspace)) = find(workspace)
             && path.starts_with(&workspace.base)
         {
-            term_ui_git::changed(&workspace.base);
+            ide_ui_git::changed(&workspace.base);
         }
     }
 
@@ -82,6 +127,10 @@ impl term_ui_editor::Host for EditorHost {
     fn closing(&self, editor: EditorSerial) {
         crate::preview_tab::closing(editor);
     }
+
+    fn store(&self, path: &Path) -> Option<Arc<dyn ide_document::Store>> {
+        ide_ui_remote::store_of(path)
+    }
 }
 
 /// Writes the switch at `path` of the settings file, which the editors then read again.
@@ -91,13 +140,18 @@ fn write(path: &[&str], on: bool) {
         Ok(true)
     });
     if let Err(error) = written {
-        term_base::diag::report("an editor setting", error);
+        ide_core::diag::report("an editor setting", error);
     }
 }
 
 /// Hands the editors their host; once, before the first window opens.
 pub(crate) fn install() {
-    term_ui_editor::install(&HOST);
+    ide_ui_editor::install(&HOST);
+}
+
+/// The size of the editors' text as the user chose it.
+fn font_size() -> f64 {
+    app().config().editor.font_size
 }
 
 /// The window and the workspace whose id is `workspace`, while it is open.
@@ -125,7 +179,7 @@ pub(crate) fn open_in(workspace: WorkspaceId, path: &Path, preview: bool) {
     if crate::preview_tab::open_document(workspace, path) {
         return;
     }
-    term_ui_editor::open_tab(&Handle::new(workspace), path, preview);
+    ide_ui_editor::open_tab(&Handle::new(workspace), path, font_size(), preview);
 }
 
 /// Opens `path` in the window's selected workspace.
@@ -173,21 +227,21 @@ pub(crate) fn ask_and_open(window: &Window) {
 /// "Neue Datei": an empty, untitled editor tab in the window's selected workspace.
 pub(crate) fn new_file(window: &Window) {
     match selected(window) {
-        Some(workspace) => term_ui_editor::new_untitled(&workspace),
+        Some(workspace) => ide_ui_editor::new_untitled(&workspace, font_size()),
         None => objc2_app_kit::NSBeep(),
     }
 }
 
 /// "Alles sichern": saves every editor with unsaved changes.
 pub(crate) fn save_all() {
-    term_ui_editor::save_all(Box::new(|_| ()));
+    ide_ui_editor::save_every(Box::new(|_| ()));
 }
 
 /// The file the editor tab `tab` of workspace `workspace` shows, which the restore keeps; none for another tab and an
 /// untitled one.
 pub(crate) fn kept(workspace: u64, tab: &Tab) -> Option<PathBuf> {
     tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::File)?;
-    let (path, _) = term_ui_editor::tab_document(&Handle::new(WorkspaceId::new(workspace)), TabId::new(tab.id))?;
+    let (path, _) = ide_ui_editor::tab_document(&Handle::new(WorkspaceId::new(workspace)), TabId::new(tab.id))?;
     path
 }
 
@@ -197,20 +251,16 @@ pub(crate) fn reopen(window: &Rc<Window>, workspace: u64, path: &Path) -> Option
     if !path.is_file() {
         return None;
     }
+    let document = ide_document::Document::open(path).ok()?;
     let host = NSView::new(app().mtm);
-    let key = term_ui_editor::tab_key(path);
+    let key = ide_ui_editor::tab_key(path);
     let title = path.file_name().map_or_else(
         || path.display().to_string(),
         |name| name.to_string_lossy().into_owned(),
     );
     let id = window.add_hosted(workspace, TabKind::File, Some(key), &title, host.clone())?;
     let handle = Handle::new(WorkspaceId::new(workspace));
-    if term_ui_editor::attach_restored(&handle, TabId::new(id), &host, path).is_none() {
-        if let Some(tab) = window.hosted(workspace, id) {
-            tab.close();
-        }
-        return None;
-    }
+    ide_ui_editor::attach_restored(&handle, TabId::new(id), &host, document, font_size(), RecoveryId::new());
     Some(id)
 }
 
@@ -218,15 +268,15 @@ pub(crate) fn reopen(window: &Rc<Window>, workspace: u64, path: &Path) -> Option
 /// else in the one in front, marked unsaved so that the user saves or discards them; once the keychain answered for
 /// the key they are sealed with.
 pub(crate) fn offer_recovered() {
-    if crate::restore::seal_key() == Err(term_seal::SealError::Waiting) {
-        crate::restore::when_key(|| term_base::main_soon(|| guarded((), open_recovered)));
+    if crate::restore::seal_key() == Err(SealError::Waiting) {
+        crate::restore::when_key(|| ide_core::main_soon(|| guarded((), open_recovered)));
         return;
     }
     open_recovered();
 }
 
 fn open_recovered() {
-    let pending = term_ui_editor::pending_copies();
+    let pending = ide_ui_editor::pending_copies();
     if pending.is_empty() {
         return;
     }
@@ -244,7 +294,74 @@ fn open_recovered() {
             })
         });
         if let Some(workspace) = holder.or(front) {
-            term_ui_editor::open_recovered(&workspace, &copy.id);
+            ide_ui_editor::bring_back(&workspace, &copy.id);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ide_core::testing::Scratch;
+
+    fn key(byte: u8) -> Arc<Key> {
+        Arc::new(Key([byte; term_seal::KEY_LEN]))
+    }
+
+    #[test]
+    fn no_file_of_a_copy_holds_its_text_path_or_title_in_plain_text() {
+        let dir = Scratch::new("recovery-sealed");
+        let path = dir.path().join("geheime-notizen.txt");
+        std::fs::write(&path, "der alte Stand der Datei\n").unwrap();
+        let mut document = ide_document::Document::open(&path).unwrap();
+        document
+            .apply(ide_document::Edit {
+                range_utf16: 0..0,
+                text: "Kennwort hunter2 ".into(),
+            })
+            .unwrap();
+        let recovery = Recovery::sealed(dir.path().join("recovery"), key(5));
+        let id = RecoveryId::new();
+        recovery
+            .store(
+                &id,
+                &document.snapshot(),
+                Some("Notizen"),
+                Some(std::path::Path::new("/projekte/geheim")),
+            )
+            .unwrap();
+        let mut files = 0;
+        for entry in std::fs::read_dir(recovery.dir()).unwrap() {
+            let bytes = std::fs::read(entry.unwrap().path()).unwrap();
+            files += 1;
+            for plain in [
+                "hunter2",
+                "der alte Stand",
+                "geheime-notizen",
+                "Notizen",
+                "/projekte/geheim",
+                "version",
+            ] {
+                assert!(
+                    !bytes.windows(plain.len()).any(|part| part == plain.as_bytes()),
+                    "{plain} lies on disk in plain text"
+                );
+            }
+        }
+        assert_eq!(files, 3, "text, base and description");
+        let back = recovery.restore(&id).unwrap();
+        assert_eq!(back.pending.title.as_deref(), Some("Notizen"));
+        assert_eq!(
+            back.into_document().text().to_string(),
+            "Kennwort hunter2 der alte Stand der Datei\n"
+        );
+
+        let other = Recovery::sealed(recovery.dir().to_path_buf(), key(6));
+        assert!(other.pending().unwrap().is_empty(), "another key opens nothing");
+        assert_eq!(other.damaged().unwrap(), std::slice::from_ref(&id));
+        assert_eq!(
+            other.restore(&id).err().map(|error| error.kind()),
+            Some(io::ErrorKind::InvalidData)
+        );
     }
 }

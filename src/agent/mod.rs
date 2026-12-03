@@ -29,6 +29,7 @@ static HOST: host::AgentHost = host::AgentHost;
 /// Hands the UI crates the app's workspaces and the agent tabs their host; once, before the first window opens.
 pub(crate) fn install() {
     ide_ui_common::workspace_host::install(&WORKSPACES);
+    crate::window::toolbar::install_activity();
     ide_ui_agent::install(&HOST);
     env::start();
     config_changed();

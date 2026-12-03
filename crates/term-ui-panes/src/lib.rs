@@ -1,5 +1,5 @@
 //! A tab's panes on screen (E12): one session per pane, split side by side or one above the other as deep as the user
-//! splits, mirrored from `term_panes::PaneTree` into nested split views whenever its shape changes. Dividers write
+//! splits, mirrored from `ide_core::panes::PaneTree` into nested split views whenever its shape changes. Dividers write
 //! their shares back into the tree; zoom shows the active pane alone; panes that do not have the focus are dimmed.
 //! Written anew after Dango's `src/window/panes`, which is woven into its windows and documents (E2).
 
@@ -11,14 +11,14 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
+use ide_core::panes::layout;
+use ide_core::panes::{Node, PaneTree, Place};
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSAutoresizingMaskOptions, NSView};
-use term_panes::layout;
-use term_panes::{Node, PaneTree, Place};
 
+pub use ide_core::panes::Side;
 pub use resize::Direction;
-pub use term_panes::Side;
 
 /// How strongly panes without the focus are dimmed, as their opacity.
 const DIMMED: f64 = 0.72;
@@ -170,7 +170,7 @@ impl Panes {
     pub fn equalize(&self) {
         {
             let mut tree = self.0.tree.borrow_mut();
-            let splits: Vec<(term_panes::SplitId, usize)> = tree
+            let splits: Vec<(ide_core::panes::SplitId, usize)> = tree
                 .root()
                 .splits()
                 .iter()

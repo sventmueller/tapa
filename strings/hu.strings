@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "A program nincs telepítve.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "A következő lenyomott billentyűparancs átvétele; az Escape megszakítja";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "A munkaterület mappája, amelyben a lapjai indulnak.";
+"Der Schlüsselbund lehnt ab: {}" = "A kulcskarika elutasítja: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "A fájl nem [[profile]] táblákként írja a profiljait; módosítsa őket szövegszerkesztőben.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "A beállításfájl nem érvényes TOML, és változatlan marad: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "A beállításfájl nem olvasható: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Mappa ezen a Macen…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Hol dolgozik az új munkaterület?";
 "Vorschlagsliste beim Tippen öffnen" = "Javaslatlista megnyitása gépelés közben";
-"Sprachserver" = "Nyelvi szerver";
-"Dev-Server" = "Fejlesztői szerver";
-"Debug-Adapter" = "Hibakereső adapter";
-"Test" = "Teszt";
-"Werkzeug" = "Eszköz";
-"Agent-Befehl" = "Ügynökparancs";
-"Prüfstation" = "Ellenőrzőpont";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} perc";
-"{} h" = "{} ó";
 "Schnell öffnen" = "Gyors megnyitás";
 "Schnell öffnen …" = "Gyors megnyitás…";
 "Datei suchen" = "Fájl keresése";
 "3D-Ansicht wechseln" = "3D nézet váltása";
+"Prozesse" = "Folyamatok";

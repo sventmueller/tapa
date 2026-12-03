@@ -285,7 +285,7 @@ Tietoturvaongelmat ilmoitetaan yksityisesti, katso [SECURITY.md](../../../SECURI
 
 ## Kehittäjille
 
-Tarvitset macOS 14:n tai uudemman Xcode Command Line Toolsin kanssa, Rustin sellaisena kuin `rust-toolchain.toml` sen nimeää (rustup molemmilla Mac-kohteilla universal-käännöstä varten), [splatin](https://github.com/sventmueller/splat) ja [lowspeakin](https://github.com/sventmueller/lowspeak) työkopiot tämän viereen (`../splat`, `../lowspeak`) ja cmaken sanelun sisältäviä käännöksiä varten.
+Tarvitset macOS 14:n tai uudemman Xcode Command Line Toolsin kanssa, Rustin sellaisena kuin `rust-toolchain.toml` sen nimeää (rustup molemmilla Mac-kohteilla universal-käännöstä varten), [splatin](https://github.com/sventmueller/splat) ja [lowspeakin](https://github.com/sventmueller/lowspeak) työkopiot tämän viereen (`../splat`, `../lowspeak`) ja cmaken sanelun sisältäviä käännöksiä varten. Tapa tarvitsee lisäksi checkoutin repositoriosta [dango](https://github.com/sventmueller/dango) tämän viereen (`../dango`), sillä siellä ovat cratet, jotka se jakaa Dangon kanssa.
 
 | Komento | Mitä se tekee |
 |---|---|
@@ -323,6 +323,6 @@ Tapan lisenssi on jompikumpi seuraavista
 - Apache-lisenssi, versio 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - MIT-lisenssi ([LICENSE-MIT](../../../LICENSE-MIT))
 
-valintasi mukaan. Kansion `assets/simple-icons` logoilla on omat lisenssinsä, katso siellä oleva README.
+valintasi mukaan. Kansion `../dango/assets/simple-icons` logoilla on omat lisenssinsä, katso siellä oleva README.
 
 Ellet nimenomaisesti toisin ilmoita, jokainen Tapaan sisällytettäväksi tarkoituksella toimittamasi lahjoitus, sellaisena kuin se on määritelty Apache-2.0-lisenssissä, lisensoidaan kaksoislisenssillä kuten yllä ilman lisäehtoja.

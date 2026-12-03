@@ -120,9 +120,9 @@ pub(crate) fn store() {
     let dir = crate::restore::folder();
     let _ = std::fs::create_dir_all(&dir);
     if let Ok(json) = serde_json::to_vec(&last)
-        && let Err(error) = term_base::atomic_write::write(&dir.join(FILE), &json)
+        && let Err(error) = ide_core::atomic_write::write(&dir.join(FILE), &json)
     {
-        term_base::diag::report("storing the window size", &error);
+        ide_core::diag::report("storing the window size", &error);
     }
 }
 

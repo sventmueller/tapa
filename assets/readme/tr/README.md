@@ -285,7 +285,7 @@ Güvenlik sorunları gizli olarak bildirilir; bkz. [SECURITY.md](../../../SECURI
 
 ## Geliştiriciler için
 
-Xcode Command Line Tools ile macOS 14 veya üstüne, `rust-toolchain.toml` dosyasının belirttiği Rust’a (evrensel derleme için her iki Mac hedefiyle rustup), bu deponun yanında [splat](https://github.com/sventmueller/splat) ve [lowspeak](https://github.com/sventmueller/lowspeak) kopyalarına (`../splat`, `../lowspeak`) ve dikte içeren derlemeler için cmake’e ihtiyacınız var.
+Xcode Command Line Tools ile macOS 14 veya üstüne, `rust-toolchain.toml` dosyasının belirttiği Rust’a (evrensel derleme için her iki Mac hedefiyle rustup), bu deponun yanında [splat](https://github.com/sventmueller/splat) ve [lowspeak](https://github.com/sventmueller/lowspeak) kopyalarına (`../splat`, `../lowspeak`) ve dikte içeren derlemeler için cmake’e ihtiyacınız var. Tapa ayrıca bunun yanında bir [dango](https://github.com/sventmueller/dango) checkout’una (`../dango`) ihtiyaç duyar; Dango ile paylaştığı crate’ler oradadır.
 
 | Komut | Ne yapar |
 |---|---|
@@ -323,6 +323,6 @@ Tapa, aşağıdakilerden herhangi birinin altında lisanslanmıştır
 - Apache Lisansı, Sürüm 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - MIT Lisansı ([LICENSE-MIT](../../../LICENSE-MIT))
 
-tercihinize bağlı olarak. `assets/simple-icons` içindeki logolar kendi lisanslarını taşır; oradaki README dosyasına bakın.
+tercihinize bağlı olarak. `../dango/assets/simple-icons` içindeki logolar kendi lisanslarını taşır; oradaki README dosyasına bakın.
 
 Siz açıkça başka türlü belirtmedikçe, Apache-2.0 lisansında tanımlandığı üzere Tapa’ya dahil edilmek üzere sizin tarafınızdan kasıtlı olarak sunulan her katkı, ek hüküm ya da koşul olmaksızın yukarıdaki gibi çift lisanslı olacaktır.

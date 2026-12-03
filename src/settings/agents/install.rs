@@ -11,6 +11,7 @@ use std::time::Duration;
 
 use ide_acp::register::{self, Preset};
 use ide_acp::{Installs, Plan};
+use ide_core::guarded;
 use ide_ui_agent::{AcpAgent, Agent};
 use ide_ui_common::alert::Alert;
 use ide_ui_common::{
@@ -23,7 +24,6 @@ use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_clas
 use objc2_app_kit::{NSBezelStyle, NSButton, NSControlSize, NSLayoutAttribute, NSStackView, NSTextField, NSView};
 use objc2_foundation::{NSArray, NSObjectProtocol};
 use splat_i18n::{t, tf};
-use term_base::guarded;
 
 use super::super::form::secondary;
 
@@ -335,7 +335,7 @@ impl Target {
             .map(|line| line.agent.clone())
             .collect();
         let progress = self.ivars().progress.borrow().clone();
-        term_base::thread::detach_or_run("agent programs", move || {
+        ide_core::thread::detach_or_run("agent programs", move || {
             let env = ide_ui_common::workspace_host::environment(ENVIRONMENT);
             let installs = ide_session::install::installs();
             let states: Vec<LineState> = agents
@@ -348,7 +348,7 @@ impl Target {
                     None => line_state(agent, &env, &installs),
                 })
                 .collect();
-            term_base::main_soon(move || {
+            ide_core::main_soon(move || {
                 if let Some(target) = existing() {
                     target.show_states(&states);
                 }
@@ -500,10 +500,10 @@ fn report(progress: &mut BTreeMap<String, String>, id: &str, text: Option<String
 pub(crate) fn line_state(agent: &Agent, env: &[(String, String)], installs: &Installs) -> LineState {
     // A folder that holds no program, so that every agent is looked for on the PATH alone (E16).
     let nowhere = Path::new("/var/empty");
-    let path = term_process::tool::var(env, "PATH");
+    let path = ide_process::tool::var(env, "PATH");
     let on_path: Option<PathBuf> = match agent {
         Agent::Claude => agent.program(env, nowhere),
-        Agent::Codex => term_process::tool::which_outside("codex", path, nowhere)
+        Agent::Codex => ide_process::tool::which_outside("codex", path, nowhere)
             .or_else(|| preset_of(agent).and_then(|p| p.command(env, nowhere))),
         _ => preset_of(agent).and_then(|p| p.command(env, nowhere)),
     };
@@ -546,7 +546,7 @@ pub(crate) fn line_state(agent: &Agent, env: &[(String, String)], installs: &Ins
 
 /// Tells the user what went wrong; in the self-test, where nobody answers, it prints it instead.
 fn alert(mtm: MainThreadMarker, title: &str, detail: &str) {
-    if term_base::unattended::is() {
+    if ide_core::unattended::is() {
         println!("agentinstall alert {title}: {detail}");
         return;
     }
@@ -598,7 +598,7 @@ mod tests {
 
     #[test]
     fn a_missing_agent_offers_its_installation_and_claude_its_own_installer() {
-        let dir = term_base::testing::scratch("settings-installs");
+        let dir = ide_core::testing::scratch("settings-installs");
         let installs = Installs::new(dir.join("agents"));
         let env = [("PATH".to_string(), dir.display().to_string())];
         let missing = line_state(&Agent::OpenCode, &env, &installs);
@@ -613,7 +613,7 @@ mod tests {
 
     #[test]
     fn an_installed_agent_offers_the_pinned_version_and_the_one_before() {
-        let dir = term_base::testing::scratch("settings-installed");
+        let dir = ide_core::testing::scratch("settings-installed");
         let root = dir.join("agents");
         installed(&root, "opencode", "2.0.0", Some("1.9.0"));
         let installs = Installs::new(&root);

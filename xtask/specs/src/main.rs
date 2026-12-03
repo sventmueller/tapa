@@ -1,5 +1,5 @@
 //! `cargo run --manifest-path xtask/specs/Cargo.toml -- <withfig/autocomplete checkout>` turns the static part of the
-//! Fig completion specs into `crates/term-suggest/specs/fig.tsv` (E8): one spec per line, its name, a tab and its
+//! Fig completion specs into `crates/ide-suggest/specs/fig.tsv` (E8): one spec per line, its name, a tab and its
 //! JSON. Only literals are taken over: objects, arrays, strings, numbers and what top-level constants and relative
 //! imports name; functions, generators' scripts and anything computed drop out (R10). Nothing of the checkout runs.
 
@@ -11,7 +11,7 @@ use std::process::ExitCode;
 
 use serde_json::{Map, Value};
 
-/// The keys of a spec, subcommand, option, argument or suggestion that `term-suggest` reads.
+/// The keys of a spec, subcommand, option, argument or suggestion that `ide-suggest` reads.
 const KEPT: &[&str] = &[
     "name",
     "description",
@@ -45,7 +45,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     };
     let output = std::env::args().nth(2).map_or_else(
-        || Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../dango/crates/term-suggest/specs/fig.tsv"),
+        || Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../dango/crates/ide-suggest/specs/fig.tsv"),
         PathBuf::from,
     );
     match convert(&checkout.join("src"), &output) {
@@ -113,7 +113,7 @@ fn spec_name(src: &Path, file: &Path) -> Option<String> {
     (!skipped).then_some(name)
 }
 
-/// The value with only the keys `term-suggest` reads, names and arguments always as lists; `None` when nothing is
+/// The value with only the keys `ide-suggest` reads, names and arguments always as lists; `None` when nothing is
 /// left. `role` is what the value is: a spec, an option, an argument or a suggestion.
 fn clean(value: &Value, role: &str) -> Option<Value> {
     if role == "suggestion"

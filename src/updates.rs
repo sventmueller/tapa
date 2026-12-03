@@ -57,8 +57,8 @@ fn load() -> Option<Retained<AnyObject>> {
 
 /// Loads Sparkle a while after the next frame, the first of the app's window.
 pub(crate) fn load_later() {
-    term_base::main_thread::after_frame(|| {
-        term_base::main_after(LOAD_AFTER, || {
+    ide_core::main_thread::after_frame(|| {
+        ide_core::main_after(LOAD_AFTER, || {
             let _ = controller();
         });
     });

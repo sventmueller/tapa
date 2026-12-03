@@ -22,9 +22,9 @@ pub(crate) fn used(folder: &Path) {
     let list = with(read(&path), folder);
     let _ = std::fs::create_dir_all(&dir);
     if let Ok(json) = serde_json::to_vec(&list)
-        && let Err(error) = term_base::atomic_write::write(&path, &json)
+        && let Err(error) = ide_core::atomic_write::write(&path, &json)
     {
-        term_base::diag::report("storing the recent folders", &error);
+        ide_core::diag::report("storing the recent folders", &error);
     }
 }
 

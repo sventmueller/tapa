@@ -141,7 +141,7 @@ impl Quick {
         let (_, hidden) = place_on(mtm, self.panel.screen());
         let slide = crate::quick::next_slide();
         let done = RcBlock::new(move || {
-            term_base::guarded((), || {
+            ide_core::guarded((), || {
                 if crate::quick::slide() == slide
                     && let Some(window) = try_app().and_then(|app| app.window(window))
                     && let Some(quick) = window.quick.get()
@@ -166,7 +166,7 @@ impl Quick {
         if !app().config().quick_terminal.autohide {
             return;
         }
-        term_base::main_soon(move || {
+        ide_core::main_soon(move || {
             let Some(window) = try_app().and_then(|app| app.window(window)) else {
                 return;
             };

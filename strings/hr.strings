@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Program nije instaliran.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Preuzmi sljedeći pritisnuti prečac; Escape poništava";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Mapa radnog prostora u kojoj počinju njegove kartice.";
+"Der Schlüsselbund lehnt ab: {}" = "Privjesak ključeva odbija: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Datoteka ne zapisuje svoje profile kao tablice [[profile]]; promijenite ih u uređivaču teksta.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Datoteka postavki nije valjani TOML i ostaje nepromijenjena: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Datoteka postavki ne može se pročitati: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Mapa na ovom Macu…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Gdje radi novi radni prostor?";
 "Vorschlagsliste beim Tippen öffnen" = "Otvori popis prijedloga tijekom tipkanja";
-"Sprachserver" = "Jezični poslužitelj";
-"Dev-Server" = "Razvojni poslužitelj";
-"Debug-Adapter" = "Adapter za otklanjanje pogrešaka";
-"Test" = "Test";
-"Werkzeug" = "Alat";
-"Agent-Befehl" = "Naredba agenta";
-"Prüfstation" = "Provjera";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} h";
 "Schnell öffnen" = "Brzo otvaranje";
 "Schnell öffnen …" = "Brzo otvori…";
 "Datei suchen" = "Pronađi datoteku";
 "3D-Ansicht wechseln" = "Promijeni 3D prikaz";
+"Prozesse" = "Procesi";

@@ -285,7 +285,7 @@ Varnostne težave se prijavljajo zasebno, glejte [SECURITY.md](../../../SECURITY
 
 ## Za razvijalce
 
-Potrebujete macOS 14 ali novejši z Xcode Command Line Tools, Rust, kot ga določa `rust-toolchain.toml` (rustup z obema ciljema Mac za univerzalno zgradbo), kloni [splat](https://github.com/sventmueller/splat) in [lowspeak](https://github.com/sventmueller/lowspeak) poleg tega repozitorija (`../splat`, `../lowspeak`) ter cmake za zgradbe z narekovanjem.
+Potrebujete macOS 14 ali novejši z Xcode Command Line Tools, Rust, kot ga določa `rust-toolchain.toml` (rustup z obema ciljema Mac za univerzalno zgradbo), kloni [splat](https://github.com/sventmueller/splat) in [lowspeak](https://github.com/sventmueller/lowspeak) poleg tega repozitorija (`../splat`, `../lowspeak`) ter cmake za zgradbe z narekovanjem. Tapa potrebuje tudi checkout [dango](https://github.com/sventmueller/dango) poleg tega (`../dango`), kjer so crate-i, ki si jih deli z Dangom.
 
 | Ukaz | Kaj naredi |
 |---|---|
@@ -323,6 +323,6 @@ Tapa je licencirana po eni od naslednjih licenc
 - Licenca Apache, različica 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - Licenca MIT ([LICENSE-MIT](../../../LICENSE-MIT))
 
-po vaši izbiri. Logotipi v `assets/simple-icons` imajo lastne licence, glejte tamkajšnji README.
+po vaši izbiri. Logotipi v `../dango/assets/simple-icons` imajo lastne licence, glejte tamkajšnji README.
 
 Če izrecno ne navedete drugače, je vsak prispevek, ki ga za vključitev v Tapo namenoma predložite, kot je opredeljeno v licenci Apache-2.0, dvojno licenciran kot zgoraj, brez dodatnih pogojev.

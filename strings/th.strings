@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "ไม่ได้ติดตั้งโปรแกรม";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "ใช้ปุ่มลัดถัดไปที่กด กด Escape เพื่อยกเลิก";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "โฟลเดอร์ของพื้นที่ทำงาน ซึ่งแถบต่างๆ จะเริ่มในนั้น";
+"Der Schlüsselbund lehnt ab: {}" = "พวงกุญแจปฏิเสธ: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "ไฟล์นี้ไม่ได้เขียนโปรไฟล์เป็นตาราง [[profile]] โปรดแก้ไขในโปรแกรมแก้ไขข้อความ";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "ไฟล์การตั้งค่าไม่ใช่ TOML ที่ถูกต้อง และจะคงไว้ตามเดิม: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "ไม่สามารถอ่านไฟล์การตั้งค่าได้: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "โฟลเดอร์บน Mac เครื่องนี้…";
 "Wo arbeitet der neue Arbeitsbereich?" = "พื้นที่ทำงานใหม่ทำงานที่ไหน";
 "Vorschlagsliste beim Tippen öffnen" = "เปิดรายการคำแนะนำขณะพิมพ์";
-"Sprachserver" = "เซิร์ฟเวอร์ภาษา";
-"Dev-Server" = "เซิร์ฟเวอร์ Dev";
-"Debug-Adapter" = "อะแดปเตอร์ดีบัก";
-"Test" = "การทดสอบ";
-"Werkzeug" = "เครื่องมือ";
-"Agent-Befehl" = "คำสั่งของเอเจนต์";
-"Prüfstation" = "ด่านตรวจ";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} นาที";
-"{} h" = "{} ชม.";
 "Schnell öffnen" = "เปิดอย่างรวดเร็ว";
 "Schnell öffnen …" = "เปิดอย่างรวดเร็ว…";
 "Datei suchen" = "ค้นหาไฟล์";
 "3D-Ansicht wechseln" = "สลับมุมมอง 3D";
+"Prozesse" = "กระบวนการ";

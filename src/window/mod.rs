@@ -11,7 +11,6 @@ mod geometry;
 mod group;
 mod hosted;
 mod last;
-mod model;
 mod panels;
 mod plus_menu;
 #[cfg(feature = "selftest")]
@@ -23,7 +22,7 @@ pub(crate) mod session;
 pub(crate) mod spoken_tab;
 mod tabs;
 mod title;
-mod toolbar;
+pub(crate) mod toolbar;
 mod workspaces;
 
 pub(crate) use last::store as store_last_window;
@@ -35,21 +34,21 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
+use ide_terminal::Program;
 use ide_ui_common::workspace_host::WindowId;
+use ide_ui_terminal::Change;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSApplication, NSLayoutConstraint, NSView, NSWindow};
 use objc2_foundation::NSArray;
-use term_session::Program;
-use term_ui::Change;
 
 use crate::state::app;
 use crate::tab::{Tab, TabContent};
 use crate::workspace::Workspace;
 use frame::TabWindow;
 use frames::Frames;
-use model::away::Departures;
-use model::reports;
+use ide_ui_workspaces::reports;
+use ide_workspaces::away::Departures;
 use quick::Quick;
 use workspaces::Workspaces;
 
@@ -205,12 +204,12 @@ impl Window {
     }
 
     /// The session view of the active pane of the tab in front.
-    pub(crate) fn focused_view(&self) -> Option<Retained<term_ui::TerminalView>> {
+    pub(crate) fn focused_view(&self) -> Option<Retained<ide_ui_terminal::TerminalView>> {
         self.workspaces.selected_tab()?.focused_view()
     }
 
     /// Where the user types in session `view`.
-    pub(crate) fn context(&self, view: u64) -> Option<term_suggest::Context> {
+    pub(crate) fn context(&self, view: u64) -> Option<ide_suggest::Context> {
         self.workspaces.tab_of_view(view)?.context(view)
     }
 
@@ -240,7 +239,11 @@ impl Window {
             window.layoutIfNeeded();
         }
         let sessions = tab.terminal().map(|terminal| terminal.panes.sessions());
-        for view in sessions.unwrap_or_default().into_iter().filter_map(term_ui::find) {
+        for view in sessions
+            .unwrap_or_default()
+            .into_iter()
+            .filter_map(ide_ui_terminal::find)
+        {
             if view.with_session(|_| ()).is_none() {
                 session::spawn(&view);
             }
@@ -279,7 +282,7 @@ impl Window {
         }
         let wanted = app().config().window.sidebar;
         let before = self.sidebar_setting.replace(wanted);
-        if model::sidebar::follows(before, wanted, self.sidebar_shown()) {
+        if ide_workspaces::sidebar::follows(before, wanted, self.sidebar_shown()) {
             self.flip_sidebar();
         }
         self.frames.follow_config(app().config().window.rename_on_click);
@@ -302,7 +305,7 @@ impl Window {
                 Ok(true)
             });
             if let Err(error) = written {
-                term_base::diag::report("the sidebar setting", error);
+                ide_core::diag::report("the sidebar setting", error);
             }
         }
     }
@@ -343,18 +346,23 @@ impl Window {
             self.refresh_soon();
             return;
         }
-        let shell_done = matches!(change, Change::Exited(term_base::Ending::Code(0)))
-            && term_ui::find(view).is_some_and(|view| !view.runs_command());
+        let shell_done = matches!(change, Change::Exited(ide_core::Ending::Code(0)))
+            && ide_ui_terminal::find(view).is_some_and(|view| !view.runs_command());
         if shell_done {
             self.close_session(&tab, view);
             return;
+        }
+        if matches!(change, Change::CommandFinished(_))
+            && let Some(workspace) = self.workspaces.of_tab(tab.id)
+        {
+            crate::remote::sync(workspace.remote_machine(), ide_ui_remote::Trigger::CommandEnd);
         }
         if matches!(change, Change::Prompt | Change::Directory(_))
             && let Some(workspace) = self.workspaces.of_tab(tab.id)
         {
             workspace.refresh_branch();
             // A command may have changed the repository, which no watcher sees while the file list is closed.
-            term_ui_git::changed(&workspace.base);
+            ide_ui_git::changed(&workspace.base);
         }
         match &change {
             Change::NotificationClose(id) => return crate::notify::close(view, id),
@@ -388,7 +396,7 @@ impl Window {
             return;
         }
         let id = self.id();
-        term_base::main_soon(move || refresh_queued(id));
+        ide_core::main_soon(move || refresh_queued(id));
     }
 
     /// Shows the workspaces' rows in every sidebar on screen, each tab's title on its window and tab, and the toolbars
@@ -407,7 +415,7 @@ impl Window {
             .flat_map(|row| row.tabs.iter().map(move |entry| (entry.id, (row, entry))))
             .collect();
         let selected = self.selected_tab_id();
-        let home = term_base::home();
+        let home = ide_core::home();
         for frame in self.frames.all() {
             let Some(&(row, entry)) = entries.get(&frame.tab) else {
                 continue;
@@ -435,14 +443,14 @@ impl Window {
                 .iter()
                 .find_map(|row| Some((row, row.tabs.iter().find(|entry| entry.id == id)?)));
             if let Some((row, entry)) = front {
-                show_heading(&frame, row, entry, &term_base::home());
+                show_heading(&frame, row, entry, &ide_core::home());
             }
             show_sidebar(&frame, &rows, &tab);
             self.show_panels();
         }
         if !self.refresh_queued.replace(true) {
             let window = self.id();
-            term_base::main_thread::after_frame(move || refresh_queued(window));
+            ide_core::main_thread::after_frame(move || refresh_queued(window));
         }
     }
 }
@@ -457,13 +465,14 @@ fn refresh_queued(id: u64) {
 }
 
 /// Shows in `frame`'s heading the folder of `entry`, a tab of workspace `row`, and its branch.
-fn show_heading(frame: &TabWindow, row: &term_ui_sidebar::Workspace, entry: &term_ui_sidebar::Entry, home: &Path) {
-    let branch = model::sidebar::branch(entry.branch.as_deref(), &entry.folder, &row.base, row.branch.as_deref());
+fn show_heading(frame: &TabWindow, row: &ide_ui_workspaces::Workspace, entry: &ide_ui_workspaces::Entry, home: &Path) {
+    let branch =
+        ide_workspaces::sidebar::branch(entry.branch.as_deref(), &entry.folder, &row.base, row.branch.as_deref());
     frame.show_heading(&entry.shown_folder(home), branch);
 }
 
 /// Brings the sidebar of `frame`, `tab`'s window, in line with `rows`, and the switches of its toolbar.
-fn show_sidebar(frame: &TabWindow, rows: &Rc<[term_ui_sidebar::Workspace]>, tab: &Tab) {
+fn show_sidebar(frame: &TabWindow, rows: &Rc<[ide_ui_workspaces::Workspace]>, tab: &Tab) {
     frame.filled.set(true);
     frame.sidebar.show(rows.clone(), Some(frame.workspace));
     toolbar::show_field(&frame.ns, tab.focused_view().map(|view| view.field_look()));
@@ -497,11 +506,11 @@ pub(crate) fn follow_agent_buttons() {
 /// The app came to the front: the editors look at their files, which may have changed while no watcher ran, and the
 /// Git panels read their repositories again.
 pub(crate) fn app_activated() {
-    term_ui_editor::check_disk();
+    ide_ui_editor::check_disk();
     let Some(app) = crate::state::try_app() else { return };
     for window in app.windows.borrow().iter() {
         for workspace in window.workspaces() {
-            term_ui_git::changed(&workspace.base);
+            ide_ui_git::changed(&workspace.base);
         }
     }
 }

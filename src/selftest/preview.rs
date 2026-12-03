@@ -10,6 +10,7 @@
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+use ide_ui_common::text_view::EditorSerial;
 use ide_ui_common::workspace_host::{Workspace, WorkspaceId};
 
 use crate::state::app;
@@ -57,23 +58,24 @@ fn open(argument: &str) {
     if crate::preview_tab::open_document(id, &path) {
         return;
     }
-    term_ui_editor::open_tab(&Workspace::new(id), &path, false);
+    ide_ui_editor::open_tab(&Workspace::new(id), &path, app().config().editor.font_size, false);
     show_beside_when_read(id, path, 40);
 }
 
 /// Turns the preview on once the editor of `path` read its file, looking `tries` more times.
 fn show_beside_when_read(workspace: WorkspaceId, path: PathBuf, tries: u32) {
-    let editor = term_ui_editor::focused_editor(&Workspace::new(workspace)).filter(|&editor| {
-        term_ui_editor::text_of(editor)
-            .is_some_and(|(shown, text)| shown.as_deref() == Some(path.as_path()) && !text.is_empty())
+    let editor = ide_ui_editor::focused_editor(&Workspace::new(workspace)).filter(|editor| {
+        let document = editor.document();
+        document.path() == Some(path.as_path()) && document.text().len_utf16() > 0
     });
+    let editor = editor.map(|editor| editor.serial());
     match editor {
         Some(editor) => {
             if !crate::preview_tab::shown(editor) {
                 crate::preview_tab::toggle(workspace, editor);
             }
         }
-        None if tries > 0 => term_base::main_after(Duration::from_millis(50), move || {
+        None if tries > 0 => ide_core::main_after(Duration::from_millis(50), move || {
             show_beside_when_read(workspace, path, tries - 1);
         }),
         None => crate::selftest::fail(format!("no editor read {}", path.display())),
@@ -84,12 +86,19 @@ fn text(name: &str) {
     let editor = app()
         .front()
         .and_then(|window| window.selected_workspace())
-        .and_then(|workspace| term_ui_editor::focused_editor(&Workspace::new(WorkspaceId::new(workspace.id))));
-    let Some((text, attachments)) = editor.and_then(term_ui_preview::selftest::text) else {
+        .and_then(|workspace| ide_ui_editor::focused_editor(&Workspace::new(WorkspaceId::new(workspace.id))));
+    let editor = editor.map(|editor| editor.serial());
+    let Some((text, attachments)) = editor.and_then(ide_ui_preview::selftest::text) else {
         return println!("previewtext {name}: no preview");
     };
-    let top = editor.and_then(term_ui_preview::selftest::top_line).unwrap_or_default();
+    let top = editor.and_then(top_line).unwrap_or_default();
     println!("previewtext {name}: attachments {attachments} top {top:?} text {text:?}");
+}
+
+/// The line at the top of the preview beside `editor`, once it followed the editor.
+fn top_line(editor: EditorSerial) -> Option<String> {
+    ide_ui_preview::selftest::settle(editor);
+    ide_ui_preview::selftest::top_line(editor)
 }
 
 /// Scrolls the editor in front so that line `line` of its text is at the top and prints the line the preview beside
@@ -101,27 +110,22 @@ fn scroll(line: &str) {
     let editor = app()
         .front()
         .and_then(|window| window.selected_workspace())
-        .and_then(|workspace| term_ui_editor::focused_editor(&Workspace::new(WorkspaceId::new(workspace.id))));
+        .and_then(|workspace| ide_ui_editor::focused_editor(&Workspace::new(WorkspaceId::new(workspace.id))));
     let Some(editor) = editor else {
         return println!("previewscroll {line}: no editor");
     };
-    let Some((_, text)) = term_ui_editor::text_of(editor) else {
-        return;
-    };
+    let text = editor.document().text().to_string();
     let byte: usize = text
         .split_inclusive('\n')
         .take(line.saturating_sub(1))
         .map(str::len)
         .sum();
-    let (Some(view), Some(y)) = (
-        term_ui_editor::text_view(editor),
-        term_ui_editor::byte_y(editor, byte, false),
-    ) else {
+    let Some(y) = ide_ui_editor::byte_y(&editor, byte) else {
         return println!("previewscroll {line}: no place");
     };
-    view.scrollPoint(objc2_foundation::NSPoint::new(0.0, y));
+    editor.scrollPoint(objc2_foundation::NSPoint::new(0.0, y));
     let shown = text.lines().nth(line.saturating_sub(1)).unwrap_or_default();
-    let top = term_ui_preview::selftest::top_line(editor);
+    let top = top_line(editor.serial());
     println!("previewscroll {line}: editor top {shown:?} preview top {top:?}");
 }
 
@@ -130,11 +134,11 @@ fn decoder(name: &str) {
         Ok(base) => base.join("picture.png"),
         Err(error) => return println!("decoder {name}: the demo folder: {error}"),
     };
-    let size = term_ui_preview::selftest::decode_file(&picture);
+    let size = ide_ui_preview::selftest::decode_file(&picture);
     let app_pid = std::process::id();
-    let services = term_ui_preview::selftest::service_pids();
+    let services = ide_ui_preview::selftest::service_pids();
     let apart = !services.is_empty() && services.iter().all(|&pid| u32::try_from(pid).ok() != Some(app_pid));
-    let sandboxed = term_ui_preview::selftest::sandboxed(&picture.to_string_lossy());
+    let sandboxed = ide_ui_preview::selftest::sandboxed(&picture.to_string_lossy());
     println!(
         "decoder {name}: decoded {size:?} through the service, service pids {services:?}, app pid {app_pid}, \
          apart {apart}, sandbox refused file and network {sandboxed:?}"

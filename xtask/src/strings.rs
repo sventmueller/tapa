@@ -340,8 +340,8 @@ mod tests {
 
     #[test]
     fn the_crates_taken_from_dango_count_with_their_texts() {
-        let manifest = "term-ui = { path = \"../dango/crates/term-ui\" }\nterm-acp = { path = \"crates/term-acp\" }\n";
-        assert_eq!(shared_crates(manifest), ["../dango/crates/term-ui"]);
+        let manifest = "ide-ui-terminal = { path = \"../dango/crates/ide-ui-terminal\" }\nterm-acp = { path = \"crates/term-acp\" }\n";
+        assert_eq!(shared_crates(manifest), ["../dango/crates/ide-ui-terminal"]);
     }
 
     #[test]

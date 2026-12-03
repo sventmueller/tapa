@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Program není nainstalován.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Převzít další stisknutou zkratku; Escape zruší";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Složka pracovního prostoru, ve které začínají jeho panely.";
+"Der Schlüsselbund lehnt ab: {}" = "Klíčenka odmítá: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Soubor nezapisuje své profily jako tabulky [[profile]]; změňte je prosím v textovém editoru.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Soubor nastavení není platný TOML a zůstává beze změny: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Soubor nastavení nelze přečíst: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Složka na tomto Macu…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Kde nový pracovní prostor pracuje?";
 "Vorschlagsliste beim Tippen öffnen" = "Otevírat seznam návrhů při psaní";
-"Sprachserver" = "Jazykový server";
-"Dev-Server" = "Vývojový server";
-"Debug-Adapter" = "Ladicí adaptér";
-"Test" = "Test";
-"Werkzeug" = "Nástroj";
-"Agent-Befehl" = "Příkaz agenta";
-"Prüfstation" = "Brána";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} h";
 "Schnell öffnen" = "Rychle otevřít";
 "Schnell öffnen …" = "Rychle otevřít…";
 "Datei suchen" = "Najít soubor";
 "3D-Ansicht wechseln" = "Přepnout 3D zobrazení";
+"Prozesse" = "Procesy";

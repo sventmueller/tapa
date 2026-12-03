@@ -15,9 +15,10 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Condvar, Mutex};
 use std::time::{Duration, Instant};
 
-use term_base::{IgnoringPoison, LockIgnoringPoison};
-pub(crate) use term_restore::{Saved, SavedGroup, SavedSession, SavedWindow, SavedWorkspace};
-use term_restore::{VERSION, read};
+use ide_core::{IgnoringPoison, LockIgnoringPoison};
+use ide_restore::VERSION;
+use ide_restore::store::{self, Refused, Sealer};
+pub(crate) use ide_restore::{Saved, SavedGroup, SavedSession, SavedWindow, SavedWorkspace};
 
 use self::arrival::{Arrival, NotNow, Stored, Waited};
 use crate::state::{app, try_app};
@@ -112,7 +113,7 @@ pub(crate) fn folder() -> PathBuf {
     {
         return PathBuf::from(dir);
     }
-    term_base::data_dir()
+    ide_core::data_dir()
 }
 
 /// Whether this is a self-test, which keeps its key beside the state, so it never asks for the keychain.
@@ -128,7 +129,7 @@ fn key(folder: &Path, limit: Option<Duration>) -> Result<[u8; term_seal::KEY_LEN
             return Ok(key);
         }
         let key = term_seal::new_key()?;
-        let _ = term_base::atomic_write::write(&path, &key);
+        let _ = ide_core::atomic_write::write(&path, &key);
         return Ok(key);
     }
     match limit {
@@ -161,7 +162,7 @@ pub(crate) fn changed() {
 }
 
 fn settle(delay: Duration) {
-    term_base::main_after(delay, || match due(CHANGED.with(Cell::get), Instant::now()) {
+    ide_core::main_after(delay, || match due(CHANGED.with(Cell::get), Instant::now()) {
         Due::Nothing => {}
         Due::In(left) => settle(left),
         Due::Now => save(),
@@ -230,7 +231,7 @@ pub(crate) fn save() {
 pub(crate) fn save_at_quit() {
     save();
     if !written(&SAVE, QUIT_WAIT) {
-        term_base::diag::report(
+        ide_core::diag::report(
             "storing the windows",
             format!("not done {QUIT_WAIT:?} into the quit; the windows stored before stay"),
         );
@@ -272,12 +273,12 @@ fn queue_save(save: Save) {
         !std::mem::replace(&mut state.running, true)
     };
     if start
-        && let Err(unstarted) = term_base::thread::detach("tapa-restore", || {
-            term_base::priority::utility();
+        && let Err(unstarted) = ide_core::thread::detach("tapa-restore", || {
+            ide_core::priority::utility();
             save_pending();
         })
     {
-        term_base::diag::report("starting the restore writer", &unstarted.error);
+        ide_core::diag::report("starting the restore writer", &unstarted.error);
         save_pending();
     }
 }
@@ -296,7 +297,7 @@ fn save_pending() {
         let path = job.folder.join(FILE);
         if let Some(saved) = job.saved {
             if let Err(error) = write(&job.folder, &path, &saved) {
-                term_base::diag::report("storing the windows", &error);
+                ide_core::diag::report("storing the windows", &error);
             }
         } else {
             let _ = std::fs::remove_file(&path);
@@ -305,10 +306,25 @@ fn save_pending() {
 }
 
 fn write(folder: &Path, path: &Path, saved: &Saved) -> Result<(), String> {
-    let plain = serde_json::to_vec(saved).map_err(|error| error.to_string())?;
-    let key = key(folder, None).map_err(|error| error.to_string())?;
-    let sealed = term_seal::seal(&key, &plain).map_err(|error| error.to_string())?;
-    term_base::atomic_write::write(path, &sealed).map_err(|error| error.to_string())
+    store::write(path, saved, &Keyed(|| key(folder, None)))
+}
+
+/// Seals with the key its function gives once it is needed (E17), so that no state on disk asks for the keychain.
+struct Keyed<K>(K);
+
+impl<K: Fn() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>> Sealer for Keyed<K> {
+    fn seal(&self, plain: &[u8]) -> Result<Vec<u8>, String> {
+        let key = (self.0)().map_err(|error| error.to_string())?;
+        term_seal::seal(&key, plain).map_err(|error| error.to_string())
+    }
+
+    fn open(&self, sealed: &[u8]) -> Result<Vec<u8>, Refused> {
+        match (self.0)() {
+            Err(term_seal::SealError::Waiting) => Err(Refused::NotNow),
+            Err(error) => Err(Refused::Failed(error.to_string())),
+            Ok(key) => term_seal::open(&key, sealed).map_err(|error| Refused::Failed(error.to_string())),
+        }
+    }
 }
 
 /// Starts reading the last layout before AppKit launches the first window, and asks the keychain for the key the
@@ -320,14 +336,14 @@ pub(crate) fn prepare() {
         return;
     }
     ARRIVAL.start();
-    let started = term_base::thread::detach("reading saved windows", move || {
-        term_base::priority::user_initiated();
+    let started = ide_core::thread::detach("reading saved windows", move || {
+        ide_core::priority::user_initiated();
         if let Some(late) = ARRIVAL.deliver(load_from(&folder, || key(&folder, None))) {
-            term_base::main_soon(move || reopen_late(late));
+            ide_core::main_soon(move || reopen_late(late));
         }
     });
     if let Err(unstarted) = started {
-        term_base::diag::report("reading the stored windows", &unstarted.error);
+        ide_core::diag::report("reading the stored windows", &unstarted.error);
         ARRIVAL.unstarted();
     }
 }
@@ -346,7 +362,7 @@ pub(crate) fn reopen() -> bool {
         }
         Waited::Late => {
             HELD.store(true, Ordering::Relaxed);
-            term_base::diag::report(
+            ide_core::diag::report(
                 "restoring the windows",
                 format!("not read within {LAUNCH_WAIT:?}; they open once the keychain answers"),
             );
@@ -361,7 +377,7 @@ fn reopen_late(stored: Stored) {
     if crate::quit::left() || try_app().is_none() {
         return;
     }
-    term_base::guarded((), || {
+    ide_core::guarded((), || {
         open(stored);
     });
 }
@@ -375,7 +391,7 @@ fn open(stored: Stored) -> bool {
         }
         Err(NotNow) => {
             HELD.store(true, Ordering::Relaxed);
-            term_base::diag::report(
+            ide_core::diag::report(
                 "restoring the windows",
                 "the keychain did not answer; they stay stored for the next start",
             );
@@ -392,48 +408,8 @@ fn open(stored: Stored) -> bool {
 /// The state stored in `folder`, opened with `key`; one that does not open is set aside, as the next save would write
 /// over it and the key it needs, gone after a keychain reset, may come back. One whose key the keychain has not given
 /// yet stays.
-fn load_from(folder: &Path, key: impl FnOnce() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>) -> Stored {
-    let path = folder.join(FILE);
-    let saved = match std::fs::read(&path) {
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
-        Err(error) => Err(error.to_string()),
-        Ok(sealed) => match key() {
-            Err(term_seal::SealError::Waiting) => return Err(NotNow),
-            key => key
-                .map_err(|error| error.to_string())
-                .and_then(|key| term_seal::open(&key, &sealed).map_err(|error| error.to_string()))
-                .and_then(|plain| read(&plain)),
-        },
-    };
-    let error = match saved {
-        Ok(saved) => return Ok(Some(saved)),
-        Err(error) => error,
-    };
-    let kept = match set_aside(folder) {
-        Ok(kept) => format!("kept as {}", kept.display()),
-        Err(why) => format!("it could not be set aside: {why}"),
-    };
-    term_base::diag::report("restoring the windows", format!("{error}; {kept}"));
-    Ok(None)
-}
-
-/// Renames the stored state to the next `restore.sealed.unreadable-<n>`, keeping only the newest few of those.
-fn set_aside(folder: &Path) -> std::io::Result<PathBuf> {
-    let prefix = format!("{FILE}.unreadable-");
-    let mut kept: Vec<u32> = std::fs::read_dir(folder)?
-        .flatten()
-        .filter_map(|entry| entry.file_name().to_str()?.strip_prefix(&prefix)?.parse().ok())
-        .collect();
-    kept.sort_unstable();
-    let next = kept.last().map_or(1, |last| last + 1);
-    let target = folder.join(format!("{prefix}{next}"));
-    std::fs::rename(folder.join(FILE), &target)?;
-    kept.push(next);
-    let surplus = kept.len().saturating_sub(UNREADABLE_KEPT);
-    for old in &kept[..surplus] {
-        let _ = std::fs::remove_file(folder.join(format!("{prefix}{old}")));
-    }
-    Ok(target)
+fn load_from(folder: &Path, key: impl Fn() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>) -> Stored {
+    store::load(folder, FILE, &Keyed(key), UNREADABLE_KEPT)
 }
 
 #[cfg(test)]
@@ -452,7 +428,7 @@ mod tests {
 
     #[test]
     fn a_state_that_no_longer_opens_is_set_aside_before_anything_writes_over_it() {
-        let dir = term_base::testing::scratch("restore-unreadable");
+        let dir = ide_core::testing::scratch("restore-unreadable");
         let old_key = [1u8; term_seal::KEY_LEN];
         let new_key = || Ok([2u8; term_seal::KEY_LEN]);
         let saved = Saved {

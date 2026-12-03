@@ -3,12 +3,12 @@
 
 use std::rc::{Rc, Weak};
 
+use ide_core::panes::SplitId;
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{NSSplitView, NSSplitViewDelegate, NSSplitViewDividerStyle, NSView};
 use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSRect};
-use term_panes::SplitId;
 
 use crate::Inner;
 
@@ -36,7 +36,7 @@ define_class!(
     unsafe impl NSSplitViewDelegate for Delegate {
         #[unsafe(method(splitViewDidResizeSubviews:))]
         fn did_resize(&self, notification: &NSNotification) {
-            term_base::guarded((), || self.resized(notification));
+            ide_core::guarded((), || self.resized(notification));
         }
 
         #[unsafe(method(splitView:constrainMinCoordinate:ofSubviewAt:))]

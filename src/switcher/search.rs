@@ -7,11 +7,11 @@ use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
+use ide_core::{Cancel, LockIgnoringPoison, main_soon};
 use ide_ui_common::workspace_host::WorkspaceId;
+use ide_ui_terminal::palette::{self, Entry, Group, RankQuery, RankText};
 use objc2_app_kit::NSWindow;
 use splat_i18n::t;
-use term_base::{Cancel, LockIgnoringPoison, main_soon};
-use term_ui::palette::{self, Entry, Group, RankQuery, RankText};
 
 use super::{Destination, entry, places, windows_front_first};
 
@@ -24,12 +24,12 @@ struct Root {
 struct Candidate {
     entry: Entry,
     destination: Destination,
-    icon: term_ui_icons::Icon,
+    icon: ide_ui_icons::Icon,
     searchable: RankText,
 }
 
 impl Candidate {
-    fn new(entry: Entry, destination: Destination, icon: term_ui_icons::Icon) -> Self {
+    fn new(entry: Entry, destination: Destination, icon: ide_ui_icons::Icon) -> Self {
         let title = entry.title.as_str();
         let name = match destination {
             Destination::File(..) => title.rsplit('/').next().unwrap_or(title),
@@ -76,7 +76,7 @@ pub(super) fn toggle(window: &NSWindow) {
         palette::close();
         return;
     }
-    let home = term_base::home();
+    let home = ide_core::home();
     let tabs = Catalog {
         title: None,
         entries: places()
@@ -105,7 +105,7 @@ pub(super) fn toggle(window: &NSWindow) {
     );
     if !roots.is_empty() {
         let worker = search.clone();
-        if term_base::thread::detach("workspace file index", move || worker.index(roots)).is_err() {
+        if ide_core::thread::detach("workspace file index", move || worker.index(roots)).is_err() {
             search.index.lock_ignoring_poison().remaining = 0;
             search.refresh();
         }
@@ -146,12 +146,12 @@ fn roots() -> Vec<Root> {
     for (_, root) in &roots {
         *counts.entry(root.name.clone()).or_insert(0) += 1;
     }
-    let home = term_base::home();
+    let home = ide_core::home();
     roots
         .into_iter()
         .map(|(_, mut root)| {
             if counts[&root.name] > 1 {
-                let path = term_ui_sidebar::model::short_folder(&root.path, &home);
+                let path = ide_ui_workspaces::model::short_folder(&root.path, &home);
                 root.name = format!("{} · {path}", root.name);
             }
             root
@@ -179,7 +179,7 @@ impl Search {
         let workers = roots.len().min((cores / 2).clamp(1, 4));
         let roots = Mutex::new(roots.into_iter().enumerate());
         let work = || {
-            term_base::priority::utility();
+            ide_core::priority::utility();
             self.index_roots(&roots);
         };
         std::thread::scope(|scope| {
@@ -201,7 +201,7 @@ impl Search {
             let Some((position, root)) = roots.lock_ignoring_poison().next() else {
                 return;
             };
-            let files = term_project::index::files(&root.path, &self.cancel);
+            let files = ide_project::file_list::files(&root.path, &self.cancel);
             let entries: Option<Vec<Candidate>> = files.map(|files| {
                 files
                     .iter()
@@ -258,8 +258,8 @@ impl Search {
             requests.working = true;
         }
         let worker = self.clone();
-        if term_base::thread::detach("quick open matches", move || {
-            term_base::priority::user_initiated();
+        if ide_core::thread::detach("quick open matches", move || {
+            ide_core::priority::user_initiated();
             worker.rank();
         })
         .is_err()
@@ -306,7 +306,7 @@ impl Search {
 }
 
 fn file(root: &Root, relative: &Path) -> Option<Candidate> {
-    let icon = term_ui_icons::icon_of(&relative.file_name()?.to_string_lossy());
+    let icon = ide_ui_icons::icon_of(&relative.file_name()?.to_string_lossy());
     Some(Candidate::new(
         Entry {
             title: relative.to_string_lossy().into_owned(),
@@ -319,7 +319,7 @@ fn file(root: &Root, relative: &Path) -> Option<Candidate> {
     ))
 }
 
-type Results = (Vec<Group>, Vec<(Destination, term_ui_icons::Icon)>);
+type Results = (Vec<Group>, Vec<(Destination, ide_ui_icons::Icon)>);
 
 /// File groups follow their best match, then keep the entries from that workspace together.
 fn results<'a>(
@@ -365,7 +365,7 @@ fn present(
     cancel: &Cancel,
     query: &str,
     groups: Vec<Group>,
-    destinations: Vec<(Destination, term_ui_icons::Icon)>,
+    destinations: Vec<(Destination, ide_ui_icons::Icon)>,
     loading: bool,
 ) {
     let destinations = Rc::new(destinations);
@@ -377,7 +377,7 @@ fn present(
     });
     let icon: palette::ResultIcon = Rc::new(move |tag| {
         let (_, icon) = icons.get(tag)?;
-        term_ui_icons::icon_image(icon, 1.0)
+        ide_ui_icons::icon_image(icon, 1.0)
     });
     palette::show_grouped(cancel, query, groups, loading, chosen, icon);
 }

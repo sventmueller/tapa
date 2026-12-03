@@ -85,7 +85,7 @@ pub(crate) fn run(step: &str) -> bool {
         "agentstatus" => status(argument),
         "agentwork" => work(argument),
         "agentworklines" => work_lines(argument),
-        "agentworkpress" => println!("agentworkpress {argument}: {}", ide_ui_agent::press_activity(argument)),
+        "agentworkpress" => println!("agentworkpress {argument}: {}", ide_ui_activity::press(argument)),
         "agentargs" => println!("agentargs {argument}: {:?}", stand_in::claude_args()),
         "agentsleep" => sleep(argument),
         "agentlink" => {
@@ -111,17 +111,17 @@ fn work(part: &str) {
         "all" => tab.show_work(ide_ui_agent::work::Part::All, None),
         other => return println!("agentwork {other}: no such part"),
     }
-    println!("agentwork {part}: {:?}", ide_ui_agent::activity_lines());
+    println!("agentwork {part}: {:?}", ide_ui_activity::lines());
 }
 
 /// Prints the lines of the open activity view and draws it into `<name>.png`.
 fn work_lines(name: &str) {
     println!(
         "agentworklines {name}: {:?} (updated in place {} times)",
-        ide_ui_agent::activity_lines(),
-        ide_ui_agent::activity_updated_in_place()
+        ide_ui_activity::lines(),
+        ide_ui_activity::updated_in_place()
     );
-    if let Some(view) = ide_ui_agent::activity_view() {
+    if let Some(view) = ide_ui_activity::view() {
         let dir = std::env::var_os("TAPA_SELFTEST_DIR").map_or_else(|| PathBuf::from("target/selftest"), PathBuf::from);
         super::steps::view_picture(&view, &dir.join(format!("{name}.png")));
     }
@@ -277,7 +277,7 @@ fn sleep(name: &str) {
 
 /// Prints the processes the supervisor runs, by kind and label.
 fn processes(name: &str) {
-    let running: Vec<String> = term_process::Supervisor::global()
+    let running: Vec<String> = ide_process::Supervisor::global()
         .running()
         .into_iter()
         .map(|process| format!("{:?} {}", process.kind, process.label))

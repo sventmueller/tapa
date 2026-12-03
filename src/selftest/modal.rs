@@ -4,7 +4,7 @@
 //! `answer`; a save panel is answered `ok` or `cancel` (`saveasname:<path>` first has it offer that file). `attended:on` has the app ask the
 //! questions the self-test otherwise answers itself, such as whether to save before closing, `attended:off` stops
 //! that again before the end, whose quit would ask too. `activate` brings the app to the front, which actions sent
-//! along the responder chain, such as `save_as`, need; `send:<selector>` sends such an action, `termSaveAs:` for
+//! along the responder chain, such as `save_as`, need; `send:<selector>` sends such an action, `ideSaveAs:` for
 //! one, to the front window's first responder without it.
 
 use std::time::Duration;
@@ -24,9 +24,9 @@ const SHOWN: Duration = Duration::from_millis(1500);
 pub(super) fn other(step: &str) -> bool {
     if let Some(on) = step.strip_prefix("attended:") {
         if on == "on" {
-            term_base::unattended::unset();
+            ide_core::unattended::unset();
         } else {
-            term_base::unattended::set();
+            ide_core::unattended::set();
         }
         println!("attended {on}");
     } else if step == "activate" {
@@ -34,7 +34,7 @@ pub(super) fn other(step: &str) -> bool {
     } else if let Some(selector) = step.strip_prefix("send:") {
         send(selector);
     } else if let Some(path) = step.strip_prefix("saveasname:") {
-        term_ui_editor::selftest::offer_in_save_panel(std::path::Path::new(path));
+        ide_ui_editor::offer_next(path.into());
     } else {
         return false;
     }
@@ -52,8 +52,8 @@ pub(super) fn run(step: &str) -> bool {
     };
     let (answer, inner) = (answer.to_string(), inner.to_string());
     let shown = inner.clone();
-    term_base::main_after(SHOWN, move || respond(&shown, &answer));
-    term_base::main_thread::main_on_run_loop(move || {
+    ide_core::main_after(SHOWN, move || respond(&shown, &answer));
+    ide_core::main_thread::main_on_run_loop(move || {
         if !super::perform(&inner) {
             crate::selftest::fail(format!("unknown step {inner}"));
         }

@@ -1,11 +1,8 @@
 ## Espaço de Trabalho Remoto
 
-Quando o servidor não aceita mais sessões em uma conexão, os terminais e os agentes esperam por espaço, e o Tapa abre até três conexões adicionais em vez de uma separada para cada sessão. Os agentes recebem os caminhos como são no servidor, e os agentes ACP de lá não recebem servidores MCP deste Mac.
-
-## Imagens
-
-Colar uma imagem grande não trava mais a janela; uma mensagem enviada nesse meio-tempo sai com sua imagem.
+- A lista de arquivos, Abrir Rapidamente, o editor e a pré-visualização trabalham sobre uma cópia somente leitura da pasta neste Mac, que acompanha o servidor; um link na resposta de um agente abre o arquivo ali. Salvar, criar, renomear e apagar vão para o servidor, e salvar só substitui um arquivo que não mudou lá nesse meio-tempo.
+- O Git roda no servidor: status, preparação, commit e push.
 
 ## Memória
 
-Uma aba de agente em segundo plano não mantém mais na memória uma superfície de desenho própria em tamanho real.
+- Fechar um espaço de trabalho, uma aba ou uma janela devolve ao macOS a memória usada: com seis espaços de trabalho, fechar cinco deixa cerca de 96 MB em vez de 127 MB.

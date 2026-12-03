@@ -7,13 +7,15 @@ use ide_ui_common::workspace_host::{TabId, TabKind, WorkspaceId};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use ide_ui_workspaces::swap;
+use ide_workspaces::frames::{Book, OfTab};
+use ide_workspaces::groups::{self, Join};
 use objc2::MainThreadMarker;
-use objc2_app_kit::{NSWindow, NSWindowAnimationBehavior, NSWindowOrderingMode, NSWindowTabbingMode};
+use objc2::rc::Retained;
+use objc2_app_kit::{NSWindow, NSWindowOrderingMode};
 use objc2_foundation::NSRect;
 
 use super::frame::{Look, TabWindow};
-use super::model::frames::{Book, OfTab};
-use super::model::groups::{self, Join};
 use crate::tab::{Tab, TabContent};
 
 /// What a tab's window is made of again once it is needed: its workspace, frame and sidebar.
@@ -34,7 +36,7 @@ impl RestoredFrame {
     }
 }
 
-impl OfTab for Rc<TabWindow> {
+impl OfTab for TabWindow {
     fn tab(&self) -> u64 {
         self.tab
     }
@@ -108,7 +110,7 @@ impl Frames {
         }
         // Its tab shows its title as it comes forward, which the refresh would write only after.
         let entry = tab.entry();
-        own.update_tab_title(tab, &entry, &term_base::home());
+        own.update_tab_title(tab, &entry, &ide_core::home());
         own.show_mark(entry.mark());
         if tab.as_hosted().is_some_and(crate::hosted::Hosted::is_dirty) {
             own.ns.setDocumentEdited(true);
@@ -117,7 +119,7 @@ impl Frames {
         if let Some(view) = tab.focused_view() {
             own.ns.setInitialFirstResponder(Some(&view));
         } else if tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File)
-            && let Some(editor) = term_ui_editor::text_view_of_tab(
+            && let Some(editor) = ide_ui_editor::editor_of_tab(
                 &ide_ui_common::workspace_host::Workspace::new(WorkspaceId::new(workspace)),
                 TabId::new(tab.id),
             )
@@ -224,51 +226,26 @@ impl Frames {
             .filter(|frame| !frame.is_shown())
             .collect();
         let place = replacing.map(|replacing| (replacing.ns.frame(), replacing.look()));
-        for frame in &hidden {
-            if let Some((rect, look)) = place {
-                if frame.ns.frame() != rect {
-                    frame.ns.setFrame_display(rect, false);
-                }
+        let windows: Vec<Retained<NSWindow>> = hidden.iter().map(|frame| frame.ns.clone()).collect();
+        swap::place(&windows, place.map(|(rect, _)| rect));
+        if let Some((_, look)) = place {
+            for frame in &hidden {
                 frame.apply(look);
             }
-            frame.ns.setExcludedFromWindowsMenu(false);
         }
         let Some((shown, before, after)) = groups::around(&hidden, |frame| Some(frame.tab) == front) else {
             return;
         };
-        // A window ordered in grows from a smaller size, as a new document window does, and a tab bar that gains tabs
-        // slides them into place.
-        let animations: Vec<_> = hidden.iter().map(|frame| frame.ns.animationBehavior()).collect();
-        for frame in &hidden {
-            frame.ns.setAnimationBehavior(NSWindowAnimationBehavior::None);
-        }
-        still(|| {
-            // Grouped before any of them shows, the tab bar has its tabs in place as the group comes forward; grouped
-            // on screen, it slides them there. The window a group starts from stays its selected one.
-            for frame in before {
-                shown.ns.addTabbedWindow_ordered(&frame.ns, NSWindowOrderingMode::Below);
-            }
-            let mut last: &NSWindow = &shown.ns;
-            for frame in after {
-                last.addTabbedWindow_ordered(&frame.ns, NSWindowOrderingMode::Above);
-                last = &frame.ns;
-            }
-            // AppKit would add a window ordered in as a tab to a shown window of its tabbing identifier, such as the
-            // rest of a workspace one of its tabs was moved out of.
-            let mode = shown.ns.tabbingMode();
-            shown.ns.setTabbingMode(NSWindowTabbingMode::Disallowed);
-            match replacing {
-                Some(replacing) => shown
-                    .ns
-                    .orderWindow_relativeTo(NSWindowOrderingMode::Below, replacing.ns.windowNumber()),
-                None => shown.ns.orderFront(None),
-            }
-            shown.ns.setTabbingMode(mode);
-            shown.show_tab_bar();
-        });
-        for (frame, animation) in hidden.iter().zip(animations) {
-            frame.ns.setAnimationBehavior(animation);
-        }
+        let windows = |frames: &[Rc<TabWindow>]| -> Vec<Retained<NSWindow>> {
+            frames.iter().map(|frame| frame.ns.clone()).collect()
+        };
+        swap::regroup(
+            &shown.ns,
+            &windows(before),
+            &windows(after),
+            replacing.map(|replacing| &*replacing.ns),
+            || shown.show_tab_bar(),
+        );
     }
 
     /// Takes `frame`'s tab group off the screen, keeping its windows for when their workspace shows again; the
@@ -422,17 +399,4 @@ impl Frames {
             frame.sidebar.set_click_renames(click_renames);
         }
     }
-}
-
-/// Runs `change` to tab groups without animations. The run loop presents the final group.
-fn still(change: impl FnOnce()) {
-    objc2_quartz_core::CATransaction::begin();
-    objc2_quartz_core::CATransaction::setDisableActions(true);
-    objc2_app_kit::NSAnimationContext::beginGrouping();
-    let context = objc2_app_kit::NSAnimationContext::currentContext();
-    context.setDuration(0.0);
-    context.setAllowsImplicitAnimation(false);
-    change();
-    objc2_app_kit::NSAnimationContext::endGrouping();
-    objc2_quartz_core::CATransaction::commit();
 }

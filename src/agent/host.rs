@@ -42,7 +42,7 @@ impl ide_ui_agent::Host for AgentHost {
             .filter(|tab| tab.terminal().is_some())
             .or_else(|| terminals.last().cloned())?;
         let view = tab.focused_view()?;
-        let rows = view.with_session(term_session::Session::rows_text)?.rows;
+        let rows = view.with_session(ide_terminal::Session::rows_text)?.rows;
         let mut rows: Vec<String> = rows.into_iter().rev().skip_while(|row| row.trim().is_empty()).collect();
         rows.truncate(RECENT_ROWS);
         rows.reverse();
@@ -55,7 +55,7 @@ impl ide_ui_agent::Host for AgentHost {
         };
         let base = workspace.base.clone();
         let query = query.to_string();
-        term_base::thread::detach_or_run("files after @", move || {
+        ide_core::thread::detach_or_run("files after @", move || {
             answer(super::files::matching(&base, &query, limit));
         });
     }
@@ -73,9 +73,14 @@ impl ide_ui_agent::Host for AgentHost {
 
     fn turn_ended(&self, workspace: WorkspaceId, _cwd: &Path) {
         if let Some((window, workspace)) = find(workspace) {
+            crate::remote::sync(workspace.remote_machine(), ide_ui_remote::Trigger::AgentTool);
             workspace.refresh_branch();
             window.refresh_soon();
         }
+    }
+
+    fn tool_ended(&self, _workspace: WorkspaceId, cwd: &Path) {
+        ide_ui_remote::sync_in(cwd, ide_ui_remote::Trigger::AgentTool);
     }
 
     fn trust(&self, workspace: WorkspaceId, _folder: &Path) {
@@ -95,7 +100,7 @@ impl ide_ui_agent::Host for AgentHost {
 
     fn show_changes(&self, workspace: WorkspaceId) {
         if let Some((window, _)) = find(workspace) {
-            window.set_panel_open(workspace.get(), term_ui_sidebar::Panel::Git, true);
+            window.set_panel_open(workspace.get(), ide_ui_workspaces::Panel::Git, true);
         }
     }
 
@@ -105,11 +110,11 @@ impl ide_ui_agent::Host for AgentHost {
 
     #[cfg(feature = "dictation")]
     fn dictation(&self, mtm: MainThreadMarker) -> Option<ide_ui_agent::Dictation> {
-        let mic = term_ui_dictation::mic(mtm, 13.0);
+        let mic = ide_ui_dictation::mic(mtm, 13.0);
         Some(ide_ui_agent::Dictation {
             view: Retained::into_super(mic.view.clone()),
             button: Retained::into_super(Retained::into_super(mic.button.clone())),
-            line: term_ui_dictation::line(mtm),
+            line: ide_ui_dictation::line(mtm),
             kept: Box::new(mic),
         })
     }
@@ -121,14 +126,14 @@ impl ide_ui_agent::Host for AgentHost {
         text: &objc2_app_kit::NSTextView,
         notice: Rc<dyn Fn(&str) -> bool>,
     ) {
-        if let Some(mic) = dictation.kept.downcast_ref::<term_ui_dictation::Mic>() {
-            term_ui_dictation::register(Rc::new(Composer(notice)), text, mic, &dictation.line);
+        if let Some(mic) = dictation.kept.downcast_ref::<ide_ui_dictation::Mic>() {
+            ide_ui_dictation::register(Rc::new(Composer(notice)), text, mic, &dictation.line);
         }
     }
 
     #[cfg(feature = "dictation")]
     fn cancel_dictation(&self, text: &objc2_app_kit::NSTextView) -> bool {
-        term_ui_dictation::cancel_in(text)
+        ide_ui_dictation::cancel_in(text)
     }
 
     fn agent_choice(&self, agent: &str) -> AgentChoice {
@@ -145,7 +150,7 @@ impl ide_ui_agent::Host for AgentHost {
 struct Composer(Rc<dyn Fn(&str) -> bool>);
 
 #[cfg(feature = "dictation")]
-impl term_ui_dictation::DictationField for Composer {
+impl ide_ui_dictation::DictationField for Composer {
     fn notice(&self, text: &str) -> bool {
         (self.0)(text)
     }

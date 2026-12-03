@@ -3,6 +3,7 @@
 
 use std::cell::Cell;
 
+use ide_core::guarded;
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
@@ -10,7 +11,6 @@ use objc2_app_kit::{
     NSApplication, NSApplicationDelegate, NSApplicationTerminateReply, NSMenuItem, NSMenuItemValidation,
 };
 use objc2_foundation::{NSArray, NSNotification, NSObject, NSObjectProtocol, NSURL};
-use term_base::guarded;
 use term_config::Action;
 
 use crate::feedback::Page;
@@ -37,23 +37,23 @@ define_class!(
         #[unsafe(method(applicationDidFinishLaunching:))]
         fn did_finish_launching(&self, _notification: &NSNotification) {
             guarded((), || {
-                term_base::startup::mark("launched");
+                ide_core::startup::mark("launched");
                 crate::window::spoken_tab::install();
                 let restored = crate::restore::reopen();
-                term_base::startup::mark("restored");
+                ide_core::startup::mark("restored");
                 if !restored && !self.ivars().opened_at_launch.get() {
                     Window::open(None, None);
                 }
-                term_base::startup::mark("window");
+                ide_core::startup::mark("window");
                 NSApplication::sharedApplication(self.mtm()).activate();
                 crate::updates::load_later();
                 // Not needed for the first frame, which it would hold up by about 10 ms.
-                term_base::main_after(std::time::Duration::from_millis(300), || {
+                ide_core::main_after(std::time::Duration::from_millis(300), || {
                     guarded((), crate::editor_tab::offer_recovered);
                 });
                 crate::dictation::launched();
                 // The start peaks at about twice what the app then holds.
-                term_base::memory::give_back_soon();
+                ide_core::memory::give_back_soon();
                 #[cfg(feature = "selftest")]
                 crate::selftest::start();
             });

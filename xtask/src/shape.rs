@@ -284,7 +284,10 @@ impl Display for View {
     #[test]
     fn a_crate_is_its_folder_below_crates() {
         let root = Path::new("/r");
-        assert_eq!(crate_of(root, Path::new("/r/crates/term-ui/src/view.rs")), "term-ui");
+        assert_eq!(
+            crate_of(root, Path::new("/r/crates/ide-ui-terminal/src/view.rs")),
+            "ide-ui-terminal"
+        );
         assert_eq!(crate_of(root, Path::new("/r/src/window/mod.rs")), "src");
     }
 }

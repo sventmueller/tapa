@@ -16,7 +16,7 @@ impl Window {
     pub(super) fn went_away(&self, id: u64) {
         let departure = self.away.borrow_mut().went(id);
         let window = self.id();
-        term_base::main_after(away(), move || {
+        ide_core::main_after(away(), move || {
             if let Some(window) = try_app().and_then(|app| app.window(window)) {
                 window.release_if_away(id, departure);
             }
@@ -39,7 +39,7 @@ impl Window {
         for frame in gone {
             self.frames.release(&frame);
         }
-        term_base::memory::give_back_soon();
+        ide_core::memory::give_back_soon();
     }
 }
 

@@ -6,14 +6,14 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
+use ide_terminal::Foreground;
+use ide_terminal::event::Progress;
+use ide_ui_terminal::{Change, TerminalView};
+use ide_ui_workspaces::{Entry, Status};
 use objc2::Message;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
-use term_session::Foreground;
-use term_session::event::Progress;
-use term_ui::{Change, TerminalView};
 use term_ui_panes::Panes;
-use term_ui_sidebar::{Entry, Status};
 
 use crate::hosted::Hosted;
 
@@ -44,7 +44,7 @@ pub(crate) struct Session {
 
 impl Session {
     /// Where its shell is when it belongs to a remote workspace (E25), which titles show in place of the
-    /// placeholder folder on this Mac.
+    /// copy of its files on this Mac.
     pub(crate) fn place(&self) -> Option<String> {
         crate::remote::place_of(&self.folder, self.elsewhere.as_deref())
     }
@@ -52,7 +52,7 @@ impl Session {
     /// Its folder as titles show it, short.
     pub(crate) fn short_folder(&self, home: &std::path::Path) -> String {
         self.place()
-            .unwrap_or_else(|| term_ui_sidebar::model::short_folder(&self.folder, home))
+            .unwrap_or_else(|| ide_ui_workspaces::model::short_folder(&self.folder, home))
     }
 }
 
@@ -145,7 +145,7 @@ impl Tab {
 
     /// The view of the active pane's session.
     pub(crate) fn focused_view(&self) -> Option<Retained<TerminalView>> {
-        self.focused().and_then(term_ui::find)
+        self.focused().and_then(ide_ui_terminal::find)
     }
 
     /// Whether one of its panes shows session view `view`.
@@ -162,7 +162,7 @@ impl Tab {
     /// The title of the tab for its window: the active session's title, else its folder.
     pub(crate) fn title(&self) -> String {
         let entry = self.entry();
-        entry.heading(&term_base::home())
+        entry.heading(&ide_core::home())
     }
 
     /// The window's subtitle for the tab: for a terminal the command that runs in the active pane, else its folder
@@ -175,14 +175,14 @@ impl Tab {
     }
 
     /// Where the user types in session `view`, for the history's suggestions.
-    pub(crate) fn context(&self, view: u64) -> Option<term_suggest::Context> {
+    pub(crate) fn context(&self, view: u64) -> Option<ide_suggest::Context> {
         self.terminal()?.context(view)
     }
 }
 
 impl Terminal {
     fn add_session(&self, view: u64, folder: PathBuf) {
-        let branch = term_ui_sidebar::git::branch(&folder);
+        let branch = ide_ui_workspaces::git::branch(&folder);
         self.sessions.borrow_mut().insert(
             view,
             Session {
@@ -227,7 +227,7 @@ impl Session {
                 self.title.clone_from(title);
             }
             Change::Directory(folder) => {
-                self.branch = term_ui_sidebar::git::branch(folder);
+                self.branch = ide_ui_workspaces::git::branch(folder);
                 self.folder.clone_from(folder);
                 self.elsewhere = None;
             }
@@ -242,7 +242,7 @@ impl Session {
                     self.status = Status::Idle;
                 }
                 self.progress = None;
-                self.branch = term_ui_sidebar::git::branch(&self.folder);
+                self.branch = ide_ui_workspaces::git::branch(&self.folder);
             }
             Change::Input | Change::Focused | Change::Field => return false,
             // A banner for every `vite` would be noise in a terminal; Dango opens them in its browser tab.
@@ -251,7 +251,7 @@ impl Session {
             Change::CommandStarted(command) => {
                 let line = command
                     .as_deref()
-                    .map(term_ui_sidebar::model::short_command)
+                    .map(ide_ui_workspaces::model::short_command)
                     .unwrap_or_default();
                 self.running = Some((line, Instant::now()));
                 self.running_line.clone_from(command);
@@ -274,7 +274,7 @@ impl Session {
                     .title
                     .clone()
                     .filter(|title| worth_showing(title, &self.folder))
-                    .unwrap_or_else(|| self.short_folder(&term_base::home()));
+                    .unwrap_or_else(|| self.short_folder(&ide_core::home()));
                 crate::notify::post(view, notification, &heading);
             }
             Change::Bell => {
@@ -297,7 +297,7 @@ impl Session {
     fn finished(&mut self, code: Option<i32>) {
         if let Some(line) = self.running_line.take() {
             let line = line.trim().to_string();
-            crate::state::app().history.borrow_mut().record(term_suggest::Entry {
+            crate::state::app().history.borrow_mut().record(ide_suggest::Entry {
                 line: line.clone(),
                 folder: self.folder.clone(),
                 branch: self.branch.clone(),
@@ -332,7 +332,7 @@ impl Terminal {
         {
             return Some(known);
         }
-        let front = term_ui::find(view)?.with_session(term_session::Session::foreground)?;
+        let front = ide_ui_terminal::find(view)?.with_session(ide_terminal::Session::foreground)?;
         if let Some(session) = self.sessions.borrow_mut().get_mut(&view) {
             session.foreground = Some(front.clone());
         }
@@ -341,8 +341,8 @@ impl Terminal {
 
     fn entry(&self, id: u64) -> Entry {
         let focused = self.focused();
-        let icon_of = |view: u64| self.foreground(view).map_or(term_ui_icons::SHELL, |front| icon(&front));
-        let shown = focused.map_or(term_ui_icons::SHELL, icon_of);
+        let icon_of = |view: u64| self.foreground(view).map_or(ide_ui_icons::SHELL, |front| icon(&front));
+        let shown = focused.map_or(ide_ui_icons::SHELL, icon_of);
         let others = self
             .panes
             .sessions()
@@ -371,7 +371,7 @@ impl Terminal {
         };
         Entry {
             id,
-            kind: term_ui_sidebar::Kind::Terminal,
+            kind: ide_ui_workspaces::Kind::Terminal,
             icon: shown,
             others,
             title: main.title.clone().filter(|title| worth_showing(title, &main.folder)),
@@ -399,16 +399,16 @@ impl Terminal {
                 .as_deref()
                 .is_some_and(|title| worth_showing(title, &session.folder)) =>
             {
-                session.short_folder(&term_base::home())
+                session.short_folder(&ide_core::home())
             }
             _ => session.branch.clone().unwrap_or_default(),
         }
     }
 
-    fn context(&self, view: u64) -> Option<term_suggest::Context> {
+    fn context(&self, view: u64) -> Option<ide_suggest::Context> {
         let sessions = self.sessions.borrow();
         let session = sessions.get(&view)?;
-        Some(term_suggest::Context {
+        Some(ide_suggest::Context {
             folder: session.folder.clone(),
             branch: session.branch.clone(),
             previous: session.previous_line.clone(),
@@ -472,8 +472,8 @@ impl Terminal {
     fn close(&self) {
         for view in self.panes.sessions() {
             drop(crate::restore::take_rows(view));
-            if let Some(view) = term_ui::find(view) {
-                view.with_session(term_session::Session::close);
+            if let Some(view) = ide_ui_terminal::find(view) {
+                view.with_session(ide_terminal::Session::close);
             }
         }
     }
@@ -483,26 +483,26 @@ impl Terminal {
 pub(crate) fn running(views: impl IntoIterator<Item = u64>) -> Vec<String> {
     views
         .into_iter()
-        .filter_map(term_ui::find)
-        .filter_map(|view| view.with_session(term_session::Session::foreground))
+        .filter_map(ide_ui_terminal::find)
+        .filter_map(|view| view.with_session(ide_terminal::Session::foreground))
         .filter_map(crate::programs::running)
         .collect()
 }
 
 /// The icon of the program in front.
-pub(crate) fn icon(front: &Foreground) -> term_ui_icons::Icon {
+pub(crate) fn icon(front: &Foreground) -> ide_ui_icons::Icon {
     match front {
-        Foreground::Agent(agent) => term_ui_icons::program_icon(match agent {
-            term_session::Agent::Claude => "claude",
-            term_session::Agent::Codex => "codex",
-            term_session::Agent::Gemini => "gemini",
-            term_session::Agent::Antigravity => "agy",
-            term_session::Agent::OpenCode => "opencode",
+        Foreground::Agent(agent) => ide_ui_icons::program_icon(match agent {
+            ide_terminal::Agent::Claude => "claude",
+            ide_terminal::Agent::Codex => "codex",
+            ide_terminal::Agent::Gemini => "gemini",
+            ide_terminal::Agent::Antigravity => "agy",
+            ide_terminal::Agent::OpenCode => "opencode",
         }),
-        Foreground::Remote(_) => term_ui_icons::REMOTE,
-        Foreground::Shell(name) => term_ui_icons::shell_icon(name),
-        Foreground::Other(name) => term_ui_icons::program_icon(name),
-        Foreground::Unknown => term_ui_icons::SHELL,
+        Foreground::Remote(_) => ide_ui_icons::REMOTE,
+        Foreground::Shell(name) => ide_ui_icons::shell_icon(name),
+        Foreground::Other(name) => ide_ui_icons::program_icon(name),
+        Foreground::Unknown => ide_ui_icons::SHELL,
     }
 }
 

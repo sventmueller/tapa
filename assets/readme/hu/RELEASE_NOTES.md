@@ -1,11 +1,8 @@
 ## Távoli munkaterület
 
-Ha a kiszolgáló nem fogad több munkamenetet egy kapcsolaton, a terminálok és az ügynökök helyre várnak, a Tapa pedig legfeljebb három további kapcsolatot nyit ahelyett, hogy minden munkamenetnek külön kapcsolata lenne. Az ügynökök úgy kapják meg az útvonalakat, ahogy a kiszolgálón szerepelnek, az ottani ACP-ügynökök pedig nem kapnak MCP-kiszolgálókat erről a Macről.
-
-## Képek
-
-Egy nagy kép beillesztése már nem akasztja meg az ablakot; a közben elküldött üzenet a képével együtt megy ki.
+- A fájllista, a Gyors megnyitás, a szerkesztő és az előnézet a mappa ezen a Macen lévő, csak olvasható másolatán dolgozik, amely követi a szervert; egy ügynök válaszában lévő hivatkozás ott nyitja meg a fájlt. A mentés, létrehozás, átnevezés és törlés a szerveren történik, és a mentés csak akkor cserél le egy fájlt, ha az közben ott nem változott.
+- A Git a szerveren fut: állapot, előkészítés, commit és push.
 
 ## Memória
 
-A háttérben lévő ügynöklap már nem tart a memóriában saját, teljes méretű rajzfelületet.
+- Egy munkaterület, lap vagy ablak bezárása visszaadja a használt memóriát a macOS-nek: hat munkaterületből ötöt bezárva kb. 96 MB marad 127 MB helyett.

@@ -1,11 +1,8 @@
 ## Oddaljeni delovni prostor
 
-Ko strežnik na povezavi ne sprejme več novih sej, terminali in agenti čakajo na prostor, Tapa pa odpre do tri dodatne povezave namesto ločene za vsako sejo. Agenti dobijo poti takšne, kot so na strežniku, agenti ACP tam pa ne dobijo strežnikov MCP s tega Maca.
-
-## Slike
-
-Lepljenje velike slike ne zadržuje več okna; sporočilo, poslano medtem, odide s svojo sliko.
+- Seznam datotek, Hitro odpri, urejevalnik in predogled delajo na kopiji mape samo za branje na tem Macu, ki sledi strežniku; povezava v odgovoru agenta tam odpre datoteko. Shranjevanje, ustvarjanje, preimenovanje in brisanje gredo na strežnik, shranjevanje pa nadomesti datoteko le, če se tam medtem ni spremenila.
+- Git teče na strežniku: stanje, pripravljanje, commit in push.
 
 ## Pomnilnik
 
-Zavihek agenta v ozadju v pomnilniku ne ohranja več lastne risalne površine v polni velikosti.
+- Zapiranje delovnega prostora, zavihka ali okna vrne porabljeni pomnilnik sistemu macOS: pri šestih delovnih prostorih ostane po zaprtju petih približno 96 MB namesto 127 MB.

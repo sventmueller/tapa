@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "El programa no está instalado.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Usar el siguiente atajo pulsado; Escape cancela";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "La carpeta del espacio de trabajo, en la que empiezan sus pestañas.";
+"Der Schlüsselbund lehnt ab: {}" = "El llavero lo rechaza: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "El archivo no escribe sus perfiles como tablas [[profile]]; modifícalos en un editor de texto.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "El archivo de ajustes no es un TOML válido y se deja como está: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "No se puede leer el archivo de ajustes: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Carpeta en este Mac…";
 "Wo arbeitet der neue Arbeitsbereich?" = "¿Dónde trabaja el nuevo espacio de trabajo?";
 "Vorschlagsliste beim Tippen öffnen" = "Abrir la lista de sugerencias al escribir";
-"Sprachserver" = "Servidor de lenguaje";
-"Dev-Server" = "Servidor de desarrollo";
-"Debug-Adapter" = "Adaptador de depuración";
-"Test" = "Prueba";
-"Werkzeug" = "Herramienta";
-"Agent-Befehl" = "Comando del agente";
-"Prüfstation" = "Control";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} h";
 "Schnell öffnen" = "Abrir rápidamente";
 "Schnell öffnen …" = "Apertura rápida…";
 "Datei suchen" = "Buscar archivo";
 "3D-Ansicht wechseln" = "Cambiar vista 3D";
+"Prozesse" = "Procesos";

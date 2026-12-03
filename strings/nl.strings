@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Het programma is niet geïnstalleerd.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Neem de volgende ingedrukte toetscombinatie over; Escape annuleert";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "De map van de werkruimte, waarin de tabbladen beginnen.";
+"Der Schlüsselbund lehnt ab: {}" = "De sleutelhanger weigert: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Het bestand schrijft zijn profielen niet als [[profile]]-tabellen; wijzig ze in een teksteditor.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Het instellingenbestand is geen geldige TOML en blijft zoals het is: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Het instellingenbestand kan niet worden gelezen: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Map op deze Mac…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Waar werkt de nieuwe werkruimte?";
 "Vorschlagsliste beim Tippen öffnen" = "Open de lijst met suggesties tijdens het typen";
-"Sprachserver" = "Taalserver";
-"Dev-Server" = "Ontwikkelserver";
-"Debug-Adapter" = "Debugadapter";
-"Test" = "Test";
-"Werkzeug" = "Tool";
-"Agent-Befehl" = "Agentcommando";
-"Prüfstation" = "Gate";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} u";
 "Schnell öffnen" = "Open snel";
 "Schnell öffnen …" = "Open snel…";
 "Datei suchen" = "Zoek bestand";
 "3D-Ansicht wechseln" = "3D-weergave wisselen";
+"Prozesse" = "Processen";

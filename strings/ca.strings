@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "El programa no està instal·lat.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Fer servir la següent drecera premuda; Escape cancel·la";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "La carpeta de l’espai de treball, on comencen les seves pestanyes.";
+"Der Schlüsselbund lehnt ab: {}" = "El clauer ho rebutja: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "El fitxer no escriu els perfils com a taules [[profile]]; modifica’ls en un editor de text.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "El fitxer de configuració no és un TOML vàlid i es deixa tal com és: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "No es pot llegir el fitxer de configuració: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Carpeta en aquest Mac…";
 "Wo arbeitet der neue Arbeitsbereich?" = "On treballa l’espai de treball nou?";
 "Vorschlagsliste beim Tippen öffnen" = "Obre la llista de suggeriments mentre escrius";
-"Sprachserver" = "Servidor de llenguatge";
-"Dev-Server" = "Servidor de desenvolupament";
-"Debug-Adapter" = "Adaptador de depuració";
-"Test" = "Prova";
-"Werkzeug" = "Eina";
-"Agent-Befehl" = "Ordre de l’agent";
-"Prüfstation" = "Control";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} h";
 "Schnell öffnen" = "Obertura ràpida";
 "Schnell öffnen …" = "Obre ràpidament…";
 "Datei suchen" = "Cerca un fitxer";
 "3D-Ansicht wechseln" = "Canvia la vista 3D";
+"Prozesse" = "Processos";

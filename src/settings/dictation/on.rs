@@ -2,14 +2,15 @@
 //! like any other pane's; the offer, the download, the keys and fn's permission are buttons of their own, which a
 //! note of the form brings up to date with every refresh of the window.
 
-use std::cell::RefCell;
-use std::collections::HashSet;
 use std::rc::Rc;
 
+use ide_core::guarded;
 use ide_ui_common::{
     style::space,
     util::{ns, set_action},
 };
+use ide_ui_dictation::choices::Stored;
+use ide_ui_dictation::{self as dictation, FnState, PROVIDERS};
 use lowspeak::dictation::Choices;
 use lowspeak::i18n::Texts;
 use lowspeak::models::{ApiProvider, Language, LocalModel, OnlineModel, PostProcessingMode, TranscriptionMode};
@@ -22,9 +23,7 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSNumber, NSNumberFormatter, NSNumberFormatterStyle, NSObjectProtocol};
 use splat_i18n::{t, tf};
-use term_base::guarded;
 use term_config::{Config, Document, strings};
-use term_ui_dictation::{self as dictation, FnState, PROVIDERS, choices};
 
 use super::super::form::{Fields, Form, Items, Read, Shown, Write, secondary};
 
@@ -65,11 +64,6 @@ enum Key {
     Missing,
 }
 
-thread_local! {
-    /// The providers whose key the pane shows as loading and waits for, to show it once the keychain answers.
-    static AWAITED: RefCell<HashSet<ApiProvider>> = RefCell::new(HashSet::new());
-}
-
 define_class!(
     // SAFETY: NSObject has no subclassing requirements and `DictationActions` does not implement Drop.
     #[unsafe(super(NSObject))]
@@ -91,7 +85,7 @@ define_class!(
                 if dictation::downloading().is_some() {
                     dictation::cancel_download();
                 } else {
-                    dictation::download(choices::current().settings.local_model, super::super::config_changed);
+                    dictation::download(crate::dictation::on::current().settings.local_model, super::super::config_changed);
                 }
                 super::super::config_changed();
             });
@@ -115,7 +109,7 @@ define_class!(
             guarded((), || {
                 let Some(provider) = provider_of(sender) else { return };
                 if let Err(error) = dictation::remove_key(provider) {
-                    term_base::diag::report("dictation", error);
+                    ide_core::diag::report("dictation", error);
                 }
                 super::super::config_changed();
             });
@@ -150,29 +144,29 @@ fn provider_of(sender: Option<&AnyObject>) -> Option<ApiProvider> {
 /// Takes Lowspeak's choices into the settings file, or leaves them, and does not offer them again.
 fn answer_offer(take: bool) {
     if take {
-        let with_fn = crate::state::app().config().dictation.with_fn;
-        let stored = choices::to_config(&dictation::lowspeak_choices(), with_fn);
+        let stored = Stored::from(&dictation::lowspeak_choices());
         let written = super::super::apply(|doc| {
             write_section(doc, &stored);
             Ok(true)
         });
         if let Err(error) = written {
-            term_base::diag::report("settings", error);
+            ide_core::diag::report("settings", error);
         }
     }
-    choices::answered_offer();
+    crate::dictation::on::answered_offer();
     super::super::config_changed();
 }
 
-fn write_section(doc: &mut Document, stored: &term_config::Dictation) {
+fn write_section(doc: &mut Document, stored: &Stored) {
     let text = |doc: &mut Document, key: &str, value: &str| doc.set(&["dictation", key], value);
     text(doc, "mode", &stored.mode);
     text(doc, "local_model", &stored.local_model);
     text(doc, "online_model", &stored.online_model);
     text(doc, "language", &stored.language);
     text(doc, "post_processing", &stored.post_processing);
-    text(doc, "microphone", &stored.microphone);
-    text(doc, "microphone_name", &stored.microphone_name);
+    let microphone = stored.microphone.as_ref();
+    text(doc, "microphone", microphone.map_or("", |m| &m.id));
+    text(doc, "microphone_name", microphone.map_or("", |m| &m.name));
     doc.set(
         &["dictation", "vocabulary"],
         strings(stored.vocabulary.iter().map(String::as_str)),
@@ -181,7 +175,7 @@ fn write_section(doc: &mut Document, stored: &term_config::Dictation) {
 
 /// The choices the settings in force hold.
 fn chosen(config: &Config) -> Choices {
-    choices::from_config(&config.dictation)
+    crate::dictation::on::choices(&config.dictation)
 }
 
 fn button(
@@ -478,7 +472,10 @@ fn vocabulary_write() -> Write {
 /// Brings the offer, the download, the keys and fn's note up to date.
 fn show(views: &Views, config: &Config) {
     let texts = dictation::lowspeak_texts();
-    hide_row(&views.offer, !choices::lowspeak_offer(&dictation::lowspeak_choices()));
+    hide_row(
+        &views.offer,
+        !crate::dictation::on::lowspeak_offer(&dictation::lowspeak_choices()),
+    );
     show_download(views, texts, &chosen(config));
     show_keys(views);
     show_fn(views);
@@ -521,7 +518,7 @@ fn show_download(views: &Views, texts: &Texts, current: &Choices) {
 /// Where `provider`'s key is; asking the keychain, which may ask the user first, never waits.
 fn key_of(provider: ApiProvider) -> Key {
     if dictation::key_loading(provider) {
-        show_once_loaded(provider);
+        dictation::when_key_loaded(provider, super::super::config_changed);
         Key::Loading
     } else if dictation::has_key(provider) {
         Key::Kept
@@ -530,21 +527,6 @@ fn key_of(provider: ApiProvider) -> Key {
     } else {
         Key::Missing
     }
-}
-
-/// Shows the settings anew once the keychain answered for `provider`'s key, once however often the pane shows.
-fn show_once_loaded(provider: ApiProvider) {
-    if !AWAITED.with(|awaited| awaited.borrow_mut().insert(provider)) {
-        return;
-    }
-    dictation::when_key_loaded(provider, move || {
-        term_base::main_soon(move || {
-            guarded((), || {
-                AWAITED.with(|awaited| awaited.borrow_mut().remove(&provider));
-                super::super::config_changed();
-            });
-        });
-    });
 }
 
 /// The row's line, the title of its button and what VoiceOver reads for that button.
@@ -603,7 +585,7 @@ fn show_fn(views: &Views) {
         FnState::Refused => t("fn bleibt aus, bis die Freigabe für Bedienungshilfen erteilt ist.").to_string(),
         FnState::LowspeakHasIt => tf(
             "Lowspeak läuft und diktiert mit fn; in {} dann mit dem Mikrofon oder dem Kurzbefehl.",
-            &[&term_base::identity().name],
+            &[&ide_core::identity().name],
         ),
         FnState::Ready => t("fn halten und sprechen, zweimal tippen diktiert freihändig.").to_string(),
     };

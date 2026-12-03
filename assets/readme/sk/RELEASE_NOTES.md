@@ -1,11 +1,8 @@
 ## Vzdialený pracovný priestor
 
-Keď server na spojení neprijme ďalšiu reláciu, terminály a agenti čakajú na miesto a Tapa otvorí až tri ďalšie spojenia namiesto samostatného pre každú reláciu. Agenti dostávajú cesty tak, ako sú na serveri, a agenti ACP tam nedostávajú servery MCP z tohto Macu.
-
-## Obrázky
-
-Vloženie veľkého obrázka už nezdržiava okno; správa odoslaná medzitým odíde so svojím obrázkom.
+- Zoznam súborov, Rýchlo otvoriť, editor a náhľad pracujú s kópiou priečinka len na čítanie na tomto Macu, ktorá sleduje server; odkaz v odpovedi agenta otvorí súbor tam. Uloženie, vytvorenie, premenovanie a odstránenie idú na server a uloženie nahradí súbor len vtedy, ak sa tam medzitým nezmenil.
+- Git beží na serveri: stav, príprava, commit a push.
 
 ## Pamäť
 
-Karta agenta na pozadí si už v pamäti nedrží vlastnú kresliacu plochu v plnej veľkosti.
+- Zatvorenie pracovného priestoru, karty alebo okna vráti použitú pamäť systému macOS: pri šiestich pracovných priestoroch zostane po zatvorení piatich asi 96 MB namiesto 127 MB.

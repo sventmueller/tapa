@@ -4,7 +4,9 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use ide_core::guarded;
 use ide_ui_common::util::ns;
+use ide_ui_workspaces::{Mark, Sidebar};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send};
@@ -13,8 +15,6 @@ use objc2_app_kit::{
     NSSplitViewItem, NSView, NSViewController, NSWindow, NSWindowButton, NSWindowStyleMask,
 };
 use objc2_foundation::{NSPoint, NSRect};
-use term_base::guarded;
-use term_ui_sidebar::{Mark, Sidebar};
 
 use super::delegate::Delegate;
 use super::toolbar::Toolbar;
@@ -219,7 +219,7 @@ impl TabWindow {
     }
 
     /// Grows the window, new and showing `view`, until its terminal shows the settings' rows, before its shell starts.
-    pub(super) fn fit_rows(&self, view: &term_ui::TerminalView, config: &term_config::Config) {
+    pub(super) fn fit_rows(&self, view: &ide_ui_terminal::TerminalView, config: &term_config::Config) {
         self.ns.layoutIfNeeded();
         if let Some((_, lines)) = view.grid() {
             geometry::fit_rows(&self.ns, config, lines);
@@ -230,7 +230,7 @@ impl TabWindow {
     pub(super) fn update_tab_title(
         &self,
         tab: &crate::tab::Tab,
-        entry: &term_ui_sidebar::model::Entry,
+        entry: &ide_ui_workspaces::model::Entry,
         home: &std::path::Path,
     ) {
         let title = entry.heading(home);
@@ -273,7 +273,7 @@ impl TabWindow {
         let tab = self.ns.tab();
         if let Some(mark) = mark {
             self.status
-                .setContentTintColor(Some(&term_ui_sidebar::mark_color(mark)));
+                .setContentTintColor(Some(&ide_ui_workspaces::mark_color(mark)));
             self.status.setAccessibilityLabel(Some(&ns(mark.spoken())));
         }
         let current = tab.accessoryView(self.ns.mtm());
@@ -386,18 +386,7 @@ impl TabWindow {
 
     /// Takes it off screen and out of its tab group, kept for when its workspace shows again.
     pub(crate) fn hide(&self) {
-        if let Some(group) = self.ns.tabGroup()
-            && group.windows().len() > 1
-        {
-            group.removeWindow(&self.ns);
-        }
-        // Without this the window fades out over the one that takes its place.
-        let animation = self.ns.animationBehavior();
-        self.ns
-            .setAnimationBehavior(objc2_app_kit::NSWindowAnimationBehavior::None);
-        self.ns.orderOut(None);
-        self.ns.setAnimationBehavior(animation);
-        self.ns.setExcludedFromWindowsMenu(true);
+        ide_ui_workspaces::swap::hide(&self.ns);
     }
 }
 
@@ -494,7 +483,7 @@ fn place_new(ns_window: &NSWindow, initial: NSRect) {
 fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sidebar>, Retained<NSView>) {
     let (sidebar, view) = Sidebar::new(mtm, move |workspace| {
         // Later, as the window of this sidebar leaves the screen with the workspace it showed.
-        term_base::main_soon(move || {
+        ide_core::main_soon(move || {
             if let Some(window) = try_app().and_then(|app| app.window(window)) {
                 window.show_workspace(workspace, window.frames.of(tab));
             }
@@ -502,7 +491,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
     });
     sidebar.on_action(move |workspace, action| {
         // Later, as the sidebar's menu is still busy with the click.
-        term_base::main_soon(move || {
+        ide_core::main_soon(move || {
             if let Some(window) = try_app().and_then(|app| app.window(window)) {
                 window.row_action(workspace, action);
             }
@@ -510,7 +499,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
     });
     sidebar.on_rename(move |workspace, name| {
         // Later, as the field still ends its editing.
-        term_base::main_soon(move || {
+        ide_core::main_soon(move || {
             if let Some(window) = try_app().and_then(|app| app.window(window)) {
                 window.set_workspace_name(workspace, &name);
             }
@@ -518,17 +507,17 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
     });
     sidebar.on_move(move |workspace, index| {
         // Later, as the table still ends the drag.
-        term_base::main_soon(move || {
+        ide_core::main_soon(move || {
             if let Some(window) = try_app().and_then(|app| app.window(window)) {
                 window.move_workspace(workspace, index);
             }
         });
     });
-    sidebar.on_settings(|| term_base::main_soon(crate::settings::show));
+    sidebar.on_settings(|| ide_core::main_soon(crate::settings::show));
     sidebar.set_click_renames(app().config().window.rename_on_click);
     sidebar.on_panel_toggle(move |workspace, panel| {
         // Later, as the table reloads the row whose switch was clicked.
-        term_base::main_soon(move || {
+        ide_core::main_soon(move || {
             if let Some(window) = try_app().and_then(|app| app.window(window)) {
                 window.toggle_panel(workspace, panel);
             }

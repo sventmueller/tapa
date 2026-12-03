@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Ohjelmaa ei ole asennettu.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Käytä seuraavaksi painettua näppäinyhdistelmää; Escape kumoaa";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Työtilan kansio, jossa sen välilehdet alkavat.";
+"Der Schlüsselbund lehnt ab: {}" = "Avainnippu hylkää: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Tiedosto ei kirjoita profiilejaan [[profile]]-taulukoina; muuta niitä tekstieditorissa.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Asetustiedosto ei ole kelvollista TOML:ää, eikä sitä muuteta: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Asetustiedostoa ei voi lukea: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Kansio tässä Macissa…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Missä uusi työtila toimii?";
 "Vorschlagsliste beim Tippen öffnen" = "Avaa ehdotusluettelo kirjoitettaessa";
-"Sprachserver" = "Kielipalvelin";
-"Dev-Server" = "Kehityspalvelin";
-"Debug-Adapter" = "Virheenjäljityssovitin";
-"Test" = "Testi";
-"Werkzeug" = "Työkalu";
-"Agent-Befehl" = "Agentin komento";
-"Prüfstation" = "Laatuportti";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} t";
 "Schnell öffnen" = "Avaa nopeasti";
 "Schnell öffnen …" = "Avaa nopeasti…";
 "Datei suchen" = "Etsi tiedosto";
 "3D-Ansicht wechseln" = "Vaihda 3D-näkymää";
+"Prozesse" = "Prosessit";

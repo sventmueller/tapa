@@ -285,7 +285,7 @@ brew install --cask sventmueller/tap/tapa
 
 ## للمطورين
 
-تحتاج إلى macOS 14 أو أحدث مع Xcode Command Line Tools، وRust كما يحدده `rust-toolchain.toml` (‏rustup مع هدفَي Mac كليهما للبناء الشامل)، ونسختين من [splat](https://github.com/sventmueller/splat) و[lowspeak](https://github.com/sventmueller/lowspeak) بجوار هذا المستودع (`../splat` و`../lowspeak`)، وcmake للبناء مع الإملاء.
+تحتاج إلى macOS 14 أو أحدث مع Xcode Command Line Tools، وRust كما يحدده `rust-toolchain.toml` (‏rustup مع هدفَي Mac كليهما للبناء الشامل)، ونسختين من [splat](https://github.com/sventmueller/splat) و[lowspeak](https://github.com/sventmueller/lowspeak) بجوار هذا المستودع (`../splat` و`../lowspeak`)، وcmake للبناء مع الإملاء. ويحتاج Tapa أيضًا إلى نسخة من [dango](https://github.com/sventmueller/dango) بجوار هذا المستودع (`../dango`)، ففيها الحزم التي يتشاركها مع Dango.
 
 | الأمر | ما يفعله |
 |---|---|
@@ -323,6 +323,6 @@ Tapa مرخَّص بأحد الترخيصين التاليين
 - Apache License، الإصدار 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - MIT License ([LICENSE-MIT](../../../LICENSE-MIT))
 
-حسب اختيارك. تحمل الشعارات في `assets/simple-icons` تراخيصها الخاصة، راجع ملف README هناك.
+حسب اختيارك. تحمل الشعارات في `../dango/assets/simple-icons` تراخيصها الخاصة، راجع ملف README هناك.
 
 ما لم تذكر خلاف ذلك صراحةً، فإن أي مساهمة تقدّمها عمدًا لإدراجها في Tapa، كما هي معرّفة في ترخيص Apache-2.0، تُرخَّص بترخيص مزدوج كما سبق، دون أي شروط أو أحكام إضافية.

@@ -4,11 +4,11 @@
 
 use std::rc::Rc;
 
-use term_ui_sidebar::{Panel, PanelView};
+use ide_ui_workspaces::{Panel, PanelView};
 
 use super::Window;
-use super::model::panels;
 use crate::workspace::Workspace;
+use ide_workspaces::panels;
 
 impl Window {
     /// Shows `panel` of workspace `id` in place of the list, selecting the workspace, or the list again.

@@ -2,13 +2,13 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_terminal::Program;
 use ide_ui_common::workspace_host::WindowId;
+use ide_ui_terminal::TerminalView;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use term_config::Config;
-use term_session::Program;
-use term_ui::TerminalView;
 
 use crate::state::app;
 
@@ -94,7 +94,7 @@ pub(crate) fn toggle_field(view: &TerminalView) {
         Ok(true)
     });
     if let Err(error) = written {
-        term_base::diag::report("the input field setting", error);
+        ide_core::diag::report("the input field setting", error);
     }
 }
 

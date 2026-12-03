@@ -8,7 +8,9 @@
 use std::cell::RefCell;
 use std::path::PathBuf;
 
+use ide_core::guarded;
 use ide_ui_common::util::ns;
+use ide_ui_terminal::FieldLook;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -20,16 +22,16 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSArray, NSObject, NSObjectProtocol, NSString};
 use splat_i18n::t;
-use term_base::guarded;
-use term_ui::FieldLook;
 use term_ui_panes::Side;
 
 use crate::state::try_app;
 
 mod activity;
 
+pub(crate) use activity::install as install_activity;
+
 const NEW_WORKSPACE: &str = "term.new-workspace";
-const BRANCH: &str = term_ui_git::TOOLBAR_ID;
+pub(crate) const BRANCH: &str = "term.branch";
 const TAB_SEARCH: &str = "term.tab-search";
 const ACTIVITY: &str = "term.activity";
 const NEW_TERMINAL: &str = "term.new-terminal";
@@ -344,7 +346,7 @@ impl Toolbar {
             super::title::ID => return Some(super::title::item(mtm, identifier)),
             BRANCH => {
                 let workspace = ide_ui_common::workspace_host::WorkspaceId::new(self.ivars().workspace);
-                return Some(term_ui_git::toolbar_item(
+                return Some(ide_ui_git::toolbar_item(
                     &ide_ui_common::workspace_host::Workspace::new(workspace),
                 ));
             }
@@ -412,9 +414,9 @@ impl Toolbar {
         }
         menu.removeAllItems();
         let mtm = self.mtm();
-        let home = term_base::home();
+        let home = ide_core::home();
         for (at, folder) in folders.iter().enumerate() {
-            let title = term_ui_sidebar::model::tilde(&folder.to_string_lossy(), &home);
+            let title = ide_ui_workspaces::model::tilde(&folder.to_string_lossy(), &home);
             let item =
                 ide_ui_common::util::tagged(mtm, &title, sel!(termOpenRecent:), "", isize::try_from(at).unwrap_or(0));
             item.setImage(ide_ui_common::util::symbol("folder", "").as_deref());
@@ -533,7 +535,7 @@ pub(crate) fn state(ns_window: &NSWindow) -> String {
     let branch = delegate_of(ns_window)
         .map(|delegate| {
             let workspace = ide_ui_common::workspace_host::WorkspaceId::new(delegate.ivars().workspace);
-            term_ui_git::toolbar_seen(&ide_ui_common::workspace_host::Workspace::new(workspace))
+            ide_ui_git::toolbar_seen(&ide_ui_common::workspace_host::Workspace::new(workspace))
         })
         .and_then(|seen| seen.into_iter().flatten().next())
         .map(|(head, _)| head);

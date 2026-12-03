@@ -285,7 +285,7 @@ brew install --cask sventmueller/tap/tapa
 
 ## Για προγραμματιστές
 
-Χρειάζεστε macOS 14 ή νεότερο με τα Xcode Command Line Tools, Rust όπως το ορίζει το `rust-toolchain.toml` (rustup με τους δύο στόχους Mac για τη universal έκδοση), αντίγραφα εργασίας των [splat](https://github.com/sventmueller/splat) και [lowspeak](https://github.com/sventmueller/lowspeak) δίπλα σε αυτό (`../splat`, `../lowspeak`), και cmake για εκδόσεις με υπαγόρευση.
+Χρειάζεστε macOS 14 ή νεότερο με τα Xcode Command Line Tools, Rust όπως το ορίζει το `rust-toolchain.toml` (rustup με τους δύο στόχους Mac για τη universal έκδοση), αντίγραφα εργασίας των [splat](https://github.com/sventmueller/splat) και [lowspeak](https://github.com/sventmueller/lowspeak) δίπλα σε αυτό (`../splat`, `../lowspeak`), και cmake για εκδόσεις με υπαγόρευση. Το Tapa χρειάζεται επίσης ένα checkout του [dango](https://github.com/sventmueller/dango) δίπλα σε αυτό (`../dango`), όπου βρίσκονται τα crates που μοιράζεται με το Dango.
 
 | Εντολή | Τι κάνει |
 |---|---|
@@ -323,6 +323,6 @@ brew install --cask sventmueller/tap/tapa
 - Άδεια Apache, έκδοση 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - Άδεια MIT ([LICENSE-MIT](../../../LICENSE-MIT))
 
-κατ’ επιλογήν σας. Τα λογότυπα στο `assets/simple-icons` έχουν τις δικές τους άδειες, δείτε το README εκεί.
+κατ’ επιλογήν σας. Τα λογότυπα στο `../dango/assets/simple-icons` έχουν τις δικές τους άδειες, δείτε το README εκεί.
 
 Εκτός αν δηλώσετε ρητά διαφορετικά, κάθε συνεισφορά που υποβάλλετε σκόπιμα για ενσωμάτωση στο Tapa, όπως ορίζεται στην άδεια Apache-2.0, θα διατίθεται με διπλή άδεια όπως παραπάνω, χωρίς πρόσθετους όρους ή προϋποθέσεις.

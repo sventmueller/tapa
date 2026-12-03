@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Programmet är inte installerat.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Använd nästa kortkommando som trycks; Escape avbryter";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Arbetsytans mapp, där dess flikar startar.";
+"Der Schlüsselbund lehnt ab: {}" = "Nyckelringen avvisar: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Filen skriver inte sina profiler som [[profile]]-tabeller; ändra dem i en textredigerare.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Inställningsfilen är inte giltig TOML och lämnas som den är: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Inställningsfilen kan inte läsas: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Mapp på den här datorn…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Var arbetar den nya arbetsytan?";
 "Vorschlagsliste beim Tippen öffnen" = "Öppna förslagslistan medan du skriver";
-"Sprachserver" = "Språkserver";
-"Dev-Server" = "Dev-server";
-"Debug-Adapter" = "Felsökningsadapter";
-"Test" = "Test";
-"Werkzeug" = "Verktyg";
-"Agent-Befehl" = "Agentkommando";
-"Prüfstation" = "Grind";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} tim";
 "Schnell öffnen" = "Öppna snabbt";
 "Schnell öffnen …" = "Öppna snabbt…";
 "Datei suchen" = "Sök efter fil";
 "3D-Ansicht wechseln" = "Växla 3D-vy";
+"Prozesse" = "Processer";

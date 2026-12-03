@@ -285,7 +285,7 @@ Các vấn đề bảo mật được báo cáo riêng tư, xem [SECURITY.md](..
 
 ## Dành cho nhà phát triển
 
-Bạn cần macOS 14 trở lên với Xcode Command Line Tools, Rust theo phiên bản mà `rust-toolchain.toml` ghi (rustup với cả hai target Mac cho bản build universal), bản checkout của [splat](https://github.com/sventmueller/splat) và [lowspeak](https://github.com/sventmueller/lowspeak) nằm cạnh kho này (`../splat`, `../lowspeak`), và cmake cho các bản build có đọc chính tả.
+Bạn cần macOS 14 trở lên với Xcode Command Line Tools, Rust theo phiên bản mà `rust-toolchain.toml` ghi (rustup với cả hai target Mac cho bản build universal), bản checkout của [splat](https://github.com/sventmueller/splat) và [lowspeak](https://github.com/sventmueller/lowspeak) nằm cạnh kho này (`../splat`, `../lowspeak`), và cmake cho các bản build có đọc chính tả. Tapa cũng cần một bản checkout của [dango](https://github.com/sventmueller/dango) bên cạnh bản này (`../dango`), nơi chứa các crate mà nó dùng chung với Dango.
 
 | Lệnh | Tác dụng |
 |---|---|
@@ -323,6 +323,6 @@ Tapa được cấp phép theo một trong hai giấy phép sau
 - Giấy phép Apache, Phiên bản 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - Giấy phép MIT ([LICENSE-MIT](../../../LICENSE-MIT))
 
-tùy bạn chọn. Các logo trong `assets/simple-icons` có giấy phép riêng, xem README ở đó.
+tùy bạn chọn. Các logo trong `../dango/assets/simple-icons` có giấy phép riêng, xem README ở đó.
 
 Trừ khi bạn tuyên bố rõ ràng khác đi, mọi đóng góp được bạn cố ý gửi để đưa vào Tapa, theo định nghĩa trong giấy phép Apache-2.0, sẽ được cấp phép kép như trên, không có thêm điều khoản hay điều kiện nào.

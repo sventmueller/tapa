@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Le programme n’est pas installé.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Utiliser le prochain raccourci pressé ; Escape annule";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Le dossier de l’espace de travail, dans lequel démarrent ses onglets.";
+"Der Schlüsselbund lehnt ab: {}" = "Le trousseau refuse : {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Le fichier n’écrit pas ses profils sous forme de tables [[profile]] ; veuillez les modifier dans un éditeur de texte.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Le fichier de réglages n’est pas un TOML valide et reste tel quel : {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Impossible de lire le fichier de réglages : {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Dossier sur ce Mac…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Où le nouvel espace de travail travaille-t-il ?";
 "Vorschlagsliste beim Tippen öffnen" = "Ouvrir la liste des suggestions pendant la saisie";
-"Sprachserver" = "Serveur de langage";
-"Dev-Server" = "Serveur de dev";
-"Debug-Adapter" = "Adaptateur de débogage";
-"Test" = "Test";
-"Werkzeug" = "Outil";
-"Agent-Befehl" = "Commande de l’agent";
-"Prüfstation" = "Contrôle";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} h";
 "Schnell öffnen" = "Ouverture rapide";
 "Schnell öffnen …" = "Ouvrir rapidement…";
 "Datei suchen" = "Rechercher un fichier";
 "3D-Ansicht wechseln" = "Changer la vue 3D";
+"Prozesse" = "Processus";

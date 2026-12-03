@@ -12,16 +12,16 @@ const MOST_TEXT: usize = 2048;
 
 /// Installs the hook; once, at the start of the app.
 pub(crate) fn install() {
-    let log = term_base::logs_dir().join(FILE);
+    let log = ide_core::logs_dir().join(FILE);
     let default = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
         default(info);
         let place = info.location().map(ToString::to_string);
-        let message = term_base::panic::message(info.payload());
+        let message = ide_core::panic::message(info.payload());
         let current = std::thread::current();
         let line = line(SystemTime::now(), current.name(), place.as_deref(), message);
-        term_base::diag::report("a panic", &line);
-        let _ = term_base::log_file::append(&log, &line, MOST_BYTES);
+        ide_core::diag::report("a panic", &line);
+        let _ = ide_core::log_file::append(&log, &line, MOST_BYTES);
     }));
 }
 
@@ -39,7 +39,7 @@ fn line(at: SystemTime, thread: Option<&str>, place: Option<&str>, message: &str
     format!(
         "{} {} [{}] {}: {text}",
         utc(at),
-        term_base::identity().version,
+        ide_core::identity().version,
         thread.unwrap_or("unnamed"),
         place.unwrap_or("unknown place"),
     )
@@ -81,7 +81,7 @@ mod tests {
     fn a_panic_is_one_bounded_line_with_its_time_thread_and_place() {
         let at = UNIX_EPOCH + Duration::from_secs(951_825_845);
         let text = line(at, Some("claude-reader"), Some("src/a.rs:3:9"), "first\nsecond");
-        let version = &term_base::identity().version;
+        let version = &ide_core::identity().version;
         assert_eq!(
             text,
             format!("2000-02-29T12:04:05Z {version} [claude-reader] src/a.rs:3:9: first second")

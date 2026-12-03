@@ -4,7 +4,8 @@
 //! brings the tab at that index of the workspace in front forward as its sidebar row does, which a self-test running
 //! behind another app cannot do through the tab bar. After the switches it prints what the render thread made meanwhile
 //! (pictures drawn into atlases, atlases, pipelines) and the GPU memory before and after. `keytime:<count>` times only
-//! the app's part of a tab taking the keyboard, `count` times through the front group's tabs.
+//! the app's part of a tab taking the keyboard, `count` times through the front group's tabs. `footprint:<name>` prints
+//! the app's physical footprint, what Activity Monitor shows as its memory.
 
 use std::time::{Duration, Instant};
 
@@ -15,10 +16,22 @@ use crate::state::app;
 /// How long the steps wait between two switches.
 const APART: Duration = Duration::from_millis(150);
 
+/// Whether `step` is one of this module's.
+pub(super) fn handles(step: &str) -> bool {
+    ["switchtime:", "selecttab:", "keytime:", "footprint:"]
+        .iter()
+        .any(|prefix| step.starts_with(prefix))
+}
+
 /// Runs the selection or the full series of switches before starting the next step.
 pub(super) fn run(step: &str, done: impl FnOnce() + Send + 'static) {
     if let Some(index) = step.strip_prefix("selecttab:") {
         select_tab(index.parse().unwrap_or(0));
+        return done();
+    }
+    if let Some(name) = step.strip_prefix("footprint:") {
+        let bytes = ide_core::system::physical_footprint(std::process::id()).unwrap_or_default();
+        println!("footprint {name}: {:.1} MiB", bytes as f64 / (1024.0 * 1024.0));
         return done();
     }
     if let Some(count) = step.strip_prefix("keytime:") {
@@ -37,7 +50,7 @@ pub(super) fn run(step: &str, done: impl FnOnce() + Send + 'static) {
             return done();
         }
     };
-    let before = term_render::thread::counters();
+    let before = ide_ui_terminal_render::thread::counters();
     switch(action, what.to_string(), count, Vec::new(), move || {
         report_renderer(before);
         done();
@@ -57,9 +70,9 @@ fn switch(action: Action, what: String, left: u32, mut samples: Vec<(f64, f64)>,
     }
     let held = start.elapsed();
     let asked = Instant::now();
-    term_base::main_after(Duration::ZERO, move || {
+    ide_core::main_after(Duration::ZERO, move || {
         samples.push((ms(held), ms(asked.elapsed())));
-        term_base::main_after(APART, move || switch(action, what, left - 1, samples, done));
+        ide_core::main_after(APART, move || switch(action, what, left - 1, samples, done));
     });
 }
 
@@ -77,9 +90,9 @@ fn key(left: u32, at: usize, mut samples: Vec<(f64, f64)>, done: impl FnOnce() +
     window.probe().take_key(tab);
     let held = start.elapsed();
     let asked = Instant::now();
-    term_base::main_after(Duration::ZERO, move || {
+    ide_core::main_after(Duration::ZERO, move || {
         samples.push((ms(held), ms(asked.elapsed())));
-        term_base::main_after(APART, move || key(left - 1, at + 1, samples, done));
+        ide_core::main_after(APART, move || key(left - 1, at + 1, samples, done));
     });
 }
 
@@ -114,8 +127,8 @@ fn report(what: &str, samples: &[(f64, f64)]) {
     );
 }
 
-fn report_renderer(before: term_render::thread::Counters) {
-    let now = term_render::thread::counters();
+fn report_renderer(before: ide_ui_terminal_render::thread::Counters) {
+    let now = ide_ui_terminal_render::thread::counters();
     let mb = |bytes: usize| bytes as f64 / 1_048_576.0;
     println!(
         "switchtime renderer: {} pictures drawn, {} atlases made ({} alive), {} pipelines compiled; GPU {:.1} MB before, {:.1} MB after",

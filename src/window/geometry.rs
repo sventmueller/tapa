@@ -1,11 +1,11 @@
 //! How big a new window is: the settings' columns and rows in cells of the settings' font, and the sidebar; and
 //! where a window fits on the screens.
 
+use ide_ui_terminal_render::render::{Fonts, INSET_X, INSET_Y, Metrics};
+use ide_ui_terminal_render::shape::Typography;
 use objc2_app_kit::NSWindow;
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use term_config::Config;
-use term_render::render::{Fonts, INSET_X, INSET_Y, Metrics};
-use term_render::shape::Typography;
 
 /// How wide the sidebar opens.
 pub(crate) const SIDEBAR_WIDTH: f64 = 230.0;

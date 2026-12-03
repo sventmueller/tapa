@@ -285,7 +285,7 @@ Tapa ทำตามลำดับภาษาใน **การตั้งค
 
 ## สำหรับนักพัฒนา
 
-คุณต้องมี macOS 14 ขึ้นไปพร้อม Xcode Command Line Tools, Rust ตามที่ `rust-toolchain.toml` ระบุ (rustup พร้อมเป้าหมาย Mac ทั้งสองแบบสำหรับบิลด์ Universal) สำเนาของ [splat](https://github.com/sventmueller/splat) และ [lowspeak](https://github.com/sventmueller/lowspeak) ที่อยู่ข้างที่เก็บนี้ (`../splat`, `../lowspeak`) และ cmake สำหรับบิลด์ที่มีการป้อนตามคำบอก
+คุณต้องมี macOS 14 ขึ้นไปพร้อม Xcode Command Line Tools, Rust ตามที่ `rust-toolchain.toml` ระบุ (rustup พร้อมเป้าหมาย Mac ทั้งสองแบบสำหรับบิลด์ Universal) สำเนาของ [splat](https://github.com/sventmueller/splat) และ [lowspeak](https://github.com/sventmueller/lowspeak) ที่อยู่ข้างที่เก็บนี้ (`../splat`, `../lowspeak`) และ cmake สำหรับบิลด์ที่มีการป้อนตามคำบอก Tapa ยังต้องมี checkout ของ [dango](https://github.com/sventmueller/dango) อยู่ข้างกัน (`../dango`) ด้วย เพราะ crate ที่ใช้ร่วมกับ Dango อยู่ที่นั่น
 
 | คำสั่ง | ทำอะไร |
 |---|---|
@@ -323,6 +323,6 @@ Tapa ได้รับอนุญาตภายใต้สัญญาอน
 - สัญญาอนุญาต Apache เวอร์ชั่น 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - สัญญาอนุญาต MIT ([LICENSE-MIT](../../../LICENSE-MIT))
 
-ตามที่คุณเลือก โลโก้ใน `assets/simple-icons` มีสัญญาอนุญาตของตัวเอง ดู README ในโฟลเดอร์นั้น
+ตามที่คุณเลือก โลโก้ใน `../dango/assets/simple-icons` มีสัญญาอนุญาตของตัวเอง ดู README ในโฟลเดอร์นั้น
 
 เว้นแต่คุณจะระบุไว้เป็นอย่างอื่นอย่างชัดเจน ผลงานใดที่คุณตั้งใจส่งเข้ามาเพื่อรวมไว้ใน Tapa ตามที่นิยามไว้ในสัญญาอนุญาต Apache-2.0 จะได้รับอนุญาตแบบคู่ตามข้างต้น โดยไม่มีข้อกำหนดหรือเงื่อนไขเพิ่มเติม

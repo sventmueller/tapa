@@ -1,11 +1,8 @@
 ## Zdalny obszar roboczy
 
-Gdy serwer nie przyjmuje kolejnych sesji na połączeniu, terminale i agenci czekają na miejsce, a Tapa otwiera do trzech dodatkowych połączeń zamiast osobnego dla każdej sesji. Agenci dostają ścieżki takie, jakie są na serwerze, a agenci ACP nie dostają tam serwerów MCP z tego Maca.
-
-## Obrazy
-
-Wklejenie dużego obrazka nie zatrzymuje już okna; wiadomość wysłana w tym czasie wychodzi ze swoim obrazkiem.
+- Lista plików, Szybko otwórz, edytor i podgląd działają na kopii folderu tylko do odczytu na tym Macu, która nadąża za serwerem; link w odpowiedzi agenta otwiera tam plik. Zapisywanie, tworzenie, zmiana nazwy i usuwanie trafiają na serwer, a zapis zastępuje plik tylko wtedy, gdy w międzyczasie się tam nie zmienił.
+- Git działa na serwerze: stan, przygotowanie, commit i push.
 
 ## Pamięć
 
-Karta agenta w tle nie trzyma już w pamięci własnej powierzchni rysowania w pełnym rozmiarze.
+- Zamknięcie obszaru roboczego, karty lub okna oddaje używaną pamięć do macOS: przy sześciu obszarach roboczych po zamknięciu pięciu zostaje około 96 MB zamiast 127 MB.

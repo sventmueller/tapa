@@ -7,7 +7,6 @@ mod delta;
 mod deploy;
 mod deps;
 mod esctest;
-mod ghostty_vt;
 mod icon;
 mod perf;
 mod perf_probe;
@@ -20,6 +19,7 @@ mod render_page;
 mod seed;
 mod services;
 mod shape;
+mod shared;
 mod shell;
 mod source;
 mod strings;
@@ -54,7 +54,6 @@ fn main() -> ExitCode {
             std::time::Duration::from_secs(120),
         ),
         Some("esctest") => esctest::main(&args[1..]),
-        Some("ghostty-vt") => ghostty_vt::build(),
         Some("icon") => icon::build(),
         Some("structure") => structure::check(),
         Some("toolchain") => toolchain::check(),
@@ -78,7 +77,7 @@ fn main() -> ExitCode {
         Some("tap") => tap::main(),
         Some("seed") => seed::seed(&args[1..]),
         Some("sweep") => sweep::sweep(&args[1..]),
-        _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps> | esctest … | ghostty-vt | icon | structure | toolchain | coverage [--check] [--raise] | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major] | tap | seed <worktree>|--hook | sweep [--dry-run]".into()),
+        _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps> | esctest … | icon | structure | toolchain | coverage [--check] [--raise] | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major] | tap | seed <worktree>|--hook | sweep [--dry-run]".into()),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,

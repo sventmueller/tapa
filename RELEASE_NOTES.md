@@ -1,11 +1,8 @@
 ## Remote Workspace
 
-When the server accepts no further session on a connection, terminals and agents wait for room, and Tapa opens up to three further connections instead of a separate one for each session. Agents get paths as they are on the server, and ACP agents there get no MCP servers from this Mac.
-
-## Pictures
-
-Pasting a large picture no longer holds up the window; a message you send meanwhile goes out with its picture.
+- The file list, Open Quickly, the editor and the preview work on a read-only copy of the folder on this Mac that follows the server; a link in an agent’s answer opens the file there. Saving, creating, renaming and deleting go to the server, and saving only replaces a file that did not change there meanwhile.
+- Git runs on the server: status, staging, commit and push.
 
 ## Memory
 
-An agent tab in the background no longer keeps a full-size drawing surface of its own in memory.
+- Closing a workspace, tab or window hands the memory it used back to macOS: with six workspaces, closing five leaves about 96 MB instead of 127 MB.

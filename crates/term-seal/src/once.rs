@@ -4,8 +4,8 @@
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::{Duration, Instant};
 
-use term_base::lane::Lane;
-use term_base::{IgnoringPoison, LockIgnoringPoison};
+use ide_core::lane::Lane;
+use ide_core::{IgnoringPoison, LockIgnoringPoison};
 
 type Then<T> = Box<dyn FnOnce(Option<T>) + Send>;
 
@@ -51,7 +51,7 @@ impl<T: Clone + Send + Sync + 'static> Once<T> {
         }
         let once = Arc::clone(self);
         let queued = self.lane.try_run(move || {
-            let answer = term_base::lane::contained(|| (once.fetch)()).unwrap_or_else(|| once.broken.clone());
+            let answer = ide_core::lane::contained(|| (once.fetch)()).unwrap_or_else(|| once.broken.clone());
             let waiting = {
                 let mut state = once.state.lock_ignoring_poison();
                 let before = std::mem::replace(&mut *state, State::Answered(answer.clone()));
@@ -67,7 +67,7 @@ impl<T: Clone + Send + Sync + 'static> Once<T> {
         });
         match queued {
             Ok(()) => *state = State::Asking(Vec::new()),
-            Err(refused) => term_base::diag::report("asking the keychain", format!("its lane refused: {refused:?}")),
+            Err(refused) => ide_core::diag::report("asking the keychain", format!("its lane refused: {refused:?}")),
         }
     }
 
@@ -91,7 +91,7 @@ impl<T: Clone + Send + Sync + 'static> Once<T> {
                     self.answered.wait_timeout(state, left).ignoring_poison().0
                 }
                 None | Some(None) => {
-                    term_base::main_guard::blocking("the keychain");
+                    ide_core::main_guard::blocking("the keychain");
                     self.answered.wait(state).ignoring_poison()
                 }
             };

@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Програму не встановлено.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Записати наступне натиснуте сполучення клавіш; Escape — скасувати";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Папка робочого простору, в якій відкриваються його вкладки.";
+"Der Schlüsselbund lehnt ab: {}" = "Вʼязка відмовляє: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Профілі у файлі записано не у вигляді таблиць [[profile]]; змініть їх у текстовому редакторі.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Файл параметрів не є коректним TOML і залишається без змін: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Не вдається прочитати файл параметрів: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Папка на цьому Mac…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Де працює новий робочий простір?";
 "Vorschlagsliste beim Tippen öffnen" = "Відкривати список підказок під час введення";
-"Sprachserver" = "Мовний сервер";
-"Dev-Server" = "Сервер розробки";
-"Debug-Adapter" = "Адаптер налагодження";
-"Test" = "Тест";
-"Werkzeug" = "Інструмент";
-"Agent-Befehl" = "Команда агента";
-"Prüfstation" = "Шлюз";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} хв";
-"{} h" = "{} год";
 "Schnell öffnen" = "Швидко відкрити";
 "Schnell öffnen …" = "Швидко відкрити…";
 "Datei suchen" = "Знайти файл";
 "3D-Ansicht wechseln" = "Перемкнути 3D-вигляд";
+"Prozesse" = "Процеси";

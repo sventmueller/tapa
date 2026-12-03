@@ -1,7 +1,7 @@
 //! Moving a divider with the keyboard (F43): the split nearest the active pane that runs the right way gives a
 //! twentieth of its room from one part to its neighbour.
 
-use term_panes::{Node, PaneId, PaneTree, SplitId};
+use ide_core::panes::{Node, PaneId, PaneTree, SplitId};
 
 /// Which way the divider moves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -69,7 +69,7 @@ pub(crate) fn step<D: Copy + Eq>(tree: &mut PaneTree<D>, direction: Direction) -
 #[cfg(test)]
 mod tests {
     use super::*;
-    use term_panes::{Place, Side};
+    use ide_core::panes::{Place, Side};
 
     fn split_right() -> PaneTree<u64> {
         let mut tree = PaneTree::new();

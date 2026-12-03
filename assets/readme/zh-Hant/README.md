@@ -285,7 +285,7 @@ Tapa 會依照 **系統設定 › 一般 › 語言與地區** 中的語言順�
 
 ## 給開發者
 
-你需要 macOS 14 或以上版本與 Xcode Command Line Tools、`rust-toolchain.toml` 所指定的 Rust（通用建置需要安裝兩個 Mac 目標的 rustup）、在這個儲存庫旁邊取出的 [splat](https://github.com/sventmueller/splat) 和 [lowspeak](https://github.com/sventmueller/lowspeak)（`../splat`、`../lowspeak`），以及用於含聽寫建置的 cmake。
+你需要 macOS 14 或以上版本與 Xcode Command Line Tools、`rust-toolchain.toml` 所指定的 Rust（通用建置需要安裝兩個 Mac 目標的 rustup）、在這個儲存庫旁邊取出的 [splat](https://github.com/sventmueller/splat) 和 [lowspeak](https://github.com/sventmueller/lowspeak)（`../splat`、`../lowspeak`），以及用於含聽寫建置的 cmake。Tapa 還需要在本儲存庫旁邊檢出 [dango](https://github.com/sventmueller/dango)（`../dango`），它與 Dango 共用的 crate 都在那裡。
 
 | 指令 | 用途 |
 |---|---|
@@ -323,6 +323,6 @@ Tapa 採用以下任一授權條款：
 - Apache License, Version 2.0（[LICENSE-APACHE](../../../LICENSE-APACHE)）
 - MIT License（[LICENSE-MIT](../../../LICENSE-MIT)）
 
-由你選擇。`assets/simple-icons` 中的標誌帶有各自的授權條款，請參閱該處的 README。
+由你選擇。`../dango/assets/simple-icons` 中的標誌帶有各自的授權條款，請參閱該處的 README。
 
 除非你另有明確聲明，否則依 Apache-2.0 授權條款所定義，你有意提交以納入 Tapa 的任何貢獻，都將採用如上的雙重授權，不附加任何其他條款或條件。

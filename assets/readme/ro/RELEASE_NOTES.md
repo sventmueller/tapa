@@ -1,11 +1,8 @@
 ## Spațiu de lucru la distanță
 
-Când serverul nu mai acceptă sesiuni pe o conexiune, terminalele și agenții așteaptă un loc, iar Tapa deschide până la trei conexiuni suplimentare în loc de una separată pentru fiecare sesiune. Agenții primesc căile așa cum sunt pe server, iar agenții ACP de acolo nu primesc servere MCP de pe acest Mac.
-
-## Imagini
-
-Lipirea unei imagini mari nu mai blochează fereastra; un mesaj trimis între timp pleacă împreună cu imaginea lui.
+- Lista de fișiere, Deschidere rapidă, editorul și previzualizarea lucrează pe o copie doar în citire a dosarului pe acest Mac, care urmează serverul; un link din răspunsul unui agent deschide fișierul acolo. Salvarea, crearea, redenumirea și ștergerea ajung pe server, iar salvarea înlocuiește un fișier doar dacă acesta nu s-a schimbat acolo între timp.
+- Git rulează pe server: stare, pregătire, commit și push.
 
 ## Memorie
 
-O filă de agent din fundal nu mai păstrează în memorie o suprafață de desenare proprie la dimensiune completă.
+- Închiderea unui spațiu de lucru, a unei file sau a unei ferestre returnează memoria folosită către macOS: din șase spații de lucru, după închiderea a cinci rămân circa 96 MB în loc de 127 MB.

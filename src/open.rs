@@ -3,10 +3,10 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_terminal::Program;
 use ide_ui_common::util::ns;
 use objc2_app_kit::NSWorkspace;
 use objc2_foundation::{NSArray, NSURL};
-use term_session::Program;
 
 use crate::window::Window;
 
@@ -77,7 +77,7 @@ pub(crate) fn settings() {
     if !path.exists()
         && let Err(error) = app.config().save(&path)
     {
-        term_base::diag::report("writing the settings", &error);
+        ide_core::diag::report("writing the settings", &error);
         return;
     }
     let url = NSURL::fileURLWithPath(&ns(&path.to_string_lossy()));
@@ -168,7 +168,7 @@ pub(crate) fn carry_out(request: Request) {
         }
         Request::Script(script) => {
             let folder = script.parent().map(Path::to_path_buf);
-            let shell = term_base::shell_env::user_shell();
+            let shell = ide_core::shell_env::user_shell();
             let program = Program::Command {
                 program: shell,
                 args: vec!["-l".into(), "-c".into(), quoted(&script)],
@@ -228,7 +228,7 @@ mod tests {
 
     #[test]
     fn files_and_folders_become_scripts_and_shells() {
-        let dir = term_base::testing::scratch("open-request");
+        let dir = ide_core::testing::scratch("open-request");
         let script = dir.join("run me.command");
         std::fs::write(&script, "echo hi\n").unwrap();
         let encoded = |path: &Path| format!("file://{}", path.to_string_lossy().replace(' ', "%20"));

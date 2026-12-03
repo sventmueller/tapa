@@ -8,24 +8,25 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use block2::RcBlock;
+use ide_core::guarded;
 use ide_ui_common::alert::{Alert, Role};
 use ide_ui_common::util::ns;
+use ide_ui_workspaces::RowAction;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSModalResponse, NSModalResponseOK, NSOpenPanel, NSWindow};
 use objc2_foundation::NSURL;
 use splat_i18n::t;
-use term_base::guarded;
-use term_ui_sidebar::RowAction;
 
-use super::model::workspaces::{self as rules, Pinned};
 use super::{Window, session};
 use crate::state::{app, try_app};
 use crate::tab::Tab;
-use crate::workspace::{Ordered, Workspace};
+use crate::workspace::Workspace;
+use ide_workspaces::Ordered;
+use ide_workspaces::order::{self as rules, Pinned};
 
 impl Pinned for Workspace {
     fn pinned(&self) -> bool {
-        self.scratch
+        crate::workspace::POLICY.pinned_first && self.scratch
     }
 }
 
@@ -145,7 +146,7 @@ impl Workspaces {
     }
 
     /// The remote workspace on `target`'s machine (E25).
-    pub(super) fn on_machine(&self, target: &term_remote::Target) -> Option<Rc<Workspace>> {
+    pub(super) fn on_machine(&self, target: &ide_remote::Target) -> Option<Rc<Workspace>> {
         rules::known(&self.list.borrow(), |workspace| {
             workspace
                 .remote_machine()
@@ -180,7 +181,7 @@ impl Workspaces {
     }
 
     /// The rows of the sidebars, one per workspace; every sidebar shows the same.
-    pub(super) fn rows(&self) -> Rc<[term_ui_sidebar::Workspace]> {
+    pub(super) fn rows(&self) -> Rc<[ide_ui_workspaces::Workspace]> {
         self.all().iter().map(|workspace| workspace.entry()).collect()
     }
 
@@ -192,7 +193,7 @@ impl Workspaces {
     /// The workspace that comes to the front in place of one left without tabs.
     pub(super) fn next_with_tabs(&self) -> Option<u64> {
         let workspaces = self.all();
-        super::model::closing::next_with_tabs(
+        ide_workspaces::closing::next_with_tabs(
             workspaces
                 .iter()
                 .map(|workspace| (workspace.id, workspace.tabs.borrow().items().len())),
@@ -204,7 +205,7 @@ impl Workspaces {
         let workspace = self.selected()?;
         let tab = workspace.selected_tab()?;
         tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::File)?;
-        term_ui_editor::text_view_of_tab(&workspace.handle(), TabId::new(tab.id))
+        ide_ui_editor::editor_of_tab(&workspace.handle(), TabId::new(tab.id)).map(Retained::into_super)
     }
 }
 
@@ -225,7 +226,7 @@ impl Window {
             .button(t("Abbrechen"), Role::CancelOnEscape)
             .sheet(&ns_window, move |response| {
                 // The next sheet waits until this one has gone.
-                term_base::main_soon(move || {
+                ide_core::main_soon(move || {
                     let Some(window) = try_app().and_then(|app| app.window(id)) else {
                         return;
                     };
@@ -255,7 +256,7 @@ impl Window {
     }
 
     /// Brings the remote workspace on `target` forward, or opens one with a tab and connects it (E25).
-    pub(crate) fn open_remote_workspace(self: &Rc<Self>, target: term_remote::Target) {
+    pub(crate) fn open_remote_workspace(self: &Rc<Self>, target: ide_remote::Target) {
         if let Some(workspace) = self.workspaces.on_machine(&target) {
             return self.select_workspace(workspace.id);
         }

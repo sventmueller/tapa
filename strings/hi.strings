@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "प्रोग्राम इंस्टॉल नहीं है।";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "अगला दबाया गया शॉर्टकट लें; Escape रद्द करता है";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "वर्कस्पेस का फ़ोल्डर, जिसमें उसके टैब शुरू होते हैं।";
+"Der Schlüsselbund lehnt ab: {}" = "कीचेन अस्वीकार करता है : {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "फ़ाइल अपनी प्रोफ़ाइलें [[profile]] तालिकाओं के रूप में नहीं लिखती; कृपया उन्हें टेक्स्ट एडिटर में बदलें।";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "सेटिंग्ज़ फ़ाइल मान्य TOML नहीं है और जैसी है वैसी ही रहेगी: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "सेटिंग्ज़ फ़ाइल पढ़ी नहीं जा सकती: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "इस Mac पर फ़ोल्डर…";
 "Wo arbeitet der neue Arbeitsbereich?" = "नया वर्कस्पेस कहाँ काम करेगा?";
 "Vorschlagsliste beim Tippen öffnen" = "टाइप करते समय सुझावों की सूची खोलें";
-"Sprachserver" = "लैंग्वेज सर्वर";
-"Dev-Server" = "डेव सर्वर";
-"Debug-Adapter" = "डीबग एडैप्टर";
-"Test" = "टेस्ट";
-"Werkzeug" = "टूल";
-"Agent-Befehl" = "एजेंट कमांड";
-"Prüfstation" = "गेट";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} मि॰";
-"{} h" = "{} घं॰";
 "Schnell öffnen" = "जल्दी खोलें";
 "Schnell öffnen …" = "तुरंत खोलें…";
 "Datei suchen" = "फ़ाइल ढूँढें";
 "3D-Ansicht wechseln" = "3D दृश्य बदलें";
+"Prozesse" = "प्रक्रियाएँ";

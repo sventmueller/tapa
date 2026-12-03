@@ -1,11 +1,8 @@
 ## Eksternt arbeidsområde
 
-Når serveren ikke godtar flere økter på en tilkobling, venter terminaler og agenter på plass, og Tapa åpner opptil tre tilkoblinger til i stedet for en egen for hver økt. Agenter får stier slik de er på serveren, og ACP-agenter der får ingen MCP-servere fra denne Macen.
-
-## Bilder
-
-Å lime inn et stort bilde holder ikke lenger vinduet tilbake; en melding du sender i mellomtiden, går ut med bildet.
+- Fillisten, Åpne raskt, redigeringsprogrammet og forhåndsvisningen arbeider på en skrivebeskyttet kopi av mappen på denne Macen som følger serveren; en lenke i en agents svar åpner filen der. Lagre, opprette, gi nytt navn og slette skjer på serveren, og lagring erstatter bare en fil som ikke er endret der i mellomtiden.
+- Git kjører på serveren: status, klargjøring, commit og push.
 
 ## Minne
 
-En agentfane i bakgrunnen beholder ikke lenger sin egen tegneflate i full størrelse i minnet.
+- Når et arbeidsområde, en fane eller et vindu lukkes, gis minnet tilbake til macOS: med seks arbeidsområder gjenstår det etter at fem er lukket rundt 96 MB i stedet for 127 MB.

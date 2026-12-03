@@ -93,7 +93,7 @@ pub(super) fn run(step: &str) -> bool {
         |hit| hit.class().name().to_string_lossy().into_owned(),
     );
     let selected = view
-        .with_session(term_session::Session::selected_text)
+        .with_session(ide_terminal::Session::selected_text)
         .flatten()
         .map_or(0, |text| text.len());
     println!("drag {spec}: hit {class}, selected {selected} bytes");

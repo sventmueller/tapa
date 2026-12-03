@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "此程式未安裝。";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "使用下一個按下的快速鍵；按 Escape 取消";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "工作區的檔案夾，其標籤頁從這裡開始。";
+"Der Schlüsselbund lehnt ab: {}" = "鑰匙圈拒絕：{}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "此檔案未以 [[profile]] 表格寫入描述檔；請在文字編輯器中更改。";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "設定檔不是有效的 TOML，將維持不變：{}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "無法讀取設定檔：{}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "此 Mac 上的檔案夾…";
 "Wo arbeitet der neue Arbeitsbereich?" = "新工作區在哪裡工作?";
 "Vorschlagsliste beim Tippen öffnen" = "輸入時開啟建議列表";
-"Sprachserver" = "語言伺服器";
-"Dev-Server" = "開發伺服器";
-"Debug-Adapter" = "除錯轉接器";
-"Test" = "測試";
-"Werkzeug" = "工具";
-"Agent-Befehl" = "代理程式指令";
-"Prüfstation" = "關卡";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} 分鐘";
-"{} h" = "{} 小時";
 "Schnell öffnen" = "快速打開";
 "Schnell öffnen …" = "快速打開…";
 "Datei suchen" = "尋找檔案";
 "3D-Ansicht wechseln" = "切換 3D 檢視";
+"Prozesse" = "程序";

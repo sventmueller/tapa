@@ -285,7 +285,7 @@ Sikkerhedsproblemer rapporteres fortroligt, se [SECURITY.md](../../../SECURITY.m
 
 ## Til udviklere
 
-Du skal bruge macOS 14 eller nyere med Xcode Command Line Tools, Rust, som `rust-toolchain.toml` angiver det (rustup med begge Mac-targets til det universelle build), checkouts af [splat](https://github.com/sventmueller/splat) og [lowspeak](https://github.com/sventmueller/lowspeak) ved siden af dette (`../splat`, `../lowspeak`) og cmake til builds med diktering.
+Du skal bruge macOS 14 eller nyere med Xcode Command Line Tools, Rust, som `rust-toolchain.toml` angiver det (rustup med begge Mac-targets til det universelle build), checkouts af [splat](https://github.com/sventmueller/splat) og [lowspeak](https://github.com/sventmueller/lowspeak) ved siden af dette (`../splat`, `../lowspeak`) og cmake til builds med diktering. Tapa skal også bruge en checkout af [dango](https://github.com/sventmueller/dango) ved siden af denne (`../dango`), hvor de crates, den deler med Dango, ligger.
 
 | Kommando | Hvad den gør |
 |---|---|
@@ -323,6 +323,6 @@ Tapa er licenseret under en af følgende
 - Apache-licensen, version 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - MIT-licensen ([LICENSE-MIT](../../../LICENSE-MIT))
 
-efter eget valg. Logoer i `assets/simple-icons` har deres egne licenser, se README-filen dér.
+efter eget valg. Logoer i `../dango/assets/simple-icons` har deres egne licenser, se README-filen dér.
 
 Medmindre du udtrykkeligt angiver andet, skal ethvert bidrag, som du bevidst indsender til optagelse i Tapa, som defineret i Apache-2.0-licensen, have dobbeltlicens som ovenfor, uden yderligere vilkår eller betingelser.

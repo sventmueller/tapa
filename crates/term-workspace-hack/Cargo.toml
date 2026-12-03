@@ -14,22 +14,9 @@ workspace = true
 
 ### BEGIN HAKARI SECTION
 [dependencies]
-ide-ui-remote = { path = "../../../dango/crates/ide-ui-remote", default-features = false, features = ["selftest"] }
-memchr = { version = "2" }
 objc2-security = { version = "0.3", default-features = false, features = ["Authorization", "SecBase", "SecItem", "SecTrust", "objc2", "std"] }
-serde = { version = "1", features = ["derive", "rc"] }
-serde_core = { version = "1", features = ["alloc", "rc"] }
-serde_json = { version = "1", features = ["preserve_order", "raw_value"] }
 
 [build-dependencies]
-ide-ui-remote = { path = "../../../dango/crates/ide-ui-remote", default-features = false, features = ["selftest"] }
-memchr = { version = "2" }
 objc2-security = { version = "0.3", default-features = false, features = ["Authorization", "SecBase", "SecItem", "SecTrust", "objc2", "std"] }
-proc-macro2 = { version = "1" }
-quote = { version = "1" }
-serde = { version = "1", features = ["derive", "rc"] }
-serde_core = { version = "1", features = ["alloc", "rc"] }
-serde_json = { version = "1", features = ["preserve_order", "raw_value"] }
-syn = { version = "3", features = ["extra-traits", "fold", "full", "visit", "visit-mut"] }
 
 ### END HAKARI SECTION

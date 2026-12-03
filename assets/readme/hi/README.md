@@ -285,7 +285,7 @@ Tapa **सिस्टम सेटिंग › सामान्य › भ�
 
 ## डेवलपर्स के लिए
 
-आपको Xcode Command Line Tools के साथ macOS 14 या उसके बाद, `rust-toolchain.toml` में बताया गया Rust (यूनिवर्सल बिल्ड के लिए दोनों Mac टार्गेट के साथ rustup), इस रिपॉज़िटरी के बगल में [splat](https://github.com/sventmueller/splat) और [lowspeak](https://github.com/sventmueller/lowspeak) की कॉपियाँ (`../splat`, `../lowspeak`), और डिक्टेशन वाले बिल्ड के लिए cmake चाहिए।
+आपको Xcode Command Line Tools के साथ macOS 14 या उसके बाद, `rust-toolchain.toml` में बताया गया Rust (यूनिवर्सल बिल्ड के लिए दोनों Mac टार्गेट के साथ rustup), इस रिपॉज़िटरी के बगल में [splat](https://github.com/sventmueller/splat) और [lowspeak](https://github.com/sventmueller/lowspeak) की कॉपियाँ (`../splat`, `../lowspeak`), और डिक्टेशन वाले बिल्ड के लिए cmake चाहिए। Tapa को इसके बगल में [dango](https://github.com/sventmueller/dango) का एक checkout (`../dango`) भी चाहिए, क्योंकि Dango के साथ साझा किए जाने वाले crates वहीं रहते हैं।
 
 | कमांड | क्या करता है |
 |---|---|
@@ -323,6 +323,6 @@ Tapa निम्न में से किसी एक के अंतर्
 - Apache लाइसेंस, संस्करण 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - MIT लाइसेंस ([LICENSE-MIT](../../../LICENSE-MIT))
 
-आपकी पसंद के अनुसार। `assets/simple-icons` के लोगो अपने लाइसेंस रखते हैं, वहाँ की README देखिए।
+आपकी पसंद के अनुसार। `../dango/assets/simple-icons` के लोगो अपने लाइसेंस रखते हैं, वहाँ की README देखिए।
 
 जब तक आप स्पष्ट रूप से कुछ और न कहें, Apache-2.0 लाइसेंस में परिभाषित के अनुसार Tapa में शामिल किए जाने के लिए आपके द्वारा जानबूझकर प्रस्तुत किया गया कोई भी योगदान ऊपर बताए अनुसार दोहरे लाइसेंस के अंतर्गत होगा, बिना किसी अतिरिक्त नियम या शर्त के।

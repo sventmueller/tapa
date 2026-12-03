@@ -17,14 +17,14 @@ use std::fmt;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use ide_core::LockIgnoringPoison;
+use ide_core::lane::{Answer, Lane};
 use objc2_core_foundation::{CFData, CFDictionary, CFRetained, CFString, CFType};
 use objc2_security::{
     SecItemAdd, SecItemCopyMatching, SecItemDelete, SecItemUpdate, kSecAttrAccessible,
     kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly, kSecAttrAccount, kSecAttrService, kSecClass,
     kSecClassGenericPassword, kSecReturnData, kSecValueData,
 };
-use term_base::LockIgnoringPoison;
-use term_base::lane::{Answer, Lane};
 
 use crate::once::Once;
 
@@ -108,11 +108,6 @@ impl Remembered {
         }))
     }
 
-    /// The store they are kept in.
-    pub fn store(&self) -> &Arc<dyn SecretStore> {
-        &self.0.store
-    }
-
     /// The secret of `account`, waiting at most `limit` for the keychain, without a limit for `None`; `None` while
     /// it has not answered.
     pub fn get(&self, account: &str, limit: Option<Duration>) -> Option<Read> {
@@ -151,13 +146,13 @@ impl Remembered {
                     if let Some(Ok(())) = written {
                         return;
                     }
-                    term_base::diag::report("writing to the keychain", format!("{account}: {written:?}"));
+                    ide_core::diag::report("writing to the keychain", format!("{account}: {written:?}"));
                     kept.reads.lock_ignoring_poison().remove(&account);
                 });
                 None
             }
             Err(refused) => {
-                term_base::diag::report("writing to the keychain", format!("its lane refused: {refused:?}"));
+                ide_core::diag::report("writing to the keychain", format!("its lane refused: {refused:?}"));
                 Some(Err(SecretError("writing to the keychain", 0)))
             }
         }
@@ -172,7 +167,7 @@ impl Kept {
             let fetch = move || {
                 let read = store.get(&account);
                 if let Err(error) = &read {
-                    term_base::diag::report(
+                    ide_core::diag::report(
                         "reading from the keychain",
                         format!("{account}: {error}; not asked again until the app starts anew"),
                     );
@@ -197,7 +192,7 @@ impl Kept {
 
 /// The query of `account`'s item, with `more` keys and values after the class, service and account.
 fn query(account: &str, more: &[(&CFType, &CFType)]) -> CFRetained<CFDictionary<CFType, CFType>> {
-    let service = CFString::from_str(&term_base::identity().bundle_id);
+    let service = CFString::from_str(&ide_core::identity().bundle_id);
     let account = CFString::from_str(account);
     // SAFETY: The constants are the Security framework's, valid for the life of the process.
     let (mut keys, mut values): (Vec<&CFType>, Vec<&CFType>) = unsafe {

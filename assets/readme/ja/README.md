@@ -285,7 +285,7 @@ Tapaは、**システム設定 › 一般 › 言語と地域**の言語の順�
 
 ## 開発者向け
 
-必要なのは、macOS 14以降とXcode Command Line Tools、`rust-toolchain.toml`が指定するRust（ユニバーサルビルドには、両方のMacターゲットを入れたrustup）、このリポジトリの隣にチェックアウトした[splat](https://github.com/sventmueller/splat)と[lowspeak](https://github.com/sventmueller/lowspeak)（`../splat`、`../lowspeak`）、そして音声入力付きのビルドにはcmakeです。
+必要なのは、macOS 14以降とXcode Command Line Tools、`rust-toolchain.toml`が指定するRust（ユニバーサルビルドには、両方のMacターゲットを入れたrustup）、このリポジトリの隣にチェックアウトした[splat](https://github.com/sventmueller/splat)と[lowspeak](https://github.com/sventmueller/lowspeak)（`../splat`、`../lowspeak`）、そして音声入力付きのビルドにはcmakeです。さらに、このリポジトリの隣に[dango](https://github.com/sventmueller/dango)のチェックアウト（`../dango`）も必要です。TapaがDangoと共有するクレートはそこにあります。
 
 | コマンド | 内容 |
 |---|---|
@@ -323,6 +323,6 @@ Tapaは、次のいずれかのライセンスで提供されます。
 - Apache License, Version 2.0（[LICENSE-APACHE](../../../LICENSE-APACHE)）
 - MIT License（[LICENSE-MIT](../../../LICENSE-MIT)）
 
-どちらを適用するかは、ユーザが選べます。`assets/simple-icons`内のロゴにはそれぞれ独自のライセンスがあります。そこにあるREADMEを参照してください。
+どちらを適用するかは、ユーザが選べます。`../dango/assets/simple-icons`内のロゴにはそれぞれ独自のライセンスがあります。そこにあるREADMEを参照してください。
 
 明示的に別段の定めをしない限り、Apache-2.0ライセンスで定義されるとおり、あなたがTapaへの組み込みを意図して提出した貢献は、追加の条項や条件なしに、上記のとおりデュアルライセンスとなります。

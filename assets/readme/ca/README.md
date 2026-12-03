@@ -285,7 +285,7 @@ Els problemes de seguretat es comuniquen en privat; mira [SECURITY.md](../../../
 
 ## Per a desenvolupadors
 
-Necessites macOS 14 o posterior amb les Command Line Tools de Xcode, Rust tal com l’indica `rust-toolchain.toml` (rustup amb els dos destins de Mac per a la compilació universal), còpies de [splat](https://github.com/sventmueller/splat) i [lowspeak](https://github.com/sventmueller/lowspeak) al costat d’aquesta (`../splat`, `../lowspeak`), i cmake per a les compilacions amb dictat.
+Necessites macOS 14 o posterior amb les Command Line Tools de Xcode, Rust tal com l’indica `rust-toolchain.toml` (rustup amb els dos destins de Mac per a la compilació universal), còpies de [splat](https://github.com/sventmueller/splat) i [lowspeak](https://github.com/sventmueller/lowspeak) al costat d’aquesta (`../splat`, `../lowspeak`), i cmake per a les compilacions amb dictat. Tapa també necessita una còpia de [dango](https://github.com/sventmueller/dango) al costat d’aquesta (`../dango`), on viuen els crates que comparteix amb Dango.
 
 | Ordre | Què fa |
 |---|---|
@@ -323,6 +323,6 @@ El Tapa té llicència sota qualsevol de les dues següents:
 - Llicència Apache, versió 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - Llicència MIT ([LICENSE-MIT](../../../LICENSE-MIT))
 
-a la teva elecció. Els logotips d’`assets/simple-icons` tenen les seves pròpies llicències; mira el README d’aquella carpeta.
+a la teva elecció. Els logotips d’`../dango/assets/simple-icons` tenen les seves pròpies llicències; mira el README d’aquella carpeta.
 
 Tret que indiquis explícitament el contrari, qualsevol contribució enviada intencionadament per tu per ser inclosa al Tapa, tal com es defineix a la llicència Apache-2.0, tindrà la doble llicència anterior, sense cap condició addicional.

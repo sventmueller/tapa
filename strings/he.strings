@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "התוכנה אינה מותקנת.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "קבל את הקיצור הבא שיוקש; Escape מבטל";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "תיקיית סביבת העבודה, שבה מתחילות הכרטיסיות שלה.";
+"Der Schlüsselbund lehnt ab: {}" = "צרור המפתחות מסרב: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "הקובץ אינו כותב את הפרופילים שלו כטבלאות [[profile]]; יש לשנות אותם בעורך טקסט.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "קובץ ההגדרות אינו TOML תקין ונשאר כפי שהוא: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "לא ניתן לקרוא את קובץ ההגדרות: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "תיקייה ב‑Mac זה…";
 "Wo arbeitet der neue Arbeitsbereich?" = "היכן פועלת סביבת העבודה החדשה?";
 "Vorschlagsliste beim Tippen öffnen" = "פתיחת רשימת ההצעות בזמן ההקלדה";
-"Sprachserver" = "שרת שפה";
-"Dev-Server" = "שרת פיתוח";
-"Debug-Adapter" = "מתאם ניפוי באגים";
-"Test" = "בדיקה";
-"Werkzeug" = "כלי";
-"Agent-Befehl" = "פקודת סוכן";
-"Prüfstation" = "שער";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} דק׳";
-"{} h" = "{} שע׳";
 "Schnell öffnen" = "פתיחה מהירה";
 "Schnell öffnen …" = "פתיחה מהירה…";
 "Datei suchen" = "חיפוש קובץ";
 "3D-Ansicht wechseln" = "החלפת תצוגת תלת־ממד";
+"Prozesse" = "תהליכים";

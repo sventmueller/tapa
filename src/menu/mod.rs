@@ -95,7 +95,7 @@ pub(crate) fn validate(item: &NSMenuItem) -> bool {
     };
     item.setTitle(&ide_ui_common::util::ns(&title(action)));
     if action == Action::SecureKeyboardEntry {
-        item.setState(if term_ui::secure::manual() {
+        item.setState(if ide_ui_terminal::secure::manual() {
             objc2_app_kit::NSControlStateValueOn
         } else {
             objc2_app_kit::NSControlStateValueOff
@@ -126,7 +126,7 @@ pub(crate) fn validate(item: &NSMenuItem) -> bool {
         | Action::OpenFile
         | Action::ToggleFiles
         | Action::ToggleGit => front.is_some_and(|window| !window.is_quick()),
-        Action::SaveAll => term_ui_editor::has_unsaved(),
+        Action::SaveAll => ide_ui_editor::has_unsaved(),
         Action::NewClaudeTab | Action::NewCodexTab | Action::NewOpenCodeTab => {
             front.is_some_and(|window| !window.is_quick() && crate::agent::installed(&window, action))
         }
@@ -257,9 +257,9 @@ fn build(mtm: MainThreadMarker) -> Retained<NSMenu> {
         } else if at + 1 == count {
             app.setHelpMenu(Some(&menu));
         } else if at == 2 {
-            main.addItem(&term_ui_editor::format_menu(mtm, &editor_shortcut));
+            main.addItem(&ide_ui_editor::format_menu(mtm, &editor_shortcut));
         } else if at == 3 {
-            main.addItem(&term_ui_git::menu(mtm));
+            main.addItem(&ide_ui_git::menu(mtm));
         }
     }
     main
@@ -271,7 +271,7 @@ fn monitor() {
     let block = RcBlock::new(|event: NonNull<NSEvent>| -> *mut NSEvent {
         // SAFETY: AppKit hands the monitor a live event for the duration of the call.
         let event_ref = unsafe { event.as_ref() };
-        let handled = term_base::guarded(false, || handle(event_ref));
+        let handled = ide_core::guarded(false, || handle(event_ref));
         if handled { std::ptr::null_mut() } else { event.as_ptr() }
     });
     // SAFETY: The block returns the event or null, as a local monitor must, and runs on the main thread.
@@ -290,7 +290,7 @@ fn handle(event: &NSEvent) -> bool {
     if !app.windows.borrow().iter().any(|own| own.owns(&window)) {
         return false;
     }
-    let Some(chord) = term_ui::chord_of(event) else {
+    let Some(chord) = ide_ui_terminal::chord_of(event) else {
         return false;
     };
     let bindings = app.bindings();
@@ -382,13 +382,13 @@ pub(crate) fn perform(action: Action) {
         Action::CommandPalette => return crate::palette::toggle(),
         Action::TabSwitcher => return crate::switcher::toggle(),
         Action::ReloadConfig => return crate::state::reload(),
-        Action::SecureKeyboardEntry => return term_ui::secure::set_manual(!term_ui::secure::manual()),
+        Action::SecureKeyboardEntry => return ide_ui_terminal::secure::set_manual(!ide_ui_terminal::secure::manual()),
         Action::Copy => return send(sel!(copy:)),
         Action::Paste => return send(sel!(paste:)),
         Action::SelectAll => return send(sel!(selectAll:)),
         Action::Clear => return send(sel!(termClear:)),
-        Action::Save => return send(sel!(termSave:)),
-        Action::SaveAs => return send(sel!(termSaveAs:)),
+        Action::Save => return send(sel!(ideSave:)),
+        Action::SaveAs => return send(sel!(ideSaveAs:)),
         Action::SaveAll => return crate::editor_tab::save_all(),
         Action::ToggleDictation => return crate::dictation::toggle(mtm),
         _ => {}
@@ -412,8 +412,8 @@ fn on_window(app: &crate::state::App, window: &std::rc::Rc<crate::window::Window
         Action::NewBrowserTab => crate::browser::open(window, None),
         Action::NewFile => crate::editor_tab::new_file(window),
         Action::OpenFile => crate::editor_tab::ask_and_open(window),
-        Action::ToggleFiles => window.toggle_selected_panel(term_ui_sidebar::Panel::Files),
-        Action::ToggleGit => window.toggle_selected_panel(term_ui_sidebar::Panel::Git),
+        Action::ToggleFiles => window.toggle_selected_panel(ide_ui_workspaces::Panel::Files),
+        Action::ToggleGit => window.toggle_selected_panel(ide_ui_workspaces::Panel::Git),
         Action::ToggleTrust => window.toggle_trust(),
         Action::CloseWorkspace => {
             if let Some(workspace) = window.selected_workspace() {
@@ -462,18 +462,18 @@ fn on_window(app: &crate::state::App, window: &std::rc::Rc<crate::window::Window
 }
 
 /// Runs `action`, one that acts on the session in front, on `view`.
-fn on_view(view: Option<&term_ui::TerminalView>, action: Action) {
-    let scroll = |scroll: term_session::Scroll| {
+fn on_view(view: Option<&ide_ui_terminal::TerminalView>, action: Action) {
+    let scroll = |scroll: ide_terminal::Scroll| {
         if let Some(view) = view {
             view.with_session(|session| session.scroll(scroll));
             view.refresh_now();
         }
     };
     match action {
-        Action::ScrollTop => scroll(term_session::Scroll::Top),
-        Action::ScrollBottom => scroll(term_session::Scroll::Bottom),
-        Action::PageUp => scroll(term_session::Scroll::PageUp),
-        Action::PageDown => scroll(term_session::Scroll::PageDown),
+        Action::ScrollTop => scroll(ide_terminal::Scroll::Top),
+        Action::ScrollBottom => scroll(ide_terminal::Scroll::Bottom),
+        Action::PageUp => scroll(ide_terminal::Scroll::PageUp),
+        Action::PageDown => scroll(ide_terminal::Scroll::PageDown),
         Action::PreviousPrompt => {
             if let Some(view) = view
                 && !view.jump_to_prompt(-1)
@@ -532,7 +532,7 @@ fn on_view(view: Option<&term_ui::TerminalView>, action: Action) {
 }
 
 /// Runs `action`, one of the command blocks' and bookmarks' (F78, F81, F87), on `view`.
-fn block_action(view: &term_ui::TerminalView, action: Action) {
+fn block_action(view: &ide_ui_terminal::TerminalView, action: Action) {
     match action {
         Action::SelectBlock => {
             view.select_block(None);

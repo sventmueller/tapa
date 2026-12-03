@@ -13,64 +13,49 @@ ide-acp = { path = "../dango/crates/ide-acp" }
 ide-claude = { path = "../dango/crates/ide-claude" }
 ide-codex = { path = "../dango/crates/ide-codex" }
 ide-core = { path = "../dango/crates/ide-core" }
+ide-document = { path = "../dango/crates/ide-document" }
 ide-opencode = { path = "../dango/crates/ide-opencode" }
+ide-project = { path = "../dango/crates/ide-project" }
 ide-session = { path = "../dango/crates/ide-session" }
 ide-thread = { path = "../dango/crates/ide-thread" }
+ide-ui-activity = { path = "../dango/crates/ide-ui-activity" }
 ide-ui-agent = { path = "../dango/crates/ide-ui-agent" }
+ide-ui-browser = { path = "../dango/crates/ide-ui-browser" }
 ide-ui-remote = { path = "../dango/crates/ide-ui-remote" }
 ide-ui-common = { path = "../dango/crates/ide-ui-common" }
-ide-vim = { path = "../dango/crates/ide-vim" }
-term-base = { path = "../dango/crates/term-base" }
-term-config = { path = "../dango/crates/term-config" }
-term-document = { path = "crates/term-document" }
-term-git = { path = "crates/term-git" }
-term-panes = { path = "crates/term-panes" }
-term-process = { path = "../dango/crates/term-process" }
+ide-ui-icons = { path = "../dango/crates/ide-ui-icons" }
+ide-terminal-config = { path = "../dango/crates/ide-terminal-config" }
+term-config = { path = "crates/term-config" }
+ide-git = { path = "../dango/crates/ide-git" }
+ide-process = { path = "../dango/crates/ide-process" }
 term-product = { path = "crates/term-product" }
-term-project = { path = "crates/term-project" }
-term-remote = { path = "../dango/crates/term-remote" }
-term-render = { path = "../dango/crates/term-render" }
-term-restore = { path = "crates/term-restore" }
+ide-remote = { path = "../dango/crates/ide-remote" }
+ide-ui-terminal-render = { path = "../dango/crates/ide-ui-terminal-render" }
+ide-restore = { path = "../dango/crates/ide-restore" }
 term-seal = { path = "crates/term-seal" }
-term-session = { path = "../dango/crates/term-session" }
-term-suggest = { path = "../dango/crates/term-suggest" }
-term-ui = { path = "../dango/crates/term-ui" }
-term-ui-browser = { path = "crates/term-ui-browser" }
-term-ui-dictation = { path = "crates/term-ui-dictation" }
-term-ui-git = { path = "crates/term-ui-git" }
-term-ui-editor = { path = "crates/term-ui-editor" }
-term-ui-files = { path = "crates/term-ui-files" }
-term-ui-icons = { path = "crates/term-ui-icons" }
+ide-terminal = { path = "../dango/crates/ide-terminal" }
+ide-suggest = { path = "../dango/crates/ide-suggest" }
+ide-ui-terminal = { path = "../dango/crates/ide-ui-terminal" }
+ide-ui-dictation = { path = "../dango/crates/ide-ui-dictation" }
+ide-ui-git = { path = "../dango/crates/ide-ui-git" }
+ide-ui-editor = { path = "../dango/crates/ide-ui-editor" }
+ide-ui-files = { path = "../dango/crates/ide-ui-files" }
 term-ui-panes = { path = "crates/term-ui-panes" }
-term-ui-preview = { path = "crates/term-ui-preview" }
-term-ui-sidebar = { path = "crates/term-ui-sidebar" }
+ide-ui-preview = { path = "../dango/crates/ide-ui-preview" }
+ide-ui-workspaces = { path = "../dango/crates/ide-ui-workspaces" }
+ide-workspaces = { path = "../dango/crates/ide-workspaces" }
 term-workspace-hack = { path = "crates/term-workspace-hack" }
 splat-decoder = { path = "../splat/crates/splat-decoder" }
-splat-file-state = { path = "../splat/crates/splat-file-state" }
-splat-git = { path = "../splat/crates/splat-git" }
 splat-i18n = { path = "../splat/crates/splat-i18n" }
-splat-import = { path = "../splat/crates/splat-import" }
-splat-markdown = { path = "../splat/crates/splat-markdown" }
-splat-preview = { path = "../splat/crates/splat-preview" }
-splat-editor-state = { path = "../splat/crates/splat-editor-state" }
-splat-render = { path = "../splat/crates/splat-render" }
 # The owner's dictation library; it builds whisper.cpp with cmake, so only the feature `dictation` links it.
 lowspeak = { path = "../lowspeak" }
 block2 = "0.6.2"
-dispatch2 = "0.3"
-ignore = "0.4.35"
-libc = "0.2"
-notify = { version = "9.0.0", default-features = false, features = ["macos_fsevent"] }
 objc2 = "0.6.5"
 objc2-app-kit = "0.3.2"
-objc2-application-services = "0.3.2"
-objc2-av-foundation = "0.3.2"
 objc2-core-foundation = "0.3.2"
 objc2-core-graphics = "0.3.2"
 objc2-foundation = "0.3.2"
 objc2-security = { version = "0.3.2", default-features = false }
-objc2-web-kit = "0.3.2"
-objc2-quartz-core = { version = "0.3.2", features = ["objc2-core-graphics", "objc2-metal"] }
 objc2-user-notifications = { version = "0.3.2", default-features = false, features = [
     "std",
     "bitflags",
@@ -86,9 +71,9 @@ objc2-user-notifications = { version = "0.3.2", default-features = false, featur
     "UNNotificationTrigger",
     "UNUserNotificationCenter",
 ] }
+toml = "1.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-similar = { version = "3.2.1", default-features = false, features = ["std"] }
 toml_edit = "0.25"
 
 [workspace.package]
@@ -144,35 +129,38 @@ workspace = true
 
 [dependencies]
 ide-core.workspace = true
-term-base.workspace = true
 term-config.workspace = true
-term-panes.workspace = true
-term-process.workspace = true
+ide-process.workspace = true
 term-product.workspace = true
-term-render.workspace = true
-term-remote.workspace = true
-term-restore.workspace = true
-term-project.workspace = true
+ide-ui-terminal-render.workspace = true
+ide-remote.workspace = true
+ide-restore.workspace = true
+ide-project.workspace = true
 term-seal.workspace = true
-term-session.workspace = true
-term-suggest.workspace = true
+ide-terminal.workspace = true
+ide-suggest.workspace = true
 ide-ui-common.workspace = true
-term-ui.workspace = true
-term-ui-icons.workspace = true
+ide-ui-terminal.workspace = true
+ide-ui-icons.workspace = true
 term-ui-panes.workspace = true
-term-ui-sidebar.workspace = true
+ide-ui-workspaces.workspace = true
+ide-workspaces.workspace = true
+ide-ui-activity.workspace = true
 ide-ui-agent.workspace = true
 ide-ui-remote.workspace = true
+ide-terminal-config.workspace = true
 ide-session.workspace = true
 ide-claude.workspace = true
-term-ui-browser.workspace = true
-term-ui-editor.workspace = true
-term-ui-files.workspace = true
-term-ui-git.workspace = true
-term-ui-preview.workspace = true
+ide-ui-browser.workspace = true
+ide-ui-editor.workspace = true
+ide-ui-files.workspace = true
+ide-document.workspace = true
+ide-git.workspace = true
+ide-ui-git.workspace = true
+ide-ui-preview.workspace = true
 splat-decoder.workspace = true
 # Dictation through Lowspeak, which builds whisper.cpp with cmake; only the feature `dictation` builds it.
-term-ui-dictation = { workspace = true, optional = true }
+ide-ui-dictation = { workspace = true, optional = true }
 lowspeak = { workspace = true, optional = true }
 ide-acp.workspace = true
 # The stand-ins the self-test's agent tabs talk to.
@@ -186,7 +174,6 @@ objc2-app-kit.workspace = true
 objc2-core-foundation.workspace = true
 objc2-core-graphics.workspace = true
 objc2-foundation.workspace = true
-objc2-quartz-core.workspace = true
 objc2-user-notifications.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -194,7 +181,7 @@ toml_edit.workspace = true
 term-workspace-hack.workspace = true
 
 [dev-dependencies]
-term-base = { workspace = true, features = ["testing"] }
+ide-core = { workspace = true, features = ["testing"] }
 
 [[example]]
 name = "embed"
@@ -203,26 +190,28 @@ path = "examples/embed.rs"
 [features]
 # What the self-test drives in the app's windows.
 selftest = [
-    "term-ui/selftest",
+    "ide-ui-terminal/selftest",
+    "ide-ui-activity/selftest",
     "ide-ui-agent/selftest",
     "ide-ui-remote/selftest",
-    "term-ui-browser/selftest",
-    "term-ui-editor/selftest",
-    "term-ui-files/selftest",
-    "term-ui-git/selftest",
-    "term-ui-preview/selftest",
+    "ide-ui-browser/selftest",
+    "ide-ui-editor/selftest",
+    "ide-ui-files/selftest",
+    "ide-ui-git/selftest",
+    "ide-ui-preview/selftest",
+    "ide-ui-workspaces/selftest",
     "splat-decoder/selftest",
     "dep:ide-codex",
     "dep:ide-opencode",
     "dep:ide-thread",
-    "term-ui-dictation?/selftest",
+    "ide-ui-dictation?/selftest",
 ]
 # Dictation through Lowspeak into the agent composer and the editor; release bundles turn it on (xtask bundle --release).
 dictation = [
-    "dep:term-ui-dictation",
-    "term-ui-dictation/engine",
+    "dep:ide-ui-dictation",
+    "ide-ui-dictation/engine",
     "dep:lowspeak",
-    "term-ui-editor/dictation",
+    "ide-ui-editor/dictation",
 ]
 
 [profile.dev.package."*"]

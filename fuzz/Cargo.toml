@@ -1,8 +1,0 @@
-# The fuzz targets of the crates in one workspace with one lock file; only the nightly that cargo-fuzz needs builds it.
-[workspace]
-resolver = "3"
-members = ["term-*"]
-
-# As in the main workspace, which term-ui's ide-vim needs.
-[patch.crates-io]
-modalkit = { path = "../../dango/vendor/modalkit" }

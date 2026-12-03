@@ -8,6 +8,8 @@ use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 use block2::{DynBlock, RcBlock};
+use ide_core::guarded;
+use ide_terminal::event::{Notification, Urgency};
 use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2::runtime::{Bool, ProtocolObject};
@@ -20,8 +22,6 @@ use objc2_user_notifications::{
     UNNotificationPresentationOptions, UNNotificationRequest, UNNotificationResponse, UNNotificationSettings,
     UNNotificationSound, UNUserNotificationCenter, UNUserNotificationCenterDelegate,
 };
-use term_base::guarded;
-use term_session::event::{Notification, Urgency};
 
 /// What starts the identifier of a session's notification; one per session, so a new one replaces the last.
 const PREFIX: &str = "session-";
@@ -65,9 +65,9 @@ define_class!(
                 let identifier = response.notification().request().identifier().to_string();
                 let action = response.actionIdentifier().to_string();
                 if let Some(view) = view_of(&identifier) {
-                    term_base::main_soon(move || responded(view, &identifier, &action));
+                    ide_core::main_soon(move || responded(view, &identifier, &action));
                 } else if let Some((workspace, key)) = agent_of(&identifier) {
-                    term_base::main_soon(move || crate::agent::bring_forward(workspace, &key));
+                    ide_core::main_soon(move || crate::agent::bring_forward(workspace, &key));
                 }
             });
             completion.call(());
@@ -161,7 +161,7 @@ fn admitted(view: u64, now: Instant) -> bool {
         allowances.entry(view).or_insert_with(|| Allowance::new(now)).take(now)
     });
     if admit == (Admit::Drop { first: true }) {
-        term_base::diag::report(
+        ide_core::diag::report(
             "showing a notification",
             format!("session {view} asks for more than {BURST} at once or one every {EVERY:?}; the rest are dropped"),
         );
@@ -241,7 +241,7 @@ pub(crate) fn post(view: u64, notification: &Notification, heading: &str) {
         shown.insert(identifier.clone(), asked);
     });
     if let Some(ms) = notification.expire_ms {
-        term_base::main_after(Duration::from_millis(u64::from(ms)), move || {
+        ide_core::main_after(Duration::from_millis(u64::from(ms)), move || {
             guarded((), || close_shown(&identifier));
         });
     }
@@ -318,7 +318,7 @@ fn responded(view: u64, identifier: &str, action: &str) {
 
 /// Writes `reply` to the program of session `view`.
 fn answer(view: u64, reply: &str) {
-    if let Some(view) = term_ui::find(view) {
+    if let Some(view) = ide_ui_terminal::find(view) {
         let bytes = reply.as_bytes().to_vec();
         view.with_session(move |session| session.write(bytes));
     }
@@ -393,7 +393,7 @@ fn show(identifier: &str, title: &str, body: &str, look: &Look<'_>) {
     if !ASKED.replace(true) {
         let answered = RcBlock::new(|granted: Bool, _error: *mut NSError| {
             if !granted.as_bool() {
-                term_base::diag::report("showing notifications", "macOS does not allow them for this app");
+                ide_core::diag::report("showing notifications", "macOS does not allow them for this app");
             }
         });
         center.requestAuthorizationWithOptions_completionHandler(
@@ -422,9 +422,9 @@ fn show(identifier: &str, title: &str, body: &str, look: &Look<'_>) {
     let added = RcBlock::new(move |error: *mut NSError| {
         // SAFETY: The center passes either null or an error it keeps alive for the call.
         if let Some(error) = unsafe { error.as_ref() } {
-            term_base::diag::report("showing a notification", error.localizedDescription());
+            ide_core::diag::report("showing a notification", error.localizedDescription());
             let identifier = refused.clone();
-            term_base::main_soon(move || guarded((), || close_shown(&identifier)));
+            ide_core::main_soon(move || guarded((), || close_shown(&identifier)));
         }
     });
     center.addNotificationRequest_withCompletionHandler(&request, Some(&added));
@@ -434,12 +434,12 @@ fn show(identifier: &str, title: &str, body: &str, look: &Look<'_>) {
         // SAFETY: The center hands live settings for the duration of the call.
         let settings = unsafe { settings.as_ref() };
         if settings.authorizationStatus() == UNAuthorizationStatus::Denied {
-            term_base::diag::report(
+            ide_core::diag::report(
                 "showing a notification",
                 "macOS does not allow notifications for this app",
             );
             let identifier = dropped.clone();
-            term_base::main_soon(move || guarded((), || close_shown(&identifier)));
+            ide_core::main_soon(move || guarded((), || close_shown(&identifier)));
         }
     });
     center.getNotificationSettingsWithCompletionHandler(&checked);

@@ -5,13 +5,14 @@ use std::path::Path;
 use std::rc::Rc;
 
 use ide_core::explain::Explained;
+use ide_core::lane::Lane;
+use ide_remote::State;
+use ide_terminal::Program;
+use ide_ui_common::workspace_host::WorkspaceId;
 use ide_ui_remote::{Host, Passwords, Read, Remote};
 use objc2::rc::Retained;
 use objc2_app_kit::NSWindow;
-use term_base::lane::Lane;
-use term_remote::State;
 use term_seal::secrets::{SecretError, SecretStore};
-use term_session::Program;
 
 use crate::state::try_app;
 
@@ -21,6 +22,10 @@ struct AppHost;
 impl Host for AppHost {
     fn by_token(&self, token: &str) -> Option<Rc<Remote>> {
         try_app()?.remotes.by_token(token)
+    }
+
+    fn of_folder(&self, folder: &Path) -> Option<Rc<Remote>> {
+        of_folder(folder)
     }
 
     fn window_of(&self, base: &Path) -> Option<Retained<NSWindow>> {
@@ -60,7 +65,7 @@ impl Host for AppHost {
                 for tab in workspace.tabs() {
                     let Some(terminal) = tab.terminal() else { continue };
                     for id in terminal.panes.sessions() {
-                        if let Some(view) = term_ui::find(id).filter(|view| view.has_exited()) {
+                        if let Some(view) = ide_ui_terminal::find(id).filter(|view| view.has_exited()) {
                             crate::window::session::restart(&view);
                         }
                     }
@@ -68,6 +73,11 @@ impl Host for AppHost {
             }
         }
         ide_ui_agent::resume_in(&remote.base);
+    }
+
+    fn runs_there_changed(&self, remote: &Rc<Remote>) {
+        ide_ui_git::trust_changed_in(&remote.base);
+        ide_ui_editor::git_changed(&remote.base);
     }
 
     fn passwords(&self) -> &'static dyn Passwords {
@@ -79,7 +89,7 @@ impl Host for AppHost {
     }
 
     fn ssh_hosts(&self) -> Vec<String> {
-        term_suggest::ssh_hosts(&term_base::home())
+        ide_suggest::ssh_hosts(&ide_core::home())
     }
 
     /// Options of the self-test's own ssh configuration, from `TAPA_REMOTE_SSH_OPTIONS`, separated by spaces.
@@ -145,33 +155,45 @@ fn of_folder(folder: &Path) -> Option<Rc<Remote>> {
 /// integration.
 pub(crate) fn terminal_program_for(folder: &Path) -> Option<Program> {
     let remote = of_folder(folder)?;
-    let shell = term_session::integration::remote_shell(&remote.target().folder);
+    let shell = ide_terminal::integration::remote_shell(&remote.target().folder);
     let (program, args) = remote.terminal_program(&shell);
     Some(Program::Command { program, args })
 }
 
-/// Whether `folder` is a remote workspace's, whose files are not on this Mac.
-pub(crate) fn is_remote(folder: &Path) -> bool {
-    of_folder(folder).is_some()
+/// Opens `path` of `workspace`, which may name a file there (E214), in an editor or preview tab: in a remote workspace
+/// the file of its copy, after fetching one the copy left out (E210); a path outside the folder there opens nothing,
+/// as no file of this Mac stands for it (E209).
+pub(crate) fn open_in_copy(remote: &Remote, workspace: WorkspaceId, path: &Path) {
+    let opened = remote.open_in_copy(path, move |here| crate::editor_tab::open_in(workspace, &here, false));
+    if !opened {
+        objc2_app_kit::NSBeep();
+    }
 }
 
-/// Where a shell started in `folder` is, as titles show it, where `folder` is a remote workspace's placeholder: on
+/// The files there of `remote`'s workspace may have changed, as `trigger` says (E210).
+pub(crate) fn sync(remote: Option<Rc<Remote>>, trigger: ide_ui_remote::Trigger) {
+    if let Some(remote) = remote {
+        remote.sync(trigger);
+    }
+}
+
+/// Where a shell started in `folder` is, as titles show it, where `folder` is a remote workspace's copy: on
 /// its machine, in the folder it `reported` last (OSC 7) or else the workspace's own.
 pub(crate) fn place_of(folder: &Path, reported: Option<&Path>) -> Option<String> {
     of_folder(folder).map(|remote| remote.place(reported))
 }
 
 /// The row's view of `remote` in the sidebar.
-pub(crate) fn sidebar(remote: &Remote) -> term_ui_sidebar::Remote {
+pub(crate) fn sidebar(remote: &Remote) -> ide_ui_workspaces::Remote {
     let target = remote.target();
-    term_ui_sidebar::Remote {
+    ide_ui_workspaces::Remote {
         account: target.account(),
         folder: target.folder.clone(),
         connection: match remote.state() {
-            State::Connecting => term_ui_sidebar::Connection::Connecting,
-            State::Connected => term_ui_sidebar::Connection::Connected,
-            State::Closed | State::Disconnected(_) => term_ui_sidebar::Connection::Disconnected,
-            State::Failed(_) => term_ui_sidebar::Connection::Failed,
+            State::Connecting => ide_ui_workspaces::Connection::Connecting,
+            State::Connected => ide_ui_workspaces::Connection::Connected,
+            State::Closed | State::Disconnected(_) => ide_ui_workspaces::Connection::Disconnected,
+            State::Failed(_) => ide_ui_workspaces::Connection::Failed,
         },
     }
 }

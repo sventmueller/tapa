@@ -4,11 +4,11 @@
 
 use std::cell::Cell;
 
+use ide_core::guarded;
 use objc2::rc::Retained;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{NSWindow, NSWindowDelegate};
 use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol};
-use term_base::guarded;
 
 use crate::state::try_app;
 
@@ -124,5 +124,11 @@ impl Delegate {
             Some(tab) => window.tab_became_key(tab),
             None => window.front_seen(),
         }
+        crate::remote::sync(
+            window
+                .selected_workspace()
+                .and_then(|workspace| workspace.remote_machine()),
+            ide_ui_remote::Trigger::Focus,
+        );
     }
 }

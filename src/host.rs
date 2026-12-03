@@ -4,30 +4,43 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use ide_ui_common::workspace_host::WindowId;
-use term_base::Spawner;
-use term_config::Config;
+use ide_core::Spawner;
+use ide_terminal_config::Config;
+use ide_ui_common::workspace_host::{WindowId, WorkspaceId};
+use ide_ui_terminal::{Change, Opened};
 use term_config::theme::Themes;
-use term_ui::{Change, Opened};
 
 use crate::state::{app, try_app};
 
 /// The app as the session views' host.
 pub(crate) struct AppHost;
 
-impl term_ui::Host for AppHost {
-    fn state(&self) -> Rc<term_ui::State> {
+impl ide_ui_terminal::Host for AppHost {
+    fn state(&self) -> Rc<ide_ui_terminal::State> {
         app().views.clone()
     }
 
-    fn try_state(&self) -> Option<Rc<term_ui::State>> {
+    fn try_state(&self) -> Option<Rc<ide_ui_terminal::State>> {
         try_app().map(|app| app.views.clone())
     }
 
     fn opened(&self, window: WindowId, what: Opened) {
         match what {
             Opened::Url(url) => crate::open::url(&url),
-            Opened::File { path, .. } => crate::open::file(&path),
+            Opened::File { path, .. } => {
+                let workspace = app()
+                    .window(window.get())
+                    .and_then(|window| window.selected_workspace());
+                match workspace
+                    .as_ref()
+                    .and_then(|workspace| Some((workspace, workspace.remote_machine()?)))
+                {
+                    Some((workspace, remote)) => {
+                        crate::remote::open_in_copy(&remote, WorkspaceId::new(workspace.id), &path);
+                    }
+                    None => crate::open::file(&path),
+                }
+            }
             Opened::TerminalHere(folder) => {
                 if let Some(window) = app().window(window.get()) {
                     window.new_tab_in(Some(folder));
@@ -46,7 +59,7 @@ impl term_ui::Host for AppHost {
     }
 
     fn config(&self) -> Rc<Config> {
-        app().config()
+        app().terminal_config()
     }
 
     fn themes(&self) -> Rc<Themes> {
@@ -59,7 +72,7 @@ impl term_ui::Host for AppHost {
             Ok(true)
         });
         if let Err(error) = written {
-            term_base::diag::report("switching a setting off", error);
+            ide_core::diag::report("switching a setting off", error);
         }
     }
 
@@ -77,7 +90,7 @@ impl term_ui::Host for AppHost {
         }
     }
 
-    fn context(&self, view: u64) -> Option<term_suggest::Context> {
+    fn context(&self, view: u64) -> Option<ide_suggest::Context> {
         let app = try_app()?;
         if !app.config().input.suggestions {
             return None;
@@ -95,5 +108,5 @@ impl term_ui::Host for AppHost {
 
 /// The folder new sessions start in when nothing else decides: the user's home.
 pub(crate) fn home() -> PathBuf {
-    term_base::home()
+    ide_core::home()
 }

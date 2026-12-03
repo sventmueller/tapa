@@ -41,7 +41,7 @@ fn crates() -> Result<(), String> {
         &dango.to_string_lossy(),
         "--release",
         "-p",
-        "term-session",
+        "ide-terminal",
         "--test",
         "throughput",
         "--",

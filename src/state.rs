@@ -17,12 +17,14 @@ pub(crate) struct App {
     pub(crate) mtm: MainThreadMarker,
     pub(crate) config_path: PathBuf,
     pub(crate) config: RefCell<Rc<Config>>,
+    /// The part of `config` the terminal reads.
+    terminal_config: RefCell<Rc<ide_terminal_config::Config>>,
     /// The key bindings of `config`, looked up on every key press.
     bindings: RefCell<Rc<[Binding]>>,
     pub(crate) themes: RefCell<Rc<Themes>>,
     /// The app's one register of processes, terminals' shells and agents alike (E21).
-    pub(crate) processes: Arc<term_process::Supervisor>,
-    pub(crate) views: Rc<term_ui::State>,
+    pub(crate) processes: Arc<ide_process::Supervisor>,
+    pub(crate) views: Rc<ide_ui_terminal::State>,
     pub(crate) windows: RefCell<Vec<Rc<Window>>>,
     /// The remote workspaces' machines (E25).
     pub(crate) remotes: ide_ui_remote::Remotes,
@@ -31,7 +33,7 @@ pub(crate) struct App {
     /// What reading the settings file last complained about, shown in the settings window.
     pub(crate) warnings: RefCell<Vec<term_config::Warning>>,
     /// Every command the sessions ran, for suggestions (E8, F88).
-    pub(crate) history: RefCell<term_suggest::History>,
+    pub(crate) history: RefCell<ide_suggest::History>,
 }
 
 thread_local! {
@@ -53,28 +55,29 @@ pub(crate) fn try_app() -> Option<Rc<App>> {
 pub(crate) fn start(mtm: MainThreadMarker) {
     let config_path = std::env::var_os("TAPA_CONFIG").map_or_else(term_config::default_path, PathBuf::from);
     let (config, warnings) = Config::load(&config_path).unwrap_or_else(|error| {
-        term_base::diag::report("reading the settings", &error);
+        ide_core::diag::report("reading the settings", &error);
         (Config::default(), Vec::new())
     });
     for warning in &warnings {
-        term_base::diag::report("settings", &warning.0);
+        ide_core::diag::report("settings", &warning.0);
     }
-    term_ui::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
+    ide_ui_terminal::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
     apply_appearance(mtm, config.window.appearance);
     ide_ui_common::ui_size::set(config.window.interface_font_size);
     let themes = load_themes();
     if let Some(specs) = bundled_specs() {
-        term_suggest::use_specs(specs);
+        ide_suggest::use_specs(specs);
     }
-    let history = term_suggest::History::open(&term_base::data_dir().join("history.sqlite"));
+    let history = ide_suggest::History::open(&ide_core::data_dir().join("history.sqlite"));
     let app = Rc::new(App {
         mtm,
         config_path,
         bindings: RefCell::new(config.bindings().0.into()),
+        terminal_config: RefCell::new(Rc::new(config.terminal_settings.clone())),
         config: RefCell::new(Rc::new(config)),
         themes: RefCell::new(Rc::new(themes)),
-        processes: Arc::new(term_process::Supervisor::global().clone()),
-        views: Rc::new(term_ui::State::default()),
+        processes: Arc::new(ide_process::Supervisor::global().clone()),
+        views: Rc::new(ide_ui_terminal::State::default()),
         windows: RefCell::new(Vec::new()),
         remotes: ide_ui_remote::Remotes::default(),
         next_id: Cell::new(1),
@@ -112,7 +115,7 @@ fn load_themes() -> Themes {
     let bundled = objc2_foundation::NSBundle::mainBundle()
         .resourcePath()
         .map(|path| PathBuf::from(path.to_string()).join("themes"));
-    let own = term_base::data_dir().join("themes");
+    let own = ide_core::data_dir().join("themes");
     let mut folders: Vec<&std::path::Path> = Vec::new();
     if let Some(bundled) = &bundled {
         folders.push(bundled);
@@ -122,21 +125,21 @@ fn load_themes() -> Themes {
 }
 
 /// The Fig specs among the app's resources (E8); a program started outside its bundle has none there, and
-/// term-suggest then reads the crate's own.
+/// ide-suggest then reads the crate's own.
 fn bundled_specs() -> Option<PathBuf> {
     let resources = objc2_foundation::NSBundle::mainBundle().resourcePath()?;
-    Some(PathBuf::from(resources.to_string()).join(term_suggest::SPECS_FILE)).filter(|path| path.is_file())
+    Some(PathBuf::from(resources.to_string()).join(ide_suggest::SPECS_FILE)).filter(|path| path.is_file())
 }
 
 /// Reloads the settings whenever their file changes.
 fn watch() {
     let app = app();
     let watched = term_config::watch(app.config_path.clone(), || {
-        term_base::main_soon(|| load(false));
+        ide_core::main_soon(|| load(false));
     });
     match watched {
         Ok(watcher) => *app.watcher.borrow_mut() = Some(watcher),
-        Err(error) => term_base::diag::report("watching the settings", &error),
+        Err(error) => ide_core::diag::report("watching the settings", &error),
     }
 }
 
@@ -152,22 +155,23 @@ fn load(always: bool) {
     let (config, warnings) = match Config::load(&app.config_path) {
         Ok(read) => read,
         Err(error) => {
-            term_base::diag::report("reading the settings", &error);
+            ide_core::diag::report("reading the settings", &error);
             return;
         }
     };
     if !always && *app.config() == config && *app.warnings.borrow() == warnings {
         return;
     }
-    term_ui::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
+    ide_ui_terminal::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
     apply_appearance(app.mtm, config.window.appearance);
     ide_ui_common::ui_size::set(config.window.interface_font_size);
     let before = app.config();
     *app.bindings.borrow_mut() = config.bindings().0.into();
+    *app.terminal_config.borrow_mut() = Rc::new(config.terminal_settings.clone());
     *app.config.borrow_mut() = Rc::new(config);
     *app.themes.borrow_mut() = Rc::new(load_themes());
     *app.warnings.borrow_mut() = warnings;
-    for view in term_ui::all_views() {
+    for view in ide_ui_terminal::all_views() {
         view.apply_config();
     }
     for window in app.windows.borrow().iter() {
@@ -180,11 +184,11 @@ fn load(always: bool) {
     crate::dictation::config_changed();
     let now = app.config();
     if now.editor != before.editor {
-        term_ui_editor::settings_changed();
+        ide_ui_editor::all_settings_changed();
         crate::preview_tab::settings_changed();
     }
     if now.files != before.files {
-        term_ui_files::show_ignored_changed();
+        ide_ui_files::show_ignored_changed(&crate::files::state());
     }
 }
 
@@ -199,6 +203,11 @@ impl App {
     /// The settings in force.
     pub(crate) fn config(&self) -> Rc<Config> {
         self.config.borrow().clone()
+    }
+
+    /// The part of the settings the terminal reads.
+    pub(crate) fn terminal_config(&self) -> Rc<ide_terminal_config::Config> {
+        self.terminal_config.borrow().clone()
     }
 
     /// The key bindings in force.

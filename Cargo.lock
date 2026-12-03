@@ -67,7 +67,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "812947049edcd670a82cd5c73c3661d2e58468577ba8489de58e1a73c04cbd5d"
 dependencies = [
  "alsa-sys",
- "bitflags",
+ "bitflags 2.13.2",
  "cfg-if",
  "libc",
 ]
@@ -190,7 +190,7 @@ version = "0.72.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "cexpr",
  "clang-sys",
  "itertools",
@@ -205,23 +205,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "bit-set"
-version = "0.11.1"
+name = "bitflags"
+version = "1.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "56d87354e4229f54a44f7bf2435906a4656dba36026ab6eaca629a2c436a691c"
-dependencies = [
- "bit-vec",
-]
-
-[[package]]
-name = "bit-vec"
-version = "0.10.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72503af1e72be411d74ca45cd6b309878fcb35354e252fc2a3a8bda3a97082a0"
-dependencies = [
- "borsh",
- "serde",
-]
+checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
 
 [[package]]
 name = "bitflags"
@@ -258,30 +245,6 @@ dependencies = [
  "futures-io",
  "futures-lite",
  "piper",
-]
-
-[[package]]
-name = "borsh"
-version = "1.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
-dependencies = [
- "borsh-derive",
- "bytes",
- "cfg_aliases",
-]
-
-[[package]]
-name = "borsh-derive"
-version = "1.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56"
-dependencies = [
- "once_cell",
- "proc-macro-crate",
- "proc-macro2",
- "quote",
- "syn 3.0.10",
 ]
 
 [[package]]
@@ -375,23 +338,6 @@ name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
-
-[[package]]
-name = "cfg_aliases"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
-
-[[package]]
-name = "chacha20"
-version = "0.10.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
-dependencies = [
- "cfg-if",
- "cpufeatures",
- "rand_core",
-]
 
 [[package]]
 name = "chrono"
@@ -520,7 +466,7 @@ version = "0.14.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d5d7dca3ebcf65a035582c9ad4385371a9d9ee6537474d2a278f4e1e475bb58"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "libc",
  "objc2-audio-toolbox",
  "objc2-core-audio",
@@ -705,7 +651,7 @@ version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e0e367e4e7da84520dedcac1901e4da967309406d1e51017ae1abfb97adbd38"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "libc",
  "objc2",
@@ -744,7 +690,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f674ce4e9257322235aba6dfef5001601a392d4d6a55ce5fee0b2f6ccc59f939"
 dependencies = [
  "anyhow",
- "bitflags",
+ "bitflags 2.13.2",
  "editor-types-macros",
  "editor-types-parser",
  "enum-map",
@@ -985,6 +931,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4"
 dependencies = [
  "num-traits",
+]
+
+[[package]]
+name = "fluent-uri"
+version = "0.1.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "17c704e9dbe1ddd863da1e6ff3567795087b1eb201ce80d8fa81162e1516500d"
+dependencies = [
+ "bitflags 1.3.2",
 ]
 
 [[package]]
@@ -1421,7 +1376,7 @@ checksum = "913a7d294ad056474749152107309fdee3ec17d2482d1ab70fdc61a81c64b9a3"
 
 [[package]]
 name = "ide-acp"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "agent-client-protocol",
  "blocking",
@@ -1439,7 +1394,7 @@ dependencies = [
 
 [[package]]
 name = "ide-agent"
-version = "1.0.10"
+version = "1.0.12"
 dependencies = [
  "base64 0.23.1",
  "globset",
@@ -1461,7 +1416,7 @@ dependencies = [
 
 [[package]]
 name = "ide-agent-core"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "base64 0.23.1",
  "ide-core",
@@ -1473,7 +1428,7 @@ dependencies = [
 
 [[package]]
 name = "ide-claude"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "base64 0.23.1",
  "ide-agent-core",
@@ -1488,7 +1443,7 @@ dependencies = [
 
 [[package]]
 name = "ide-codex"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "base64 0.23.1",
  "ide-agent-core",
@@ -1504,7 +1459,7 @@ dependencies = [
 
 [[package]]
 name = "ide-core"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "block2",
  "dispatch2",
@@ -1520,8 +1475,74 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-document"
+version = "1.0.0"
+dependencies = [
+ "ide-core",
+ "ide-workspace-hack",
+ "ropey",
+ "serde",
+ "serde_json",
+ "sha2",
+ "similar",
+ "splat-file-state",
+ "splat-i18n",
+ "splat-markdown",
+]
+
+[[package]]
+name = "ide-git"
+version = "1.0.0"
+dependencies = [
+ "ide-core",
+ "ide-process",
+ "ide-workspace-hack",
+ "libc",
+ "serde",
+ "serde_json",
+ "splat-i18n",
+]
+
+[[package]]
+name = "ide-lsp"
+version = "1.0.12"
+dependencies = [
+ "flate2",
+ "ide-core",
+ "ide-document",
+ "ide-net",
+ "ide-process",
+ "ide-product",
+ "ide-project",
+ "ide-rpc",
+ "ide-workspace-hack",
+ "lsp-types",
+ "ropey",
+ "serde",
+ "serde_json",
+ "splat-i18n",
+]
+
+[[package]]
+name = "ide-mirror"
+version = "1.0.0"
+dependencies = [
+ "base64 0.23.1",
+ "ide-core",
+ "ide-git",
+ "ide-process",
+ "ide-remote",
+ "ide-workspace-hack",
+ "ignore",
+ "serde",
+ "serde_json",
+ "sha2",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "ide-net"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "ide-core",
  "ide-process",
@@ -1535,7 +1556,7 @@ dependencies = [
 
 [[package]]
 name = "ide-opencode"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "base64 0.23.1",
  "ide-agent-core",
@@ -1548,8 +1569,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-predict"
+version = "1.0.12"
+dependencies = [
+ "ide-core",
+ "ide-lsp",
+ "ide-net",
+ "ide-process",
+ "ide-product",
+ "ide-workspace-hack",
+ "serde_json",
+ "splat-i18n",
+]
+
+[[package]]
 name = "ide-process"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "ide-core",
  "ide-workspace-hack",
@@ -1557,8 +1592,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-product"
+version = "1.0.12"
+dependencies = [
+ "ide-workspace-hack",
+]
+
+[[package]]
 name = "ide-project"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "grep-matcher",
  "grep-regex",
@@ -1574,8 +1616,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-remote"
+version = "1.0.0"
+dependencies = [
+ "base64 0.23.1",
+ "ide-core",
+ "ide-process",
+ "ide-workspace-hack",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "ide-restore"
+version = "1.0.0"
+dependencies = [
+ "ide-core",
+ "ide-remote",
+ "ide-workspace-hack",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "ide-rpc"
+version = "1.0.12"
+dependencies = [
+ "ide-core",
+ "ide-process",
+ "ide-workspace-hack",
+ "serde_json",
+]
+
+[[package]]
 name = "ide-secrets"
-version = "1.0.10"
+version = "1.0.12"
 dependencies = [
  "ide-core",
  "ide-workspace-hack",
@@ -1585,7 +1660,7 @@ dependencies = [
 
 [[package]]
 name = "ide-session"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "ide-acp",
  "ide-agent-core",
@@ -1595,16 +1670,51 @@ dependencies = [
  "ide-net",
  "ide-opencode",
  "ide-process",
+ "ide-remote",
  "ide-thread",
  "ide-workspace-hack",
  "serde_json",
  "splat-i18n",
- "term-remote",
+]
+
+[[package]]
+name = "ide-suggest"
+version = "1.0.0"
+dependencies = [
+ "ide-core",
+ "ide-workspace-hack",
+ "libc",
+ "memchr",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "toml",
+]
+
+[[package]]
+name = "ide-terminal"
+version = "1.0.0"
+dependencies = [
+ "base64 0.23.1",
+ "ide-core",
+ "ide-vt",
+ "ide-workspace-hack",
+ "libc",
+ "polling",
+]
+
+[[package]]
+name = "ide-terminal-config"
+version = "1.0.0"
+dependencies = [
+ "ide-core",
+ "ide-workspace-hack",
+ "serde",
 ]
 
 [[package]]
 name = "ide-thread"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "ide-core",
  "ide-workspace-hack",
@@ -1613,16 +1723,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-ui-activity"
+version = "1.0.0"
+dependencies = [
+ "ide-process",
+ "ide-ui-common",
+ "ide-workspace-hack",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "splat-i18n",
+]
+
+[[package]]
 name = "ide-ui-agent"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "block2",
  "dispatch2",
  "ide-agent",
  "ide-core",
  "ide-process",
+ "ide-remote",
  "ide-session",
  "ide-thread",
+ "ide-ui-activity",
  "ide-ui-common",
  "ide-workspace-hack",
  "objc2",
@@ -1640,12 +1765,28 @@ dependencies = [
  "splat-markdown",
  "splat-preview",
  "splat-render",
- "term-remote",
+]
+
+[[package]]
+name = "ide-ui-browser"
+version = "1.0.0"
+dependencies = [
+ "block2",
+ "ide-core",
+ "ide-ui-common",
+ "ide-workspace-hack",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-foundation",
+ "objc2-security",
+ "objc2-web-kit",
+ "splat-i18n",
 ]
 
 [[package]]
 name = "ide-ui-common"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "block2",
  "dispatch2",
@@ -1661,23 +1802,253 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-ui-dictation"
+version = "1.0.0"
+dependencies = [
+ "block2",
+ "ide-core",
+ "ide-ui-common",
+ "ide-workspace-hack",
+ "libc",
+ "lowspeak",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-application-services",
+ "objc2-av-foundation",
+ "objc2-core-foundation",
+ "objc2-foundation",
+ "serde",
+ "splat-i18n",
+]
+
+[[package]]
+name = "ide-ui-editor"
+version = "1.0.0"
+dependencies = [
+ "block2",
+ "dispatch2",
+ "ide-core",
+ "ide-document",
+ "ide-git",
+ "ide-predict",
+ "ide-project",
+ "ide-ui-common",
+ "ide-ui-dictation",
+ "ide-ui-export",
+ "ide-ui-git",
+ "ide-ui-lsp",
+ "ide-vim",
+ "ide-workspace-hack",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-foundation",
+ "splat-editor-state",
+ "splat-git",
+ "splat-i18n",
+ "splat-import",
+ "splat-markdown",
+]
+
+[[package]]
+name = "ide-ui-export"
+version = "1.0.12"
+dependencies = [
+ "block2",
+ "ide-core",
+ "ide-ui-common",
+ "ide-workspace-hack",
+ "image",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-foundation",
+ "splat-decoder",
+ "splat-file-state",
+ "splat-i18n",
+ "splat-markdown",
+ "splat-preview",
+ "splat-render",
+]
+
+[[package]]
+name = "ide-ui-files"
+version = "1.0.0"
+dependencies = [
+ "ide-core",
+ "ide-document",
+ "ide-project",
+ "ide-ui-common",
+ "ide-ui-icons",
+ "ide-workspace-hack",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "splat-i18n",
+]
+
+[[package]]
+name = "ide-ui-git"
+version = "1.0.0"
+dependencies = [
+ "block2",
+ "ide-core",
+ "ide-git",
+ "ide-process",
+ "ide-ui-common",
+ "ide-ui-icons",
+ "ide-workspace-hack",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "splat-i18n",
+]
+
+[[package]]
+name = "ide-ui-icons"
+version = "1.0.0"
+dependencies = [
+ "block2",
+ "ide-ui-common",
+ "ide-workspace-hack",
+ "kurbo",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-graphics",
+ "objc2-foundation",
+ "splat-markdown",
+]
+
+[[package]]
+name = "ide-ui-lsp"
+version = "1.0.12"
+dependencies = [
+ "block2",
+ "dispatch2",
+ "ide-agent",
+ "ide-core",
+ "ide-document",
+ "ide-lsp",
+ "ide-net",
+ "ide-process",
+ "ide-project",
+ "ide-ui-common",
+ "ide-workspace-hack",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "objc2-quartz-core",
+ "serde_json",
+ "splat-i18n",
+ "splat-markdown",
+]
+
+[[package]]
+name = "ide-ui-preview"
+version = "1.0.0"
+dependencies = [
+ "block2",
+ "dispatch2",
+ "ide-core",
+ "ide-document",
+ "ide-ui-common",
+ "ide-workspace-hack",
+ "libc",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "splat-decoder",
+ "splat-editor-state",
+ "splat-file-state",
+ "splat-i18n",
+ "splat-markdown",
+ "splat-preview",
+ "splat-render",
+]
+
+[[package]]
 name = "ide-ui-remote"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "dispatch2",
  "ide-core",
+ "ide-document",
+ "ide-git",
+ "ide-mirror",
+ "ide-remote",
  "ide-ui-common",
  "ide-workspace-hack",
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
  "splat-i18n",
- "term-remote",
+]
+
+[[package]]
+name = "ide-ui-terminal"
+version = "1.0.0"
+dependencies = [
+ "block2",
+ "ide-core",
+ "ide-suggest",
+ "ide-terminal",
+ "ide-terminal-config",
+ "ide-ui-common",
+ "ide-ui-terminal-render",
+ "ide-vim",
+ "ide-workspace-hack",
+ "libc",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-graphics",
+ "objc2-foundation",
+ "objc2-quartz-core",
+ "splat-decoder",
+ "splat-i18n",
+]
+
+[[package]]
+name = "ide-ui-terminal-render"
+version = "1.0.0"
+dependencies = [
+ "block2",
+ "ide-core",
+ "ide-terminal",
+ "ide-terminal-config",
+ "ide-workspace-hack",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-core-text",
+ "objc2-foundation",
+ "objc2-metal",
+ "objc2-quartz-core",
+]
+
+[[package]]
+name = "ide-ui-workspaces"
+version = "1.0.0"
+dependencies = [
+ "dispatch2",
+ "ide-core",
+ "ide-terminal",
+ "ide-ui-common",
+ "ide-ui-icons",
+ "ide-ui-terminal",
+ "ide-workspace-hack",
+ "ide-workspaces",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "objc2-quartz-core",
+ "splat-i18n",
 ]
 
 [[package]]
 name = "ide-vim"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "ide-workspace-hack",
  "modalkit",
@@ -1686,12 +2057,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-vt"
+version = "1.0.0"
+dependencies = [
+ "ide-workspace-hack",
+ "libc",
+ "memchr",
+ "miniz_oxide 0.9.1",
+ "read-fonts",
+ "regex",
+ "serde_json",
+ "unicode-width",
+]
+
+[[package]]
 name = "ide-workspace-hack"
-version = "1.0.10"
+version = "1.0.0"
 dependencies = [
  "aho-corasick",
  "base64 0.23.1",
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "bstr",
  "bytemuck",
@@ -1744,12 +2129,18 @@ dependencies = [
  "syn 3.0.10",
  "thiserror 2.0.21",
  "toml_datetime",
- "toml_edit",
  "toml_parser",
  "toml_writer",
  "ureq",
  "winnow",
  "yoke",
+]
+
+[[package]]
+name = "ide-workspaces"
+version = "1.0.0"
+dependencies = [
+ "ide-workspace-hack",
 ]
 
 [[package]]
@@ -1799,7 +2190,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "525e9ff3e1a4be2fbea1fdf0e98686a6d98b4d8f937e1bf7402245af1909e8c3"
 dependencies = [
  "byteorder-lite",
- "quick-error 2.0.1",
+ "quick-error",
 ]
 
 [[package]]
@@ -1837,7 +2228,7 @@ version = "0.11.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4cc00ea907cab49550b7da656f80ebb97be1b997d931fbcd28d39734e17ce592"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "inotify-sys",
  "libc",
 ]
@@ -2075,7 +2466,7 @@ version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "07293a4e297ac234359b510362495713f75ea345d5307140414f20c69ffeb087"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "libc",
 ]
 
@@ -2257,6 +2648,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "lsp-types"
+version = "0.97.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "53353550a17c04ac46c585feb189c2db82154fc84b79c7a66c96c2c644f66071"
+dependencies = [
+ "bitflags 1.3.2",
+ "fluent-uri",
+ "serde",
+ "serde_json",
+ "serde_repr",
+]
+
+[[package]]
 name = "mach2"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2330,7 +2734,7 @@ name = "modalkit"
 version = "0.0.32"
 dependencies = [
  "anyhow",
- "bitflags",
+ "bitflags 2.13.2",
  "derive_more",
  "editor-types",
  "intervaltree",
@@ -2367,7 +2771,7 @@ version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c3f42e7bbe13d351b6bead8286a43aac9534b82bd3cc43e47037f012ebfd62d4"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "jni-sys 0.3.1",
  "log",
  "ndk-sys",
@@ -2424,7 +2828,7 @@ version = "9.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5482d5bd11b91a337521980e5d52fe115bdccfb4c217099daaf0abd69159dc4e"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "inotify",
  "kqueue",
  "libc",
@@ -2444,7 +2848,7 @@ version = "2.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cbd044e85df3d939d8e32a1c35a3b737c7d0a4eeb7acd737bd207644e00f4e5f"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
 ]
 
 [[package]]
@@ -2529,7 +2933,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d49e936b501e5c5bf01fda3a9452ff86dc3ea98ad5f283e1455153142d97518c"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "libc",
  "objc2",
@@ -2550,7 +2954,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "69282c2b5bc58fba07cb9de2113619532eb551e98efe3d8d695509ef45fbd53b"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "libc",
  "objc2",
  "objc2-core-foundation",
@@ -2565,7 +2969,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6948501a91121d6399b79abaa33a8aa4ea7857fe019f341b8c23ad6e81b79b08"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "dispatch2",
  "libc",
@@ -2582,7 +2986,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "478ae33fcac9df0a18db8302387c666b8ef08a3e2d62b510ca4fc278a384b6c0"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "dispatch2",
  "objc2",
@@ -2604,7 +3008,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "13a380031deed8e99db00065c45937da434ca987c034e13b87e4441f9e4090be"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "objc2",
  "objc2-foundation",
 ]
@@ -2615,7 +3019,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "73ad74d880bb43877038da939b7427bba67e9dd42004a18b809ba7d87cee241c"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "objc2",
  "objc2-foundation",
 ]
@@ -2639,7 +3043,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5a89f2ec274a0cf4a32642b2991e8b351a404d290da87bb6a9a9d8632490bd1c"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "objc2",
 ]
 
@@ -2649,7 +3053,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b402a653efbb5e82ce4df10683b6b28027616a2715e90009947d50b8dd298fa"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "objc2",
  "objc2-foundation",
 ]
@@ -2660,7 +3064,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "dispatch2",
  "libc",
@@ -2673,7 +3077,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e022c9d066895efa1345f8e33e584b9f958da2fd4cd116792e15e07e4720a807"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "dispatch2",
  "libc",
@@ -2715,7 +3119,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "05ec576860167a15dd9fce7fbee7512beb4e31f532159d3482d1f9c6caedf31d"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "dispatch2",
  "objc2",
  "objc2-core-audio",
@@ -2730,7 +3134,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "201b055e6acfa0f9f15568255d3f03ce2b54bc86d1814442dc69138e36813e18"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "objc2",
  "objc2-core-graphics",
@@ -2759,7 +3163,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0cde0dfb48d25d2b4862161a4d5fcc0e3c24367869ad306b0c9ec0073bfed92d"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "libc",
  "objc2",
@@ -2773,7 +3177,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d425caf1df73233f29fd8a5c3e5edbc30d2d4307870f802d18f00d83dc5141a6"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "objc2",
  "objc2-core-foundation",
  "objc2-core-graphics",
@@ -2801,7 +3205,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3e0adef53c21f888deb4fa59fc59f7eb17404926ee8a6f59f5df0fd7f9f3272"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "libc",
  "objc2",
@@ -2825,7 +3229,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "180788110936d59bab6bd83b6060ffdfffb3b922ba1396b312ae795e1de9d81d"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "objc2",
  "objc2-core-foundation",
 ]
@@ -2858,7 +3262,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a0125f776a10d00af4152d74616409f0d4a2053a6f57fa5b7d6aa2854ac04794"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "dispatch2",
  "objc2",
@@ -2872,7 +3276,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "96c1358452b371bf9f104e21ec536d37a650eb10f7ee379fff67d2e08d537f1f"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "libc",
  "objc2",
@@ -2889,7 +3293,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "709fe137109bd1e8b5a99390f77a7d8b2961dafc1a1c5db8f2e60329ad6d895a"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "objc2",
  "objc2-core-foundation",
 ]
@@ -2913,7 +3317,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9df9128cbbfef73cda168416ccf7f837b62737d748333bfe9ab71c245d76613e"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "objc2",
  "objc2-core-location",
@@ -2926,7 +3330,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b2e5aaab980c433cf470df9d7af96a7b46a9d892d521a2cbbb2f8a4c16751e7f"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "block2",
  "objc2",
  "objc2-app-kit",
@@ -2960,7 +3364,7 @@ version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f5e456864a7a304047bff84977dc6fb162bd956475d40ba50b2dcecaada7f753"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "itoa",
  "memchr",
  "ryu",
@@ -3084,7 +3488,7 @@ version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "crc32fast",
  "fdeflate",
  "flate2",
@@ -3204,36 +3608,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "proptest"
-version = "1.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8530004ccb15eae51c7e40009fbe317f341f804db54dc033eec1c50be28cfa0"
-dependencies = [
- "bit-set",
- "bit-vec",
- "bitflags",
- "chacha20",
- "core_detect",
- "num-traits",
- "rand",
- "rand_xorshift",
- "regex-syntax",
- "rusty-fork",
- "tempfile",
- "unarray",
-]
-
-[[package]]
 name = "pxfm"
 version = "0.1.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
-
-[[package]]
-name = "quick-error"
-version = "1.2.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a1d01941d82fa2ab50be1e79e6714289dd7cde78eba4c074bc5a4374f650dfe0"
 
 [[package]]
 name = "quick-error"
@@ -3267,29 +3645,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "rand"
-version = "0.10.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
-dependencies = [
- "getrandom 0.4.3",
- "rand_core",
-]
-
-[[package]]
 name = "rand_core"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
-
-[[package]]
-name = "rand_xorshift"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "60aa6af80be32871323012e02e6e65f8a7cc7890931ae421d217ad8fe0df2ccf"
-dependencies = [
- "rand_core",
-]
 
 [[package]]
 name = "read-fonts"
@@ -3455,7 +3814,7 @@ version = "0.43.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f172c4812a19b26d1c23cdb0070e69db335503dfa378b910eb857386e5b8beba"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "fallible-iterator",
  "fallible-streaming-iterator",
  "hashlink",
@@ -3499,7 +3858,7 @@ version = "1.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "errno",
  "libc",
  "linux-raw-sys",
@@ -3587,24 +3946,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "rusty-fork"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc6bf79ff24e648f6da1f8d1f011e9cac26491b619e6b9280f2b47f1774e6ee2"
-dependencies = [
- "fnv",
- "quick-error 1.2.3",
- "tempfile",
- "wait-timeout",
-]
-
-[[package]]
 name = "rustybuzz"
 version = "0.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd3c7c96f8a08ee34eff8857b11b49b07d71d1c3f4e88f8a88d4c9e9f90b1702"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "bytemuck",
  "core_maths",
  "log",
@@ -3676,7 +4023,7 @@ version = "3.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b7f4bc775c73d9a02cde8bf7b2ec4c9d12743edf609006c7facc23998404cd1d"
 dependencies = [
- "bitflags",
+ "bitflags 2.13.2",
  "core-foundation",
  "core-foundation-sys",
  "libc",
@@ -3742,6 +4089,17 @@ dependencies = [
  "serde",
  "serde_core",
  "zmij",
+]
+
+[[package]]
+name = "serde_repr"
+version = "0.1.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -4156,128 +4514,62 @@ dependencies = [
  "ide-claude",
  "ide-codex",
  "ide-core",
+ "ide-document",
+ "ide-git",
  "ide-opencode",
+ "ide-process",
+ "ide-project",
+ "ide-remote",
+ "ide-restore",
  "ide-session",
+ "ide-suggest",
+ "ide-terminal",
+ "ide-terminal-config",
  "ide-thread",
+ "ide-ui-activity",
  "ide-ui-agent",
+ "ide-ui-browser",
  "ide-ui-common",
+ "ide-ui-dictation",
+ "ide-ui-editor",
+ "ide-ui-files",
+ "ide-ui-git",
+ "ide-ui-icons",
+ "ide-ui-preview",
  "ide-ui-remote",
+ "ide-ui-terminal",
+ "ide-ui-terminal-render",
+ "ide-ui-workspaces",
+ "ide-workspaces",
  "lowspeak",
  "objc2",
  "objc2-app-kit",
  "objc2-core-foundation",
  "objc2-core-graphics",
  "objc2-foundation",
- "objc2-quartz-core",
  "objc2-user-notifications",
  "serde",
  "serde_json",
  "splat-decoder",
  "splat-i18n",
- "term-base",
  "term-config",
- "term-panes",
- "term-process",
  "term-product",
- "term-project",
- "term-remote",
- "term-render",
- "term-restore",
  "term-seal",
- "term-session",
- "term-suggest",
- "term-ui",
- "term-ui-browser",
- "term-ui-dictation",
- "term-ui-editor",
- "term-ui-files",
- "term-ui-git",
- "term-ui-icons",
  "term-ui-panes",
- "term-ui-preview",
- "term-ui-sidebar",
  "term-workspace-hack",
  "toml_edit",
-]
-
-[[package]]
-name = "tempfile"
-version = "3.27.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
-dependencies = [
- "fastrand",
- "getrandom 0.4.3",
- "once_cell",
- "rustix",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "term-base"
-version = "1.0.10"
-dependencies = [
- "ide-core",
- "ide-workspace-hack",
 ]
 
 [[package]]
 name = "term-config"
-version = "1.0.10"
+version = "1.0.18"
 dependencies = [
  "ide-core",
- "ide-workspace-hack",
+ "ide-terminal-config",
  "serde",
+ "term-workspace-hack",
  "toml",
  "toml_edit",
-]
-
-[[package]]
-name = "term-document"
-version = "1.0.18"
-dependencies = [
- "proptest",
- "ropey",
- "serde",
- "serde_json",
- "similar",
- "splat-file-state",
- "splat-i18n",
- "splat-markdown",
- "term-base",
- "term-seal",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-git"
-version = "1.0.18"
-dependencies = [
- "libc",
- "proptest",
- "serde",
- "serde_json",
- "splat-i18n",
- "term-base",
- "term-process",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-panes"
-version = "1.0.18"
-dependencies = [
- "serde",
- "serde_json",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-process"
-version = "1.0.10"
-dependencies = [
- "ide-process",
- "ide-workspace-hack",
 ]
 
 [[package]]
@@ -4288,235 +4580,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "term-project"
-version = "1.0.18"
-dependencies = [
- "ignore",
- "notify",
- "splat-i18n",
- "term-base",
- "term-workspace-hack",
- "unicode-normalization",
-]
-
-[[package]]
-name = "term-remote"
-version = "1.0.10"
-dependencies = [
- "base64 0.23.1",
- "ide-core",
- "ide-process",
- "ide-workspace-hack",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "term-render"
-version = "1.0.10"
-dependencies = [
- "block2",
- "ide-core",
- "ide-workspace-hack",
- "objc2",
- "objc2-app-kit",
- "objc2-core-foundation",
- "objc2-core-graphics",
- "objc2-core-text",
- "objc2-foundation",
- "objc2-metal",
- "objc2-quartz-core",
- "term-config",
- "term-session",
-]
-
-[[package]]
-name = "term-restore"
-version = "1.0.18"
-dependencies = [
- "serde",
- "serde_json",
- "term-base",
- "term-panes",
- "term-remote",
- "term-seal",
- "term-workspace-hack",
-]
-
-[[package]]
 name = "term-seal"
 version = "1.0.18"
 dependencies = [
+ "ide-core",
  "objc2-core-foundation",
  "objc2-security",
- "term-base",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-session"
-version = "1.0.10"
-dependencies = [
- "base64 0.23.1",
- "ide-core",
- "ide-workspace-hack",
- "libc",
- "polling",
- "term-vt",
-]
-
-[[package]]
-name = "term-suggest"
-version = "1.0.10"
-dependencies = [
- "ide-core",
- "ide-workspace-hack",
- "libc",
- "memchr",
- "rusqlite",
- "serde",
- "serde_json",
- "toml",
-]
-
-[[package]]
-name = "term-ui"
-version = "1.0.10"
-dependencies = [
- "block2",
- "ide-core",
- "ide-ui-common",
- "ide-vim",
- "ide-workspace-hack",
- "libc",
- "objc2",
- "objc2-app-kit",
- "objc2-core-graphics",
- "objc2-foundation",
- "objc2-quartz-core",
- "splat-decoder",
- "splat-i18n",
- "term-config",
- "term-render",
- "term-session",
- "term-suggest",
-]
-
-[[package]]
-name = "term-ui-browser"
-version = "1.0.18"
-dependencies = [
- "block2",
- "ide-ui-common",
- "objc2",
- "objc2-app-kit",
- "objc2-core-foundation",
- "objc2-foundation",
- "objc2-security",
- "objc2-web-kit",
- "splat-i18n",
- "term-base",
- "term-config",
- "term-render",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-ui-dictation"
-version = "1.0.18"
-dependencies = [
- "block2",
- "ide-ui-common",
- "libc",
- "lowspeak",
- "objc2",
- "objc2-app-kit",
- "objc2-application-services",
- "objc2-av-foundation",
- "objc2-core-foundation",
- "objc2-foundation",
- "splat-i18n",
- "term-base",
- "term-config",
- "term-render",
- "term-seal",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-ui-editor"
-version = "1.0.18"
-dependencies = [
- "block2",
- "dispatch2",
- "ide-ui-common",
- "ide-vim",
- "objc2",
- "objc2-app-kit",
- "objc2-core-foundation",
- "objc2-foundation",
- "splat-git",
- "splat-i18n",
- "splat-import",
- "splat-markdown",
- "term-base",
- "term-document",
- "term-project",
- "term-render",
- "term-seal",
- "term-ui-dictation",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-ui-files"
-version = "1.0.18"
-dependencies = [
- "ide-ui-common",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "splat-i18n",
- "term-base",
- "term-project",
- "term-render",
- "term-ui-editor",
- "term-ui-icons",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-ui-git"
-version = "1.0.18"
-dependencies = [
- "block2",
- "ide-ui-common",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "splat-i18n",
- "term-base",
- "term-git",
- "term-process",
- "term-render",
- "term-ui-icons",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-ui-icons"
-version = "1.0.18"
-dependencies = [
- "block2",
- "ide-ui-common",
- "kurbo",
- "objc2",
- "objc2-app-kit",
- "objc2-core-graphics",
- "objc2-foundation",
- "splat-markdown",
- "term-base",
- "term-render",
  "term-workspace-hack",
 ]
 
@@ -4524,82 +4593,18 @@ dependencies = [
 name = "term-ui-panes"
 version = "1.0.18"
 dependencies = [
+ "ide-core",
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
- "term-base",
- "term-panes",
  "term-workspace-hack",
-]
-
-[[package]]
-name = "term-ui-preview"
-version = "1.0.18"
-dependencies = [
- "block2",
- "dispatch2",
- "ide-ui-common",
- "libc",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "splat-decoder",
- "splat-editor-state",
- "splat-file-state",
- "splat-i18n",
- "splat-markdown",
- "splat-preview",
- "splat-render",
- "term-base",
- "term-document",
- "term-render",
- "term-ui-editor",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-ui-sidebar"
-version = "1.0.18"
-dependencies = [
- "ide-ui-common",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "splat-i18n",
- "term-base",
- "term-session",
- "term-ui",
- "term-ui-icons",
- "term-workspace-hack",
-]
-
-[[package]]
-name = "term-vt"
-version = "1.0.10"
-dependencies = [
- "ide-workspace-hack",
- "libc",
- "memchr",
- "miniz_oxide 0.9.1",
- "read-fonts",
- "regex",
- "serde_json",
- "unicode-width",
 ]
 
 [[package]]
 name = "term-workspace-hack"
 version = "1.0.18"
 dependencies = [
- "ide-ui-remote",
- "memchr",
  "objc2-security",
- "proc-macro2",
- "quote",
- "serde",
- "serde_core",
- "serde_json",
- "syn 3.0.10",
 ]
 
 [[package]]
@@ -4757,8 +4762,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
 dependencies = [
  "indexmap 2.14.2",
- "serde_core",
- "serde_spanned",
  "toml_datetime",
  "toml_parser",
  "toml_writer",
@@ -4841,12 +4844,6 @@ name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
-
-[[package]]
-name = "unarray"
-version = "0.1.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eaea85b334db583fe3274d12b4cd1880032beab409c0d774be044d4480ab9a94"
 
 [[package]]
 name = "unescape_zero_copy"
@@ -5046,15 +5043,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "wait-timeout"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09ac3b126d3914f9849036f826e054cbabdc8519970b8998ddaf3b5bd3c65f11"
-dependencies = [
- "libc",
 ]
 
 [[package]]

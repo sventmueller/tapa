@@ -75,7 +75,7 @@ pub(super) fn register(chords: &[Chord]) {
     });
     for (index, chord) in chords.iter().enumerate() {
         let Some(code) = key_code(&chord.key) else {
-            term_base::diag::report("the quick terminal's hotkey", format!("no key for {chord}"));
+            ide_core::diag::report("the quick terminal's hotkey", format!("no key for {chord}"));
             continue;
         };
         let id = EventHotKeyID {
@@ -97,7 +97,7 @@ pub(super) fn register(chords: &[Chord]) {
         if status == NO_ERR {
             REGISTERED.with(|registered| registered.borrow_mut().push(hot_key));
         } else {
-            term_base::diag::report(
+            ide_core::diag::report(
                 "the quick terminal's hotkey",
                 format!("{chord} is taken (status {status})"),
             );
@@ -125,13 +125,13 @@ fn install_handler() {
         )
     };
     if status != NO_ERR {
-        term_base::diag::report("the quick terminal's hotkey", format!("no handler (status {status})"));
+        ide_core::diag::report("the quick terminal's hotkey", format!("no handler (status {status})"));
     }
 }
 
 /// Carbon calls this on the main thread for each press of a registered hotkey.
 extern "C" fn pressed(_call: EventHandlerCallRef, _event: EventRef, _data: *mut c_void) -> OSStatus {
-    term_base::guarded((), super::toggle);
+    ide_core::guarded((), super::toggle);
     NO_ERR
 }
 

@@ -10,12 +10,12 @@
 mod on {
     use std::time::Duration;
 
+    use ide_ui_dictation::selftest::{self as probe, Answer};
     use lowspeak::models::ApiProvider;
     use lowspeak::transcription::error::TranscriptionError;
     use objc2::MainThreadMarker;
     use objc2::rc::Retained;
     use objc2_app_kit::{NSApplication, NSTextView};
-    use term_ui_dictation::selftest::{self as probe, Answer};
 
     /// How long the stand-in microphone records before the step stops it.
     const RECORDING: Duration = Duration::from_millis(400);
@@ -58,15 +58,15 @@ mod on {
             after: Duration::from_millis(300),
             result,
         }]);
-        term_ui_dictation::toggle(mtm);
+        ide_ui_dictation::toggle(mtm);
         stop_later();
     }
 
     /// Ends the recording the step started, once the stand-in microphone recorded a moment.
     fn stop_later() {
-        term_base::main_after(RECORDING, || {
+        ide_core::main_after(RECORDING, || {
             if let Some(mtm) = MainThreadMarker::new() {
-                term_ui_dictation::toggle(mtm);
+                ide_ui_dictation::toggle(mtm);
             }
         });
     }
@@ -76,7 +76,7 @@ mod on {
             "nospeech" => {
                 keys();
                 probe::too_short();
-                term_ui_dictation::toggle(mtm);
+                ide_ui_dictation::toggle(mtm);
                 stop_later();
             }
             "nokey" => dictate(mtm, Err(TranscriptionError::NoApiKey(ApiProvider::OpenAi))),
@@ -87,10 +87,10 @@ mod on {
 
     fn cancel(mtm: MainThreadMarker) {
         keys();
-        term_ui_dictation::toggle(mtm);
-        term_base::main_after(RECORDING, || {
+        ide_ui_dictation::toggle(mtm);
+        ide_core::main_after(RECORDING, || {
             let Some(mtm) = MainThreadMarker::new() else { return };
-            let cancelled = focused(mtm).is_some_and(|view| term_ui_dictation::cancel_in(&view));
+            let cancelled = focused(mtm).is_some_and(|view| ide_ui_dictation::cancel_in(&view));
             println!("dictatecancel: cancelled {cancelled}");
         });
     }
@@ -119,7 +119,7 @@ mod on {
             }
             None => println!("dictation {name}: no field with the focus takes dictation"),
         }
-        let (enabled, recording) = probe::menu_item(mtm);
+        let ide_ui_dictation::MenuState { recording, enabled } = ide_ui_dictation::menu_state(mtm);
         println!("dictation {name}: menu enabled {enabled} recording {recording}");
         println!("dictation {name}: keys {:?}", probe::keys_kept());
         let choices = probe::engine_choices();
@@ -135,7 +135,7 @@ mod on {
             choices.microphone.map(|m| m.id),
             choices.vocabulary
         );
-        println!("dictation {name}: fn {:?}", term_ui_dictation::fn_state());
+        println!("dictation {name}: fn {:?}", ide_ui_dictation::fn_state());
     }
 }
 

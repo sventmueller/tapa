@@ -3,7 +3,7 @@
 //! window in front shows and the titles of its tabs; `tabs:<name>` prints every tab group of the window, on screen or
 //! off it, with its workspace, frame, sidebar and tabs; `tabout:` moves the tab in front into a window of its own,
 //! `mergeall` merges the windows of its workspace again; `sidebarwidth:<points>` drags the sidebar of the window in
-//! front to that width, `windowsize:<width>x<height>` resizes that window as a drag at its edge does; `row:<new|close|rename>.<index>` does what the menu of the sidebar's row `<index>` does;
+//! front to that width, `windowsize:<width>x<height>` resizes that window as a drag at its edge does; `row:<new|close|rename|trust>.<index>` does what the menu of the sidebar's row `<index>` does;
 //! `workspace:<path>` opens a workspace in that folder as the panel of New Workspace would; `rename:<index>=<name>`
 //! names a workspace, `namerename:<index>` prints which rows show the pencil and clicks the name of row `<index>`,
 //! printing whether that renames it; `rowmove:<from>.<to>` drags a sidebar row to another place as the mouse does; `tabmove:<from>.<to>` drags a tab of the front window's tab bar to another place;
@@ -14,7 +14,7 @@
 //! `toolbar:<name>` prints the toolbar's items and branch; `recent:<name>` the folders New Workspace offers; `sheetshot:<name>` takes a picture of the sheet
 //! on the window in front and `sheetclose:` cancels it.
 
-use term_ui_sidebar::RowAction;
+use ide_ui_workspaces::RowAction;
 
 use crate::state::app;
 use crate::tab::TabContent;
@@ -77,6 +77,7 @@ pub(super) fn run(step: &str) -> bool {
         let action = match action {
             "close" => RowAction::Close,
             "rename" => RowAction::Rename,
+            "trust" => RowAction::ToggleTrust,
             _ => RowAction::NewTab,
         };
         if let Some(workspace) = window.workspaces().get(index.parse::<usize>().unwrap_or(0)) {
@@ -84,7 +85,7 @@ pub(super) fn run(step: &str) -> bool {
         }
     } else if let Some(path) = step.strip_prefix("workspace:") {
         let path = match path.strip_prefix('~') {
-            Some(rest) => term_base::home().join(rest.trim_start_matches('/')),
+            Some(rest) => ide_core::home().join(rest.trim_start_matches('/')),
             None => path.into(),
         };
         window.open_workspace(path);
@@ -130,7 +131,7 @@ fn shoot_sheet(window: &crate::window::Window, name: &str) {
 }
 
 fn print_sidebar(window: &crate::window::Window, name: &str) {
-    let home = term_base::home();
+    let home = ide_core::home();
     let selected = window.selected_workspace().map(|workspace| workspace.id);
     let front_tab = window.selected_tab_id();
     for workspace in window.workspaces() {

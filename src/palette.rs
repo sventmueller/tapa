@@ -1,8 +1,8 @@
 //! The command palette's entries (F102): every action of the key bindings with its title and the shortcut the
 //! settings bind it to, titled as the menu and the settings title it and run through the same path as the menu.
 
+use ide_ui_terminal::palette::Entry;
 use term_config::Action;
-use term_ui::palette::Entry;
 
 use crate::state::app;
 
@@ -23,7 +23,7 @@ fn entries() -> Vec<Entry> {
             shortcut: bindings
                 .iter()
                 .find(|binding| binding.action == *action)
-                .map(|binding| term_ui::palette::glyphs(&binding.chord))
+                .map(|binding| ide_ui_terminal::palette::glyphs(&binding.chord))
                 .unwrap_or_default(),
             tag,
         })
@@ -35,7 +35,7 @@ pub(crate) fn toggle() {
     let Some(window) = app().front().and_then(|front| front.front_ns_window()) else {
         return;
     };
-    term_ui::palette::open(&window, entries(), |tag| {
+    ide_ui_terminal::palette::open(&window, entries(), |tag| {
         if let Some(action) = Action::ALL.get(tag) {
             crate::menu::perform(*action);
         }

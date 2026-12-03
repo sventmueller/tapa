@@ -1,12 +1,13 @@
 //! The self-test's steps for files, the sidebar's panels and git (E22), after Dango's `git` scenario and its flows
 //! without commit messages by an agent and secrets: `gitrepo:<path>` makes a repository there with a committed
 //! `README.md` and an untracked `a.txt`; `open:<path>` opens a file of the workspace in front, relative to its base
-//! path; `editortext:<name>` prints the text of the editor in front and whether it is unsaved, `editortype:<text>`
+//! path; `editortext:<name>` prints the text of the editor in front, whether it is unsaved and why it is read-only, `editortype:<text>`
 //! types into it, `editorscroll:<end|top|name>` scrolls it to the end or the top of its text, or not, and prints where
 //! its first line then sits, `save` saves it and prints the file; `panel:<files|git>` shows that panel of the selected
 //! workspace in place of the sidebar's list and `panel:back` the list again; `files:<name>` prints the
 //! file list's rows and whether its watcher runs, `filesclick:<path>` clicks a row, twice with a trailing `!`;
-//! `gitpanel:<name>` prints the Git panel's sections, `gitstage:<file>` stages a file, `gitcommit:<message>` commits;
+//! `gitpanel:<name>` prints the Git panel's sections, `gitstage:<file>` stages a file, `gitcommit:<message>` commits,
+//! `gitpush:` pushes as the panel's button does, `gitrefresh:` reads git again;
 //! `gitviews:<name>` how many Git panels there are and how many have their views built; `branchmenu:<name>` prints
 //! the toolbar's branch pull-down; `worktree:<branch>` chooses "Neuer Worktree …" there and
 //! answers its sheet with `<branch>`.
@@ -16,9 +17,9 @@ use std::process::Command;
 use std::time::Duration;
 
 use ide_ui_common::workspace_host::{TabId, TabKind};
+use ide_ui_workspaces::Panel;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSButton, NSTextField, NSView, NSWindow};
-use term_ui_sidebar::Panel;
 
 use crate::state::app;
 use crate::window::Window;
@@ -44,7 +45,7 @@ pub(super) fn run(step: &str) -> bool {
             .selected_workspace()
             .and_then(|workspace| editor_in_front(&workspace))
         {
-            Some(editor) => term_ui_editor::selftest::type_text(editor, argument),
+            Some(editor) => ide_ui_editor::type_text(&editor, argument),
             None => println!("editortype: no editor in front"),
         },
         "editorscroll" => editor_scroll(&window, argument),
@@ -59,19 +60,23 @@ pub(super) fn run(step: &str) -> bool {
         },
         "files" => files(&window, argument),
         "gitviews" => {
-            let (panels, built) = term_ui_git::selftest::views_built();
+            let (panels, built) = ide_ui_git::selftest::views_built();
             println!("gitviews {argument}: {panels} panels, {built} with views");
         }
         "filesclick" => files_click(&window, argument),
         "gitpanel" => git_panel(&window, argument),
         "gitstage" => on_workspace(&window, |workspace| {
-            term_ui_git::selftest::stage(&workspace.handle(), Path::new(argument));
+            ide_ui_git::selftest::stage(&workspace.handle(), Path::new(argument));
         }),
         "gitcommit" => on_workspace(&window, |workspace| {
-            term_ui_git::selftest::commit(&workspace.handle(), argument);
+            ide_ui_git::selftest::commit(&workspace.handle(), argument);
         }),
+        "gitpush" => on_workspace(&window, |workspace| {
+            ide_ui_git::selftest::click(&workspace.handle(), ide_ui_git::selftest::Control::Push);
+        }),
+        "gitrefresh" => on_workspace(&window, |workspace| ide_ui_git::refresh(&workspace.handle())),
         "branchmenu" => on_workspace(&window, |workspace| {
-            let seen = term_ui_git::toolbar_seen(&workspace.handle());
+            let seen = ide_ui_git::toolbar_seen(&workspace.handle());
             println!("branchmenu {argument}: {seen:?}");
         }),
         "worktree" => worktree(&window, argument),
@@ -158,11 +163,13 @@ fn editor_text(window: &Window, name: &str) {
     let Some(editor) = editor_in_front(&workspace) else {
         return println!("editortext {name}: no editor in front");
     };
-    let (shown, held) = term_ui_editor::selftest::texts(editor).unwrap_or_default();
+    let shown = (*editor).string().to_string();
+    let held = editor.document().text().to_string();
     println!(
-        "editortext {name}: {shown:?} (document {}, unsaved {})",
+        "editortext {name}: {shown:?} (document {}, unsaved {}, read-only {:?})",
         if shown == held { "the same" } else { "differs" },
-        term_ui_editor::selftest::is_dirty(editor)
+        editor.document().is_dirty(),
+        editor.document().read_only()
     );
 }
 
@@ -173,7 +180,7 @@ fn editor_scroll(window: &Window, to: &str) {
     let editor = window
         .selected_workspace()
         .and_then(|workspace| editor_in_front(&workspace));
-    let Some((editor, view)) = editor.and_then(|editor| Some((editor, term_ui_editor::text_view(editor)?))) else {
+    let Some(view) = editor else {
         return println!("editorscroll {to}: no editor in front");
     };
     use objc2_app_kit::NSStandardKeyBindingResponding;
@@ -189,7 +196,7 @@ fn editor_scroll(window: &Window, to: &str) {
         }
     }
     view.displayIfNeeded();
-    let first = term_ui_editor::byte_y(editor, 0, true).unwrap_or_default();
+    let first = ide_ui_editor::byte_y_near(&view, 0).unwrap_or_default();
     let at = view.convertPoint_toView(objc2_foundation::NSPoint::new(0.0, first), Some(&scroll));
     let below = if scroll.isFlipped() {
         at.y
@@ -206,15 +213,14 @@ fn editor_scroll(window: &Window, to: &str) {
 /// The scroll view of the editor in the front window's tab in front.
 pub(super) fn front_editor_scroll() -> Option<Retained<objc2_app_kit::NSScrollView>> {
     let workspace = app().front()?.selected_workspace()?;
-    term_ui_editor::text_view(editor_in_front(&workspace)?)?.enclosingScrollView()
+    editor_in_front(&workspace)?.enclosingScrollView()
 }
 
 /// The editor of `workspace`'s tab in front.
-fn editor_in_front(workspace: &Workspace) -> Option<term_ui_editor::EditorSerial> {
+fn editor_in_front(workspace: &Workspace) -> Option<Retained<ide_ui_editor::EditorTextView>> {
     let tab = workspace.selected_tab()?;
     tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::File)?;
-    let (_, editor) = term_ui_editor::tab_document(&workspace.handle(), TabId::new(tab.id))?;
-    Some(editor)
+    ide_ui_editor::editor_of_tab(&workspace.handle(), TabId::new(tab.id))
 }
 
 fn save() {
@@ -224,13 +230,14 @@ fn save() {
     let Some(editor) = editor_in_front(&workspace) else {
         return println!("save: no editor in front");
     };
-    let written = term_ui_editor::selftest::save(editor, false);
-    let file = term_ui_editor::text_of(editor)
-        .and_then(|(path, _)| path)
+    let written = ide_ui_editor::save(&editor, false);
+    let file = editor
+        .document()
+        .path()
         .and_then(|path| std::fs::read_to_string(path).ok());
     println!(
         "save: written {written}, unsaved {}, file {file:?}",
-        term_ui_editor::selftest::is_dirty(editor)
+        editor.document().is_dirty()
     );
 }
 
@@ -246,8 +253,8 @@ fn files(window: &Window, name: &str) {
         let handle = workspace.handle();
         println!(
             "files {name}: watching {}, rows {:?}",
-            term_ui_files::selftest::watching(&handle),
-            term_ui_files::selftest::row_names(&handle)
+            ide_ui_files::selftest::watching(&handle),
+            ide_ui_files::selftest::row_names(&handle)
         );
     });
 }
@@ -258,28 +265,30 @@ fn files_click(window: &Window, argument: &str) {
         .map_or((argument, false), |argument| (argument, true));
     let path = path_in(window, argument);
     on_workspace(window, |workspace| {
-        let clicked = term_ui_files::selftest::click(&workspace.handle(), &path, double);
+        let clicked = ide_ui_files::selftest::click(&workspace.handle(), &path, double);
         println!("filesclick {argument}: row {clicked}, double {double}");
     });
 }
 
 fn git_panel(window: &Window, name: &str) {
     on_workspace(window, |workspace| {
-        let Some(seen) = term_ui_git::selftest::seen(&workspace.handle()) else {
+        let Some(seen) = ide_ui_git::selftest::seen(&workspace.handle()) else {
             return println!("gitpanel {name}: no panel");
         };
         println!(
-            "gitpanel {name}: {} on {:?}, staged {:?}, changes {:?}, commits {}, top {:?}, problem {:?}, busy {}, \
-             untrusted note {}",
+            "gitpanel {name}: {} on {:?}, upstream {:?} {:?}, staged {:?}, changes {:?}, commits {}, top {:?}, \
+             problem {:?}, busy {}, untrusted note {}",
             seen.phase,
             seen.branch,
+            seen.upstream,
+            seen.ahead_behind,
             seen.staged,
             seen.changes,
             seen.commits,
             seen.top,
             seen.problem,
             seen.busy,
-            term_ui_git::selftest::untrusted_note(&workspace.handle())
+            ide_ui_git::selftest::untrusted_note(&workspace.handle())
         );
     });
 }
@@ -289,10 +298,10 @@ fn worktree(window: &Window, branch: &str) {
     let Some(workspace) = window.selected_workspace() else {
         return println!("worktree: no workspace");
     };
-    let chosen = term_ui_git::toolbar_choose(&workspace.handle(), splat_i18n::t("Neuer Worktree …"));
+    let chosen = ide_ui_git::toolbar_choose(&workspace.handle(), splat_i18n::t("Neuer Worktree …"));
     println!("worktree {branch}: offered {chosen}");
     let (branch, window_id) = (branch.to_string(), window.id());
-    term_base::main_after(Duration::from_millis(300), move || {
+    ide_core::main_after(Duration::from_millis(300), move || {
         let Some(window) = crate::state::try_app().and_then(|app| app.window(window_id)) else {
             return;
         };

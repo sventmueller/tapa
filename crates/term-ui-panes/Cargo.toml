@@ -11,8 +11,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-term-base.workspace = true
-term-panes.workspace = true
+ide-core.workspace = true
 objc2 = { workspace = true, features = ["catch-all"] }
 objc2-app-kit.workspace = true
 objc2-foundation.workspace = true

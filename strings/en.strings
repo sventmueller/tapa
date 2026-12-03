@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "The program is not installed.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Take the next shortcut pressed; Escape cancels";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "The workspace’s folder, in which its tabs start.";
+"Der Schlüsselbund lehnt ab: {}" = "The keychain refuses: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "The file does not write its profiles as [[profile]] tables; please change them in a text editor.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "The settings file is not valid TOML and is left as it is: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "The settings file cannot be read: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Folder on This Mac…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Where does the new workspace work?";
 "Vorschlagsliste beim Tippen öffnen" = "Open the suggestion list while typing";
-"Sprachserver" = "Language server";
-"Dev-Server" = "Dev Server";
-"Debug-Adapter" = "Debug adapter";
-"Test" = "Test";
-"Werkzeug" = "Tool";
-"Agent-Befehl" = "Agent command";
-"Prüfstation" = "Gate";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} h";
 "Schnell öffnen" = "Open Quickly";
 "Schnell öffnen …" = "Open Quickly…";
 "Datei suchen" = "Find File";
 "3D-Ansicht wechseln" = "Cycle 3D View";
+"Prozesse" = "Processes";

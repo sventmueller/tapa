@@ -117,6 +117,6 @@ fn begin(tab: &AgentTab) {
 }
 
 fn after_frame(work: impl FnOnce() + 'static) {
-    term_base::main_thread::after_frame(work);
-    term_base::main_after(Duration::from_millis(16), || {});
+    ide_core::main_thread::after_frame(work);
+    ide_core::main_after(Duration::from_millis(16), || {});
 }

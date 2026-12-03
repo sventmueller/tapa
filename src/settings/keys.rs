@@ -243,16 +243,16 @@ pub(super) fn record(done: impl Fn(Option<Chord>) + 'static) -> Option<Retained<
     let block = RcBlock::new(move |pointer: NonNull<NSEvent>| -> *mut NSEvent {
         // SAFETY: AppKit hands the monitor a live event for the duration of the call.
         let event = unsafe { pointer.as_ref() };
-        if !term_base::guarded(false, || super::owns_event(event)) {
+        if !ide_core::guarded(false, || super::owns_event(event)) {
             return pointer.as_ptr();
         }
-        term_base::guarded((), || {
+        ide_core::guarded((), || {
             let plain = !event.modifierFlags().intersects(
                 NSEventModifierFlags::Command | NSEventModifierFlags::Control | NSEventModifierFlags::Option,
             );
             if plain && event.keyCode() == ESCAPE {
                 done(None);
-            } else if let Some(chord) = term_ui::chord_of(event) {
+            } else if let Some(chord) = ide_ui_terminal::chord_of(event) {
                 done(Some(chord));
             }
         });

@@ -13,11 +13,11 @@ use objc2_app_kit::{NSAttributedStringAttachmentConveniences, NSTextAttachment};
 use objc2_foundation::{NSAttributedString, NSDictionary, NSMutableAttributedString, NSString};
 use term_ui_panes::{Panes, Side};
 
-use super::model::tabs::{self, Bring};
 use super::{Window, session};
 use crate::state::app;
 use crate::tab::Tab;
 use ide_ui_common::ui_size;
+use ide_workspaces::tabs::{self, Bring};
 
 impl Window {
     /// Opens a tab after the one in front, in the selected workspace's base folder (E20).
@@ -184,7 +184,7 @@ fn tab_icon(tab: &Tab, title: &str) -> Option<Retained<objc2_app_kit::NSImage>> 
     let kind = tab.as_hosted().map_or(TabKind::Terminal, |hosted| hosted.kind());
     // A file's tab is named after the file from its start, before its path is known.
     if kind == TabKind::File
-        && let Some(image) = term_ui_icons::icon_image(&term_ui_icons::icon_of(title), ui_size::scaled(1.0))
+        && let Some(image) = ide_ui_icons::icon_image(&ide_ui_icons::icon_of(title), ui_size::scaled(1.0))
     {
         return Some(image);
     }

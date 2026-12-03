@@ -2,11 +2,11 @@
 
 use std::path::{Path, PathBuf};
 
+use ide_terminal::Foreground;
+use ide_ui_terminal::palette::Entry;
+use ide_ui_workspaces::model::short_folder;
 use objc2_app_kit::NSApplication;
 use splat_i18n::tf;
-use term_session::Foreground;
-use term_ui::palette::Entry;
-use term_ui_sidebar::model::short_folder;
 
 use crate::state::app;
 use crate::window::Window;
@@ -45,7 +45,7 @@ impl Destination {
 #[derive(Debug, Clone, PartialEq)]
 struct Place {
     destination: Destination,
-    icon: term_ui_icons::Icon,
+    icon: ide_ui_icons::Icon,
     /// The title an agent or program set, if it is worth showing.
     title: Option<String>,
     folder: PathBuf,
@@ -157,8 +157,8 @@ pub(crate) fn windows_front_first() -> Vec<std::rc::Rc<Window>> {
 }
 
 pub(crate) fn foreground(view: u64) -> Foreground {
-    term_ui::find(view)
-        .and_then(|view| view.with_session(term_session::Session::foreground))
+    ide_ui_terminal::find(view)
+        .and_then(|view| view.with_session(ide_terminal::Session::foreground))
         .unwrap_or(Foreground::Unknown)
 }
 
@@ -205,7 +205,7 @@ mod tests {
     fn place(view: u64, title: Option<&str>, folder: &str, program: &str) -> Place {
         Place {
             destination: Destination::Pane(view),
-            icon: term_ui_icons::SHELL,
+            icon: ide_ui_icons::SHELL,
             title: title.map(str::to_string),
             folder: folder.into(),
             place: None,
@@ -228,7 +228,7 @@ mod tests {
             .iter()
             .map(|entry| (entry.title.as_str(), entry.hidden.as_str()))
             .collect();
-        term_ui::palette::rank(query, &texts)
+        ide_ui_terminal::palette::rank(query, &texts)
             .into_iter()
             .map(|index| places[index].destination.clone())
             .collect()

@@ -285,7 +285,7 @@ A biztonsági problémákat bizalmasan jelentse, lásd: [SECURITY.md](../../../S
 
 ## Fejlesztőknek
 
-Szükség van macOS 14-re vagy újabbra az Xcode Command Line Tools csomaggal, a `rust-toolchain.toml` által megadott Rustra (rustup mindkét Mac-céllal az univerzális buildhez), a [splat](https://github.com/sventmueller/splat) és a [lowspeak](https://github.com/sventmueller/lowspeak) e mellé kicsekkolt példányára (`../splat`, `../lowspeak`), valamint a diktálással készülő buildekhez cmake-re.
+Szükség van macOS 14-re vagy újabbra az Xcode Command Line Tools csomaggal, a `rust-toolchain.toml` által megadott Rustra (rustup mindkét Mac-céllal az univerzális buildhez), a [splat](https://github.com/sventmueller/splat) és a [lowspeak](https://github.com/sventmueller/lowspeak) e mellé kicsekkolt példányára (`../splat`, `../lowspeak`), valamint a diktálással készülő buildekhez cmake-re. A Tapának emellett szüksége van a [dango](https://github.com/sventmueller/dango) egy checkoutjára is e mellett (`../dango`), mert ott vannak azok a crate-ek, amelyeken a Dangóval osztozik.
 
 | Parancs | Mit csinál |
 |---|---|
@@ -323,6 +323,6 @@ A Tapa licence az alábbiak bármelyike
 - Apache-licenc, 2.0-s verzió ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - MIT-licenc ([LICENSE-MIT](../../../LICENSE-MIT))
 
-az Ön választása szerint. Az `assets/simple-icons` logóira saját licencük vonatkozik, lásd az ottani README-t.
+az Ön választása szerint. Az `../dango/assets/simple-icons` logóira saját licencük vonatkozik, lásd az ottani README-t.
 
 Hacsak Ön kifejezetten másként nem nyilatkozik, a Tapába való felvételre szándékosan benyújtott minden hozzájárulás, az Apache-2.0 licenc meghatározása szerint, a fentiek szerint kettős licenc alatt áll, további feltételek nélkül.

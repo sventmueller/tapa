@@ -285,7 +285,7 @@ Tapa עוקב אחרי סדר השפות ב-**הגדרות המערכת › כל
 
 ## למפתחים
 
-נדרשים macOS 14 ואילך עם Xcode Command Line Tools, ‏Rust כפי ש-`rust-toolchain.toml` מציין (rustup עם שני יעדי ה-Mac לבנייה האוניברסלית), עותקים של [splat](https://github.com/sventmueller/splat) ושל [lowspeak](https://github.com/sventmueller/lowspeak) לצד המאגר הזה (`../splat`, `../lowspeak`), ו-cmake לבנייה עם הכתבה.
+נדרשים macOS 14 ואילך עם Xcode Command Line Tools, ‏Rust כפי ש-`rust-toolchain.toml` מציין (rustup עם שני יעדי ה-Mac לבנייה האוניברסלית), עותקים של [splat](https://github.com/sventmueller/splat) ושל [lowspeak](https://github.com/sventmueller/lowspeak) לצד המאגר הזה (`../splat`, `../lowspeak`), ו-cmake לבנייה עם הכתבה. Tapa צריך גם עותק של [dango](https://github.com/sventmueller/dango) לצד זה (`../dango`), שם נמצאים ה-crates שהוא חולק עם Dango.
 
 | פקודה | מה היא עושה |
 |---|---|
@@ -323,6 +323,6 @@ Tapa מורשה לפי אחד משני אלה
 - רישיון Apache, גירסה 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - רישיון MIT ([LICENSE-MIT](../../../LICENSE-MIT))
 
-לבחירתכם. ללוגואים ב-`assets/simple-icons` יש רישיונות משלהם, ראו את ה-README שם.
+לבחירתכם. ללוגואים ב-`../dango/assets/simple-icons` יש רישיונות משלהם, ראו את ה-README שם.
 
 אלא אם צוין אחרת במפורש, כל תרומה שהוגשה במכוון לשילוב ב-Tapa על ידכם, כהגדרתה ברישיון Apache-2.0, תורשה ברישיון כפול כאמור לעיל, ללא תנאים נוספים.

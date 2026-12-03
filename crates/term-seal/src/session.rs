@@ -5,7 +5,7 @@
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
-use term_base::lane::{Answer as Done, Lane};
+use ide_core::lane::{Answer as Done, Lane};
 
 use crate::once::Once;
 use crate::{KEY_LEN, SealError};
@@ -13,7 +13,7 @@ use crate::{KEY_LEN, SealError};
 type Answer = Result<[u8; KEY_LEN], SealError>;
 
 /// The lane that asks the keychain, apart from the shared lanes, which a question the user leaves open would block.
-static KEYCHAIN: Lane = Lane::with_start("term-keychain", 1, 16, term_base::priority::user_initiated);
+static KEYCHAIN: Lane = Lane::with_start("term-keychain", 1, 16, ide_core::priority::user_initiated);
 
 static KEY: LazyLock<Arc<Once<Answer>>> = LazyLock::new(|| {
     Once::new(
@@ -62,7 +62,7 @@ pub fn on_keychain_lane_within<T: Send + 'static>(
             None
         }
         Err(refused) => {
-            term_base::diag::report("asking the keychain", format!("its lane refused: {refused:?}"));
+            ide_core::diag::report("asking the keychain", format!("its lane refused: {refused:?}"));
             None
         }
     }
@@ -73,6 +73,6 @@ pub fn on_keychain_lane_within<T: Send + 'static>(
 pub fn on_keychain_lane(job: impl FnOnce() + Send + 'static) -> bool {
     KEYCHAIN
         .try_run(job)
-        .map_err(|refused| term_base::diag::report("asking the keychain", format!("its lane refused: {refused:?}")))
+        .map_err(|refused| ide_core::diag::report("asking the keychain", format!("its lane refused: {refused:?}")))
         .is_ok()
 }

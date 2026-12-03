@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Il programma non è installato.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Usa la prossima abbreviazione premuta; Escape annulla";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "La cartella dello spazio di lavoro, in cui iniziano i suoi pannelli.";
+"Der Schlüsselbund lehnt ab: {}" = "Il Portachiavi rifiuta: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Il file non scrive i suoi profili come tabelle [[profile]]; modificali in un editor di testo.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Il file delle impostazioni non è un TOML valido e resta com’è: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Impossibile leggere il file delle impostazioni: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Cartella su questo Mac…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Dove lavora il nuovo spazio di lavoro?";
 "Vorschlagsliste beim Tippen öffnen" = "Apri l'elenco dei suggerimenti durante la digitazione";
-"Sprachserver" = "Server di linguaggio";
-"Dev-Server" = "Server di sviluppo";
-"Debug-Adapter" = "Adattatore di debug";
-"Test" = "Test";
-"Werkzeug" = "Strumento";
-"Agent-Befehl" = "Comando dell’agente";
-"Prüfstation" = "Gate";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} h";
 "Schnell öffnen" = "Apertura rapida";
 "Schnell öffnen …" = "Apertura rapida…";
 "Datei suchen" = "Trova file";
 "3D-Ansicht wechseln" = "Cambia vista 3D";
+"Prozesse" = "Processi";

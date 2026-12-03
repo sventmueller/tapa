@@ -4,6 +4,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use ide_core::guarded;
 use ide_ui_agent::Agent;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, Sel};
@@ -11,7 +12,6 @@ use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_se
 use objc2_app_kit::{NSMenu, NSMenuItem, NSView, NSWindow};
 use objc2_foundation::{NSObject, NSObjectProtocol, NSPoint};
 use splat_i18n::t;
-use term_base::guarded;
 
 use super::Window;
 use crate::state::try_app;
@@ -110,7 +110,7 @@ fn prepare(window: u64, tab: u64) -> Option<Retained<NSMenu>> {
     let base = own
         .workspaces
         .of_tab(tab)
-        .map_or_else(term_base::home, |workspace| workspace.base.clone());
+        .map_or_else(ide_core::home, |workspace| workspace.base.clone());
     let this = PlusMenu::alloc(mtm).set_ivars(Ivars {
         window,
         tab,

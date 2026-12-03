@@ -50,7 +50,7 @@ pub(crate) fn ask(mtm: MainThreadMarker, message: &str, detail: &str, confirm: &
             Ok(true)
         });
         if let Err(error) = written {
-            term_base::diag::report("confirm_close", error);
+            ide_core::diag::report("confirm_close", error);
         }
     }
     agreed
@@ -63,7 +63,7 @@ pub(crate) fn may_quit(mtm: MainThreadMarker) -> bool {
     if busy.is_empty() || !app.config().window.confirm_close {
         return true;
     }
-    if term_base::unattended::is() {
+    if ide_core::unattended::is() {
         #[cfg(feature = "selftest")]
         crate::selftest::menus::asked(&busy);
         return true;
@@ -86,8 +86,8 @@ pub(crate) fn should_terminate(mtm: MainThreadMarker) -> objc2_app_kit::NSApplic
     if !may_quit(mtm) {
         return Reply::TerminateCancel;
     }
-    let again: term_ui_editor::Again = std::rc::Rc::new(move |saved| {
-        term_base::main_soon(move || {
+    let again: ide_ui_editor::Again = std::rc::Rc::new(move |saved| {
+        ide_core::main_soon(move || {
             let Some(mtm) = MainThreadMarker::new() else { return };
             if saved {
                 leave();
@@ -95,13 +95,13 @@ pub(crate) fn should_terminate(mtm: MainThreadMarker) -> objc2_app_kit::NSApplic
             objc2_app_kit::NSApplication::sharedApplication(mtm).replyToApplicationShouldTerminate(saved);
         });
     });
-    match term_ui_editor::confirm_quit(mtm, &again) {
-        term_ui_editor::Answer::Yes => {
+    match ide_ui_editor::confirm_quit(mtm, &again) {
+        ide_ui_editor::Answer::Yes => {
             leave();
             Reply::TerminateNow
         }
-        term_ui_editor::Answer::No => Reply::TerminateCancel,
-        term_ui_editor::Answer::Later => Reply::TerminateLater,
+        ide_ui_editor::Answer::No => Reply::TerminateCancel,
+        ide_ui_editor::Answer::Later => Reply::TerminateLater,
     }
 }
 
@@ -110,12 +110,12 @@ pub(crate) fn should_terminate(mtm: MainThreadMarker) -> objc2_app_kit::NSApplic
 fn leave() {
     crate::restore::save_at_quit();
     LEFT.store(true, std::sync::atomic::Ordering::Relaxed);
-    term_ui_editor::quit().finish(COPIES_LIMIT);
+    ide_ui_editor::quit().finish(COPIES_LIMIT);
     end_all();
     if let Some(app) = crate::state::try_app()
         && !app.history.borrow().settle(HISTORY_LIMIT)
     {
-        term_base::diag::report("writing the command history", "not done when the app quit");
+        ide_core::diag::report("writing the command history", "not done when the app quit");
     }
 }
 
@@ -136,5 +136,5 @@ const HISTORY_LIMIT: Duration = Duration::from_secs(1);
 /// Ends every shell and agent before the app goes, so that no process the app started outlives it.
 pub(crate) fn end_all() {
     crate::agent::quit();
-    term_process::Supervisor::global().shutdown(GRACE);
+    ide_process::Supervisor::global().shutdown(GRACE);
 }

@@ -5,16 +5,16 @@ use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 
 use ide_ui_common::workspace_host::{AgentStatus, TabKind};
+use ide_ui_workspaces::{Entry, Kind, Status};
 use objc2::rc::Retained;
 use objc2_app_kit::{NSColor, NSView};
-use term_ui_sidebar::{Entry, Kind, Status};
 
 /// A tab with a view of a UI crate.
 pub(crate) struct Hosted {
     kind: TabKind,
     key: RefCell<Option<String>>,
     title: RefCell<String>,
-    icon: term_ui_icons::Icon,
+    icon: ide_ui_icons::Icon,
     view: Retained<NSView>,
     status: Cell<AgentStatus>,
     folder: PathBuf,
@@ -183,12 +183,12 @@ pub(crate) fn status(status: AgentStatus) -> Status {
 }
 
 /// The icon of a tab of `kind` first named `title`: an agent's logo where the icons know its program.
-fn icon(kind: TabKind, title: &str) -> term_ui_icons::Icon {
+fn icon(kind: TabKind, title: &str) -> ide_ui_icons::Icon {
     match kind {
         TabKind::Agent => {}
-        TabKind::Browser => return term_ui_icons::BROWSER,
+        TabKind::Browser => return ide_ui_icons::BROWSER,
         TabKind::File | TabKind::Editor | TabKind::Diff | TabKind::Preview => {
-            return term_ui_icons::icon_of(title);
+            return ide_ui_icons::icon_of(title);
         }
         TabKind::Terminal
         | TabKind::Log
@@ -196,14 +196,14 @@ fn icon(kind: TabKind, title: &str) -> term_ui_icons::Icon {
         | TabKind::Plan
         | TabKind::Console
         | TabKind::Leitstand
-        | TabKind::Order => return term_ui_icons::PROGRAM,
+        | TabKind::Order => return ide_ui_icons::PROGRAM,
     }
     let first = title.split_whitespace().next().unwrap_or_default().to_lowercase();
     let program = match first.as_str() {
         "antigravity" => "agy",
         other => other,
     };
-    term_ui_icons::program_icon(program)
+    ide_ui_icons::program_icon(program)
 }
 
 #[cfg(test)]
@@ -215,6 +215,6 @@ mod tests {
         assert_eq!(status(AgentStatus::Waiting), Status::Waiting);
         assert!(Status::Waiting.urgency() > Status::Attention.urgency());
         assert_eq!(kind(TabKind::Agent), Kind::Agent);
-        assert_eq!(icon(TabKind::Agent, "Claude"), term_ui_icons::program_icon("claude"));
+        assert_eq!(icon(TabKind::Agent, "Claude"), ide_ui_icons::program_icon("claude"));
     }
 }

@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "プログラムがインストールされていません。";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "次に押したショートカットを使用します。Escapeでキャンセル";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "ワークスペースのフォルダ。タブはここで開始します。";
+"Der Schlüsselbund lehnt ab: {}" = "キーチェーンが拒否しました: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "このファイルではプロファイルが[[profile]]テーブルとして記述されていません。テキストエディタで変更してください。";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "設定ファイルが有効なTOMLではないため、変更されません：{}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "設定ファイルを読み込めません：{}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "この Mac 上のフォルダ…";
 "Wo arbeitet der neue Arbeitsbereich?" = "新しいワークスペースの作業場所は?";
 "Vorschlagsliste beim Tippen öffnen" = "入力中に候補リストを開く";
-"Sprachserver" = "言語サーバ";
-"Dev-Server" = "開発サーバ";
-"Debug-Adapter" = "デバッグアダプタ";
-"Test" = "テスト";
-"Werkzeug" = "ツール";
-"Agent-Befehl" = "エージェントのコマンド";
-"Prüfstation" = "ゲート";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{}分";
-"{} h" = "{}時間";
 "Schnell öffnen" = "クイックオープン";
 "Schnell öffnen …" = "クイックオープン…";
 "Datei suchen" = "ファイルを検索";
 "3D-Ansicht wechseln" = "3Dビューを切り替え";
+"Prozesse" = "プロセス";

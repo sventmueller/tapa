@@ -6,18 +6,18 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::Duration;
 
+use ide_core::panes::layout::{Layout, Node, WindowTab};
 use objc2_foundation::{NSPoint, NSRect, NSSize};
-use term_panes::layout::{Layout, Node, WindowTab};
 use term_ui_panes::Panes;
 
 use super::frame::Look;
 use super::frames::{Frames, RestoredFrame};
-use super::model::restore::{self as rules, Hosted, Keep, Plan, Shells};
 use super::{Window, geometry, session};
 use crate::restore::{Budget, SavedGroup, SavedSession, SavedWindow, SavedWorkspace, put_rows};
 use crate::state::{app, try_app};
 use crate::tab::Tab;
 use crate::workspace::Workspace;
+use ide_restore::plan::{self as rules, Hosted, Keep, Plan, Shells};
 
 thread_local! {
     static RESTORED_SHELLS: RefCell<Shells> = RefCell::default();
@@ -30,7 +30,7 @@ fn start_next_shell_tab() {
     if crate::quit::left() {
         return;
     }
-    let next = RESTORED_SHELLS.with(|shells| shells.borrow_mut().next());
+    let next = RESTORED_SHELLS.with(|shells| shells.borrow_mut().next_due());
     if let Some((window, tab)) = next {
         if let Some(window) = try_app().and_then(|app| app.window(window))
             && let Some(tab) = window.tab(tab)
@@ -38,7 +38,7 @@ fn start_next_shell_tab() {
             window.frames.build_waiting(&tab, window.selected_tab_id());
             window.start_sessions(&tab);
         }
-        term_base::main_after(SHELL_START_GAP, start_next_shell_tab);
+        ide_core::main_after(SHELL_START_GAP, start_next_shell_tab);
     }
 }
 
@@ -72,6 +72,7 @@ impl Window {
             sidebar_hidden: look.is_some_and(|look| look.collapsed),
             sidebar_width: look.map(|look| look.width),
             without_scratch: true,
+            grouped: false,
         })
     }
 
@@ -282,7 +283,7 @@ impl Reopen<'_> {
         })?;
         let tab = Rc::new(Tab::with_panes(app().next_id(), panes));
         for (view, saved) in opened {
-            let folder = term_ui::find(view).map_or_else(|| saved.folder.clone(), |view| view.cwd());
+            let folder = ide_ui_terminal::find(view).map_or_else(|| saved.folder.clone(), |view| view.cwd());
             tab.add_session(view, folder);
             let Some(terminal) = tab.terminal() else { continue };
             if let Some(session) = terminal.sessions.borrow_mut().get_mut(&view) {
@@ -305,7 +306,7 @@ impl Reopen<'_> {
         let schedule =
             RESTORED_SHELLS.with(|shells| shells.borrow_mut().queue(tabs.iter().map(|tab| (window.id(), tab.id))));
         if schedule {
-            term_base::main_thread::after_frame(|| term_base::main_after(SHELL_START_GAP, start_next_shell_tab));
+            ide_core::main_thread::after_frame(|| ide_core::main_after(SHELL_START_GAP, start_next_shell_tab));
         }
     }
 }
@@ -344,13 +345,15 @@ fn snapshot_workspace(
             tabs: kept.terminals.into_iter().map(|root| WindowTab { root }).collect(),
             selected: kept.selected,
         },
-        trusted: workspace.is_trusted(),
+        trusted: crate::workspace::POLICY.stores_trust() && workspace.is_trusted(),
         agents: kept.agents,
         browsers: kept.browsers,
         files: kept.files,
         panels: (*workspace.panels.borrow()).into(),
         separate: Vec::new(),
         remote: workspace.remote_machine().map(|remote| remote.target()),
+        documents: Vec::new(),
+        document: None,
     };
     Some((stored, kept.ids))
 }
@@ -376,7 +379,7 @@ fn snapshot_tab(tab: &Tab, lines: usize, budget: &RefCell<&mut Budget>) -> Optio
     let sessions = terminal.sessions.borrow();
     terminal.panes.to_layout(&|view| {
         let known = sessions.get(&view);
-        let found = term_ui::find(view);
+        let found = ide_ui_terminal::find(view);
         let folder = known
             .map(|session| session.folder.clone())
             .or_else(|| found.as_ref().map(|view| view.cwd()))?;
@@ -388,7 +391,7 @@ fn snapshot_tab(tab: &Tab, lines: usize, budget: &RefCell<&mut Budget>) -> Optio
                 .and_then(|found| found.with_session(|session| session.restore_rows(lines, bytes)))
                 .unwrap_or_else(|| crate::restore::pending_rows(view, lines, bytes));
             budget.spent(&rows);
-            term_base::redact::redact_lines(&mut rows);
+            ide_core::redact::redact_lines(&mut rows);
             rows
         } else {
             Vec::new()
@@ -399,7 +402,7 @@ fn snapshot_tab(tab: &Tab, lines: usize, budget: &RefCell<&mut Budget>) -> Optio
                 session
                     .title
                     .as_deref()
-                    .map(|title| term_base::redact::redact(title).into_owned())
+                    .map(|title| ide_core::redact::redact(title).into_owned())
             }),
             focused: focused == Some(view),
             rows,

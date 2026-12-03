@@ -7,10 +7,11 @@
 
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
+use std::time::Duration;
 
-use ide_ui_common::workspace_host::{Workspace as Handle, WorkspaceId};
+use ide_ui_common::workspace_host::{TabKind, Workspace as Handle, WorkspaceId};
+use ide_ui_workspaces::Panel;
 use splat_i18n::tf;
-use term_ui_sidebar::Panel;
 
 use crate::state::try_app;
 
@@ -27,8 +28,8 @@ pub(crate) struct Panels {
     pub(crate) git: State,
 }
 
-impl From<term_restore::SavedPanels> for Panels {
-    fn from(saved: term_restore::SavedPanels) -> Panels {
+impl From<ide_restore::SavedPanels> for Panels {
+    fn from(saved: ide_restore::SavedPanels) -> Panels {
         Panels {
             files: State { open: saved.files.open },
             git: State { open: saved.git.open },
@@ -36,13 +37,13 @@ impl From<term_restore::SavedPanels> for Panels {
     }
 }
 
-impl From<Panels> for term_restore::SavedPanels {
-    fn from(panels: Panels) -> term_restore::SavedPanels {
-        term_restore::SavedPanels {
-            files: term_restore::SavedPanel {
+impl From<Panels> for ide_restore::SavedPanels {
+    fn from(panels: Panels) -> ide_restore::SavedPanels {
+        ide_restore::SavedPanels {
+            files: ide_restore::SavedPanel {
                 open: panels.files.open,
             },
-            git: term_restore::SavedPanel { open: panels.git.open },
+            git: ide_restore::SavedPanel { open: panels.git.open },
         }
     }
 }
@@ -98,16 +99,16 @@ pub(crate) fn title(panel: Panel, name: &str) -> String {
 /// The buttons at the end of the title row of `panel` of `workspace`, once its view is built.
 pub(crate) fn accessory(workspace: &Handle, panel: Panel) -> Option<objc2::rc::Retained<objc2_app_kit::NSView>> {
     match panel {
-        Panel::Files => term_ui_files::panel_accessory(workspace),
-        Panel::Git => term_ui_git::panel_accessory(workspace),
+        Panel::Files => ide_ui_files::panel_accessory(&crate::files::state(), workspace),
+        Panel::Git => ide_ui_git::panel_accessory(workspace),
     }
 }
 
 /// The view of `panel` of `workspace`, built the first time; the file list's start its watcher.
 pub(crate) fn view(workspace: &Handle, panel: Panel) -> Option<objc2::rc::Retained<objc2_app_kit::NSView>> {
     match panel {
-        Panel::Files => term_ui_files::panel_view(workspace),
-        Panel::Git => term_ui_git::panel_view(workspace),
+        Panel::Files => ide_ui_files::panel_view(&crate::files::state(), workspace),
+        Panel::Git => ide_ui_git::panel_view(workspace),
     }
 }
 
@@ -115,14 +116,14 @@ pub(crate) fn view(workspace: &Handle, panel: Panel) -> Option<objc2::rc::Retain
 /// while the workspace is open, as the toolbar's branch and the count on its symbol read it; it watches nothing.
 pub(crate) fn closed(workspace: &Handle, panel: Panel) {
     if panel == Panel::Files {
-        term_ui_files::detach(workspace);
+        ide_ui_files::detach(&crate::files::state(), workspace);
     }
 }
 
 /// Lets go of both panels of `workspace`, which closed.
 pub(crate) fn workspace_closed(workspace: &Handle) {
-    term_ui_files::detach(workspace);
-    term_ui_git::detach(workspace);
+    ide_ui_files::detach(&crate::files::state(), workspace);
+    GIT_STATE.with(|state| ide_ui_git::detach(state, workspace));
 }
 
 /// The app as the Git panels' host.
@@ -131,24 +132,70 @@ struct GitHost;
 static GIT: GitHost = GitHost;
 
 thread_local! {
-    static GIT_STATE: Rc<term_ui_git::State> = Rc::new(term_ui_git::State::default());
+    static GIT_STATE: Rc<ide_ui_git::State> = Rc::new(ide_ui_git::State::default());
 }
 
-impl term_ui_git::Host for GitHost {
-    fn state(&self) -> Rc<term_ui_git::State> {
+/// How long a Git panel's views stay built while it is out of view.
+const GIT_VIEWS_KEPT: Duration = Duration::from_secs(120);
+
+/// `GIT_VIEWS_KEPT`, which the self-test shortens with `TAPA_SELFTEST_AWAY_MS`.
+fn git_views_kept() -> Duration {
+    #[cfg(feature = "selftest")]
+    if let Some(ms) = std::env::var("TAPA_SELFTEST_AWAY_MS")
+        .ok()
+        .and_then(|ms| ms.parse().ok())
+    {
+        return Duration::from_millis(ms);
+    }
+    GIT_VIEWS_KEPT
+}
+
+impl ide_ui_git::Host for GitHost {
+    fn state(&self) -> Rc<ide_ui_git::State> {
         GIT_STATE.with(Rc::clone)
     }
 
+    fn style(&self) -> ide_ui_git::Style {
+        ide_ui_git::Style {
+            toolbar_id: crate::window::toolbar::BRANCH,
+            runs_untrusted: true,
+            on_demand: true,
+            keeps_views: Some(git_views_kept()),
+            untracked: ide_git::Untracked::Folders,
+            header_always: true,
+            stacked_commit_row: true,
+            explanation_width: 180.0,
+            diff_tab: TabKind::File,
+            new_worktrees: true,
+        }
+    }
+
+    fn diff_font_size(&self) -> f64 {
+        ide_ui_common::ui_size::scaled(ide_ui_common::style::CODE)
+    }
+
     fn unsaved_below(&self, root: &Path) -> Vec<PathBuf> {
-        term_ui_editor::unsaved_below(root)
+        ide_ui_editor::unsaved_below(root)
     }
 
     fn save_below(&self, root: &Path, then: Box<dyn FnOnce(bool)>) {
-        term_ui_editor::save_below(root, then);
+        ide_ui_editor::save_below(root, then);
     }
 
     fn check_disk_below(&self, root: &Path) {
-        term_ui_editor::check_disk_below(root);
+        ide_ui_editor::check_disk_below(root);
+    }
+
+    fn place(&self, root: &Path) -> ide_git::Where {
+        ide_ui_remote::git_place(root)
+    }
+
+    fn ask_run_there(&self, root: &Path) {
+        ide_ui_remote::ask_run_there(root);
+    }
+
+    fn head_moved(&self, root: &Path) {
+        ide_ui_editor::git_changed(root);
     }
 
     fn show_panel(&self, workspace: WorkspaceId) {
@@ -174,7 +221,7 @@ impl term_ui_git::Host for GitHost {
 
 /// Hands the Git panels their host; once, before the first window opens.
 pub(crate) fn install() {
-    term_ui_git::install(&GIT);
+    ide_ui_git::install(&GIT);
 }
 
 /// The window that holds workspace `workspace`.

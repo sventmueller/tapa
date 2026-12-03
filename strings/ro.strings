@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Programul nu este instalat.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Preia următoarea scurtătură apăsată; Escape anulează";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Dosarul spațiului de lucru, în care încep filele sale.";
+"Der Schlüsselbund lehnt ab: {}" = "Portcheiul refuză: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Fișierul nu își scrie profilurile ca tabele [[profile]]; modificați-le într-un editor de text.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Fișierul de configurări nu este TOML valid și rămâne neschimbat: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Fișierul de configurări nu poate fi citit: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Dosar pe acest Mac…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Unde lucrează noul spațiu de lucru?";
 "Vorschlagsliste beim Tippen öffnen" = "Deschideți lista de sugestii la tastare";
-"Sprachserver" = "Server de limbaj";
-"Dev-Server" = "Server de dezvoltare";
-"Debug-Adapter" = "Adaptor de depanare";
-"Test" = "Test";
-"Werkzeug" = "Instrument";
-"Agent-Befehl" = "Comanda agentului";
-"Prüfstation" = "Control";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} min";
-"{} h" = "{} h";
 "Schnell öffnen" = "Deschidere rapidă";
 "Schnell öffnen …" = "Deschidere rapidă…";
 "Datei suchen" = "Căutați un fișier";
 "3D-Ansicht wechseln" = "Comută vizualizarea 3D";
+"Prozesse" = "Procese";

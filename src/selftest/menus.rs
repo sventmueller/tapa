@@ -226,7 +226,7 @@ pub(super) fn alert(name: &str) {
         return;
     }
     let shot = format!("alert-{name}");
-    term_base::main_after(Duration::from_millis(1500), move || {
+    ide_core::main_after(Duration::from_millis(1500), move || {
         let Some(mtm) = MainThreadMarker::new() else { return };
         if let Some(window) = NSApplication::sharedApplication(mtm).modalWindow() {
             let dir = std::env::var_os("TAPA_SELFTEST_DIR")
@@ -234,12 +234,12 @@ pub(super) fn alert(name: &str) {
             picture(&window, &dir.join(format!("{shot}.png")));
         }
     });
-    term_base::main_after(ALERT_TIME - Duration::from_millis(500), || {
+    ide_core::main_after(ALERT_TIME - Duration::from_millis(500), || {
         if let Some(mtm) = MainThreadMarker::new() {
             NSApplication::sharedApplication(mtm).abortModal();
         }
     });
-    term_base::main_thread::main_on_run_loop(|| {
+    ide_core::main_thread::main_on_run_loop(|| {
         let Some(mtm) = MainThreadMarker::new() else { return };
         let agreed = crate::quit::ask(
             mtm,
@@ -273,7 +273,7 @@ pub(super) fn escape() {
     if let Some(event) = event {
         NSApplication::sharedApplication(mtm).postEvent_atStart(&event, false);
     }
-    term_base::main_after(Duration::from_millis(300), || {
+    ide_core::main_after(Duration::from_millis(300), || {
         println!(
             "escape: settings window open {}",
             crate::settings::ns_window().is_some()

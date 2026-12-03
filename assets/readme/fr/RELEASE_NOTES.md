@@ -1,11 +1,8 @@
 ## Espace de travail distant
 
-Quand le serveur n’accepte plus de session sur une connexion, les terminaux et les agents attendent une place, et Tapa ouvre jusqu’à trois connexions supplémentaires au lieu d’une connexion distincte par session. Les agents reçoivent les chemins tels qu’ils sont sur le serveur, et les agents ACP n’y reçoivent aucun serveur MCP de ce Mac.
-
-## Images
-
-Coller une grande image ne bloque plus la fenêtre ; un message envoyé entre-temps part avec son image.
+- La liste des fichiers, Ouvrir rapidement, l’éditeur et l’aperçu travaillent sur une copie en lecture seule du dossier sur ce Mac, qui suit le serveur ; un lien dans la réponse d’un agent y ouvre le fichier. Enregistrer, créer, renommer et supprimer s’effectuent sur le serveur, et l’enregistrement ne remplace un fichier que s’il n’y a pas changé entre-temps.
+- Git s’exécute sur le serveur : état, indexation, commit et push.
 
 ## Mémoire
 
-Un onglet d’agent en arrière-plan ne garde plus en mémoire sa propre surface de dessin en taille réelle.
+- Fermer un espace de travail, un onglet ou une fenêtre rend à macOS la mémoire utilisée : avec six espaces de travail, en fermer cinq laisse environ 96 Mo au lieu de 127 Mo.

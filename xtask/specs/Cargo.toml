@@ -1,7 +1,7 @@
 [package]
 name = "fig-specs"
 version = "0.0.0"
-description = "Turns the static part of the Fig completion specs (MIT) into the JSON that term-suggest bundles (E8, R10)"
+description = "Turns the static part of the Fig completion specs (MIT) into the JSON that ide-suggest bundles (E8, R10)"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false

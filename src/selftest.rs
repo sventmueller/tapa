@@ -60,16 +60,16 @@ pub(crate) fn start() {
     let Ok(steps) = std::env::var("TAPA_SELFTEST") else {
         return;
     };
-    term_base::unattended::set();
+    ide_core::unattended::set();
     agent::prepare();
     agent_install::prepare();
-    term_ui_git::selftest::isolate_git_config();
+    ide_ui_git::selftest::isolate_git_config();
     let steps: Vec<String> = steps
         .split(',')
         .map(|step| step.trim().to_string())
         .filter(|s| !s.is_empty())
         .collect();
-    term_base::main_after(Duration::from_millis(1200), move || next(steps, 0));
+    ide_core::main_after(Duration::from_millis(1200), move || next(steps, 0));
 }
 
 fn next(steps: Vec<String>, at: usize) {
@@ -109,7 +109,7 @@ fn next(steps: Vec<String>, at: usize) {
     } else if let Some(count) = step.strip_prefix("agentperf:") {
         return agent_perf::run(count.parse().unwrap_or(1000), move || next(steps, at + 1));
     } else if let Some(count) = step.strip_prefix("latency:") {
-        let before = term_render::thread::counters();
+        let before = ide_ui_terminal_render::thread::counters();
         return latency(steps, at, count.parse().unwrap_or(100), 0, before);
     } else if let Some(text) = step.strip_prefix("fieldtype:") {
         if let Some(view) = app().front().and_then(|window| window.focused_view()) {
@@ -162,8 +162,8 @@ fn next(steps: Vec<String>, at: usize) {
         }
     } else if modal::run(&step) {
         pause = modal::TIME;
-    } else if step.starts_with("switchtime:") || step.starts_with("selecttab:") || step.starts_with("keytime:") {
-        return switching::run(&step, move || term_base::main_after(PAUSE, move || next(steps, at + 1)));
+    } else if switching::handles(&step) {
+        return switching::run(&step, move || ide_core::main_after(PAUSE, move || next(steps, at + 1)));
     } else if perform(&step) {
         if step.starts_with("worktree:") {
             pause = files::WORKTREE_TIME;
@@ -171,7 +171,7 @@ fn next(steps: Vec<String>, at: usize) {
     } else {
         crate::selftest::fail(format!("unknown step {step}"));
     }
-    term_base::main_after(pause, move || next(steps, at + 1));
+    ide_core::main_after(pause, move || next(steps, at + 1));
 }
 
 /// Fails unless the screen of the terminal in front holds `text` on one of its lines, or with `present` false, holds
@@ -180,7 +180,7 @@ fn expect(text: &str, present: bool) {
     let lines = app()
         .front()
         .and_then(|window| window.focused_view())
-        .and_then(|view| view.with_session(term_session::Session::visible_text))
+        .and_then(|view| view.with_session(ide_terminal::Session::visible_text))
         .unwrap_or_default();
     if lines.iter().any(|line| line.contains(text)) != present {
         let shown: Vec<&String> = lines.iter().filter(|line| !line.is_empty()).collect();
@@ -192,7 +192,7 @@ fn expect(text: &str, present: bool) {
 fn report_text(name: &str, all: bool) {
     if let Some(view) = app().front().and_then(|window| window.focused_view()) {
         let lines = view
-            .with_session(term_session::Session::visible_text)
+            .with_session(ide_terminal::Session::visible_text)
             .unwrap_or_default();
         if all && let Some(dir) = std::env::var_os("TAPA_SELFTEST_DIR") {
             let _ = std::fs::write(PathBuf::from(dir).join(format!("{name}.txt")), lines.join("\n"));
@@ -265,7 +265,7 @@ fn until(steps: Vec<String>, at: usize, path: PathBuf) {
     if path.exists() {
         return next(steps, at + 1);
     }
-    term_base::main_after(Duration::from_millis(200), move || until(steps, at, path));
+    ide_core::main_after(Duration::from_millis(200), move || until(steps, at, path));
 }
 
 /// Watches the main thread until `until`: a hop every 5 ms, each late by how long the thread was blocked; prints the
@@ -281,21 +281,21 @@ fn stall(steps: Vec<String>, at: usize, until: std::time::Instant, worst: Durati
         return next(steps, at + 1);
     }
     let asked = std::time::Instant::now();
-    term_base::main_after(Duration::from_millis(5), move || stall(steps, at, until, worst, asked));
+    ide_core::main_after(Duration::from_millis(5), move || stall(steps, at, until, worst, asked));
 }
 
 /// Types `left` more characters into the session in front, one per 30 ms as the bench of the plan's section 3 does,
 /// each counted from its write to the frame that shows it; then prints the median and p99, and the pictures committed
 /// since `before` with those of them that lacked the colours or suggestion of the typed line, and goes on.
-fn latency(steps: Vec<String>, at: usize, left: usize, typed: usize, before: term_render::thread::Counters) {
+fn latency(steps: Vec<String>, at: usize, left: usize, typed: usize, before: ide_ui_terminal_render::thread::Counters) {
     let view = app().front().and_then(|window| window.focused_view());
     let Some(view) = view else {
         return next(steps, at + 1);
     };
     let id = view.id();
     if left == 0 {
-        term_base::main_after(Duration::from_millis(200), move || {
-            let Some(view) = term_ui::find(id) else {
+        ide_core::main_after(Duration::from_millis(200), move || {
+            let Some(view) = ide_ui_terminal::find(id) else {
                 return next(steps, at + 1);
             };
             let mut samples = view.take_latencies();
@@ -312,20 +312,20 @@ fn latency(steps: Vec<String>, at: usize, left: usize, typed: usize, before: ter
                     f64::from(p99) / 1000.0
                 );
             }
-            let now = term_render::thread::counters();
+            let now = ide_ui_terminal_render::thread::counters();
             println!(
                 "latency: {} pictures, {} of them without the line's colours or suggestion",
                 now.presented - before.presented,
                 now.stale - before.stale
             );
             view.with_session(|session| session.write(b"\x15".to_vec()));
-            term_base::main_after(PAUSE, move || next(steps, at + 1));
+            ide_core::main_after(PAUSE, move || next(steps, at + 1));
         });
         return;
     }
     view.mark_key();
     view.with_session(|session| session.write(b"x".to_vec()));
-    term_base::main_after(Duration::from_millis(30), move || {
+    ide_core::main_after(Duration::from_millis(30), move || {
         latency(steps, at, left - 1, typed + 1, before)
     });
 }

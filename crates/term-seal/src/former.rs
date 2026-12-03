@@ -18,7 +18,7 @@ const errSecItemNotFound: i32 = -25300;
 /// Copies every item of the service `former` whose account the current bundle identifier has none of yet, and
 /// returns the accounts copied; reading each item may make the keychain ask the user once.
 pub fn copy_from(former: &str) -> Result<Vec<String>, SecretError> {
-    let current = term_base::identity().bundle_id.clone();
+    let current = ide_core::identity().bundle_id.clone();
     if former == current {
         return Ok(Vec::new());
     }

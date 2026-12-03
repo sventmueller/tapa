@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Программа не установлена.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Записать следующее нажатое сочетание клавиш; Escape — отмена";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Папка рабочей области, в которой открываются её вкладки.";
+"Der Schlüsselbund lehnt ab: {}" = "Связка ключей отказывает: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Профили в файле записаны не в виде таблиц [[profile]]; измените их в текстовом редакторе.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Файл настроек не является допустимым TOML и остается без изменений: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Не удается прочитать файл настроек: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Папка на этом Mac…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Где работает новая рабочая область?";
 "Vorschlagsliste beim Tippen öffnen" = "Открывать список подсказок при вводе";
-"Sprachserver" = "Языковой сервер";
-"Dev-Server" = "Dev-сервер";
-"Debug-Adapter" = "Адаптер отладки";
-"Test" = "Тест";
-"Werkzeug" = "Инструмент";
-"Agent-Befehl" = "Команда агента";
-"Prüfstation" = "Шлюз";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} мин";
-"{} h" = "{} ч";
 "Schnell öffnen" = "Быстрое открытие";
 "Schnell öffnen …" = "Быстро открыть…";
 "Datei suchen" = "Найти файл";
 "3D-Ansicht wechseln" = "Переключить 3D-вид";
+"Prozesse" = "Процессы";

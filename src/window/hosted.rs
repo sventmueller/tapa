@@ -10,10 +10,10 @@ use objc2::rc::Retained;
 use objc2_app_kit::{NSColor, NSView};
 
 use super::Window;
-use super::model::reports;
 use crate::hosted::Hosted;
 use crate::state::app;
 use crate::tab::Tab;
+use ide_ui_workspaces::reports;
 
 /// A tab of the window whose view a UI crate handed over, as that crate reaches it.
 pub(crate) struct HostedTab<'a> {
@@ -68,7 +68,7 @@ impl Window {
         super::title::notice(&ns_window, text);
         ide_ui_common::panel::announce(self.mtm, text);
         let id = self.id();
-        term_base::main_after(NOTICE_SHOWS, move || {
+        ide_core::main_after(NOTICE_SHOWS, move || {
             if let Some(window) = crate::state::try_app().and_then(|app| app.window(id)) {
                 window.refresh();
             }

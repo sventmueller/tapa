@@ -28,7 +28,7 @@ pub(crate) fn fetch() -> Result<[u8; KEY_LEN], SealError> {
 }
 
 fn service() -> CFRetained<CFString> {
-    CFString::from_str(&term_base::identity().bundle_id)
+    CFString::from_str(&ide_core::identity().bundle_id)
 }
 
 fn stored() -> Result<Option<[u8; KEY_LEN]>, SealError> {

@@ -285,7 +285,7 @@ Tapa следует порядку языков в **Системные наст
 
 ## Для разработчиков
 
-Нужны macOS 14 или новее с Xcode Command Line Tools, Rust в версии, указанной в `rust-toolchain.toml` (rustup с обеими целями Mac для универсальной сборки), рабочие копии [splat](https://github.com/sventmueller/splat) и [lowspeak](https://github.com/sventmueller/lowspeak) рядом с этой (`../splat`, `../lowspeak`) и cmake для сборок с диктовкой.
+Нужны macOS 14 или новее с Xcode Command Line Tools, Rust в версии, указанной в `rust-toolchain.toml` (rustup с обеими целями Mac для универсальной сборки), рабочие копии [splat](https://github.com/sventmueller/splat) и [lowspeak](https://github.com/sventmueller/lowspeak) рядом с этой (`../splat`, `../lowspeak`) и cmake для сборок с диктовкой. Tapa также нужна копия [dango](https://github.com/sventmueller/dango) рядом с этой (`../dango`): там лежат крейты, общие с Dango.
 
 | Команда | Что делает |
 |---|---|
@@ -323,6 +323,6 @@ Tapa распространяется по любой из следующих л
 - Лицензия Apache, версия 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - Лицензия MIT ([LICENSE-MIT](../../../LICENSE-MIT))
 
-на ваш выбор. Логотипы в `assets/simple-icons` распространяются по собственным лицензиям, см. README в той папке.
+на ваш выбор. Логотипы в `../dango/assets/simple-icons` распространяются по собственным лицензиям, см. README в той папке.
 
 Если вы явно не указали иное, любой вклад, намеренно предоставленный вами для включения в Tapa, как это определено в лицензии Apache-2.0, лицензируется на указанных выше двух условиях, без каких-либо дополнительных положений или условий.

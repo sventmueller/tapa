@@ -5,6 +5,7 @@
 use std::cell::RefCell;
 use std::path::PathBuf;
 
+use ide_core::guarded;
 use ide_ui_agent::Agent;
 use ide_ui_common::util::ns;
 use objc2::rc::Retained;
@@ -13,7 +14,6 @@ use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_se
 use objc2_app_kit::{NSApplication, NSEventType, NSMenu, NSMenuDelegate, NSMenuItem, NSMenuToolbarItem, NSToolbarItem};
 use objc2_foundation::{NSObject, NSObjectProtocol, NSPoint, NSString};
 use splat_i18n::t;
-use term_base::guarded;
 
 use crate::state::try_app;
 
@@ -171,7 +171,7 @@ impl AgentMenu {
         try_app()
             .and_then(|app| app.window(self.ivars().window))
             .and_then(|window| window.selected_workspace())
-            .map_or_else(term_base::home, |workspace| workspace.base.clone())
+            .map_or_else(ide_core::home, |workspace| workspace.base.clone())
     }
 
     /// Lists the agents for the window's selected workspace.

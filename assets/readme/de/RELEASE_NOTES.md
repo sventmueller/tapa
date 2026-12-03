@@ -1,11 +1,8 @@
 ## Entfernter Arbeitsbereich
 
-Nimmt der Server auf einer Verbindung keine weitere Sitzung an, warten Terminals und Agenten auf Platz, und Tapa öffnet bis zu drei weitere Verbindungen statt einer eigenen für jede Sitzung. Agenten erhalten Pfade, wie sie auf dem Server lauten, und ACP-Agenten dort bekommen keine MCP-Server von diesem Mac.
-
-## Bilder
-
-Das Einfügen eines großen Bildes hält das Fenster nicht mehr auf; eine inzwischen gesendete Nachricht geht mit ihrem Bild hinaus.
+- Dateiliste, „Schnell öffnen“, Editor und Vorschau arbeiten auf einer schreibgeschützten Kopie des Ordners auf diesem Mac, die dem Server folgt; ein Link in der Antwort eines Agents öffnet die Datei dort. Sichern, Anlegen, Umbenennen und Löschen gehen an den Server, und Sichern ersetzt eine Datei nur, wenn sie sich dort inzwischen nicht geändert hat.
+- Git läuft auf dem Server: Status, Bereitstellen, Commit und Push.
 
 ## Arbeitsspeicher
 
-Ein Agenten-Tab im Hintergrund behält keine eigene Zeichenfläche in voller Größe mehr im Arbeitsspeicher.
+- Das Schließen eines Arbeitsbereichs, Tabs oder Fensters gibt den belegten Arbeitsspeicher an macOS zurück: Von sechs Arbeitsbereichen fünf zu schließen, lässt rund 96 MB statt 127 MB übrig.

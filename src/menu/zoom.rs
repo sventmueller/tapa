@@ -12,7 +12,7 @@ use crate::window::Window;
 
 /// What a change of the text size acts on.
 enum Target {
-    Terminal(Retained<term_ui::TerminalView>),
+    Terminal(Retained<ide_ui_terminal::TerminalView>),
     Editor(Retained<NSView>),
     Agent,
     Interface,
@@ -25,7 +25,7 @@ fn target(window: &Window) -> Option<Target> {
         .and_then(|ns| ns.firstResponder())
         .and_then(|responder| responder.downcast::<NSView>().ok());
     if let Some(view) = responder {
-        if term_ui_editor::holds_keyboard(&view) {
+        if ide_ui_editor::holds_keyboard(&view) {
             return Some(Target::Editor(view));
         }
         if ide_ui_agent::all().iter().any(|tab| view.isDescendantOf(&tab.root())) {
@@ -55,7 +55,7 @@ pub(super) fn run(app: &App, window: &Window, action: Action) {
         Some(Target::Terminal(view)) => {
             view.set_font_size(zoomed(view.font_size(), change, config.face().size, (6.0, 72.0)));
         }
-        Some(Target::Editor(view)) => term_ui_editor::zoom(&view, change),
+        Some(Target::Editor(view)) => ide_ui_editor::zoom(&view, change),
         Some(Target::Agent) => ide_ui_agent::set_text_size(zoomed(
             ide_ui_agent::text_size(),
             change,

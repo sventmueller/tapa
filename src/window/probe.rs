@@ -6,8 +6,8 @@ use objc2_app_kit::NSWindow;
 
 use super::Window;
 use super::frame::Look;
-use super::model::tabs;
 use super::{full_screen, plus_menu, title, toolbar};
+use ide_workspaces::tabs;
 
 /// A window as the self-test sees it.
 pub(crate) struct Probe<'a> {
@@ -176,7 +176,7 @@ impl Probe<'_> {
     }
 
     /// The sidebar in front and its window, for the mouse.
-    pub(crate) fn front_sidebar(&self) -> Option<(Retained<term_ui_sidebar::Sidebar>, Retained<NSWindow>)> {
+    pub(crate) fn front_sidebar(&self) -> Option<(Retained<ide_ui_workspaces::Sidebar>, Retained<NSWindow>)> {
         let frame = self.window.front_frame()?;
         Some((frame.sidebar.clone(), frame.ns.clone()))
     }

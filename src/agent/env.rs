@@ -20,20 +20,20 @@ pub(crate) fn start() {
     if STARTED.set(()).is_err() {
         return;
     }
-    term_base::thread::detach_or_run("login environment", || {
+    ide_core::thread::detach_or_run("login environment", || {
         let env = if own_environment() {
             std::env::vars().collect()
         } else {
-            let shell = term_base::shell_env::user_shell();
-            term_base::shell_env::capture(&shell, &term_base::home(), CAPTURE_LIMIT).unwrap_or_else(|error| {
-                term_base::diag::report("reading the login shell's environment", format!("{error:?}"));
+            let shell = ide_core::shell_env::user_shell();
+            ide_core::shell_env::capture(&shell, &ide_core::home(), CAPTURE_LIMIT).unwrap_or_else(|error| {
+                ide_core::diag::report("reading the login shell's environment", format!("{error:?}"));
                 std::env::vars().collect()
             })
         };
         let (lock, ready) = shared();
         *lock.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(env);
         ready.notify_all();
-        term_base::main_soon(crate::window::follow_agent_buttons);
+        ide_core::main_soon(crate::window::follow_agent_buttons);
     });
 }
 

@@ -285,7 +285,7 @@ Bezpečnostní problémy se hlásí soukromě, viz [SECURITY.md](../../../SECURI
 
 ## Pro vývojáře
 
-Potřebujete macOS 14 nebo novější s Xcode Command Line Tools, Rust podle `rust-toolchain.toml` (rustup s oběma cíli pro Mac kvůli univerzálnímu sestavení), klony [splat](https://github.com/sventmueller/splat) a [lowspeak](https://github.com/sventmueller/lowspeak) vedle tohoto repozitáře (`../splat`, `../lowspeak`) a cmake pro sestavení s diktováním.
+Potřebujete macOS 14 nebo novější s Xcode Command Line Tools, Rust podle `rust-toolchain.toml` (rustup s oběma cíli pro Mac kvůli univerzálnímu sestavení), klony [splat](https://github.com/sventmueller/splat) a [lowspeak](https://github.com/sventmueller/lowspeak) vedle tohoto repozitáře (`../splat`, `../lowspeak`) a cmake pro sestavení s diktováním. Tapa navíc potřebuje vedle tohoto repozitáře checkout [dango](https://github.com/sventmueller/dango) (`../dango`), kde žijí crates, které sdílí s Dango.
 
 | Příkaz | Co dělá |
 |---|---|
@@ -323,6 +323,6 @@ Tapa je licencována podle jedné z těchto licencí:
 - Licence Apache, verze 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - Licence MIT ([LICENSE-MIT](../../../LICENSE-MIT))
 
-dle vaší volby. Loga v `assets/simple-icons` mají vlastní licence, viz tamní README.
+dle vaší volby. Loga v `../dango/assets/simple-icons` mají vlastní licence, viz tamní README.
 
 Pokud výslovně neuvedete jinak, každý příspěvek, který jste záměrně předložili k zahrnutí do Tapy, jak je definováno v licenci Apache-2.0, bude licencován duálně jako výše, bez dalších podmínek.

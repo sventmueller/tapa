@@ -2,8 +2,8 @@
 //! the sidebar's dot and the tab's status, with its progress and message. The message is a program's text shown
 //! outside the terminal, so it loses the characters that turn text direction or hide.
 
-use term_session::event::{ProgramState, Progress, ProgressState, Record};
-use term_ui_sidebar::Status;
+use ide_terminal::event::{ProgramState, Progress, ProgressState, Record};
+use ide_ui_workspaces::Status;
 
 use crate::tab::Session;
 

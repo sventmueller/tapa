@@ -4,10 +4,10 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
+use ide_core::panes::{PaneTree, Place, layout};
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSAutoresizingMaskOptions, NSView};
-use term_panes::{PaneTree, Place, layout};
 
 use super::{Inner, Panes};
 

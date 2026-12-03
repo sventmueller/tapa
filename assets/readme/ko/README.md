@@ -285,7 +285,7 @@ Tapa는 **시스템 설정 › 일반 › 언어 및 지역**의 언어 순서�
 
 ## 개발자용
 
-Xcode Command Line Tools가 설치된 macOS 14 이상, `rust-toolchain.toml`이 지정하는 Rust(유니버설 빌드에는 두 가지 Mac 타깃이 모두 설치된 rustup), 이 저장소 옆에 체크아웃한 [splat](https://github.com/sventmueller/splat)과 [lowspeak](https://github.com/sventmueller/lowspeak)(`../splat`, `../lowspeak`), 그리고 받아쓰기를 포함한 빌드에는 cmake가 필요합니다.
+Xcode Command Line Tools가 설치된 macOS 14 이상, `rust-toolchain.toml`이 지정하는 Rust(유니버설 빌드에는 두 가지 Mac 타깃이 모두 설치된 rustup), 이 저장소 옆에 체크아웃한 [splat](https://github.com/sventmueller/splat)과 [lowspeak](https://github.com/sventmueller/lowspeak)(`../splat`, `../lowspeak`), 그리고 받아쓰기를 포함한 빌드에는 cmake가 필요합니다. 또한 이 저장소 옆에 [dango](https://github.com/sventmueller/dango) 체크아웃(`../dango`)이 필요합니다. Tapa가 Dango와 공유하는 크레이트가 그곳에 있습니다.
 
 | 명령 | 하는 일 |
 |---|---|
@@ -323,6 +323,6 @@ Tapa는 다음 둘 중 하나의 라이선스로 제공됩니다.
 - Apache 라이선스 2.0 버전 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - MIT 라이선스 ([LICENSE-MIT](../../../LICENSE-MIT))
 
-사용자의 선택에 따릅니다. `assets/simple-icons`에 있는 로고에는 각자의 라이선스가 적용되며, 그곳의 README를 참고하십시오.
+사용자의 선택에 따릅니다. `../dango/assets/simple-icons`에 있는 로고에는 각자의 라이선스가 적용되며, 그곳의 README를 참고하십시오.
 
 별도로 명시하지 않는 한, Apache-2.0 라이선스에서 정의하는 바와 같이 사용자가 Tapa에 포함하도록 의도적으로 제출한 기여물은 추가 약관이나 조건 없이 위와 같이 이중 라이선스로 제공됩니다.

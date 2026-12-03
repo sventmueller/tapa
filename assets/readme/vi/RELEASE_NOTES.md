@@ -1,11 +1,8 @@
 ## Không gian làm việc từ xa
 
-Khi máy chủ không nhận thêm phiên trên một kết nối, terminal và tác nhân sẽ chờ chỗ trống, và Tapa mở thêm tối đa ba kết nối thay vì một kết nối riêng cho mỗi phiên. Tác nhân nhận đường dẫn đúng như trên máy chủ, và các tác nhân ACP ở đó không nhận máy chủ MCP từ máy Mac này.
-
-## Hình ảnh
-
-Dán một hình ảnh lớn không còn làm cửa sổ bị dừng; tin nhắn bạn gửi trong lúc đó sẽ đi kèm hình ảnh.
+- Danh sách tệp, Mở nhanh, trình soạn thảo và bản xem trước làm việc trên một bản sao chỉ đọc của thư mục trên máy Mac này, luôn theo máy chủ; một liên kết trong câu trả lời của tác tử mở tệp ở đó. Lưu, tạo, đổi tên và xóa được thực hiện trên máy chủ, và việc lưu chỉ thay thế một tệp nếu trong lúc đó nó không thay đổi ở đó.
+- Git chạy trên máy chủ: trạng thái, chuẩn bị, commit và push.
 
 ## Bộ nhớ
 
-Tab tác nhân ở nền không còn giữ trong bộ nhớ một bề mặt vẽ kích thước đầy đủ của riêng nó.
+- Đóng một không gian làm việc, tab hoặc cửa sổ sẽ trả bộ nhớ đã dùng về cho macOS: với sáu không gian làm việc, đóng năm cái còn lại khoảng 96 MB thay vì 127 MB.

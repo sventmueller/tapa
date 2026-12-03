@@ -1,12 +1,12 @@
 //! The object AppKit talks to in the settings window: the controls' actions, the toolbar's items and the window's
 //! closing. Each call hands over to the open window's state.
 
+use ide_core::guarded;
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::{MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{NSControl, NSToolbar, NSToolbarDelegate, NSToolbarItem, NSWindowDelegate};
 use objc2_foundation::{NSArray, NSNotification, NSObject, NSObjectProtocol, NSString};
-use term_base::guarded;
 
 use super::{Pane, with_open};
 

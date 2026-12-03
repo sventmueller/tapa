@@ -24,17 +24,17 @@ const MARKER: &str = ".former-id-taken-over";
 /// Runs the takeover unless it succeeded before, the keychain's part off the main thread; a self-test moves folders and
 /// defaults but leaves the keychain alone and so does not count as the run.
 pub(crate) fn run() {
-    let current = term_base::identity().bundle_id.clone();
+    let current = ide_core::identity().bundle_id.clone();
     let Some(former) = former_id(&current, term_product::BUNDLE_ID, term_product::FORMER_BUNDLE_ID) else {
         return;
     };
-    let marker = term_base::data_dir().join(MARKER);
+    let marker = ide_core::data_dir().join(MARKER);
     if marker.exists() {
         return;
     }
-    for (from, to) in moves(&term_base::home(), &former, &current) {
+    for (from, to) in moves(&ide_core::home(), &former, &current) {
         if let Err(error) = take_over(&from, &to) {
-            term_base::diag::report(
+            ide_core::diag::report(
                 "taking over a former data folder",
                 format!("{}: {error}", from.display()),
             );
@@ -53,9 +53,9 @@ pub(crate) fn run() {
 /// leaves what it sealed unreadable.
 fn finish(marker: &Path, former: &str, copied: Result<Vec<String>, term_seal::secrets::SecretError>) {
     match copied {
-        Ok(copied) if !copied.is_empty() => term_base::diag::report("keychain items taken over", copied.join(", ")),
+        Ok(copied) if !copied.is_empty() => ide_core::diag::report("keychain items taken over", copied.join(", ")),
         Ok(_) => {}
-        Err(error) => return term_base::diag::report("taking over former keychain items", &error),
+        Err(error) => return ide_core::diag::report("taking over former keychain items", &error),
     }
     if let Some(dir) = marker.parent() {
         let _ = std::fs::create_dir_all(dir);

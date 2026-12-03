@@ -11,7 +11,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-term-base.workspace = true
+ide-core.workspace = true
 objc2-core-foundation.workspace = true
 objc2-security = { workspace = true, features = ["std", "SecBase", "SecItem"] }
 term-workspace-hack.workspace = true

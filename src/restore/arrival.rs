@@ -4,17 +4,9 @@
 use std::sync::{Condvar, Mutex};
 use std::time::Duration;
 
-use term_base::{IgnoringPoison, LockIgnoringPoison};
+use ide_core::{IgnoringPoison, LockIgnoringPoison};
 
-use super::Saved;
-
-/// The stored windows as read: none stored, or none readable for good, is `Ok(None)`; `Err` keeps the file for the
-/// next start, as the keychain had no answer for the key it needs.
-pub(super) type Stored = Result<Option<Saved>, NotNow>;
-
-/// The keychain did not answer, so the stored windows stay as they are.
-#[derive(Debug, PartialEq)]
-pub(super) struct NotNow;
+pub(super) use ide_restore::store::{NotNow, Stored};
 
 /// What the launch got of the reading.
 #[derive(Debug, PartialEq)]
@@ -92,7 +84,7 @@ mod tests {
     use super::*;
 
     fn stored() -> Stored {
-        Ok(Some(Saved {
+        Ok(Some(super::super::Saved {
             version: super::super::VERSION,
             windows: Vec::new(),
         }))

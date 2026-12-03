@@ -1,70 +1,74 @@
-//! Terminal commands and supervised processes shown by the toolbar activity popover.
+//! What the activity view lists: the agent sessions, the terminals' commands and the supervised processes.
 
 use std::path::Path;
+use std::rc::Rc;
 use std::time::SystemTime;
 
-use ide_ui_agent::ActivityProcess;
+use ide_process::{Kind, Supervisor};
+use ide_ui_activity::model::{Action, Line, Section, Tint, duration, process_line};
+use ide_ui_common::workspace_host::WorkspaceId;
 use objc2_app_kit::NSToolbarItem;
 use splat_i18n::{t, tf};
-use term_process::{Kind, Supervisor};
 
 use crate::switcher;
 use crate::tab::Tab;
 
-pub(super) fn toggle(item: &NSToolbarItem) {
-    ide_ui_agent::toggle_toolbar_activity(item, processes, switcher::bring_forward);
+thread_local! {
+    static STATE: Rc<ide_ui_activity::State> = Rc::new(ide_ui_activity::State::default());
 }
 
-fn processes() -> Vec<ActivityProcess> {
-    let mut rows = Vec::new();
-    let home = term_base::home();
+struct ActivityHost;
+
+impl ide_ui_activity::Host for ActivityHost {
+    fn state(&self) -> Rc<ide_ui_activity::State> {
+        STATE.with(Rc::clone)
+    }
+
+    fn sections(&self, _: Option<WorkspaceId>) -> Vec<Section> {
+        let now = SystemTime::now();
+        vec![
+            ide_ui_agent::activity_section(&ide_ui_agent::all(), now),
+            Section::new(t("Prozesse"), processes(now)),
+        ]
+    }
+}
+
+pub(crate) fn install() {
+    ide_ui_activity::install(&ActivityHost);
+}
+
+pub(super) fn toggle(item: &NSToolbarItem) {
+    STATE.with(|state| ide_ui_activity::toggle(state, item));
+}
+
+fn processes(now: SystemTime) -> Vec<Line> {
+    let mut lines = Vec::new();
+    let home = ide_core::home();
     for window in switcher::windows_front_first() {
         for workspace in window.workspaces() {
             for (index, tab) in workspace.tabs().iter().enumerate() {
-                append_commands(&mut rows, tab, index + 1, &home);
+                append_commands(&mut lines, tab, index + 1, &home);
             }
         }
     }
-    let now = SystemTime::now();
-    for process in Supervisor::global().running() {
-        let (kind, symbol) = match process.kind {
-            Kind::LanguageServer => (t("Sprachserver"), "curlybraces"),
-            Kind::DevServer => (t("Dev-Server"), "server.rack"),
-            Kind::DebugAdapter => (t("Debug-Adapter"), "ladybug"),
-            Kind::Test => (t("Test"), "gearshape"),
-            Kind::Tool => (t("Werkzeug"), "gearshape"),
-            Kind::AgentCommand => (t("Agent-Befehl"), "gearshape"),
-            Kind::Gate => (t("Prüfstation"), "gearshape"),
+    lines.extend(
+        Supervisor::global()
+            .running()
+            .iter()
             // Agent sessions and running terminal commands have their own entries. Git helpers are transient.
-            Kind::Agent | Kind::Terminal | Kind::Git => continue,
-        };
-        let elapsed = duration(now.duration_since(process.started).unwrap_or_default().as_secs());
-        rows.push(ActivityProcess {
-            pane: None,
-            managed: Some(process.id),
-            symbol,
-            title: process.label,
-            detail: tf("{} · {} · PID {}", &[kind, &elapsed, &process.pid.to_string()]),
-        });
-    }
-    rows
+            .filter(|process| !matches!(process.kind, Kind::Agent | Kind::Terminal | Kind::Git))
+            .map(|process| process_line(process, now, None)),
+    );
+    lines
 }
 
-fn duration(seconds: u64) -> String {
-    match seconds {
-        0..60 => tf("{} s", &[&seconds.to_string()]),
-        60..3600 => tf("{} min", &[&(seconds / 60).to_string()]),
-        _ => tf("{} h", &[&(seconds / 3600).to_string()]),
-    }
-}
-
-fn append_commands(rows: &mut Vec<ActivityProcess>, tab: &Tab, number: usize, home: &Path) {
+fn append_commands(lines: &mut Vec<Line>, tab: &Tab, number: usize, home: &Path) {
     let Some(terminal) = tab.terminal() else { return };
     let panes = terminal.panes.sessions();
     let sessions = terminal.sessions.borrow();
     for (index, pane) in panes.iter().copied().enumerate() {
         let Some(session) = sessions.get(&pane) else { continue };
-        if session.status == term_ui_sidebar::Status::Ended {
+        if session.status == ide_ui_workspaces::Status::Ended {
             continue;
         }
         let title = if let Some((line, _)) = session.running.as_ref().filter(|(line, _)| !line.is_empty()) {
@@ -85,12 +89,7 @@ fn append_commands(rows: &mut Vec<ActivityProcess>, tab: &Tab, number: usize, ho
         if let Some((_, start)) = session.running {
             detail = format!("{} · {detail}", duration(start.elapsed().as_secs()));
         }
-        rows.push(ActivityProcess {
-            pane: Some(pane),
-            managed: None,
-            symbol: "terminal",
-            title,
-            detail,
-        });
+        let show = Action::new(format!("show-pane:{pane}"), move || switcher::bring_forward(pane));
+        lines.push(Line::new("terminal", Tint::Secondary, title, detail).button(t("Zeigen"), show));
     }
 }

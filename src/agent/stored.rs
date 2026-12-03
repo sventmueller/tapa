@@ -17,7 +17,7 @@ struct Stored {
 }
 
 fn path() -> PathBuf {
-    term_base::data_dir().join(FILE)
+    ide_core::data_dir().join(FILE)
 }
 
 fn load() -> Stored {
@@ -30,10 +30,10 @@ fn load_from(path: &Path) -> Stored {
 
 /// What the file at `path` holds; none for a file that holds something else, which stays as it is.
 fn read(path: &Path) -> Option<Stored> {
-    match term_base::atomic_write::read_json(path) {
+    match ide_core::atomic_write::read_json(path) {
         Ok(stored) => Some(stored.unwrap_or_default()),
         Err(error) => {
-            term_base::diag::report("reading the agents' choices", &error);
+            ide_core::diag::report("reading the agents' choices", &error);
             None
         }
     }
@@ -46,9 +46,9 @@ fn update(change: impl FnOnce(&mut Stored) -> bool) {
 fn update_in(path: &Path, change: impl FnOnce(&mut Stored) -> bool) {
     let Some(mut stored) = read(path) else { return };
     if change(&mut stored)
-        && let Err(error) = term_base::atomic_write::write_json(path, &stored)
+        && let Err(error) = ide_core::atomic_write::write_json(path, &stored)
     {
-        term_base::diag::report("storing the agents' choices", &error);
+        ide_core::diag::report("storing the agents' choices", &error);
     }
 }
 
@@ -159,7 +159,7 @@ mod tests {
 
     #[test]
     fn a_file_that_does_not_parse_is_neither_reset_nor_written_over() {
-        let dir = term_base::testing::scratch("agents-json");
+        let dir = ide_core::testing::scratch("agents-json");
         let path = dir.join(FILE);
         let damaged = br#"{"choices": "written by a newer version"}"#;
         std::fs::write(&path, damaged).unwrap();
@@ -168,10 +168,7 @@ mod tests {
             true
         });
         assert_eq!(std::fs::read(&path).unwrap(), damaged);
-        assert_eq!(
-            std::fs::read(term_base::atomic_write::bad_copy(&path)).unwrap(),
-            damaged
-        );
+        assert_eq!(std::fs::read(ide_core::atomic_write::bad_copy(&path)).unwrap(), damaged);
         assert!(load_from(&path).claude_rule_folders.is_empty());
 
         std::fs::remove_file(&path).unwrap();

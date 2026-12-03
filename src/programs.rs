@@ -1,7 +1,7 @@
 //! The names the app gives what runs in front of a session: in the question before closing ends it (F213), in the
 //! activity view and in the tab switcher.
 
-use term_session::{Agent, Foreground};
+use ide_terminal::{Agent, Foreground};
 
 /// The name of a coding agent as its command is typed.
 pub(crate) fn agent_name(agent: Agent) -> &'static str {

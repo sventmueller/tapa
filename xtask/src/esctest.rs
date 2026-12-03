@@ -1,5 +1,5 @@
 //! esctest (E11 point 4, E4's gate) run inside the app: the maintained fork is cloned into the tool
-//! cache, never into the repository; `crates/term-vt/tests/ref/esctest.md` records the outcome and the flags.
+//! cache, never into the repository; `crates/ide-vt/tests/ref/esctest.md` records the outcome and the flags.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};

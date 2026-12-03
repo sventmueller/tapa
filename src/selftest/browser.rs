@@ -50,7 +50,7 @@ fn open(argument: &str) {
     }
     if argument == "reload" {
         if let Some(workspace) = window.selected_workspace() {
-            term_ui_browser::perform(WorkspaceId::new(workspace.id), objc2::sel!(termBrowserReload:));
+            ide_ui_browser::perform(WorkspaceId::new(workspace.id), objc2::sel!(ideBrowserReload:));
         }
         return;
     }
@@ -73,13 +73,13 @@ fn page(name: &str) {
         return println!("page {name}: no workspace");
     };
     let id = WorkspaceId::new(workspace.id);
-    let failures: Vec<String> = term_ui_browser::inspect(id)
+    let failures: Vec<String> = ide_ui_browser::inspect(id)
         .into_iter()
         .map(|seen| seen.failure.unwrap_or_else(|| "-".into()))
         .collect();
     println!("page {name}: failures {failures:?}");
     let name = name.to_string();
-    term_ui_browser::read_front_page(id, move |page| println!("page {name}: {page}"));
+    ide_ui_browser::read_front_page(id, move |page| println!("page {name}: {page}"));
 }
 
 /// The base path of the `site` workspace with its pages, and the page the step opens.

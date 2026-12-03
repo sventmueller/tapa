@@ -304,7 +304,7 @@ fn closed() {
     if let Some(open) = open {
         // The window's delegate is among what it holds, and AppKit is still inside that delegate's call.
         CLOSED.with(|cell| *cell.borrow_mut() = Some(open));
-        term_base::main_soon(|| CLOSED.with(|cell| drop(cell.borrow_mut().take())));
+        ide_core::main_soon(|| CLOSED.with(|cell| drop(cell.borrow_mut().take())));
     }
 }
 
@@ -365,7 +365,7 @@ fn apply_at(path: &Path, change: impl FnOnce(&mut Document) -> Result<bool, Stri
     let Some(new) = edited(&text, change)? else {
         return Ok(false);
     };
-    term_base::atomic_write::write(&path, new.as_bytes()).map_err(|error| {
+    ide_core::atomic_write::write(&path, new.as_bytes()).map_err(|error| {
         tf(
             "Die Einstellungsdatei lässt sich nicht schreiben: {}",
             &[&error.to_string()],
@@ -569,7 +569,7 @@ impl Settings {
         field.setStringValue(&ns(""));
         field.setPlaceholderString(Some(&ns(t("Kürzel drücken …"))));
         let monitor = keys::record(move |chord| {
-            term_base::main_soon(move || {
+            ide_core::main_soon(move || {
                 with_open(|settings| settings.recorded(action, chord));
             });
         });
@@ -622,7 +622,7 @@ mod tests {
 
     #[test]
     fn a_change_is_written_into_the_users_text() {
-        let dir = term_base::testing::scratch("settings-apply");
+        let dir = ide_core::testing::scratch("settings-apply");
         let path = dir.join("config.toml");
         std::fs::write(&path, "# mine\n[font]\nsize = 13 # small\n[odd]\nx = 1\n").unwrap();
         let written = apply_at(&path, |doc| {
@@ -639,7 +639,7 @@ mod tests {
 
     #[test]
     fn a_broken_file_is_left_alone() {
-        let dir = term_base::testing::scratch("settings-broken");
+        let dir = ide_core::testing::scratch("settings-broken");
         let path = dir.join("config.toml");
         std::fs::write(&path, "font = [").unwrap();
         let written = apply_at(&path, |doc| {
@@ -652,7 +652,7 @@ mod tests {
 
     #[test]
     fn a_missing_file_is_made() {
-        let dir = term_base::testing::scratch("settings-new");
+        let dir = ide_core::testing::scratch("settings-new");
         let path = dir.join("config.toml");
         apply_at(&path, |doc| {
             doc.set(&["cursor", "blink"], false);

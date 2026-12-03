@@ -9,8 +9,8 @@ use objc2_foundation::NSRect;
 
 use super::Window;
 use super::frame::{Look, TabWindow};
-use super::model::workspaces as rules;
 use crate::tab::{Tab, TabContent};
+use ide_workspaces::order as rules;
 
 impl Window {
     /// Makes the window of `tab`, of workspace `workspace`, as [`Frames::attach`](super::frames::Frames::attach) does
@@ -133,7 +133,7 @@ impl Window {
             }
         }
         self.show_front(id);
-        term_ui_git::shown(&workspace.handle());
+        ide_ui_git::shown(&workspace.handle());
     }
 
     /// Takes the order of every tab bar into the workspaces' tabs, as the user may have dragged tabs around.

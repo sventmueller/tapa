@@ -108,7 +108,7 @@ When the last tab of a workspace closes, the workspace stays in the list. With a
 
 ## The terminal
 
-Tapa runs on its own core, `term-vt`. It speaks xterm and VT520 with the Kitty keyboard protocol, OSC 8 hyperlinks, OSC 52 clipboard access with separate permission for reading, synchronized output, coloured and curly underlines, truecolor, colour queries, light and dark mode reports to programs, bracketed paste, focus events and mouse reporting. Text reflows when the window changes size, history included. Ligatures, font features, Nerd Font symbols without patched fonts, and pixel-exact box drawing, Powerline and Braille glyphs come built in.
+Tapa runs on its own core, `ide-vt`. It speaks xterm and VT520 with the Kitty keyboard protocol, OSC 8 hyperlinks, OSC 52 clipboard access with separate permission for reading, synchronized output, coloured and curly underlines, truecolor, colour queries, light and dark mode reports to programs, bracketed paste, focus events and mouse reporting. Text reflows when the window changes size, history included. Ligatures, font features, Nerd Font symbols without patched fonts, and pixel-exact box drawing, Powerline and Braille glyphs come built in.
 
 ### Tabs and splits
 
@@ -293,7 +293,7 @@ Security problems are reported privately, see [SECURITY.md](SECURITY.md).
 
 ## For developers
 
-You need macOS 14 or later with the Xcode Command Line Tools, Rust as `rust-toolchain.toml` names it (rustup with both Mac targets for the universal build), checkouts of [splat](https://github.com/sventmueller/splat) and [lowspeak](https://github.com/sventmueller/lowspeak) next to this one (`../splat`, `../lowspeak`), and cmake for builds with dictation.
+You need macOS 14 or later with the Xcode Command Line Tools, Rust as `rust-toolchain.toml` names it (rustup with both Mac targets for the universal build), checkouts of [splat](https://github.com/sventmueller/splat) and [lowspeak](https://github.com/sventmueller/lowspeak) next to this one (`../splat`, `../lowspeak`), and cmake for builds with dictation. Tapa also needs a checkout of [dango](https://github.com/sventmueller/dango) next to this one (`../dango`), where the crates it shares with Dango live.
 
 | Command | What it does |
 |---|---|
@@ -331,6 +331,6 @@ Tapa is licensed under either of
 - Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
 - MIT License ([LICENSE-MIT](LICENSE-MIT))
 
-at your option. Logos in `assets/simple-icons` carry their own licenses, see the README there.
+at your option. Logos in `../dango/assets/simple-icons` carry their own licenses, see the README there.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in Tapa by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.

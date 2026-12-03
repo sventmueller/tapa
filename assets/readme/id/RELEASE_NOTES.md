@@ -1,11 +1,8 @@
 ## Ruang Kerja Jarak Jauh
 
-Saat server tidak menerima sesi lagi pada suatu sambungan, terminal dan agen menunggu tempat, dan Tapa membuka hingga tiga sambungan tambahan alih-alih sambungan terpisah untuk setiap sesi. Agen menerima jalur sebagaimana adanya di server, dan agen ACP di sana tidak menerima server MCP dari Mac ini.
-
-## Gambar
-
-Menempelkan gambar besar tidak lagi menahan jendela; pesan yang dikirim sementara itu keluar bersama gambarnya.
+- Daftar file, Buka Cepat, editor, dan pratinjau bekerja pada salinan baca-saja folder di Mac ini yang mengikuti server; tautan dalam jawaban agen membuka file di sana. Menyimpan, membuat, mengganti nama, dan menghapus dilakukan di server, dan menyimpan hanya mengganti file yang tidak berubah di sana sementara itu.
+- Git berjalan di server: status, staging, commit, dan push.
 
 ## Memori
 
-Tab agen di latar belakang tidak lagi menyimpan permukaan gambar berukuran penuh miliknya sendiri di memori.
+- Menutup ruang kerja, tab, atau jendela mengembalikan memori yang dipakainya ke macOS: dari enam ruang kerja, menutup lima menyisakan sekitar 96 MB, bukan 127 MB.

@@ -24,7 +24,7 @@ pub(super) fn run(step: &str) -> bool {
     }
     if let Some(query) = step.strip_prefix("palette:") {
         let (query, go) = query.strip_suffix("\\n").map_or((query, false), |query| (query, true));
-        let found = term_ui::palette::drive(query, go);
+        let found = ide_ui_terminal::palette::drive(query, go);
         println!("palette {query:?}: {:?}", &found[..found.len().min(5)]);
     } else if let Some(keys) = step.strip_prefix("copy:") {
         if let Some(view) = app().front().and_then(|window| window.focused_view()) {
@@ -44,7 +44,7 @@ pub(super) fn run(step: &str) -> bool {
         }
     } else if let Some(cell) = step.strip_prefix("click:") {
         let (line, column) = cell.split_once('.').unwrap_or((cell, "0"));
-        let point = term_session::Point {
+        let point = ide_terminal::Point {
             line: line.parse().unwrap_or(0),
             column: column.parse().unwrap_or(0),
         };
@@ -63,13 +63,13 @@ pub(super) fn run(step: &str) -> bool {
     } else if let Some(name) = step.strip_prefix("secure:") {
         println!(
             "secure {name}: manual {} on {} system {}",
-            term_ui::secure::manual(),
-            term_ui::secure::active(),
-            term_ui::secure::system_active()
+            ide_ui_terminal::secure::manual(),
+            ide_ui_terminal::secure::active(),
+            ide_ui_terminal::secure::system_active()
         );
     } else if let Some(name) = step.strip_prefix("clipboard:") {
         let text = objc2_app_kit::NSPasteboard::generalPasteboard()
-            .stringForType(term_render::constant!(objc2_app_kit::NSPasteboardTypeString))
+            .stringForType(ide_ui_terminal_render::constant!(objc2_app_kit::NSPasteboardTypeString))
             .map(|text| text.to_string());
         println!("clipboard {name}: {text:?}");
     } else if let Some(cell) = step.strip_prefix("doubleclick:") {
@@ -93,10 +93,10 @@ pub(super) fn run(step: &str) -> bool {
     } else if let Some(name) = step.strip_prefix("richclip:") {
         let pasteboard = objc2_app_kit::NSPasteboard::generalPasteboard();
         let rtf = pasteboard
-            .dataForType(term_render::constant!(objc2_app_kit::NSPasteboardTypeRTF))
+            .dataForType(ide_ui_terminal_render::constant!(objc2_app_kit::NSPasteboardTypeRTF))
             .map(|data| data.len());
         let html = pasteboard
-            .stringForType(term_render::constant!(objc2_app_kit::NSPasteboardTypeHTML))
+            .stringForType(ide_ui_terminal_render::constant!(objc2_app_kit::NSPasteboardTypeHTML))
             .map(|html| html.to_string());
         println!("richclip {name}: rtf {rtf:?} bytes, html {html:?}");
     } else {
@@ -114,7 +114,7 @@ fn frames(name: &str) {
         .iter()
         .filter_map(|tab| tab.terminal().map(|terminal| terminal.panes.sessions()))
         .flatten()
-        .filter_map(term_ui::find)
+        .filter_map(ide_ui_terminal::find)
         .map(|view| {
             let shown = if view.isHiddenOrHasHiddenAncestor()
                 || !view.window().is_some_and(|w| ide_ui_common::util::window_in_front(&w))
@@ -139,10 +139,12 @@ fn appearance(name: &str) {
         return;
     };
     let wanted = match name {
-        "light" => Some(term_render::constant!(NSAppearanceNameAqua)),
-        "dark" => Some(term_render::constant!(NSAppearanceNameDarkAqua)),
-        "light-contrast" => Some(term_render::constant!(NSAppearanceNameAccessibilityHighContrastAqua)),
-        "dark-contrast" => Some(term_render::constant!(
+        "light" => Some(ide_ui_terminal_render::constant!(NSAppearanceNameAqua)),
+        "dark" => Some(ide_ui_terminal_render::constant!(NSAppearanceNameDarkAqua)),
+        "light-contrast" => Some(ide_ui_terminal_render::constant!(
+            NSAppearanceNameAccessibilityHighContrastAqua
+        )),
+        "dark-contrast" => Some(ide_ui_terminal_render::constant!(
             NSAppearanceNameAccessibilityHighContrastDarkAqua
         )),
         _ => None,
@@ -153,12 +155,12 @@ fn appearance(name: &str) {
 }
 
 /// The screen cells `line:column`, each pair after the other, in `text` such as `3:4` or `0:2:5:9`.
-fn cells(text: &str) -> Vec<term_session::Point> {
+fn cells(text: &str) -> Vec<ide_terminal::Point> {
     let numbers: Vec<usize> = text.split(':').filter_map(|part| part.parse().ok()).collect();
     let (pairs, _) = numbers.as_chunks::<2>();
     pairs
         .iter()
-        .map(|&[line, column]| term_session::Point { line, column })
+        .map(|&[line, column]| ide_terminal::Point { line, column })
         .collect()
 }
 

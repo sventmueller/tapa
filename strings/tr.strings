@@ -49,6 +49,7 @@
 "Das Programm ist nicht installiert." = "Program yüklü değil.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Basılan sonraki kısayolu al; Escape vazgeçer";
 "Der Ordner des Arbeitsbereichs, in dem seine Tabs starten." = "Çalışma alanının klasörü; sekmeleri burada başlar.";
+"Der Schlüsselbund lehnt ab: {}" = "Anahtar Zinciri reddediyor: {}";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Dosya, profillerini [[profile]] tabloları olarak yazmıyor; lütfen bir metin düzenleyicide değiştirin.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Ayarlar dosyası geçerli bir TOML değil ve olduğu gibi bırakılıyor: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Ayarlar dosyası okunamıyor: {}";
@@ -354,17 +355,8 @@
 "Ordner auf diesem Mac …" = "Bu Mac’teki Klasör…";
 "Wo arbeitet der neue Arbeitsbereich?" = "Yeni çalışma alanı nerede çalışacak?";
 "Vorschlagsliste beim Tippen öffnen" = "Yazarken öneri listesini aç";
-"Sprachserver" = "Dil sunucusu";
-"Dev-Server" = "Geliştirme Sunucusu";
-"Debug-Adapter" = "Hata ayıklama bağdaştırıcısı";
-"Test" = "Test";
-"Werkzeug" = "Araç";
-"Agent-Befehl" = "Ajan komutu";
-"Prüfstation" = "Geçit";
-"{} · {} · PID {}" = "{} · {} · PID {}";
-"{} min" = "{} dk";
-"{} h" = "{} sa";
 "Schnell öffnen" = "Hızlı Aç";
 "Schnell öffnen …" = "Hızlı Aç…";
 "Datei suchen" = "Dosya Bul";
 "3D-Ansicht wechseln" = "3B Görünümü Değiştir";
+"Prozesse" = "İşlemler";

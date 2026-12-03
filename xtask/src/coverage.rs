@@ -230,13 +230,13 @@ mod tests {
     #[test]
     fn the_export_is_summed_by_crate_and_files_elsewhere_are_left_out() {
         let export = serde_json::json!({"data": [{"files": [
-            {"filename": "/r/crates/term-vt/src/a.rs", "summary": {"lines": {"count": 10, "covered": 5}}},
-            {"filename": "/r/crates/term-vt/src/b.rs", "summary": {"lines": {"count": 10, "covered": 10}}},
+            {"filename": "/r/crates/ide-vt/src/a.rs", "summary": {"lines": {"count": 10, "covered": 5}}},
+            {"filename": "/r/crates/ide-vt/src/b.rs", "summary": {"lines": {"count": 10, "covered": 10}}},
             {"filename": "/r/src/main.rs", "summary": {"lines": {"count": 4, "covered": 1}}},
             {"filename": "/splat/x.rs", "summary": {"lines": {"count": 4, "covered": 1}}}
         ]}]});
         let crates = by_crate(Path::new("/r"), &export).unwrap();
-        assert_eq!(crates["term-vt"], lines(15, 20));
+        assert_eq!(crates["ide-vt"], lines(15, 20));
         assert_eq!(crates["src"], lines(1, 4));
         assert_eq!(crates.len(), 2);
     }

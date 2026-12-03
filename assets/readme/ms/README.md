@@ -285,7 +285,7 @@ Masalah keselamatan dilaporkan secara peribadi, lihat [SECURITY.md](../../../SEC
 
 ## Untuk pembangun
 
-Anda memerlukan macOS 14 atau lebih baharu dengan Xcode Command Line Tools, Rust seperti yang dinamakan oleh `rust-toolchain.toml` (rustup dengan kedua-dua sasaran Mac untuk binaan universal), salinan checkout [splat](https://github.com/sventmueller/splat) dan [lowspeak](https://github.com/sventmueller/lowspeak) di sebelah repositori ini (`../splat`, `../lowspeak`), dan cmake untuk binaan dengan perencanaan.
+Anda memerlukan macOS 14 atau lebih baharu dengan Xcode Command Line Tools, Rust seperti yang dinamakan oleh `rust-toolchain.toml` (rustup dengan kedua-dua sasaran Mac untuk binaan universal), salinan checkout [splat](https://github.com/sventmueller/splat) dan [lowspeak](https://github.com/sventmueller/lowspeak) di sebelah repositori ini (`../splat`, `../lowspeak`), dan cmake untuk binaan dengan perencanaan. Tapa juga memerlukan checkout [dango](https://github.com/sventmueller/dango) di sebelah repositori ini (`../dango`), tempat crate yang dikongsinya dengan Dango berada.
 
 | Arahan | Fungsinya |
 |---|---|
@@ -323,6 +323,6 @@ Tapa dilesenkan di bawah mana-mana satu daripada
 - Lesen Apache, Versi 2.0 ([LICENSE-APACHE](../../../LICENSE-APACHE))
 - Lesen MIT ([LICENSE-MIT](../../../LICENSE-MIT))
 
-mengikut pilihan anda. Logo dalam `assets/simple-icons` membawa lesen masing-masing, lihat README di situ.
+mengikut pilihan anda. Logo dalam `../dango/assets/simple-icons` membawa lesen masing-masing, lihat README di situ.
 
 Melainkan anda menyatakan sebaliknya secara jelas, sebarang sumbangan yang sengaja dikemukakan untuk dimasukkan ke dalam Tapa oleh anda, seperti yang ditakrifkan dalam lesen Apache-2.0, akan dilesenkan dua kali seperti di atas, tanpa sebarang terma atau syarat tambahan.

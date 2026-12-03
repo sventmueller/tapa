@@ -1,11 +1,8 @@
 ## Espai de treball remot
 
-Quan el servidor no accepta cap altra sessió en una connexió, els terminals i els agents esperen que hi hagi lloc, i Tapa obre fins a tres connexions més en lloc d’una de separada per a cada sessió. Els agents reben els camins tal com són al servidor, i els agents ACP d’allà no reben cap servidor MCP d’aquest Mac.
-
-## Imatges
-
-Enganxar una imatge gran ja no atura la finestra; un missatge enviat mentrestant surt amb la seva imatge.
+- La llista de fitxers, Obre ràpidament, l’editor i la previsualització treballen sobre una còpia només de lectura de la carpeta en aquest Mac que segueix el servidor; un enllaç a la resposta d’un agent hi obre el fitxer. Desar, crear, canviar el nom i eliminar es fan al servidor, i desar només substitueix un fitxer que no hi hagi canviat mentrestant.
+- Git s’executa al servidor: estat, preparació, commit i push.
 
 ## Memòria
 
-Una pestanya d’agent en segon pla ja no conserva a la memòria una superfície de dibuix pròpia a mida completa.
+- Tancar un espai de treball, una pestanya o una finestra torna a macOS la memòria que feia servir: amb sis espais de treball, tancar-ne cinc deixa uns 96 MB en lloc de 127 MB.
