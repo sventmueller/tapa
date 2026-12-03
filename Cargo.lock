@@ -4507,7 +4507,7 @@ dependencies = [
 
 [[package]]
 name = "tapa"
-version = "1.0.18"
+version = "1.0.19"
 dependencies = [
  "block2",
  "ide-acp",
@@ -4562,7 +4562,7 @@ dependencies = [
 
 [[package]]
 name = "term-config"
-version = "1.0.18"
+version = "1.0.19"
 dependencies = [
  "ide-core",
  "ide-terminal-config",
@@ -4574,14 +4574,14 @@ dependencies = [
 
 [[package]]
 name = "term-product"
-version = "1.0.18"
+version = "1.0.19"
 dependencies = [
  "term-workspace-hack",
 ]
 
 [[package]]
 name = "term-seal"
-version = "1.0.18"
+version = "1.0.19"
 dependencies = [
  "ide-core",
  "objc2-core-foundation",
@@ -4591,7 +4591,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-panes"
-version = "1.0.18"
+version = "1.0.19"
 dependencies = [
  "ide-core",
  "objc2",
@@ -4602,7 +4602,7 @@ dependencies = [
 
 [[package]]
 name = "term-workspace-hack"
-version = "1.0.18"
+version = "1.0.19"
 dependencies = [
  "objc2-security",
 ]
@@ -5413,7 +5413,7 @@ checksum = "9440ea3e5aeabb0ac63af70daf835274065238cdd0cec83418f417eae38bacee"
 
 [[package]]
 name = "xtask"
-version = "1.0.18"
+version = "1.0.19"
 dependencies = [
  "serde",
  "serde_json",
