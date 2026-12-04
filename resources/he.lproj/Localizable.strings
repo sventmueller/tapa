@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "לבטל את השינויים בקטע זה?";
 "Abschnitt vormerken" = "סימון הקטע ל-Commit";
 "Abschnitt zurücknehmen" = "ביטול סימון הקטע";
+"Abschnitt {} von {} in {} annehmen" = "קבלת קטע {} מתוך {} ב-{}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "קטע {} מתוך {}: שורות ישנות מ-{}, שורות חדשות מ-{}";
 "Achsen:" = "צירים:";
 "Adresse" = "כתובת";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "ההתחברות ל-Copilot נכשלה";
 "Anmeldung für „{}“ ausfüllen" = "מילוי פרטי התחברות עבור ״{}״";
 "Anmeldung nötig" = "נדרשת התחברות";
+"Annehmen" = "קבלה";
 "Anteil am Bildschirm, von 0,1 bis 1" = "חלק מהמסך, מ־0.1 עד 1";
 "Anthropic-kompatibel" = "תואם Anthropic";
 "Antwort" = "תשובה";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "פקודות שרצות באירועים";
 "Befehlspalette …" = "לוח פקודות…";
 "Befehlszeile" = "שורת פקודה";
+"Befund des Prüfers" = "ממצא הסוקר";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "מתחיל סשן חדש בכרטיסיה חדשה";
 "Bei GitHub anmelden" = "התחברות ל-GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "עבור שרת פיתוח, באפשרותך לתת אמון באישור עד לסיום היישום.";
@@ -539,6 +542,7 @@
 "Dunkel" = "כהה";
 "Dunkel:" = "כהה:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "ב-״{}״. בקבצים פתוחים ⌘Z מבטל זאת; האחרים נשמרים מיד.";
+"Durchgesehen" = "נצפה";
 "Durchgestrichen" = "קו חוצה";
 "E20: Markierung nicht gesetzt" = "‏E20: הסימון לא הוגדר";
 "E21: Kann keine Änderungen machen" = "‏E21: לא ניתן לבצע שינויים";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "פעולות Commit נוספות";
 "Weitere Elemente" = "רכיבים נוספים";
 "Weitere Ordner" = "תיקיות נוספות";
+"Weitere {} Zeilen zeigen" = "הצגת עוד {} שורות";
 "Weitersuchen" = "חפש את הבא";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "לא ברור מאיזה ספק יש להתנתק. יש להתנתק עם ״opencode auth logout״ במסוף.";
 "Weniger zeigen" = "הצגת פחות";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "יעד: {}";
 "Zitat" = "ציטוט";
 "Zoomen" = "הגדל/הקטן";
+"Zu prüfende Änderungen" = "שינויים לסקירה";
 "Zu viele Anfragen, der Anbieter bremst" = "יותר מדי בקשות; הספק מאט את הקצב";
 "Zugangs-Token" = "טוקן גישה";
 "Zuletzt gemeldet: {}" = "דיווח אחרון: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "‏{} תוצאות הוחלפו ב-{} קבצים";
 "{} Werkzeugaufrufe" = "{} קריאות לכלים";
 "{} Werkzeuge" = "כלים: {}";
+"{} Zeilen hinzugefügt, {} entfernt" = "נוספו {} שורות, הוסרו {}";
 "{} abgelehnt" = "השימוש ב-{} נדחה";
 "{} auf GitHub" = "{} ב-GitHub";
 "{} ausblenden" = "הסתר את {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "‏{} אינו מציע ארגז חול שניתן להפעיל כאן";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "‏{} כבר אינו מציע את {}. יש לבחור מודל אחר בהגדרות, תחת ״הכתבה״.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "‏{} דורש מפתח; יש להזין אותו בהגדרות, תחת ״סוכן״.";
+"{} durchgesehen" = "נצפו {}";
 "{} eingeschaltet" = "הפעלת {}";
 "{} entfernen" = "הסרת {}";
 "{} enthält Binärdaten." = "הקובץ {} מכיל נתונים בינאריים.";

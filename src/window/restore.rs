@@ -3,6 +3,7 @@
 
 use ide_ui_common::workspace_host::TabId;
 use std::cell::{Cell, RefCell};
+use std::collections::VecDeque;
 use std::rc::Rc;
 use std::time::Duration;
 
@@ -100,13 +101,16 @@ impl Window {
         };
         let mut selected = scratch.id;
         let mut with_agents = Vec::new();
+        let mut later = VecDeque::new();
         for (index, stored) in saved.workspaces.iter().enumerate() {
             let Some(Plan { hosted, eager }) = rules::plan(saved, index, &scratch.base) else {
                 continue;
             };
             let workspace = reopen.workspace(stored, eager);
-            if hosted {
+            if hosted && eager {
                 with_agents.push((workspace.clone(), stored));
+            } else if hosted {
+                later.push_back((workspace.clone(), stored.clone()));
             }
             if saved.selected == Some(index) {
                 selected = workspace.id;
@@ -137,7 +141,17 @@ impl Window {
         window.workspaces.select(selected);
         window.show_workspace(selected, None);
         window.focus_active();
+        if !later.is_empty() {
+            window.hosting_later.set(true);
+            let next = Rc::clone(&window);
+            ide_core::main_thread::after_frame(move || host_later(next, later, look));
+        }
         window
+    }
+
+    /// Whether the hosted tabs of workspaces off screen are still to come back, before which nothing is stored.
+    pub(crate) fn hosting_later(&self) -> bool {
+        self.hosting_later.get()
     }
 
     /// A restored tab taking the keyboard starts before the next key can arrive.
@@ -309,6 +323,43 @@ impl Reopen<'_> {
             ide_core::main_thread::after_frame(|| ide_core::main_after(SHELL_START_GAP, start_next_shell_tab));
         }
     }
+}
+
+/// Opens the agent, browser and editor tabs of the workspaces off screen in `later` again, one workspace after each
+/// frame; nothing is stored until all are back, so that a quit before keeps them.
+fn host_later(window: Rc<Window>, mut later: VecDeque<(Rc<Workspace>, SavedWorkspace)>, look: Look) {
+    if crate::quit::left() {
+        return;
+    }
+    let next = later.pop_front().filter(|_| !window.closing.get());
+    let Some((workspace, stored)) = next else {
+        window.hosting_later.set(false);
+        crate::restore::changed();
+        return;
+    };
+    if window.workspaces.get(workspace.id).is_some() {
+        let shown = window.workspaces.selected_id();
+        let front = workspace.tabs.borrow().selected_id();
+        // A workspace that shows by now takes its tabs into its group on screen, the others keep them off screen.
+        let on_screen = shown == Some(workspace.id);
+        window.restoring.set(!on_screen);
+        let reopen = Reopen {
+            window: &window,
+            look,
+            place: Cell::new(None),
+        };
+        reopen.hosted(&workspace, &stored);
+        window.restoring.set(false);
+        if let Some(shown) = shown {
+            window.workspaces.select(shown);
+        }
+        if on_screen && let Some(front) = front {
+            window.select(front.get());
+        }
+    }
+    ide_core::main_thread::after_frame(move || host_later(window, later, look));
+    // The next frame comes only with the run loop's next turn, which this empty job brings about.
+    ide_core::main_soon(|| {});
 }
 
 /// The tab groups on screen of `workspace` but the one with its tab in front, by the places of their tabs among

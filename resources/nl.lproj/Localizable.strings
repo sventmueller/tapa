@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Deze hunk weggooien?";
 "Abschnitt vormerken" = "Stage hunk";
 "Abschnitt zurücknehmen" = "Unstage hunk";
+"Abschnitt {} von {} in {} annehmen" = "Accepteer hunk {} van {} in {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Hunk {} van {}: oude regels vanaf {}, nieuwe regels vanaf {}";
 "Achsen:" = "Assen:";
 "Adresse" = "Adres";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Inloggen bij Copilot mislukt";
 "Anmeldung für „{}“ ausfüllen" = "Vul inloggegevens in voor '{}'";
 "Anmeldung nötig" = "Inloggen vereist";
+"Annehmen" = "Accepteer";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Deel van het scherm, van 0,1 tot 1";
 "Anthropic-kompatibel" = "Compatibel met Anthropic";
 "Antwort" = "Antwoord";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Commando's die bij gebeurtenissen worden uitgevoerd";
 "Befehlspalette …" = "Opdrachtpalet…";
 "Befehlszeile" = "Opdrachtregel";
+"Befund des Prüfers" = "Bevinding van de reviewer";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Start een nieuwe sessie in een nieuw tabblad";
 "Bei GitHub anmelden" = "Log in bij GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Bij een ontwikkelserver kun je het certificaat vertrouwen tot de app stopt.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Donker";
 "Dunkel:" = "Donker:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Door '{}'. In geopende bestanden draait ⌘Z dat terug; de andere worden meteen bewaard.";
+"Durchgesehen" = "Bekeken";
 "Durchgestrichen" = "Doorgehaald";
 "E20: Markierung nicht gesetzt" = "E20: Markering is niet ingesteld";
 "E21: Kann keine Änderungen machen" = "E21: kan geen veranderingen maken";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Meer commitacties";
 "Weitere Elemente" = "Meer onderdelen";
 "Weitere Ordner" = "Andere mappen";
+"Weitere {} Zeilen zeigen" = "Toon nog {} regels";
 "Weitersuchen" = "Zoek volgende";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Het is niet duidelijk bij welke aanbieder je moet uitloggen. Log uit met 'opencode auth logout' in Terminal.";
 "Weniger zeigen" = "Toon minder";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Doel: {}";
 "Zitat" = "Citaat";
 "Zoomen" = "Zoom";
+"Zu prüfende Änderungen" = "Te reviewen wijzigingen";
 "Zu viele Anfragen, der Anbieter bremst" = "Te veel verzoeken; de aanbieder remt af";
 "Zugangs-Token" = "Toegangstoken";
 "Zuletzt gemeldet: {}" = "Laatst gemeld: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{} resultaten vervangen in {} bestanden";
 "{} Werkzeugaufrufe" = "{} toolaanroepen";
 "{} Werkzeuge" = "{} tools";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} regels toegevoegd, {} verwijderd";
 "{} abgelehnt" = "{} geweigerd";
 "{} auf GitHub" = "{} op GitHub";
 "{} ausblenden" = "Verberg {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} biedt geen sandbox die hier kan worden ingeschakeld";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} biedt {} niet meer aan. Kies een ander model bij Instellingen onder Dicteerfunctie.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} heeft een sleutel nodig; voer die in bij Instellingen onder 'Agent'.";
+"{} durchgesehen" = "{} bekeken";
 "{} eingeschaltet" = "{} aan";
 "{} entfernen" = "Verwijder {}";
 "{} enthält Binärdaten." = "{} bevat binaire gegevens.";

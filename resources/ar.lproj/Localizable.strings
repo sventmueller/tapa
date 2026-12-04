@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "هل تريد تجاهل هذا المقطع؟";
 "Abschnitt vormerken" = "تجهيز المقطع";
 "Abschnitt zurücknehmen" = "إلغاء تجهيز المقطع";
+"Abschnitt {} von {} in {} annehmen" = "قبول المقطع {} من {} في {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "المقطع {} من {}: الأسطر القديمة من {}، والأسطر الجديدة من {}";
 "Achsen:" = "المحاور:";
 "Adresse" = "العنوان";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "فشل تسجيل الدخول إلى Copilot";
 "Anmeldung für „{}“ ausfüllen" = "تعبئة بيانات تسجيل الدخول لـ “{}”";
 "Anmeldung nötig" = "يلزم تسجيل الدخول";
+"Annehmen" = "قبول";
 "Anteil am Bildschirm, von 0,1 bis 1" = "نسبة من الشاشة، من 0.1 إلى 1";
 "Anthropic-kompatibel" = "متوافق مع Anthropic";
 "Antwort" = "رد";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "أوامر تعمل عند وقوع أحداث";
 "Befehlspalette …" = "لوحة الأوامر…";
 "Befehlszeile" = "سطر الأوامر";
+"Befund des Prüfers" = "ملاحظة المراجِع";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "يبدأ جلسة جديدة في علامة تبويب جديدة";
 "Bei GitHub anmelden" = "تسجيل الدخول إلى GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "بالنسبة لخادم تطوير، يمكنك الوثوق بالشهادة حتى إنهاء التطبيق.";
@@ -539,6 +542,7 @@
 "Dunkel" = "داكن";
 "Dunkel:" = "داكن:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "بـ “{}”. في الملفات المفتوحة يتراجع ⌘Z عن ذلك، أما الملفات الأخرى فتُحفظ فورًا.";
+"Durchgesehen" = "تمت المعاينة";
 "Durchgestrichen" = "يتوسطه خط";
 "E20: Markierung nicht gesetzt" = "‏E20: العلامة غير معيّنة";
 "E21: Kann keine Änderungen machen" = "‏E21: لا يمكن إجراء تغييرات";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "مزيد من إجراءات Commit";
 "Weitere Elemente" = "مزيد من العناصر";
 "Weitere Ordner" = "مجلدات إضافية";
+"Weitere {} Zeilen zeigen" = "إظهار أسطر إضافية ({})";
 "Weitersuchen" = "بحث عن التالي";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "ليس واضحًا من أي مزوّد يجب تسجيل الخروج. سجّل الخروج باستخدام “opencode auth logout” في الوحدة الطرفية.";
 "Weniger zeigen" = "إظهار أقل";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "الوجهة: {}";
 "Zitat" = "اقتباس";
 "Zoomen" = "تكبير/تصغير";
+"Zu prüfende Änderungen" = "تغييرات للمراجعة";
 "Zu viele Anfragen, der Anbieter bremst" = "طلبات كثيرة جدًا، والمزوّد يبطئ الاستجابة";
 "Zugangs-Token" = "رمز الوصول المميز";
 "Zuletzt gemeldet: {}" = "آخر ما تم الإبلاغ عنه: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "تم استبدال {} نتيجة في {} من الملفات";
 "{} Werkzeugaufrufe" = "استدعاءات الأدوات: {}";
 "{} Werkzeuge" = "الأدوات: {}";
+"{} Zeilen hinzugefügt, {} entfernt" = "أسطر مضافة: {}، محذوفة: {}";
 "{} abgelehnt" = "تم رفض {}";
 "{} auf GitHub" = "{} على GitHub";
 "{} ausblenden" = "إخفاء {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "لا يوفر {} بيئة معزولة يمكن تفعيلها هنا";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "لم يعد {} يوفر {}. اختر نموذجًا آخر في الإعدادات ضمن الإملاء.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "يحتاج {} إلى مفتاح؛ أدخله في الإعدادات ضمن “الوكيل”.";
+"{} durchgesehen" = "تمت معاينة {}";
 "{} eingeschaltet" = "تفعيل {}";
 "{} entfernen" = "إزالة {}";
 "{} enthält Binärdaten." = "يحتوي {} على بيانات ثنائية.";

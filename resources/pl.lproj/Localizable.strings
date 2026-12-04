@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Odrzucić ten fragment?";
 "Abschnitt vormerken" = "Przygotuj fragment";
 "Abschnitt zurücknehmen" = "Cofnij przygotowanie fragmentu";
+"Abschnitt {} von {} in {} annehmen" = "Akceptuj fragment {} z {} w {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Fragment {} z {}: stare wiersze od {}, nowe wiersze od {}";
 "Achsen:" = "Osie:";
 "Adresse" = "Adres";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Logowanie do Copilota nie powiodło się";
 "Anmeldung für „{}“ ausfüllen" = "Wypełnij dane logowania dla „{}”";
 "Anmeldung nötig" = "Wymagane zalogowanie";
+"Annehmen" = "Akceptuj";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Część ekranu, od 0,1 do 1";
 "Anthropic-kompatibel" = "Zgodny z Anthropic";
 "Antwort" = "Odpowiedź";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Polecenia uruchamiane przy zdarzeniach";
 "Befehlspalette …" = "Paleta poleceń…";
 "Befehlszeile" = "Wiersz poleceń";
+"Befund des Prüfers" = "Ustalenie recenzenta";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Rozpoczyna nową sesję w nowej karcie";
 "Bei GitHub anmelden" = "Zaloguj się do GitHuba";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "W przypadku serwera deweloperskiego możesz ufać certyfikatowi do zakończenia aplikacji.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Ciemny";
 "Dunkel:" = "Ciemny:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Na „{}”. W otwartych plikach ⌘Z to cofa; pozostałe są od razu zachowywane.";
+"Durchgesehen" = "Przejrzane";
 "Durchgestrichen" = "Przekreślenie";
 "E20: Markierung nicht gesetzt" = "E20: Zakładka nienastawiona";
 "E21: Kann keine Änderungen machen" = "E21: Nie mogę wykonać zmian";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Więcej czynności commitu";
 "Weitere Elemente" = "Więcej elementów";
 "Weitere Ordner" = "Dodatkowe foldery";
+"Weitere {} Zeilen zeigen" = "Pokaż dalsze wiersze ({})";
 "Weitersuchen" = "Znajdź następny";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nie wiadomo, z którego dostawcy się wylogować. Wyloguj się poleceniem „opencode auth logout” w Terminalu.";
 "Weniger zeigen" = "Pokaż mniej";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Cel: {}";
 "Zitat" = "Cytat";
 "Zoomen" = "Zmień wielkość";
+"Zu prüfende Änderungen" = "Zmiany do przejrzenia";
 "Zu viele Anfragen, der Anbieter bremst" = "Zbyt wiele zapytań; dostawca zwalnia";
 "Zugangs-Token" = "Token dostępu";
 "Zuletzt gemeldet: {}" = "Ostatnio zgłoszono: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "Zastąpione wyniki: {} (pliki: {})";
 "{} Werkzeugaufrufe" = "wywołania narzędzi: {}";
 "{} Werkzeuge" = "Narzędzia: {}";
+"{} Zeilen hinzugefügt, {} entfernt" = "Dodane wiersze: {}, usunięte: {}";
 "{} abgelehnt" = "{} – odmowa";
 "{} auf GitHub" = "{} w serwisie GitHub";
 "{} ausblenden" = "Ukryj {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} nie oferuje piaskownicy, którą można tu włączyć";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} nie oferuje już {}. Wybierz inny model w Ustawieniach w sekcji Dyktowanie.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} potrzebuje klucza; wpisz go w Ustawieniach w sekcji „Agent”.";
+"{} durchgesehen" = "Przejrzane: {}";
 "{} eingeschaltet" = "{} – włączone";
 "{} entfernen" = "Usuń {}";
 "{} enthält Binärdaten." = "{} zawiera dane binarne.";

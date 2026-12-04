@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "이 헝크를 폐기하겠습니까?";
 "Abschnitt vormerken" = "헝크 스테이징";
 "Abschnitt zurücknehmen" = "헝크 스테이징 취소";
+"Abschnitt {} von {} in {} annehmen" = "헝크 {}/{} 검수 완료({})";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "헝크 {}/{}: 이전 줄은 {}부터, 새로운 줄은 {}부터";
 "Achsen:" = "축:";
 "Adresse" = "주소";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Copilot 로그인 실패";
 "Anmeldung für „{}“ ausfüllen" = "‘{}’의 로그인 정보 채우기";
 "Anmeldung nötig" = "로그인 필요";
+"Annehmen" = "검수 완료";
 "Anteil am Bildschirm, von 0,1 bis 1" = "화면 비율, 0.1에서 1까지";
 "Anthropic-kompatibel" = "Anthropic 호환";
 "Antwort" = "응답";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "이벤트 발생 시 실행되는 명령";
 "Befehlspalette …" = "명령어 팔레트…";
 "Befehlszeile" = "명령어 행";
+"Befund des Prüfers" = "검토자의 발견 사항";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "새로운 탭에서 새로운 세션을 시작합니다";
 "Bei GitHub anmelden" = "GitHub에 로그인";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "개발 서버의 경우 앱을 종료할 때까지 인증서를 신뢰할 수 있습니다.";
@@ -539,6 +542,7 @@
 "Dunkel" = "다크";
 "Dunkel:" = "다크:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "‘{}’(으)로 대치합니다. 열린 파일에서는 ⌘Z로 실행 취소할 수 있으며, 나머지 파일은 즉시 저장됩니다.";
+"Durchgesehen" = "확인함";
 "Durchgestrichen" = "취소선";
 "E20: Markierung nicht gesetzt" = "E20: 마크가 설정되어 있지 않습니다";
 "E21: Kann keine Änderungen machen" = "E21: 바꿀 수 없음";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "추가 커밋 동작";
 "Weitere Elemente" = "기타 요소";
 "Weitere Ordner" = "추가 폴더";
+"Weitere {} Zeilen zeigen" = "{}줄 더 보기";
 "Weitersuchen" = "다음 찾기";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "어느 제공자에서 로그아웃해야 할지 불분명합니다. 터미널에서 ‘opencode auth logout’으로 로그아웃하십시오.";
 "Weniger zeigen" = "간단히 보기";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "대상: {}";
 "Zitat" = "인용";
 "Zoomen" = "확대/축소";
+"Zu prüfende Änderungen" = "검토할 변경 사항";
 "Zu viele Anfragen, der Anbieter bremst" = "요청이 너무 많아 제공자가 속도를 늦추고 있습니다";
 "Zugangs-Token" = "액세스 토큰";
 "Zuletzt gemeldet: {}" = "마지막 보고: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "결과 {}개(파일 {}개)를 대치함";
 "{} Werkzeugaufrufe" = "도구 호출 {}회";
 "{} Werkzeuge" = "도구 {}개";
+"{} Zeilen hinzugefügt, {} entfernt" = "{}줄 추가됨, {}줄 제거됨";
 "{} abgelehnt" = "{} 거부됨";
 "{} auf GitHub" = "GitHub의 {}";
 "{} ausblenden" = "{} 가리기";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{}은(는) 여기에서 켤 수 있는 샌드박스를 제공하지 않습니다";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{}은(는) 더 이상 {}을(를) 제공하지 않습니다. 설정의 받아쓰기에서 다른 모델을 선택하십시오.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{}에는 키가 필요합니다. 설정의 ‘에이전트’에서 입력하십시오.";
+"{} durchgesehen" = "{} 확인함";
 "{} eingeschaltet" = "{} 켬";
 "{} entfernen" = "{} 제거";
 "{} enthält Binärdaten." = "{}에 바이너리 데이터가 있습니다.";

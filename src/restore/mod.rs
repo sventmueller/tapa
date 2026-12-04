@@ -198,7 +198,7 @@ pub(crate) fn save() {
     }
     let Some(app) = try_app() else { return };
     crate::window::store_last_window();
-    if HELD.load(Ordering::Relaxed) {
+    if HELD.load(Ordering::Relaxed) || app.windows.borrow().iter().any(|window| window.hosting_later()) {
         return;
     }
     let config = app.config();

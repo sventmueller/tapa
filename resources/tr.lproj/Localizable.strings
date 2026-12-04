@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Bu parça atılsın mı?";
 "Abschnitt vormerken" = "Parçayı Hazırla";
 "Abschnitt zurücknehmen" = "Parçayı Hazırlıktan Çıkar";
+"Abschnitt {} von {} in {} annehmen" = "Parça {} / {} Kabul Et ({} içinde)";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Parça {} / {}: eski satırlar {}. satırdan, yeni satırlar {}. satırdan itibaren";
 "Achsen:" = "Eksenler:";
 "Adresse" = "Adres";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Copilot girişi başarısız oldu";
 "Anmeldung für „{}“ ausfüllen" = "Giriş Bilgilerini Doldur: “{}”";
 "Anmeldung nötig" = "Giriş Gerekli";
+"Annehmen" = "Kabul Et";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Ekranın oranı, 0,1 ile 1 arası";
 "Anthropic-kompatibel" = "Anthropic uyumlu";
 "Antwort" = "Yanıt";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Olaylarda çalışan komutlar";
 "Befehlspalette …" = "Komut Paleti…";
 "Befehlszeile" = "Komut satırı";
+"Befund des Prüfers" = "İnceleyicinin bulgusu";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Yeni bir sekmede yeni bir oturum başlatır";
 "Bei GitHub anmelden" = "GitHub’a Giriş Yap";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Bir geliştirme sunucusu için sertifikaya uygulamadan çıkana kadar güvenebilirsiniz.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Koyu";
 "Dunkel:" = "Koyu:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "“{}” ile. Açık dosyalarda ⌘Z bunu geri alır; diğerleri hemen kaydedilir.";
+"Durchgesehen" = "Görüldü";
 "Durchgestrichen" = "Üstü Çizgili";
 "E20: Markierung nicht gesetzt" = "E20: İm ayarlanmamış";
 "E21: Kann keine Änderungen machen" = "E21: Değişiklik yapılamıyor";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Diğer Commit İşlemleri";
 "Weitere Elemente" = "Diğer Öğeler";
 "Weitere Ordner" = "Diğer Klasörler";
+"Weitere {} Zeilen zeigen" = "{} Satır Daha Göster";
 "Weitersuchen" = "Sonrakini Bul";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Hangi sağlayıcıdan çıkış yapılacağı belli değil. Terminal’de “opencode auth logout” ile çıkış yapın.";
 "Weniger zeigen" = "Daha Az Göster";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Hedef: {}";
 "Zitat" = "Alıntı";
 "Zoomen" = "Yakınlaştır/Uzaklaştır";
+"Zu prüfende Änderungen" = "İncelenecek Değişiklikler";
 "Zu viele Anfragen, der Anbieter bremst" = "Çok fazla istek, sağlayıcı yavaşlatıyor";
 "Zugangs-Token" = "Erişim Token’ı";
 "Zuletzt gemeldet: {}" = "Son bildirilen: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{} sonuç, {} dosyada değiştirildi";
 "{} Werkzeugaufrufe" = "{} araç çağrısı";
 "{} Werkzeuge" = "{} araç";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} satır eklendi, {} satır silindi";
 "{} abgelehnt" = "Reddedildi: {}";
 "{} auf GitHub" = "GitHub’da {}";
 "{} ausblenden" = "{} Uygulamasını Gizle";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} burada açılabilecek bir korumalı alan sunmuyor";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} artık {} modelini sunmuyor. Ayarlar’da “Dikte” altında başka bir model seçin.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} için bir anahtar gerekiyor; Ayarlar’da “Ajan” altında girin.";
+"{} durchgesehen" = "{} görüldü";
 "{} eingeschaltet" = "{} açık";
 "{} entfernen" = "Kaldır: {}";
 "{} enthält Binärdaten." = "{} ikili veri içeriyor.";

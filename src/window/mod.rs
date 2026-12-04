@@ -64,6 +64,8 @@ pub(crate) struct Window {
     closing: Cell<bool>,
     /// Set while the window opens again from what was stored, so that tabs coming back stay off screen until all are.
     restoring: Cell<bool>,
+    /// Set until the hosted tabs of the workspaces off screen came back after the window showed.
+    hosting_later: Cell<bool>,
     /// The sidebar setting the window last followed, so that reading the settings again changes the sidebar only
     /// when that setting changed.
     sidebar_setting: Cell<bool>,
@@ -124,6 +126,7 @@ impl Window {
             quick: OnceCell::new(),
             closing: Cell::new(false),
             restoring: Cell::new(false),
+            hosting_later: Cell::new(false),
             refresh_queued: Cell::new(false),
             away: RefCell::new(Departures::default()),
             sidebar_setting: Cell::new(app.config().window.sidebar),

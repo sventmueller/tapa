@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Απόρριψη αυτού του τμήματος;";
 "Abschnitt vormerken" = "Stage τμήματος";
 "Abschnitt zurücknehmen" = "Unstage τμήματος";
+"Abschnitt {} von {} in {} annehmen" = "Αποδοχή τμήματος {} από {} στο {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Τμήμα {} από {}: παλιές γραμμές από {}, νέες γραμμές από {}";
 "Achsen:" = "Άξονες:";
 "Adresse" = "Διεύθυνση";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Η σύνδεση στο Copilot απέτυχε";
 "Anmeldung für „{}“ ausfüllen" = "Συμπλήρωση στοιχείων σύνδεσης για «{}»";
 "Anmeldung nötig" = "Απαιτείται σύνδεση";
+"Annehmen" = "Αποδοχή";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Τμήμα της οθόνης, από 0,1 έως 1";
 "Anthropic-kompatibel" = "Συμβατό με Anthropic";
 "Antwort" = "Απάντηση";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Εντολές που εκτελούνται σε συμβάντα";
 "Befehlspalette …" = "Παλέτα εντολών…";
 "Befehlszeile" = "Γραμμή εντολών";
+"Befund des Prüfers" = "Εύρημα αξιολογητή";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Ξεκινά μια νέα συνεδρία σε νέα καρτέλα";
 "Bei GitHub anmelden" = "Σύνδεση στο GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Για έναν διακομιστή ανάπτυξης, μπορείτε να εμπιστευτείτε το πιστοποιητικό μέχρι τον τερματισμό της εφαρμογής.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Σκουρόχρωμη";
 "Dunkel:" = "Σκοτεινό:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Με «{}». Στα ανοιχτά αρχεία το ⌘Z το αναιρεί· τα υπόλοιπα αποθηκεύονται αμέσως.";
+"Durchgesehen" = "Προβλήθηκε";
 "Durchgestrichen" = "Διακριτή διαγραφή";
 "E20: Markierung nicht gesetzt" = "E20: Το σημάδι δεν έχει οριστεί";
 "E21: Kann keine Änderungen machen" = "E21: Δεν είναι δυνατές οι αλλαγές";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Περισσότερες ενέργειες commit";
 "Weitere Elemente" = "Περισσότερα στοιχεία";
 "Weitere Ordner" = "Επιπλέον φάκελοι";
+"Weitere {} Zeilen zeigen" = "Εμφάνιση {} ακόμη γραμμών";
 "Weitersuchen" = "Εύρεση επόμενου";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Δεν είναι σαφές από ποιον πάροχο πρέπει να γίνει αποσύνδεση. Αποσυνδεθείτε με «opencode auth logout» στο Τερματικό.";
 "Weniger zeigen" = "Εμφάνιση λιγότερων";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Προορισμός: {}";
 "Zitat" = "Παράθεση";
 "Zoomen" = "Ζουμ";
+"Zu prüfende Änderungen" = "Αλλαγές προς αξιολόγηση";
 "Zu viele Anfragen, der Anbieter bremst" = "Πάρα πολλά αιτήματα, ο πάροχος περιορίζει τον ρυθμό";
 "Zugangs-Token" = "Token πρόσβασης";
 "Zuletzt gemeldet: {}" = "Τελευταία αναφορά: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "Αντικαταστάθηκαν {} αποτελέσματα σε {} αρχεία";
 "{} Werkzeugaufrufe" = "{} κλήσεις εργαλείων";
 "{} Werkzeuge" = "{} εργαλεία";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} γραμμές προστέθηκαν, {} αφαιρέθηκαν";
 "{} abgelehnt" = "Απορρίφθηκε: {}";
 "{} auf GitHub" = "Το {} στο GitHub";
 "{} ausblenden" = "Απόκρυψη {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "Το {} δεν προσφέρει sandbox που να μπορεί να ενεργοποιηθεί εδώ";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "Το {} δεν προσφέρει πλέον το {}. Επιλέξτε άλλο μοντέλο στις Ρυθμίσεις, στην ενότητα «Υπαγόρευση».";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Το {} χρειάζεται κλειδί. Καταχωρίστε το στις Ρυθμίσεις, στην ενότητα «Πράκτορας».";
+"{} durchgesehen" = "{} προβλήθηκαν";
 "{} eingeschaltet" = "{} ενεργό";
 "{} entfernen" = "Αφαίρεση {}";
 "{} enthält Binärdaten." = "Το {} περιέχει δυαδικά δεδομένα.";

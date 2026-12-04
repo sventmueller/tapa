@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Želite zavreči ta odsek?";
 "Abschnitt vormerken" = "Pripravi odsek za commit";
 "Abschnitt zurücknehmen" = "Prekliči pripravo odseka";
+"Abschnitt {} von {} in {} annehmen" = "Sprejmi odsek {} od {} v {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Odsek {} od {}: stare vrstice od {}, nove vrstice od {}";
 "Achsen:" = "Osi:";
 "Adresse" = "Naslov";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Prijava v Copilot ni uspela";
 "Anmeldung für „{}“ ausfüllen" = "Izpolni podatke za vpis v »{}«";
 "Anmeldung nötig" = "Potreben je vpis";
+"Annehmen" = "Sprejmi";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Delež zaslona, od 0,1 do 1";
 "Anthropic-kompatibel" = "Združljivo z Anthropic";
 "Antwort" = "Odgovor";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Ukazi, ki se zaženejo ob dogodkih";
 "Befehlspalette …" = "Paleta ukazov…";
 "Befehlszeile" = "Ukazna vrstica";
+"Befund des Prüfers" = "Ugotovitev pregledovalca";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Začne novo sejo v novem zavihku";
 "Bei GitHub anmelden" = "Vpiši se v GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Pri razvojnem strežniku lahko potrdilu zaupate, dokler ne zaprete aplikacije.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Temen";
 "Dunkel:" = "Temno:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Z »{}«. V odprtih datotekah ⌘Z to razveljavi, ostale se takoj shranijo.";
+"Durchgesehen" = "Pregledano";
 "Durchgestrichen" = "Prečrtano";
 "E20: Markierung nicht gesetzt" = "E20: Oznaka ni nastavljena";
 "E21: Kann keine Änderungen machen" = "E21: Sprememb ni mogoče narediti";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Več dejanj za commit";
 "Weitere Elemente" = "Več elementov";
 "Weitere Ordner" = "Dodatne mape";
+"Weitere {} Zeilen zeigen" = "Prikaži dodatne vrstice ({})";
 "Weitersuchen" = "Najdi naslednje";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Ni jasno, pri katerem ponudniku se je treba izpisati. Izpišite se z ukazom »opencode auth logout« v Terminalu.";
 "Weniger zeigen" = "Prikaži manj";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Cilj: {}";
 "Zitat" = "Citat";
 "Zoomen" = "Povečaj";
+"Zu prüfende Änderungen" = "Spremembe za pregled";
 "Zu viele Anfragen, der Anbieter bremst" = "Preveč zahtev, ponudnik upočasnjuje";
 "Zugangs-Token" = "Žeton za dostop";
 "Zuletzt gemeldet: {}" = "Nazadnje sporočeno: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "Zamenjani rezultati: {} · datoteke: {}";
 "{} Werkzeugaufrufe" = "Klici orodij: {}";
 "{} Werkzeuge" = "Orodij: {}";
+"{} Zeilen hinzugefügt, {} entfernt" = "Dodane vrstice: {}, odstranjene: {}";
 "{} abgelehnt" = "{}: zavrnjeno";
 "{} auf GitHub" = "{} na GitHubu";
 "{} ausblenden" = "Skrij {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} ne ponuja peskovnika, ki bi ga bilo mogoče vklopiti tukaj";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "Storitev {} ne ponuja več modela {}. V nastavitvah pod Narekovanje izberite drug model.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} potrebuje ključ; vnesite ga v nastavitvah pod »Agent«.";
+"{} durchgesehen" = "Pregledano: {}";
 "{} eingeschaltet" = "{}: vklopljeno";
 "{} entfernen" = "Odstrani {}";
 "{} enthält Binärdaten." = "{} vsebuje binarne podatke.";

@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Elveti ezt a blokkot?";
 "Abschnitt vormerken" = "Blokk előkészítése";
 "Abschnitt zurücknehmen" = "Blokk előkészítésének visszavonása";
+"Abschnitt {} von {} in {} annehmen" = "A(z) {}. blokk / {} elfogadása itt: {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "{}. blokk / {}: régi sorok innen: {}, új sorok innen: {}";
 "Achsen:" = "Tengelyek:";
 "Adresse" = "Cím";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "A Copilot-bejelentkezés sikertelen";
 "Anmeldung für „{}“ ausfüllen" = "Bejelentkezés kitöltése ehhez: „{}”";
 "Anmeldung nötig" = "Bejelentkezés szükséges";
+"Annehmen" = "Elfogadás";
 "Anteil am Bildschirm, von 0,1 bis 1" = "A képernyő aránya, 0,1 és 1 között";
 "Anthropic-kompatibel" = "Anthropic-kompatibilis";
 "Antwort" = "Válasz";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Eseményekre futó parancsok";
 "Befehlspalette …" = "Parancspaletta…";
 "Befehlszeile" = "Parancssor";
+"Befund des Prüfers" = "Az ellenőr megállapítása";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Új munkamenetet indít egy új lapon";
 "Bei GitHub anmelden" = "Bejelentkezés a GitHubra";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Fejlesztői szerver esetén megbízhat a tanúsítványban, amíg ki nem lép az appból.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Sötét";
 "Dunkel:" = "Sötét:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Erre: „{}”. A megnyitott fájlokban a ⌘Z visszavonja, a többi azonnal mentésre kerül.";
+"Durchgesehen" = "Átnézve";
 "Durchgestrichen" = "Áthúzás";
 "E20: Markierung nicht gesetzt" = "E20: A jel nincs beállítva";
 "E21: Kann keine Änderungen machen" = "E21: Nem lehet változtatni";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "További commitműveletek";
 "Weitere Elemente" = "További elemek";
 "Weitere Ordner" = "További mappák";
+"Weitere {} Zeilen zeigen" = "További {} sor megjelenítése";
 "Weitersuchen" = "Következő keresése";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nem egyértelmű, melyik szolgáltatótól kell kijelentkezni. Jelentkezzen ki az „opencode auth logout” paranccsal a Terminal alkalmazásban.";
 "Weniger zeigen" = "Kevesebb";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Cél: {}";
 "Zitat" = "Idézet";
 "Zoomen" = "Nagy méret";
+"Zu prüfende Änderungen" = "Átnézendő módosítások";
 "Zu viele Anfragen, der Anbieter bremst" = "Túl sok kérés, a szolgáltató lassít";
 "Zugangs-Token" = "Hozzáférési token";
 "Zuletzt gemeldet: {}" = "Legutóbb jelentve: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{} találat lecserélve {} fájlban";
 "{} Werkzeugaufrufe" = "{} eszközhívás";
 "{} Werkzeuge" = "{} eszköz";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} sor hozzáadva, {} eltávolítva";
 "{} abgelehnt" = "{} elutasítva";
 "{} auf GitHub" = "A {} a GitHubon";
 "{} ausblenden" = "{} elrejtése";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "A(z) {} nem kínál itt bekapcsolható homokozót";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "A(z) {} már nem kínálja a következőt: {}. Válasszon másik modellt a Beállítások Diktálás részében.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "A(z) {} kulcsot igényel; adja meg a Beállítások „Ügynök” részében.";
+"{} durchgesehen" = "{} átnézve";
 "{} eingeschaltet" = "{} bekapcsolva";
 "{} entfernen" = "{} eltávolítása";
 "{} enthält Binärdaten." = "A(z) {} bináris adatokat tartalmaz.";

@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Zahodiť tento úsek?";
 "Abschnitt vormerken" = "Pripraviť úsek na commit";
 "Abschnitt zurücknehmen" = "Odobrať úsek z prípravy";
+"Abschnitt {} von {} in {} annehmen" = "Prijať úsek {} z {} v {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Úsek {} z {}: staré riadky od {}, nové riadky od {}";
 "Achsen:" = "Osi:";
 "Adresse" = "Adresa";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Prihlásenie do Copilotu zlyhalo";
 "Anmeldung für „{}“ ausfüllen" = "Vyplniť prihlasovacie údaje pre „{}“";
 "Anmeldung nötig" = "Vyžaduje sa prihlásenie";
+"Annehmen" = "Prijať";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Podiel obrazovky, od 0,1 do 1";
 "Anthropic-kompatibel" = "Kompatibilné s Anthropic";
 "Antwort" = "Odpoveď";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Príkazy, ktoré sa spúšťajú pri udalostiach";
 "Befehlspalette …" = "Paleta príkazov…";
 "Befehlszeile" = "Príkazový riadok";
+"Befund des Prüfers" = "Zistenie recenzenta";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Začne novú reláciu v novom tabe";
 "Bei GitHub anmelden" = "Prihlásiť sa do GitHubu";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Pri vývojovom serveri môžete certifikátu dôverovať až do ukončenia aplikácie.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Tmavý";
 "Dunkel:" = "Tmavý:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Textom „{}“. V otvorených súboroch to ⌘Z vráti, ostatné sa hneď uložia.";
+"Durchgesehen" = "Prezreté";
 "Durchgestrichen" = "Preškrtnuté";
 "E20: Markierung nicht gesetzt" = "E20: Značka nie je nastavená";
 "E21: Kann keine Änderungen machen" = "E21: Nemožno robiť zmeny";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Ďalšie akcie commitu";
 "Weitere Elemente" = "Ďalšie prvky";
 "Weitere Ordner" = "Ďalšie priečinky";
+"Weitere {} Zeilen zeigen" = "Zobraziť ďalšie riadky ({})";
 "Weitersuchen" = "Hľadať ďalšie";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nie je jasné, od ktorého poskytovateľa sa odhlásiť. Odhláste sa príkazom „opencode auth logout“ v Termináli.";
 "Weniger zeigen" = "Zobraziť menej";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Cieľ: {}";
 "Zitat" = "Citácia";
 "Zoomen" = "Zväčšiť";
+"Zu prüfende Änderungen" = "Zmeny na kontrolu";
 "Zu viele Anfragen, der Anbieter bremst" = "Príliš veľa požiadaviek, poskytovateľ spomaľuje";
 "Zugangs-Token" = "Prístupový token";
 "Zuletzt gemeldet: {}" = "Naposledy nahlásené: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "Nahradené výsledky: {} · súbory: {}";
 "{} Werkzeugaufrufe" = "volania nástrojov: {}";
 "{} Werkzeuge" = "Nástroje: {}";
+"{} Zeilen hinzugefügt, {} entfernt" = "Pridané riadky: {}, odstránené: {}";
 "{} abgelehnt" = "Zamietnuté: {}";
 "{} auf GitHub" = "{} na GitHube";
 "{} ausblenden" = "Skryť {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} neponúka sandbox, ktorý sa tu dá zapnúť";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "Služba {} už neponúka {}. Vyberte iný model v Nastaveniach v časti Diktovanie.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} potrebuje kľúč; zadajte ho v Nastaveniach v časti „Agent“.";
+"{} durchgesehen" = "Prezreté: {}";
 "{} eingeschaltet" = "{}: zapnuté";
 "{} entfernen" = "Odstrániť {}";
 "{} enthält Binärdaten." = "{} obsahuje binárne dáta.";

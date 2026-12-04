@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Renunțați la acest fragment?";
 "Abschnitt vormerken" = "Pregătiți fragmentul pentru commit";
 "Abschnitt zurücknehmen" = "Anulați pregătirea fragmentului";
+"Abschnitt {} von {} in {} annehmen" = "Acceptați fragmentul {} din {} în {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Fragmentul {} din {}: liniile vechi de la {}, liniile noi de la {}";
 "Achsen:" = "Axe:";
 "Adresse" = "Adresă";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Autentificarea la Copilot a eșuat";
 "Anmeldung für „{}“ ausfüllen" = "Completați datele de autentificare pentru „{}”";
 "Anmeldung nötig" = "Autentificare necesară";
+"Annehmen" = "Acceptați";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Proporție din ecran, de la 0,1 la 1";
 "Anthropic-kompatibel" = "Compatibil cu Anthropic";
 "Antwort" = "Răspuns";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Comenzi care rulează la evenimente";
 "Befehlspalette …" = "Paleta de comenzi…";
 "Befehlszeile" = "Linie de comandă";
+"Befund des Prüfers" = "Constatarea evaluatorului";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Începe o sesiune nouă într-o filă nouă";
 "Bei GitHub anmelden" = "Autentificare la GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Pentru un server de dezvoltare puteți avea încredere în certificat până la închiderea aplicației.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Întunecat";
 "Dunkel:" = "Întunecat:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Cu „{}”. În fișierele deschise, ⌘Z anulează acțiunea; celelalte se salvează imediat.";
+"Durchgesehen" = "Parcurs";
 "Durchgestrichen" = "Tăiat cu o linie";
 "E20: Markierung nicht gesetzt" = "E20: Marcajul nu este setat";
 "E21: Kann keine Änderungen machen" = "E21: Nu se pot face modificări";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Mai multe acțiuni pentru commit";
 "Weitere Elemente" = "Mai multe elemente";
 "Weitere Ordner" = "Alte dosare";
+"Weitere {} Zeilen zeigen" = "Afișați încă {} linii";
 "Weitersuchen" = "Găsiți următor";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nu este clar de la ce furnizor trebuie să vă deconectați. Deconectați-vă cu „opencode auth logout” în Terminal.";
 "Weniger zeigen" = "Afișați mai puțin";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Destinație: {}";
 "Zitat" = "Citat";
 "Zoomen" = "Zoom";
+"Zu prüfende Änderungen" = "Modificări de verificat";
 "Zu viele Anfragen, der Anbieter bremst" = "Prea multe cereri, furnizorul limitează ritmul";
 "Zugangs-Token" = "Token de acces";
 "Zuletzt gemeldet: {}" = "Ultima raportare: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "Rezultate înlocuite: {} · Fișiere: {}";
 "{} Werkzeugaufrufe" = "apeluri de instrumente: {}";
 "{} Werkzeuge" = "Instrumente: {}";
+"{} Zeilen hinzugefügt, {} entfernt" = "Linii adăugate: {}, eliminate: {}";
 "{} abgelehnt" = "{} refuzat";
 "{} auf GitHub" = "{} pe GitHub";
 "{} ausblenden" = "Ascundeți {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} nu oferă un sandbox care să poată fi activat aici";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} nu mai oferă {}. Alegeți alt model în Configurări, la Dictare.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} are nevoie de o cheie; introduceți-o în Configurări, la „Agent”.";
+"{} durchgesehen" = "Parcurse: {}";
 "{} eingeschaltet" = "{}: activat";
 "{} entfernen" = "Eliminați {}";
 "{} enthält Binärdaten." = "{} conține date binare.";

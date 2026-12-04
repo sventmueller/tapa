@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Kassér denne blok?";
 "Abschnitt vormerken" = "Stage blok";
 "Abschnitt zurücknehmen" = "Unstage blok";
+"Abschnitt {} von {} in {} annehmen" = "Accepter blok {} af {} i {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Blok {} af {}: gamle linjer fra {}, nye linjer fra {}";
 "Achsen:" = "Akser:";
 "Adresse" = "Adresse";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Log ind på Copilot mislykkedes";
 "Anmeldung für „{}“ ausfüllen" = "Udfyld login til “{}”";
 "Anmeldung nötig" = "Login påkrævet";
+"Annehmen" = "Accepter";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Andel af skærmen, fra 0,1 til 1";
 "Anthropic-kompatibel" = "Anthropic-kompatibel";
 "Antwort" = "Svar";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Kommandoer, der kører ved hændelser";
 "Befehlspalette …" = "Kommandopalet…";
 "Befehlszeile" = "Kommandolinje";
+"Befund des Prüfers" = "Reviewerens fund";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Starter en ny session i en ny fane";
 "Bei GitHub anmelden" = "Log ind på GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Ved en udviklingsserver kan du stole på certifikatet, indtil appen afsluttes.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Mørkt";
 "Dunkel:" = "Mørk:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Med “{}”. I åbne arkiver fortryder ⌘Z det; de øvrige gemmes med det samme.";
+"Durchgesehen" = "Gennemset";
 "Durchgestrichen" = "Gennemstreget";
 "E20: Markierung nicht gesetzt" = "E20: Mærke ikke sat";
 "E21: Kann keine Änderungen machen" = "E21: Kan ikke foretage ændringer";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Flere commit-handlinger";
 "Weitere Elemente" = "Flere elementer";
 "Weitere Ordner" = "Flere mapper";
+"Weitere {} Zeilen zeigen" = "Vis {} linjer mere";
 "Weitersuchen" = "Find næste";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Det er uklart, hvilken udbyder der skal logges ud af. Log ud med “opencode auth logout” i Terminal.";
 "Weniger zeigen" = "Vis mindre";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Destination: {}";
 "Zitat" = "Citat";
 "Zoomen" = "Zoom";
+"Zu prüfende Änderungen" = "Ændringer til review";
 "Zu viele Anfragen, der Anbieter bremst" = "For mange forespørgsler; udbyderen sænker farten";
 "Zugangs-Token" = "Adgangstoken";
 "Zuletzt gemeldet: {}" = "Senest rapporteret: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{} resultater erstattet i {} arkiver";
 "{} Werkzeugaufrufe" = "{} værktøjskald";
 "{} Werkzeuge" = "{} værktøjer";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} linjer tilføjet, {} fjernet";
 "{} abgelehnt" = "{} afvist";
 "{} auf GitHub" = "{} på GitHub";
 "{} ausblenden" = "Skjul {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} tilbyder ingen sandbox, der kan slås til her";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} tilbyder ikke længere {}. Vælg en anden model i Indstillinger under Diktering.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} kræver en nøgle; angiv den i Indstillinger under “Agent”.";
+"{} durchgesehen" = "{} gennemset";
 "{} eingeschaltet" = "{} slået til";
 "{} entfernen" = "Fjern {}";
 "{} enthält Binärdaten." = "{} indeholder binære data.";

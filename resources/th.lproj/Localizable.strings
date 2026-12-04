@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "ละทิ้งส่วนที่เปลี่ยนแปลงนี้หรือไม่";
 "Abschnitt vormerken" = "Stage ส่วนที่เปลี่ยนแปลง";
 "Abschnitt zurücknehmen" = "Unstage ส่วนที่เปลี่ยนแปลง";
+"Abschnitt {} von {} in {} annehmen" = "ตรวจรับส่วนที่เปลี่ยนแปลง {} จาก {} ใน {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "ส่วนที่เปลี่ยนแปลง {} จาก {}: บรรทัดเดิมตั้งแต่ {} บรรทัดใหม่ตั้งแต่ {}";
 "Achsen:" = "แกน:";
 "Adresse" = "ที่อยู่";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "ลงชื่อเข้า Copilot ไม่สำเร็จ";
 "Anmeldung für „{}“ ausfüllen" = "ป้อนข้อมูลการลงชื่อเข้าสำหรับ “{}”";
 "Anmeldung nötig" = "ต้องลงชื่อเข้า";
+"Annehmen" = "ตรวจรับ";
 "Anteil am Bildschirm, von 0,1 bis 1" = "สัดส่วนของหน้าจอ ตั้งแต่ 0.1 ถึง 1";
 "Anthropic-kompatibel" = "เข้ากันได้กับ Anthropic";
 "Antwort" = "ตอบกลับ";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "คำสั่งที่ทำงานเมื่อเกิดเหตุการณ์";
 "Befehlspalette …" = "จานคำสั่ง…";
 "Befehlszeile" = "บรรทัดคำสั่ง";
+"Befund des Prüfers" = "ข้อค้นพบของผู้ตรวจทาน";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "เริ่มเซสชันใหม่ในแถบใหม่";
 "Bei GitHub anmelden" = "ลงชื่อเข้า GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "สำหรับเซิร์ฟเวอร์ที่ใช้ในการพัฒนา คุณสามารถเชื่อถือใบรับรองได้จนกว่าจะออกจากแอป";
@@ -539,6 +542,7 @@
 "Dunkel" = "มืด";
 "Dunkel:" = "มืด:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "ด้วย “{}” ในไฟล์ที่เปิดอยู่ ⌘Z จะเลิกทำได้ ส่วนไฟล์อื่นจะถูกบันทึกทันที";
+"Durchgesehen" = "ดูแล้ว";
 "Durchgestrichen" = "ขีดทับ";
 "E20: Markierung nicht gesetzt" = "E20: ยังไม่ได้ตั้งเครื่องหมาย";
 "E21: Kann keine Änderungen machen" = "E21: ไม่สามารถทำการเปลี่ยนแปลงได้";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "การทำงานอื่นๆ ของ Commit";
 "Weitere Elemente" = "องค์ประกอบเพิ่มเติม";
 "Weitere Ordner" = "โฟลเดอร์เพิ่มเติม";
+"Weitere {} Zeilen zeigen" = "แสดงอีก {} บรรทัด";
 "Weitersuchen" = "ค้นหาถัดไป";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "ไม่ชัดเจนว่าจะลงชื่อออกจากผู้ให้บริการรายใด ลงชื่อออกด้วย “opencode auth logout” ในเทอร์มินัล";
 "Weniger zeigen" = "แสดงน้อยลง";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "ปลายทาง: {}";
 "Zitat" = "คำอ้างอิง";
 "Zoomen" = "ซูม";
+"Zu prüfende Änderungen" = "การเปลี่ยนแปลงที่ต้องตรวจทาน";
 "Zu viele Anfragen, der Anbieter bremst" = "มีคำขอมากเกินไป ผู้ให้บริการกำลังจำกัดความเร็ว";
 "Zugangs-Token" = "โทเค็นการเข้าถึง";
 "Zuletzt gemeldet: {}" = "รายงานล่าสุด: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "แทนที่ผลการค้นหา {} รายการใน {} ไฟล์แล้ว";
 "{} Werkzeugaufrufe" = "การเรียกใช้เครื่องมือ {} ครั้ง";
 "{} Werkzeuge" = "เครื่องมือ {} รายการ";
+"{} Zeilen hinzugefügt, {} entfernt" = "เพิ่ม {} บรรทัด ลบ {} บรรทัด";
 "{} abgelehnt" = "ปฏิเสธ {} แล้ว";
 "{} auf GitHub" = "{} บน GitHub";
 "{} ausblenden" = "ซ่อน {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} ไม่มีแซนด์บ็อกซ์ที่เปิดใช้ได้ที่นี่";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} เลิกให้บริการ {} แล้ว เลือกโมเดลอื่นในการตั้งค่า ส่วนการป้อนตามคำบอก";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} ต้องมีคีย์ ป้อนคีย์ได้ในการตั้งค่า ส่วน “เอเจนต์”";
+"{} durchgesehen" = "ดูแล้ว {}";
 "{} eingeschaltet" = "{} เปิดอยู่";
 "{} entfernen" = "เอา {} ออก";
 "{} enthält Binärdaten." = "{} มีข้อมูลไบนารี";

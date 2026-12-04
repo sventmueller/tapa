@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Відкинути цей фрагмент?";
 "Abschnitt vormerken" = "Індексувати фрагмент";
 "Abschnitt zurücknehmen" = "Вилучити фрагмент з індексу";
+"Abschnitt {} von {} in {} annehmen" = "Прийняти фрагмент {} з {} у {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Фрагмент {} з {}: старі рядки з {}, нові рядки з {}";
 "Achsen:" = "Осі:";
 "Adresse" = "Адреса";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Не вдалося увійти в Copilot";
 "Anmeldung für „{}“ ausfüllen" = "Заповнити дані для входу на «{}»";
 "Anmeldung nötig" = "Потрібен вхід";
+"Annehmen" = "Прийняти";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Частка екрана, від 0,1 до 1";
 "Anthropic-kompatibel" = "Сумісний з Anthropic";
 "Antwort" = "Відповідь";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Команди, що виконуються під час подій";
 "Befehlspalette …" = "Палітра команд…";
 "Befehlszeile" = "Командний рядок";
+"Befund des Prüfers" = "Зауваження рецензента";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Починає новий сеанс у новій вкладці";
 "Bei GitHub anmelden" = "Увійти в GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Якщо це сервер розробки, ви можете довіряти його сертифікату до завершення роботи програми.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Темний";
 "Dunkel:" = "Темна:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "На «{}». У відкритих файлах ⌘Z скасовує це; решта зберігається одразу.";
+"Durchgesehen" = "Переглянуто";
 "Durchgestrichen" = "Закреслення";
 "E20: Markierung nicht gesetzt" = "E20: Помітку не встановлено";
 "E21: Kann keine Änderungen machen" = "E21: Зміни не дозволені";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Інші дії з комітом";
 "Weitere Elemente" = "Інші елементи";
 "Weitere Ordner" = "Інші папки";
+"Weitere {} Zeilen zeigen" = "Показати ще рядки ({})";
 "Weitersuchen" = "Знайти наступне";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Незрозуміло, з якого провайдера вийти. Вийдіть командою «opencode auth logout» у Терміналі.";
 "Weniger zeigen" = "Показати менше";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Призначення: {}";
 "Zitat" = "Цитата";
 "Zoomen" = "Масштабувати";
+"Zu prüfende Änderungen" = "Зміни для перевірки";
 "Zu viele Anfragen, der Anbieter bremst" = "Забагато запитів, провайдер обмежує швидкість";
 "Zugangs-Token" = "Токен доступу";
 "Zuletzt gemeldet: {}" = "Останній звіт: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "Замінено результатів: {}, файлів: {}";
 "{} Werkzeugaufrufe" = "Викликів інструментів: {}";
 "{} Werkzeuge" = "Інструментів: {}";
+"{} Zeilen hinzugefügt, {} entfernt" = "Рядків додано: {}, вилучено: {}";
 "{} abgelehnt" = "{}: заборонено";
 "{} auf GitHub" = "{} на GitHub";
 "{} ausblenden" = "Сховати {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} не має пісочниці, яку тут можна ввімкнути";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} більше не надає {}. Виберіть іншу модель у параметрах, у розділі «Диктування».";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Для {} потрібен ключ; укажіть його в параметрах, у розділі «Агент».";
+"{} durchgesehen" = "Переглянуто: {}";
 "{} eingeschaltet" = "{}: увімкнено";
 "{} entfernen" = "Вилучити {}";
 "{} enthält Binärdaten." = "{} містить двійкові дані.";

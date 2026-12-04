@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Vols descartar aquest fragment?";
 "Abschnitt vormerken" = "Prepara el fragment";
 "Abschnitt zurücknehmen" = "Treu el fragment de la preparació";
+"Abschnitt {} von {} in {} annehmen" = "Accepta el fragment {} de {} a {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Fragment {} de {}: línies antigues des de la {}, línies noves des de la {}";
 "Achsen:" = "Eixos:";
 "Adresse" = "Adreça";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "No s’ha pogut iniciar la sessió a Copilot";
 "Anmeldung für „{}“ ausfüllen" = "Emplena l’inici de sessió per a “{}”";
 "Anmeldung nötig" = "Cal iniciar la sessió";
+"Annehmen" = "Accepta";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Part de la pantalla, de 0,1 a 1";
 "Anthropic-kompatibel" = "Compatible amb Anthropic";
 "Antwort" = "Resposta";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Ordres que s’executen en produir‑se esdeveniments";
 "Befehlspalette …" = "Paleta d’ordres…";
 "Befehlszeile" = "Línia d’ordres";
+"Befund des Prüfers" = "Troballa del revisor";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Inicia una sessió nova en una pestanya nova";
 "Bei GitHub anmelden" = "Inicia la sessió a GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Si és un servidor de desenvolupament, pots confiar en el certificat fins que surtis de l’app.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Fosc";
 "Dunkel:" = "Fosc:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Per “{}”. Als fitxers oberts, ⌘Z ho desfà; els altres es desen de seguida.";
+"Durchgesehen" = "Vist";
 "Durchgestrichen" = "Ratllat";
 "E20: Markierung nicht gesetzt" = "E20: Marca no establerta";
 "E21: Kann keine Änderungen machen" = "E21: No es poden fer canvis";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Més accions de commit";
 "Weitere Elemente" = "Més elements";
 "Weitere Ordner" = "Altres carpetes";
+"Weitere {} Zeilen zeigen" = "Mostra {} línies més";
 "Weitersuchen" = "Buscar el següent";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "No queda clar de quin proveïdor s’ha de tancar la sessió. Tanca la sessió amb “opencode auth logout” al Terminal.";
 "Weniger zeigen" = "Mostra’n menys";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Destinació: {}";
 "Zitat" = "Cita";
 "Zoomen" = "Zoom";
+"Zu prüfende Änderungen" = "Canvis per revisar";
 "Zu viele Anfragen, der Anbieter bremst" = "Massa sol·licituds; el proveïdor en limita el ritme";
 "Zugangs-Token" = "Token d’accés";
 "Zuletzt gemeldet: {}" = "Últim informe: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "S’han substituït {} resultats en {} fitxers";
 "{} Werkzeugaufrufe" = "{} crides a eines";
 "{} Werkzeuge" = "{} eines";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} línies afegides, {} eliminades";
 "{} abgelehnt" = "{} denegat";
 "{} auf GitHub" = "{} a GitHub";
 "{} ausblenden" = "Ocultar {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} no ofereix cap sandbox que es pugui activar aquí";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} ja no ofereix {}. Tria un altre model a la configuració, a Dictat.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} necessita una clau; introdueix‑la a la configuració, a “Agent”.";
+"{} durchgesehen" = "{} vistos";
 "{} eingeschaltet" = "{} activat";
 "{} entfernen" = "Elimina {}";
 "{} enthält Binärdaten." = "{} conté dades binàries.";

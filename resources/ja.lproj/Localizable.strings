@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "このハンクを破棄しますか?";
 "Abschnitt vormerken" = "ハンクをステージ";
 "Abschnitt zurücknehmen" = "ハンクのステージを解除";
+"Abschnitt {} von {} in {} annehmen" = "ハンク{}/{}（{}）を検収";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "ハンク{}/{}: 古い行は{}から、新しい行は{}から";
 "Achsen:" = "軸：";
 "Adresse" = "アドレス";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Copilotへのサインインに失敗しました";
 "Anmeldung für „{}“ ausfüllen" = "“{}”のサインイン情報を入力";
 "Anmeldung nötig" = "サインインが必要です";
+"Annehmen" = "検収";
 "Anteil am Bildschirm, von 0,1 bis 1" = "画面に対する割合（0.1〜1）";
 "Anthropic-kompatibel" = "Anthropic互換";
 "Antwort" = "応答";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "イベント時に実行されるコマンド";
 "Befehlspalette …" = "コマンドパレット…";
 "Befehlszeile" = "コマンドライン";
+"Befund des Prüfers" = "レビュアーの所見";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "新しいタブで新しいセッションを開始します";
 "Bei GitHub anmelden" = "GitHubにサインイン";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "開発サーバの場合は、アプリを終了するまで証明書を信頼できます。";
@@ -539,6 +542,7 @@
 "Dunkel" = "ダーク";
 "Dunkel:" = "ダーク：";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "“{}”に置き換えます。開いているファイルでは⌘Zで取り消せます。その他のファイルはすぐに保存されます。";
+"Durchgesehen" = "確認済み";
 "Durchgestrichen" = "取り消し線";
 "E20: Markierung nicht gesetzt" = "E20: マークは設定されていません";
 "E21: Kann keine Änderungen machen" = "E21: 変更できません";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "その他のコミット操作";
 "Weitere Elemente" = "その他の要素";
 "Weitere Ordner" = "その他のフォルダ";
+"Weitere {} Zeilen zeigen" = "さらに{}行を表示";
 "Weitersuchen" = "次を検索";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "どのプロバイダからサインアウトするかが不明です。ターミナルで“opencode auth logout”を使ってサインアウトしてください。";
 "Weniger zeigen" = "表示を減らす";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "インストール先: {}";
 "Zitat" = "引用";
 "Zoomen" = "拡大/縮小";
+"Zu prüfende Änderungen" = "レビュー対象の変更";
 "Zu viele Anfragen, der Anbieter bremst" = "リクエストが多すぎるため、プロバイダが速度を制限しています";
 "Zugangs-Token" = "アクセストークン";
 "Zuletzt gemeldet: {}" = "前回の報告: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{}件の結果（{}個のファイル）を置換しました";
 "{} Werkzeugaufrufe" = "{}回のツール呼び出し";
 "{} Werkzeuge" = "{}個のツール";
+"{} Zeilen hinzugefügt, {} entfernt" = "{}行追加、{}行削除";
 "{} abgelehnt" = "{}を拒否";
 "{} auf GitHub" = "GitHubの{}";
 "{} ausblenden" = "{}を非表示";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{}には、ここでオンにできるサンドボックスがありません";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{}は{}の提供を終了しました。設定の“音声入力”で別のモデルを選択してください。";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{}にはキーが必要です。設定の“エージェント”で入力してください。";
+"{} durchgesehen" = "{}を確認済み";
 "{} eingeschaltet" = "{}オン";
 "{} entfernen" = "{}を削除";
 "{} enthält Binärdaten." = "{}にはバイナリデータが含まれています。";

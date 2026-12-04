@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "यह हंक त्यागें?";
 "Abschnitt vormerken" = "हंक स्टेज करें";
 "Abschnitt zurücknehmen" = "हंक अनस्टेज करें";
+"Abschnitt {} von {} in {} annehmen" = "{} में हंक {} / {} स्वीकार करें";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "हंक {} / {} : पुरानी पंक्तियाँ {} से, नई पंक्तियाँ {} से";
 "Achsen:" = "अक्ष:";
 "Adresse" = "पता";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Copilot में साइन इन विफल";
 "Anmeldung für „{}“ ausfüllen" = "“{}” के लिए साइन इन भरें";
 "Anmeldung nötig" = "साइन इन ज़रूरी";
+"Annehmen" = "स्वीकार करें";
 "Anteil am Bildschirm, von 0,1 bis 1" = "स्क्रीन का हिस्सा, 0.1 से 1 तक";
 "Anthropic-kompatibel" = "Anthropic-संगत";
 "Antwort" = "जवाब";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "इवेंट पर चलने वाली कमांड";
 "Befehlspalette …" = "कमांड पैलेट…";
 "Befehlszeile" = "कमांड लाइन";
+"Befund des Prüfers" = "समीक्षक का निष्कर्ष";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "नए टैब में नया सेशन शुरू करता है";
 "Bei GitHub anmelden" = "GitHub में साइन इन करें";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "डेवलपमेंट सर्वर के प्रमाणपत्र पर आप ऐप बंद होने तक भरोसा कर सकते हैं।";
@@ -539,6 +542,7 @@
 "Dunkel" = "गहरा";
 "Dunkel:" = "डार्क:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "“{}” से। खुली फ़ाइलों में ⌘Z इसे पहले जैसा कर देता है, बाकी फ़ाइलें तुरंत सहेज दी जाती हैं।";
+"Durchgesehen" = "देख लिया";
 "Durchgestrichen" = "स्ट्राइकथ्रू";
 "E20: Markierung nicht gesetzt" = "E20: मार्क सेट नहीं है";
 "E21: Kann keine Änderungen machen" = "E21: बदलाव नहीं किए जा सकते";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "कमिट की और कार्रवाइयाँ";
 "Weitere Elemente" = "अधिक एलिमेंट";
 "Weitere Ordner" = "अन्य फ़ोल्डर";
+"Weitere {} Zeilen zeigen" = "{} और पंक्तियाँ दिखाएँ";
 "Weitersuchen" = "अगला ढूँढें";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "यह साफ़ नहीं है कि किस प्रदाता से साइन आउट करना है। टर्मिनल में “opencode auth logout” से साइन आउट करें।";
 "Weniger zeigen" = "कम दिखाएँ";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "गंतव्य : {}";
 "Zitat" = "उद्धरण";
 "Zoomen" = "ज़ूम करें";
+"Zu prüfende Änderungen" = "समीक्षा के लिए परिवर्तन";
 "Zu viele Anfragen, der Anbieter bremst" = "बहुत ज़्यादा अनुरोध; प्रदाता गति धीमी कर रहा है";
 "Zugangs-Token" = "एक्सेस टोकन";
 "Zuletzt gemeldet: {}" = "पिछली रिपोर्ट : {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{} परिणाम, {} फ़ाइलों में बदले गए";
 "{} Werkzeugaufrufe" = "{} टूल कॉल";
 "{} Werkzeuge" = "{} टूल";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} पंक्तियाँ जोड़ी गईं, {} हटाई गईं";
 "{} abgelehnt" = "{} अस्वीकार किया गया";
 "{} auf GitHub" = "GitHub पर {}";
 "{} ausblenden" = "{} छिपाएँ";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} ऐसा कोई सैंडबॉक्स नहीं देता जिसे यहाँ चालू किया जा सके";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} अब {} उपलब्ध नहीं कराता। सेटिंग्ज़ में डिक्टेशन के अंतर्गत कोई दूसरा मॉडल चुनें।";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} के लिए कुंजी चाहिए; इसे सेटिंग्ज़ में “एजेंट” के अंतर्गत दर्ज करें।";
+"{} durchgesehen" = "{} देखी गईं";
 "{} eingeschaltet" = "{} चालू";
 "{} entfernen" = "{} हटाएँ";
 "{} enthält Binärdaten." = "{} में बाइनरी डेटा है।";

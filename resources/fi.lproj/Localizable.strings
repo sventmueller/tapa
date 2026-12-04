@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Hylätäänkö tämä lohko?";
 "Abschnitt vormerken" = "Valmistele lohko";
 "Abschnitt zurücknehmen" = "Peru lohkon valmistelu";
+"Abschnitt {} von {} in {} annehmen" = "Ota vastaan lohko {}/{} tiedostossa {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Lohko {}/{}: vanhat rivit riviltä {} alkaen, uudet rivit riviltä {} alkaen";
 "Achsen:" = "Akselit:";
 "Adresse" = "Osoite";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Kirjautuminen Copilotiin epäonnistui";
 "Anmeldung für „{}“ ausfüllen" = "Täytä kirjautumistiedot: ”{}”";
 "Anmeldung nötig" = "Kirjautuminen vaaditaan";
+"Annehmen" = "Ota vastaan";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Osuus näytöstä, 0,1–1";
 "Anthropic-kompatibel" = "Anthropic-yhteensopiva";
 "Antwort" = "Vastaus";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Tapahtumista käynnistyvät komennot";
 "Befehlspalette …" = "Komentopaletti…";
 "Befehlszeile" = "Komentorivi";
+"Befund des Prüfers" = "Katselmoijan havainto";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Aloittaa uuden istunnon uudessa välilehdessä";
 "Bei GitHub anmelden" = "Kirjaudu GitHubiin";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Kehityspalvelimen kohdalla voit luottaa varmenteeseen, kunnes appi suljetaan.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Tumma";
 "Dunkel:" = "Tumma:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Tekstillä ”{}”. Avoimissa tiedostoissa ⌘Z peruu sen, muut tallennetaan heti.";
+"Durchgesehen" = "Katsottu";
 "Durchgestrichen" = "Yliviivaa";
 "E20: Markierung nicht gesetzt" = "E20: Merkkiä ei asetettu";
 "E21: Kann keine Änderungen machen" = "E21: Ei voi tehdä muutoksia";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Lisää commit-toimintoja";
 "Weitere Elemente" = "Muut elementit";
 "Weitere Ordner" = "Muut kansiot";
+"Weitere {} Zeilen zeigen" = "Näytä {} riviä lisää";
 "Weitersuchen" = "Etsi seuraava";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "On epäselvää, mistä palveluntarjoajasta kirjaudutaan ulos. Kirjaudu ulos komennolla ”opencode auth logout” Päätteessä.";
 "Weniger zeigen" = "Näytä vähemmän";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Kohde: {}";
 "Zitat" = "Lainaus";
 "Zoomen" = "Zoomaa";
+"Zu prüfende Änderungen" = "Katselmoitavat muutokset";
 "Zu viele Anfragen, der Anbieter bremst" = "Liian monta pyyntöä; palveluntarjoaja hidastaa";
 "Zugangs-Token" = "Käyttötoken";
 "Zuletzt gemeldet: {}" = "Viimeksi ilmoitettu: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{} tulosta korvattu {} tiedostossa";
 "{} Werkzeugaufrufe" = "{} työkalukutsua";
 "{} Werkzeuge" = "{} työkalua";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} riviä lisätty, {} poistettu";
 "{} abgelehnt" = "{} hylätty";
 "{} auf GitHub" = "{} GitHubissa";
 "{} ausblenden" = "Kätke {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} ei tarjoa hiekkalaatikkoa, jonka voisi ottaa käyttöön tässä";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} ei enää tarjoa mallia {}. Valitse toinen malli asetusten kohdassa Sanelu.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} tarvitsee avaimen; syötä se asetusten kohdassa ”Agentti”.";
+"{} durchgesehen" = "{} katsottu";
 "{} eingeschaltet" = "{} päällä";
 "{} entfernen" = "Poista {}";
 "{} enthält Binärdaten." = "{} sisältää binääridataa.";

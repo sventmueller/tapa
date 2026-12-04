@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Discard this hunk?";
 "Abschnitt vormerken" = "Stage Hunk";
 "Abschnitt zurücknehmen" = "Unstage Hunk";
+"Abschnitt {} von {} in {} annehmen" = "Accept hunk {} of {} in {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Hunk {} of {}: old lines from {}, new lines from {}";
 "Achsen:" = "Axes:";
 "Adresse" = "Address";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Copilot sign-in failed";
 "Anmeldung für „{}“ ausfüllen" = "Fill In Sign-In for “{}”";
 "Anmeldung nötig" = "Sign-in Required";
+"Annehmen" = "Accept";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Share of the screen, from 0.1 to 1";
 "Anthropic-kompatibel" = "Anthropic-compatible";
 "Antwort" = "Answer";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Commands that run on events";
 "Befehlspalette …" = "Command Palette…";
 "Befehlszeile" = "Command line";
+"Befund des Prüfers" = "Reviewer finding";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Starts a new session in a new tab";
 "Bei GitHub anmelden" = "Sign In to GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "For a development server you can trust the certificate until the app quits.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Dark";
 "Dunkel:" = "Dark:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "With “{}”. In open files ⌘Z takes that back; the others are saved right away.";
+"Durchgesehen" = "Viewed";
 "Durchgestrichen" = "Strikethrough";
 "E20: Markierung nicht gesetzt" = "E20: Mark not set";
 "E21: Kann keine Änderungen machen" = "E21: Cannot make changes";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "More Commit Actions";
 "Weitere Elemente" = "More Elements";
 "Weitere Ordner" = "Further folders";
+"Weitere {} Zeilen zeigen" = "Show {} More Lines";
 "Weitersuchen" = "Find Next";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "It's unclear which provider to sign out of. Sign out with “opencode auth logout” in Terminal.";
 "Weniger zeigen" = "Show Less";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Destination: {}";
 "Zitat" = "Quote";
 "Zoomen" = "Zoom";
+"Zu prüfende Änderungen" = "Changes to Review";
 "Zu viele Anfragen, der Anbieter bremst" = "Too many requests; the provider is slowing down";
 "Zugangs-Token" = "Access token";
 "Zuletzt gemeldet: {}" = "Last reported: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "Replaced {} matches in {} files";
 "{} Werkzeugaufrufe" = "{} tool calls";
 "{} Werkzeuge" = "{} tools";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} lines added, {} removed";
 "{} abgelehnt" = "{} denied";
 "{} auf GitHub" = "{} on GitHub";
 "{} ausblenden" = "Hide {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} offers no sandbox that can be switched on here";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} no longer offers {}. Choose another model in Settings under Dictation.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} needs a key; enter it in Settings under “Agent”.";
+"{} durchgesehen" = "{} viewed";
 "{} eingeschaltet" = "{} on";
 "{} entfernen" = "Remove {}";
 "{} enthält Binärdaten." = "{} holds binary data.";

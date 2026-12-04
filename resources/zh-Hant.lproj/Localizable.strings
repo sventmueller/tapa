@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "要捨棄此變更區塊嗎？";
 "Abschnitt vormerken" = "暫存變更區塊";
 "Abschnitt zurücknehmen" = "取消暫存變更區塊";
+"Abschnitt {} von {} in {} annehmen" = "驗收變更區塊 {}/{}（位於 {}）";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "變更區塊 {}/{}：舊行自第 {} 行起，新行自第 {} 行起";
 "Achsen:" = "軸：";
 "Adresse" = "網址";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "登入 Copilot 失敗";
 "Anmeldung für „{}“ ausfüllen" = "為「{}」填入登入資訊";
 "Anmeldung nötig" = "需要登入";
+"Annehmen" = "驗收";
 "Anteil am Bildschirm, von 0,1 bis 1" = "佔螢幕的比例，0.1 至 1";
 "Anthropic-kompatibel" = "相容 Anthropic";
 "Antwort" = "回覆";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "在事件發生時執行的指令";
 "Befehlspalette …" = "指令面板…";
 "Befehlszeile" = "指令列";
+"Befund des Prüfers" = "審查者的發現";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "在新標籤頁中開始新的工作階段";
 "Bei GitHub anmelden" = "登入 GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "若是開發伺服器，你可以信任此憑證，直到結束 App 為止。";
@@ -539,6 +542,7 @@
 "Dunkel" = "深色";
 "Dunkel:" = "深色：";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "取代為「{}」。在已打開的檔案中可用 ⌘Z 還原，其他檔案會立即儲存。";
+"Durchgesehen" = "已檢視";
 "Durchgestrichen" = "刪除線";
 "E20: Markierung nicht gesetzt" = "E20: 沒有設定標記";
 "E21: Kann keine Änderungen machen" = "E21: 不能修改";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "更多提交動作";
 "Weitere Elemente" = "更多項目";
 "Weitere Ordner" = "其他檔案夾";
+"Weitere {} Zeilen zeigen" = "再顯示 {} 行";
 "Weitersuchen" = "尋找下一個";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "不清楚要登出哪個供應商。請在「終端機」中使用「opencode auth logout」登出。";
 "Weniger zeigen" = "顯示較少";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "目的位置：{}";
 "Zitat" = "引言";
 "Zoomen" = "縮放";
+"Zu prüfende Änderungen" = "待審查的變更";
 "Zu viele Anfragen, der Anbieter bremst" = "請求過多，供應商正在限速";
 "Zugangs-Token" = "存取 Token";
 "Zuletzt gemeldet: {}" = "上次回報：{}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "已取代 {} 個結果（位於 {} 個檔案中）";
 "{} Werkzeugaufrufe" = "{} 次工具呼叫";
 "{} Werkzeuge" = "{} 個工具";
+"{} Zeilen hinzugefügt, {} entfernt" = "新增 {} 行，移除 {} 行";
 "{} abgelehnt" = "已拒絕 {}";
 "{} auf GitHub" = "GitHub 上的 {}";
 "{} ausblenden" = "隱藏{}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} 未提供可在此開啟的沙盒";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} 已不再提供 {}。請在設定的「聽寫」中選擇其他模型。";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} 需要金鑰；請在設定的「代理程式」中輸入。";
+"{} durchgesehen" = "{} 已檢視";
 "{} eingeschaltet" = "{} 已開啟";
 "{} entfernen" = "移除 {}";
 "{} enthält Binärdaten." = "{} 包含二進位資料。";

@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Loại bỏ khối thay đổi này?";
 "Abschnitt vormerken" = "Stage khối thay đổi";
 "Abschnitt zurücknehmen" = "Bỏ stage khối thay đổi";
+"Abschnitt {} von {} in {} annehmen" = "Nghiệm thu khối thay đổi {}/{} trong {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Khối thay đổi {} trong số {}: dòng cũ từ {}, dòng mới từ {}";
 "Achsen:" = "Trục:";
 "Adresse" = "Địa chỉ";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Đăng nhập Copilot không thành công";
 "Anmeldung für „{}“ ausfüllen" = "Điền thông tin đăng nhập cho “{}”";
 "Anmeldung nötig" = "Cần đăng nhập";
+"Annehmen" = "Nghiệm thu";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Tỷ lệ màn hình, từ 0,1 đến 1";
 "Anthropic-kompatibel" = "Tương thích Anthropic";
 "Antwort" = "Trả lời";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Lệnh chạy khi có sự kiện";
 "Befehlspalette …" = "Bảng lệnh…";
 "Befehlszeile" = "Dòng lệnh";
+"Befund des Prüfers" = "Phát hiện của người xem xét";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Bắt đầu phiên mới trong tab mới";
 "Bei GitHub anmelden" = "Đăng nhập GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Với máy chủ phát triển, bạn có thể tin cậy chứng chỉ cho đến khi thoát ứng dụng.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Tối";
 "Dunkel:" = "Tối:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Bằng “{}”. Trong các tệp đang mở, ⌘Z sẽ hoàn tác; các tệp khác được lưu ngay.";
+"Durchgesehen" = "Đã xem";
 "Durchgestrichen" = "Gạch xuyên";
 "E20: Markierung nicht gesetzt" = "E20: Dấu hiệu không được xác định";
 "E21: Kann keine Änderungen machen" = "E21: Không thể thay đổi";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Thao tác commit khác";
 "Weitere Elemente" = "Thành phần khác";
 "Weitere Ordner" = "Thư mục khác";
+"Weitere {} Zeilen zeigen" = "Hiển thị thêm {} dòng";
 "Weitersuchen" = "Tìm tiếp";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Không rõ cần đăng xuất khỏi nhà cung cấp nào. Hãy đăng xuất bằng “opencode auth logout” trong Terminal.";
 "Weniger zeigen" = "Hiển thị ít hơn";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Đích: {}";
 "Zitat" = "Trích dẫn";
 "Zoomen" = "Thu/phóng";
+"Zu prüfende Änderungen" = "Thay đổi cần xem xét";
 "Zu viele Anfragen, der Anbieter bremst" = "Quá nhiều yêu cầu, nhà cung cấp đang giới hạn tốc độ";
 "Zugangs-Token" = "Token truy cập";
 "Zuletzt gemeldet: {}" = "Báo cáo gần nhất: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "Đã thay thế {} kết quả trong {} tệp";
 "{} Werkzeugaufrufe" = "{} lệnh gọi công cụ";
 "{} Werkzeuge" = "{} công cụ";
+"{} Zeilen hinzugefügt, {} entfernt" = "Đã thêm {} dòng, xóa {} dòng";
 "{} abgelehnt" = "Đã từ chối {}";
 "{} auf GitHub" = "{} trên GitHub";
 "{} ausblenden" = "Ẩn {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} không cung cấp sandbox nào có thể bật ở đây";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} không còn cung cấp {}. Hãy chọn mô hình khác trong Cài đặt, mục Đọc chính tả.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} cần khóa; hãy nhập khóa trong Cài đặt, mục “Tác nhân”.";
+"{} durchgesehen" = "Đã xem {}";
 "{} eingeschaltet" = "{} đang bật";
 "{} entfernen" = "Xóa {}";
 "{} enthält Binärdaten." = "{} chứa dữ liệu nhị phân.";

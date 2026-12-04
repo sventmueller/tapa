@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Buang hunk ini?";
 "Abschnitt vormerken" = "Stage Hunk";
 "Abschnitt zurücknehmen" = "Nyahstage Hunk";
+"Abschnitt {} von {} in {} annehmen" = "Terima hunk {} daripada {} dalam {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Hunk {} daripada {}: baris lama dari {}, baris baharu dari {}";
 "Achsen:" = "Paksi:";
 "Adresse" = "Alamat";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Daftar masuk ke Copilot gagal";
 "Anmeldung für „{}“ ausfüllen" = "Isi Butiran Daftar Masuk untuk “{}”";
 "Anmeldung nötig" = "Perlu Daftar Masuk";
+"Annehmen" = "Terima";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Bahagian skrin, dari 0.1 hingga 1";
 "Anthropic-kompatibel" = "Serasi dengan Anthropic";
 "Antwort" = "Balasan";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Perintah yang berjalan pada peristiwa";
 "Befehlspalette …" = "Palet Arahan…";
 "Befehlszeile" = "Baris arahan";
+"Befund des Prüfers" = "Dapatan penyemak";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Memulakan sesi baharu dalam tab baharu";
 "Bei GitHub anmelden" = "Daftar Masuk ke GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Untuk pelayan pembangunan, anda boleh mempercayai sijil sehingga app ditutup.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Gelap";
 "Dunkel:" = "Gelap:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Dengan “{}”. Dalam fail yang terbuka, ⌘Z membuat asal tindakan ini; fail lain disimpan serta-merta.";
+"Durchgesehen" = "Dilihat";
 "Durchgestrichen" = "Garis Potong";
 "E20: Markierung nicht gesetzt" = "E20: Tanda belum ditetapkan";
 "E21: Kann keine Änderungen machen" = "E21: Tidak dapat membuat perubahan";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Lagi Tindakan Commit";
 "Weitere Elemente" = "Elemen Lain";
 "Weitere Ordner" = "Folder lain";
+"Weitere {} Zeilen zeigen" = "Tunjukkan {} Baris Lagi";
 "Weitersuchen" = "Cari Seterusnya";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Tidak jelas penyedia mana yang perlu didaftar keluar. Daftar keluar dengan “opencode auth logout” dalam Terminal.";
 "Weniger zeigen" = "Tunjukkan Kurang";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Destinasi: {}";
 "Zitat" = "Petikan";
 "Zoomen" = "Zum";
+"Zu prüfende Änderungen" = "Perubahan untuk Disemak";
 "Zu viele Anfragen, der Anbieter bremst" = "Terlalu banyak permintaan; penyedia memperlahankan";
 "Zugangs-Token" = "Token akses";
 "Zuletzt gemeldet: {}" = "Terakhir dilaporkan: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{} hasil diganti dalam {} fail";
 "{} Werkzeugaufrufe" = "{} panggilan alat";
 "{} Werkzeuge" = "{} alat";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} baris ditambah, {} dibuang";
 "{} abgelehnt" = "{} ditolak";
 "{} auf GitHub" = "{} di GitHub";
 "{} ausblenden" = "Sembunyikan {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} tidak menyediakan sandbox yang boleh dihidupkan di sini";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} tidak lagi menyediakan {}. Pilih model lain dalam Seting di bawah Perencanaan.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} memerlukan kunci; masukkannya dalam Seting di bawah “Ejen”.";
+"{} durchgesehen" = "{} dilihat";
 "{} eingeschaltet" = "{} hidup";
 "{} entfernen" = "Keluarkan {}";
 "{} enthält Binärdaten." = "{} mengandungi data binari.";

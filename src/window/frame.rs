@@ -179,9 +179,7 @@ impl TabWindow {
         split.addSplitViewItem(&sidebar_item);
         split.addSplitViewItem(&content_item);
         let initial = ns_window.frame();
-        if frame.is_some()
-            && let Some(view) = ns_window.contentView()
-        {
+        if let Some(view) = ns_window.contentView() {
             // The window takes the size of its content view controller's view, which is then laid out only once.
             split.view().setFrameSize(view.frame().size);
         }
@@ -431,6 +429,8 @@ fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NS
             button.setAction(Some(objc2::sel!(closeGroup:)));
         }
     }
+    // Otherwise a table links the key view loop of each row it adds, which lays the row out at once.
+    this.setAutorecalculatesKeyViewLoop(true);
     Retained::into_super(this)
 }
 

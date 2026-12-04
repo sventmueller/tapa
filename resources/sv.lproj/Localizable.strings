@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Vill du förkasta ändringsblocket?";
 "Abschnitt vormerken" = "Stagea ändringsblock";
 "Abschnitt zurücknehmen" = "Unstagea ändringsblock";
+"Abschnitt {} von {} in {} annehmen" = "Acceptera ändringsblock {} av {} i {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Ändringsblock {} av {}: gamla rader från {}, nya rader från {}";
 "Achsen:" = "Axlar:";
 "Adresse" = "Adress";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Inloggningen i Copilot misslyckades";
 "Anmeldung für „{}“ ausfüllen" = "Fyll i inloggningsuppgifter för ”{}”";
 "Anmeldung nötig" = "Inloggning krävs";
+"Annehmen" = "Acceptera";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Andel av skärmen, från 0,1 till 1";
 "Anthropic-kompatibel" = "Anthropic-kompatibel";
 "Antwort" = "Svar";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Kommandon som körs vid händelser";
 "Befehlspalette …" = "Kommandopalett…";
 "Befehlszeile" = "Kommandorad";
+"Befund des Prüfers" = "Granskarens fynd";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Startar en ny session i en ny flik";
 "Bei GitHub anmelden" = "Logga in på GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "För en utvecklingsserver kan du lita på certifikatet tills appen avslutas.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Mörkt";
 "Dunkel:" = "Mörkt:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Med ”{}”. I öppna filer ångrar ⌘Z detta; övriga sparas direkt.";
+"Durchgesehen" = "Visad";
 "Durchgestrichen" = "Genomstrykning";
 "E20: Markierung nicht gesetzt" = "E20: Markering inte inställd";
 "E21: Kann keine Änderungen machen" = "E21: Kan inte göra ändringar";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Fler commit-åtgärder";
 "Weitere Elemente" = "Fler element";
 "Weitere Ordner" = "Fler mappar";
+"Weitere {} Zeilen zeigen" = "Visa {} rader till";
 "Weitersuchen" = "Sök nästa";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Det är oklart vilken leverantör du ska loggas ut från. Logga ut med ”opencode auth logout” i Terminal.";
 "Weniger zeigen" = "Visa mindre";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Mål: {}";
 "Zitat" = "Citat";
 "Zoomen" = "Zooma";
+"Zu prüfende Änderungen" = "Ändringar att granska";
 "Zu viele Anfragen, der Anbieter bremst" = "För många förfrågningar; leverantören begränsar takten";
 "Zugangs-Token" = "Åtkomsttoken";
 "Zuletzt gemeldet: {}" = "Senast rapporterat: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{} träffar ersatta i {} filer";
 "{} Werkzeugaufrufe" = "{} verktygsanrop";
 "{} Werkzeuge" = "{} verktyg";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} rader tillagda, {} borttagna";
 "{} abgelehnt" = "{} nekades";
 "{} auf GitHub" = "{} på GitHub";
 "{} ausblenden" = "Göm {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} erbjuder ingen sandlåda som kan slås på här";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} erbjuder inte längre {}. Välj en annan modell i Inställningar under Diktering.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} behöver en nyckel; ange den i Inställningar under ”Agent”.";
+"{} durchgesehen" = "{} visade";
 "{} eingeschaltet" = "{} på";
 "{} entfernen" = "Ta bort {}";
 "{} enthält Binärdaten." = "{} innehåller binärdata.";

@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Отбросить этот фрагмент?";
 "Abschnitt vormerken" = "Индексировать фрагмент";
 "Abschnitt zurücknehmen" = "Убрать фрагмент из индекса";
+"Abschnitt {} von {} in {} annehmen" = "Принять фрагмент {} из {} в {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Фрагмент {} из {}: старые строки с {}, новые строки с {}";
 "Achsen:" = "Оси:";
 "Adresse" = "Адрес";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Не удалось войти в Copilot";
 "Anmeldung für „{}“ ausfüllen" = "Заполнить данные для входа на «{}»";
 "Anmeldung nötig" = "Требуется вход";
+"Annehmen" = "Принять";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Доля экрана, от 0,1 до 1";
 "Anthropic-kompatibel" = "Совместимый с Anthropic";
 "Antwort" = "Ответ";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Команды, выполняемые при событиях";
 "Befehlspalette …" = "Палитра команд…";
 "Befehlszeile" = "Командная строка";
+"Befund des Prüfers" = "Замечание рецензента";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Начинает новый сеанс в новой вкладке";
 "Bei GitHub anmelden" = "Войти в GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Для сервера разработки можно доверять сертификату до завершения работы приложения.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Темное";
 "Dunkel:" = "Темная:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "На «{}». В открытых файлах ⌘Z отменяет это; остальные сохраняются сразу.";
+"Durchgesehen" = "Просмотрено";
 "Durchgestrichen" = "Зачеркнутый";
 "E20: Markierung nicht gesetzt" = "E20: Не существует указанной закладки";
 "E21: Kann keine Änderungen machen" = "E21: Буфер не может быть изменён";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Другие действия с коммитом";
 "Weitere Elemente" = "Другие элементы";
 "Weitere Ordner" = "Другие папки";
+"Weitere {} Zeilen zeigen" = "Показать еще строки ({})";
 "Weitersuchen" = "Найти далее";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Неясно, из учетной записи какого провайдера выйти. Выйдите командой «opencode auth logout» в Терминале.";
 "Weniger zeigen" = "Показать меньше";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Путь установки: {}";
 "Zitat" = "Цитата";
 "Zoomen" = "Изменить масштаб";
+"Zu prüfende Änderungen" = "Изменения для проверки";
 "Zu viele Anfragen, der Anbieter bremst" = "Слишком много запросов, провайдер ограничивает скорость";
 "Zugangs-Token" = "Токен доступа";
 "Zuletzt gemeldet: {}" = "Последний отчет: {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "Заменено результатов: {} · Файлов: {}";
 "{} Werkzeugaufrufe" = "вызовов инструментов: {}";
 "{} Werkzeuge" = "Инструментов: {}";
+"{} Zeilen hinzugefügt, {} entfernt" = "Строк добавлено: {}, удалено: {}";
 "{} abgelehnt" = "{}: запрещено";
 "{} auf GitHub" = "{} на GitHub";
 "{} ausblenden" = "Скрыть {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} не предоставляет песочницу, которую можно включить здесь";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "Сервис {} больше не предоставляет {}. Выберите другую модель в настройках в разделе «Диктовка».";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Для {} нужен ключ; введите его в настройках в разделе «Агент».";
+"{} durchgesehen" = "Просмотрено: {}";
 "{} eingeschaltet" = "{}: включено";
 "{} entfernen" = "Удалить {}";
 "{} enthält Binärdaten." = "{} содержит двоичные данные.";

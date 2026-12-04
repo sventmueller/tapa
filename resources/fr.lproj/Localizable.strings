@@ -39,6 +39,7 @@
 "Abschnitt verwerfen?" = "Abandonner ce bloc ?";
 "Abschnitt vormerken" = "Indexer le bloc";
 "Abschnitt zurücknehmen" = "Désindexer le bloc";
+"Abschnitt {} von {} in {} annehmen" = "Accepter le bloc {} sur {} dans {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Bloc {} sur {} : anciennes lignes à partir de {}, nouvelles lignes à partir de {}";
 "Achsen:" = "Axes :";
 "Adresse" = "Adresse";
@@ -100,6 +101,7 @@
 "Anmeldung bei Copilot fehlgeschlagen" = "Échec de la connexion à Copilot";
 "Anmeldung für „{}“ ausfüllen" = "Remplir les données de connexion pour « {} »";
 "Anmeldung nötig" = "Connexion requise";
+"Annehmen" = "Accepter";
 "Anteil am Bildschirm, von 0,1 bis 1" = "Part de l’écran, de 0,1 à 1";
 "Anthropic-kompatibel" = "Compatible Anthropic";
 "Antwort" = "Réponse";
@@ -194,6 +196,7 @@
 "Befehle, die bei Ereignissen laufen" = "Commandes exécutées lors d’événements";
 "Befehlspalette …" = "Palette de commandes…";
 "Befehlszeile" = "Ligne de commande";
+"Befund des Prüfers" = "Constat du relecteur";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Démarre une nouvelle session dans un nouvel onglet";
 "Bei GitHub anmelden" = "Se connecter à GitHub";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Pour un serveur de développement, vous pouvez faire confiance au certificat jusqu’à ce que vous quittiez l’app.";
@@ -539,6 +542,7 @@
 "Dunkel" = "Sombre";
 "Dunkel:" = "Sombre :";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Par « {} ». Dans les fichiers ouverts, ⌘Z annule l’opération ; les autres sont enregistrés aussitôt.";
+"Durchgesehen" = "Vu";
 "Durchgestrichen" = "Barré";
 "E20: Markierung nicht gesetzt" = "E20: Marque non positionnée";
 "E21: Kann keine Änderungen machen" = "E21: Impossible de modifier";
@@ -1518,6 +1522,7 @@
 "Weitere Commit-Aktionen" = "Autres actions de commit";
 "Weitere Elemente" = "Autres éléments";
 "Weitere Ordner" = "Autres dossiers";
+"Weitere {} Zeilen zeigen" = "Afficher {} lignes de plus";
 "Weitersuchen" = "Rechercher le suivant";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Le fournisseur à déconnecter n’est pas clair. Déconnectez-vous avec « opencode auth logout » dans Terminal.";
 "Weniger zeigen" = "Afficher moins";
@@ -1577,6 +1582,7 @@
 "Ziel: {}" = "Destination : {}";
 "Zitat" = "Citation";
 "Zoomen" = "Réduire/agrandir";
+"Zu prüfende Änderungen" = "Modifications à relire";
 "Zu viele Anfragen, der Anbieter bremst" = "Trop de demandes ; le fournisseur ralentit";
 "Zugangs-Token" = "Jeton d’accès";
 "Zuletzt gemeldet: {}" = "Dernier relevé : {}";
@@ -1716,6 +1722,7 @@
 "{} Treffer in {} Dateien ersetzt" = "{} résultats remplacés dans {} fichiers";
 "{} Werkzeugaufrufe" = "{} appels d’outils";
 "{} Werkzeuge" = "{} outils";
+"{} Zeilen hinzugefügt, {} entfernt" = "{} lignes ajoutées, {} supprimées";
 "{} abgelehnt" = "{} refusé";
 "{} auf GitHub" = "{} sur GitHub";
 "{} ausblenden" = "Masquer {}";
@@ -1724,6 +1731,7 @@
 "{} bietet keine Sandbox, die sich hier einschalten lässt" = "{} ne propose aucune sandbox activable ici";
 "{} bietet {} nicht mehr an. Wähle in den Einstellungen unter Diktat ein anderes Modell." = "{} ne propose plus {}. Choisissez un autre modèle dans les réglages, sous Dictée.";
 "{} braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "{} nécessite une clé ; saisissez-la dans les réglages, sous « Agent ».";
+"{} durchgesehen" = "{} vus";
 "{} eingeschaltet" = "{} activé";
 "{} entfernen" = "Retirer {}";
 "{} enthält Binärdaten." = "{} contient des données binaires.";
