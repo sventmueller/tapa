@@ -1,8 +1,10 @@
-## Entfernter Arbeitsbereich
+## Start
 
-- Dateiliste, „Schnell öffnen“, Editor und Vorschau arbeiten auf einer schreibgeschützten Kopie des Ordners auf diesem Mac, die dem Server folgt; ein Link in der Antwort eines Agents öffnet die Datei dort. Sichern, Anlegen, Umbenennen und Löschen gehen an den Server, und Sichern ersetzt eine Datei nur, wenn sie sich dort inzwischen nicht geändert hat.
-- Git läuft auf dem Server: Status, Bereitstellen, Commit und Push.
+- Das Fenster erscheint nach einer halben Sekunde statt nach mehr als zwei, auch mit vielen Arbeitsbereichen: Arbeitsbereiche außerhalb des Bildschirms holen ihre Agent-, Browser- und Editor-Tabs gleich nach dem Erscheinen des Fensters zurück, einer pro Frame.
 
-## Arbeitsspeicher
+## KI-Tab
 
-- Das Schließen eines Arbeitsbereichs, Tabs oder Fensters gibt den belegten Arbeitsspeicher an macOS zurück: Von sechs Arbeitsbereichen fünf zu schließen, lässt rund 96 MB statt 127 MB übrig.
+- In Claude-Tabs wandert ein Subagent oder Shell-Befehl, der länger als 10 Sekunden läuft, in den Hintergrund, sodass die Unterhaltung weitergeht, während er arbeitet.
+- Der Link zur Arbeit im Hintergrund erscheint nur in Claude-Tabs, den einzigen, in denen er etwas bewirkt.
+- Ein Codex-Befehl, den die Sandbox abweist, erscheint jetzt als eigene Befehlskarte, auch wenn Codex ihn aus einem Skript ausgeführt hat.
+- Mit einem Claude-Abo zeigt eine geleerte Unterhaltung keine Kosten in Dollar mehr.

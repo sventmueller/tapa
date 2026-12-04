@@ -1,8 +1,10 @@
-## Không gian làm việc từ xa
+## Khởi động
 
-- Danh sách tệp, Mở nhanh, trình soạn thảo và bản xem trước làm việc trên một bản sao chỉ đọc của thư mục trên máy Mac này, luôn theo máy chủ; một liên kết trong câu trả lời của tác tử mở tệp ở đó. Lưu, tạo, đổi tên và xóa được thực hiện trên máy chủ, và việc lưu chỉ thay thế một tệp nếu trong lúc đó nó không thay đổi ở đó.
-- Git chạy trên máy chủ: trạng thái, chuẩn bị, commit và push.
+- Cửa sổ hiện ra sau nửa giây thay vì hơn hai giây, kể cả khi có nhiều không gian làm việc: các không gian làm việc ngoài màn hình lấy lại tab tác nhân, trình duyệt và trình soạn thảo ngay sau khi cửa sổ hiện ra, mỗi khung hình một không gian.
 
-## Bộ nhớ
+## Tab AI
 
-- Đóng một không gian làm việc, tab hoặc cửa sổ sẽ trả bộ nhớ đã dùng về cho macOS: với sáu không gian làm việc, đóng năm cái còn lại khoảng 96 MB thay vì 127 MB.
+- Trong tab Claude, tác nhân phụ hoặc lệnh shell chạy lâu hơn 10 giây sẽ chuyển sang nền, để cuộc hội thoại tiếp tục trong khi nó làm việc.
+- Liên kết đến công việc nền chỉ hiện trong tab Claude, nơi duy nhất nó có tác dụng.
+- Lệnh Codex bị sandbox từ chối giờ hiện thành một thẻ lệnh riêng, kể cả khi Codex chạy nó từ một script.
+- Với gói đăng ký Claude, cuộc hội thoại đã xóa không còn hiện chi phí bằng đô la.

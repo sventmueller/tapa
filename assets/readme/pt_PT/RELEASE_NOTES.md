@@ -1,8 +1,10 @@
-## Espaço de trabalho remoto
+## Início
 
-- A lista de ficheiros, Abrir rapidamente, o editor e a pré-visualização trabalham sobre uma cópia só de leitura da pasta neste Mac, que acompanha o servidor; uma ligação na resposta de um agente abre aí o ficheiro. Guardar, criar, mudar o nome e apagar vão para o servidor, e guardar só substitui um ficheiro que entretanto não mudou lá.
-- O Git corre no servidor: estado, preparação, commit e push.
+- A janela aparece ao fim de meio segundo em vez de mais de dois, também com muitos espaços de trabalho: os espaços de trabalho fora do ecrã recuperam os seus separadores de agente, navegador e editor logo depois de a janela aparecer, um por fotograma.
 
-## Memória
+## Separador de IA
 
-- Fechar uma área de trabalho, um separador ou uma janela devolve ao macOS a memória usada: com seis áreas de trabalho, fechar cinco deixa cerca de 96 MB em vez de 127 MB.
+- Nos separadores do Claude, um subagente ou comando de shell que demore mais de 10 segundos passa para segundo plano, e a conversa continua enquanto ele trabalha.
+- A ligação para o trabalho em segundo plano só aparece nos separadores do Claude, os únicos em que faz alguma coisa.
+- Um comando do Codex que a sandbox recusa aparece agora como um cartão de comando próprio, também quando o Codex o executou a partir de um script.
+- Com uma subscrição do Claude, uma conversa limpa já não mostra custos em dólares.

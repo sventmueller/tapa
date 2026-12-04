@@ -1,8 +1,10 @@
-## Zdalny obszar roboczy
+## Uruchamianie
 
-- Lista plików, Szybko otwórz, edytor i podgląd działają na kopii folderu tylko do odczytu na tym Macu, która nadąża za serwerem; link w odpowiedzi agenta otwiera tam plik. Zapisywanie, tworzenie, zmiana nazwy i usuwanie trafiają na serwer, a zapis zastępuje plik tylko wtedy, gdy w międzyczasie się tam nie zmienił.
-- Git działa na serwerze: stan, przygotowanie, commit i push.
+- Okno pojawia się po pół sekundzie zamiast po ponad dwóch, także przy wielu obszarach roboczych: obszary robocze poza ekranem przywracają swoje karty agenta, przeglądarki i edytora zaraz po pojawieniu się okna, jeden na klatkę.
 
-## Pamięć
+## Karta AI
 
-- Zamknięcie obszaru roboczego, karty lub okna oddaje używaną pamięć do macOS: przy sześciu obszarach roboczych po zamknięciu pięciu zostaje około 96 MB zamiast 127 MB.
+- W kartach Claude subagent lub polecenie powłoki działające dłużej niż 10 sekund przechodzi w tło, więc rozmowa toczy się dalej, gdy on pracuje.
+- Link do pracy w tle pojawia się tylko w kartach Claude, jedynych, w których coś robi.
+- Polecenie Codex odrzucone przez piaskownicę pojawia się teraz jako osobna karta polecenia, także gdy Codex uruchomił je ze skryptu.
+- Przy subskrypcji Claude wyczyszczona rozmowa nie pokazuje już kosztów w dolarach.

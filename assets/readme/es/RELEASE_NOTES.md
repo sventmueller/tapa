@@ -1,8 +1,10 @@
-## Espacio de trabajo remoto
+## Inicio
 
-- La lista de archivos, Apertura rápida, el editor y la vista previa trabajan sobre una copia de solo lectura de la carpeta en este Mac que sigue al servidor; un enlace en la respuesta de un agente abre allí el archivo. Guardar, crear, renombrar y eliminar se hacen en el servidor, y guardar solo reemplaza un archivo que no haya cambiado allí mientras tanto.
-- Git se ejecuta en el servidor: estado, preparación, commit y push.
+- La ventana aparece tras medio segundo en lugar de más de dos, también con muchos espacios de trabajo: los espacios de trabajo fuera de la pantalla recuperan sus pestañas de agente, navegador y editor justo después de que aparezca la ventana, uno por fotograma.
 
-## Memoria
+## Pestaña de IA
 
-- Cerrar un espacio de trabajo, una pestaña o una ventana devuelve a macOS la memoria que usaba: con seis espacios de trabajo, cerrar cinco deja unos 96 MB en lugar de 127 MB.
+- En las pestañas de Claude, un subagente o un comando de shell que tarda más de 10 segundos pasa a segundo plano, así que la conversación sigue mientras trabaja.
+- El enlace al trabajo en segundo plano solo aparece en las pestañas de Claude, las únicas en las que hace algo.
+- Un comando de Codex que la sandbox rechaza aparece ahora como una tarjeta de comando propia, también cuando Codex lo ejecutó desde un script.
+- Con una suscripción a Claude, una conversación borrada ya no muestra costes en dólares.

@@ -1,8 +1,10 @@
-## Spazio di lavoro remoto
+## Avvio
 
-- L’elenco dei file, Apertura rapida, l’editor e l’anteprima lavorano su una copia in sola lettura della cartella su questo Mac che segue il server; un link nella risposta di un agente vi apre il file. Salvataggio, creazione, rinomina ed eliminazione avvengono sul server, e il salvataggio sostituisce un file solo se nel frattempo non è cambiato lì.
-- Git viene eseguito sul server: stato, staging, commit e push.
+- La finestra compare dopo mezzo secondo invece di oltre due, anche con molti spazi di lavoro: gli spazi di lavoro fuori dallo schermo ripristinano i loro pannelli di agente, browser ed editor subito dopo la comparsa della finestra, uno per frame.
 
-## Memoria
+## Pannello IA
 
-- Chiudere uno spazio di lavoro, un pannello o una finestra restituisce a macOS la memoria usata: con sei spazi di lavoro, chiuderne cinque lascia circa 96 MB invece di 127 MB.
+- Nei pannelli Claude, un subagente o un comando di shell che dura più di 10 secondi passa in background, così la conversazione prosegue mentre lavora.
+- Il link al lavoro in background compare solo nei pannelli Claude, gli unici in cui ha effetto.
+- Un comando di Codex che la sandbox rifiuta ora compare come scheda di comando a sé, anche quando Codex lo ha eseguito da uno script.
+- Con un abbonamento Claude, una conversazione cancellata non mostra più costi in dollari.

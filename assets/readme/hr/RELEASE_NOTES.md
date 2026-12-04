@@ -1,8 +1,10 @@
-## Udaljeni radni prostor
+## Pokretanje
 
-- Popis datoteka, Brzo otvori, uređivač i pretpregled rade na kopiji mape samo za čitanje na ovom Macu koja prati poslužitelj; poveznica u odgovoru agenta tamo otvara datoteku. Spremanje, stvaranje, preimenovanje i brisanje idu na poslužitelj, a spremanje zamjenjuje datoteku samo ako se ondje u međuvremenu nije promijenila.
-- Git radi na poslužitelju: stanje, pripremanje, commit i push.
+- Prozor se pojavljuje nakon pola sekunde umjesto nakon više od dvije, i s mnogo radnih prostora: radni prostori izvan zaslona vraćaju svoje kartice agenta, preglednika i uređivača odmah nakon što se prozor pojavi, jedan po sličici.
 
-## Memorija
+## Kartica AI
 
-- Zatvaranje radnog prostora, kartice ili prozora vraća korištenu memoriju sustavu macOS: od šest radnih prostora nakon zatvaranja pet ostaje oko 96 MB umjesto 127 MB.
+- U karticama Claude podagent ili naredba ljuske koja traje dulje od 10 sekundi prelazi u pozadinu, pa se razgovor nastavlja dok radi.
+- Poveznica na rad u pozadini prikazuje se samo u karticama Claude, jedinima u kojima nešto čini.
+- Naredba Codexa koju sandbox odbije sada se prikazuje kao zasebna kartica naredbe, i kada ju je Codex pokrenuo iz skripte.
+- S pretplatom na Claude očišćeni razgovor više ne prikazuje troškove u dolarima.

@@ -1,8 +1,10 @@
-## Fjernarbejdsområde
+## Start
 
-- Fillisten, Åbn hurtigt, editoren og eksemplet arbejder på en skrivebeskyttet kopi af mappen på denne Mac, som følger serveren; et link i en agents svar åbner filen der. Gem, opret, omdøb og slet sker på serveren, og gem erstatter kun en fil, der ikke er ændret der i mellemtiden.
-- Git kører på serveren: status, klargøring, commit og push.
+- Vinduet vises efter et halvt sekund i stedet for over to, også med mange arbejdsområder: arbejdsområder uden for skærmen henter deres agent-, browser- og editorfaner tilbage lige efter, at vinduet vises, ét pr. frame.
 
-## Hukommelse
+## AI-fane
 
-- Når et arbejdsområde, en fane eller et vindue lukkes, gives den brugte hukommelse tilbage til macOS: med seks arbejdsområder efterlader lukning af fem omkring 96 MB i stedet for 127 MB.
+- I Claude-faner flytter en subagent eller shell-kommando, der kører i mere end 10 sekunder, i baggrunden, så samtalen fortsætter, mens den arbejder.
+- Linket til arbejdet i baggrunden vises kun i Claude-faner, de eneste, hvor det gør noget.
+- En Codex-kommando, som sandboxen afviser, vises nu som sit eget kommandokort, også når Codex kørte den fra et script.
+- Med et Claude-abonnement viser en ryddet samtale ikke længere omkostninger i dollar.

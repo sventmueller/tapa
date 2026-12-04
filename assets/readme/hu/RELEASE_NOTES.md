@@ -1,8 +1,10 @@
-## Távoli munkaterület
+## Indítás
 
-- A fájllista, a Gyors megnyitás, a szerkesztő és az előnézet a mappa ezen a Macen lévő, csak olvasható másolatán dolgozik, amely követi a szervert; egy ügynök válaszában lévő hivatkozás ott nyitja meg a fájlt. A mentés, létrehozás, átnevezés és törlés a szerveren történik, és a mentés csak akkor cserél le egy fájlt, ha az közben ott nem változott.
-- A Git a szerveren fut: állapot, előkészítés, commit és push.
+- Az ablak fél másodperc után jelenik meg több mint kettő helyett, sok munkaterülettel is: a képernyőn kívüli munkaterületek közvetlenül az ablak megjelenése után hozzák vissza ügynök-, böngésző- és szerkesztőlapjaikat, képkockánként egyet.
 
-## Memória
+## MI-lap
 
-- Egy munkaterület, lap vagy ablak bezárása visszaadja a használt memóriát a macOS-nek: hat munkaterületből ötöt bezárva kb. 96 MB marad 127 MB helyett.
+- Claude-lapokon a 10 másodpercnél tovább futó alügynök vagy shellparancs a háttérbe kerül, így a beszélgetés folytatódik, amíg dolgozik.
+- A háttérben futó munkára mutató hivatkozás csak Claude-lapokon jelenik meg, az egyetlenekben, ahol hatása van.
+- A homokozó által elutasított Codex-parancs mostantól saját parancskártyaként jelenik meg, akkor is, ha a Codex egy szkriptből futtatta.
+- Claude-előfizetéssel a törölt beszélgetés már nem mutat dollárban kifejezett költségeket.

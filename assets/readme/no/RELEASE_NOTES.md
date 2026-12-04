@@ -1,8 +1,10 @@
-## Eksternt arbeidsområde
+## Start
 
-- Fillisten, Åpne raskt, redigeringsprogrammet og forhåndsvisningen arbeider på en skrivebeskyttet kopi av mappen på denne Macen som følger serveren; en lenke i en agents svar åpner filen der. Lagre, opprette, gi nytt navn og slette skjer på serveren, og lagring erstatter bare en fil som ikke er endret der i mellomtiden.
-- Git kjører på serveren: status, klargjøring, commit og push.
+- Vinduet vises etter et halvt sekund i stedet for over to, også med mange arbeidsområder: arbeidsområder utenfor skjermen henter tilbake agent-, nettleser- og redigeringsfanene sine rett etter at vinduet vises, ett per bilde.
 
-## Minne
+## KI-fane
 
-- Når et arbeidsområde, en fane eller et vindu lukkes, gis minnet tilbake til macOS: med seks arbeidsområder gjenstår det etter at fem er lukket rundt 96 MB i stedet for 127 MB.
+- I Claude-faner flyttes en underagent eller en skallkommando som kjører lenger enn 10 sekunder, til bakgrunnen, så samtalen fortsetter mens den arbeider.
+- Lenken til arbeidet i bakgrunnen vises bare i Claude-faner, de eneste der den gjør noe.
+- En Codex-kommando som sandkassen avviser, vises nå som et eget kommandokort, også når Codex kjørte den fra et skript.
+- Med et Claude-abonnement viser en tømt samtale ikke lenger kostnader i dollar.

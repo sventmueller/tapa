@@ -1,8 +1,10 @@
-## Espace de travail distant
+## Démarrage
 
-- La liste des fichiers, Ouvrir rapidement, l’éditeur et l’aperçu travaillent sur une copie en lecture seule du dossier sur ce Mac, qui suit le serveur ; un lien dans la réponse d’un agent y ouvre le fichier. Enregistrer, créer, renommer et supprimer s’effectuent sur le serveur, et l’enregistrement ne remplace un fichier que s’il n’y a pas changé entre-temps.
-- Git s’exécute sur le serveur : état, indexation, commit et push.
+- La fenêtre s’affiche après une demi-seconde au lieu de plus de deux, même avec de nombreux espaces de travail : les espaces de travail hors de l’écran rétablissent leurs onglets d’agent, de navigateur et d’éditeur juste après l’affichage de la fenêtre, un par image.
 
-## Mémoire
+## Onglet IA
 
-- Fermer un espace de travail, un onglet ou une fenêtre rend à macOS la mémoire utilisée : avec six espaces de travail, en fermer cinq laisse environ 96 Mo au lieu de 127 Mo.
+- Dans les onglets Claude, un sous-agent ou une commande shell qui dure plus de 10 secondes passe en arrière-plan, et la conversation continue pendant qu’il travaille.
+- Le lien vers le travail en arrière-plan n’apparaît que dans les onglets Claude, les seuls où il a un effet.
+- Une commande Codex que la sandbox refuse apparaît désormais comme une carte de commande à part entière, même quand Codex l’a exécutée depuis un script.
+- Avec un abonnement Claude, une conversation effacée n’affiche plus de coûts en dollars.

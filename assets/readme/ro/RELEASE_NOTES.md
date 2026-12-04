@@ -1,8 +1,10 @@
-## Spațiu de lucru la distanță
+## Pornire
 
-- Lista de fișiere, Deschidere rapidă, editorul și previzualizarea lucrează pe o copie doar în citire a dosarului pe acest Mac, care urmează serverul; un link din răspunsul unui agent deschide fișierul acolo. Salvarea, crearea, redenumirea și ștergerea ajung pe server, iar salvarea înlocuiește un fișier doar dacă acesta nu s-a schimbat acolo între timp.
-- Git rulează pe server: stare, pregătire, commit și push.
+- Fereastra apare după o jumătate de secundă în loc de peste două, și cu multe spații de lucru: spațiile de lucru din afara ecranului își readuc filele de agent, browser și editor imediat după ce apare fereastra, câte unul pe cadru.
 
-## Memorie
+## Fila AI
 
-- Închiderea unui spațiu de lucru, a unei file sau a unei ferestre returnează memoria folosită către macOS: din șase spații de lucru, după închiderea a cinci rămân circa 96 MB în loc de 127 MB.
+- În filele Claude, un subagent sau o comandă de shell care rulează mai mult de 10 secunde trece în fundal, astfel încât discuția continuă cât timp lucrează.
+- Linkul către munca din fundal apare doar în filele Claude, singurele în care face ceva.
+- O comandă Codex pe care sandboxul o refuză apare acum ca un card de comandă propriu, și atunci când Codex a rulat-o dintr-un script.
+- Cu un abonament Claude, o discuție golită nu mai afișează costuri în dolari.

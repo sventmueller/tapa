@@ -1,8 +1,10 @@
-## Etätyötila
+## Käynnistys
 
-- Tiedostoluettelo, Avaa nopeasti, editori ja esikatselu toimivat tällä Macilla olevassa kansion vain luku -kopiossa, joka seuraa palvelinta; agentin vastauksen linkki avaa tiedoston siellä. Tallennus, luonti, uudelleennimeäminen ja poisto tehdään palvelimelle, ja tallennus korvaa tiedoston vain, jos se ei ole sillä välin muuttunut siellä.
-- Git toimii palvelimella: tila, valmistelu, commit ja push.
+- Ikkuna näkyy puolen sekunnin kuluttua yli kahden sijaan, myös monen työtilan kanssa: näytön ulkopuoliset työtilat palauttavat agentti-, selain- ja editorivälilehtensä heti ikkunan tultua näkyviin, yksi kuvaa kohden.
 
-## Muisti
+## Tekoälyvälilehti
 
-- Työtilan, välilehden tai ikkunan sulkeminen palauttaa sen käyttämän muistin macOS:lle: kuudesta työtilasta viiden sulkemisen jälkeen jää noin 96 Mt 127 Mt:n sijaan.
+- Claude-välilehdissä yli 10 sekuntia kestävä aliagentti tai komentotulkin komento siirtyy taustalle, joten keskustelu jatkuu sen työskennellessä.
+- Linkki taustalla tehtävään työhön näkyy vain Claude-välilehdissä, ainoissa, joissa se tekee jotain.
+- Codex-komento, jonka hiekkalaatikko torjuu, näkyy nyt omana komentokorttinaan, myös kun Codex suoritti sen skriptistä.
+- Claude-tilauksella tyhjennetty keskustelu ei enää näytä kustannuksia dollareina.

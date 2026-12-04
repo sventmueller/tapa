@@ -1,8 +1,10 @@
-## Vzdialený pracovný priestor
+## Spustenie
 
-- Zoznam súborov, Rýchlo otvoriť, editor a náhľad pracujú s kópiou priečinka len na čítanie na tomto Macu, ktorá sleduje server; odkaz v odpovedi agenta otvorí súbor tam. Uloženie, vytvorenie, premenovanie a odstránenie idú na server a uloženie nahradí súbor len vtedy, ak sa tam medzitým nezmenil.
-- Git beží na serveri: stav, príprava, commit a push.
+- Okno sa zobrazí po pol sekunde namiesto po viac ako dvoch, aj s mnohými pracovnými priestormi: pracovné priestory mimo obrazovky obnovia svoje taby agenta, prehliadača a editora hneď po zobrazení okna, jeden na snímku.
 
-## Pamäť
+## Tab AI
 
-- Zatvorenie pracovného priestoru, karty alebo okna vráti použitú pamäť systému macOS: pri šiestich pracovných priestoroch zostane po zatvorení piatich asi 96 MB namiesto 127 MB.
+- V taboch Claude sa subagent alebo príkaz shellu, ktorý beží dlhšie ako 10 sekúnd, presunie na pozadie, takže konverzácia pokračuje, kým pracuje.
+- Odkaz na prácu na pozadí sa zobrazuje len v taboch Claude, jediných, kde niečo robí.
+- Príkaz Codexu, ktorý sandbox odmietne, sa teraz zobrazí ako samostatná karta príkazu, aj keď ho Codex spustil zo skriptu.
+- S predplatným Claude už vyčistená konverzácia neukazuje náklady v dolároch.

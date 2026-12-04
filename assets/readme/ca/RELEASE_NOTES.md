@@ -1,8 +1,10 @@
-## Espai de treball remot
+## Inici
 
-- La llista de fitxers, Obre ràpidament, l’editor i la previsualització treballen sobre una còpia només de lectura de la carpeta en aquest Mac que segueix el servidor; un enllaç a la resposta d’un agent hi obre el fitxer. Desar, crear, canviar el nom i eliminar es fan al servidor, i desar només substitueix un fitxer que no hi hagi canviat mentrestant.
-- Git s’executa al servidor: estat, preparació, commit i push.
+- La finestra apareix al cap de mig segon en lloc de més de dos, també amb molts espais de treball: els espais de treball fora de la pantalla recuperen les seves pestanyes d’agent, navegador i editor just després que aparegui la finestra, un per fotograma.
 
-## Memòria
+## Pestanya d’IA
 
-- Tancar un espai de treball, una pestanya o una finestra torna a macOS la memòria que feia servir: amb sis espais de treball, tancar-ne cinc deixa uns 96 MB en lloc de 127 MB.
+- A les pestanyes de Claude, un subagent o una ordre de shell que dura més de 10 segons passa a segon pla, de manera que la conversa continua mentre treballa.
+- L’enllaç a la feina en segon pla només apareix a les pestanyes de Claude, les úniques on fa alguna cosa.
+- Una ordre de Codex que la sandbox rebutja ara apareix com a targeta d’ordre pròpia, també quan Codex l’ha executada des d’un script.
+- Amb una subscripció de Claude, una conversa buidada ja no mostra costos en dòlars.

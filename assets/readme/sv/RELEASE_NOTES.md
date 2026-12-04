@@ -1,8 +1,10 @@
-## Fjärrarbetsyta
+## Start
 
-- Fillistan, Öppna snabbt, redigeraren och förhandsvisningen arbetar på en skrivskyddad kopia av mappen på den här Macen som följer servern; en länk i en agents svar öppnar filen där. Spara, skapa, byta namn och radera sker på servern, och sparandet ersätter bara en fil som inte ändrats där under tiden.
-- Git körs på servern: status, köa, commit och push.
+- Fönstret visas efter en halv sekund i stället för över två, även med många arbetsytor: arbetsytor utanför skärmen hämtar tillbaka sina agent-, webbläsar- och redigerarflikar direkt efter att fönstret visas, en per bildruta.
 
-## Minne
+## AI-flik
 
-- När en arbetsyta, flik eller ett fönster stängs lämnas det använda minnet tillbaka till macOS: med sex arbetsytor återstår efter att fem stängts ungefär 96 MB i stället för 127 MB.
+- I Claude-flikar flyttas en underagent eller ett skalkommando som kör längre än 10 sekunder till bakgrunden, så att konversationen fortsätter medan den arbetar.
+- Länken till arbetet i bakgrunden visas bara i Claude-flikar, de enda där den gör något.
+- Ett Codex-kommando som sandlådan avvisar visas nu som ett eget kommandokort, även när Codex körde det från ett skript.
+- Med ett Claude-abonnemang visar en rensad konversation inte längre kostnader i dollar.
