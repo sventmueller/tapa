@@ -506,6 +506,8 @@
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "A(z) {} ezen változata diktálás nélkül készült.";
 "Diese Codex-Version kann das nicht." = "A Codex ezen verziója erre nem képes.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Ebben a fájlban már nincsenek elő nem készített módosítások.";
+"Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Ebben a fájlban nagyon hosszú sorok vannak, ezért csak olvashatóként nyílt meg, szintaxiskiemelés, összecsukás és nyelvi szerver nélkül.";
+"Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Ez a fájl nagyon nagy, ezért csak olvashatóként nyílt meg, szintaxiskiemelés, összecsukás és nyelvi szerver nélkül.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Ezek a fájlok csak kis- és nagybetűkben vagy Unicode-formában különböznek, ezért hiányoznak a másolatból: {}";
 "Diese OpenCode-Version kann das nicht." = "Az OpenCode ezen verziója erre nem képes.";
 "Diese Programme laufen noch und werden beendet: {}" = "Ezek a programok még futnak, és leállnak: {}";

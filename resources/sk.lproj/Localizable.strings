@@ -506,6 +506,8 @@
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Táto zostava {} je bez diktovania.";
 "Diese Codex-Version kann das nicht." = "Táto verzia Codexu to nedokáže.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Tento súbor už nemá zmeny nepripravené na commit.";
+"Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tento súbor má veľmi dlhé riadky, a preto je otvorený len na čítanie, bez zvýrazňovania syntaxe, zbaľovania a jazykového servera.";
+"Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tento súbor je veľmi veľký, a preto je otvorený len na čítanie, bez zvýrazňovania syntaxe, zbaľovania a jazykového servera.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Tieto súbory sa líšia len veľkosťou písmen alebo tvarom Unicode, a preto v kópii chýbajú: {}";
 "Diese OpenCode-Version kann das nicht." = "Táto verzia OpenCode to nedokáže.";
 "Diese Programme laufen noch und werden beendet: {}" = "Tieto programy stále bežia a budú ukončené: {}";

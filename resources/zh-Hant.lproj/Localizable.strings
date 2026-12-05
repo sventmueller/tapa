@@ -506,6 +506,8 @@
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "此 {} 版本未包含聽寫功能。";
 "Diese Codex-Version kann das nicht." = "此版本的 Codex 無法執行此操作。";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "此檔案已沒有未暫存的變更。";
+"Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "此檔案的行非常長，因此以唯讀方式開啟，不提供語法突顯、收合和語言伺服器。";
+"Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "此檔案非常大，因此以唯讀方式開啟，不提供語法突顯、收合和語言伺服器。";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "這些檔案僅在大小寫或 Unicode 形式上不同，因此不在副本中：{}";
 "Diese OpenCode-Version kann das nicht." = "此版本的 OpenCode 無法執行此操作。";
 "Diese Programme laufen noch und werden beendet: {}" = "以下程式仍在執行，將被結束：{}";

@@ -506,6 +506,8 @@
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Denne utgaven av {} er bygget uten diktering.";
 "Diese Codex-Version kann das nicht." = "Denne versjonen av Codex kan ikke gjøre det.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Denne filen har ikke lenger endringer som ikke er staget.";
+"Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Denne filen har svært lange linjer og er derfor åpnet skrivebeskyttet, uten syntaksutheving, skjuling av blokker og språktjener.";
+"Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Denne filen er svært stor og er derfor åpnet skrivebeskyttet, uten syntaksutheving, skjuling av blokker og språktjener.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Disse filene skiller seg bare i store og små bokstaver eller i Unicode-formen og mangler derfor i kopien: {}";
 "Diese OpenCode-Version kann das nicht." = "Denne versjonen av OpenCode kan ikke gjøre det.";
 "Diese Programme laufen noch und werden beendet: {}" = "Disse programmene kjører fortsatt og blir avsluttet: {}";

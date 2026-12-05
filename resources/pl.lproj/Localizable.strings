@@ -506,6 +506,8 @@
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Ta wersja {} została zbudowana bez dyktowania.";
 "Diese Codex-Version kann das nicht." = "Ta wersja Codex tego nie potrafi.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Ten plik nie ma już nieprzygotowanych zmian.";
+"Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Ten plik ma bardzo długie wiersze, dlatego został otwarty tylko do odczytu, bez podświetlania składni, zwijania i serwera języka.";
+"Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Ten plik jest bardzo duży, dlatego został otwarty tylko do odczytu, bez podświetlania składni, zwijania i serwera języka.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Te pliki różnią się tylko wielkością liter lub postacią Unicode i dlatego brakuje ich w kopii: {}";
 "Diese OpenCode-Version kann das nicht." = "Ta wersja OpenCode tego nie potrafi.";
 "Diese Programme laufen noch und werden beendet: {}" = "Te programy nadal działają i zostaną zakończone: {}";

@@ -506,6 +506,8 @@
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Binaan {} ini dibina tanpa imlak.";
 "Diese Codex-Version kann das nicht." = "Versi Codex ini tidak dapat melakukannya.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Fail ini tidak lagi mempunyai perubahan yang belum di-stage.";
+"Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Fail ini mempunyai baris yang sangat panjang, jadi ia dibuka baca sahaja, tanpa penyerlahan sintaks, peruntuhan dan pelayan bahasa.";
+"Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Fail ini sangat besar, jadi ia dibuka baca sahaja, tanpa penyerlahan sintaks, peruntuhan dan pelayan bahasa.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Fail-fail ini hanya berbeza pada huruf besar dan kecil atau bentuk Unicode, oleh itu tiada dalam salinan: {}";
 "Diese OpenCode-Version kann das nicht." = "Versi OpenCode ini tidak dapat melakukannya.";
 "Diese Programme laufen noch und werden beendet: {}" = "Program ini masih berjalan dan akan dihentikan: {}";

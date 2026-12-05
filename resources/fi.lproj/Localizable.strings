@@ -506,6 +506,8 @@
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Tämä {}-versio on koottu ilman sanelua.";
 "Diese Codex-Version kann das nicht." = "Tämä Codex-versio ei pysty siihen.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Tässä tiedostossa ei ole enää valmistelemattomia muutoksia.";
+"Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tässä tiedostossa on hyvin pitkiä rivejä, joten se on avattu vain luettavaksi ilman syntaksikorostusta, kutistamista ja kielipalvelinta.";
+"Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tämä tiedosto on hyvin suuri, joten se on avattu vain luettavaksi ilman syntaksikorostusta, kutistamista ja kielipalvelinta.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Nämä tiedostot eroavat vain isoissa ja pienissä kirjaimissa tai Unicode-muodossa, ja siksi ne puuttuvat kopiosta: {}";
 "Diese OpenCode-Version kann das nicht." = "Tämä OpenCode-versio ei pysty siihen.";
 "Diese Programme laufen noch und werden beendet: {}" = "Nämä ohjelmat ovat yhä käynnissä ja ne lopetetaan: {}";

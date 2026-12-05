@@ -506,6 +506,8 @@
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "{} uygulamasının bu sürümü dikte olmadan derlendi.";
 "Diese Codex-Version kann das nicht." = "Codex’in bu sürümü bunu yapamaz.";
 "Diese Datei hat keine nicht vorgemerkten Änderungen mehr." = "Bu dosyada artık hazırlanmamış değişiklik yok.";
+"Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Bu dosyada çok uzun satırlar olduğu için sözdizimi vurgulama, katlama ve dil sunucusu olmadan salt okunur olarak açıldı.";
+"Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Bu dosya çok büyük olduğu için sözdizimi vurgulama, katlama ve dil sunucusu olmadan salt okunur olarak açıldı.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Bu dosyalar yalnızca büyük/küçük harf veya Unicode biçimi bakımından farklıdır ve bu yüzden kopyada yoktur: {}";
 "Diese OpenCode-Version kann das nicht." = "OpenCode’un bu sürümü bunu yapamaz.";
 "Diese Programme laufen noch und werden beendet: {}" = "Bu programlar hâlâ çalışıyor ve sonlandırılacak: {}";
