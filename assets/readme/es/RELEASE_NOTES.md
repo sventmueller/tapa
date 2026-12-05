@@ -1,10 +1,13 @@
-## Inicio
+## Editor
 
-- La ventana aparece tras medio segundo en lugar de más de dos, también con muchos espacios de trabajo: los espacios de trabajo fuera de la pantalla recuperan sus pestañas de agente, navegador y editor justo después de que aparezca la ventana, uno por fotograma.
+- Con varios cursores, un acento escrito con una tecla muerta o elegido en el menú de una tecla mantenida se inserta en cada cursor, y un cursor añadido encima o debajo llega adonde iría la tecla de flecha, también junto a emojis y en líneas ajustadas.
+- Los archivos de 20 MB o más, y los que tienen una línea de más de 10.000 caracteres, como los bundles minificados, se abren en modo de solo lectura sin colores, con un aviso encima del texto.
 
-## Pestaña de IA
+## Cambios desde fuera
 
-- En las pestañas de Claude, un subagente o un comando de shell que tarda más de 10 segundos pasa a segundo plano, así que la conversación sigue mientras trabaja.
-- El enlace al trabajo en segundo plano solo aparece en las pestañas de Claude, las únicas en las que hace algo.
-- Un comando de Codex que la sandbox rechaza aparece ahora como una tarjeta de comando propia, también cuando Codex lo ejecutó desde un script.
-- Con una suscripción a Claude, una conversación borrada ya no muestra costes en dólares.
+- Un checkout de Git o un agente que cambia muchos archivos a la vez ya no bloquea Tapa.
+- Un editor sin cambios sin guardar conserva su cursor, la línea de la parte superior de la pantalla y su historial de deshacer cuando un agente reescribe su archivo.
+
+## Barra de herramientas
+
+- El botón de la rama tiene un ancho fijo, así que cambiar de rama ya no hace que la barra de herramientas dé tirones; los nombres de rama largos se acortan.

@@ -1,10 +1,13 @@
-## Pornire
+## Editor
 
-- Fereastra apare după o jumătate de secundă în loc de peste două, și cu multe spații de lucru: spațiile de lucru din afara ecranului își readuc filele de agent, browser și editor imediat după ce apare fereastra, câte unul pe cadru.
+- Cu mai multe cursoare, un accent tastat cu o tastă moartă sau ales din meniul unei taste ținute apăsate ajunge la fiecare cursor, iar un cursor adăugat deasupra sau dedesubt ajunge acolo unde l-ar duce tasta săgeată, inclusiv lângă emoji și pe rândurile încadrate.
+- Fișierele de 20 MB sau mai mari și fișierele cu un rând mai lung de 10.000 de caractere, cum ar fi bundle-urile minificate, se deschid doar pentru citire, fără culori, cu o notificare deasupra textului.
 
-## Fila AI
+## Modificări din exterior
 
-- În filele Claude, un subagent sau o comandă de shell care rulează mai mult de 10 secunde trece în fundal, astfel încât discuția continuă cât timp lucrează.
-- Linkul către munca din fundal apare doar în filele Claude, singurele în care face ceva.
-- O comandă Codex pe care sandboxul o refuză apare acum ca un card de comandă propriu, și atunci când Codex a rulat-o dintr-un script.
-- Cu un abonament Claude, o discuție golită nu mai afișează costuri în dolari.
+- Un checkout Git sau un agent care modifică multe fișiere deodată nu mai blochează Tapa.
+- Un editor fără modificări nesalvate își păstrează cursorul, rândul din partea de sus a ecranului și istoricul de anulare atunci când un agent îi rescrie fișierul.
+
+## Bara de instrumente
+
+- Butonul ramurii are o lățime fixă, astfel încât schimbarea ramurii nu mai face bara de instrumente să sacadeze; numele lungi de ramuri sunt scurtate.

@@ -1,10 +1,13 @@
-## Inici
+## Editor
 
-- La finestra apareix al cap de mig segon en lloc de més de dos, també amb molts espais de treball: els espais de treball fora de la pantalla recuperen les seves pestanyes d’agent, navegador i editor just després que aparegui la finestra, un per fotograma.
+- Amb diversos cursors, un accent escrit amb una tecla morta o triat al menú d’una tecla mantinguda entra a cada cursor, i un cursor afegit a sobre o a sota va a parar on aniria la tecla de fletxa, també al costat d’emojis i en línies ajustades.
+- Els fitxers de 20 MB o més, i els fitxers amb una línia de més de 10.000 caràcters, com ara els bundles minificats, s’obren només de lectura, sense colors, amb un avís damunt del text.
 
-## Pestanya d’IA
+## Canvis des de fora
 
-- A les pestanyes de Claude, un subagent o una ordre de shell que dura més de 10 segons passa a segon pla, de manera que la conversa continua mentre treballa.
-- L’enllaç a la feina en segon pla només apareix a les pestanyes de Claude, les úniques on fa alguna cosa.
-- Una ordre de Codex que la sandbox rebutja ara apareix com a targeta d’ordre pròpia, també quan Codex l’ha executada des d’un script.
-- Amb una subscripció de Claude, una conversa buidada ja no mostra costos en dòlars.
+- Un checkout de Git o un agent que canvia molts fitxers alhora ja no bloqueja Tapa.
+- Un editor sense canvis per desar conserva el cursor, la línia de dalt de la pantalla i l’historial de desfer quan un agent reescriu el seu fitxer.
+
+## Barra d’eines
+
+- El botó de la branca té una amplada fixa, de manera que canviar de branca ja no fa que la barra d’eines vagi a batzegades; els noms de branca llargs s’escurcen.

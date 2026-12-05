@@ -1,10 +1,13 @@
-## Käynnistys
+## Editori
 
-- Ikkuna näkyy puolen sekunnin kuluttua yli kahden sijaan, myös monen työtilan kanssa: näytön ulkopuoliset työtilat palauttavat agentti-, selain- ja editorivälilehtensä heti ikkunan tultua näkyviin, yksi kuvaa kohden.
+- Useilla kohdistimilla kuollutta näppäintä käyttäen kirjoitettu tai pohjassa pidetyn näppäimen valikosta valittu aksentti tulee jokaisen kohdistimen kohdalle, ja yläpuolelle tai alapuolelle lisätty kohdistin osuu sinne, minne nuolinäppäin sen veisi, myös emojien vieressä ja rivitetyillä riveillä.
+- Vähintään 20 Mt:n tiedostot sekä tiedostot, joissa on yli 10 000 merkin rivi, kuten minimoidut bundlet, avautuvat vain luku -tilassa ilman värejä, ja tekstin yläpuolella näkyy ilmoitus.
 
-## Tekoälyvälilehti
+## Muutokset ulkopuolelta
 
-- Claude-välilehdissä yli 10 sekuntia kestävä aliagentti tai komentotulkin komento siirtyy taustalle, joten keskustelu jatkuu sen työskennellessä.
-- Linkki taustalla tehtävään työhön näkyy vain Claude-välilehdissä, ainoissa, joissa se tekee jotain.
-- Codex-komento, jonka hiekkalaatikko torjuu, näkyy nyt omana komentokorttinaan, myös kun Codex suoritti sen skriptistä.
-- Claude-tilauksella tyhjennetty keskustelu ei enää näytä kustannuksia dollareina.
+- Git checkout tai agentti, joka muuttaa monta tiedostoa kerralla, ei enää pysäytä Tapaa.
+- Editori, jossa ei ole tallentamattomia muutoksia, säilyttää kohdistimensa, näytön ylimmän rivin ja kumoushistoriansa, kun agentti kirjoittaa sen tiedoston uudelleen.
+
+## Työkalupalkki
+
+- Haarapainikkeella on kiinteä leveys, joten haaran vaihtaminen ei enää saa työkalupalkkia nykimään; pitkät haaranimet lyhennetään.

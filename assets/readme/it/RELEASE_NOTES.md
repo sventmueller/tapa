@@ -1,10 +1,13 @@
-## Avvio
+## Editor
 
-- La finestra compare dopo mezzo secondo invece di oltre due, anche con molti spazi di lavoro: gli spazi di lavoro fuori dallo schermo ripristinano i loro pannelli di agente, browser ed editor subito dopo la comparsa della finestra, uno per frame.
+- Con più cursori, un accento digitato con un tasto morto o scelto dal menu di un tasto tenuto premuto viene inserito a ogni cursore, e un cursore aggiunto sopra o sotto arriva dove andrebbe il tasto freccia, anche accanto alle emoji e sulle righe a capo.
+- I file da 20 MB in su, e quelli con una riga più lunga di 10.000 caratteri come i bundle minificati, si aprono in sola lettura senza colori, con un avviso sopra il testo.
 
-## Pannello IA
+## Modifiche dall’esterno
 
-- Nei pannelli Claude, un subagente o un comando di shell che dura più di 10 secondi passa in background, così la conversazione prosegue mentre lavora.
-- Il link al lavoro in background compare solo nei pannelli Claude, gli unici in cui ha effetto.
-- Un comando di Codex che la sandbox rifiuta ora compare come scheda di comando a sé, anche quando Codex lo ha eseguito da uno script.
-- Con un abbonamento Claude, una conversazione cancellata non mostra più costi in dollari.
+- Un checkout Git o un agente che modifica molti file in una volta non blocca più Tapa.
+- Un editor senza modifiche non salvate mantiene il cursore, la riga in cima allo schermo e la cronologia di annullamento quando un agente riscrive il suo file.
+
+## Barra degli strumenti
+
+- Il pulsante del branch ha una larghezza fissa, così cambiare branch non fa più scattare la barra degli strumenti; i nomi di branch lunghi vengono abbreviati.

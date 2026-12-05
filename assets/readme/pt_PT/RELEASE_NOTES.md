@@ -1,10 +1,13 @@
-## Início
+## Editor
 
-- A janela aparece ao fim de meio segundo em vez de mais de dois, também com muitos espaços de trabalho: os espaços de trabalho fora do ecrã recuperam os seus separadores de agente, navegador e editor logo depois de a janela aparecer, um por fotograma.
+- Com vários cursores, um acento escrito com uma tecla morta ou escolhido no menu de uma tecla mantida premida entra em cada cursor, e um cursor adicionado acima ou abaixo vai para onde a tecla de seta iria, também ao lado de emojis e em linhas com quebra.
+- Os ficheiros com 20 MB ou mais, e os ficheiros com uma linha de mais de 10 000 caracteres, como bundles minificados, abrem só de leitura, sem cores, com um aviso por cima do texto.
 
-## Separador de IA
+## Alterações vindas de fora
 
-- Nos separadores do Claude, um subagente ou comando de shell que demore mais de 10 segundos passa para segundo plano, e a conversa continua enquanto ele trabalha.
-- A ligação para o trabalho em segundo plano só aparece nos separadores do Claude, os únicos em que faz alguma coisa.
-- Um comando do Codex que a sandbox recusa aparece agora como um cartão de comando próprio, também quando o Codex o executou a partir de um script.
-- Com uma subscrição do Claude, uma conversa limpa já não mostra custos em dólares.
+- Um checkout do Git ou um agente que altera muitos ficheiros de uma vez já não bloqueia o Tapa.
+- Um editor sem alterações por guardar mantém o cursor, a linha no topo do ecrã e o histórico de desfazer quando um agente reescreve o seu ficheiro.
+
+## Barra de ferramentas
+
+- O botão do branch tem uma largura fixa, pelo que mudar de branch já não faz a barra de ferramentas engasgar; os nomes de branch longos são encurtados.

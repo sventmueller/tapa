@@ -1,10 +1,13 @@
-## Démarrage
+## Éditeur
 
-- La fenêtre s’affiche après une demi-seconde au lieu de plus de deux, même avec de nombreux espaces de travail : les espaces de travail hors de l’écran rétablissent leurs onglets d’agent, de navigateur et d’éditeur juste après l’affichage de la fenêtre, un par image.
+- Avec plusieurs curseurs, un accent saisi avec une touche morte ou choisi dans le menu d’une touche maintenue s’insère à chaque curseur, et un curseur ajouté au-dessus ou en dessous arrive là où la touche fléchée irait, y compris à côté d’un emoji et sur les lignes renvoyées à la ligne.
+- Les fichiers de 20 Mo ou plus, et ceux qui ont une ligne de plus de 10 000 caractères comme les bundles minifiés, s’ouvrent en lecture seule, sans couleurs, avec un avis au-dessus du texte.
 
-## Onglet IA
+## Modifications de l’extérieur
 
-- Dans les onglets Claude, un sous-agent ou une commande shell qui dure plus de 10 secondes passe en arrière-plan, et la conversation continue pendant qu’il travaille.
-- Le lien vers le travail en arrière-plan n’apparaît que dans les onglets Claude, les seuls où il a un effet.
-- Une commande Codex que la sandbox refuse apparaît désormais comme une carte de commande à part entière, même quand Codex l’a exécutée depuis un script.
-- Avec un abonnement Claude, une conversation effacée n’affiche plus de coûts en dollars.
+- Un checkout Git ou un agent qui modifie de nombreux fichiers à la fois ne bloque plus Tapa.
+- Un éditeur sans modifications non enregistrées conserve son curseur, la ligne en haut de l’écran et son historique d’annulation quand un agent réécrit son fichier.
+
+## Barre d’outils
+
+- Le bouton de branche a une largeur fixe, si bien que changer de branche ne fait plus saccader la barre d’outils ; les noms de branche longs sont raccourcis.

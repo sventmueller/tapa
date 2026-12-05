@@ -1,10 +1,13 @@
-## Khởi động
+## Trình soạn thảo
 
-- Cửa sổ hiện ra sau nửa giây thay vì hơn hai giây, kể cả khi có nhiều không gian làm việc: các không gian làm việc ngoài màn hình lấy lại tab tác nhân, trình duyệt và trình soạn thảo ngay sau khi cửa sổ hiện ra, mỗi khung hình một không gian.
+- Với nhiều con trỏ, dấu được gõ bằng phím chết hoặc chọn từ menu của một phím được nhấn giữ sẽ được chèn tại mọi con trỏ, và con trỏ được thêm bên trên hoặc bên dưới sẽ đến đúng chỗ mà phím mũi tên sẽ đưa tới, kể cả cạnh emoji và trên các dòng được ngắt.
+- Các tệp từ 20 MB trở lên, và các tệp có một dòng dài hơn 10.000 ký tự như các bundle đã thu nhỏ, được mở ở chế độ chỉ đọc, không có màu, với một thông báo phía trên văn bản.
 
-## Tab AI
+## Thay đổi từ bên ngoài
 
-- Trong tab Claude, tác nhân phụ hoặc lệnh shell chạy lâu hơn 10 giây sẽ chuyển sang nền, để cuộc hội thoại tiếp tục trong khi nó làm việc.
-- Liên kết đến công việc nền chỉ hiện trong tab Claude, nơi duy nhất nó có tác dụng.
-- Lệnh Codex bị sandbox từ chối giờ hiện thành một thẻ lệnh riêng, kể cả khi Codex chạy nó từ một script.
-- Với gói đăng ký Claude, cuộc hội thoại đã xóa không còn hiện chi phí bằng đô la.
+- Một lần git checkout hoặc một tác nhân thay đổi nhiều tệp cùng lúc không còn làm Tapa bị chậm lại.
+- Một trình soạn thảo không có thay đổi chưa lưu sẽ giữ con trỏ, dòng ở đầu màn hình và lịch sử hoàn tác khi một tác nhân viết lại tệp của nó.
+
+## Thanh công cụ
+
+- Nút nhánh có chiều rộng cố định, nên việc chuyển nhánh không còn làm thanh công cụ bị giật; tên nhánh dài được rút gọn.

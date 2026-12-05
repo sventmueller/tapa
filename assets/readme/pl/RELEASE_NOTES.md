@@ -1,10 +1,13 @@
-## Uruchamianie
+## Edytor
 
-- Okno pojawia się po pół sekundzie zamiast po ponad dwóch, także przy wielu obszarach roboczych: obszary robocze poza ekranem przywracają swoje karty agenta, przeglądarki i edytora zaraz po pojawieniu się okna, jeden na klatkę.
+- Przy kilku kursorach akcent wpisany klawiszem martwym lub wybrany z menu przytrzymanego klawisza trafia do każdego kursora, a kursor dodany powyżej lub poniżej ląduje tam, gdzie przeniósłby go klawisz strzałki, także obok emoji i w zawiniętych wierszach.
+- Pliki o rozmiarze 20 MB i większe oraz pliki z wierszem dłuższym niż 10 000 znaków, takie jak zminifikowane bundle, otwierają się tylko do odczytu, bez kolorów, z komunikatem nad tekstem.
 
-## Karta AI
+## Zmiany z zewnątrz
 
-- W kartach Claude subagent lub polecenie powłoki działające dłużej niż 10 sekund przechodzi w tło, więc rozmowa toczy się dalej, gdy on pracuje.
-- Link do pracy w tle pojawia się tylko w kartach Claude, jedynych, w których coś robi.
-- Polecenie Codex odrzucone przez piaskownicę pojawia się teraz jako osobna karta polecenia, także gdy Codex uruchomił je ze skryptu.
-- Przy subskrypcji Claude wyczyszczona rozmowa nie pokazuje już kosztów w dolarach.
+- Checkout w Git lub agent, który zmienia wiele plików naraz, nie blokuje już Tapy.
+- Edytor bez niezachowanych zmian zachowuje kursor, wiersz na górze ekranu i historię cofania, gdy agent przepisuje jego plik.
+
+## Pasek narzędzi
+
+- Przycisk gałęzi ma stałą szerokość, więc przełączanie gałęzi nie powoduje już szarpania paska narzędzi; długie nazwy gałęzi są skracane.

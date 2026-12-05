@@ -1,10 +1,13 @@
-## Mulai
+## Editor
 
-- Jendela muncul setelah setengah detik, bukan lebih dari dua, juga dengan banyak ruang kerja: ruang kerja di luar layar mengembalikan tab agen, browser, dan editornya tepat setelah jendela muncul, satu per bingkai.
+- Dengan beberapa kursor, aksen yang diketik dengan tombol mati atau dipilih dari menu tombol yang ditahan masuk di setiap kursor, dan kursor yang ditambahkan di atas atau di bawah mendarat di tempat yang akan dituju tombol panah, juga di samping emoji dan pada baris yang terbungkus.
+- File berukuran 20 MB atau lebih, dan file dengan baris lebih dari 10.000 karakter seperti bundle yang diminifikasi, terbuka hanya-baca tanpa warna, dengan pemberitahuan di atas teks.
 
-## Tab AI
+## Perubahan dari luar
 
-- Di tab Claude, subagen atau perintah shell yang berjalan lebih dari 10 detik pindah ke latar belakang, sehingga percakapan berlanjut selama ia bekerja.
-- Tautan ke pekerjaan di latar belakang hanya muncul di tab Claude, satu-satunya tempat tautan itu berguna.
-- Perintah Codex yang ditolak sandbox kini muncul sebagai kartu perintah tersendiri, juga saat Codex menjalankannya dari skrip.
-- Dengan langganan Claude, percakapan yang dikosongkan tidak lagi menampilkan biaya dalam dolar.
+- Git checkout atau agen yang mengubah banyak file sekaligus tidak lagi menahan Tapa.
+- Editor tanpa perubahan yang belum disimpan mempertahankan kursornya, baris di bagian atas layar, dan riwayat urungnya saat agen menulis ulang filenya.
+
+## Bar Alat
+
+- Tombol branch memiliki lebar tetap, sehingga berpindah branch tidak lagi membuat bar alat tersendat; nama branch yang panjang dipersingkat.

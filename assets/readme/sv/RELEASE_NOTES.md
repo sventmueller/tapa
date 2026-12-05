@@ -1,10 +1,13 @@
-## Start
+## Redigerare
 
-- Fönstret visas efter en halv sekund i stället för över två, även med många arbetsytor: arbetsytor utanför skärmen hämtar tillbaka sina agent-, webbläsar- och redigerarflikar direkt efter att fönstret visas, en per bildruta.
+- Med flera markörer hamnar en accent som skrivs med en död tangent eller väljs i menyn för en nedhållen tangent vid varje markör, och en markör som läggs till ovanför eller nedanför hamnar där piltangenten skulle ta den, även bredvid emoji och på radbrutna rader.
+- Filer på 20 MB och mer, och filer med en rad längre än 10 000 tecken som minifierade bundles, öppnas skrivskyddade utan färger, med ett meddelande ovanför texten.
 
-## AI-flik
+## Ändringar utifrån
 
-- I Claude-flikar flyttas en underagent eller ett skalkommando som kör längre än 10 sekunder till bakgrunden, så att konversationen fortsätter medan den arbetar.
-- Länken till arbetet i bakgrunden visas bara i Claude-flikar, de enda där den gör något.
-- Ett Codex-kommando som sandlådan avvisar visas nu som ett eget kommandokort, även när Codex körde det från ett skript.
-- Med ett Claude-abonnemang visar en rensad konversation inte längre kostnader i dollar.
+- En git checkout eller en agent som ändrar många filer på en gång håller inte längre upp Tapa.
+- En redigerare utan osparade ändringar behåller sin markör, raden högst upp på skärmen och sin ångrahistorik när en agent skriver om dess fil.
+
+## Verktygsfält
+
+- Grenknappen har en fast bredd, så att byte av gren inte längre får verktygsfältet att hacka; långa grennamn kortas av.

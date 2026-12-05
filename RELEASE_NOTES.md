@@ -1,10 +1,13 @@
-## Start
+## Editor
 
-- The window shows after half a second instead of more than two, also with many workspaces: workspaces off screen bring back their agent, browser and editor tabs right after the window shows, one per frame.
+- With several carets, an accent typed with a dead key or chosen from the menu of a held key goes in at every caret, and a caret added above or below lands where the arrow key would, also beside emoji and on wrapped lines.
+- Files of 20 MB and more, and files with a line longer than 10,000 characters such as minified bundles, open read-only without colours, with a notice above the text.
 
-## AI tab
+## Changes from outside
 
-- In Claude tabs, a subagent or shell command that runs longer than 10 seconds moves to the background, so the conversation goes on while it works.
-- The link to the background work shows only in Claude tabs, the only ones where it does anything.
-- A Codex command that the sandbox refuses now shows as a command card of its own, also when Codex ran it from a script.
-- With a Claude subscription, a cleared conversation no longer shows costs in dollars.
+- A git checkout or an agent that changes many files at once no longer holds up Tapa.
+- An editor without unsaved changes keeps its caret, the line at the top of the screen and its undo when an agent rewrites its file.
+
+## Toolbar
+
+- The branch button has a fixed width, so switching branches no longer makes the toolbar stutter; long branch names are cut short.

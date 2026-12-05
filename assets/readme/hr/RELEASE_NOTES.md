@@ -1,10 +1,13 @@
-## Pokretanje
+## Uređivač
 
-- Prozor se pojavljuje nakon pola sekunde umjesto nakon više od dvije, i s mnogo radnih prostora: radni prostori izvan zaslona vraćaju svoje kartice agenta, preglednika i uređivača odmah nakon što se prozor pojavi, jedan po sličici.
+- S više kursora naglasak upisan mrtvom tipkom ili odabran iz izbornika zadržane tipke umeće se kod svakog kursora, a kursor dodan iznad ili ispod dolazi onamo kamo bi ga odvela tipka sa strelicom, i pokraj emojija i u prelomljenim recima.
+- Datoteke od 20 MB i veće te datoteke s retkom duljim od 10.000 znakova, poput minificiranih bundlea, otvaraju se samo za čitanje, bez boja, s obavijesti iznad teksta.
 
-## Kartica AI
+## Promjene izvana
 
-- U karticama Claude podagent ili naredba ljuske koja traje dulje od 10 sekundi prelazi u pozadinu, pa se razgovor nastavlja dok radi.
-- Poveznica na rad u pozadini prikazuje se samo u karticama Claude, jedinima u kojima nešto čini.
-- Naredba Codexa koju sandbox odbije sada se prikazuje kao zasebna kartica naredbe, i kada ju je Codex pokrenuo iz skripte.
-- S pretplatom na Claude očišćeni razgovor više ne prikazuje troškove u dolarima.
+- Git checkout ili agent koji odjednom mijenja mnogo datoteka više ne zadržava Tapu.
+- Uređivač bez nespremljenih promjena zadržava kursor, redak na vrhu zaslona i povijest poništavanja kad agent ponovno napiše njegovu datoteku.
+
+## Alatna traka
+
+- Gumb grane ima fiksnu širinu, pa promjena grane više ne uzrokuje trzanje alatne trake; dugi nazivi grana se skraćuju.

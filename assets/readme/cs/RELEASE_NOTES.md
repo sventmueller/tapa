@@ -1,10 +1,13 @@
-## Spuštění
+## Editor
 
-- Okno se zobrazí po půl sekundě místo po více než dvou, i s mnoha pracovními prostory: pracovní prostory mimo obrazovku obnoví své panely agenta, prohlížeče a editoru hned po zobrazení okna, jeden na snímek.
+- S více kurzory se akcent napsaný mrtvou klávesou nebo vybraný z nabídky podržené klávesy vloží u každého kurzoru a kurzor přidaný nad nebo pod skončí tam, kam by ho poslala šipka, i vedle emoji a na zalomených řádcích.
+- Soubory o velikosti 20 MB a více a soubory s řádkem delším než 10 000 znaků, jako jsou minifikované bundly, se otevřou jen pro čtení, bez barev, s upozorněním nad textem.
 
-## Panel AI
+## Změny zvenčí
 
-- V panelech Claude se subagent nebo příkaz shellu, který běží déle než 10 sekund, přesune na pozadí, takže konverzace pokračuje, zatímco pracuje.
-- Odkaz na práci na pozadí se zobrazuje jen v panelech Claude, jediných, kde něco dělá.
-- Příkaz Codexu, který sandbox odmítne, se nyní zobrazí jako samostatná karta příkazu, i když ho Codex spustil ze skriptu.
-- S předplatným Claude už vyčištěná konverzace neukazuje náklady v dolarech.
+- Git checkout nebo agent, který mění mnoho souborů najednou, už Tapu nezdržuje.
+- Editor bez neuložených změn si ponechá kurzor, řádek na horním okraji obrazovky i historii vracení, když agent přepíše jeho soubor.
+
+## Panel nástrojů
+
+- Tlačítko větve má pevnou šířku, takže přepnutí větve už panel nástrojů nerozhoupe; dlouhé názvy větví se zkracují.

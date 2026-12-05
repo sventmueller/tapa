@@ -1,10 +1,13 @@
-## Start
+## Editor
 
-- Das Fenster erscheint nach einer halben Sekunde statt nach mehr als zwei, auch mit vielen Arbeitsbereichen: Arbeitsbereiche außerhalb des Bildschirms holen ihre Agent-, Browser- und Editor-Tabs gleich nach dem Erscheinen des Fensters zurück, einer pro Frame.
+- Mit mehreren Cursorn kommt ein Akzent, der mit einer Tottaste getippt oder aus dem Menü einer gehaltenen Taste gewählt wird, an jedem Cursor an, und ein darüber oder darunter hinzugefügter Cursor landet dort, wo die Pfeiltaste hinführen würde, auch neben Emoji und in umbrochenen Zeilen.
+- Dateien ab 20 MB und Dateien mit einer Zeile von mehr als 10.000 Zeichen, etwa minifizierte Bundles, öffnen schreibgeschützt ohne Farben, mit einem Hinweis über dem Text.
 
-## KI-Tab
+## Änderungen von außen
 
-- In Claude-Tabs wandert ein Subagent oder Shell-Befehl, der länger als 10 Sekunden läuft, in den Hintergrund, sodass die Unterhaltung weitergeht, während er arbeitet.
-- Der Link zur Arbeit im Hintergrund erscheint nur in Claude-Tabs, den einzigen, in denen er etwas bewirkt.
-- Ein Codex-Befehl, den die Sandbox abweist, erscheint jetzt als eigene Befehlskarte, auch wenn Codex ihn aus einem Skript ausgeführt hat.
-- Mit einem Claude-Abo zeigt eine geleerte Unterhaltung keine Kosten in Dollar mehr.
+- Ein Git-Checkout oder ein Agent, der viele Dateien auf einmal ändert, hält Tapa nicht mehr auf.
+- Ein Editor ohne ungesicherte Änderungen behält seinen Cursor, die oberste Zeile auf dem Bildschirm und sein Widerrufen, wenn ein Agent seine Datei neu schreibt.
+
+## Toolbar
+
+- Die Branch-Schaltfläche hat eine feste Breite, sodass ein Branch-Wechsel die Toolbar nicht mehr ruckeln lässt; lange Branch-Namen werden gekürzt.

@@ -1,10 +1,13 @@
-## Início
+## Editor
 
-- A janela aparece após meio segundo em vez de mais de dois, também com muitos espaços de trabalho: os espaços de trabalho fora da tela trazem de volta suas abas de agente, navegador e editor logo depois que a janela aparece, um por quadro.
+- Com vários cursores, um acento digitado com uma tecla morta ou escolhido no menu de uma tecla mantida pressionada entra em cada cursor, e um cursor adicionado acima ou abaixo vai para onde a tecla de seta iria, também ao lado de emojis e em linhas quebradas.
+- Arquivos de 20 MB ou mais, e arquivos com uma linha de mais de 10.000 caracteres, como bundles minificados, abrem somente para leitura, sem cores, com um aviso acima do texto.
 
-## Aba de IA
+## Alterações externas
 
-- Nas abas do Claude, um subagente ou comando de shell que leva mais de 10 segundos passa para o segundo plano, e a conversa continua enquanto ele trabalha.
-- O link para o trabalho em segundo plano só aparece nas abas do Claude, as únicas em que ele faz algo.
-- Um comando do Codex que a sandbox recusa agora aparece como um cartão de comando próprio, também quando o Codex o executou a partir de um script.
-- Com uma assinatura do Claude, uma conversa limpa não mostra mais custos em dólares.
+- Um checkout do Git ou um agente que altera muitos arquivos de uma vez não trava mais o Tapa.
+- Um editor sem alterações não salvas mantém o cursor, a linha no topo da tela e o histórico de desfazer quando um agente reescreve o arquivo dele.
+
+## Barra de Ferramentas
+
+- O botão de branch tem largura fixa, então trocar de branch não faz mais a barra de ferramentas engasgar; nomes de branch longos são encurtados.
