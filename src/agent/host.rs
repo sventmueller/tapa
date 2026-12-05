@@ -25,11 +25,13 @@ thread_local! {
     static STATE: OnceCell<Rc<ide_ui_agent::State>> = const { OnceCell::new() };
 }
 
-impl ide_ui_agent::Host for AgentHost {
+impl ide_ui_agent::StateHost for AgentHost {
     fn state(&self) -> Rc<ide_ui_agent::State> {
         STATE.with(|state| state.get_or_init(Rc::default).clone())
     }
+}
 
+impl ide_ui_agent::ContextHost for AgentHost {
     fn recent_output(&self, workspace: WorkspaceId) -> Option<(String, String)> {
         let (_, workspace) = find(workspace)?;
         let terminals: Vec<Rc<Tab>> = workspace
@@ -60,17 +62,35 @@ impl ide_ui_agent::Host for AgentHost {
         });
     }
 
-    fn open_terminal(&self, workspace: WorkspaceId, cwd: &Path) {
+    fn tab_windows(&self, workspace: WorkspaceId) -> Vec<Retained<NSWindow>> {
+        find(workspace).map_or_else(Vec::new, |(window, _)| window.workspace_ns_windows(workspace.get()))
+    }
+}
+
+impl ide_ui_agent::TrustPolicyHost for AgentHost {
+    fn trust(&self, workspace: WorkspaceId, _folder: &Path) {
         if let Some((window, workspace)) = find(workspace) {
-            window.select_workspace(workspace.id);
-            window.new_tab_in(Some(cwd.to_path_buf()));
+            workspace.set_trusted(true);
+            window.refresh_soon();
         }
+    }
+}
+
+impl ide_ui_agent::ChoicesHost for AgentHost {
+    fn agent_choice(&self, agent: &str) -> AgentChoice {
+        super::stored::choice(agent, &app().config().agent)
+    }
+
+    fn remember_choice(&self, agent: &str, choice: AgentChoice) {
+        super::stored::remember(agent, choice, &app().config().agent);
     }
 
     fn remember_claude_rules(&self, cwd: &Path) {
         super::stored::remember_rule_folder(cwd.to_path_buf());
     }
+}
 
+impl ide_ui_agent::SessionEventsHost for AgentHost {
     fn turn_ended(&self, workspace: WorkspaceId, _cwd: &Path) {
         if let Some((window, workspace)) = find(workspace) {
             crate::remote::sync(workspace.remote_machine(), ide_ui_remote::Trigger::AgentTool);
@@ -83,19 +103,17 @@ impl ide_ui_agent::Host for AgentHost {
         ide_ui_remote::sync_in(cwd, ide_ui_remote::Trigger::AgentTool);
     }
 
-    fn trust(&self, workspace: WorkspaceId, _folder: &Path) {
-        if let Some((window, workspace)) = find(workspace) {
-            workspace.set_trusted(true);
-            window.refresh_soon();
-        }
-    }
-
     fn post_notice(&self, workspace: WorkspaceId, key: &str, title: &str, body: &str) {
         crate::notify::post_agent(workspace.get(), key, title, body);
     }
+}
 
-    fn tab_windows(&self, workspace: WorkspaceId) -> Vec<Retained<NSWindow>> {
-        find(workspace).map_or_else(Vec::new, |(window, _)| window.workspace_ns_windows(workspace.get()))
+impl ide_ui_agent::ViewsHost for AgentHost {
+    fn open_terminal(&self, workspace: WorkspaceId, cwd: &Path) {
+        if let Some((window, workspace)) = find(workspace) {
+            window.select_workspace(workspace.id);
+            window.new_tab_in(Some(cwd.to_path_buf()));
+        }
     }
 
     fn show_changes(&self, workspace: WorkspaceId) {
@@ -107,7 +125,9 @@ impl ide_ui_agent::Host for AgentHost {
     fn show_agents_settings(&self, _mtm: MainThreadMarker) {
         crate::settings::show_agents();
     }
+}
 
+impl ide_ui_agent::DictationHost for AgentHost {
     #[cfg(feature = "dictation")]
     fn dictation(&self, mtm: MainThreadMarker) -> Option<ide_ui_agent::Dictation> {
         let mic = ide_ui_dictation::mic(mtm, 13.0);
@@ -134,14 +154,6 @@ impl ide_ui_agent::Host for AgentHost {
     #[cfg(feature = "dictation")]
     fn cancel_dictation(&self, text: &objc2_app_kit::NSTextView) -> bool {
         ide_ui_dictation::cancel_in(text)
-    }
-
-    fn agent_choice(&self, agent: &str) -> AgentChoice {
-        super::stored::choice(agent, &app().config().agent)
-    }
-
-    fn remember_choice(&self, agent: &str, choice: AgentChoice) {
-        super::stored::remember(agent, choice, &app().config().agent);
     }
 }
 
