@@ -193,6 +193,12 @@ impl Probe<'_> {
             .map_or_else(|| "no window".into(), |window| toolbar::field_state(&window))
     }
 
+    pub(crate) fn choose_agent(&self, title: &str) -> String {
+        self.window
+            .front_ns_window()
+            .map_or_else(|| "no window".into(), |window| toolbar::choose_agent(&window, title))
+    }
+
     pub(crate) fn toolbar_state(&self) -> String {
         self.window
             .front_ns_window()

@@ -96,6 +96,12 @@ pub(super) fn plus(title: &str) {
     }
 }
 
+pub(super) fn agent_button(title: &str) {
+    if let Some(window) = front("agentbutton") {
+        say!("agentbutton {title}: {}", window.probe().choose_agent(title));
+    }
+}
+
 pub(super) fn toolbar(name: &str) {
     if let Some(window) = front("toolbar") {
         say!("toolbar {name}: {}", window.probe().toolbar_state());

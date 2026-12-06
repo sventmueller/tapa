@@ -15,3 +15,7 @@ expectnotout:wartet
 expectout:Erledigt: [hello.txt](hello.txt)
 agentstatus:after
 expectout:live true
+toolbar:agents
+expectout:opened ["", "Claude"
+agentbutton:Claude
+expectout:chose Claude (enabled true)

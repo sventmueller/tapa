@@ -89,7 +89,8 @@ impl AgentMenu {
         unsafe { item.setTarget(Some(target)) };
         let menu = NSMenu::new(mtm);
         menu.setAutoenablesItems(false);
-        // AppKit never opens an empty menu, so it would never ask the delegate to list the agents in place of this.
+        // AppKit never opens an empty menu, so it would never ask the delegate to list the agents; this item also
+        // stands for the button's title, which a pull-down button leaves out of its menu.
         let waiting = ide_ui_common::util::item(mtm, "", None, "");
         waiting.setEnabled(false);
         menu.addItem(&waiting);
@@ -151,10 +152,15 @@ impl AgentMenu {
                 NSPoint::new(size.width / 2.0, if view.isFlipped() { 0.0 } else { size.height })
             }
         };
-        self.ivars()
-            .button
-            .menu()
-            .popUpMenuPositioningItem_atLocation_inView(None, at, Some(&view));
+        let menu = self.ivars().button.menu();
+        let title = menu.itemAtIndex(0);
+        if let Some(title) = &title {
+            title.setHidden(true);
+        }
+        menu.popUpMenuPositioningItem_atLocation_inView(None, at, Some(&view));
+        if let Some(title) = &title {
+            title.setHidden(false);
+        }
     }
 
     fn base(&self) -> PathBuf {
@@ -170,6 +176,7 @@ impl AgentMenu {
         let shown: Vec<(String, bool)> = menu
             .itemArray()
             .iter()
+            .skip(1)
             .map(|item| (item.title().to_string(), item.isEnabled()))
             .collect();
         let wanted: Vec<(String, bool)> = offered
@@ -181,6 +188,10 @@ impl AgentMenu {
             return;
         }
         menu.removeAllItems();
+        // A pull-down button shows its menu without the first item, which stands for the button's title.
+        let title = ide_ui_common::util::item(self.mtm(), "", None, "");
+        title.setEnabled(false);
+        menu.addItem(&title);
         let target: &AnyObject = self;
         for (at, (agent, installed)) in offered.iter().enumerate() {
             let item = ide_ui_common::util::item(self.mtm(), agent.name(), Some(sel!(termNewAgent:)), "");

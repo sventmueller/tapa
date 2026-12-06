@@ -81,6 +81,7 @@ steps! {
         "plusmenu:<name>" => Run::Probe(workspace::plus_menu), "the entries of the tab bar's `+` menu";
         "plus:<title>" => Run::Act(workspace::plus), "chooses that entry of the `+` menu";
         "toolbar:<name>" => Run::Probe(workspace::toolbar), "items, enabled state, branch";
+        "agentbutton:<title>" => Run::Act(workspace::agent_button), "chooses that entry of the toolbar's New Agent Session menu as a click on it does";
         "recent:<name>" => Run::Probe(workspace::recent), "the folders New Workspace offers";
         "sheetshot:<name>" => Run::Act(workspace::sheet_shot), "a picture of the sheet on the front window, which still comes out blank; print what it holds instead";
         "sheetclose:" => Run::Act(workspace::sheet_close), "cancels that sheet";

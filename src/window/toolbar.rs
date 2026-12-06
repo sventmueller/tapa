@@ -550,3 +550,26 @@ pub(crate) fn state(ns_window: &NSWindow) -> String {
         items.join(", ")
     )
 }
+
+/// Chooses the entry titled `title` of the New Agent Session menu through AppKit, as a click on it does.
+#[cfg(feature = "selftest")]
+pub(crate) fn choose_agent(ns_window: &NSWindow, title: &str) -> String {
+    let Some(item) = item(ns_window, NEW_AGENT).and_then(|item| item.downcast::<NSMenuToolbarItem>().ok()) else {
+        return "no agent button".into();
+    };
+    let menu = item.menu();
+    if let Some(delegate) = menu.delegate() {
+        delegate.menuNeedsUpdate(&menu);
+    }
+    let titles: Vec<String> = menu.itemArray().iter().map(|entry| entry.title().to_string()).collect();
+    let Some(at) = titles
+        .iter()
+        .position(|entry| entry == title)
+        .and_then(|at| isize::try_from(at).ok())
+    else {
+        return format!("no entry {title} in {titles:?}");
+    };
+    let enabled = menu.itemAtIndex(at).is_some_and(|entry| entry.isEnabled());
+    menu.performActionForItemAtIndex(at);
+    format!("chose {title} (enabled {enabled})")
+}
