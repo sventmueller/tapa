@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} neuvádí pevnou verzi, a proto se nenainstaluje";
 "{} s" = "{} s";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} používá protokol verze {}, tato aplikace verzi 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} se ve vzdáleném pracovním prostoru spustí, až povolíte spouštění programů na serveru: agenti spouštějí příkazy a čtou pravidla projektu.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} se spouští jen ve složkách, kterým důvěřujete. Této složce nelze důvěřovat jako celku, protože obsahuje mnohem víc než jeden projekt; otevřete přímo složku projektu.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} se spouští jen ve složkách, kterým důvěřujete: agenti spouštějí příkazy a čtou pravidla projektu.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} se spustí jen v důvěryhodném pracovním prostoru.";

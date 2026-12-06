@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "A(z) {} nem ad meg rögzített verziót, ezért nem lesz telepítve";
 "{} s" = "{} mp";
 "{} spricht die Protokollversion {}, diese App Version 1" = "A(z) {} a(z) {} protokollverziót beszéli, ez az app az 1-es verziót";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "A(z) {} távoli munkaterületen csak akkor indul el, ha engedélyezi a programok futtatását a szerveren: az ügynökök parancsokat futtatnak, és olvassák a projekt szabályait.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "A(z) {} csak megbízható mappákban indul el. Ebben a mappában nem lehet egészében megbízni, mert sokkal többet tartalmaz egy projektnél; nyissa meg magát a projektmappát.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "A(z) {} csak megbízható mappákban indul el: az ügynökök parancsokat futtatnak, és olvassák a projekt szabályait.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "A(z) {} csak megbízható munkaterületen indul el.";

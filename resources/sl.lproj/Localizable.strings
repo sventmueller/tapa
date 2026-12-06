@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} ne navaja fiksne različice, zato ne bo nameščen";
 "{} s" = "{} s";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} uporablja različico protokola {}, ta aplikacija pa različico 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} se v oddaljenem delovnem prostoru zažene šele, ko dovolite izvajanje programov na strežniku: agenti izvajajo ukaze in berejo pravila projekta.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} se zažene samo v mapah, ki jim zaupate. Tej mapi ni mogoče zaupati kot celoti, ker vsebuje veliko več kot en projekt; odprite neposredno mapo projekta.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} se zažene samo v mapah, ki jim zaupate: agenti izvajajo ukaze in berejo pravila projekta.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} se zažene samo v zaupanja vrednem delovnem prostoru.";

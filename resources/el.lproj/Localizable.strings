@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "Το {} δεν αναφέρει σταθερή έκδοση και γι’ αυτό δεν εγκαθίσταται";
 "{} s" = "{} δευτ.";
 "{} spricht die Protokollversion {}, diese App Version 1" = "Το {} χρησιμοποιεί την έκδοση πρωτοκόλλου {}, ενώ αυτή η εφαρμογή την έκδοση 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "Το {} ξεκινά σε απομακρυσμένο χώρο εργασίας μόνο αφού επιτρέψετε την εκτέλεση προγραμμάτων στον διακομιστή: οι πράκτορες εκτελούν εντολές και διαβάζουν τους κανόνες του έργου.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "Το {} ξεκινά μόνο σε φακέλους που εμπιστεύεστε. Δεν είναι δυνατή η εμπιστοσύνη σε αυτόν τον φάκελο στο σύνολό του, επειδή περιέχει πολύ περισσότερα από ένα έργο· ανοίξτε τον ίδιο τον φάκελο του έργου.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "Το {} ξεκινά μόνο σε φακέλους που εμπιστεύεστε: οι πράκτορες εκτελούν εντολές και διαβάζουν τους κανόνες του έργου.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "Το {} ξεκινά μόνο σε αξιόπιστο χώρο εργασίας.";

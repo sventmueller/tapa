@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} tidak menyebutkan versi tetap sehingga tidak diinstal";
 "{} s" = "{} dtk";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} menggunakan versi protokol {}, aplikasi ini versi 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} baru dimulai di ruang kerja jarak jauh setelah Anda mengizinkan program berjalan di server: agen menjalankan perintah dan membaca aturan proyek.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} hanya dimulai di folder yang Anda percayai. Folder ini tidak dapat dipercayai secara keseluruhan karena berisi jauh lebih banyak daripada satu proyek; buka folder proyek itu sendiri.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} hanya dimulai di folder yang Anda percayai: agen menjalankan perintah dan membaca aturan proyek.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} hanya dimulai di ruang kerja tepercaya.";

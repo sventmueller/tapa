@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} не указывает фиксированную версию, поэтому не устанавливается";
 "{} s" = "{} с";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} использует протокол версии {}, а это приложение — версии 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} запускается в удаленной рабочей области, только когда Вы разрешите выполнять программы на сервере: агенты выполняют команды и читают правила проекта.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} запускается только в папках, которым Вы доверяете. Этой папке нельзя доверять целиком, так как она содержит гораздо больше, чем один проект; откройте саму папку проекта.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} запускается только в папках, которым Вы доверяете: агенты выполняют команды и читают правила проекта.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} запускается только в доверенной рабочей области.";

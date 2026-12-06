@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} sabit bir sürüm belirtmiyor, bu yüzden yüklenmiyor";
 "{} s" = "{} sn";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{}, {} protokol sürümünü kullanıyor; bu uygulama ise sürüm 1’i";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} uzak çalışma alanında ancak sunucuda program çalıştırılmasına izin verdiğinizde başlar: Ajanlar komut çalıştırır ve projenin kurallarını okur.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} yalnızca güvendiğiniz klasörlerde başlar. Bu klasör bir projeden çok daha fazlasını içerdiği için ona bir bütün olarak güvenilemez; proje klasörünün kendisini açın.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} yalnızca güvendiğiniz klasörlerde başlar: Ajanlar komut çalıştırır ve projenin kurallarını okur.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} yalnızca güvenilen bir çalışma alanında başlar.";

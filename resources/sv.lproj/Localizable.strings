@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} anger ingen fast version och installeras därför inte";
 "{} s" = "{} s";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} talar protokollversion {}, den här appen version 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} startar i en fjärrarbetsyta först när du tillåter att program körs på servern: agenter kör kommandon och läser projektets regler.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} startar bara i mappar som du litar på. Den här mappen kan inte betros som helhet eftersom den innehåller mycket mer än ett projekt; öppna själva projektmappen.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} startar bara i mappar som du litar på: agenter kör kommandon och läser projektets regler.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} startar bara i en betrodd arbetsyta.";

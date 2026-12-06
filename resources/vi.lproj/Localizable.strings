@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} không nêu phiên bản cố định nên sẽ không được cài đặt";
 "{} s" = "{} giây";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} dùng giao thức phiên bản {}, ứng dụng này dùng phiên bản 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} chỉ khởi động trong không gian làm việc từ xa sau khi bạn cho phép chạy chương trình trên máy chủ: tác nhân chạy lệnh và đọc các quy tắc của dự án.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} chỉ khởi động trong thư mục bạn tin cậy. Không thể tin cậy toàn bộ thư mục này vì nó chứa nhiều thứ hơn hẳn một dự án; hãy mở chính thư mục dự án.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} chỉ khởi động trong thư mục bạn tin cậy: tác nhân chạy lệnh và đọc các quy tắc của dự án.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} chỉ khởi động trong không gian làm việc đáng tin cậy.";

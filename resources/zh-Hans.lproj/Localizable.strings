@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} 未指定固定版本，因此不会安装";
 "{} s" = "{} 秒";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} 使用协议版本 {}，此 App 使用版本 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} 在远程工作区中只会在你允许于服务器上运行程序后启动：智能体会执行命令并读取项目的规则。";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} 只会在你信任的文件夹中启动。此文件夹包含的内容远不止一个项目，因此无法整体信任；请直接打开项目文件夹。";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} 只会在你信任的文件夹中启动：智能体会执行命令并读取项目的规则。";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} 仅在受信任的工作区中启动。";

@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} ไม่ได้ระบุเวอร์ชั่นที่แน่นอน จึงไม่ถูกติดตั้ง";
 "{} s" = "{} วินาที";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} ใช้โปรโตคอลเวอร์ชั่น {} แต่แอปนี้ใช้เวอร์ชั่น 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} จะเริ่มทำงานในพื้นที่ทำงานระยะไกลหลังจากที่คุณอนุญาตให้เรียกใช้โปรแกรมบนเซิร์ฟเวอร์เท่านั้น: เอเจนต์จะเรียกใช้คำสั่งและอ่านกฎของโปรเจ็กต์";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} จะเริ่มทำงานเฉพาะในโฟลเดอร์ที่คุณเชื่อถือ ไม่สามารถเชื่อถือโฟลเดอร์นี้ทั้งโฟลเดอร์ได้ เนื่องจากโฟลเดอร์นี้มีเนื้อหามากกว่าหนึ่งโปรเจ็กต์อยู่มาก ให้เปิดโฟลเดอร์โปรเจ็กต์โดยตรง";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} จะเริ่มทำงานเฉพาะในโฟลเดอร์ที่คุณเชื่อถือ: เอเจนต์จะเรียกใช้คำสั่งและอ่านกฎของโปรเจ็กต์";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} จะเริ่มทำงานในพื้นที่ทำงานที่เชื่อถือได้เท่านั้น";

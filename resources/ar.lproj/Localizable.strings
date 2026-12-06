@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "لا يذكر {} إصدارًا ثابتًا، لذلك لن يتم تثبيته";
 "{} s" = "{} ث";
 "{} spricht die Protokollversion {}, diese App Version 1" = "يتحدث {} إصدار البروتوكول {}، أما هذا التطبيق فالإصدار 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "لا يبدأ {} في مساحة عمل بعيدة إلا بعد أن تسمح بتشغيل البرامج على الخادم: ينفّذ الوكلاء الأوامر ويقرؤون قواعد المشروع.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "لا يبدأ {} إلا في المجلدات التي تثق بها. لا يمكن الوثوق بهذا المجلد ككل لأنه يحتوي على أكثر بكثير من مشروع واحد؛ افتح مجلد المشروع نفسه.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "لا يبدأ {} إلا في المجلدات التي تثق بها: ينفّذ الوكلاء الأوامر ويقرؤون قواعد المشروع.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "لا يبدأ {} إلا في مساحة عمل موثوقة.";

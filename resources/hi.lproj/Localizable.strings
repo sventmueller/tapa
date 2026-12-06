@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} कोई निश्चित संस्करण नहीं बताता, इसलिए उसे इंस्टॉल नहीं किया जाएगा";
 "{} s" = "{} से॰";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} प्रोटोकॉल संस्करण {} का उपयोग करता है, यह ऐप संस्करण 1 का";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} रिमोट वर्कस्पेस में तभी शुरू होता है जब आप सर्वर पर प्रोग्राम चलाने की अनुमति देते हैं, क्योंकि एजेंट कमांड चलाते हैं और प्रोजेक्ट के नियम पढ़ते हैं।";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} केवल उन फ़ोल्डरों में शुरू होता है जिन पर आप भरोसा करते हैं। इस फ़ोल्डर पर पूरी तरह भरोसा नहीं किया जा सकता, क्योंकि इसमें एक प्रोजेक्ट से कहीं अधिक है; प्रोजेक्ट फ़ोल्डर को ही खोलें।";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} केवल उन फ़ोल्डरों में शुरू होता है जिन पर आप भरोसा करते हैं, क्योंकि एजेंट कमांड चलाते हैं और प्रोजेक्ट के नियम पढ़ते हैं।";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} केवल भरोसेमंद वर्कस्पेस में शुरू होता है।";

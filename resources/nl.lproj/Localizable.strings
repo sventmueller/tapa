@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} noemt geen vaste versie en wordt daarom niet geïnstalleerd";
 "{} s" = "{} s";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} spreekt protocolversie {}, deze app versie 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} start in een externe werkruimte pas als je toestaat dat er programma’s op de server draaien: agents voeren commando’s uit en lezen de regels van het project.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} start alleen in mappen die je vertrouwt. Deze map kan niet als geheel worden vertrouwd, omdat hij veel meer dan een project bevat; open de projectmap zelf.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} start alleen in mappen die je vertrouwt: agents voeren commando's uit en lezen de regels van het project.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} start alleen in een vertrouwde werkruimte.";

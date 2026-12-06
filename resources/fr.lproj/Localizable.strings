@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} n’indique aucune version fixe et n’est donc pas installé";
 "{} s" = "{} s";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} utilise la version {} du protocole, cette app la version 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} ne démarre dans un espace de travail distant qu’une fois que vous autorisez l’exécution de programmes sur le serveur : les agents exécutent des commandes et lisent les règles du projet.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} ne démarre que dans les dossiers auxquels vous faites confiance. Impossible de faire confiance à ce dossier dans son ensemble, car il contient bien plus qu’un projet ; ouvrez le dossier du projet lui-même.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} ne démarre que dans les dossiers auxquels vous faites confiance : les agents exécutent des commandes et lisent les règles du projet.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} ne démarre que dans un espace de travail approuvé.";

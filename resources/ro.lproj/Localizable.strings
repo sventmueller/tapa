@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} nu indică o versiune fixă și de aceea nu este instalat";
 "{} s" = "{} s";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} folosește versiunea de protocol {}, această aplicație versiunea 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} pornește într-un spațiu de lucru la distanță doar după ce permiteți rularea programelor pe server: agenții execută comenzi și citesc regulile proiectului.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} pornește doar în dosarele în care aveți încredere. Acestui dosar nu i se poate acorda încredere în ansamblu, deoarece conține mult mai mult decât un proiect; deschideți chiar dosarul proiectului.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} pornește doar în dosarele în care aveți încredere: agenții execută comenzi și citesc regulile proiectului.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} pornește doar într-un spațiu de lucru de încredere.";

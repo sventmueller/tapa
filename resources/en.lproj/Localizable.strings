@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{} names no fixed version and is therefore not installed";
 "{} s" = "{} s";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{} speaks protocol version {}, this app version 1";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} only starts in a remote workspace once you allow programs to run on the server: agents run commands and read the project's rules.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} only starts in folders you trust. This folder can’t be trusted as a whole because it holds far more than a project; open the project folder itself.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} only starts in folders you trust: agents run commands and read the project's rules.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} only starts in a trusted workspace.";

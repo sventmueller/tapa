@@ -1769,6 +1769,7 @@
 "{} nennt keine feste Version und wird deshalb nicht installiert" = "{}은(는) 고정 버전을 지정하지 않으므로 설치되지 않습니다";
 "{} s" = "{}초";
 "{} spricht die Protokollversion {}, diese App Version 1" = "{}은(는) 프로토콜 버전 {}을(를) 사용하지만 이 앱은 버전 1을 사용합니다";
+"{} startet in einem entfernten Arbeitsbereich erst, wenn du erlaubst, auf dem Server Programme auszuführen: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{}은(는) 원격 작업 공간에서 서버의 프로그램 실행을 허용한 후에만 시작됩니다. 에이전트는 명령을 실행하고 프로젝트의 규칙을 읽습니다.";
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{}은(는) 신뢰하는 폴더에서만 시작됩니다. 이 폴더는 프로젝트 하나보다 훨씬 많은 것을 포함하므로 전체를 신뢰할 수 없습니다. 프로젝트 폴더 자체를 여십시오.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{}은(는) 신뢰하는 폴더에서만 시작됩니다. 에이전트는 명령을 실행하고 프로젝트의 규칙을 읽습니다.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{}은(는) 신뢰할 수 있는 작업 공간에서만 시작됩니다.";

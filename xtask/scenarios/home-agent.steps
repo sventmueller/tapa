@@ -1,0 +1,7 @@
+# Claude from the toolbar in the Terminal workspace, whose folder is the home folder, where its program also lies.
+agentbutton:Claude
+expectout:chose Claude (enabled true)
+agentproblem:started
+expectout:agentproblem started: None
+sidebar:after
+expectnotout:Failed
