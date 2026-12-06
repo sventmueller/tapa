@@ -1,5 +1,4 @@
-//! What comes back after quitting and starting again (F71): windows, tabs, panes, their folders and titles, and if
-//! wanted the last lines of each session's history, stored encrypted (E17).
+//! What comes back after quitting and starting again (F71), stored encrypted (E17).
 
 use serde::{Deserialize, Serialize};
 
@@ -46,7 +45,11 @@ mod tests {
     #[test]
     fn the_lines_kept_are_capped_and_off_when_turned_off() {
         let (config, warnings) = crate::Config::parse("version = 1\n[restore]\nscrollback_lines = 50000\n");
-        assert!(warnings.is_empty(), "{warnings:?}");
+        assert_eq!(warnings.len(), 1, "{warnings:?}");
+        assert!(
+            warnings[0].text().starts_with("restore.scrollback_lines: 50000 "),
+            "{warnings:?}"
+        );
         assert_eq!(config.restore.lines(), MAX_RESTORED_LINES);
         let off = Restore {
             scrollback: false,

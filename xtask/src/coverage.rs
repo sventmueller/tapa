@@ -1,7 +1,5 @@
-//! `cargo xtask coverage`: line coverage of the workspace's tests by cargo-llvm-cov, with rustup's pinned toolchain,
-//! which has llvm-tools, in a build folder of its own; per crate and in total into `target/coverage/summary.md`.
-//! `--check` fails below the floors in `xtask/coverage-floors.toml`, `--raise` lifts them to what was measured, so
-//! coverage can only go up. Test files, `vendor/`, `fuzz/` and `xtask/` do not count; the self-test does not run.
+//! `cargo xtask coverage`: line coverage of the workspace's tests by cargo-llvm-cov; `--check` fails below the floors
+//! in `xtask/coverage-floors.toml` and `--raise` lifts them, so coverage can only go up.
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
@@ -12,14 +10,11 @@ use serde_json::Value;
 
 use crate::{root, run, target_dir};
 
-/// Where the floors are kept.
 const FLOORS: &str = "xtask/coverage-floors.toml";
 
-/// Files llvm-cov leaves out of the report: tests, fuzz targets and code that is not the product's.
 const IGNORED: &str =
     r"(/vendor/|/fuzz/|/xtask/|/tests/|/tests\.rs$|_tests\.rs$|/selftest|/fuzzing\.rs$|/testing\.rs$)";
 
-/// Covered and total lines.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 struct Lines {
     covered: u64,
@@ -70,7 +65,6 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-/// Runs the tests instrumented and exports llvm-cov's summary to `export`.
 fn measure(root: &Path, export: &Path) -> Result<(), String> {
     let toolchain = crate::toolchain::channel(
         &std::fs::read_to_string(root.join("rust-toolchain.toml")).map_err(|e| format!("rust-toolchain.toml: {e}"))?,
@@ -102,10 +96,9 @@ fn measure(root: &Path, export: &Path) -> Result<(), String> {
         .args(["--ignore-filename-regex", IGNORED])
         .arg("--output-path")
         .arg(export);
-    run(&mut command)
+    Ok(run(&mut command)?)
 }
 
-/// Covered and total lines of each crate's files in llvm-cov's `export`, by the crate's folder name.
 fn by_crate(root: &Path, export: &Value) -> Result<BTreeMap<String, Lines>, String> {
     let files = export["data"][0]["files"]
         .as_array()
@@ -125,7 +118,6 @@ fn by_crate(root: &Path, export: &Value) -> Result<BTreeMap<String, Lines>, Stri
     Ok(crates)
 }
 
-/// The total of every crate in `crates`.
 fn total(crates: &BTreeMap<String, Lines>) -> Lines {
     crates.values().fold(Lines::default(), |sum, lines| Lines {
         covered: sum.covered + lines.covered,
@@ -133,7 +125,6 @@ fn total(crates: &BTreeMap<String, Lines>) -> Lines {
     })
 }
 
-/// A Markdown table of `crates`, lowest first, and the total.
 fn summary(crates: &BTreeMap<String, Lines>) -> String {
     let mut rows: Vec<(&String, &Lines)> = crates.iter().collect();
     rows.sort_by(|a, b| a.1.percent().total_cmp(&b.1.percent()));
@@ -156,26 +147,24 @@ fn summary(crates: &BTreeMap<String, Lines>) -> String {
     text
 }
 
-/// The floors in `text`, `name = percent` per line, `total` for all crates together.
+/// `name = percent` per crate, `total` for all crates together.
 fn floors(text: &str) -> Result<BTreeMap<String, f64>, String> {
-    let mut floors = BTreeMap::new();
-    for line in text.lines().map(str::trim) {
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-        let (name, value) = line
-            .split_once('=')
-            .ok_or_else(|| format!("{FLOORS}: {line:?} is no `name = percent`"))?;
-        let value: f64 = value
-            .trim()
-            .parse()
-            .map_err(|_| format!("{FLOORS}: {line:?} has no number"))?;
-        floors.insert(name.trim().trim_matches('"').to_string(), value);
-    }
-    Ok(floors)
+    let document = text
+        .parse::<toml_edit::DocumentMut>()
+        .map_err(|e| format!("{FLOORS}: {e}"))?;
+    document
+        .iter()
+        .map(|(name, item)| {
+            #[expect(clippy::cast_precision_loss, reason = "a percentage")]
+            let value = item
+                .as_float()
+                .or_else(|| item.as_integer().map(|whole| whole as f64))
+                .ok_or_else(|| format!("{FLOORS}: {name} has no number"))?;
+            Ok((name.to_string(), value))
+        })
+        .collect()
 }
 
-/// Every crate, and the total, below its floor.
 fn below(floors: &BTreeMap<String, f64>, crates: &BTreeMap<String, Lines>) -> Vec<String> {
     let mut problems = Vec::new();
     for (name, floor) in floors {
@@ -193,7 +182,6 @@ fn below(floors: &BTreeMap<String, f64>, crates: &BTreeMap<String, Lines>) -> Ve
     problems
 }
 
-/// `floors` lifted to what `crates` measured, a tenth below it, never lowered.
 fn raised(floors: &BTreeMap<String, f64>, crates: &BTreeMap<String, Lines>) -> BTreeMap<String, f64> {
     let down = |percent: f64| (percent * 10.0).floor() / 10.0;
     let mut raised = floors.clone();
@@ -208,7 +196,6 @@ fn raised(floors: &BTreeMap<String, f64>, crates: &BTreeMap<String, Lines>) -> B
     raised
 }
 
-/// `floors` as the file keeps them.
 fn written(floors: &BTreeMap<String, f64>) -> String {
     let mut text = String::from(
         "# Line coverage each crate's tests keep at least, in percent; `cargo xtask coverage --raise` lifts them.\n",
@@ -256,6 +243,12 @@ mod tests {
     #[test]
     fn a_floor_without_a_number_is_refused() {
         assert!(floors("a = many\n").is_err());
+        assert!(floors("a = \"60\"\n").is_err());
         assert!(floors("a\n").is_err());
+        let kept = std::fs::read_to_string(root().join(FLOORS)).unwrap();
+        assert!(
+            floors(&kept).unwrap().contains_key("total"),
+            "the floors kept read as TOML"
+        );
     }
 }

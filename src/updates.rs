@@ -1,7 +1,5 @@
-//! Updates through Sparkle (F75), which only release bundles carry and only those whose Info.plist names a feed turn
-//! on; Sparkle asks on the second launch whether it may check on its own, and until then the app makes no request.
-//! Nothing before the first frame needs it, so it loads a while after that; the menu item goes to the app delegate,
-//! which loads it at once when the item is chosen first.
+//! Updates through Sparkle (F75), which only release bundles whose Info.plist names a feed turn on; until Sparkle asks
+//! on the second launch whether it may check on its own, the app makes no request.
 
 use std::cell::OnceCell;
 use std::time::Duration;
@@ -18,15 +16,12 @@ thread_local! {
     static CONTROLLER: OnceCell<Option<Retained<AnyObject>>> = const { OnceCell::new() };
 }
 
-/// How long after the first frame Sparkle loads and starts its updater.
 const LOAD_AFTER: Duration = Duration::from_secs(1);
 
-/// Loads Sparkle and starts the updater, once; none in builds without it.
 fn controller() -> Option<Retained<AnyObject>> {
     CONTROLLER.with(|cell| cell.get_or_init(load).clone())
 }
 
-/// Sparkle.framework in the app's Frameworks folder, where the Info.plist names a feed.
 fn framework() -> Option<Retained<NSURL>> {
     let main = NSBundle::mainBundle();
     main.objectForInfoDictionaryKey(&ns("SUFeedURL"))?;
@@ -55,7 +50,6 @@ fn load() -> Option<Retained<AnyObject>> {
     }
 }
 
-/// Loads Sparkle a while after the next frame, the first of the app's window.
 pub(crate) fn load_later() {
     ide_core::main_thread::after_frame(|| {
         ide_core::main_after(LOAD_AFTER, || {
@@ -64,7 +58,6 @@ pub(crate) fn load_later() {
     });
 }
 
-/// "Nach Updates suchen …" for the app menu, sent to `target`, or none in builds without Sparkle.
 pub(crate) fn menu_item(mtm: MainThreadMarker, target: &AnyObject) -> Option<Retained<NSMenuItem>> {
     framework()?;
     let check = item(mtm, t("Nach Updates suchen …"), Some(sel!(termCheckForUpdates:)), "");
@@ -72,7 +65,6 @@ pub(crate) fn menu_item(mtm: MainThreadMarker, target: &AnyObject) -> Option<Ret
     Some(check)
 }
 
-/// Looks for an update now, as the menu item asks.
 pub(crate) fn check(sender: Option<&AnyObject>) {
     if let Some(controller) = controller() {
         // SAFETY: SPUStandardUpdaterController's action for the menu item, with the item as its sender.
@@ -80,7 +72,6 @@ pub(crate) fn check(sender: Option<&AnyObject>) {
     }
 }
 
-/// Whether the menu item can be chosen: before Sparkle loads, and while it runs no check.
 pub(crate) fn can_check() -> bool {
     match CONTROLLER.with(|cell| cell.get().cloned()) {
         None => true,

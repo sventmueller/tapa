@@ -1,0 +1,7 @@
+# The command palette finds an action and runs it.
+command_palette
+palette:Rechts teilen
+expectout:"Rechts teilen"
+palette:Rechts teilen\n
+frames:panes
+expectout:2 shown

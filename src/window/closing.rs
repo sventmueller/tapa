@@ -1,7 +1,5 @@
-//! Closing panes, tabs, workspaces and the window, asking first while programs run in them (F213): the last pane
-//! takes its tab and its tab's window; a workspace stays without tabs, and a workspace with tabs takes its place on
-//! screen, the Terminal first; with the last tab of all no window shows, and the window sleeps with its workspaces
-//! until the app is asked for one again. Only the user removes a workspace, never the Terminal.
+//! Closing panes, tabs, workspaces and the window, asking first while programs run in them (F213); only the user
+//! removes a workspace, never the Terminal.
 
 use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::rc::Rc;
@@ -10,13 +8,13 @@ use objc2::MainThreadMarker;
 use splat_i18n::{t, tf};
 
 use super::Window;
+use super::flags::Forgets;
 use super::frame::TabWindow;
 use crate::state::app;
 use crate::tab::{Tab, TabContent};
 use ide_workspaces::closing::{self as rules, Active};
 
 impl Window {
-    /// What ⌘W does: closes the active pane, the tab with its last pane, and with the last tab what holds it.
     pub(crate) fn close_active(self: &Rc<Self>) {
         let Some(tab) = self.workspaces.selected_tab() else {
             return;
@@ -28,14 +26,12 @@ impl Window {
         }
     }
 
-    /// Closes the active pane, asking first when a program runs in it.
     pub(crate) fn close_pane(self: &Rc<Self>) {
         if let Some(view) = self.workspaces.selected_tab().and_then(|tab| tab.focused()) {
             self.close_view(view);
         }
     }
 
-    /// Closes the pane of session view `view`, asking first when a program runs in it; with the last pane its tab.
     pub(crate) fn close_view(self: &Rc<Self>, view: u64) {
         let Some(tab) = self.workspaces.tab_of_view(view) else {
             return;
@@ -45,7 +41,6 @@ impl Window {
         }
     }
 
-    /// Closes tab `id` with all its panes, asking first when programs run in them.
     pub(crate) fn close_tab(self: &Rc<Self>, id: u64) {
         let Some(tab) = self.workspaces.tab(id) else {
             return;
@@ -58,8 +53,6 @@ impl Window {
         }
     }
 
-    /// Removes workspace `id` with its tabs, asking first when programs run in them; the next workspace takes its
-    /// place on screen. The Terminal stays.
     pub(crate) fn close_workspace(self: &Rc<Self>, id: u64) {
         let Some(workspace) = self.workspaces.get(id).filter(|workspace| !workspace.scratch) else {
             return;
@@ -86,13 +79,11 @@ impl Window {
         ide_core::memory::give_back_soon();
     }
 
-    /// The close button and Close Window: closing the app's last window quits it, which keeps every workspace, tab
-    /// and session for the next start and asks once while programs run; another window closes with all it shows
-    /// after one question.
+    /// Closing the app's last window quits it, keeping everything for the next start; another window closes after one
+    /// question.
     pub(crate) fn close_window(self: &Rc<Self>) {
         let others = app()
-            .windows
-            .borrow()
+            .windows()
             .iter()
             .any(|window| window.id() != self.id() && !window.is_quick() && !window.is_asleep());
         match rules::window(&crate::workspace::POLICY, true, self.is_quick(), others) {
@@ -118,15 +109,13 @@ impl Window {
         }
     }
 
-    /// Whether tab `id`'s window may close: its file is saved and no program runs in it, or the user agreed.
-    pub(crate) fn may_close_tab(self: &Rc<Self>, id: u64) -> bool {
+    pub(super) fn may_close_tab(self: &Rc<Self>, id: u64) -> bool {
         self.workspaces.tab(id).is_none_or(|tab| {
             self.editors_may_close(std::slice::from_ref(&tab), Retry::Tab(id)) && confirm(self.mtm, &tab.busy())
         })
     }
 
-    /// Whether the editors among `tabs` may close: saved, or the user gave up their changes. While a save the user
-    /// asked for runs they stay, and `retry` closes again once it wrote the file.
+    /// While a save the user asked for runs they stay, and `retry` closes again once it wrote the file.
     fn editors_may_close(self: &Rc<Self>, tabs: &[Rc<Tab>], retry: Retry) -> bool {
         for tab in tabs {
             if !tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File) {
@@ -139,7 +128,7 @@ impl Window {
             let again: ide_ui_editor::Again = Rc::new(move |saved| {
                 if saved {
                     ide_core::main_soon(move || {
-                        if let Some(window) = crate::state::try_app().and_then(|app| app.window(window)) {
+                        if let Some(window) = crate::window::by_id(window) {
                             retry.close_again(&window);
                         }
                     });
@@ -154,8 +143,7 @@ impl Window {
         true
     }
 
-    /// Whether the window may close: no program runs, or the user agreed.
-    pub(crate) fn may_close_window(&self) -> bool {
+    pub(super) fn may_close_window(&self) -> bool {
         confirm(self.mtm, &self.busy())
     }
 
@@ -164,7 +152,7 @@ impl Window {
             return self.remove_tab(tab, true);
         };
         let empty = terminal.panes.remove(view);
-        terminal.sessions.borrow_mut().remove(&view);
+        terminal.forget_session(view);
         drop(crate::restore::take_rows(view));
         if let Some(view) = ide_ui_terminal::find(view) {
             view.with_session(ide_terminal::Session::close);
@@ -178,8 +166,6 @@ impl Window {
         }
     }
 
-    /// Takes `tab` out of its workspace and closes its window (E20), unless `close` is false as the window closes
-    /// already; a workspace left without tabs gives way to the first with tabs where its window showed.
     pub(super) fn remove_tab(self: &Rc<Self>, tab: &Rc<Tab>, close: bool) {
         let Some(workspace) = self.workspaces.of_tab(tab.id) else {
             return;
@@ -201,17 +187,15 @@ impl Window {
         ide_core::memory::give_back_soon();
     }
 
-    /// Workspace `next` comes to the front at `replaced`'s place, as the workspace `replaced` showed went or has no
-    /// tab left; where nothing showed, nothing comes.
     fn show_in_place(self: &Rc<Self>, replaced: Option<Rc<TabWindow>>, next: Option<u64>) {
         if let (Some(replaced), Some(next)) = (replaced, next) {
             self.show_workspace(next, Some(replaced));
         }
     }
 
-    /// Closes everything the window shows and forgets it.
     fn close_all(&self) {
         self.closing.set(true);
+        let _forget = Forgets(self.id());
         for workspace in self.workspaces.all() {
             for tab in workspace.tabs() {
                 end(workspace.id, &tab);
@@ -223,19 +207,15 @@ impl Window {
             quick.close();
         }
         self.workspaces.clear();
-        app().forget_window(self.id());
-        ide_core::memory::give_back_soon();
     }
 
-    /// The user closed the quick terminal's panel, which `windowShouldClose:` agreed to.
     pub(crate) fn closed(&self) {
         if !self.closing.get() {
             self.close_all();
         }
     }
 
-    /// Tab `id`'s window closes, as the user closed its tab or its tab group, which `windowShouldClose:` agreed to.
-    pub(crate) fn tab_window_closed(self: &Rc<Self>, id: u64) {
+    pub(super) fn tab_window_closed(self: &Rc<Self>, id: u64) {
         if self.closing.get() || self.frames.of(id).is_none() {
             return;
         }
@@ -246,23 +226,19 @@ impl Window {
         }
     }
 
-    /// Every program that runs in the window, for quitting the app.
     pub(crate) fn busy(&self) -> Vec<String> {
         self.workspaces.busy()
     }
 }
 
-/// What closes again once the saves a closing waited for are over.
 #[derive(Debug, Clone, Copy)]
 enum Retry {
     Tab(u64),
     Workspace(u64),
-    /// The whole window.
     Window,
 }
 
 impl Retry {
-    /// Closes again in `window` what waited for a save the user asked for.
     fn close_again(self, window: &Rc<Window>) {
         match self {
             Retry::Tab(id) => window.close_tab(id),
@@ -272,9 +248,11 @@ impl Retry {
     }
 }
 
-/// Whether the user agrees to end `busy`, the programs that run; at once when none does or the settings do not ask.
 fn confirm(mtm: MainThreadMarker, busy: &[String]) -> bool {
-    if !rules::asks(busy, app().config().window.confirm_close) {
+    let Some(app) = crate::state::try_app() else {
+        return true;
+    };
+    if !rules::asks(busy, app.config().window.confirm_close) {
         return true;
     }
     if ide_core::unattended::is() {
@@ -290,7 +268,6 @@ fn confirm(mtm: MainThreadMarker, busy: &[String]) -> bool {
     crate::quit::ask(mtm, message, &detail, t("Beenden"))
 }
 
-/// Ends `tab` of workspace `workspace` as it closes; an editor first lets go of its document.
 fn end(workspace: u64, tab: &Tab) {
     if tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File) {
         let handle =

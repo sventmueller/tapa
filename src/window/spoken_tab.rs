@@ -1,6 +1,5 @@
-//! The title VoiceOver reads for a tab of the native tab bar. The button reads the attributed title it shows, whose
-//! icon is an attachment and so the object replacement character U+FFFC, which VoiceOver speaks; AppKit offers no
-//! icon before a tab's title other than the attachment, so the button's accessibility title leaves the character out.
+//! The title VoiceOver reads for a tab of the native tab bar: the tab's icon is an attachment, whose U+FFFC VoiceOver
+//! speaks, so the button's accessibility title leaves it out.
 
 use ide_ui_common::util::{guarded, ns};
 use objc2::rc::Retained;
@@ -11,8 +10,7 @@ use objc2_foundation::NSString;
 /// AppKit's private class of a tab's button in the tab bar.
 const BUTTON: &std::ffi::CStr = c"NSTabButton";
 
-/// Gives the tab bar's buttons the title without the icon's character; where macOS has no such class, or the class
-/// a title of its own, VoiceOver keeps reading the character.
+/// Where macOS has no such class, or the class a title of its own, VoiceOver keeps reading the character.
 pub(crate) fn install() {
     let Some(class) = AnyClass::get(BUTTON) else { return };
     let Some(inherited) = class.instance_method(sel!(accessibilityTitle)) else {
@@ -50,7 +48,6 @@ extern "C-unwind" fn title(button: &AnyObject, _cmd: Sel) -> *mut NSString {
     })
 }
 
-/// `title` without the icon's character and the room after it.
 fn spoken(title: &str) -> &str {
     title.strip_prefix('\u{FFFC}').map_or(title, str::trim_start)
 }

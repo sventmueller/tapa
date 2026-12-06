@@ -1,6 +1,5 @@
 //! The gate of G8 in Dango's docs/phase-15.md (E28): what Tapa takes from `../dango/crates` is marked
-//! `[package.metadata.shared]` there, and no crate of Tapa's own is a copy of a shared one. Names of the apps in the
-//! shared crates are Dango's gate to find, since `product_names` reads only Tapa's own sources.
+//! `[package.metadata.shared]` there, and no own crate copies a shared one.
 
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -8,7 +7,6 @@ use std::process::Command;
 
 use crate::root;
 
-/// The table in a crate's `Cargo.toml` that makes it shared.
 const MARKER: &str = "[package.metadata.shared]";
 
 /// Dango's workspace-hack: every shared crate depends on it, and it is no crate of either app (G7).
@@ -17,16 +15,14 @@ const DANGO_HACK: &str = "ide-workspace-hack";
 /// What the README of a copy said of it (E2).
 const COPY_NOTE: &str = "copied from dango";
 
-/// A crate as the gate compares it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Crate {
     name: String,
-    /// The paths of its Rust files below `src`, with `/`.
+    /// Below `src`, with `/`.
     modules: BTreeSet<String>,
     readme: String,
 }
 
-/// Everything that breaks the gate.
 pub(crate) fn broken() -> Result<Vec<String>, String> {
     let dango = root().join("../dango/crates");
     let dango = std::fs::canonicalize(&dango).map_err(|e| format!("{}: {e}", dango.display()))?;
@@ -37,9 +33,8 @@ pub(crate) fn broken() -> Result<Vec<String>, String> {
     Ok(broken)
 }
 
-/// Every package of every build of Tapa, tests and all features of its members included, one per line as
-/// `name vX.Y.Z (path)`. `cargo metadata` would list optional dependencies that only a weak feature (`dep?/f`) names,
-/// which no build takes; `cargo tree` resolves features as a build does.
+/// `cargo metadata` would list optional dependencies that only a weak feature (`dep?/f`) names, which no build takes;
+/// `cargo tree` resolves features as a build does.
 fn tree() -> Result<String, String> {
     let output = Command::new(env!("CARGO"))
         .current_dir(root())
@@ -65,7 +60,6 @@ fn tree() -> Result<String, String> {
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
 }
 
-/// The names of the packages in `tree` whose folder lies in `dango`.
 fn from_dango(tree: &str, dango: &Path) -> BTreeSet<String> {
     tree.lines()
         .filter_map(|line| {
@@ -77,7 +71,6 @@ fn from_dango(tree: &str, dango: &Path) -> BTreeSet<String> {
         .collect()
 }
 
-/// What breaks the gate among the packages `found` in Dango, `shared` naming the crates marked shared there.
 fn unshared(found: &BTreeSet<String>, shared: &BTreeSet<&str>) -> Vec<String> {
     found
         .iter()
@@ -91,7 +84,6 @@ fn unshared(found: &BTreeSet<String>, shared: &BTreeSet<&str>) -> Vec<String> {
         .collect()
 }
 
-/// The crates in the folders of `dir`, only those marked shared when `only_shared`.
 fn crates_in(dir: &Path, only_shared: bool) -> Vec<Crate> {
     let Ok(entries) = std::fs::read_dir(dir) else {
         return Vec::new();
@@ -122,8 +114,6 @@ fn crates_in(dir: &Path, only_shared: bool) -> Vec<Crate> {
     crates
 }
 
-/// Each of Tapa's `own` crates that is a copy of one of the `shared`: its README says so, it bears the shared one's
-/// name under Tapa's prefix, or it has nearly the shared one's module tree.
 fn copies(own: &[Crate], shared: &[Crate]) -> Vec<String> {
     let mut broken = Vec::new();
     for mine in own {
@@ -151,7 +141,6 @@ fn copies(own: &[Crate], shared: &[Crate]) -> Vec<String> {
     broken
 }
 
-/// Whether two module trees of more than one file share at least four fifths of their files.
 fn same_tree(a: &BTreeSet<String>, b: &BTreeSet<String>) -> bool {
     let common = a.intersection(b).count();
     common > 1 && common * 5 >= a.len().max(b.len()) * 4

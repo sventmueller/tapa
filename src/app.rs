@@ -1,5 +1,4 @@
-//! The app's delegate: the first window at launch, a window when the Dock icon is clicked without one, what other
-//! apps hand over (F216), asking before quitting (F213), the About panel, the Help menu and the menu actions.
+//! The app's delegate (F213, F216).
 
 use std::cell::Cell;
 
@@ -17,9 +16,8 @@ use crate::feedback::Page;
 use crate::state::try_app;
 use crate::window::Window;
 
-/// What the delegate keeps.
 pub(crate) struct Ivars {
-    /// Whether another app handed something over at launch, which then opens instead of the first window.
+    /// It then opens instead of the first window.
     opened_at_launch: Cell<bool>,
 }
 
@@ -78,8 +76,7 @@ define_class!(
         fn should_handle_reopen(&self, _sender: &NSApplication, visible: bool) -> bool {
             guarded(true, || {
                 let none = try_app().is_none_or(|app| {
-                    app.windows
-                        .borrow()
+                    app.windows()
                         .iter()
                         .all(|window| window.is_quick() || window.is_asleep())
                 });

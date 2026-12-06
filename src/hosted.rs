@@ -1,5 +1,4 @@
-//! A tab whose view a UI crate made and handed over through the workspace host (E3, E21): an agent's session today,
-//! a browser or later a file (E22). The app knows of it only its view, key, title and status.
+//! A tab whose view a UI crate made and handed over through the workspace host (E3, E21, E22).
 
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
@@ -9,24 +8,14 @@ use ide_ui_workspaces::{Entry, Kind, Status};
 use objc2::rc::Retained;
 use objc2_app_kit::{NSColor, NSView};
 
-/// A tab with a view of a UI crate.
 pub(crate) struct Hosted {
-    kind: TabKind,
-    key: RefCell<Option<String>>,
-    title: RefCell<String>,
-    icon: ide_ui_icons::Icon,
+    card: Card,
     view: Retained<NSView>,
-    status: Cell<AgentStatus>,
-    folder: PathBuf,
-    /// Whether the file it shows has unsaved changes.
-    dirty: Cell<bool>,
-    /// The colour of its symbol in the tab bar, or the colours of the symbol's four points, as its crate gave them.
     tint: RefCell<Option<Retained<NSColor>>>,
     four: RefCell<Option<[Retained<NSColor>; 4]>>,
 }
 
 impl Hosted {
-    /// A tab of `kind` showing `view`, known by `key`, named `title`, for what runs in `folder`.
     pub(crate) fn new(
         kind: TabKind,
         key: Option<String>,
@@ -35,16 +24,63 @@ impl Hosted {
         folder: PathBuf,
     ) -> Hosted {
         Hosted {
+            card: Card::new(kind, key, title, folder),
+            view,
+            tint: RefCell::new(None),
+            four: RefCell::new(None),
+        }
+    }
+
+    pub(crate) fn set_tint(&self, tint: &NSColor) {
+        *self.tint.borrow_mut() = Some(objc2::Message::retain(tint));
+    }
+
+    pub(crate) fn set_four_colours(&self, colors: [Retained<NSColor>; 4]) {
+        *self.four.borrow_mut() = Some(colors);
+    }
+
+    pub(crate) fn colours(&self) -> (Option<Retained<NSColor>>, Option<[Retained<NSColor>; 4]>) {
+        (self.tint.borrow().clone(), self.four.borrow().clone())
+    }
+
+    pub(crate) fn view(&self) -> Retained<NSView> {
+        self.view.clone()
+    }
+
+    /// Ends what the crate runs in it.
+    pub(crate) fn close(&self) {
+        self.view.removeFromSuperview();
+    }
+}
+
+impl std::ops::Deref for Hosted {
+    type Target = Card;
+
+    fn deref(&self) -> &Card {
+        &self.card
+    }
+}
+
+pub(crate) struct Card {
+    kind: TabKind,
+    key: RefCell<Option<String>>,
+    title: RefCell<String>,
+    icon: ide_ui_icons::Icon,
+    status: Cell<AgentStatus>,
+    folder: PathBuf,
+    dirty: Cell<bool>,
+}
+
+impl Card {
+    fn new(kind: TabKind, key: Option<String>, title: &str, folder: PathBuf) -> Card {
+        Card {
             kind,
             key: RefCell::new(key),
             icon: icon(kind, title),
             title: RefCell::new(title.to_string()),
-            view,
             status: Cell::new(AgentStatus::Idle),
             folder,
             dirty: Cell::new(false),
-            tint: RefCell::new(None),
-            four: RefCell::new(None),
         }
     }
 
@@ -56,17 +92,14 @@ impl Hosted {
         self.key.borrow().clone()
     }
 
-    /// Knows the tab by `key` from now on.
     pub(crate) fn set_key(&self, key: Option<String>) {
         *self.key.borrow_mut() = key;
     }
 
-    /// Marks whether its file has unsaved changes; whether that changed the mark.
     pub(crate) fn set_dirty(&self, dirty: bool) -> bool {
         self.dirty.replace(dirty) != dirty
     }
 
-    /// Whether its file has unsaved changes.
     pub(crate) fn is_dirty(&self) -> bool {
         self.dirty.get()
     }
@@ -75,7 +108,6 @@ impl Hosted {
         self.title.borrow().clone()
     }
 
-    /// Names the tab `title`; whether that changed its name.
     pub(crate) fn set_title(&self, title: &str) -> bool {
         let changed = *self.title.borrow() != title;
         if changed {
@@ -88,31 +120,10 @@ impl Hosted {
         self.status.get()
     }
 
-    /// Shows `status`; whether that changed what shows.
     pub(crate) fn set_status(&self, status: AgentStatus) -> bool {
         self.status.replace(status) != status
     }
 
-    /// Gives its symbol in the tab bar `tint`.
-    pub(crate) fn set_tint(&self, tint: &NSColor) {
-        *self.tint.borrow_mut() = Some(objc2::Message::retain(tint));
-    }
-
-    /// Gives its symbol in the tab bar the colours of its four points instead of a tint.
-    pub(crate) fn set_four_colours(&self, colors: [Retained<NSColor>; 4]) {
-        *self.four.borrow_mut() = Some(colors);
-    }
-
-    /// The tint of its symbol in the tab bar and the colours of the symbol's four points.
-    pub(crate) fn colours(&self) -> (Option<Retained<NSColor>>, Option<[Retained<NSColor>; 4]>) {
-        (self.tint.borrow().clone(), self.four.borrow().clone())
-    }
-
-    pub(crate) fn view(&self) -> Retained<NSView> {
-        self.view.clone()
-    }
-
-    /// What the tab bar and the sidebar show of the tab `id`.
     pub(crate) fn entry(&self, id: u64) -> Entry {
         Entry {
             id,
@@ -131,7 +142,6 @@ impl Hosted {
         }
     }
 
-    /// What closing the tab ends: the agent's session while it works or waits for the user.
     pub(crate) fn busy(&self) -> Vec<String> {
         match self.status() {
             AgentStatus::Running | AgentStatus::Waiting => vec![self.title()],
@@ -139,20 +149,13 @@ impl Hosted {
         }
     }
 
-    /// The tab came to the front.
     pub(crate) fn seen(&self) {
         if self.status() == AgentStatus::Attention {
             self.status.set(AgentStatus::Idle);
         }
     }
-
-    /// Takes the view out of its window, which ends what the crate runs in it.
-    pub(crate) fn close(&self) {
-        self.view.removeFromSuperview();
-    }
 }
 
-/// The sidebar's kind of a tab of `kind`.
 fn kind(kind: TabKind) -> Kind {
     match kind {
         TabKind::Terminal => Kind::Terminal,
@@ -171,7 +174,7 @@ fn kind(kind: TabKind) -> Kind {
     }
 }
 
-/// The sidebar's dot for an agent's `status`; waiting for an approval shows apart from attention (F132).
+/// Waiting for an approval shows apart from attention (F132).
 pub(crate) fn status(status: AgentStatus) -> Status {
     match status {
         AgentStatus::Idle => Status::Idle,
@@ -182,7 +185,6 @@ pub(crate) fn status(status: AgentStatus) -> Status {
     }
 }
 
-/// The icon of a tab of `kind` first named `title`: an agent's logo where the icons know its program.
 fn icon(kind: TabKind, title: &str) -> ide_ui_icons::Icon {
     match kind {
         TabKind::Agent => {}
@@ -216,5 +218,49 @@ mod tests {
         assert!(Status::Waiting.urgency() > Status::Attention.urgency());
         assert_eq!(kind(TabKind::Agent), Kind::Agent);
         assert_eq!(icon(TabKind::Agent, "Claude"), ide_ui_icons::program_icon("claude"));
+    }
+
+    #[test]
+    fn a_card_tells_what_changed_and_an_agent_at_work_is_busy() {
+        let card = Card::new(
+            TabKind::Agent,
+            Some("agent:1".into()),
+            "Antigravity",
+            PathBuf::from("/nowhere/tapa"),
+        );
+        assert_eq!(card.icon, ide_ui_icons::program_icon("agy"));
+        assert_eq!((card.kind(), card.key().as_deref()), (TabKind::Agent, Some("agent:1")));
+        card.set_key(None);
+        assert_eq!(card.key(), None);
+        assert!(!card.set_title("Antigravity") && card.set_title("Fixing the parser"));
+        assert!(card.busy().is_empty());
+        assert!(card.set_status(AgentStatus::Running) && !card.set_status(AgentStatus::Running));
+        assert_eq!(card.busy(), ["Fixing the parser"]);
+        card.set_status(AgentStatus::Attention);
+        card.seen();
+        assert_eq!(card.status(), AgentStatus::Idle, "seen, it needs nothing more");
+        assert!(card.set_dirty(true) && card.is_dirty() && !card.set_dirty(true));
+        let entry = card.entry(4);
+        assert_eq!((entry.id, entry.kind, entry.status), (4, Kind::Agent, Status::Idle));
+        assert_eq!(entry.title.as_deref(), Some("Fixing the parser"));
+        assert_eq!(entry.folder, PathBuf::from("/nowhere/tapa"));
+    }
+
+    #[test]
+    fn each_kind_finds_its_place_and_symbol() {
+        assert_eq!(kind(TabKind::Browser), Kind::Browser);
+        assert_eq!(kind(TabKind::Terminal), Kind::Terminal);
+        assert_eq!(kind(TabKind::Diff), Kind::File);
+        assert_eq!(icon(TabKind::Browser, "x"), ide_ui_icons::BROWSER);
+        assert_eq!(icon(TabKind::Log, "x"), ide_ui_icons::PROGRAM);
+        assert_eq!(icon(TabKind::File, "main.rs"), ide_ui_icons::icon_of("main.rs"));
+        for (agent, dot) in [
+            (AgentStatus::Idle, Status::Idle),
+            (AgentStatus::Running, Status::Running),
+            (AgentStatus::Failed, Status::Failed),
+            (AgentStatus::Attention, Status::Attention),
+        ] {
+            assert_eq!(status(agent), dot);
+        }
     }
 }

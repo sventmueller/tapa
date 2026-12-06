@@ -12,7 +12,7 @@ thread_local! {
 /// The family that is the default and that the font manager does not list, being a system face.
 const SYSTEM_MONO: &str = "SF Mono";
 
-/// The monospaced families, sorted, read once per run.
+/// Sorted, read once per run.
 pub(super) fn monospaced() -> Vec<String> {
     FAMILIES.with(|cell| cell.get_or_init(read).clone())
 }

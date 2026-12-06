@@ -19,7 +19,6 @@ pub(crate) fn days_ago(now: SystemTime, days: u64) -> SystemTime {
     now - Duration::from_secs(days * DAY)
 }
 
-/// A file a build last read at `read` and wrote at `written`, with its folders.
 pub(crate) fn file(path: &Path, read: SystemTime, written: SystemTime) {
     fs::create_dir_all(path.parent().unwrap()).unwrap();
     fs::write(path, b"x").unwrap();
@@ -41,7 +40,6 @@ pub(crate) fn settle(dir: &Path, time: SystemTime) {
     File::open(dir).unwrap().set_times(times).unwrap();
 }
 
-/// The build folder of the workspace whose path hash is `hash`, with cargo's tag.
 pub(crate) fn folder(root: &Path, hash: &str) -> PathBuf {
     let folder = root.join(&hash[..2]).join(&hash[2..]);
     fs::create_dir_all(&folder).unwrap();
@@ -53,7 +51,6 @@ pub(crate) fn folder(root: &Path, hash: &str) -> PathBuf {
     folder
 }
 
-/// A unit in cargo 1.100's layout whose fingerprint a build last read at `read`.
 pub(crate) fn unit(dest: &Path, package: &str, hash: &str, read: SystemTime, written: SystemTime) -> PathBuf {
     let unit = dest.join("build").join(package).join(hash);
     file(&unit.join("fingerprint/lib-x"), read, written);

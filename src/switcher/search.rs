@@ -159,8 +159,8 @@ fn roots() -> Vec<Root> {
         .collect()
 }
 
-/// Keeps the first root of each folder, as a folder open in several workspaces, such as the home folder of each
-/// window's Terminal, is walked once and its files open in the first of them.
+/// A folder open in several workspaces, such as each window's Terminal's home folder, is walked once and its files
+/// open in the first of them.
 fn first_of_each_folder<T>(roots: &mut Vec<(T, Root)>) {
     let mut seen: Vec<PathBuf> = Vec::new();
     roots.retain(|(_, root)| {
@@ -321,7 +321,6 @@ fn file(root: &Root, relative: &Path) -> Option<Candidate> {
 
 type Results = (Vec<Group>, Vec<(Destination, ide_ui_icons::Icon)>);
 
-/// File groups follow their best match, then keep the entries from that workspace together.
 fn results<'a>(
     catalogs: impl IntoIterator<Item = &'a Catalog>,
     query: &str,

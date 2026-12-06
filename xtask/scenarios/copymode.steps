@@ -1,0 +1,11 @@
+# Copy mode: find a line with vim keys, select it and copy it to the pasteboard.
+type:clear; echo copy-$((6*7))\n
+expect:copy-42
+copy_mode
+copy:gg
+copy:/copy-4<CR>
+copy:V
+copy:y
+expectout:copy mode off
+clipboard:copied
+expectout:"copy-42\n"

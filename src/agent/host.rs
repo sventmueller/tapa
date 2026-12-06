@@ -1,5 +1,4 @@
-//! The app as the agent tabs' host beside the workspace (E3, E21): the terminals and files of a workspace, trust,
-//! notifications and what the user picked last for each agent.
+//! The app as the agent tabs' host beside the workspace (E3, E21).
 
 use std::cell::OnceCell;
 use std::path::Path;
@@ -18,7 +17,6 @@ use crate::tab::Tab;
 /// How many rows of a terminal an agent gets as `@terminal`.
 const RECENT_ROWS: usize = 200;
 
-/// The app as the agent tabs' host.
 pub(crate) struct AgentHost;
 
 thread_local! {

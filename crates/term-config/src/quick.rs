@@ -1,5 +1,4 @@
-//! The quick terminal (F45): the edge of the screen it slides in from and how much of the screen it takes; the
-//! global hotkey is whichever chord the key bindings give `quick_terminal`.
+//! The quick terminal (F45); its global hotkey is whichever chord the key bindings give `quick_terminal`.
 
 use serde::{Deserialize, Serialize};
 

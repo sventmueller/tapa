@@ -1,11 +1,4 @@
-//! The preview steps of the self-test (E22): `preview:demo` opens a workspace with a Markdown document holding a
-//! formula, a mermaid diagram and a picture, and `long.md` of 60 sections beside it, opens the first in an editor and
-//! shows its preview beside it; `preview:<path>` does the same for a Markdown file, or opens a picture, PDF or Quick
-//! Look file in a tab that shows it, the path taken from the workspace's base unless absolute; `previewtext:<name>`
-//! prints what the preview of the editor in front shows; `previewscroll:<line>` scrolls that editor to line `line` and
-//! prints the line the preview then shows at its top; `decoder:<name>` decodes the demo picture through the decoding
-//! service and prints its size, the service's pid beside the app's, and whether its sandbox refused a file and the
-//! network.
+//! The preview steps of the self-test (E22).
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -15,25 +8,9 @@ use ide_ui_common::workspace_host::{Workspace, WorkspaceId};
 
 use crate::state::app;
 
-/// The demo document: a formula, a diagram and a picture beside it.
 const DEMO: &str = "# Preview\n\nA formula inline, $e^{i\\pi} + 1 = 0$, and as a block:\n\n$$\n\\int_0^1 x^2 \\, dx = \\frac{1}{3}\n$$\n\n```mermaid\nflowchart LR\n    A[Editor] --> B[Preview]\n    B --> C[Decoder.xpc]\n```\n\n![A gradient](picture.png)\n\n- [x] decoded in the sandbox\n- [ ] read in the app\n";
 
-/// Runs `step` if it is one of the preview steps; whether it was.
-pub(super) fn run(step: &str) -> bool {
-    let Some((name, argument)) = step.split_once(':') else {
-        return false;
-    };
-    match name {
-        "preview" => open(argument),
-        "previewtext" => text(argument),
-        "decoder" => decoder(argument),
-        "previewscroll" => scroll(argument),
-        _ => return false,
-    }
-    true
-}
-
-fn open(argument: &str) {
+pub(super) fn open(argument: &str) {
     let Some(window) = app().front() else {
         return crate::selftest::fail(format!("no window for preview:{argument}"));
     };
@@ -62,7 +39,6 @@ fn open(argument: &str) {
     show_beside_when_read(id, path, 40);
 }
 
-/// Turns the preview on once the editor of `path` read its file, looking `tries` more times.
 fn show_beside_when_read(workspace: WorkspaceId, path: PathBuf, tries: u32) {
     let editor = ide_ui_editor::focused_editor(&Workspace::new(workspace)).filter(|editor| {
         let document = editor.document();
@@ -82,28 +58,25 @@ fn show_beside_when_read(workspace: WorkspaceId, path: PathBuf, tries: u32) {
     }
 }
 
-fn text(name: &str) {
+pub(super) fn text(name: &str) {
     let editor = app()
         .front()
         .and_then(|window| window.selected_workspace())
         .and_then(|workspace| ide_ui_editor::focused_editor(&Workspace::new(WorkspaceId::new(workspace.id))));
     let editor = editor.map(|editor| editor.serial());
     let Some((text, attachments)) = editor.and_then(ide_ui_preview::selftest::text) else {
-        return println!("previewtext {name}: no preview");
+        return crate::selftest::fail(format!("previewtext {name}: no preview"));
     };
     let top = editor.and_then(top_line).unwrap_or_default();
-    println!("previewtext {name}: attachments {attachments} top {top:?} text {text:?}");
+    say!("previewtext {name}: attachments {attachments} top {top:?} text {text:?}");
 }
 
-/// The line at the top of the preview beside `editor`, once it followed the editor.
 fn top_line(editor: EditorSerial) -> Option<String> {
     ide_ui_preview::selftest::settle(editor);
     ide_ui_preview::selftest::top_line(editor)
 }
 
-/// Scrolls the editor in front so that line `line` of its text is at the top and prints the line the preview beside
-/// it then shows at its top.
-fn scroll(line: &str) {
+pub(super) fn scroll(line: &str) {
     let Ok(line) = line.parse::<usize>() else {
         return crate::selftest::fail(format!("previewscroll needs a line number, not {line}"));
     };
@@ -112,7 +85,7 @@ fn scroll(line: &str) {
         .and_then(|window| window.selected_workspace())
         .and_then(|workspace| ide_ui_editor::focused_editor(&Workspace::new(WorkspaceId::new(workspace.id))));
     let Some(editor) = editor else {
-        return println!("previewscroll {line}: no editor");
+        return crate::selftest::fail(format!("previewscroll {line}: no editor"));
     };
     let text = editor.document().text().to_string();
     let byte: usize = text
@@ -121,31 +94,30 @@ fn scroll(line: &str) {
         .map(str::len)
         .sum();
     let Some(y) = ide_ui_editor::byte_y(&editor, byte) else {
-        return println!("previewscroll {line}: no place");
+        return crate::selftest::fail(format!("previewscroll {line}: no place"));
     };
     editor.scrollPoint(objc2_foundation::NSPoint::new(0.0, y));
     let shown = text.lines().nth(line.saturating_sub(1)).unwrap_or_default();
     let top = top_line(editor.serial());
-    println!("previewscroll {line}: editor top {shown:?} preview top {top:?}");
+    say!("previewscroll {line}: editor top {shown:?} preview top {top:?}");
 }
 
-fn decoder(name: &str) {
+pub(super) fn decoder(name: &str) {
     let picture = match demo() {
         Ok(base) => base.join("picture.png"),
-        Err(error) => return println!("decoder {name}: the demo folder: {error}"),
+        Err(error) => return say!("decoder {name}: the demo folder: {error}"),
     };
     let size = ide_ui_preview::selftest::decode_file(&picture);
     let app_pid = std::process::id();
     let services = ide_ui_preview::selftest::service_pids();
     let apart = !services.is_empty() && services.iter().all(|&pid| u32::try_from(pid).ok() != Some(app_pid));
     let sandboxed = ide_ui_preview::selftest::sandboxed(&picture.to_string_lossy());
-    println!(
+    say!(
         "decoder {name}: decoded {size:?} through the service, service pids {services:?}, app pid {app_pid}, \
          apart {apart}, sandbox refused file and network {sandboxed:?}"
     );
 }
 
-/// Writes the demo folder with its document and picture; its path.
 fn demo() -> std::io::Result<PathBuf> {
     let dir = std::env::var_os("TAPA_SELFTEST_DIR").map_or_else(|| PathBuf::from("target/selftest"), PathBuf::from);
     let base = dir.join("preview-demo");
@@ -162,7 +134,7 @@ fn demo() -> std::io::Result<PathBuf> {
     Ok(base)
 }
 
-/// A gradient as a PNG of `width` × `height`, deflated without compression.
+/// Deflated without compression.
 fn write_png(path: &Path, width: u32, height: u32) -> std::io::Result<()> {
     let mut raw = Vec::new();
     for y in 0..height {

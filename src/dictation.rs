@@ -1,5 +1,4 @@
-//! Dictation through Lowspeak in the agent composer and the editor, in builds with the feature `dictation`: the
-//! crate's host, the settings it reads and the menu action; without the feature the action is never available.
+//! Dictation through Lowspeak in builds with the feature `dictation`; without it the menu action is never available.
 
 use objc2::MainThreadMarker;
 
@@ -23,13 +22,11 @@ pub(crate) mod on {
         static STATE: Rc<ide_ui_dictation::State> = Rc::new(ide_ui_dictation::State::default());
     }
 
-    /// The `[dictation]` section as the app read it last; lowspeak's threads read it at each start.
+    /// Lowspeak's threads read it at each start.
     static CONFIG: Mutex<Option<Dictation>> = Mutex::new(None);
 
-    /// The user default that says Lowspeak's choices were offered and the user answered.
     const OFFERED: &str = "DictationLowspeakOffered";
 
-    /// The user default that says the app asked macOS for the Accessibility permission once.
     const ASKED: &str = "DictationAccessibilityAsked";
 
     pub(super) struct DictationHost;
@@ -88,7 +85,7 @@ pub(crate) mod on {
         }
     }
 
-    /// The dictation's keys in the keychain, which the crate waits for only so long.
+    /// The crate waits for them only so long.
     struct Keys(Remembered);
 
     impl Secrets for Keys {
@@ -122,7 +119,7 @@ pub(crate) mod on {
         NSUserDefaults::standardUserDefaults().setBool_forKey(true, &ide_ui_common::util::ns(key));
     }
 
-    /// The choices `config` holds; an empty or unknown name falls back alone to Lowspeak's default.
+    /// An empty or unknown name falls back alone to Lowspeak's default.
     pub(crate) fn choices(config: &Dictation) -> Choices {
         Choices::from(&Stored {
             mode: config.mode.clone(),
@@ -138,24 +135,21 @@ pub(crate) mod on {
         })
     }
 
-    /// The choices of the settings in force.
     pub(crate) fn current() -> Choices {
         ide_ui_dictation::Host::choices(&DictationHost)
     }
 
-    /// Whether Lowspeak's choices wait to be offered: the user never answered, and Lowspeak has some other than its
-    /// defaults, which are the app's too.
+    /// Lowspeak's defaults are the app's too.
     pub(crate) fn lowspeak_offer(lowspeak: &Choices) -> bool {
         !user_default(OFFERED) && *lowspeak != ide_ui_dictation::choices::defaults()
     }
 
-    /// Notes that the user answered the offer, which then does not come again; taking the choices over is the
-    /// settings' write of their file.
+    /// Taking the choices over is the settings' write of their file.
     pub(crate) fn answered_offer() {
         set_user_default(OFFERED);
     }
 
-    /// Takes the settings in force, which the engine reads at the start of each dictation.
+    /// The engine reads them at the start of each dictation.
     pub(super) fn config_changed() {
         let config = app().config().dictation.clone();
         let with_fn = config.with_fn;
@@ -170,7 +164,6 @@ pub(crate) mod on {
     mod tests {
         use super::*;
 
-        /// A stored section and what Lowspeak reads of it, names the settings do not know falling back alone.
         #[test]
         fn the_section_gives_lowspeaks_choices_and_the_empty_one_its_defaults() {
             assert_eq!(
@@ -218,13 +211,11 @@ pub(crate) fn launched() {
     }
 }
 
-/// The settings file was read again.
 pub(crate) fn config_changed() {
     #[cfg(feature = "dictation")]
     on::config_changed();
 }
 
-/// The menu action: starts or ends a dictation in the field with the focus.
 pub(crate) fn toggle(mtm: MainThreadMarker) {
     #[cfg(feature = "dictation")]
     ide_ui_dictation::toggle(mtm);
@@ -232,7 +223,6 @@ pub(crate) fn toggle(mtm: MainThreadMarker) {
     let _ = mtm;
 }
 
-/// Whether the menu action can run now.
 pub(crate) fn can_toggle(mtm: MainThreadMarker) -> bool {
     #[cfg(feature = "dictation")]
     return ide_ui_dictation::menu_state(mtm).enabled;
@@ -243,7 +233,6 @@ pub(crate) fn can_toggle(mtm: MainThreadMarker) -> bool {
     }
 }
 
-/// Whether a dictation records, for the title of the menu item; `None` in a build without dictation.
 pub(crate) fn recording() -> Option<bool> {
     #[cfg(feature = "dictation")]
     return Some(MainThreadMarker::new().is_some_and(|mtm| ide_ui_dictation::menu_state(mtm).recording));
@@ -251,5 +240,4 @@ pub(crate) fn recording() -> Option<bool> {
     None
 }
 
-/// Whether the build carries dictation.
 pub(crate) const BUILT: bool = cfg!(feature = "dictation");

@@ -1,5 +1,4 @@
-//! What leaves the terminal for other apps: links in the browser, files in Dango where it is installed (F178) or in
-//! their default app, and what other apps hand the terminal (F216): folders, scripts and `ssh://` addresses.
+//! What leaves the terminal for other apps (F178), and what other apps hand it (F216).
 
 use std::path::{Path, PathBuf};
 
@@ -10,18 +9,16 @@ use objc2_foundation::{NSArray, NSURL};
 
 use crate::window::Window;
 
-/// Dango's bundle identifier, which ⌘-clicked paths open in when it is installed (F178).
+/// Where ⌘-clicked paths open when it is installed (F178).
 const DANGO: &str = "local.agentide";
 
-/// Opens `url` in the default browser.
 pub(crate) fn url(url: &str) {
     if let Some(url) = NSURL::URLWithString(&ns(url)) {
         NSWorkspace::sharedWorkspace().openURL(&url);
     }
 }
 
-/// Opens the file at `path` in Dango, or in its default app where Dango is not installed; something that would run
-/// is shown in the Finder instead, since a program chose the path or link that was clicked.
+/// Something that would run is shown in the Finder instead, since a program chose the path or link that was clicked.
 pub(crate) fn file(path: &Path) {
     let workspace = NSWorkspace::sharedWorkspace();
     let url = NSURL::fileURLWithPath(&ns(&path.to_string_lossy()));
@@ -45,7 +42,6 @@ pub(crate) fn file(path: &Path) {
     }
 }
 
-/// Whether opening `path` would start something: an app, an installer, a script or an executable file.
 fn runs(path: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt;
     const RUN: [&str; 10] = [
@@ -70,15 +66,17 @@ fn runs(path: &Path) -> bool {
     std::fs::metadata(path).is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0)
 }
 
-/// Opens the settings file in the default editor for TOML, writing the defaults first if it does not exist (F159).
+/// Writes the defaults first if the file does not exist (F159).
 pub(crate) fn settings() {
     let app = crate::state::app();
     let path = app.config_path.clone();
-    if !path.exists()
-        && let Err(error) = app.config().save(&path)
-    {
-        ide_core::diag::report("writing the settings", &error);
-        return;
+    if !path.exists() {
+        let written =
+            term_config::Document::of(&app.config()).and_then(|doc| doc.save(&path).map_err(|error| error.to_string()));
+        if let Err(error) = written {
+            ide_core::diag::report("writing the settings", &error);
+            return;
+        }
     }
     let url = NSURL::fileURLWithPath(&ns(&path.to_string_lossy()));
     let workspace = NSWorkspace::sharedWorkspace();
@@ -101,18 +99,13 @@ pub(crate) fn settings() {
     }
 }
 
-/// What another app asked the terminal to open.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Request {
-    /// A shell in a folder.
     Folder(PathBuf),
-    /// A script to run, as a `.command` or `.tool` file.
     Script(PathBuf),
-    /// A connection, as `ssh://user@host:port`.
     Ssh { destination: String, port: Option<u16> },
 }
 
-/// What `url` asks for, if the terminal can do it.
 pub(crate) fn request(url: &str) -> Option<Request> {
     if let Some(rest) = url.strip_prefix("ssh://") {
         let rest = rest.trim_end_matches('/');
@@ -160,7 +153,6 @@ fn percent_decode(text: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-/// Carries out `request` in a new window.
 pub(crate) fn carry_out(request: Request) {
     match request {
         Request::Folder(folder) => {

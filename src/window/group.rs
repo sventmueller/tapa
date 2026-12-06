@@ -1,6 +1,5 @@
-//! The native tab groups of a window's workspaces (E20, F39): each tab's window joins the group of its workspace,
-//! picking another workspace swaps the group on screen for that workspace's at the same place, Merge All Windows
-//! gathers the windows of one workspace, and the order of a tab bar is the order of the workspace's tabs.
+//! The native tab groups of a window's workspaces (E20, F39); the order of a tab bar is the order of the workspace's
+//! tabs.
 
 use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::rc::Rc;
@@ -13,8 +12,6 @@ use crate::tab::{Tab, TabContent};
 use ide_workspaces::order as rules;
 
 impl Window {
-    /// Makes the window of `tab`, of workspace `workspace`, as [`Frames::attach`](super::frames::Frames::attach) does
-    /// with the window of the tab in front as the one near it.
     pub(super) fn attach(
         &self,
         tab: &Tab,
@@ -27,9 +24,6 @@ impl Window {
             .attach(tab, workspace, anchor, frame, look, self.selected_tab_id())
     }
 
-    /// Brings workspace `id` forward with its tab in front. When that tab's window is on screen it comes to the
-    /// front; else the workspace's windows off screen come back as one tab group in place of `replacing`'s group,
-    /// which leaves the screen. A workspace without tabs gets a terminal first.
     pub(super) fn show_workspace(self: &Rc<Self>, id: u64, replacing: Option<Rc<TabWindow>>) {
         let Some(workspace) = self.workspaces.get(id) else {
             return;
@@ -79,8 +73,6 @@ impl Window {
         }
     }
 
-    /// Gathers every window of tab `tab`'s workspace as tabs of its window's group in the workspace's order, as Merge
-    /// All Windows does; the other workspaces' windows keep theirs.
     pub(crate) fn merge_all(&self, tab: u64) {
         let Some(target) = self.frames.of(tab) else { return };
         self.sync_order();
@@ -102,9 +94,7 @@ impl Window {
         self.tabs_changed();
     }
 
-    /// Tab `tab`'s window took the keyboard: its tab and workspace are in front, its sidebar shows as the one of its
-    /// group before it did, and what it needed attention for has had it.
-    pub(crate) fn tab_became_key(&self, tab: u64) {
+    pub(super) fn tab_became_key(&self, tab: u64) {
         if self.frames.is_arranging() {
             return;
         }
@@ -136,14 +126,13 @@ impl Window {
         ide_ui_git::shown(&workspace.handle());
     }
 
-    /// Takes the order of every tab bar into the workspaces' tabs, as the user may have dragged tabs around.
+    /// The user may have dragged tabs around.
     pub(super) fn sync_order(&self) {
         for (workspace, ids) in self.frames.orders() {
             self.record_order(workspace, &ids);
         }
     }
 
-    /// Takes the order of `frame`'s tab bar into its workspace's tabs.
     pub(super) fn sync_group_order(&self, frame: &TabWindow) {
         let ids = self.frames.group_tabs(frame);
         if ids.len() > 1 {
@@ -151,7 +140,6 @@ impl Window {
         }
     }
 
-    /// Takes `ids`, the tabs of a tab bar in its order, into the order of workspace `workspace`'s tabs.
     fn record_order(&self, workspace: u64, ids: &[u64]) {
         if self.workspaces.arrange(workspace, ids) {
             self.tabs_changed();

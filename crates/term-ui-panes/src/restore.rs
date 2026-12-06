@@ -12,8 +12,7 @@ use objc2_app_kit::{NSAutoresizingMaskOptions, NSView};
 use super::{Inner, Panes};
 
 impl Panes {
-    /// The panes of a tab divided as `stored`, each stored session turned into a session view's id and view by
-    /// `open`; none for a shape without a session.
+    /// The panes of a tab divided as `stored`, each session opened by `open`; `None` for a shape without a session.
     pub fn from_layout<'a, T>(
         mtm: MainThreadMarker,
         stored: &'a layout::Node<T>,

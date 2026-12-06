@@ -7,20 +7,13 @@ use crate::bundle::executable;
 use crate::services::SERVICES;
 use crate::*;
 
-/// The cargo profile of the distributed programs, in `Cargo.toml`.
 const PROFILE: &str = "dist";
 
-/// Each processor's target for cargo and its architecture for `lipo`.
 pub(crate) const UNIVERSAL: [(&str, &str); 2] = [("aarch64-apple-darwin", "arm64"), ("x86_64-apple-darwin", "x86_64")];
 
-/// Builds the release of the programs `names` of the app's package with `features` for each processor and joins each
-/// into `target/universal/<name>`, through rustup with the toolchain rust-toolchain.toml names, since Homebrew's Rust
-/// ships the standard library for the host processor alone.
-pub(crate) fn universal_programs(
-    sh: &mut dyn Shell,
-    names: &[&str],
-    features: &[&str],
-) -> Result<Vec<PathBuf>, String> {
+/// Through rustup with the toolchain rust-toolchain.toml names, since Homebrew's Rust ships the standard library for
+/// the host processor alone.
+pub(crate) fn universal_programs(sh: &mut dyn Shell, names: &[&str], features: &[&str]) -> Result<Vec<PathBuf>, Error> {
     let dir = universal_dir();
     for (target, _) in UNIVERSAL {
         let mut build = cargo_for(sh, target)?;
@@ -58,13 +51,12 @@ pub(crate) fn universal_programs(
         .collect()
 }
 
-/// Where `universal_programs` leaves the debug symbols of the program `name` for both processors.
 pub(crate) fn universal_dsym(name: &str) -> PathBuf {
     universal_dir().join(format!("{name}.dSYM"))
 }
 
 /// Joins the dSYMs of `name` that the profile's `split-debuginfo` has cargo leave beside each processor's program.
-fn join_dsyms(sh: &mut dyn Shell, dir: &Path, name: &str) -> Result<(), String> {
+fn join_dsyms(sh: &mut dyn Shell, dir: &Path, name: &str) -> Result<(), Error> {
     let dsym = universal_dsym(name);
     // rustc names the DWARF file after the crate, whose name has underscores where the program's has hyphens.
     let file = name.replace('-', "_");
@@ -87,9 +79,7 @@ fn universal_dir() -> PathBuf {
     target_dir().join("universal")
 }
 
-/// cargo of rust-toolchain.toml with what a build of the distributed program for `target` needs, as Lowspeak's and
-/// Dango's.
-fn cargo_for(sh: &mut dyn Shell, target: &str) -> Result<Command, String> {
+fn cargo_for(sh: &mut dyn Shell, target: &str) -> Result<Command, Error> {
     let mut cargo = rustup_cargo(sh)?;
     cargo
         .env("CARGO_TARGET_DIR", universal_dir())
@@ -111,8 +101,7 @@ fn cargo_for(sh: &mut dyn Shell, target: &str) -> Result<Command, String> {
     Ok(cargo)
 }
 
-/// cargo of the toolchain rust-toolchain.toml names, with its targets.
-fn rustup_cargo(sh: &mut dyn Shell) -> Result<Command, String> {
+fn rustup_cargo(sh: &mut dyn Shell) -> Result<Command, Error> {
     let root = root();
     let rustup = rustup(sh)?;
     sh.run(Command::new(&rustup).current_dir(&root).args(["toolchain", "install"]))?;
@@ -126,8 +115,8 @@ fn rustup_cargo(sh: &mut dyn Shell) -> Result<Command, String> {
     Ok(cargo)
 }
 
-/// rustup from the PATH, or from Homebrew, which keeps it off the PATH beside its own Rust.
-fn rustup(sh: &mut dyn Shell) -> Result<PathBuf, String> {
+/// Homebrew keeps rustup off the PATH beside its own Rust.
+fn rustup(sh: &mut dyn Shell) -> Result<PathBuf, Error> {
     let on_path = sh
         .output(Command::new("rustup").arg("--version"))
         .is_ok_and(|out| out.status.success());
@@ -141,7 +130,6 @@ fn rustup(sh: &mut dyn Shell) -> Result<PathBuf, String> {
         .ok_or_else(|| "this needs rustup; install it with `brew install rustup`".into())
 }
 
-/// The architectures of `UNIVERSAL` that are not in the output of `lipo -archs`.
 pub(crate) fn missing_architectures(listed: &str) -> Vec<&'static str> {
     UNIVERSAL
         .iter()
@@ -150,9 +138,8 @@ pub(crate) fn missing_architectures(listed: &str) -> Vec<&'static str> {
         .collect()
 }
 
-/// A program without the code for one processor goes unnoticed on the other and keeps the app from starting there:
-/// checks the app's program, its services' and Sparkle's.
-pub(crate) fn check_universal(sh: &mut dyn Shell, app: &Path) -> Result<(), String> {
+/// A program without the code for one processor goes unnoticed on the other and keeps the app from starting there.
+pub(crate) fn check_universal(sh: &mut dyn Shell, app: &Path) -> Result<(), Error> {
     let mut programs = vec![executable(app)];
     programs.extend(SERVICES.iter().map(|service| service.executable(app)));
     if updates::framework(app).exists() {
@@ -161,7 +148,7 @@ pub(crate) fn check_universal(sh: &mut dyn Shell, app: &Path) -> Result<(), Stri
     for program in programs {
         let missing = missing_architectures(&sh.stdout(Command::new("lipo").arg("-archs").arg(&program))?);
         if !missing.is_empty() {
-            return Err(format!("{} lacks {}", program.display(), missing.join(" and ")));
+            return Err(format!("{} lacks {}", program.display(), missing.join(" and ")).into());
         }
     }
     Ok(())
@@ -178,31 +165,32 @@ mod tests {
         assert_eq!(missing_architectures("arm64e x86_64h\n"), ["arm64", "x86_64"]);
     }
 
-    use crate::shell::fake::{Fake, env};
+    use crate::shell::fake::{Call, Fake, env};
 
-    /// rustup's answers on a Mac that has it on the PATH.
-    fn rustup_answer(line: &str) -> (i32, String) {
-        match line {
-            "rustup which cargo" => (0, "/tc/bin/cargo\n".into()),
-            "rustup which rustc" => (0, "/tc/bin/rustc\n".into()),
-            _ => (0, String::new()),
+    fn rustup_answer(call: &Call) -> (i32, String) {
+        if call.is("rustup", &["which", "cargo"]) {
+            (0, "/tc/bin/cargo\n".into())
+        } else if call.is("rustup", &["which", "rustc"]) {
+            (0, "/tc/bin/rustc\n".into())
+        } else {
+            (0, String::new())
         }
     }
 
     #[test]
     fn each_processor_is_built_with_rustups_toolchain_and_joined_into_one_program() {
         let mut builds = Vec::new();
-        let mut sh = Fake::new(|cmd: &Command, line: &str| {
-            if line.starts_with("/tc/bin/cargo") {
+        let mut sh = Fake::new(|cmd: &Command, call: &Call| {
+            if call.program == "/tc/bin/cargo" {
                 let flags = ["GGML_NATIVE", "GGML_AVX2", "RUSTC", "CARGO_TARGET_DIR"].map(|key| env(cmd, key));
                 builds.push(flags);
             }
-            rustup_answer(line)
+            rustup_answer(call)
         });
         let programs = universal_programs(&mut sh, &["tapa", "term-decoder"], &["dictation"]).unwrap();
         let dir = universal_dir();
         assert_eq!(programs, [dir.join("tapa"), dir.join("term-decoder")]);
-        let built: Vec<&str> = sh.of("/tc/bin/cargo");
+        let built = sh.of("/tc/bin/cargo");
         assert_eq!(
             built[0],
             "/tc/bin/cargo build --locked --profile dist --package tapa --target aarch64-apple-darwin --bin tapa --bin \
@@ -268,12 +256,16 @@ mod tests {
 
     #[test]
     fn without_rustup_on_the_path_homebrews_is_looked_for() {
-        let mut sh = Fake::new(|_: &Command, line: &str| match line {
-            "rustup --version" => (127, String::new()),
-            "brew --prefix rustup" => (0, "/nowhere/rustup\n".into()),
-            _ => (0, String::new()),
+        let mut sh = Fake::new(|_: &Command, call: &Call| {
+            if call.is("rustup", &["--version"]) {
+                (127, String::new())
+            } else if call.is("brew", &["--prefix", "rustup"]) {
+                (0, "/nowhere/rustup\n".into())
+            } else {
+                (0, String::new())
+            }
         });
-        let missing = universal_programs(&mut sh, &["tapa"], &[]).unwrap_err();
+        let missing = universal_programs(&mut sh, &["tapa"], &[]).unwrap_err().to_string();
         assert_eq!(missing, "this needs rustup; install it with `brew install rustup`");
         assert_eq!(sh.commands, ["rustup --version", "brew --prefix rustup"]);
     }
@@ -281,14 +273,15 @@ mod tests {
     #[test]
     fn a_program_without_the_code_for_one_processor_stops_the_release() {
         let app = Path::new("/r/T.app");
-        let mut sh = Fake::new(|_: &Command, line: &str| {
-            if line.ends_with("/MacOS/tapa") {
+        let mut sh = Fake::new(|_: &Command, call: &Call| {
+            if call.is("lipo", &["-archs"]) && call.args.last().is_some_and(|program| program.ends_with("/MacOS/tapa"))
+            {
                 (0, "x86_64 arm64\n".into())
             } else {
                 (0, "arm64\n".into())
             }
         });
-        let failed = check_universal(&mut sh, app).unwrap_err();
+        let failed = check_universal(&mut sh, app).unwrap_err().to_string();
         let service = SERVICES[0].executable(app);
         assert_eq!(failed, format!("{} lacks x86_64", service.display()));
         assert_eq!(sh.commands[0], format!("lipo -archs {}", executable(app).display()));

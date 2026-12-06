@@ -1,10 +1,7 @@
-//! System notifications (F63) for what programs announce with OSC 9, OSC 777 or kitty's OSC 99 (F225) and agents
-//! report while their tab is not in front; a click on one brings the session or the agent's tab forward. For OSC 99 a
-//! click, a button and the closing are also reported back to the program where it asked for that. A session shows a
-//! few at once, then one every few seconds; the rest are dropped.
+//! System notifications (F63) for OSC 9, OSC 777 and kitty's OSC 99 (F225), and for agents whose tab is not in front.
 
 use std::cell::{Cell, OnceCell, RefCell};
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::time::{Duration, Instant};
 
 use block2::{DynBlock, RcBlock};
@@ -23,11 +20,10 @@ use objc2_user_notifications::{
     UNNotificationSound, UNUserNotificationCenter, UNUserNotificationCenterDelegate,
 };
 
-/// What starts the identifier of a session's notification; one per session, so a new one replaces the last.
+/// One identifier per session, so a new notification replaces the last.
 const PREFIX: &str = "session-";
-/// What starts the identifier of an agent tab's notification, followed by its workspace and its key.
 const AGENT_PREFIX: &str = "agent-";
-/// What starts the identifier of a button's action, followed by its number from 1.
+/// Followed by the button's number from 1.
 const BUTTON_PREFIX: &str = "button-";
 
 define_class!(
@@ -79,40 +75,30 @@ thread_local! {
     static CENTER: OnceCell<Option<(Retained<UNUserNotificationCenter>, Retained<Delegate>)>> =
         const { OnceCell::new() };
     static ASKED: Cell<bool> = const { Cell::new(false) };
-    /// What OSC 99 asked of the notifications shown, by identifier, until they close.
-    static SHOWN: RefCell<HashMap<String, Asked>> = RefCell::new(HashMap::new());
+    static SHOWN: RefCell<Shown> = RefCell::new(Shown::default());
     /// The categories registered so far, as registering replaces all of them.
     static CATEGORIES: RefCell<Vec<Retained<UNNotificationCategory>>> = const { RefCell::new(Vec::new()) };
-    /// Numbers notifications of OSC 99 without an identifier apart.
     static ANONYMOUS: Cell<u64> = const { Cell::new(0) };
-    /// What each session may still show, by session view.
     static ALLOWANCES: RefCell<HashMap<u64, Allowance>> = RefCell::new(HashMap::new());
 }
 
-/// How many notifications a session shows at once.
 const BURST: u32 = 3;
-/// How often a session shows one more once its burst is spent.
 const EVERY: Duration = Duration::from_secs(5);
-/// The most sessions whose allowance is kept; those with all of it back go first.
+/// Those with all of their allowance back are dropped first.
 const MOST_ALLOWANCES: usize = 256;
 
-/// What a session may still show: `BURST` at once, one more for each `EVERY` since.
+/// `BURST` at once, then one more for each `EVERY` since.
 #[derive(Debug, Clone, Copy)]
 struct Allowance {
     left: u32,
-    /// Since when the next one is earned.
     since: Instant,
     dropped: u32,
 }
 
-/// Whether a notification may show.
 #[derive(Debug, PartialEq, Eq)]
 enum Admit {
     Show,
-    /// Dropped; the first of a run of dropped ones is reported.
-    Drop {
-        first: bool,
-    },
+    Drop { first: bool },
 }
 
 impl Allowance {
@@ -151,7 +137,7 @@ impl Allowance {
     }
 }
 
-/// Whether session `view` may show a notification at `now`, which spends one of its allowance.
+/// Spends one of the session's allowance.
 fn admitted(view: u64, now: Instant) -> bool {
     let admit = ALLOWANCES.with(|allowances| {
         let mut allowances = allowances.borrow_mut();
@@ -169,21 +155,18 @@ fn admitted(view: u64, now: Instant) -> bool {
     admit == Admit::Show
 }
 
-/// What a program asked of a notification of OSC 99 it showed.
 #[derive(Debug, Clone)]
 struct Asked {
     view: u64,
-    /// The program's identifier, `0` where it gave none, as answers carry it.
+    /// `0` where the program gave none, as answers carry it.
     id: String,
     focus: bool,
     report: bool,
     report_close: bool,
 }
 
-/// The most notifications whose answers are kept.
 const MOST_SHOWN: usize = 256;
 
-/// The notification center with its delegate set, unless the app runs outside a bundle, where it has none.
 fn center() -> Option<Retained<UNUserNotificationCenter>> {
     CENTER.with(|cell| {
         cell.get_or_init(|| {
@@ -203,8 +186,6 @@ fn center() -> Option<Retained<UNUserNotificationCenter>> {
     })
 }
 
-/// Shows `notification` from session `view` as a system notification, titled `heading` where it has no title, unless
-/// the session spent its allowance.
 pub(crate) fn post(view: u64, notification: &Notification, heading: &str) {
     if !admitted(view, Instant::now()) {
         return;
@@ -233,13 +214,7 @@ pub(crate) fn post(view: u64, notification: &Notification, heading: &str) {
         category: category.as_deref(),
     };
     show(&identifier, &title, &body, &look);
-    SHOWN.with(|shown| {
-        let mut shown = shown.borrow_mut();
-        if shown.len() >= MOST_SHOWN {
-            shown.clear();
-        }
-        shown.insert(identifier.clone(), asked);
-    });
+    SHOWN.with(|shown| shown.borrow_mut().insert(identifier.clone(), asked));
     if let Some(ms) = notification.expire_ms {
         ide_core::main_after(Duration::from_millis(u64::from(ms)), move || {
             guarded((), || close_shown(&identifier));
@@ -247,12 +222,10 @@ pub(crate) fn post(view: u64, notification: &Notification, heading: &str) {
     }
 }
 
-/// Closes the notification of OSC 99 that session `view` showed under `id`.
 pub(crate) fn close(view: u64, id: &str) {
     close_shown(&format!("{PREFIX}{view}:{id}"));
 }
 
-/// Takes notification `identifier` away, telling its program where it asked for that.
 fn close_shown(identifier: &str) {
     if let Some(center) = center() {
         let identifiers = NSArray::from_retained_slice(&[ns(identifier)]);
@@ -266,17 +239,46 @@ fn close_shown(identifier: &str) {
     }
 }
 
-/// Answers which notifications of session `view` still show, as OSC 99 `p=alive` asked under `query`: from the app's
-/// own record, so that a program asking in a loop costs no round trip to the notification service.
+/// From the app's own record, so that a program asking in a loop costs no round trip to the notification service.
 pub(crate) fn alive(view: u64, query: &str) {
     let ids = SHOWN.with(|shown| alive_ids(&shown.borrow(), view));
     answer(view, &format!("\x1b]99;i={query}:p=alive;{}\x1b\\", ids.join(",")));
 }
 
-/// The identifiers the program of session `view` gave its notifications that `shown` holds, sorted.
-fn alive_ids(shown: &HashMap<String, Asked>, view: u64) -> Vec<String> {
+#[derive(Default)]
+struct Shown {
+    asked: HashMap<String, Asked>,
+    order: VecDeque<String>,
+}
+
+impl Shown {
+    fn insert(&mut self, identifier: String, asked: Asked) {
+        if self.asked.insert(identifier.clone(), asked).is_some() {
+            self.order.retain(|kept| *kept != identifier);
+        }
+        self.order.push_back(identifier);
+        while self.order.len() > MOST_SHOWN {
+            if let Some(oldest) = self.order.pop_front() {
+                self.asked.remove(&oldest);
+            }
+        }
+    }
+
+    fn remove(&mut self, identifier: &str) -> Option<Asked> {
+        let asked = self.asked.remove(identifier)?;
+        self.order.retain(|kept| kept != identifier);
+        Some(asked)
+    }
+
+    fn get(&self, identifier: &str) -> Option<&Asked> {
+        self.asked.get(identifier)
+    }
+}
+
+fn alive_ids(shown: &Shown, view: u64) -> Vec<String> {
     let prefix = format!("{PREFIX}{view}:");
     let mut ids: Vec<String> = shown
+        .asked
         .keys()
         .filter_map(|identifier| identifier.strip_prefix(&prefix))
         .filter(|id| !id.starts_with('#'))
@@ -286,7 +288,6 @@ fn alive_ids(shown: &HashMap<String, Asked>, view: u64) -> Vec<String> {
     ids
 }
 
-/// The user clicked notification `identifier` of session `view`, or one of its buttons, or dismissed it.
 fn responded(view: u64, identifier: &str, action: &str) {
     let asked = SHOWN.with(|shown| shown.borrow().get(identifier).cloned());
     // SAFETY: UserNotifications sets its exported identifiers when it loads and never changes them.
@@ -316,7 +317,6 @@ fn responded(view: u64, identifier: &str, action: &str) {
     close_shown(identifier);
 }
 
-/// Writes `reply` to the program of session `view`.
 fn answer(view: u64, reply: &str) {
     if let Some(view) = ide_ui_terminal::find(view) {
         let bytes = reply.as_bytes().to_vec();
@@ -324,7 +324,7 @@ fn answer(view: u64, reply: &str) {
     }
 }
 
-/// The category that gives a notification its buttons and has macOS report its dismissal, registered once.
+/// A category gives a notification its buttons and has macOS report its dismissal.
 fn category(buttons: &[String], report_close: bool) -> Option<String> {
     if buttons.is_empty() && !report_close {
         return None;
@@ -370,14 +370,12 @@ fn category(buttons: &[String], report_close: bool) -> Option<String> {
     Some(identifier)
 }
 
-/// How a notification comes: with or without sound, how urgent, with which category.
 struct Look<'a> {
     silent: bool,
     urgency: Urgency,
     category: Option<&'a str>,
 }
 
-/// Shows what the agent tab `key` of workspace `workspace` tells the user who looks elsewhere.
 pub(crate) fn post_agent(workspace: u64, key: &str, title: &str, body: &str) {
     let look = Look {
         silent: false,
@@ -387,7 +385,7 @@ pub(crate) fn post_agent(workspace: u64, key: &str, title: &str, body: &str) {
     show(&format!("{AGENT_PREFIX}{workspace}-{key}"), title, body, &look);
 }
 
-/// Shows a notification under `identifier`, which replaces the one shown under it before.
+/// A new notification replaces the one shown under the same identifier.
 fn show(identifier: &str, title: &str, body: &str, look: &Look<'_>) {
     let Some(center) = center() else { return };
     if !ASKED.replace(true) {
@@ -445,7 +443,6 @@ fn show(identifier: &str, title: &str, body: &str, look: &Look<'_>) {
     center.getNotificationSettingsWithCompletionHandler(&checked);
 }
 
-/// The notification's title and text: its own title, else `heading`; with no text, the title alone as the text.
 fn parts(notification: &Notification, heading: &str) -> (String, String) {
     let title = notification.title.clone().unwrap_or_else(|| heading.to_string());
     if notification.body.is_empty() {
@@ -454,7 +451,6 @@ fn parts(notification: &Notification, heading: &str) -> (String, String) {
     (title, notification.body.clone())
 }
 
-/// What the sidebar shows of `notification`.
 pub(crate) fn summary(notification: &Notification) -> String {
     match &notification.title {
         Some(title) if !notification.body.is_empty() => format!("{title}: {}", notification.body),
@@ -463,13 +459,11 @@ pub(crate) fn summary(notification: &Notification) -> String {
     }
 }
 
-/// The session a notification's identifier names: `session-<view>`, or `session-<view>:<id>` for OSC 99.
 fn view_of(identifier: &str) -> Option<u64> {
     let rest = identifier.strip_prefix(PREFIX)?;
     rest.split_once(':').map_or(rest, |(view, _)| view).parse().ok()
 }
 
-/// The workspace and the agent tab's key an agent's notification identifier names.
 fn agent_of(identifier: &str) -> Option<(u64, String)> {
     let (workspace, key) = identifier.strip_prefix(AGENT_PREFIX)?.split_once('-')?;
     Some((workspace.parse().ok()?, key.to_string()))
@@ -502,8 +496,6 @@ mod tests {
         assert_eq!(summary(&notification(None, "Build done")), "Build done");
     }
 
-    /// A program in a background tab that loops over OSC 9 shows a few notifications, then one every few seconds; the
-    /// rest are dropped, the first of them reported, and other sessions keep their own allowance.
     #[test]
     fn a_session_shows_a_few_notifications_at_once_then_one_every_few_seconds() {
         let start = Instant::now();
@@ -533,16 +525,42 @@ mod tests {
             report: false,
             report_close: false,
         };
-        let shown: HashMap<String, Asked> = [
-            (format!("{PREFIX}4:build"), asked(4)),
-            (format!("{PREFIX}4:#2"), asked(4)),
-            (format!("{PREFIX}4:a"), asked(4)),
-            (format!("{PREFIX}41:other"), asked(41)),
-        ]
-        .into_iter()
-        .collect();
+        let mut shown = Shown::default();
+        for (identifier, view) in [("4:build", 4), ("4:#2", 4), ("4:a", 4), ("41:other", 41)] {
+            shown.insert(format!("{PREFIX}{identifier}"), asked(view));
+        }
         assert_eq!(alive_ids(&shown, 4), ["a", "build"]);
         assert!(alive_ids(&shown, 5).is_empty());
+    }
+
+    #[test]
+    fn too_many_notifications_drop_the_oldest_answer_only() {
+        let asked = |id: usize| Asked {
+            view: 1,
+            id: id.to_string(),
+            focus: false,
+            report: false,
+            report_close: true,
+        };
+        let mut shown = Shown::default();
+        for id in 0..MOST_SHOWN {
+            shown.insert(format!("{PREFIX}1:{id}"), asked(id));
+        }
+        shown.insert(format!("{PREFIX}1:0"), asked(0));
+        shown.insert(format!("{PREFIX}1:new"), asked(MOST_SHOWN));
+        assert_eq!(shown.asked.len(), MOST_SHOWN);
+        assert!(shown.get(&format!("{PREFIX}1:1")).is_none(), "the oldest went");
+        assert!(
+            shown.get(&format!("{PREFIX}1:0")).is_some(),
+            "shown again, it counts as new"
+        );
+        assert!(shown.get(&format!("{PREFIX}1:2")).is_some());
+        assert_eq!(
+            shown.remove(&format!("{PREFIX}1:new")).map(|asked| asked.id),
+            Some(MOST_SHOWN.to_string())
+        );
+        assert_eq!(shown.order.len(), MOST_SHOWN - 1);
+        assert!(shown.remove(&format!("{PREFIX}1:new")).is_none());
     }
 
     #[test]

@@ -1,5 +1,4 @@
-//! The app as the UI crates' workspace host (E3, E20): a workspace by its id is one of a window's workspaces, its
-//! base path the project, its tabs those of its tab bar.
+//! The app as the UI crates' workspace host (E3, E20): a workspace's base path is the project, its tabs those of its tab bar.
 
 use std::path::{Path, PathBuf};
 
@@ -13,7 +12,6 @@ use objc2_app_kit::{NSColor, NSView, NSWindow};
 use super::find;
 use crate::state::try_app;
 
-/// The app's answer to what a workspace is.
 pub(crate) struct Workspaces;
 
 impl IdentityHost for Workspaces {

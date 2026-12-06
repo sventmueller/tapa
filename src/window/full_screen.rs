@@ -1,7 +1,5 @@
-//! The sidebar in full screen, as in Dango. AppKit then moves the toolbar into a window of its own that reaches further
-//! down than the sidebar's safe area and slides down with the menu bar and the window buttons; the sidebar keeps its
-//! rows below it, and the toolbar's background above the sidebar, which outside full screen the sidebar shows through,
-//! is cleared so the sidebar runs up to the screen's top.
+//! The sidebar in full screen, where AppKit moves the toolbar into a window of its own that reaches below the
+//! sidebar's safe area and slides down with the menu bar.
 
 use std::rc::Rc;
 
@@ -16,8 +14,7 @@ use objc2_foundation::{NSEdgeInsets, NSNotification, NSRect, NSRunLoop};
 /// How far two edges may lie apart and still count as one, for rounding in AppKit's layout.
 const SLACK: f64 = 1.0;
 
-/// Keeps `sidebar` below the toolbar of `window` in full screen and clears the toolbar's background above it, the
-/// documents' column `content` telling how far the toolbar reaches; the watches end when the values drop.
+/// The watches end when the returned values drop.
 pub(super) fn follow(window: &NSWindow, sidebar: &NSView, content: &NSView) -> Vec<Observation> {
     let mtm = MainThreadMarker::from(window);
     let views = Rc::new((Weak::from(window), Weak::from(sidebar), Weak::from(content)));
@@ -83,8 +80,6 @@ pub(super) fn follow(window: &NSWindow, sidebar: &NSView, content: &NSView) -> V
     watches
 }
 
-/// Moves the top of `sidebar`'s safe area below the toolbar of `window` as far as it reaches now, and clears the
-/// toolbar's background above it in full screen.
 pub(super) fn fit(window: &NSWindow, sidebar: &NSView, content: &NSView) {
     let added = sidebar.additionalSafeAreaInsets();
     let own = sidebar.safeAreaInsets().top - added.top;
@@ -104,9 +99,6 @@ pub(super) fn fit(window: &NSWindow, sidebar: &NSView, content: &NSView) {
     );
 }
 
-/// How far the toolbar of `window` in full screen reaches down from the top of `sidebar`, none outside full screen:
-/// down to where the safe area of `content` begins, less a tab bar between them, and further by as far as the
-/// toolbar's window slid down from the screen's top.
 pub(super) fn toolbar_reach(window: &NSWindow, sidebar: &NSView, content: &NSView) -> f64 {
     if !window.styleMask().contains(NSWindowStyleMask::FullScreen) {
         return 0.0;
@@ -128,8 +120,8 @@ pub(super) fn toolbar_reach(window: &NSWindow, sidebar: &NSView, content: &NSVie
     (top(sidebar, sidebar.bounds()) - below).max(0.0) + toolbar_slide(window)
 }
 
-/// How far the toolbar's window of `window` slid down from the window's top, as it does in full screen while the
-/// window buttons or the menu bar show; the documents' column keeps its safe area meanwhile.
+/// AppKit slides it down in full screen while the window buttons or the menu bar show, leaving the documents' column's
+/// safe area as it is.
 pub(super) fn toolbar_slide(window: &NSWindow) -> f64 {
     let frame = window.frame();
     toolbar_windows(window).first().map_or(0.0, |(toolbar, _)| {
@@ -138,8 +130,7 @@ pub(super) fn toolbar_slide(window: &NSWindow) -> f64 {
     })
 }
 
-/// Clears the toolbar's background above `sidebar` in full screen, or brings it back with `clear` false, before the
-/// toolbar returns into `window` on leaving full screen.
+/// Must bring the background back before the toolbar returns into `window` on leaving full screen.
 fn clear_above(window: &NSWindow, sidebar: &NSView, clear: bool) {
     let column = window.convertRectToScreen(sidebar.convertRect_toView(sidebar.bounds(), None));
     if column.size.width < SLACK {
@@ -152,7 +143,6 @@ fn clear_above(window: &NSWindow, sidebar: &NSView, clear: bool) {
     }
 }
 
-/// The window AppKit shows `window`'s toolbar in while it is in full screen, with its frame view.
 fn toolbar_windows(window: &NSWindow) -> Vec<(Retained<NSWindow>, Retained<NSView>)> {
     let mtm = MainThreadMarker::from(window);
     NSApplication::sharedApplication(mtm)
@@ -188,7 +178,6 @@ fn tab_bar(view: &NSView) -> Option<Retained<NSView>> {
     view.subviews().iter().find_map(|child| tab_bar(&child))
 }
 
-/// The toolbar's background whose columns on screen are those of `column`.
 fn background_over(view: &NSView, toolbar: &NSWindow, column: NSRect) -> Option<Retained<NSView>> {
     if view.class().name().to_bytes().ends_with(b"NSTitlebarBackgroundView") {
         let on_screen = toolbar.convertRectToScreen(view.convertRect_toView(view.bounds(), None));
@@ -203,8 +192,6 @@ fn same_columns(a: NSRect, b: NSRect) -> bool {
     (a.origin.x - b.origin.x).abs() < SLACK && (a.size.width - b.size.width).abs() < SLACK
 }
 
-/// For the self-test: whether `window` is in full screen, how far its toolbar slid and reaches, the sidebar's safe area
-/// at its top, and how far the first row of `sidebar` begins below the toolbar's window, negative while under it.
 #[cfg(feature = "selftest")]
 pub(super) fn state(window: &NSWindow, sidebar: &NSView) -> String {
     let row = first_row(sidebar).map(|(table, rect)| {
@@ -225,7 +212,6 @@ pub(super) fn state(window: &NSWindow, sidebar: &NSView) -> String {
     )
 }
 
-/// For the self-test: slides the toolbar's window of `window` down by `by` points, as the menu bar does in full screen.
 #[cfg(feature = "selftest")]
 pub(super) fn slide_toolbar(window: &NSWindow, by: f64) {
     for (toolbar, _) in toolbar_windows(window) {

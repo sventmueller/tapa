@@ -1,7 +1,4 @@
-//! The agent tabs in the app (E21): Claude, Codex, OpenCode and ACP agents in the base path of a workspace, in the
-//! view Dango's `ide-ui-agent` draws (E28). The app hands that crate its workspaces through
-//! `ide_ui_common::workspace_host` and the rest through `ide_ui_agent::Host`; the crate adds its tabs to the
-//! workspace, runs their sessions under the app's supervisor and reports their status.
+//! The agent tabs in the app (E21), drawn by Dango's `ide-ui-agent` (E28), which the app serves through `ide_ui_common::workspace_host` and `ide_ui_agent::Host`.
 
 mod env;
 mod files;
@@ -19,14 +16,14 @@ use ide_ui_agent::{Agent, KeptSession};
 use ide_ui_common::workspace_host::{Workspace as Handle, WorkspaceId};
 use splat_i18n::{t, tf};
 
-use crate::state::{app, try_app};
+use crate::state::app;
 use crate::window::Window;
 use crate::workspace::Workspace;
 
 static WORKSPACES: workspace_host::Workspaces = workspace_host::Workspaces;
 static HOST: host::AgentHost = host::AgentHost;
 
-/// Hands the UI crates the app's workspaces and the agent tabs their host; once, before the first window opens.
+/// Once, before the first window opens.
 pub(crate) fn install() {
     ide_ui_common::workspace_host::install(&WORKSPACES);
     crate::window::toolbar::install_activity();
@@ -35,7 +32,6 @@ pub(crate) fn install() {
     config_changed();
 }
 
-/// Has the agent tabs follow the settings.
 pub(crate) fn config_changed() {
     let config = app().config();
     ide_ui_agent::set_text_size(config.agent.font_size);
@@ -43,23 +39,15 @@ pub(crate) fn config_changed() {
     crate::window::follow_agent_buttons();
 }
 
-/// The window and the workspace whose id is `workspace`, while it is open.
 fn find(workspace: WorkspaceId) -> Option<(Rc<Window>, Rc<Workspace>)> {
-    let app = try_app()?;
-    let windows = app.windows.borrow();
-    windows.iter().find_map(|window| {
-        let found = window.workspaces().into_iter().find(|own| own.id == workspace.get())?;
-        Some((window.clone(), found))
-    })
+    crate::window::with_workspace(workspace.get())
 }
 
 fn handle(workspace: u64) -> Handle {
     Handle::new(WorkspaceId::new(workspace))
 }
 
-/// The agents a new tab in `base` can run, with whether each is installed: Claude, Codex and OpenCode unless the
-/// settings leave them out, greyed where their program is missing, then the ACP agents on the login shell's PATH that
-/// the settings do not leave out.
+/// The agents a new tab in `base` can run, with whether each is installed.
 pub(crate) fn offered(base: &std::path::Path) -> Vec<(Agent, bool)> {
     let installed = ide_ui_agent::agents(base);
     let mut offered: Vec<(Agent, bool)> = [Agent::Claude, Agent::Codex, Agent::OpenCode]
@@ -78,7 +66,6 @@ pub(crate) fn offered(base: &std::path::Path) -> Vec<(Agent, bool)> {
     offered
 }
 
-/// Opens a tab with a new session of `agent` in the base path of the window's selected workspace.
 pub(crate) fn open(window: &Window, agent: Agent) {
     let Some(workspace) = window.selected_workspace() else {
         return;
@@ -89,7 +76,6 @@ pub(crate) fn open(window: &Window, agent: Agent) {
     ide_ui_agent::open_agent(&handle(workspace.id), agent, None);
 }
 
-/// The agent a menu action opens a tab of.
 fn agent_of(action: term_config::Action) -> Option<Agent> {
     match action {
         term_config::Action::NewClaudeTab => Some(Agent::Claude),
@@ -99,7 +85,6 @@ fn agent_of(action: term_config::Action) -> Option<Agent> {
     }
 }
 
-/// Whether the program of the agent `action` opens a tab of is installed, for the window's selected workspace.
 pub(crate) fn installed(window: &Window, action: term_config::Action) -> bool {
     let (Some(agent), Some(workspace)) = (agent_of(action), window.selected_workspace()) else {
         return false;
@@ -107,29 +92,25 @@ pub(crate) fn installed(window: &Window, action: term_config::Action) -> bool {
     ide_ui_agent::agents(&workspace.base).contains(&agent)
 }
 
-/// Whether `action` opens a tab of an agent the settings no longer offer, which menus and the palette leave out.
 pub(crate) fn switched_off(action: term_config::Action) -> bool {
     agent_of(action).is_some_and(|agent| !agent.offered())
 }
 
-/// Opens the tab the menu action `action` stands for.
 pub(crate) fn perform(window: &Window, action: term_config::Action) {
     if let Some(agent) = agent_of(action) {
         open(window, agent);
     }
 }
 
-/// The tab of workspace `workspace` came to the front: its agent tab shows what it held back.
 pub(crate) fn shown(workspace: u64) {
     ide_ui_agent::show_pending(&handle(workspace));
 }
 
 thread_local! {
-    /// The sessions of the agent tabs by their key, as they were when quitting ended them, for the restore.
+    /// The sessions by tab key as quitting ended them, for the restore.
     static ENDED: std::cell::RefCell<Vec<(String, String)>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
-/// The session the agent tab with `key` shows, which the restore keeps.
 pub(crate) fn kept(key: &str) -> Option<String> {
     let open = ide_ui_agent::all()
         .into_iter()
@@ -146,8 +127,7 @@ pub(crate) fn kept(key: &str) -> Option<String> {
     })
 }
 
-/// Opens the agent tab of `session` again in workspace `workspace`; the id of its tab, or none when the session is
-/// gone.
+/// The id of the reopened tab, or `None` when the session is gone.
 pub(crate) fn reopen(workspace: u64, session: &str) -> Option<u64> {
     let kept = KeptSession {
         session: session.to_string(),
@@ -157,7 +137,6 @@ pub(crate) fn reopen(workspace: u64, session: &str) -> Option<u64> {
     Some(window.hosted_with_key(workspace, &tab.tab_key())?.id)
 }
 
-/// Brings the agent tab `key` of workspace `workspace` forward, as its notification was clicked.
 pub(crate) fn bring_forward(workspace: u64, key: &str) {
     let Some((window, _)) = find(WorkspaceId::new(workspace)) else {
         return;
@@ -171,7 +150,7 @@ pub(crate) fn bring_forward(workspace: u64, key: &str) {
     }
 }
 
-/// Asks whether to trust workspace `workspace`, so that its agents load the project's configuration (E21).
+/// Trust lets the workspace's agents load the project's configuration (E21).
 fn ask_trust(workspace: WorkspaceId) {
     let Some((window, workspace)) = find(workspace) else {
         return;
@@ -189,7 +168,6 @@ fn ask_trust(workspace: WorkspaceId) {
     }
 }
 
-/// Ends every agent's session as the app quits.
 pub(crate) fn quit() {
     let sessions: Vec<(String, String)> = ide_ui_agent::all()
         .into_iter()

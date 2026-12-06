@@ -1,47 +1,38 @@
-//! The self-test's measure of switching (O25): `switchtime:<tab|workspace>.<count>` shows the next tab or
-//! workspace of the window in front `count` times, 150 ms apart, and prints how long each switch held the main thread
-//! until the window in front had drawn, and how late the main queue's next turn came after it; `selecttab:<index>`
-//! brings the tab at that index of the workspace in front forward as its sidebar row does, which a self-test running
-//! behind another app cannot do through the tab bar. After the switches it prints what the render thread made meanwhile
-//! (pictures drawn into atlases, atlases, pipelines) and the GPU memory before and after. `keytime:<count>` times only
-//! the app's part of a tab taking the keyboard, `count` times through the front group's tabs. `footprint:<name>` prints
-//! the app's physical footprint, what Activity Monitor shows as its memory.
+//! The self-test's measure of switching (O25).
 
 use std::time::{Duration, Instant};
 
 use term_config::Action;
 
+use super::basic::number;
+use super::registry::Done;
 use crate::state::app;
 
-/// How long the steps wait between two switches.
 const APART: Duration = Duration::from_millis(150);
 
-/// Whether `step` is one of this module's.
-pub(super) fn handles(step: &str) -> bool {
-    ["switchtime:", "selecttab:", "keytime:", "footprint:"]
-        .iter()
-        .any(|prefix| step.starts_with(prefix))
+pub(super) fn select_tab_step(index: &str) {
+    if let Some(index) = number("selecttab", index) {
+        select_tab(index);
+    }
 }
 
-/// Runs the selection or the full series of switches before starting the next step.
-pub(super) fn run(step: &str, done: impl FnOnce() + Send + 'static) {
-    if let Some(index) = step.strip_prefix("selecttab:") {
-        select_tab(index.parse().unwrap_or(0));
-        return done();
+pub(super) fn footprint(name: &str) {
+    let bytes = ide_core::system::physical_footprint(std::process::id()).unwrap_or_default();
+    say!("footprint {name}: {:.1} MiB", bytes as f64 / (1024.0 * 1024.0));
+}
+
+pub(super) fn key_time(count: &str, done: Done) {
+    match number("keytime", count) {
+        Some(count) => key(count, 0, Vec::new(), done),
+        None => done(),
     }
-    if let Some(name) = step.strip_prefix("footprint:") {
-        let bytes = ide_core::system::physical_footprint(std::process::id()).unwrap_or_default();
-        println!("footprint {name}: {:.1} MiB", bytes as f64 / (1024.0 * 1024.0));
-        return done();
-    }
-    if let Some(count) = step.strip_prefix("keytime:") {
-        return key(count.parse().unwrap_or(8), 0, Vec::new(), done);
-    }
-    let Some(spec) = step.strip_prefix("switchtime:") else {
+}
+
+pub(super) fn switch_time(spec: &str, done: Done) {
+    let (what, count) = spec.split_once('.').unwrap_or((spec, "8"));
+    let Some(count) = number("switchtime", count) else {
         return done();
     };
-    let (what, count) = spec.split_once('.').unwrap_or((spec, "8"));
-    let count = count.parse().unwrap_or(8);
     let action = match what {
         "tab" => Action::NextTab,
         "workspace" => Action::NextWorkspace,
@@ -57,7 +48,7 @@ pub(super) fn run(step: &str, done: impl FnOnce() + Send + 'static) {
     });
 }
 
-/// One switch, then the next after `APART`; prints the samples, each the held and the late milliseconds, at the end.
+/// Each sample is the held and the late milliseconds.
 fn switch(action: Action, what: String, left: u32, mut samples: Vec<(f64, f64)>, done: impl FnOnce() + Send + 'static) {
     if left == 0 {
         report(&what, &samples);
@@ -76,10 +67,11 @@ fn switch(action: Action, what: String, left: u32, mut samples: Vec<(f64, f64)>,
     });
 }
 
-/// Has the next tab of the front group take the keyboard as its window does, `left` more times, timing only the app's
-/// part, which runs where AppKit cannot make a window key, as for an app behind another.
+/// Times only the app's part, which runs where AppKit cannot make a window key, as for an app behind another.
 fn key(left: u32, at: usize, mut samples: Vec<(f64, f64)>, done: impl FnOnce() + Send + 'static) {
-    let Some(window) = app().front() else { return done() };
+    let Some(window) = super::basic::front("keytime") else {
+        return done();
+    };
     let tabs = window.probe().front_group_tabs();
     if left == 0 || tabs.is_empty() {
         report("key", &samples);
@@ -97,13 +89,15 @@ fn key(left: u32, at: usize, mut samples: Vec<(f64, f64)>, done: impl FnOnce() +
 }
 
 fn select_tab(index: usize) {
-    let Some(window) = app().front() else { return };
+    let Some(window) = super::basic::front("selecttab") else {
+        return;
+    };
     let tab = window
         .selected_workspace()
         .and_then(|workspace| workspace.tabs().get(index).map(|tab| tab.id));
     match tab {
         Some(tab) => window.select(tab),
-        None => println!("selecttab {index}: no such tab"),
+        None => crate::selftest::fail(format!("selecttab {index}: no such tab")),
     }
 }
 
@@ -117,7 +111,7 @@ fn report(what: &str, samples: &[(f64, f64)]) {
     let late = samples.iter().map(|sample| sample.1).fold(0.0, f64::max);
     let median = held.get(held.len() / 2).copied().unwrap_or_default();
     let worst = held.last().copied().unwrap_or_default();
-    println!(
+    say!(
         "switchtime {what}: {} switches, held median {median:.1} ms, worst {worst:.1} ms, next turn late at most {late:.1} ms; each {:?}",
         samples.len(),
         samples
@@ -130,7 +124,7 @@ fn report(what: &str, samples: &[(f64, f64)]) {
 fn report_renderer(before: ide_ui_terminal_render::thread::Counters) {
     let now = ide_ui_terminal_render::thread::counters();
     let mb = |bytes: usize| bytes as f64 / 1_048_576.0;
-    println!(
+    say!(
         "switchtime renderer: {} pictures drawn, {} atlases made ({} alive), {} pipelines compiled; GPU {:.1} MB before, {:.1} MB after",
         now.rasterized - before.rasterized,
         now.atlases.0 - before.atlases.0,

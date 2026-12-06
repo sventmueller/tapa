@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use super::*;
-use crate::shell::fake::{Answer, Fake, scratch};
+use crate::shell::fake::{Answer, Call, Fake, scratch};
 
 const SHA: &str = "4714098d4ee2ff3e49c32d9c109052556edbd4fdde1e6e0ab3d5726dc63872c3";
 const ORIGIN: &str = "https://github.com/sventmueller/homebrew-tap.git";
@@ -23,17 +23,16 @@ fn cask_text(version: &str, sha256: &str) -> String {
     format!("cask \"tapa\" do\n  version \"{version}\"\n  sha256 \"{sha256}\"\nend\n")
 }
 
-/// The programs as a tap and GitHub that serve `digest` would answer; `status` is what `git status` reports and
-/// `style` brew's exit code.
-fn stand_in(digest: &'static str, status: &'static str, style: i32) -> impl FnMut(&Command, &str) -> Answer {
-    move |_: &Command, line: &str| {
-        if line.starts_with("gh release view") {
+/// `status` is what `git status` reports and `style` brew's exit code.
+fn stand_in(digest: &'static str, status: &'static str, style: i32) -> impl FnMut(&Command, &Call) -> Answer {
+    move |_: &Command, call: &Call| {
+        if call.is("gh", &["release", "view"]) {
             (0, format!("{digest}\n"))
-        } else if line.ends_with("remote get-url origin") {
+        } else if call.git(&["remote", "get-url", "origin"]) {
             (0, format!("{ORIGIN}\n"))
-        } else if line.contains(" status --porcelain") {
+        } else if call.git(&["status", "--porcelain"]) {
             (0, status.to_string())
-        } else if line.starts_with("brew style") {
+        } else if call.is("brew", &["style"]) {
             (style, String::new())
         } else {
             (0, String::new())
@@ -51,7 +50,7 @@ fn the_published_cask_goes_into_the_tap_checked_and_pushed() {
     let mut sh = Fake::new(stand_in(Box::leak(format!("sha256:{SHA}").into_boxed_str()), "", 0));
     update(&mut sh, &Git::at(&tap), &dist, "1.2.3").unwrap();
     assert_eq!(wrote(&tap), Some(cask_text("1.2.3", SHA)));
-    let at = |part: &str| sh.commands.iter().position(|c| c.contains(part));
+    let at = |part: &str| sh.commands.iter().position(|c| c.line().contains(part));
     let (style, commit, push) = (
         at("brew style"),
         at(" commit --quiet -m Tapa 1.2.3"),
@@ -70,13 +69,13 @@ fn the_published_cask_goes_into_the_tap_checked_and_pushed() {
 fn a_cask_whose_checksum_github_does_not_serve_is_refused() {
     let (dir, dist, tap) = prepared("tap-checksum");
     let mut sh = Fake::new(stand_in("sha256:0000", "", 0));
-    let refused = update(&mut sh, &Git::at(&tap), &dist, "1.2.3").unwrap_err();
+    let refused = update(&mut sh, &Git::at(&tap), &dist, "1.2.3").unwrap_err().to_string();
     assert!(refused.contains("GitHub serves sha256:0000"), "{refused}");
     assert_eq!(wrote(&tap), None);
     assert!(
         !sh.commands
             .iter()
-            .any(|c| c.contains(" commit ") || c.contains(" push "))
+            .any(|c| c.line().contains(" commit ") || c.line().contains(" push "))
     );
     std::fs::remove_dir_all(dir).unwrap();
 }
@@ -89,12 +88,14 @@ fn a_cask_of_another_version_or_a_tap_with_changes_of_its_own_is_left_alone() {
     assert!(
         update(&mut sh, &Git::at(&tap), &dist, "1.2.4")
             .unwrap_err()
+            .to_string()
             .contains("not 1.2.4")
     );
     let mut sh = Fake::new(stand_in(digest, " M Casks/splat.rb\n", 0));
     assert!(
         update(&mut sh, &Git::at(&tap), &dist, "1.2.3")
             .unwrap_err()
+            .to_string()
             .contains("changes of its own")
     );
     assert_eq!(wrote(&tap), None);
@@ -110,7 +111,7 @@ fn a_tap_that_serves_the_version_already_gets_no_second_commit() {
     assert!(
         !sh.commands
             .iter()
-            .any(|c| c.contains(" commit ") || c.contains(" push "))
+            .any(|c| c.line().contains(" commit ") || c.line().contains(" push "))
     );
     std::fs::remove_dir_all(dir).unwrap();
 }
@@ -120,11 +121,15 @@ fn a_cask_brew_finds_fault_with_is_taken_back_and_not_pushed() {
     let (dir, dist, tap) = prepared("tap-style");
     let mut sh = Fake::new(stand_in(Box::leak(format!("sha256:{SHA}").into_boxed_str()), "", 1));
     assert!(update(&mut sh, &Git::at(&tap), &dist, "1.2.3").is_err());
-    assert!(sh.commands.iter().any(|c| c.ends_with(" checkout -- Casks/tapa.rb")));
+    assert!(
+        sh.commands
+            .iter()
+            .any(|c| c.line().ends_with(" checkout -- Casks/tapa.rb"))
+    );
     assert!(
         !sh.commands
             .iter()
-            .any(|c| c.contains(" commit ") || c.contains(" push "))
+            .any(|c| c.line().contains(" commit ") || c.line().contains(" push "))
     );
     std::fs::remove_dir_all(dir).unwrap();
 }

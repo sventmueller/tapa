@@ -1,6 +1,6 @@
-//! `cargo xtask toolchain`, the first step of `make lint`: the rustc that runs the checks is the version
-//! `rust-toolchain.toml` pins, which Homebrew's Rust does not read, and every package's `rust-version` is that pin's
-//! minor version, so the resolver picks no dependency the pinned builds cannot compile. Ported from Dango's xtask.
+//! `cargo xtask toolchain`, the first step of `make lint`: the rustc is the version `rust-toolchain.toml` pins, which
+//! Homebrew's Rust does not read, and every package's `rust-version` is that pin's minor version, so the resolver picks
+//! no dependency the pinned builds cannot compile.
 
 use std::process::Command;
 
@@ -31,7 +31,6 @@ pub(crate) fn check() -> Result<(), String> {
     }
 }
 
-/// What `command` printed; an error when it fails.
 fn stdout(command: &mut Command) -> Result<String, String> {
     let output = command.output().map_err(|e| format!("{command:?}: {e}"))?;
     if !output.status.success() {
@@ -43,7 +42,6 @@ fn stdout(command: &mut Command) -> Result<String, String> {
     String::from_utf8(output.stdout).map_err(|e| format!("{command:?}: {e}"))
 }
 
-/// The channel `rust-toolchain.toml`'s text `file` pins.
 pub(crate) fn channel(file: &str) -> Result<String, String> {
     file.lines()
         .filter_map(|line| line.trim().strip_prefix("channel"))
@@ -53,7 +51,6 @@ pub(crate) fn channel(file: &str) -> Result<String, String> {
         .ok_or_else(|| "rust-toolchain.toml names no channel".to_string())
 }
 
-/// Each workspace member's name and `rust-version`, from `cargo metadata --no-deps`.
 fn packages(metadata: &str) -> Result<Vec<(String, Option<String>)>, String> {
     let metadata: Value = serde_json::from_str(metadata).map_err(|e| format!("cargo metadata: {e}"))?;
     let packages = metadata["packages"]
@@ -68,7 +65,6 @@ fn packages(metadata: &str) -> Result<Vec<(String, Option<String>)>, String> {
         .collect())
 }
 
-/// What is wrong with the pin `pin` for the compiler that printed `compiler` and for `packages`.
 fn review(pin: &str, compiler: &str, packages: &[(String, Option<String>)]) -> Vec<String> {
     let mut parts = pin.split('.');
     let (Some(major), Some(minor), Some(_), None) = (parts.next(), parts.next(), parts.next(), parts.next()) else {

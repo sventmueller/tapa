@@ -1,0 +1,7 @@
+# The Markdown preview beside its editor, the picture decoded in the sandbox.
+preview:demo
+previewtext:demo
+expectout:attachments
+expectout:Preview
+decoder:picture
+expectout:decoder picture

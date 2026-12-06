@@ -1,8 +1,5 @@
-//! The Agents pane's ways to install, update and go back, as Dango's settings offer them (E21): each agent's line says
-//! where its program is, with a button to install the version the app pins where it is missing, to update to that
-//! version or go back to the one before where the app installed it; and the ACP registry, fetched only when the user
-//! asks, whose entries install from a window of their own (`register`). Claude has no installer here: it comes with
-//! its own (`claude` in the terminal), as in Dango.
+//! The Agents pane's installing, updating and rolling back of agents, and the ACP registry, fetched only on request (E21).
+//! Claude has no installer here, as it brings its own.
 
 use std::cell::{OnceCell, RefCell};
 use std::collections::BTreeMap;
@@ -27,10 +24,9 @@ use splat_i18n::{t, tf};
 
 use super::super::form::secondary;
 
-/// How long the pane waits for the login shell's environment, whose PATH tells where the agents are.
+/// How long the pane waits for the login shell's environment.
 const ENVIRONMENT: Duration = Duration::from_secs(15);
 
-/// What an agent's line shows: where its program is, and the titles of its buttons, none where it has none.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub(crate) struct LineState {
     pub(crate) text: String,
@@ -38,7 +34,6 @@ pub(crate) struct LineState {
     pub(crate) rollback: Option<String>,
 }
 
-/// An agent's line of the pane.
 struct Line {
     agent: Agent,
     state: Retained<NSTextField>,
@@ -46,7 +41,6 @@ struct Line {
     rollback: Retained<NSButton>,
 }
 
-/// The registry's line: what it holds, its buttons, and the agents installed from it.
 struct RegisterLine {
     state: Retained<NSTextField>,
     fetch: Retained<NSButton>,
@@ -57,10 +51,9 @@ struct RegisterLine {
 #[derive(Default)]
 pub(crate) struct Ivars {
     lines: RefCell<Vec<Line>>,
-    register: OnceCell<RegisterLine>,
-    /// What each installation running now has got to, by the agent's id; the registry's fetch under the empty id.
+    register: RefCell<Option<RegisterLine>>,
+    /// By agent id; the registry's fetch sits under the empty id.
     progress: RefCell<BTreeMap<String, String>>,
-    /// The ids of the agents installed from the registry, in the order their lines show them.
     entries: RefCell<Vec<String>>,
 }
 
@@ -146,19 +139,26 @@ thread_local! {
     static TARGET: OnceCell<Retained<Target>> = const { OnceCell::new() };
 }
 
-/// The pane's target of these buttons, made once.
+/// Lives as long as the app, since the registry's window and running installations report to it.
 pub(crate) fn target(mtm: MainThreadMarker) -> Retained<Target> {
-    TARGET.with(|cell| {
+    let target = TARGET.with(|cell| {
         cell.get_or_init(|| {
             let this = Target::alloc(mtm).set_ivars(Ivars::default());
             // SAFETY: NSObject's designated initializer, called once on the newly allocated object.
             unsafe { msg_send![super(this), init] }
         })
         .clone()
-    })
+    });
+    target.forget_pane();
+    target
 }
 
-/// The target while the pane exists, for the self-test and the registry window.
+pub(crate) fn pane_closed() {
+    if let Some(target) = existing() {
+        target.forget_pane();
+    }
+}
+
 pub(crate) fn existing() -> Option<Retained<Target>> {
     TARGET.with(|cell| cell.get().cloned())
 }
@@ -186,7 +186,11 @@ fn view(control: &NSView) -> Retained<NSView> {
 }
 
 impl Target {
-    /// The line of `agent`: its switch, where its program is, and its buttons, which `shown` fills.
+    fn forget_pane(&self) {
+        self.ivars().lines.borrow_mut().clear();
+        self.ivars().register.borrow_mut().take();
+    }
+
     pub(crate) fn line(&self, agent: Agent, check: &NSView) -> Retained<NSStackView> {
         let mtm = self.mtm();
         let at = self.ivars().lines.borrow().len();
@@ -205,7 +209,7 @@ impl Target {
         line_of(mtm, &views)
     }
 
-    /// The registry's line, with the agents installed from it below; once per pane.
+    /// Called once per pane.
     pub(crate) fn register_line(&self) -> Retained<NSStackView> {
         let mtm = self.mtm();
         let state = secondary(mtm, "");
@@ -221,7 +225,7 @@ impl Target {
         column.setOrientation(objc2_app_kit::NSUserInterfaceLayoutOrientation::Vertical);
         column.setAlignment(NSLayoutAttribute::Leading);
         column.setSpacing(space::S);
-        let _ = self.ivars().register.set(RegisterLine {
+        *self.ivars().register.borrow_mut() = Some(RegisterLine {
             state,
             fetch,
             show,
@@ -238,7 +242,6 @@ impl Target {
             .map(|line| line.agent.clone())
     }
 
-    /// Installs `plan` of agent `id` after the user agreed where `ask`, showing how far it got.
     pub(crate) fn install(&self, id: &str, name: &str, plan: Plan, ask: bool) {
         let mtm = self.mtm();
         let plan = ide_session::install::Plan::from(plan);
@@ -269,7 +272,6 @@ impl Target {
         });
     }
 
-    /// Goes back to the version of agent `id` before its last update.
     pub(crate) fn rollback(&self, id: &str, name: &str) {
         if let Err(error) = ide_session::install::installs().rollback(id) {
             alert(
@@ -281,7 +283,6 @@ impl Target {
         self.refresh();
     }
 
-    /// Fetches the registry on the user's request and keeps it.
     pub(crate) fn fetch(&self) {
         self.set_progress("", Some(t("Register wird geladen …").to_string()));
         ide_ui_agent::fetch_register(self.mtm(), |result| {
@@ -303,11 +304,9 @@ impl Target {
         }
     }
 
-    /// Shows `text` as how far the installation of `id` got, in the line of its agent or, for the registry's fetch,
-    /// in the registry's; the registry's window says nothing of it.
     fn show_progress(&self, id: &str, text: &str) {
         if id.is_empty() {
-            if let Some(register) = self.ivars().register.get() {
+            if let Some(register) = self.ivars().register.borrow().as_ref() {
                 register.state.setStringValue(&ns(text));
             }
             return;
@@ -317,8 +316,6 @@ impl Target {
         }
     }
 
-    /// Looks again for each agent's program, which the user may have installed since, and shows where it is and what
-    /// the line offers; the registry's line and window follow.
     pub(crate) fn refresh(&self) {
         crate::window::follow_agent_buttons();
         self.show_lines();
@@ -369,9 +366,9 @@ impl Target {
         }
     }
 
-    /// The registry's line: what it holds, and a line for each agent installed from it.
     fn show_register(&self) {
-        let Some(register) = self.ivars().register.get() else {
+        let register = self.ivars().register.borrow();
+        let Some(register) = register.as_ref() else {
             return;
         };
         let busy = self.ivars().progress.borrow().get("").cloned();
@@ -417,19 +414,16 @@ impl Target {
         *self.ivars().entries.borrow_mut() = ids;
     }
 
-    /// Opens the registry's window as its button does, for the self-test.
     #[cfg(feature = "selftest")]
     pub(crate) fn show_register_window(&self) {
         self.refresh();
         super::register::show(self);
     }
 
-    /// Whether an installation of `id` runs now.
     pub(crate) fn busy(&self, id: &str) -> bool {
         self.ivars().progress.borrow().contains_key(id)
     }
 
-    /// What the lines show, for the self-test: each agent's name, state and the titles of its buttons.
     #[cfg(feature = "selftest")]
     pub(crate) fn lines_text(&self) -> Vec<String> {
         let mut lines: Vec<String> = self
@@ -447,7 +441,7 @@ impl Target {
                 text
             })
             .collect();
-        if let Some(register) = self.ivars().register.get() {
+        if let Some(register) = self.ivars().register.borrow().as_ref() {
             lines.push(format!("{}: {}", t("ACP-Register"), register.state.stringValue()));
             for line in register.installed.arrangedSubviews().iter() {
                 lines.push(format!("  {}", texts(&line).join(" ")));
@@ -457,7 +451,6 @@ impl Target {
     }
 }
 
-/// The texts and button titles in `view`, in order, for the self-test.
 #[cfg(feature = "selftest")]
 fn texts(view: &NSView) -> Vec<String> {
     if let Some(label) = view.downcast_ref::<NSTextField>() {
@@ -473,17 +466,13 @@ fn texts(view: &NSView) -> Vec<String> {
     children.iter().flat_map(|child| texts(&child)).collect()
 }
 
-/// What a report of an installation's progress changes in the pane.
 #[derive(Debug, PartialEq, Eq)]
 enum Report {
-    /// An installation started or ended, so the lines look again where the agents are and what they offer.
     StartedOrEnded,
-    /// One went on, which only the text of its line shows.
     Went(String),
     Nothing,
 }
 
-/// Takes the report that the installation of `id` got to `text`, or ended without one, into `progress`.
 fn report(progress: &mut BTreeMap<String, String>, id: &str, text: Option<String>) -> Report {
     match text {
         Some(text) => match progress.insert(id.to_string(), text.clone()) {
@@ -495,8 +484,6 @@ fn report(progress: &mut BTreeMap<String, String>, id: &str, text: Option<String
     }
 }
 
-/// What `agent`'s line says with the login shell's `env`: where its program is on the PATH, or the version the app
-/// installed with the update to the version it pins and the way back, or that it is missing with its installation.
 pub(crate) fn line_state(agent: &Agent, env: &[(String, String)], installs: &Installs) -> LineState {
     // A folder that holds no program, so that every agent is looked for on the PATH alone (E16).
     let nowhere = Path::new("/var/empty");
@@ -544,7 +531,6 @@ pub(crate) fn line_state(agent: &Agent, env: &[(String, String)], installs: &Ins
     }
 }
 
-/// Tells the user what went wrong; in the self-test, where nobody answers, it prints it instead.
 fn alert(mtm: MainThreadMarker, title: &str, detail: &str) {
     if ide_core::unattended::is() {
         println!("agentinstall alert {title}: {detail}");

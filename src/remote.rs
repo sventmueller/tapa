@@ -1,5 +1,4 @@
-//! Remote workspaces (E25) as the app shows them: which folders are theirs, their terminals, their rows, and what
-//! `ide_ui_remote`, which connects them, asks of the app.
+//! Remote workspaces (E25) as the app shows them, and the app as `ide_ui_remote`'s host.
 
 use std::path::Path;
 use std::rc::Rc;
@@ -16,7 +15,6 @@ use term_seal::secrets::{SecretError, SecretStore};
 
 use crate::state::try_app;
 
-/// The app as the host of its remote workspaces.
 struct AppHost;
 
 impl Host for AppHost {
@@ -30,7 +28,7 @@ impl Host for AppHost {
 
     fn window_of(&self, base: &Path) -> Option<Retained<NSWindow>> {
         let app = try_app()?;
-        let windows = app.windows.borrow().clone();
+        let windows = app.windows();
         let owner = windows.iter().find(|window| {
             window
                 .workspaces()
@@ -47,7 +45,7 @@ impl Host for AppHost {
     fn changed(&self) {
         crate::window::follow_agent_buttons();
         if let Some(app) = try_app() {
-            let windows = app.windows.borrow().clone();
+            let windows = app.windows();
             for window in windows {
                 window.refresh();
             }
@@ -56,7 +54,7 @@ impl Host for AppHost {
 
     fn resume(&self, remote: &Rc<Remote>) {
         let Some(app) = try_app() else { return };
-        let windows = app.windows.borrow().clone();
+        let windows = app.windows();
         for window in windows {
             for workspace in window.workspaces() {
                 if !workspace.remote_machine().is_some_and(|own| Rc::ptr_eq(&own, remote)) {
@@ -92,7 +90,6 @@ impl Host for AppHost {
         ide_suggest::ssh_hosts(&ide_core::home())
     }
 
-    /// Options of the self-test's own ssh configuration, from `TAPA_REMOTE_SSH_OPTIONS`, separated by spaces.
     fn ssh_options(&self) -> Vec<String> {
         #[cfg(feature = "selftest")]
         if let Some(options) = std::env::var_os("TAPA_REMOTE_SSH_OPTIONS") {
@@ -106,7 +103,6 @@ impl Host for AppHost {
     }
 }
 
-/// The passwords of remote machines in the keychain, in the self-test in memory.
 struct Kept;
 
 impl Passwords for Kept {
@@ -139,7 +135,7 @@ fn secrets() -> &'static dyn SecretStore {
     }
 }
 
-/// Makes the app the host of its remote workspaces and starts listening for ssh's questions; once, at the start.
+/// Once, at the start.
 pub(crate) fn start() {
     ide_ui_remote::install(&AppHost);
     if let Some(app) = try_app() {
@@ -151,8 +147,6 @@ fn of_folder(folder: &Path) -> Option<Rc<Remote>> {
     try_app()?.remotes.of_folder(folder)
 }
 
-/// The program of a new terminal in `folder` where it is a remote workspace's: the login shell there with the shell
-/// integration.
 pub(crate) fn terminal_program_for(folder: &Path) -> Option<Program> {
     let remote = of_folder(folder)?;
     let shell = ide_terminal::integration::remote_shell(&remote.target().folder);
@@ -160,9 +154,7 @@ pub(crate) fn terminal_program_for(folder: &Path) -> Option<Program> {
     Some(Program::Command { program, args })
 }
 
-/// Opens `path` of `workspace`, which may name a file there (E214), in an editor or preview tab: in a remote workspace
-/// the file of its copy, after fetching one the copy left out (E210); a path outside the folder there opens nothing,
-/// as no file of this Mac stands for it (E209).
+/// A path outside the folder there opens nothing, as no file of this Mac stands for it (E209, E210, E214).
 pub(crate) fn open_in_copy(remote: &Remote, workspace: WorkspaceId, path: &Path) {
     let opened = remote.open_in_copy(path, move |here| crate::editor_tab::open_in(workspace, &here, false));
     if !opened {
@@ -170,20 +162,19 @@ pub(crate) fn open_in_copy(remote: &Remote, workspace: WorkspaceId, path: &Path)
     }
 }
 
-/// The files there of `remote`'s workspace may have changed, as `trigger` says (E210).
+/// The files there may have changed (E210).
 pub(crate) fn sync(remote: Option<Rc<Remote>>, trigger: ide_ui_remote::Trigger) {
     if let Some(remote) = remote {
         remote.sync(trigger);
     }
 }
 
-/// Where a shell started in `folder` is, as titles show it, where `folder` is a remote workspace's copy: on
-/// its machine, in the folder it `reported` last (OSC 7) or else the workspace's own.
+/// Where `folder` is a remote workspace's copy: on its machine, in the folder it `reported` last (OSC 7) or else the
+/// workspace's own.
 pub(crate) fn place_of(folder: &Path, reported: Option<&Path>) -> Option<String> {
     of_folder(folder).map(|remote| remote.place(reported))
 }
 
-/// The row's view of `remote` in the sidebar.
 pub(crate) fn sidebar(remote: &Remote) -> ide_ui_workspaces::Remote {
     let target = remote.target();
     ide_ui_workspaces::Remote {

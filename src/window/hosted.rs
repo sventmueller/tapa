@@ -1,7 +1,5 @@
-//! The tabs of a window whose views UI crates hand over through the workspace host (E21): adding them to a
-//! workspace as a window of its tab group, naming them and showing their status. Each view stays in its tab's window
-//! until the tab closes, also while its workspace is off screen, since an agent's view that leaves its window for good
-//! ends its session.
+//! The tabs whose views UI crates hand over through the workspace host (E21). Each view stays in its tab's window
+//! until the tab closes, as an agent's view that leaves its window for good ends its session.
 
 use ide_ui_common::workspace_host::{AgentStatus, TabId, TabKind};
 use std::rc::Rc;
@@ -15,15 +13,12 @@ use crate::state::app;
 use crate::tab::Tab;
 use ide_ui_workspaces::reports;
 
-/// A tab of the window whose view a UI crate handed over, as that crate reaches it.
 pub(crate) struct HostedTab<'a> {
     window: &'a Rc<Window>,
     tab: Rc<Tab>,
 }
 
 impl Window {
-    /// Adds `view` as a tab of workspace `workspace` after its tab in front and brings it forward; its id, or none
-    /// when the window does not hold the workspace.
     pub(crate) fn add_hosted(
         self: &Rc<Self>,
         workspace: u64,
@@ -48,18 +43,16 @@ impl Window {
         Some(tab.id)
     }
 
-    /// The hosted tab `tab` of workspace `workspace`.
     pub(crate) fn hosted(self: &Rc<Self>, workspace: u64, tab: u64) -> Option<HostedTab<'_>> {
         let tab = self.workspaces.hosted(workspace, tab)?;
         Some(HostedTab { window: self, tab })
     }
 
-    /// The hosted tab of workspace `workspace` known by `key`.
     pub(crate) fn hosted_with_key(&self, workspace: u64, key: &str) -> Option<Rc<Tab>> {
         self.workspaces.hosted_with_key(workspace, key)
     }
 
-    /// Shows `text` as the window's subtitle for a few seconds; VoiceOver reads it.
+    /// VoiceOver reads the subtitle.
     pub(crate) fn show_notice(&self, text: &str) {
         let Some(ns_window) = self.front_ns_window() else {
             return;
@@ -69,7 +62,7 @@ impl Window {
         ide_ui_common::panel::announce(self.mtm, text);
         let id = self.id();
         ide_core::main_after(NOTICE_SHOWS, move || {
-            if let Some(window) = crate::state::try_app().and_then(|app| app.window(id)) {
+            if let Some(window) = crate::window::by_id(id) {
                 window.refresh();
             }
         });
@@ -81,14 +74,12 @@ impl HostedTab<'_> {
         self.tab.as_hosted()
     }
 
-    /// Names it `title`.
     pub(crate) fn set_title(&self, title: &str) {
         if self.hosted().is_some_and(|hosted| hosted.set_title(title)) {
             self.window.refresh();
         }
     }
 
-    /// Gives its symbol in the tab bar `tint`, or the colours of its four points.
     pub(crate) fn set_colours(&self, tint: Option<&NSColor>, four: Option<[Retained<NSColor>; 4]>) {
         let Some(hosted) = self.hosted() else { return };
         if let Some(tint) = tint {
@@ -103,7 +94,6 @@ impl HostedTab<'_> {
         self.window.refresh();
     }
 
-    /// Shows `status` on it and in its workspace's row.
     pub(crate) fn set_status(&self, status: AgentStatus) {
         let window = self.window;
         let in_front = window.selected_tab_id() == Some(self.tab.id)
@@ -116,7 +106,6 @@ impl HostedTab<'_> {
         }
     }
 
-    /// Marks whether its file has unsaved changes, as its window's close button and tab show it.
     pub(crate) fn set_dirty(&self, dirty: bool) {
         if self.hosted().is_some_and(|hosted| hosted.set_dirty(dirty))
             && let Some(frame) = self.window.frames.of(self.tab.id)
@@ -125,7 +114,6 @@ impl HostedTab<'_> {
         }
     }
 
-    /// Knows it by `key` from now on.
     pub(crate) fn rekey(&self, key: Option<String>) {
         if let Some(hosted) = self.hosted() {
             hosted.set_key(key);
@@ -133,11 +121,10 @@ impl HostedTab<'_> {
         }
     }
 
-    /// Closes it without asking, as what runs in it asked for that.
+    /// Without asking, as what runs in it asked for that.
     pub(crate) fn close(&self) {
         self.window.remove_tab(&self.tab, true);
     }
 }
 
-/// How long a notice stays in the window's subtitle.
 const NOTICE_SHOWS: std::time::Duration = std::time::Duration::from_secs(4);

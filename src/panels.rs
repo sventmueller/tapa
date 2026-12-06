@@ -1,9 +1,5 @@
-//! The file list and the Git panel of a workspace (E22): which of them shows in the sidebar in place of the
-//! workspaces while the workspace is selected, kept per workspace and restored with it; and the app as the Git panels'
-//! host.
-//!
-//! Each workspace has one view per panel, built by its crate; it shows in the sidebar of the window the user works in
-//! and moves to the next one's as another tab window takes the keyboard, since a view lives in one window only.
+//! The file list and the Git panel of a workspace (E22), at most one shown in the sidebar in place of the workspaces.
+//! A view lives in one window only, so a panel's view moves to the sidebar of the tab window that takes the keyboard.
 
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -15,13 +11,11 @@ use splat_i18n::tf;
 
 use crate::state::try_app;
 
-/// One panel of a workspace: whether it shows.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub(crate) struct State {
     pub(crate) open: bool,
 }
 
-/// The two panels of a workspace, of which at most one shows.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub(crate) struct Panels {
     pub(crate) files: State,
@@ -63,12 +57,11 @@ impl Panels {
         }
     }
 
-    /// The panel that shows; the file list where an older restore left both open.
+    /// The file list where an older restore left both open.
     pub(crate) fn shown(&self) -> Option<Panel> {
         Panel::ALL.into_iter().find(|panel| self.get(*panel).open)
     }
 
-    /// The panel that shows, as a list.
     pub(crate) fn open(&self) -> Vec<Panel> {
         self.shown().into_iter().collect()
     }
@@ -77,7 +70,6 @@ impl Panels {
         self.shown() == Some(panel)
     }
 
-    /// Shows `panel` in place of the other, or neither.
     pub(crate) fn set_open(&mut self, panel: Panel, open: bool) {
         if open {
             for other in Panel::ALL {
@@ -88,7 +80,7 @@ impl Panels {
     }
 }
 
-/// The title of `panel` of the workspace named `name`, as Dango names its panels.
+/// As Dango names its panels.
 pub(crate) fn title(panel: Panel, name: &str) -> String {
     match panel {
         Panel::Files => tf("Dateien: {}", &[name]),
@@ -96,7 +88,6 @@ pub(crate) fn title(panel: Panel, name: &str) -> String {
     }
 }
 
-/// The buttons at the end of the title row of `panel` of `workspace`, once its view is built.
 pub(crate) fn accessory(workspace: &Handle, panel: Panel) -> Option<objc2::rc::Retained<objc2_app_kit::NSView>> {
     match panel {
         Panel::Files => ide_ui_files::panel_accessory(&crate::files::state(), workspace),
@@ -104,7 +95,7 @@ pub(crate) fn accessory(workspace: &Handle, panel: Panel) -> Option<objc2::rc::R
     }
 }
 
-/// The view of `panel` of `workspace`, built the first time; the file list's start its watcher.
+/// Built the first time; the file list's starts its watcher.
 pub(crate) fn view(workspace: &Handle, panel: Panel) -> Option<objc2::rc::Retained<objc2_app_kit::NSView>> {
     match panel {
         Panel::Files => ide_ui_files::panel_view(&crate::files::state(), workspace),
@@ -112,21 +103,18 @@ pub(crate) fn view(workspace: &Handle, panel: Panel) -> Option<objc2::rc::Retain
     }
 }
 
-/// Lets go of the view of `panel` of `workspace` as it closes: the file list with its watcher. The Git panel stays
-/// while the workspace is open, as the toolbar's branch and the count on its symbol read it; it watches nothing.
+/// The Git panel stays while the workspace is open, as the toolbar's branch and the count on its symbol read it.
 pub(crate) fn closed(workspace: &Handle, panel: Panel) {
     if panel == Panel::Files {
         ide_ui_files::detach(&crate::files::state(), workspace);
     }
 }
 
-/// Lets go of both panels of `workspace`, which closed.
 pub(crate) fn workspace_closed(workspace: &Handle) {
     ide_ui_files::detach(&crate::files::state(), workspace);
     GIT_STATE.with(|state| ide_ui_git::detach(state, workspace));
 }
 
-/// The app as the Git panels' host.
 struct GitHost;
 
 static GIT: GitHost = GitHost;
@@ -135,10 +123,8 @@ thread_local! {
     static GIT_STATE: Rc<ide_ui_git::State> = Rc::new(ide_ui_git::State::default());
 }
 
-/// How long a Git panel's views stay built while it is out of view.
 const GIT_VIEWS_KEPT: Duration = Duration::from_secs(120);
 
-/// `GIT_VIEWS_KEPT`, which the self-test shortens with `TAPA_SELFTEST_AWAY_MS`.
 fn git_views_kept() -> Duration {
     #[cfg(feature = "selftest")]
     if let Some(ms) = std::env::var("TAPA_SELFTEST_AWAY_MS")
@@ -219,19 +205,13 @@ impl ide_ui_git::Host for GitHost {
     }
 }
 
-/// Hands the Git panels their host; once, before the first window opens.
+/// Once, before the first window opens.
 pub(crate) fn install() {
     ide_ui_git::install(&GIT);
 }
 
-/// The window that holds workspace `workspace`.
 fn window_of(workspace: WorkspaceId) -> Option<Rc<crate::window::Window>> {
-    let app = try_app()?;
-    let windows = app.windows.borrow();
-    windows
-        .iter()
-        .find(|window| window.workspaces().iter().any(|own| own.id == workspace.get()))
-        .cloned()
+    crate::window::with_workspace(workspace.get()).map(|(window, _)| window)
 }
 
 #[cfg(test)]

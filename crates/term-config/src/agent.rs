@@ -1,5 +1,4 @@
-//! The agent tabs (E21): the size of their text, which agents new tabs offer, and the mode, model and effort each
-//! agent's new sessions start with, unless the user picked otherwise in a tab.
+//! The agent tabs' settings (E21).
 
 use std::collections::BTreeMap;
 

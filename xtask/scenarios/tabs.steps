@@ -1,0 +1,27 @@
+# Tabs of a workspace: a new one, switching back and forth, the next and previous one, the tab bar.
+type:echo first-tab\n
+expect:first-tab
+new_tab
+tabbar:two
+expectout:["~", "~*"]
+expectnot:first-tab
+selecttab:0
+expect:first-tab
+tabbar:back
+expectout:["~*", "~"]
+selecttab:1
+expectnot:first-tab
+tabbar:again
+expectout:["~", "~*"]
+next_tab
+expect:first-tab
+tabbar:wrapped
+expectout:["~*", "~"]
+previous_tab
+expectnot:first-tab
+tabbar:previous
+expectout:["~", "~*"]
+close_tab
+tabbar:closed
+expectnotout:"~", "~"
+expect:first-tab

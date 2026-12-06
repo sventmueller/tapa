@@ -1,18 +1,17 @@
-//! Moving a divider with the keyboard (F43): the split nearest the active pane that runs the right way gives a
-//! twentieth of its room from one part to its neighbour.
+//! Moving a divider with the keyboard (F43).
 
 use ide_core::panes::{Node, PaneId, PaneTree, SplitId};
 
 /// Which way the divider moves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Direction {
-    /// Left.
+    /// Towards the tab's left edge.
     Left,
-    /// Right.
+    /// Towards the tab's right edge.
     Right,
-    /// Up.
+    /// Towards the tab's top.
     Up,
-    /// Down.
+    /// Towards the tab's bottom.
     Down,
 }
 

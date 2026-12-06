@@ -1,20 +1,35 @@
-//! Notarize locally, stage every asset in a draft, atomically push the version and tag, then publish the draft once
-//! GitHub holds exactly the notarized files. As Dango's deploy, without the CI seal Dango pushes along, since Tapa has
-//! no `make ci`.
+//! Deploy: test, notarize locally, stage every asset in a draft, atomically push the version and tag, then publish the
+//! draft once GitHub holds exactly the notarized files.
 
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use serde::{Deserialize, Serialize};
 
 use term_product::NAME;
 
+use crate::error::report_cleanup;
 use crate::source::{self, Git};
 use crate::*;
 
-/// The repository on GitHub that `term_product::REPOSITORY` names, as `gh` takes it.
-pub(crate) const REPOSITORY: &str = "sventmueller/tapa";
+pub(crate) const REPOSITORY: &str = github_path(term_product::REPOSITORY);
+
+/// Another address than one on GitHub fails the build.
+const fn github_path(address: &'static str) -> &'static str {
+    let prefix = b"https://github.com/";
+    let bytes = address.as_bytes();
+    assert!(bytes.len() > prefix.len(), "the repository is not on GitHub");
+    let mut at = 0;
+    while at < prefix.len() {
+        assert!(bytes[at] == prefix[at], "the repository is not on GitHub");
+        at += 1;
+    }
+    match std::str::from_utf8(bytes.split_at(prefix.len()).1) {
+        Ok(path) => path,
+        Err(_) => panic!("the repository's address is not UTF-8"),
+    }
+}
 const MANIFEST: &str = "deployment.json";
 
 #[derive(Deserialize, Serialize)]
@@ -30,17 +45,16 @@ struct Deployment {
 }
 
 impl Deployment {
-    /// Whether it publishes a published version anew from a later commit, which needs no version commit.
+    /// A published version published anew from a later commit, which needs no version commit.
     fn again(&self) -> bool {
         self.commit == self.source_commit
     }
 
-    fn save(&self, dist: &Path) -> Result<(), String> {
-        let json = serde_json::to_vec_pretty(self).map_err(|e| e.to_string())?;
+    fn save(&self, dist: &Path) -> Result<(), Error> {
+        let json = serde_json::to_vec_pretty(self).map_err(|e| Error::parse(MANIFEST, e))?;
         files::write(dist.join(MANIFEST), json)
     }
 
-    /// The versions its delta updates start from.
     fn deltas(&self) -> Vec<String> {
         self.files
             .keys()
@@ -49,29 +63,25 @@ impl Deployment {
             .collect()
     }
 
-    fn verify(&self, sh: &mut dyn Shell, dist: &Path) -> Result<(), String> {
+    fn verify(&self, sh: &mut dyn Shell, dist: &Path) -> Result<(), Error> {
         let expected = assets(&self.version, &self.deltas());
         if self.files.len() != expected.len() || expected.iter().any(|file| !self.files.contains_key(file)) {
             return Err("the deployment manifest does not list exactly the release assets".into());
         }
         for (file, digest) in &self.files {
             if updates::sha256(sh, &dist.join(file))? != *digest {
-                return Err(format!("{file} changed after notarization; refusing to upload or push"));
+                return Err(format!("{file} changed after notarization; refusing to upload or push").into());
             }
         }
         Ok(())
     }
 
-    /// The update feed offers exactly this release's image and its deltas: its version, and for each download its
-    /// address, a real signature, its file's length and the version a delta starts from.
-    fn check_feed(&self, dist: &Path) -> Result<(), String> {
+    fn check_feed(&self, dist: &Path) -> Result<(), Error> {
         let feed = files::read_to_string(dist.join(updates::FEED))?;
         let version = &self.version;
         let length = |file: &str| {
             let path = dist.join(file);
-            std::fs::metadata(&path)
-                .map(|meta| meta.len().to_string())
-                .map_err(|e| format!("{}: {e}", path.display()))
+            files::metadata(&path).map(|meta| meta.len().to_string())
         };
         let releases = term_product::RELEASES;
         let mut expected = vec![(
@@ -83,26 +93,22 @@ impl Deployment {
             let file = updates::delta_name(&from, version);
             expected.push((updates::delta_url(releases, &from, version), length(&file)?, Some(from)));
         }
-        let mut offered: Vec<_> = updates::enclosures(&feed)
+        let release = updates::offered(&feed)?;
+        let mut offered: Vec<_> = release
+            .enclosures
             .into_iter()
-            .filter(|offer| !offer.signature.is_empty())
+            .filter(|offer| !offer.signature.is_empty() && !offer.signature.starts_with("DRY-RUN"))
             .map(|offer| (offer.url, offer.length, offer.delta_from))
             .collect();
         expected.sort();
         offered.sort();
-        if feed.contains("DRY-RUN")
-            || !feed.contains(&format!("<sparkle:version>{version}</sparkle:version>"))
-            || offered != expected
-        {
-            return Err(format!(
-                "the update feed does not offer the notarized image and deltas of {version}"
-            ));
+        if release.version != *version || offered != expected {
+            return Err(format!("the update feed does not offer the notarized image and deltas of {version}").into());
         }
         Ok(())
     }
 }
 
-/// The files of the release of `version` with delta updates from `deltas`.
 fn assets(version: &str, deltas: &[String]) -> Vec<String> {
     let mut assets = vec![
         updates::image_name(version),
@@ -115,24 +121,87 @@ fn assets(version: &str, deltas: &[String]) -> Vec<String> {
     assets
 }
 
-/// `cargo xtask deploy`. Normal builds and a standalone notarization never change the version; `--again` publishes
-/// the version in `Cargo.toml`, published before, anew from HEAD, which only the owner's word allows.
-pub(crate) fn deploy(args: &[String]) -> Result<(), String> {
-    let [minor, major, again] = flags(args, ["--minor", "--major", "--again"])?;
-    if [minor, major, again].into_iter().filter(|flag| *flag).count() > 1 {
-        return Err("--minor, --major and --again exclude each other".into());
+#[derive(Clone, Copy, Default)]
+pub(crate) struct Options {
+    pub(crate) minor: bool,
+    pub(crate) major: bool,
+    /// Publishes the version in `Cargo.toml` anew from HEAD; only on the owner's word.
+    pub(crate) again: bool,
+    /// Notarizes without `make check` and the coverage floors; only on the owner's word.
+    pub(crate) skip_checks: bool,
+}
+
+impl Options {
+    fn parse(args: &[String]) -> Result<Options, Error> {
+        let [minor, major, again, skip_checks] = flags(args, ["--minor", "--major", "--again", "--skip-checks"])?;
+        if [minor, major, again].into_iter().filter(|flag| *flag).count() > 1 {
+            return Err("--minor, --major and --again exclude each other".into());
+        }
+        Ok(Options {
+            minor,
+            major,
+            again,
+            skip_checks,
+        })
     }
-    let sh: &mut dyn Shell = &mut System;
-    let git = Git::at(&root());
-    drop_uncommitted_version(sh, &git)?;
-    let fp = source::ready(sh, &git)?;
-    let siblings = source::siblings_ready(sh, &git)?;
+
+    fn next(&self, current: &str) -> Result<String, Error> {
+        Ok(if self.major {
+            following_major(current)?
+        } else if self.minor {
+            following_minor(current)?
+        } else {
+            following(current)?
+        })
+    }
+}
+
+pub(crate) struct Host<'a> {
+    pub(crate) sh: &'a mut dyn Shell,
+    pub(crate) git: Git,
+    pub(crate) dist: PathBuf,
+    pub(crate) notarize: &'a mut dyn FnMut(&mut dyn Shell, &str) -> Result<(), Error>,
+}
+
+/// Normal builds and a standalone notarization never change the version.
+pub(crate) fn deploy(args: &[String]) -> Result<(), Error> {
+    let options = Options::parse(args)?;
+    let mut notarize = |sh: &mut dyn Shell, version: &str| {
+        let options = release::Options {
+            notarize: true,
+            layout: true,
+        };
+        release::release_version(sh, options, version).map(|_| ())
+    };
+    run(
+        &mut Host {
+            sh: &mut System,
+            git: Git::at(&root()),
+            dist: root().join("dist"),
+            notarize: &mut notarize,
+        },
+        options,
+    )
+}
+
+pub(crate) fn run(host: &mut Host, options: Options) -> Result<(), Error> {
+    drop_uncommitted_version(host.sh, &host.git)?;
+    let fp = source::ready(host.sh, &host.git)?;
+    let siblings = source::siblings_ready(host.sh, &host.git)?;
+    check_origin(host.sh, &host.git)?;
+    let head = host.git.output(host.sh, &["rev-parse", "HEAD"])?.trim().to_string();
+    let mut deployment = deployment(host, options, fp, siblings, &head)?;
+    ship(host, &mut deployment)
+}
+
+fn check_origin(sh: &mut dyn Shell, git: &Git) -> Result<(), Error> {
     let origin = git.output(sh, &["remote", "get-url", "origin"])?;
-    if !matches!(
-        origin.trim(),
-        "https://github.com/sventmueller/tapa.git" | "git@github.com:sventmueller/tapa.git"
-    ) {
-        return Err(format!("origin is {}, expected {REPOSITORY}", origin.trim()));
+    let expected = [
+        format!("{}.git", term_product::REPOSITORY),
+        format!("git@github.com:{REPOSITORY}.git"),
+    ];
+    if !expected.iter().any(|address| address == origin.trim()) {
+        return Err(format!("origin is {}, expected {REPOSITORY}", origin.trim()).into());
     }
     let access = sh.stdout(&mut gh(&[
         "api",
@@ -141,117 +210,127 @@ pub(crate) fn deploy(args: &[String]) -> Result<(), String> {
         ".permissions.push",
     ]))?;
     if access.trim() != "true" {
-        return Err(format!("gh has no write access to {REPOSITORY}"));
+        return Err(format!("gh has no write access to {REPOSITORY}").into());
     }
     git.output(sh, &["fetch", "origin", "main"])?;
-    git.output(sh, &["merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD"])?;
-    let dist = root().join("dist");
-    let head = git.output(sh, &["rev-parse", "HEAD"])?;
-    let current = version()?;
-    let pending = pending(&dist, &fp, head.trim(), &current)?;
-    let mut deployment = if let Some(pending) = pending {
-        println!("resuming deploy {}", pending.version);
-        pending.verify(sh, &dist)?;
-        pending
-    } else if again {
-        let tag = format!("v{current}");
-        if release_state(sh, &tag)?.as_deref() != Some("false") {
-            return Err(format!("{tag} is not a published release; --again publishes one anew"));
-        }
-        rebuild(sh, &git, &fp, &head, &current)?;
-        prepare(sh, &dist, &current, head.trim(), head.trim(), fp, siblings)?
-    } else {
-        let next = if major {
-            following_major(&current)?
-        } else if minor {
-            following_minor(&current)?
-        } else {
-            following(&current)?
-        };
-        let tag = format!("v{next}");
-        let tags = git.output(sh, &["tag", "--list", &tag])?;
-        let remote = git.output(sh, &["ls-remote", "origin", &format!("refs/tags/{tag}")])?;
-        if !tags.trim().is_empty() || !remote.trim().is_empty() {
-            return Err(format!("{tag} already exists; refusing to replace a release"));
-        }
-        build(sh, &git, &fp, &head, &next)?;
-        // Written before the version commit, so an interrupted upload/push can resume without a second bump.
-        prepare(sh, &dist, &next, head.trim(), "", fp, siblings)?
-    };
-    let tag = format!("v{}", deployment.version);
-    if deployment.again() {
-        git.output(sh, &["tag", "--force", &tag, &deployment.commit])?;
-    } else {
-        commit_version(sh, &git, &mut deployment)?;
-        deployment.save(&dist)?;
-        ensure_tag(sh, &git, &tag, &deployment.commit)?;
-    }
-    deployment.check_feed(&dist)?;
-    if deployment.again() {
-        withdraw(sh, &tag)?;
-    }
-    stage(sh, &dist, &deployment)?;
-    // Do not push if files or source changed during the upload.
-    deployment.verify(sh, &dist)?;
-    if git.output(sh, &["rev-parse", "HEAD"])?.trim() != deployment.commit {
-        return Err("HEAD changed during the upload; nothing was pushed".into());
-    }
-    source::push(sh, &git, &tag, deployment.again())?;
-    publish(sh, &git, &dist, &deployment)?;
-    files::remove_file(dist.join(MANIFEST))?;
-    println!("published https://github.com/{REPOSITORY}/releases/tag/{tag}");
-    crate::tap::update(sh, &git.sibling(crate::tap::TAP), &dist, &deployment.version).map_err(|error| {
-        format!("{tag} is published, but its Cask did not reach the tap: {error}; `cargo xtask tap` tries again")
-    })
+    git.output(sh, &["merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD"])
+        .context("origin's main has commits HEAD lacks; pull them first")?;
+    Ok(())
 }
 
-/// Writes `next` into `Cargo.toml` and notarizes the release of it, then checks that nothing but the version changed
-/// meanwhile; puts the committed version back if either fails.
-fn build(sh: &mut dyn Shell, git: &Git, fp: &str, head: &str, next: &str) -> Result<(), String> {
-    version::write(sh, git, next)?;
-    let built = release::release_version(
-        release::Options {
-            notarize: true,
-            layout: true,
-        },
-        next,
-    )
-    .and_then(|_| {
+fn deployment(
+    host: &mut Host,
+    options: Options,
+    fp: String,
+    siblings: BTreeMap<String, String>,
+    head: &str,
+) -> Result<Deployment, Error> {
+    let current = version::current(host.git.dir())?;
+    if let Some(pending) = pending(&host.dist, &fp, head, &current)? {
+        println!("resuming deploy {}", pending.version);
+        pending.verify(host.sh, &host.dist)?;
+        return Ok(pending);
+    }
+    let (version, commit) = if options.again {
+        let tag = format!("v{current}");
+        if release_state(host.sh, &tag)?.as_deref() != Some("false") {
+            return Err(format!("{tag} is not a published release; --again publishes one anew").into());
+        }
+        (current, head)
+    } else {
+        let next = options.next(&current)?;
+        let tag = format!("v{next}");
+        let tags = host.git.output(host.sh, &["tag", "--list", &tag])?;
+        let remote = host
+            .git
+            .output(host.sh, &["ls-remote", "origin", &format!("refs/tags/{tag}")])?;
+        if !tags.trim().is_empty() || !remote.trim().is_empty() {
+            return Err(format!("{tag} already exists; refusing to replace a release").into());
+        }
+        (next, "")
+    };
+    if options.skip_checks {
+        println!("not running make check and the coverage floors, as --skip-checks asks");
+    } else {
+        check(host.sh, host.git.dir())?;
+        if source::fingerprint(host.sh, &host.git, source::Content::WorkingTree)? != fp {
+            return Err("make check changed the source; commit what it wrote, then deploy again".into());
+        }
+    }
+    notarized(host, &fp, head, &version, !options.again)?;
+    // Written before the version commit, so an interrupted upload/push can resume without a second bump.
+    prepare(host.sh, &host.dist, &version, head, commit, fp, siblings)
+}
+
+const CHECK_HINT: &str = "a deploy notarizes only what passes; fix it, or on the owner's word pass --skip-checks";
+
+fn check(sh: &mut dyn Shell, dir: &Path) -> Result<(), Error> {
+    println!("running make check and the coverage floors before notarizing");
+    sh.run(Command::new("make").arg("check").current_dir(dir))
+        .with_context(|| format!("make check failed; {CHECK_HINT}"))?;
+    sh.run(&mut coverage_check(dir))
+        .with_context(|| format!("the coverage fell below its floors; {CHECK_HINT}"))
+}
+
+fn coverage_check(dir: &Path) -> Command {
+    let xtask = std::env::current_exe().unwrap_or_else(|_| "xtask".into());
+    let mut command = Command::new(xtask);
+    command.current_dir(dir).args(["coverage", "--check"]);
+    command
+}
+
+fn notarized(host: &mut Host, fp: &str, head: &str, version: &str, raise: bool) -> Result<(), Error> {
+    if raise {
+        version::write(host.sh, &host.git, version)?;
+    }
+    let built = (host.notarize)(&mut *host.sh, version).and_then(|()| {
         // A build must not sneak edits into the notarized content, nor may another process move HEAD or the version.
-        if source::fingerprint(sh, git, source::Content::WorkingTree)? != fp
-            || git.output(sh, &["rev-parse", "HEAD"])? != head
-            || version()? != next
+        if source::fingerprint(host.sh, &host.git, source::Content::WorkingTree)? != fp
+            || host.git.output(host.sh, &["rev-parse", "HEAD"])?.trim() != head
+            || version::current(host.git.dir())? != version
         {
-            return Err("the source changed while notarizing; nothing was pushed".to_string());
+            return Err("the source changed while notarizing; nothing was pushed".into());
         }
         Ok(())
     });
-    if built.is_err() {
-        version::restore(sh, git)?;
+    if raise && built.is_err() {
+        report_cleanup(
+            "putting the committed version back",
+            version::restore(host.sh, &host.git),
+        );
     }
     built
 }
 
-/// Notarizes the version in `Cargo.toml` once more, then checks that the source did not change meanwhile.
-fn rebuild(sh: &mut dyn Shell, git: &Git, fp: &str, head: &str, current: &str) -> Result<(), String> {
-    release::release_version(
-        release::Options {
-            notarize: true,
-            layout: true,
-        },
-        current,
-    )?;
-    if source::fingerprint(sh, git, source::Content::WorkingTree)? != fp
-        || git.output(sh, &["rev-parse", "HEAD"])? != head
-        || version()? != current
-    {
-        return Err("the source changed while notarizing; nothing was pushed".into());
+fn ship(host: &mut Host, deployment: &mut Deployment) -> Result<(), Error> {
+    let (sh, git, dist) = (&mut *host.sh, &host.git, host.dist.as_path());
+    let tag = format!("v{}", deployment.version);
+    if deployment.again() {
+        git.output(sh, &["tag", "--force", &tag, &deployment.commit])?;
+    } else {
+        commit_version(sh, git, deployment)?;
+        deployment.save(dist)?;
+        ensure_tag(sh, git, &tag, &deployment.commit)?;
     }
-    Ok(())
+    deployment.check_feed(dist)?;
+    if deployment.again() {
+        withdraw(sh, &tag)?;
+    }
+    stage(sh, dist, deployment)?;
+    // Do not push if files or source changed during the upload.
+    deployment.verify(sh, dist)?;
+    if git.output(sh, &["rev-parse", "HEAD"])?.trim() != deployment.commit {
+        return Err("HEAD changed during the upload; nothing was pushed".into());
+    }
+    source::push(sh, git, &tag, deployment.again())?;
+    publish(sh, git, dist, deployment)?;
+    files::remove_file(dist.join(MANIFEST))?;
+    println!("published https://github.com/{REPOSITORY}/releases/tag/{tag}");
+    crate::tap::update(sh, &git.sibling(crate::tap::TAP), dist, &deployment.version).with_context(|| {
+        format!("{tag} is published, but its Cask did not reach the tap, which `cargo xtask tap` tries again")
+    })
 }
 
-/// The deployment of `version`'s notarized files in `dist`, with the stable image beside them and the deltas its feed
-/// offers, saved there.
 fn prepare(
     sh: &mut dyn Shell,
     dist: &Path,
@@ -260,13 +339,14 @@ fn prepare(
     commit: &str,
     fingerprint: String,
     siblings: BTreeMap<String, String>,
-) -> Result<Deployment, String> {
+) -> Result<Deployment, Error> {
     files::copy(
         dist.join(updates::image_name(version)),
         dist.join(updates::latest_image_name()),
     )?;
     let feed = files::read_to_string(dist.join(updates::FEED))?;
-    let deltas: Vec<String> = updates::enclosures(&feed)
+    let deltas: Vec<String> = updates::offered(&feed)?
+        .enclosures
         .into_iter()
         .filter_map(|offer| offer.delta_from)
         .collect();
@@ -286,39 +366,38 @@ fn prepare(
     Ok(prepared)
 }
 
-/// Whether the release of `tag` is a draft, `true` or `false`, or `None` where there is none.
-fn release_state(sh: &mut dyn Shell, tag: &str) -> Result<Option<String>, String> {
-    let query = format!(".[] | select(.tagName == \"{tag}\") | .isDraft");
-    let state = sh.stdout(&mut gh(&[
-        "release",
-        "list",
-        "--repo",
-        REPOSITORY,
-        "--limit",
-        "1000",
-        "--json",
-        "tagName,isDraft",
-        "--jq",
-        &query,
-    ]))?;
+/// `true` or `false`, or `None` where there is no release.
+fn release_state(sh: &mut dyn Shell, tag: &str) -> Result<Option<String>, Error> {
+    let state = releases(sh, &format!(".[] | select(.tag_name == \"{tag}\") | .draft"))?;
     Ok(Some(state.trim().to_string()).filter(|state| !state.is_empty()))
 }
 
-/// Turns the published release of `tag` back into a draft, so its files are replaced and checked before it is
-/// published again; a draft stays as it is.
-fn withdraw(sh: &mut dyn Shell, tag: &str) -> Result<(), String> {
+/// Read page by page, so that no release is missed.
+pub(crate) fn releases(sh: &mut dyn Shell, jq: &str) -> Result<String, Error> {
+    sh.stdout(&mut gh(&[
+        "api",
+        "--paginate",
+        &format!("repos/{REPOSITORY}/releases?per_page=100"),
+        "--jq",
+        jq,
+    ]))
+}
+
+/// Back to a draft, so its files are replaced and checked before it is published again.
+fn withdraw(sh: &mut dyn Shell, tag: &str) -> Result<(), Error> {
     if release_state(sh, tag)?.as_deref() == Some("false") {
         sh.run(&mut gh(&["release", "edit", tag, "--repo", REPOSITORY, "--draft=true"]))?;
     }
     Ok(())
 }
 
-fn pending(dist: &Path, fp: &str, head: &str, current: &str) -> Result<Option<Deployment>, String> {
+fn pending(dist: &Path, fp: &str, head: &str, current: &str) -> Result<Option<Deployment>, Error> {
     let file = dist.join(MANIFEST);
     if !file.exists() {
         return Ok(None);
     }
-    let deployment: Deployment = serde_json::from_str(&files::read_to_string(&file)?).map_err(|e| e.to_string())?;
+    let deployment: Deployment = serde_json::from_str(&files::read_to_string(&file)?)
+        .map_err(|e| Error::parse(file.display().to_string(), e))?;
     if deployment.fingerprint != fp {
         return Err("a deploy is pending for different content; finish it or remove dist/deployment.json before starting a new deploy".into());
     }
@@ -338,9 +417,8 @@ fn pending(dist: &Path, fp: &str, head: &str, current: &str) -> Result<Option<De
     }
 }
 
-/// Puts back a raised version that a deploy wrote but did not commit, as an interrupted one leaves it, so the source is
-/// clean again; nothing else of the working tree differs from HEAD then.
-fn drop_uncommitted_version(sh: &mut dyn Shell, git: &Git) -> Result<(), String> {
+/// An interrupted deploy leaves the raised version uncommitted.
+fn drop_uncommitted_version(sh: &mut dyn Shell, git: &Git) -> Result<(), Error> {
     let status = git.output(sh, &["status", "--porcelain"])?;
     let only_version = !status.trim().is_empty()
         && status
@@ -355,7 +433,7 @@ fn drop_uncommitted_version(sh: &mut dyn Shell, git: &Git) -> Result<(), String>
     Ok(())
 }
 
-fn commit_version(sh: &mut dyn Shell, git: &Git, deployment: &mut Deployment) -> Result<(), String> {
+fn commit_version(sh: &mut dyn Shell, git: &Git, deployment: &mut Deployment) -> Result<(), Error> {
     let head = git.output(sh, &["rev-parse", "HEAD"])?;
     if head.trim() == deployment.source_commit {
         version::write(sh, git, &deployment.version)?;
@@ -369,7 +447,7 @@ fn commit_version(sh: &mut dyn Shell, git: &Git, deployment: &mut Deployment) ->
             // Undo only our own version edit after, for example, a failed commit hook or signing request.
             let manifest = files::read_to_string(git.dir().join(version::MANIFEST))?;
             if git.output(sh, &["rev-parse", "HEAD"])? == head
-                && version::of_manifest(&manifest) == Some(deployment.version.as_str())
+                && version::of_manifest(&manifest).as_deref() == Some(deployment.version.as_str())
             {
                 version::restore(sh, git)?;
             }
@@ -381,7 +459,7 @@ fn commit_version(sh: &mut dyn Shell, git: &Git, deployment: &mut Deployment) ->
     let manifest = git.output(sh, &["show", &format!("HEAD:{}", version::MANIFEST)])?;
     if parent.trim() != deployment.source_commit
         || !changed.lines().eq(version::FILES)
-        || version::of_manifest(&manifest) != Some(deployment.version.as_str())
+        || version::of_manifest(&manifest).as_deref() != Some(deployment.version.as_str())
     {
         return Err(
             "the release commit must change only the version to the notarized one above its original source".into(),
@@ -394,7 +472,7 @@ fn commit_version(sh: &mut dyn Shell, git: &Git, deployment: &mut Deployment) ->
     Ok(())
 }
 
-fn ensure_tag(sh: &mut dyn Shell, git: &Git, tag: &str, commit: &str) -> Result<(), String> {
+fn ensure_tag(sh: &mut dyn Shell, git: &Git, tag: &str, commit: &str) -> Result<(), Error> {
     let listed = git.output(sh, &["tag", "--list", tag])?;
     if listed.trim().is_empty() {
         git.output(sh, &["tag", tag, commit])?;
@@ -403,7 +481,7 @@ fn ensure_tag(sh: &mut dyn Shell, git: &Git, tag: &str, commit: &str) -> Result<
         .trim()
         != commit
     {
-        return Err(format!("{tag} points at another commit; refusing to replace it"));
+        return Err(format!("{tag} points at another commit; refusing to replace it").into());
     }
     Ok(())
 }
@@ -414,10 +492,10 @@ pub(crate) fn gh(args: &[&str]) -> Command {
     command
 }
 
-fn stage(sh: &mut dyn Shell, dist: &Path, deployment: &Deployment) -> Result<(), String> {
+fn stage(sh: &mut dyn Shell, dist: &Path, deployment: &Deployment) -> Result<(), Error> {
     let tag = format!("v{}", deployment.version);
     match release_state(sh, &tag)?.as_deref() {
-        Some("false") => return Err(format!("{tag} is already published; refusing to replace its assets")),
+        Some("false") => return Err(format!("{tag} is already published; refusing to replace its assets").into()),
         Some("true") => drop_stale_assets(sh, &tag, deployment)?,
         None => {
             sh.run(
@@ -437,7 +515,7 @@ fn stage(sh: &mut dyn Shell, dist: &Path, deployment: &Deployment) -> Result<(),
                 .arg(dist.join(release::notes_name(&deployment.version))),
             )?;
         }
-        Some(other) => return Err(format!("unexpected draft status {other:?}")),
+        Some(other) => return Err(format!("unexpected draft status {other:?}").into()),
     }
     let mut upload = gh(&["release", "upload", &tag, "--repo", REPOSITORY, "--clobber"]);
     for file in deployment.files.keys() {
@@ -447,9 +525,8 @@ fn stage(sh: &mut dyn Shell, dist: &Path, deployment: &Deployment) -> Result<(),
     sh.run(&mut upload)
 }
 
-/// Removes the files of the draft of `tag` that `deployment` does not upload, such as a delta from a version no longer
-/// among the last published, which a deploy before left there; publishing wants the draft to hold exactly these.
-fn drop_stale_assets(sh: &mut dyn Shell, tag: &str, deployment: &Deployment) -> Result<(), String> {
+/// Publishing wants the draft to hold exactly the files `deployment` uploads.
+fn drop_stale_assets(sh: &mut dyn Shell, tag: &str, deployment: &Deployment) -> Result<(), Error> {
     let listed = sh.stdout(&mut gh(&[
         "release",
         "view",
@@ -477,13 +554,12 @@ fn drop_stale_assets(sh: &mut dyn Shell, tag: &str, deployment: &Deployment) -> 
     Ok(())
 }
 
-/// Publishes the draft as latest, once origin's main is the release commit, so latest never moves backwards, and every
-/// file of the draft has the checksum of its notarized original.
-fn publish(sh: &mut dyn Shell, git: &Git, dist: &Path, deployment: &Deployment) -> Result<(), String> {
+/// Only once origin's main is the release commit, so latest never moves backwards.
+fn publish(sh: &mut dyn Shell, git: &Git, dist: &Path, deployment: &Deployment) -> Result<(), Error> {
     let tag = format!("v{}", deployment.version);
     let main = git.output(sh, &["ls-remote", "origin", "refs/heads/main"])?;
     if main.split_whitespace().next() != Some(deployment.commit.as_str()) {
-        return Err(format!("origin's main is not the release commit; {tag} stays a draft"));
+        return Err(format!("origin's main is not the release commit; {tag} stays a draft").into());
     }
     let mut expected: BTreeMap<String, String> = deployment
         .files
@@ -505,16 +581,14 @@ fn publish(sh: &mut dyn Shell, git: &Git, dist: &Path, deployment: &Deployment) 
     ]))?;
     let mut lines = listed.lines();
     if lines.next() != Some("true") {
-        return Err(format!("{tag} is no longer a draft; refusing to publish it again"));
+        return Err(format!("{tag} is no longer a draft; refusing to publish it again").into());
     }
     let uploaded: BTreeMap<String, String> = lines
         .filter_map(|line| line.split_once(' '))
         .map(|(digest, file)| (file.into(), digest.into()))
         .collect();
     if uploaded != expected {
-        return Err(format!(
-            "the draft's files differ from the notarized ones; {tag} stays a draft"
-        ));
+        return Err(format!("the draft's files differ from the notarized ones; {tag} stays a draft").into());
     }
     sh.run(&mut gh(&[
         "release",
@@ -532,3 +606,7 @@ fn publish(sh: &mut dyn Shell, git: &Git, dist: &Path, deployment: &Deployment) 
 #[cfg(test)]
 #[path = "deploy_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "deploy_run_tests.rs"]
+mod run_tests;

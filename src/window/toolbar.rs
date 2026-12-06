@@ -1,9 +1,4 @@
-//! A window's toolbar in the unified style (E20, E22). Over the sidebar: the system's sidebar button and New Workspace,
-//! whose menu offers the folders used last and a folder dialog. Over the content, from the trailing edge: one group of
-//! a button per kind of content a tab holds (terminals, agents with their menu, browsers); left of it a group of what
-//! acts on a terminal tab's panes, greyed in other tabs: the two splits as in Dango and the input field's switch,
-//! which acts on the pane in front (E7, F209) and shows in the accent colour while the field is on; left of that the
-//! tab search, activity menu and branch pull-down.
+//! A window's toolbar in the unified style (E20, E22), with the input field's switch for the pane in front (E7, F209).
 
 use std::cell::RefCell;
 use std::path::PathBuf;
@@ -24,8 +19,6 @@ use objc2_foundation::{NSArray, NSObject, NSObjectProtocol, NSString};
 use splat_i18n::t;
 use term_ui_panes::Side;
 
-use crate::state::try_app;
-
 mod activity;
 
 pub(crate) use activity::install as install_activity;
@@ -40,18 +33,15 @@ const NEW_BROWSER: &str = "term.new-browser";
 const SPLIT_RIGHT: &str = "term.split-right";
 const SPLIT_DOWN: &str = "term.split-down";
 const FIELD: &str = "term.field";
-/// The input field's switch: a box with a character, as an input field, rather than a keyboard (E22).
 const FIELD_SYMBOL: &str = "character.textbox";
-/// The point size of the switch's symbol while the field is on.
 const ON_POINTS: f64 = 17.0;
 
-/// Which window, workspace and tab the toolbar belongs to, its menu and the folders its items stand for.
 pub(crate) struct Ivars {
     window: u64,
     workspace: u64,
     tab: u64,
     new_menu: RefCell<Option<Retained<NSMenu>>>,
-    /// The folders of the New Workspace menu's items, by their tag.
+    /// Indexed by the menu items' tags.
     recent: RefCell<Vec<PathBuf>>,
     agent_menu: RefCell<Option<Retained<crate::agent::AgentMenu>>>,
 }
@@ -104,8 +94,8 @@ define_class!(
         fn search_tabs(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 self.on_window(|window| {
-                    if let Some(frame) = window.frames.of(self.ivars().tab) {
-                        crate::switcher::toggle_in(&frame.ns);
+                    if let Some(own) = window.tab_ns_window(self.ivars().tab) {
+                        crate::switcher::toggle_in(&own);
                     }
                 });
             });
@@ -115,9 +105,7 @@ define_class!(
         fn show_activity(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 self.on_window(|window| {
-                    if let Some(toolbar) = window.frames.of(self.ivars().tab).and_then(|frame| frame.ns.toolbar())
-                        && let Some(item) = toolbar.items().iter().find(|item| *item.itemIdentifier() == *ns(ACTIVITY))
-                    {
+                    if let Some(item) = window.tab_ns_window(self.ivars().tab).and_then(|own| item(&own, ACTIVITY)) {
                         activity::toggle(&item);
                     }
                 });
@@ -186,7 +174,7 @@ define_class!(
 );
 
 impl Toolbar {
-    /// Gives `ns_window`, of window `window`, its toolbar; the returned delegate must live as long as the toolbar.
+    /// The returned delegate must live as long as the toolbar.
     pub(crate) fn attach(
         mtm: MainThreadMarker,
         ns_window: &NSWindow,
@@ -231,21 +219,19 @@ impl Toolbar {
         }
     }
 
-    /// Whether `item` can act now: the splits only in a terminal tab, whose panes they split.
     fn validate(&self, item: &NSToolbarItem) -> bool {
         let id = item.itemIdentifier().to_string();
         if id != SPLIT_RIGHT && id != SPLIT_DOWN {
             return true;
         }
-        let Some(window) = try_app().and_then(|app| app.window(self.ivars().window)) else {
+        let Some(window) = crate::window::by_id(self.ivars().window) else {
             return false;
         };
         window.tab(self.ivars().tab).is_some_and(|tab| tab.terminal().is_some())
     }
 
-    /// Runs `act` on the toolbar's window.
     fn on_window(&self, act: impl FnOnce(&std::rc::Rc<super::Window>)) {
-        if let Some(window) = try_app().and_then(|app| app.window(self.ivars().window)) {
+        if let Some(window) = crate::window::by_id(self.ivars().window) {
             act(&window);
         }
     }
@@ -372,7 +358,7 @@ impl Toolbar {
         Some(item)
     }
 
-    /// New Workspace: a click shows the folders used last, the folder dialog right below it and a remote machine (E25).
+    /// New Workspace (E25).
     fn new_workspace_item(&self, identifier: &NSString) -> Retained<NSToolbarItem> {
         let mtm = self.mtm();
         let item = NSMenuToolbarItem::initWithItemIdentifier(NSMenuToolbarItem::alloc(mtm), identifier);
@@ -393,7 +379,6 @@ impl Toolbar {
         Retained::into_super(item)
     }
 
-    /// Fills the menu that is about to open: the recent folders.
     fn fill(&self, menu: &NSMenu) {
         let is_new = self
             .ivars()
@@ -430,7 +415,6 @@ impl Toolbar {
         *self.ivars().recent.borrow_mut() = folders;
     }
 
-    /// The folder dialog and a remote machine, below the folders.
     fn add_choices(&self, menu: &NSMenu) {
         let mtm = self.mtm();
         let choose = ide_ui_common::util::item(mtm, t("Ordner wählen …"), Some(sel!(termNewWorkspace:)), "");
@@ -442,19 +426,15 @@ impl Toolbar {
     }
 }
 
-/// Hides New Workspace, which belongs to the sidebar, while the sidebar is `collapsed`; else macOS moves it into an
-/// overflow menu of the toolbar, a second way to what the File menu offers.
+/// Hides New Workspace while the sidebar is collapsed, else macOS moves it into an overflow menu of the toolbar.
 pub(crate) fn follow_sidebar(ns_window: &NSWindow, collapsed: bool) {
-    let Some(toolbar) = ns_window.toolbar() else { return };
-    let id = ns(NEW_WORKSPACE);
-    if let Some(item) = toolbar.items().iter().find(|item| *item.itemIdentifier() == *id)
+    if let Some(item) = item(ns_window, NEW_WORKSPACE)
         && item.isHidden() != collapsed
     {
         item.setHidden(collapsed);
     }
 }
 
-/// Has the agent button of `ns_window`'s toolbar open the only installed agent with a click, else its menu.
 pub(crate) fn follow_agents(ns_window: &NSWindow) {
     let menu = delegate_of(ns_window).and_then(|delegate| delegate.ivars().agent_menu.borrow().clone());
     if let Some(menu) = menu {
@@ -462,19 +442,23 @@ pub(crate) fn follow_agents(ns_window: &NSWindow) {
     }
 }
 
-/// The toolbar delegate of `ns_window`, one of the app's.
+pub(super) fn item(ns_window: &NSWindow, identifier: &str) -> Option<Retained<NSToolbarItem>> {
+    let identifier = ns(identifier);
+    ns_window
+        .toolbar()?
+        .items()
+        .iter()
+        .find(|item| *item.itemIdentifier() == *identifier)
+}
+
 fn delegate_of(ns_window: &NSWindow) -> Option<Retained<Toolbar>> {
     let delegate = ns_window.toolbar()?.delegate()?;
     let object: Retained<AnyObject> = delegate.into();
     object.downcast::<Toolbar>().ok()
 }
 
-/// Shows `look`, the input field's state of the terminal pane in front, on the switch in `ns_window`'s toolbar;
-/// without a terminal in front the switch is greyed.
 pub(crate) fn show_field(ns_window: &NSWindow, look: Option<FieldLook>) {
-    let Some(toolbar) = ns_window.toolbar() else { return };
-    let field = ns(FIELD);
-    let Some(item) = toolbar.items().iter().find(|item| *item.itemIdentifier() == *field) else {
+    let Some(item) = item(ns_window, FIELD) else {
         return;
     };
     let on = look == Some(FieldLook::On);
@@ -494,14 +478,12 @@ pub(crate) fn show_field(ns_window: &NSWindow, look: Option<FieldLook>) {
     item.setToolTip(Some(&ns(tip)));
 }
 
-/// What the switch in `ns_window`'s toolbar shows: its tool tip, or that it is hidden, for the self-test.
 #[cfg(feature = "selftest")]
 pub(crate) fn field_state(ns_window: &NSWindow) -> String {
-    let Some(toolbar) = ns_window.toolbar() else {
+    if ns_window.toolbar().is_none() {
         return "no toolbar".into();
-    };
-    let field = ns(FIELD);
-    let Some(item) = toolbar.items().iter().find(|item| *item.itemIdentifier() == *field) else {
+    }
+    let Some(item) = item(ns_window, FIELD) else {
         return "no switch".into();
     };
     let selected = item.image().is_some_and(|image| !image.isTemplate());
@@ -513,7 +495,6 @@ pub(crate) fn field_state(ns_window: &NSWindow) -> String {
     )
 }
 
-/// The toolbar's items with whether each is enabled, and the branch it shows, for the self-test.
 #[cfg(feature = "selftest")]
 pub(crate) fn state(ns_window: &NSWindow) -> String {
     let Some(toolbar) = ns_window.toolbar() else {

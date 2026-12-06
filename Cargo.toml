@@ -74,6 +74,7 @@ objc2-user-notifications = { version = "0.3.2", default-features = false, featur
 toml = "1.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+roxmltree = "0.21"
 toml_edit = "0.25"
 
 [workspace.package]
@@ -182,6 +183,12 @@ term-workspace-hack.workspace = true
 
 [dev-dependencies]
 ide-core = { workspace = true, features = ["testing"] }
+
+# The tests of the app's AppKit code, which need the process's main thread that libtest keeps for itself.
+[[test]]
+name = "appkit"
+path = "src/appkit_tests.rs"
+harness = false
 
 [[example]]
 name = "embed"

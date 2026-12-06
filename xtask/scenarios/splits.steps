@@ -1,0 +1,12 @@
+# Splitting a pane and closing it again.
+split_right
+type:echo right-pane\n
+expect:right-pane
+frames:panes
+expectout:2 shown
+split_down
+frames:panes
+expectout:3 shown
+close_pane
+frames:panes
+expectnotout:3 shown

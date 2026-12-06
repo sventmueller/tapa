@@ -1,5 +1,4 @@
-//! The window of one tab (E20, F39): a native window in its workspace's tab group, with its own toolbar and a
-//! full-height sidebar of all the window's workspaces, as each Finder tab has its own sidebar.
+//! The window of one tab (E20, F39): a native window in its workspace's tab group with its own toolbar and sidebar.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -19,24 +18,20 @@ use objc2_foundation::{NSPoint, NSRect};
 use super::delegate::Delegate;
 use super::toolbar::Toolbar;
 use super::{Window, geometry};
-use crate::state::{app, try_app};
+use crate::state::app;
 
-/// Which tab of which window an `NSWindow` shows.
 pub(crate) struct Ivars {
     window: u64,
     tab: u64,
-    /// Whether AppKit asked for its key view loop while a tab group was being built, which waits until it is key.
     stale_loop: Cell<bool>,
 }
 
 thread_local! {
-    /// Set while a tab group is built out of sight.
     static BUILDING: Cell<bool> = const { Cell::new(false) };
 }
 
-/// Runs `build`, in which windows join a tab group, with the key view loops of the windows put off until each is
-/// key: AppKit works each out as a window joins, which lays out the window's whole view tree, also for tabs out of
-/// sight.
+/// Puts off the windows' key view loops until each is key, as AppKit lays out a joining window's whole view tree
+/// for it, also for tabs out of sight.
 pub(super) fn building<T>(build: impl FnOnce() -> T) -> T {
     BUILDING.with(|building| {
         let _building = ide_ui_common::util::FlagGuard::raise(building);
@@ -53,7 +48,7 @@ define_class!(
     pub(crate) struct TabNsWindow;
 
     impl TabNsWindow {
-        /// The tab bar's `+`: the menu of what a new tab beside this one can show (E20).
+        /// AppKit sends this for the tab bar's `+` (E20).
         #[unsafe(method(newWindowForTab:))]
         fn new_window_for_tab(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
@@ -62,7 +57,7 @@ define_class!(
             });
         }
 
-        /// The close button: the window closes as Close Window does, where AppKit would close the tab's window alone.
+        /// The close button, so the whole window closes rather than AppKit closing the tab's window alone.
         #[unsafe(method(closeGroup:))]
         fn close_group(&self, _sender: Option<&AnyObject>) {
             guarded((), || self.on_window(|window, _| window.close_window()));
@@ -88,7 +83,7 @@ define_class!(
             }
         }
 
-        /// Window > Merge All Windows: the windows of this tab's workspace, as only they share its tab group.
+        /// Only the windows of this tab's workspace share its tab group.
         #[unsafe(method(mergeAllWindows:))]
         fn merge_all_windows(&self, _sender: Option<&AnyObject>) {
             guarded((), || self.on_window(|window, tab| window.merge_all(tab)));
@@ -99,20 +94,18 @@ define_class!(
 impl TabNsWindow {
     fn on_window(&self, act: impl FnOnce(&Rc<Window>, u64)) {
         let Ivars { window, tab, .. } = *self.ivars();
-        if let Some(window) = try_app().and_then(|app| app.window(window)) {
+        if let Some(window) = crate::window::by_id(window) {
             act(&window, tab);
         }
     }
 }
 
-/// How a window shows its sidebar, which the next tab of its group takes over.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct Look {
     pub(crate) collapsed: bool,
     pub(crate) width: f64,
 }
 
-/// The window of one tab with what it is made of.
 pub(crate) struct TabWindow {
     pub(crate) tab: u64,
     pub(crate) workspace: u64,
@@ -121,30 +114,23 @@ pub(crate) struct TabWindow {
     _toolbar: Retained<Toolbar>,
     pub(crate) sidebar: Retained<Sidebar>,
     pub(crate) sidebar_view: Retained<NSView>,
-    /// What the tab shows, which stays with the tab when the window goes.
+    /// Stays with the tab when the window goes.
     content: Retained<NSView>,
     sidebar_item: Retained<NSSplitViewItem>,
     split: Retained<NSSplitViewController>,
-    /// The sidebar's width while it showed last.
     width: Cell<f64>,
-    /// The watch on the sidebar's width, which the other windows of the tab group take over at once.
     _divider: ide_ui_common::util::Observation,
-    /// The dot at the trailing end of the window's tab while its agent works or waits, as in Dango.
     status: Retained<NSImageView>,
     tab_title: RefCell<Option<String>>,
-    /// The two fields of the heading in the toolbar, once AppKit made its items.
+    /// Set once AppKit made the toolbar's items.
     heading: std::cell::OnceCell<[Retained<objc2_app_kit::NSTextField>; 2]>,
-    /// Whether the sidebar has shown the rows once; a window behind others of its group shows them in the system's
-    /// overview of the tabs.
+    /// A window behind others of its group still shows its rows in the system's overview of the tabs.
     pub(super) filled: Cell<bool>,
     tab_mark: Cell<Option<Mark>>,
-    /// The watches that keep the sidebar below the toolbar in full screen.
     _full_screen: Vec<ide_ui_common::util::Observation>,
 }
 
 impl TabWindow {
-    /// The window of tab `tab` of workspace `workspace` in window `window`, showing `content`, at `frame` or where a
-    /// new window opens; not on screen yet.
     pub(crate) fn new(
         mtm: MainThreadMarker,
         window: u64,
@@ -216,7 +202,7 @@ impl TabWindow {
         this
     }
 
-    /// Grows the window, new and showing `view`, until its terminal shows the settings' rows, before its shell starts.
+    /// Must run before the shell starts.
     pub(super) fn fit_rows(&self, view: &ide_ui_terminal::TerminalView, config: &term_config::Config) {
         self.ns.layoutIfNeeded();
         if let Some((_, lines)) = view.grid() {
@@ -224,7 +210,6 @@ impl TabWindow {
         }
     }
 
-    /// Rebuilds the attributed title only when its content or icon changed.
     pub(super) fn update_tab_title(
         &self,
         tab: &crate::tab::Tab,
@@ -251,7 +236,6 @@ impl TabWindow {
         self.tab_title.borrow_mut().take();
     }
 
-    /// Shows `folder` and `branch` in the heading of the toolbar.
     pub(super) fn show_heading(&self, folder: &str, branch: &str) {
         if self.heading.get().is_none()
             && let Some(fields) = super::title::fields(&self.ns)
@@ -263,7 +247,6 @@ impl TabWindow {
         }
     }
 
-    /// Shows `mark`'s dot on the window's tab, or none.
     pub(crate) fn show_mark(&self, mark: Option<Mark>) {
         if self.tab_mark.replace(mark) == mark {
             return;
@@ -282,8 +265,8 @@ impl TabWindow {
         }
     }
 
-    /// Has macOS end the toolbar and the tab bar over the content with the soft edge it gives scrolling content, not
-    /// with the line it draws over the rest; for a terminal, whose text starts right below.
+    /// Has macOS end the bars over the content with the soft edge of scrolling content, not a line, as a terminal's
+    /// text starts right below.
     pub(crate) fn soften_edge(&self) {
         let mtm = self.ns.mtm();
         let Some(body) = self
@@ -306,7 +289,6 @@ impl TabWindow {
         ide_ui_common::util::pin_edges(&scroll, &body);
     }
 
-    /// How the sidebar shows now.
     pub(crate) fn look(&self) -> Look {
         let collapsed = self.sidebar_item.isCollapsed();
         if !collapsed {
@@ -321,12 +303,10 @@ impl TabWindow {
         }
     }
 
-    /// Whether the sidebar is collapsed.
     pub(crate) fn sidebar_collapsed(&self) -> bool {
         self.sidebar_item.isCollapsed()
     }
 
-    /// Shows the sidebar as `look` says, at once.
     pub(crate) fn apply(&self, look: Look) {
         self.width.set(look.width);
         if self.sidebar_item.isCollapsed() != look.collapsed {
@@ -338,14 +318,12 @@ impl TabWindow {
         }
     }
 
-    /// Shows or hides the sidebar, sliding, as its toolbar button does.
     pub(crate) fn slide_sidebar(&self, collapsed: bool) {
         self.look();
         super::toolbar::follow_sidebar(&self.ns, collapsed);
         self.sidebar_item.animator().setCollapsed(collapsed);
     }
 
-    /// The windows of its tab group in the order of the tab bar; itself alone outside one.
     pub(crate) fn group(&self) -> Vec<Retained<NSWindow>> {
         let windows = self.ns.tabbedWindows().map(|windows| windows.to_vec());
         windows
@@ -360,18 +338,15 @@ impl TabWindow {
         }
     }
 
-    /// Whether it is on screen, in front or as a tab of a group that is.
     pub(crate) fn is_shown(&self) -> bool {
         self.group().iter().any(|window| window.isVisible())
     }
 
-    /// Whether `other` is in its tab group.
     pub(crate) fn groups_with(&self, other: &NSWindow) -> bool {
         self.group().iter().any(|window| std::ptr::eq(&**window, other))
     }
 
-    /// Lets go of the window, which is off screen, with its toolbar and sidebar; the tab's view stays with the tab, and
-    /// closing the window closes nothing of it.
+    /// The tab's view stays with the tab; closing the window closes nothing of it.
     pub(crate) fn release(&self) {
         self.ns.setDelegate(None);
         if let Some(toolbar) = self.ns.toolbar() {
@@ -382,7 +357,6 @@ impl TabWindow {
         self.ns.close();
     }
 
-    /// Takes it off screen and out of its tab group, kept for when its workspace shows again.
     pub(crate) fn hide(&self) {
         ide_ui_workspaces::swap::hide(&self.ns);
     }
@@ -394,7 +368,6 @@ fn status_dot(mtm: MainThreadMarker) -> Retained<NSImageView> {
     status
 }
 
-/// The window of tab `tab`, made at `frame`, else at the size of a new window.
 fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NSRect>) -> Retained<NSWindow> {
     // The sidebar runs up under the traffic lights, as in Finder and Mail.
     let style = NSWindowStyleMask::Titled
@@ -434,8 +407,8 @@ fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NS
     Retained::into_super(this)
 }
 
-/// Has the other windows of tab `tab`'s group take over its sidebar as the user drags its divider or collapses it, so
-/// that the next tab shows at once as this one does rather than changing as it comes to the front.
+/// Has the group's other windows take over the sidebar as its divider is dragged or collapsed, so the next tab does
+/// not change as it comes to the front.
 fn watch_divider(
     mtm: MainThreadMarker,
     split: &NSSplitViewController,
@@ -447,7 +420,7 @@ fn watch_divider(
     let split_view = split.splitView();
     let object: &AnyObject = &split_view;
     ide_ui_common::util::observe(mtm, name, Some(object), move |_| {
-        let Some(window) = try_app().and_then(|app| app.window(window)) else {
+        let Some(window) = crate::window::by_id(window) else {
             return;
         };
         if window.frames.of(tab).is_some_and(|frame| frame.ns.isKeyWindow()) {
@@ -456,8 +429,6 @@ fn watch_divider(
     })
 }
 
-/// Gives a window that opens on its own the size of the window last resized, else its size from the settings: beside
-/// the window in front, else where the last one was while that is on a screen, else centred.
 fn place_new(ns_window: &NSWindow, initial: NSRect) {
     let config = app().config();
     let last = super::last::frame(&config);
@@ -479,12 +450,11 @@ fn place_new(ns_window: &NSWindow, initial: NSRect) {
     geometry::fit_screen(ns_window);
 }
 
-/// The sidebar of tab `tab`'s window, which swaps the workspace its window shows and runs its rows' menus.
 fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sidebar>, Retained<NSView>) {
     let (sidebar, view) = Sidebar::new(mtm, move |workspace| {
         // Later, as the window of this sidebar leaves the screen with the workspace it showed.
         ide_core::main_soon(move || {
-            if let Some(window) = try_app().and_then(|app| app.window(window)) {
+            if let Some(window) = crate::window::by_id(window) {
                 window.show_workspace(workspace, window.frames.of(tab));
             }
         });
@@ -492,7 +462,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
     sidebar.on_action(move |workspace, action| {
         // Later, as the sidebar's menu is still busy with the click.
         ide_core::main_soon(move || {
-            if let Some(window) = try_app().and_then(|app| app.window(window)) {
+            if let Some(window) = crate::window::by_id(window) {
                 window.row_action(workspace, action);
             }
         });
@@ -500,7 +470,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
     sidebar.on_rename(move |workspace, name| {
         // Later, as the field still ends its editing.
         ide_core::main_soon(move || {
-            if let Some(window) = try_app().and_then(|app| app.window(window)) {
+            if let Some(window) = crate::window::by_id(window) {
                 window.set_workspace_name(workspace, &name);
             }
         });
@@ -508,7 +478,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
     sidebar.on_move(move |workspace, index| {
         // Later, as the table still ends the drag.
         ide_core::main_soon(move || {
-            if let Some(window) = try_app().and_then(|app| app.window(window)) {
+            if let Some(window) = crate::window::by_id(window) {
                 window.move_workspace(workspace, index);
             }
         });
@@ -518,7 +488,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
     sidebar.on_panel_toggle(move |workspace, panel| {
         // Later, as the table reloads the row whose switch was clicked.
         ide_core::main_soon(move || {
-            if let Some(window) = try_app().and_then(|app| app.window(window)) {
+            if let Some(window) = crate::window::by_id(window) {
                 window.toggle_panel(workspace, panel);
             }
         });

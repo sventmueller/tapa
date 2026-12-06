@@ -1,6 +1,4 @@
-//! The toolbar's New Agent Session button (E21, E22): a menu of the agents a new tab can run in the selected
-//! workspace, those whose program is missing greyed; while only one of them is installed, a click opens it without the
-//! menu.
+//! The toolbar's New Agent Session button (E21, E22); while only one agent is installed, a click opens it without the menu.
 
 use std::cell::RefCell;
 use std::path::PathBuf;
@@ -17,7 +15,6 @@ use splat_i18n::t;
 
 use crate::state::try_app;
 
-/// Which window the menu belongs to, the agents its items stand for, by their tag, and its button.
 pub(crate) struct Ivars {
     window: u64,
     agents: RefCell<Vec<Agent>>,
@@ -48,7 +45,7 @@ define_class!(
                 let agent = usize::try_from(item.tag())
                     .ok()
                     .and_then(|at| self.ivars().agents.borrow().get(at).cloned());
-                let window = try_app().and_then(|app| app.window(self.ivars().window));
+                let window = crate::window::by_id(self.ivars().window);
                 if let (Some(agent), Some(window)) = (agent, window) {
                     super::open(&window, agent);
                 }
@@ -63,8 +60,7 @@ define_class!(
 );
 
 impl AgentMenu {
-    /// The toolbar item of window `window` with its menu, and the menu's delegate, which must live as long as the
-    /// item.
+    /// The menu's delegate must live as long as the item.
     pub(crate) fn item(
         mtm: MainThreadMarker,
         identifier: &NSString,
@@ -85,8 +81,7 @@ impl AgentMenu {
         item.setPaletteLabel(&label);
         item.setToolTip(Some(&label));
         item.setShowsIndicator(false);
-        // Agents not installed only grey their items; the button itself stays, also before the login shell's PATH is
-        // known, which decides what counts as installed.
+        // The button stays even before the login shell's PATH, which decides what counts as installed, is known; missing agents only grey their items.
         item.setAutovalidates(false);
         item.setEnabled(true);
         let target: &AnyObject = &delegate;
@@ -103,13 +98,10 @@ impl AgentMenu {
         (Retained::into_super(item), delegate)
     }
 
-    /// Has a click on the button open the only installed agent on offer for the window's selected workspace, else
-    /// show the menu.
     pub(crate) fn follow(&self) {
         self.follow_offered(&super::offered(&self.base()));
     }
 
-    /// The agent a click opens without the menu, for the self-test.
     #[cfg(feature = "selftest")]
     pub(crate) fn click_opens(&self) -> Option<String> {
         self.ivars().button.action().map(|_| {
@@ -128,9 +120,8 @@ impl AgentMenu {
         }
     }
 
-    /// A click while the button stood for one agent: opens it if it still is the only one, else shows the menu there.
     fn clicked(&self) {
-        let Some(window) = try_app().and_then(|app| app.window(self.ivars().window)) else {
+        let Some(window) = crate::window::by_id(self.ivars().window) else {
             return;
         };
         let offered = super::offered(&self.base());
@@ -141,7 +132,6 @@ impl AgentMenu {
         self.pop_up();
     }
 
-    /// Shows the button's menu at the mouse, or at the top of the window when the click came from elsewhere.
     fn pop_up(&self) {
         let mtm = self.mtm();
         let event = NSApplication::sharedApplication(mtm).currentEvent();
@@ -174,7 +164,6 @@ impl AgentMenu {
             .map_or_else(ide_core::home, |workspace| workspace.base.clone())
     }
 
-    /// Lists the agents for the window's selected workspace.
     fn fill(&self, menu: &NSMenu) {
         let offered = super::offered(&self.base());
         self.follow_offered(&offered);
@@ -207,7 +196,6 @@ impl AgentMenu {
     }
 }
 
-/// The agent a click opens without the menu: the only one on offer whose program is installed.
 fn only(offered: &[(Agent, bool)]) -> Option<Agent> {
     let mut installed = offered.iter().filter(|(_, installed)| *installed);
     match (installed.next(), installed.next()) {

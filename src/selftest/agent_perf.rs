@@ -62,7 +62,7 @@ fn sample(tabs: Vec<Rc<AgentTab>>, before: Vec<usize>, mut times: Vec<f64>, done
         .map(|(tab, before)| tab.timeline().built().saturating_sub(before))
         .sum();
     times.sort_by(f64::total_cmp);
-    println!(
+    say!(
         "agentperf: {} rows, {SAMPLES} batches, median {:.2} ms, p95 {:.2} ms, max {:.2} ms, hidden cards built {extra}",
         visible.timeline().count(),
         times[SAMPLES / 2],
@@ -74,7 +74,7 @@ fn sample(tabs: Vec<Rc<AgentTab>>, before: Vec<usize>, mut times: Vec<f64>, done
         let tab = tab.clone();
         after_frame(move || {
             tab.timeline().settle();
-            println!(
+            say!(
                 "agentperf: returning to hidden tab, {} rows, follows end {}",
                 tab.timeline().count(),
                 tab.timeline().is_at_bottom()

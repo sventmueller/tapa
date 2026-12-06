@@ -1,5 +1,4 @@
-//! The tab bar's `+` (E20): a menu below it of what a new tab beside the tab can show, as Dango's `+` offers it,
-//! without its worktree threads and welcome page: a file, a terminal, a browser and the installed agents.
+//! The tab bar's `+` (E20): a menu of what a new tab beside the tab can show, as Dango's `+` offers it.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -14,15 +13,12 @@ use objc2_foundation::{NSObject, NSObjectProtocol, NSPoint};
 use splat_i18n::t;
 
 use super::Window;
-use crate::state::try_app;
 
 thread_local! {
-    /// The menu shown last with its target, kept until the next: AppKit sends the chosen entry's action after the menu
-    /// closed.
+    /// Kept until the next, as AppKit sends the chosen entry's action after the menu closed.
     static SHOWN: RefCell<Option<(Retained<NSMenu>, Retained<PlusMenu>)>> = const { RefCell::new(None) };
 }
 
-/// Which tab of which window the menu opens beside and the agents its entries stand for, by their tag.
 pub(crate) struct Ivars {
     window: u64,
     tab: u64,
@@ -72,7 +68,7 @@ define_class!(
 impl PlusMenu {
     fn beside(&self, act: impl FnOnce(&Rc<Window>)) {
         let Ivars { window, tab, .. } = self.ivars();
-        let Some(window) = try_app().and_then(|app| app.window(*window)) else {
+        let Some(window) = crate::window::by_id(*window) else {
             return;
         };
         if window.select_beside(*tab).is_some() {
@@ -81,7 +77,6 @@ impl PlusMenu {
     }
 }
 
-/// Opens the menu of the `+` of `ns_window`, tab `tab` of window `window`, below that `+`.
 pub(super) fn open(ns_window: &NSWindow, window: u64, tab: u64) {
     let Some(menu) = prepare(window, tab) else { return };
     let (view, at) = match plus_button(ns_window) {
@@ -99,10 +94,9 @@ pub(super) fn open(ns_window: &NSWindow, window: u64, tab: u64) {
     menu.popUpMenuPositioningItem_atLocation_inView(None, at, Some(&view));
 }
 
-/// The menu for a new tab beside tab `tab` of window `window`, kept with its target in `SHOWN`.
 fn prepare(window: u64, tab: u64) -> Option<Retained<NSMenu>> {
     let mtm = MainThreadMarker::new()?;
-    let own = try_app().and_then(|app| app.window(window))?;
+    let own = crate::window::by_id(window)?;
     if own.is_quick() {
         objc2_app_kit::NSBeep();
         return None;
@@ -123,7 +117,6 @@ fn prepare(window: u64, tab: u64) -> Option<Retained<NSMenu>> {
     Some(menu)
 }
 
-/// The entries for a new tab in the workspace at `base`; only installed agents the settings offer are listed.
 fn menu(mtm: MainThreadMarker, target: &PlusMenu, base: &std::path::Path) -> Retained<NSMenu> {
     let menu = NSMenu::new(mtm);
     menu.setAutoenablesItems(false);
@@ -156,7 +149,6 @@ fn menu(mtm: MainThreadMarker, target: &PlusMenu, base: &std::path::Path) -> Ret
     menu
 }
 
-/// The `+` at the end of `window`'s tab bar, AppKit's own button.
 fn plus_button(window: &NSWindow) -> Option<Retained<NSView>> {
     fn find(view: &NSView) -> Option<Retained<NSView>> {
         // Key-value observing puts a prefix before the class's name.
@@ -172,8 +164,6 @@ fn plus_button(window: &NSWindow) -> Option<Retained<NSView>> {
     find(&frame)
 }
 
-/// The entries of the menu of the `+` beside tab `tab` of window `window`, a separator as `---`, a greyed entry in
-/// brackets.
 #[cfg(feature = "selftest")]
 pub(super) fn entries(window: u64, tab: u64) -> Vec<String> {
     let Some(menu) = prepare(window, tab) else {
@@ -189,7 +179,6 @@ pub(super) fn entries(window: u64, tab: u64) -> Vec<String> {
         .collect()
 }
 
-/// Chooses the entry titled `title` of the menu of the `+` beside tab `tab` of window `window`; whether there is one.
 #[cfg(feature = "selftest")]
 pub(super) fn choose(window: u64, tab: u64, title: &str) -> bool {
     let Some(menu) = prepare(window, tab) else { return false };

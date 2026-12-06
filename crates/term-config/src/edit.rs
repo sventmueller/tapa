@@ -1,5 +1,4 @@
-//! Changing the settings file the way the settings window does (F159): one field at a time in the user's own text,
-//! so comments, order, formatting and keys this build does not know stay as they were.
+//! Changing the settings file one field at a time in the user's own text, so comments, order, formatting and unknown keys stay (F159).
 
 mod keys;
 mod profiles;
@@ -7,26 +6,47 @@ mod profiles;
 pub use keys::{chords_text, parse_chords};
 pub use profiles::{EditError, Origin, Part, unique_profile_name};
 
+use std::io;
+use std::path::Path;
+
 use toml_edit::{DocumentMut, InlineTable, Item, Table, TableLike, Value};
 
-/// The settings file as text that can be changed field by field.
+use crate::Warning;
+use crate::key::{Key, Map};
+use crate::migrate::{self, Step};
+
+/// The settings file as text that can be changed field by field, always in the current layout.
 #[derive(Debug, Clone)]
 pub struct Document {
     doc: DocumentMut,
 }
 
 impl Document {
-    /// The file's text; an empty text is a new file of the current version.
+    /// The file's text brought to the current layout; an empty text is a new file of the current version.
     pub fn parse(text: &str) -> Result<Document, String> {
+        Document::migrated(text, migrate::STEPS, &mut Vec::new()).map(|(doc, _)| doc)
+    }
+
+    pub(crate) fn migrated(
+        text: &str,
+        steps: &[Step],
+        warnings: &mut Vec<Warning>,
+    ) -> Result<(Document, bool), String> {
+        let current = migrate::version_after(steps);
         let source = if text.trim().is_empty() {
-            format!("version = {}\n", crate::VERSION)
+            format!("version = {current}\n")
         } else {
             text.to_string()
         };
-        source
-            .parse::<DocumentMut>()
-            .map(|doc| Document { doc })
-            .map_err(|error| error.to_string())
+        let mut doc = source.parse::<DocumentMut>().map_err(|error| error.to_string())?;
+        let ran = migrate::run(doc.as_table_mut(), steps, warnings);
+        Ok((Document { doc }, ran))
+    }
+
+    /// A file holding every setting of `config`, without comments.
+    pub fn of(config: &crate::Config) -> Result<Document, String> {
+        let text = config.to_toml().map_err(|error| error.to_string())?;
+        Document::parse(&text)
     }
 
     /// The text to write back.
@@ -34,19 +54,50 @@ impl Document {
         self.doc.to_string()
     }
 
-    /// Sets the setting at `path`, such as `["font", "size"]`, keeping the comment beside the value it replaces.
-    pub fn set(&mut self, path: &[&str], value: impl Into<Value>) {
-        set_in(self.doc.as_table_mut(), false, path, value.into());
+    /// Writes the text to `path` atomically, so a reader never sees half a file.
+    pub fn save(&self, path: &Path) -> io::Result<()> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        ide_core::atomic_write::write(path, self.text().as_bytes())
     }
 
-    /// Takes the setting at `path` out of the file, so its default applies again.
-    pub fn remove(&mut self, path: &[&str]) {
+    /// Sets the setting `key`, keeping the comment beside the value it replaces.
+    pub fn set(&mut self, key: Key, value: impl Into<Value>) {
+        self.set_path(key.path(), value.into());
+    }
+
+    /// Takes the setting `key` out of the file, so its default applies again.
+    pub fn remove(&mut self, key: Key) {
+        self.remove_path(key.path());
+    }
+
+    /// The value of `key`, as the file has it.
+    pub fn get(&self, key: Key) -> Option<&Value> {
+        get_in(self.doc.as_item(), key.path())?.as_value()
+    }
+
+    /// Sets the entry `entry` of `map`.
+    pub fn set_entry(&mut self, map: Map, entry: &str, value: impl Into<Value>) {
+        self.set_path(&[map.path(), &[entry]].concat(), value.into());
+    }
+
+    /// Takes the entry `entry` out of `map`.
+    pub fn remove_entry(&mut self, map: Map, entry: &str) {
+        self.remove_path(&[map.path(), &[entry]].concat());
+    }
+
+    /// Sets the value at a dotted path the user typed, such as `font.size`, which no key vouches for.
+    pub fn set_unchecked(&mut self, path: &[&str], value: impl Into<Value>) {
+        self.set_path(path, value.into());
+    }
+
+    fn set_path(&mut self, path: &[&str], value: Value) {
+        set_in(self.doc.as_table_mut(), false, path, value);
+    }
+
+    fn remove_path(&mut self, path: &[&str]) {
         remove_in(self.doc.as_table_mut(), path);
-    }
-
-    /// The value at `path`, as the file has it.
-    pub fn get(&self, path: &[&str]) -> Option<&Value> {
-        get_in(self.doc.as_item(), path)?.as_value()
     }
 }
 
@@ -73,7 +124,7 @@ fn get_in<'a>(item: &'a Item, path: &[&str]) -> Option<&'a Item> {
     }
 }
 
-/// Sets `value` at `path` below `table`, making the tables on the way; inside an inline table they are inline too.
+/// Tables made inside an inline table are inline too.
 fn set_in(table: &mut dyn TableLike, inline: bool, path: &[&str], mut value: Value) {
     let Some((first, rest)) = path.split_first() else {
         return;
@@ -101,7 +152,7 @@ fn set_in(table: &mut dyn TableLike, inline: bool, path: &[&str], mut value: Val
     }
 }
 
-/// Removes `path` below `table`, and a table it leaves empty.
+/// Also removes a table it leaves empty.
 fn remove_in(table: &mut dyn TableLike, path: &[&str]) {
     match path {
         [] => {}
@@ -123,14 +174,14 @@ fn remove_in(table: &mut dyn TableLike, path: &[&str]) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::Config;
+    use crate::{Config, key};
 
     const FILE: &str = "# my settings\nversion = 1\nfancy = \"kept\"\n\n[font]\n# the face I like\nfamily = \"Iosevka\"\nsize = 13 # small\n\n[later]\nunknown = true\n";
 
     #[test]
     fn a_change_keeps_comments_unknown_keys_and_order() {
         let mut doc = Document::parse(FILE).unwrap();
-        doc.set(&["font", "size"], number(15.0));
+        doc.set(key::FONT_SIZE, number(15.0));
         let text = doc.text();
         assert_eq!(text, FILE.replace("size = 13 # small", "size = 15 # small"));
         let (config, _) = Config::parse(&text);
@@ -141,13 +192,13 @@ mod tests {
     #[test]
     fn a_missing_section_is_added_and_an_emptied_one_goes() {
         let mut doc = Document::parse(FILE).unwrap();
-        doc.set(&["cursor", "style"], "bar");
-        doc.set(&["window", "inherit_directory", "tab"], false);
+        doc.set(key::CURSOR_STYLE, "bar");
+        doc.set(key::WINDOW_INHERIT_DIRECTORY_TAB, false);
         let (config, warnings) = Config::parse(&doc.text());
         assert_eq!(config.cursor.style, crate::CursorStyle::Bar);
         assert!(!config.window.inherit_directory.tab);
         assert_eq!(warnings.len(), 2, "the two unknown keys: {warnings:?}");
-        doc.remove(&["cursor", "style"]);
+        doc.remove(key::CURSOR_STYLE);
         assert!(!doc.text().contains("[cursor]"), "{}", doc.text());
         assert!(doc.text().contains("# the face I like"));
     }
@@ -155,10 +206,9 @@ mod tests {
     #[test]
     fn inside_an_inline_table_new_tables_are_inline() {
         let mut doc = Document::parse("window = { sidebar = false }\n").unwrap();
-        doc.set(&["window", "inherit_directory", "split"], false);
+        doc.set(key::WINDOW_INHERIT_DIRECTORY_SPLIT, false);
         assert_eq!(
-            doc.get(&["window", "inherit_directory", "split"])
-                .and_then(Value::as_bool),
+            doc.get(key::WINDOW_INHERIT_DIRECTORY_SPLIT).and_then(Value::as_bool),
             Some(false)
         );
         let (config, warnings) = Config::parse(&doc.text());
@@ -170,7 +220,7 @@ mod tests {
     #[test]
     fn an_empty_file_becomes_one_of_the_current_version() {
         let mut doc = Document::parse("").unwrap();
-        doc.set(&["font", "features"], strings(["ss01", "-calt"]));
+        doc.set(key::FONT_FEATURES, strings(["ss01", "-calt"]));
         let (config, warnings) = Config::parse(&doc.text());
         assert!(warnings.is_empty(), "{warnings:?}");
         assert_eq!(config.font.features, ["ss01", "-calt"]);

@@ -14,3 +14,5 @@ workspace = true
 term-product.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+roxmltree.workspace = true
+toml_edit.workspace = true

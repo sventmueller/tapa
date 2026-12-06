@@ -1,11 +1,11 @@
-//! Profiles in the file (F161): adding, renaming, deleting, choosing the default, changing a profile's fields, and
-//! where a profile's value comes from, for the settings window to mark what is inherited.
+//! Editing the profiles in the file (F161).
 
 use std::fmt;
 
 use toml_edit::{ArrayOfTables, Item, Table, Value};
 
 use super::{Document, remove_in, set_in};
+use crate::key::{self, ProfileKey};
 use crate::schema::Config;
 
 /// Why a change to the profiles was refused.
@@ -158,10 +158,15 @@ impl Document {
         if self.has_profile(new) {
             return Err(EditError::Taken(new.to_string()));
         }
-        set_in(self.profile_mut(old)?, false, &["name"], Value::from(new));
+        set_in(
+            self.profile_mut(old)?,
+            false,
+            key::PROFILE_NAME.path(),
+            Value::from(new),
+        );
         self.repoint(old, Some(new))?;
         if self.default_profile() == Some(old) {
-            self.set(&["default_profile"], new);
+            self.set(key::DEFAULT_PROFILE, new);
         }
         Ok(())
     }
@@ -181,25 +186,25 @@ impl Document {
         let parent = removed.get("inherits").and_then(Item::as_str).map(str::to_string);
         self.repoint(name, parent.as_deref())?;
         if self.default_profile() == Some(name) {
-            self.remove(&["default_profile"]);
+            self.remove(key::DEFAULT_PROFILE);
         }
         Ok(())
     }
 
     /// Makes `name` the profile new sessions start with.
     pub fn set_default_profile(&mut self, name: &str) {
-        self.set(&["default_profile"], name);
+        self.set(key::DEFAULT_PROFILE, name);
     }
 
-    /// Sets the field at `path` of the profile `name`, such as `["font", "size"]`.
-    pub fn set_in_profile(&mut self, name: &str, path: &[&str], value: impl Into<Value>) -> Result<(), EditError> {
-        set_in(self.profile_mut(name)?, false, path, value.into());
+    /// Sets the field `key` of the profile `name`.
+    pub fn set_in_profile(&mut self, name: &str, key: ProfileKey, value: impl Into<Value>) -> Result<(), EditError> {
+        set_in(self.profile_mut(name)?, false, key.path(), value.into());
         Ok(())
     }
 
-    /// Takes the field at `path` out of the profile `name`, so it inherits it again.
-    pub fn remove_from_profile(&mut self, name: &str, path: &[&str]) -> Result<(), EditError> {
-        remove_in(self.profile_mut(name)?, path);
+    /// Takes the field `key` out of the profile `name`, so it inherits it again.
+    pub fn remove_from_profile(&mut self, name: &str, key: ProfileKey) -> Result<(), EditError> {
+        remove_in(self.profile_mut(name)?, key.path());
         Ok(())
     }
 
@@ -207,7 +212,6 @@ impl Document {
         self.doc.get("default_profile")?.as_str()
     }
 
-    /// Has every profile that inherits from `old` inherit from `new` instead, or from nothing.
     fn repoint(&mut self, old: &str, new: Option<&str>) -> Result<(), EditError> {
         if self.doc.get("profile").is_none() {
             return Ok(());
@@ -217,7 +221,7 @@ impl Document {
                 continue;
             }
             match new {
-                Some(new) => set_in(table, false, &["inherits"], Value::from(new)),
+                Some(new) => set_in(table, false, key::PROFILE_INHERITS.path(), Value::from(new)),
                 None => {
                     table.remove("inherits");
                 }
@@ -258,7 +262,7 @@ mod tests {
     fn a_deleted_profiles_children_inherit_from_its_parent() {
         let mut doc = Document::parse(FILE).unwrap();
         doc.add_profile("Base").unwrap();
-        doc.set_in_profile("Work", &["inherits"], "Base").unwrap();
+        doc.set_in_profile("Work", key::PROFILE_INHERITS, "Base").unwrap();
         doc.delete_profile("Work").unwrap();
         let config = read(&doc);
         assert_eq!(config.default_profile, "Default");
@@ -275,18 +279,23 @@ mod tests {
         let mut doc = Document::parse("").unwrap();
         doc.add_profile("Solo").unwrap();
         assert_eq!(doc.add_profile("Solo"), Err(EditError::Taken("Solo".into())));
-        doc.set_in_profile("Solo", &["theme", "dark"], "Dracula").unwrap();
-        doc.set_in_profile("Solo", &["env", "STAGE"], "dev").unwrap();
+        doc.set_in_profile("Solo", key::PROFILE_THEME_DARK, "Dracula").unwrap();
+        doc.set_in_profile(
+            "Solo",
+            key::PROFILE_ENV,
+            toml_edit::Value::InlineTable([("STAGE", toml_edit::Value::from("dev"))].into_iter().collect()),
+        )
+        .unwrap();
         doc.set_default_profile("Solo");
         let config = read(&doc);
         assert_eq!(config.default_profile, "Solo");
         let solo = config.profile("Solo").unwrap();
         assert_eq!(solo.theme.unwrap().dark, "Dracula");
         assert_eq!(solo.env["STAGE"], "dev");
-        doc.remove_from_profile("Solo", &["theme"]).unwrap();
+        doc.remove_from_profile("Solo", key::PROFILE_THEME).unwrap();
         assert_eq!(read(&doc).profiles[0].theme, None);
         assert_eq!(
-            doc.set_in_profile("None", &["command"], "x"),
+            doc.set_in_profile("None", key::PROFILE_COMMAND, "x"),
             Err(EditError::Missing("None".into()))
         );
     }

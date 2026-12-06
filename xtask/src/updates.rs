@@ -1,5 +1,4 @@
-//! Sparkle (F75), the updater the release builds carry, where releases are downloaded from, and the update feed
-//! installed copies read.
+//! Sparkle (F75), the updater the release builds carry, and the update feed installed copies read.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -8,39 +7,34 @@ use term_product::{NAME, UPDATE_PUBLIC_KEY};
 
 use crate::*;
 
-/// Sparkle's GitHub release, pinned by the checksum of its archive; the same as Splat's and Dango's.
+/// Pinned by the checksum of its archive.
 pub(crate) const SPARKLE_VERSION: &str = "2.10.1";
 
 const SPARKLE_SHA256: &str = "1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27";
 
-/// Where Sparkle's tools keep the private key in the login keychain: their service and their default account, whose
-/// key Splat and Lowspeak sign with too (the owner's decision of 2026-11-24), so one backup covers the three.
+/// Sparkle's tools keep the private key under this service and account, the key Splat and Lowspeak sign with too.
 const UPDATE_KEY_SERVICE: &str = "https://sparkle-project.org";
 pub(crate) const UPDATE_KEY_ACCOUNT: &str = "ed25519";
 
-/// Where Sparkle looks for updates, and the public key every update must be signed with.
 pub(crate) struct Feed<'a> {
     pub(crate) url: &'a str,
     pub(crate) key: &'a str,
 }
 
-/// The public key of a dry run, while `UPDATE_PUBLIC_KEY` is empty.
 const DRY_RUN_UPDATE_KEY: &str = "DRY-RUN-NO-UPDATE-KEY";
 
 const DRY_RUN_RELEASES: &str = "https://example.invalid/releases";
 
-/// The feed's file name among a release's files.
 pub(crate) const FEED: &str = "appcast.xml";
 
-/// The oldest macOS the feed offers updates to (A2).
+/// Assumption A2.
 const MINIMUM_SYSTEM: &str = "14.0";
 
-/// The releases page a run builds for, `term_product::RELEASES`.
-pub(crate) fn releases(dry_run: bool) -> Result<&'static str, String> {
+pub(crate) fn releases(dry_run: bool) -> Result<&'static str, Error> {
     releases_of(term_product::RELEASES, dry_run)
 }
 
-fn releases_of(releases: &'static str, dry_run: bool) -> Result<&'static str, String> {
+fn releases_of(releases: &'static str, dry_run: bool) -> Result<&'static str, Error> {
     match (releases.is_empty(), dry_run) {
         (false, _) => Ok(releases),
         (true, true) => Ok(DRY_RUN_RELEASES),
@@ -50,39 +44,33 @@ fn releases_of(releases: &'static str, dry_run: bool) -> Result<&'static str, St
     }
 }
 
-/// Where installed copies look for updates: the feed is a file of the newest release, so publishing a release
-/// publishes the update.
+/// The feed is a file of the newest release, so publishing a release publishes the update.
 pub(crate) fn feed_url(releases: &str) -> String {
     format!("{releases}/latest/download/{FEED}")
 }
 
-/// The disk image's file name, without spaces, which a download address would have to escape.
+/// Without spaces, which a download address would have to escape.
 pub(crate) fn image_name(version: &str) -> String {
     format!("{}-{version}.dmg", NAME.replace(' ', "-"))
 }
 
-/// The file name of the newest release's image, the same file under a name without the version, which the README's
-/// download link stays on.
+/// The newest release's image under a name without the version, which the README's download link stays on.
 pub(crate) fn latest_image_name() -> String {
     format!("{}.dmg", NAME.replace(' ', "-"))
 }
 
-/// Where the disk image of `version` is downloaded from.
 pub(crate) fn image_url(releases: &str, version: &str) -> String {
     format!("{releases}/download/v{version}/{}", image_name(version))
 }
 
-/// The file name of the delta update from `from` to `to`, among the files of the release of `to`.
 pub(crate) fn delta_name(from: &str, to: &str) -> String {
     format!("{}-{from}-{to}.delta", NAME.replace(' ', "-"))
 }
 
-/// Where the delta update from `from` to `to` is downloaded from.
 pub(crate) fn delta_url(releases: &str, from: &str, to: &str) -> String {
     format!("{releases}/download/v{to}/{}", delta_name(from, to))
 }
 
-/// The version the delta update `file` of the release of `version` starts from, if `file` is one.
 pub(crate) fn delta_source<'a>(file: &'a str, version: &str) -> Option<&'a str> {
     let from = file
         .strip_prefix(&format!("{}-", NAME.replace(' ', "-")))?
@@ -90,30 +78,23 @@ pub(crate) fn delta_source<'a>(file: &'a str, version: &str) -> Option<&'a str> 
     crate::is_version(from).then_some(from)
 }
 
-/// The attributes of a file a dry run does not sign: a placeholder for the signature, which a deploy refuses, and the
-/// real length.
-pub(crate) fn unsigned(file: &Path) -> Result<String, String> {
-    let length = std::fs::metadata(file)
-        .map_err(|e| format!("{}: {e}", file.display()))?
-        .len();
+/// A placeholder for the signature, which a deploy refuses, and the real length.
+pub(crate) fn unsigned(file: &Path) -> Result<String, Error> {
+    let length = files::metadata(file)?.len();
     Ok(format!(
         "sparkle:edSignature=\"DRY-RUN-NOT-SIGNED\" length=\"{length}\""
     ))
 }
 
-/// Sparkle's release archive, downloaded once into `~/.cache/tapa-tools`, checked against its pinned checksum and
-/// unpacked: the framework and the `bin/` tools that sign updates.
-pub(crate) fn sparkle(sh: &mut dyn Shell) -> Result<PathBuf, String> {
+pub(crate) fn sparkle(sh: &mut dyn Shell) -> Result<PathBuf, Error> {
     sparkle_in(sh, &tools())
 }
 
-/// The folder `sparkle` unpacks into.
 fn tools() -> PathBuf {
     home().join(".cache/tapa-tools")
 }
 
-/// `sparkle` with `target` in place of the tools folder.
-fn sparkle_in(sh: &mut dyn Shell, target: &Path) -> Result<PathBuf, String> {
+fn sparkle_in(sh: &mut dyn Shell, target: &Path) -> Result<PathBuf, Error> {
     let dir = target.join(format!("sparkle-{SPARKLE_VERSION}"));
     if dir.join("Sparkle.framework").exists() {
         return Ok(dir);
@@ -132,7 +113,7 @@ fn sparkle_in(sh: &mut dyn Shell, target: &Path) -> Result<PathBuf, String> {
     let actual = sha256(sh, &archive)?;
     if actual != SPARKLE_SHA256 {
         files::remove_file(&archive)?;
-        return Err(format!("{url} has checksum {actual}, expected {SPARKLE_SHA256}"));
+        return Err(format!("{url} has checksum {actual}, expected {SPARKLE_SHA256}").into());
     }
     let unpacking = target.join(format!("sparkle-{SPARKLE_VERSION}.partial"));
     if unpacking.exists() {
@@ -145,12 +126,10 @@ fn sparkle_in(sh: &mut dyn Shell, target: &Path) -> Result<PathBuf, String> {
     Ok(dir)
 }
 
-/// The framework inside a bundle.
 pub(crate) fn framework(app: &Path) -> PathBuf {
     app.join("Contents/Frameworks/Sparkle.framework")
 }
 
-/// Sparkle's programs inside a bundle that carries it, the framework's own code first.
 pub(crate) fn sparkle_programs(app: &Path) -> Vec<PathBuf> {
     let code = framework(app).join("Versions/B");
     vec![
@@ -160,8 +139,7 @@ pub(crate) fn sparkle_programs(app: &Path) -> Vec<PathBuf> {
     ]
 }
 
-/// Sparkle's code inside a bundle that carries it, innermost first, the order a signature must take instead of
-/// `--deep`.
+/// Innermost first, the order signing must take instead of `--deep`.
 pub(crate) fn nested_code(app: &Path) -> Vec<PathBuf> {
     let framework = framework(app);
     if !framework.exists() {
@@ -171,8 +149,7 @@ pub(crate) fn nested_code(app: &Path) -> Vec<PathBuf> {
     vec![code.join("Autoupdate"), code.join("Updater.app"), framework]
 }
 
-/// Puts the framework and its license into the bundle at `app`.
-pub(crate) fn embed_sparkle(sh: &mut dyn Shell, app: &Path, sparkle: &Path) -> Result<(), String> {
+pub(crate) fn embed_sparkle(sh: &mut dyn Shell, app: &Path, sparkle: &Path) -> Result<(), Error> {
     let framework = framework(app);
     files::create_dir_all(framework.parent().ok_or("no Frameworks folder")?)?;
     sh.run(
@@ -190,7 +167,7 @@ pub(crate) fn embed_sparkle(sh: &mut dyn Shell, app: &Path, sparkle: &Path) -> R
     Ok(())
 }
 
-/// The Info.plist keys that switch the updater on; none without a feed, and the app then starts no updater.
+/// None without a feed, and the app then starts no updater.
 pub(crate) fn info_plist_keys(feed: Option<&Feed>) -> String {
     feed.map_or_else(String::new, |Feed { url, key }| {
         format!(
@@ -199,8 +176,7 @@ pub(crate) fn info_plist_keys(feed: Option<&Feed>) -> String {
     })
 }
 
-/// Whether the login keychain holds an update signing key; asks only for the item's attributes, which needs no
-/// permission, so no dialog comes up.
+/// Asks only for the item's attributes, which needs no permission, so no dialog comes up.
 pub(crate) fn update_key_present(sh: &mut dyn Shell) -> bool {
     sh.status(
         Command::new("security")
@@ -217,13 +193,10 @@ pub(crate) fn update_key_present(sh: &mut dyn Shell) -> bool {
     .is_ok_and(|status| status.success())
 }
 
-/// Sparkle's tool that creates and shows the update signing key, where `sparkle` unpacks it in `target`.
 pub(crate) fn generate_keys(target: &Path) -> PathBuf {
     target.join(format!("sparkle-{SPARKLE_VERSION}/bin/generate_keys"))
 }
 
-/// What to do about a missing key: create it in the keychain, if `present` says it is not there, then copy its public
-/// half into `UPDATE_PUBLIC_KEY`.
 pub(crate) fn missing_key(present: bool) -> String {
     let tool = generate_keys(&tools()).display().to_string();
     let copy = format!(
@@ -240,25 +213,23 @@ pub(crate) fn missing_key(present: bool) -> String {
     }
 }
 
-/// The public key a run builds with: in a dry run `UPDATE_PUBLIC_KEY` or a placeholder; otherwise `UPDATE_PUBLIC_KEY`,
-/// once the login keychain holds its private half. macOS may ask once whether this copy of `generate_keys` may read it.
-pub(crate) fn update_key(sh: &mut dyn Shell, dry_run: bool) -> Result<&'static str, String> {
+/// macOS may ask once whether this copy of `generate_keys` may read the private half.
+pub(crate) fn update_key(sh: &mut dyn Shell, dry_run: bool) -> Result<&'static str, Error> {
     update_key_of(sh, dry_run, UPDATE_PUBLIC_KEY, &tools())
 }
 
-/// `update_key` with `public` in place of `UPDATE_PUBLIC_KEY` and Sparkle unpacked in `target`.
 fn update_key_of(
     sh: &mut dyn Shell,
     dry_run: bool,
     public: &'static str,
     target: &Path,
-) -> Result<&'static str, String> {
+) -> Result<&'static str, Error> {
     if dry_run {
         return Ok(if public.is_empty() { DRY_RUN_UPDATE_KEY } else { public });
     }
     let present = update_key_present(sh);
     if !present || public.is_empty() {
-        return Err(missing_key(present));
+        return Err(missing_key(present).into());
     }
     sparkle_in(sh, target)?;
     let key = sh.stdout(Command::new(generate_keys(target)).args(["-p", "--account", UPDATE_KEY_ACCOUNT]))?;
@@ -266,34 +237,29 @@ fn update_key_of(
         return Err(format!(
             "the keychain's update signing key {} under {UPDATE_KEY_ACCOUNT} is not UPDATE_PUBLIC_KEY {public}",
             key.trim()
-        ));
+        )
+        .into());
     }
     Ok(public)
 }
 
-/// The EdDSA signature and length of `image` for the feed, by the `sign_update` of the Sparkle release unpacked in
-/// `sparkle`.
-pub(crate) fn sign_update(sh: &mut dyn Shell, sparkle: &Path, image: &Path) -> Result<String, String> {
+pub(crate) fn sign_update(sh: &mut dyn Shell, sparkle: &Path, image: &Path) -> Result<String, Error> {
     let tool = sparkle.join("bin/sign_update");
     sh.stdout(Command::new(tool).args(["--account", UPDATE_KEY_ACCOUNT]).arg(image))
 }
 
-/// What a release's feed entry says.
 pub(crate) struct Entry<'a> {
     pub(crate) version: &'a str,
-    /// The disk image's download address.
     pub(crate) url: &'a str,
     /// The `sparkle:edSignature` and `length` attributes `sign_update` printed for the image.
     pub(crate) signature: &'a str,
     /// The release date as RFC 822 wants it.
     pub(crate) date: &'a str,
-    /// The notes in each language, English first, as Markdown.
+    /// English first, as Markdown.
     pub(crate) notes: &'a [(String, String)],
-    /// The delta updates from earlier versions.
     pub(crate) deltas: &'a [DeltaEntry<'a>],
 }
 
-/// What the feed says of a delta update.
 #[derive(Clone)]
 pub(crate) struct DeltaEntry<'a> {
     /// The version it patches, as installed copies of it report it.
@@ -303,19 +269,16 @@ pub(crate) struct DeltaEntry<'a> {
     pub(crate) signature: &'a str,
 }
 
-/// Whether `signature` reads as the attributes `sign_update` prints.
-fn check_signature(signature: &str) -> Result<(), String> {
+fn check_signature(signature: &str) -> Result<(), Error> {
     if !signature.starts_with("sparkle:edSignature=\"") || !signature.contains(" length=\"") {
-        return Err(format!("sign_update printed {signature:?}"));
+        return Err(format!("sign_update printed {signature:?}").into());
     }
     Ok(())
 }
 
-/// The update feed: the release's disk image with its EdDSA signature and length, the delta updates from earlier
-/// versions likewise, which Sparkle prefers when one starts from the installed version, and the notes in every
-/// language there are notes in; Sparkle shows them in the language macOS picks for the app. Macs older than
-/// `MINIMUM_SYSTEM` are not offered it.
-pub(crate) fn appcast(entry: &Entry) -> Result<String, String> {
+/// Sparkle prefers a delta update that starts from the installed version and shows the notes in the language macOS
+/// picks for the app.
+pub(crate) fn appcast(entry: &Entry) -> Result<String, Error> {
     let signature = entry.signature;
     check_signature(signature)?;
     let mut deltas = String::new();
@@ -333,9 +296,7 @@ pub(crate) fn appcast(entry: &Entry) -> Result<String, String> {
     let mut descriptions = String::new();
     for (language, text) in entry.notes {
         if text.contains("]]>") {
-            return Err(format!(
-                "the {language} notes contain ]]>, which would end the feed's text early"
-            ));
+            return Err(format!("the {language} notes contain ]]>, which would end the feed's text early").into());
         }
         descriptions.push_str(&format!(
             "      <description sparkle:format=\"markdown\" xml:lang=\"{language}\"><![CDATA[{}]]></description>\n",
@@ -362,47 +323,78 @@ pub(crate) fn appcast(entry: &Entry) -> Result<String, String> {
     ))
 }
 
-/// A download a feed offers.
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) struct Enclosure {
     pub(crate) url: String,
     pub(crate) length: String,
     pub(crate) signature: String,
-    /// The version a delta update starts from; none for the disk image.
+    /// None for the disk image.
     pub(crate) delta_from: Option<String>,
 }
 
-/// The downloads `feed` offers, the disk image and the delta updates, as `appcast` writes them.
-pub(crate) fn enclosures(feed: &str) -> Vec<Enclosure> {
-    feed.split("<enclosure ")
-        .skip(1)
-        .filter_map(|rest| {
-            let element = format!(" {}", rest.split("/>").next()?);
-            let value = |name: &str| attribute(&element, name).map(str::to_string);
-            Some(Enclosure {
-                url: value("url")?,
-                length: value("length")?,
-                signature: value("sparkle:edSignature").unwrap_or_default(),
-                delta_from: value("sparkle:deltaFrom"),
+const SPARKLE_NAMESPACE: &str = "http://www.andymatuschak.org/xml-namespaces/sparkle";
+
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) struct Offered {
+    pub(crate) version: String,
+    pub(crate) notes: Vec<(String, String)>,
+    pub(crate) enclosures: Vec<Enclosure>,
+}
+
+pub(crate) fn offered(feed: &str) -> Result<Offered, Error> {
+    let document = roxmltree::Document::parse(feed).map_err(|e| Error::parse("the update feed", e))?;
+    let items: Vec<_> = document
+        .descendants()
+        .filter(|node| node.has_tag_name("item"))
+        .collect();
+    let [item] = items[..] else {
+        return Err(format!("the update feed offers {} releases instead of one", items.len()).into());
+    };
+    let version = item
+        .children()
+        .find(|node| node.has_tag_name((SPARKLE_NAMESPACE, "version")))
+        .and_then(|node| node.text())
+        .ok_or("the update feed names no sparkle:version")?;
+    let notes = item
+        .children()
+        .filter(|node| node.has_tag_name("description"))
+        .map(|node| {
+            let language = node.attribute((roxmltree::NS_XML_URI, "lang")).unwrap_or_default();
+            (language.to_string(), node.text().unwrap_or_default().to_string())
+        })
+        .collect();
+    let enclosures = item
+        .descendants()
+        .filter(|node| node.has_tag_name("enclosure"))
+        .map(|node| {
+            let required = |name: &str| {
+                node.attribute(name)
+                    .map(str::to_string)
+                    .ok_or_else(|| Error::from(format!("an enclosure of the update feed has no {name}")))
+            };
+            let sparkle = |name: &str| node.attribute((SPARKLE_NAMESPACE, name)).map(str::to_string);
+            Ok(Enclosure {
+                url: required("url")?,
+                length: required("length")?,
+                signature: sparkle("edSignature").unwrap_or_default(),
+                delta_from: sparkle("deltaFrom"),
             })
         })
-        .collect()
+        .collect::<Result<_, Error>>()?;
+    Ok(Offered {
+        version: version.trim().to_string(),
+        notes,
+        enclosures,
+    })
 }
 
-/// The value of the attribute `name` in `element`, which starts with a space.
-fn attribute<'a>(element: &'a str, name: &str) -> Option<&'a str> {
-    let start = element.find(&format!(" {name}=\""))? + name.len() + 3;
-    element[start..].split('"').next()
-}
-
-/// The SHA-256 checksum of a file, in hex.
-pub(crate) fn sha256(sh: &mut dyn Shell, path: &Path) -> Result<String, String> {
+pub(crate) fn sha256(sh: &mut dyn Shell, path: &Path) -> Result<String, Error> {
     let listed = sh.stdout(Command::new("shasum").args(["-a", "256"]).arg(path))?;
     listed
         .split_whitespace()
         .next()
         .map(str::to_string)
-        .ok_or_else(|| format!("no checksum for {}", path.display()))
+        .ok_or_else(|| format!("no checksum for {}", path.display()).into())
 }
 
 #[cfg(test)]

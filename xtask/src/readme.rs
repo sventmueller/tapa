@@ -1,6 +1,5 @@
-//! Checks that the README and its translations under `assets/readme/<language>/` stay complete and in step: one per
-//! interface language, each with the link to the newest release's disk image and the issue link, and every relative link, picture and in-page anchor
-//! resolving.
+//! Checks that the README and its translations under `assets/readme/<language>/` stay complete and that their links
+//! resolve.
 
 use std::collections::{BTreeSet, HashMap};
 use std::fs;
@@ -10,7 +9,6 @@ use crate::root;
 
 const ISSUES: &str = "https://github.com/sventmueller/tapa/issues/new/choose";
 
-/// The README and every translation of it.
 fn readmes() -> Vec<PathBuf> {
     let mut readmes = vec![root().join("README.md")];
     if let Ok(entries) = fs::read_dir(root().join("assets/readme")) {
@@ -71,7 +69,6 @@ fn mark(c: char) -> bool {
         | '\u{0971}'..='\u{097F}' | '\u{0E31}' | '\u{0E34}'..='\u{0E3A}' | '\u{0E47}'..='\u{0E4E}')
 }
 
-/// The targets of the Markdown links and pictures and of the HTML `src` attributes in `text`.
 fn targets(text: &str) -> Vec<&str> {
     let mut targets = Vec::new();
     for (opener, closer) in [("](", ')'), ("src=\"", '"')] {
@@ -86,7 +83,6 @@ fn targets(text: &str) -> Vec<&str> {
     targets
 }
 
-/// What is wrong with the links of `readme`, one line each.
 fn broken_links(readme: &Path) -> Vec<String> {
     let text = fs::read_to_string(readme).unwrap_or_default();
     let own = anchors(&text);

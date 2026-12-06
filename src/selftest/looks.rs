@@ -1,27 +1,24 @@
-//! The self-test's step for how the sidebar looks while it has the keyboard: `emphasize:<on|off>` draws the selected
-//! row of every table in the front window as the emphasized selection of a key window, which a self-test running
-//! behind another app never gets on its own.
+//! The self-test's step `emphasize:`; a self-test running behind another app never gets the emphasized selection of a
+//! key window on its own.
 
 use objc2_app_kit::{NSTableView, NSView};
 
 use crate::state::app;
 
-/// Runs `step` if it is `emphasize:`; whether it was.
-pub(super) fn run(step: &str) -> bool {
-    let Some(on) = step.strip_prefix("emphasize:") else {
-        return false;
-    };
+pub(super) fn run(on: &str) {
+    if !matches!(on, "on" | "off") {
+        return crate::selftest::fail(format!("emphasize:{on} is not on or off"));
+    }
     let Some(content) = app()
         .front()
         .and_then(|window| window.front_ns_window())
         .and_then(|window| window.contentView())
     else {
-        return true;
+        return crate::selftest::fail("no window for emphasize");
     };
     let mut rows = 0;
     emphasize(&content, on == "on", &mut rows);
-    println!("emphasize {on}: {rows} selected rows");
-    true
+    say!("emphasize {on}: {rows} selected rows");
 }
 
 fn emphasize(view: &NSView, on: bool, rows: &mut usize) {

@@ -1,16 +1,14 @@
-//! Panics are seen: besides the standard error, as before, each one goes with its place to the diagnostic reports
-//! and as one line to `panics.log` in the app's log folder, which starts anew once it is large, keeping one older log.
+//! Panics go, besides the standard error, to the diagnostic reports and as one line to `panics.log` in the app's log
+//! folder.
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
-/// The log's name in the log folder.
 const FILE: &str = "panics.log";
-/// How large the log grows before it starts anew, its lines so far kept as `panics.log.1`.
+/// Its lines so far are then kept as `panics.log.1`.
 const MOST_BYTES: u64 = 256 * 1024;
-/// How much of a panic's text a line keeps.
 const MOST_TEXT: usize = 2048;
 
-/// Installs the hook; once, at the start of the app.
+/// Once, at the start of the app.
 pub(crate) fn install() {
     let log = ide_core::logs_dir().join(FILE);
     let default = std::panic::take_hook();
@@ -25,7 +23,6 @@ pub(crate) fn install() {
     }));
 }
 
-/// The log's line for a panic at `at` on the thread `thread` at `place` that said `message`, on one line and bounded.
 fn line(at: SystemTime, thread: Option<&str>, place: Option<&str>, message: &str) -> String {
     let mut text: String = message.chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
     if text.len() > MOST_TEXT {
@@ -45,7 +42,6 @@ fn line(at: SystemTime, thread: Option<&str>, place: Option<&str>, message: &str
     )
 }
 
-/// `at` in UTC as ISO 8601 to the second.
 fn utc(at: SystemTime) -> String {
     let seconds = at.duration_since(UNIX_EPOCH).map_or(0, |since| since.as_secs());
     let (days, rest) = (i64::try_from(seconds / 86_400).unwrap_or(0), seconds % 86_400);

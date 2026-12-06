@@ -1,6 +1,4 @@
-//! The tabs of the selected workspace and the panes of the tab in front: new tabs in the workspace's base folder,
-//! choosing among the tabs of the window's tab group as its tab bar does, moving them, splitting and moving between
-//! panes.
+//! The tabs of the selected workspace and the panes of the tab in front.
 
 use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::path::PathBuf;
@@ -20,22 +18,20 @@ use ide_ui_common::ui_size;
 use ide_workspaces::tabs::{self, Bring};
 
 impl Window {
-    /// Opens a tab after the one in front, in the selected workspace's base folder (E20).
+    /// Opens a tab after the one in front (E20).
     pub(crate) fn new_tab(self: &Rc<Self>) {
         let base = self.selected_workspace().map(|workspace| workspace.base.clone());
         self.new_tab_in(base);
     }
 
-    /// Makes tab `id` and its workspace the selected ones, so that what opens next opens beside it.
-    pub(crate) fn select_beside(&self, id: u64) -> Option<Rc<crate::workspace::Workspace>> {
+    /// So that what opens next opens beside it.
+    pub(super) fn select_beside(&self, id: u64) -> Option<Rc<crate::workspace::Workspace>> {
         let workspace = self.workspaces.of_tab(id)?;
         workspace.select_tab(TabId::new(id));
         self.workspaces.select(workspace.id);
         Some(workspace)
     }
 
-    /// Opens a tab in `folder` after the one in front of the selected workspace, as a window of its tab group; the
-    /// quick terminal keeps its one.
     pub(crate) fn new_tab_in(self: &Rc<Self>, folder: Option<PathBuf>) {
         if self.is_quick() {
             objc2_app_kit::NSBeep();
@@ -61,8 +57,6 @@ impl Window {
         self.tabs_changed();
     }
 
-    /// Brings tab `id` to the front in its window, with its workspace's tab group in place of the one in front when
-    /// that group is off screen.
     pub(crate) fn select(self: &Rc<Self>, id: u64) {
         let Some(workspace) = self.workspaces.of_tab(id) else {
             return;
@@ -87,28 +81,28 @@ impl Window {
         self.focus_active();
     }
 
-    /// Brings the tab `step` places from the one in front of its window's tab bar forward, wrapping around.
-    pub(crate) fn select_relative(&self, step: isize) {
+    pub(crate) fn select_relative(self: &Rc<Self>, step: isize) {
         let Some(front) = self.front_frame() else { return };
-        if step < 0 {
-            front.ns.selectPreviousTab(None);
-        } else {
-            front.ns.selectNextTab(None);
+        let tabs = self.frames.group_tabs(&front);
+        let Some(at) = tabs.iter().position(|&tab| tab == front.tab) else {
+            return;
+        };
+        // AppKit's selectNextTab: and selectPreviousTab: do nothing unless their window is key, which it is not while
+        // the settings window or another app is in front.
+        if let Some(&tab) = tabs.get(relative(tabs.len(), at, step)) {
+            self.select(tab);
         }
     }
 
-    /// Brings the tab at `index` of the front window's tab bar forward; for none, the last.
-    pub(crate) fn select_index(&self, index: Option<usize>) {
+    /// `None` means the last.
+    pub(crate) fn select_index(self: &Rc<Self>, index: Option<usize>) {
         let Some(front) = self.front_frame() else { return };
-        let group = front.group();
-        if let Some(window) = tabs::pick(group.len(), index).and_then(|at| group.get(at)) {
-            window.makeKeyAndOrderFront(None);
+        let tabs = self.frames.group_tabs(&front);
+        if let Some(&tab) = tabs::pick(tabs.len(), index).and_then(|at| tabs.get(at)) {
+            self.select(tab);
         }
     }
 
-    // MARK: panes
-
-    /// Splits the active pane, the new session at `side` in the folder of the active one where the settings say so.
     pub(crate) fn split(&self, side: Side) {
         let Some(tab) = self.workspaces.selected_tab() else {
             return;
@@ -127,8 +121,6 @@ impl Window {
         self.tabs_changed();
     }
 
-    /// Changes the panes of the tab in front as `change` does, such as moving the focus, zooming, equalizing or
-    /// resizing, and gives the keyboard to the active pane.
     pub(crate) fn change_panes(&self, change: impl FnOnce(&Panes)) {
         if let Some(terminal) = self.workspaces.selected_tab().as_deref().and_then(Tab::terminal) {
             change(&terminal.panes);
@@ -137,13 +129,9 @@ impl Window {
     }
 }
 
-/// The height of the picture before a tab's title at the default interface size, as in Dango.
 const ICON_HEIGHT: f64 = 14.0;
-/// The point size of the symbol before a tab's title at the default interface size, as in Dango.
 const ICON_POINTS: f64 = 11.0;
 
-/// What the tab bar shows for `tab`, as Dango titles its tabs: a file's icon, else the symbol
-/// of what the tab shows, an agent's in its colour, before the title; all at the interface size.
 pub(super) fn tab_title(tab: &Tab, title: &str) -> Retained<NSAttributedString> {
     let text = NSMutableAttributedString::new();
     let font = ui_size::system(objc2_app_kit::NSFont::systemFontSize());
@@ -178,7 +166,6 @@ fn attributed(text: &str, font: &objc2_app_kit::NSFont) -> Retained<NSAttributed
     }
 }
 
-/// The picture before the title of `tab`.
 fn tab_icon(tab: &Tab, title: &str) -> Option<Retained<objc2_app_kit::NSImage>> {
     use objc2_app_kit::{NSColor, NSImageSymbolConfiguration};
     let kind = tab.as_hosted().map_or(TabKind::Terminal, |hosted| hosted.kind());
@@ -206,4 +193,27 @@ fn tab_icon(tab: &Tab, title: &str) -> Option<Retained<objc2_app_kit::NSImage>> 
         Some(colors) => ide_ui_common::util::four_colours(&image, &colors),
         None => image,
     })
+}
+
+fn relative(count: usize, at: usize, step: isize) -> usize {
+    let (Ok(count), Ok(at)) = (isize::try_from(count), isize::try_from(at)) else {
+        return at;
+    };
+    if count == 0 {
+        return 0;
+    }
+    usize::try_from((at + step).rem_euclid(count)).unwrap_or(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::relative;
+
+    #[test]
+    fn the_next_and_previous_tab_wrap_around() {
+        assert_eq!(relative(3, 2, 1), 0);
+        assert_eq!(relative(3, 0, -1), 2);
+        assert_eq!(relative(3, 1, -1), 0);
+        assert_eq!(relative(1, 0, 1), 0);
+    }
 }

@@ -1,9 +1,9 @@
-//! The editor pane (E22): Vim's keys, whitespace and wrapping in the editor tabs, and which
-//! files the file list of a workspace's sidebar entry shows.
+//! The editor pane (E22).
 
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use splat_i18n::t;
+use term_config::key;
 
 use super::form::{Fields, Form};
 use super::panes::{check_row, flag};
@@ -15,14 +15,14 @@ pub(super) fn pane(fields: &Fields) -> Retained<NSView> {
         &mut form,
         t("Tastatur:"),
         t("Vim-Tasten"),
-        flag(|c| c.editor.vim, &["editor", "vim"]),
+        flag(|c| c.editor.vim, key::EDITOR_VIM),
     );
     check_row(
         fields,
         &mut form,
         "",
         t("Vim-Register ist die Zwischenablage"),
-        flag(|c| c.editor.vim_clipboard, &["editor", "vim_clipboard"]),
+        flag(|c| c.editor.vim_clipboard, key::EDITOR_VIM_CLIPBOARD),
     );
     form.gap();
     check_row(
@@ -30,14 +30,14 @@ pub(super) fn pane(fields: &Fields) -> Retained<NSView> {
         &mut form,
         t("Darstellung:"),
         t("Leerzeichen und Tabulatoren zeigen"),
-        flag(|c| c.editor.show_whitespace, &["editor", "show_whitespace"]),
+        flag(|c| c.editor.show_whitespace, key::EDITOR_SHOW_WHITESPACE),
     );
     check_row(
         fields,
         &mut form,
         "",
         t("Lange Zeilen umbrechen"),
-        flag(|c| c.editor.wrap, &["editor", "wrap"]),
+        flag(|c| c.editor.wrap, key::EDITOR_WRAP),
     );
     form.hint(t("Markdown bricht immer um."));
     form.gap();
@@ -46,7 +46,7 @@ pub(super) fn pane(fields: &Fields) -> Retained<NSView> {
         &mut form,
         t("Dateiliste:"),
         t("Ignorierte und versteckte Dateien zeigen"),
-        flag(|c| c.files.show_ignored, &["files", "show_ignored"]),
+        flag(|c| c.files.show_ignored, key::FILES_SHOW_IGNORED),
     );
     form.gap();
     form.wide(&super::form::secondary(

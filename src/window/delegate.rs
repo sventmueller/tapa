@@ -1,6 +1,4 @@
-//! The delegate of each of the app's `NSWindow`s: closing asks first while programs run (F213), a tab's window that
-//! closes takes its tab with it, and the window that comes to the front tells its `Window`, whose tab in front has
-//! then been seen.
+//! The delegate of each of the app's `NSWindow`s; closing asks first while programs run (F213).
 
 use std::cell::Cell;
 
@@ -10,9 +8,6 @@ use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_se
 use objc2_app_kit::{NSWindow, NSWindowDelegate};
 use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol};
 
-use crate::state::try_app;
-
-/// Which window an `NSWindow` shows, and which of its tabs; none for the quick terminal's panel.
 pub(crate) struct Ivars {
     pub(crate) window: u64,
     pub(crate) tab: Option<u64>,
@@ -58,10 +53,7 @@ define_class!(
         #[unsafe(method(windowDidEndLiveResize:))]
         fn did_end_live_resize(&self, _notification: &NSNotification) {
             guarded((), || {
-                if let (Some(window), Some(tab)) = (
-                    try_app().and_then(|app| app.window(self.ivars().window)),
-                    self.ivars().tab,
-                ) {
+                if let (Some(window), Some(tab)) = (crate::window::by_id(self.ivars().window), self.ivars().tab) {
                     window.frames.sync_group(tab);
                 }
             });
@@ -70,7 +62,7 @@ define_class!(
         #[unsafe(method(windowDidResignKey:))]
         fn did_resign_key(&self, _notification: &NSNotification) {
             guarded((), || {
-                if let Some(window) = try_app().and_then(|app| app.window(self.ivars().window))
+                if let Some(window) = crate::window::by_id(self.ivars().window)
                     && let Some(quick) = window.quick.get()
                 {
                     quick.resigned(window.id());
@@ -95,7 +87,7 @@ impl Delegate {
         if self.ivars().agreed.get() {
             return true;
         }
-        let Some(window) = try_app().and_then(|app| app.window(self.ivars().window)) else {
+        let Some(window) = crate::window::by_id(self.ivars().window) else {
             return true;
         };
         let agreed = match self.ivars().tab {
@@ -107,7 +99,7 @@ impl Delegate {
     }
 
     fn closing(&self) {
-        let Some(window) = try_app().and_then(|app| app.window(self.ivars().window)) else {
+        let Some(window) = crate::window::by_id(self.ivars().window) else {
             return;
         };
         match self.ivars().tab {
@@ -117,7 +109,7 @@ impl Delegate {
     }
 
     fn became_key(&self) {
-        let Some(window) = try_app().and_then(|app| app.window(self.ivars().window)) else {
+        let Some(window) = crate::window::by_id(self.ivars().window) else {
             return;
         };
         match self.ivars().tab {

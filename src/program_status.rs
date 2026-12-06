@@ -1,13 +1,10 @@
-//! What a session shows of the status its programs report with OSC 7501 (F222): the most pressing record decides
-//! the sidebar's dot and the tab's status, with its progress and message. The message is a program's text shown
-//! outside the terminal, so it loses the characters that turn text direction or hide.
+//! What a session shows of the status its programs report with OSC 7501 (F222).
 
 use ide_terminal::event::{ProgramState, Progress, ProgressState, Record};
 use ide_ui_workspaces::Status;
 
 use crate::tab::Session;
 
-/// Takes `records`, all a session's programs report, into `session`.
 pub(crate) fn apply(session: &mut Session, records: &[Record]) {
     let Some(record) = records.iter().rev().max_by_key(|record| pressing(record.state)) else {
         if std::mem::take(&mut session.reports) {
@@ -41,7 +38,6 @@ pub(crate) fn apply(session: &mut Session, records: &[Record]) {
         .filter(|text| !text.is_empty());
 }
 
-/// How pressing a state is for the user: waiting on them first, a failure, work, a result, rest.
 fn pressing(state: ProgramState) -> u8 {
     match state {
         ProgramState::Blocked => 4,
@@ -52,8 +48,7 @@ fn pressing(state: ProgramState) -> u8 {
     }
 }
 
-/// `text` without the characters that change the direction of text or hide (U+200B to U+200F, U+202A to U+202E,
-/// U+2060 to U+2069, U+FEFF), as the protocol asks of text shown outside the terminal.
+/// The protocol asks this of text shown outside the terminal.
 fn disarmed(text: &str) -> String {
     text.chars()
         .filter(

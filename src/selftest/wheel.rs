@@ -1,7 +1,5 @@
-//! The self-test steps `editorwheel:<points>` and `terminalwheel:<points>` post a trackpad swipe as AppKit gets it from the
-//! trackpad: scroll events with the phases of the gesture, then momentum that slows down; `points` towards the end of
-//! the text, or towards its beginning when negative, where a swipe past the first line pulls the text down and lets it
-//! spring back. The events go into the app's own queue, not the system's, so the step works behind other apps.
+//! The self-test steps `editorwheel:` and `terminalwheel:`, a trackpad swipe as AppKit gets it from the trackpad. The
+//! events go into the app's own queue, not the system's, so the step works behind other apps.
 
 use objc2::MainThreadOnly;
 use objc2::rc::Retained;
@@ -19,35 +17,26 @@ const MOMENTUM_BEGIN: i64 = 1;
 const MOMENTUM_CONTINUE: i64 = 2;
 const MOMENTUM_END: i64 = 3;
 
-/// The points a finger moves per event.
 const STEP: f64 = 40.0;
-/// How much of its speed the momentum keeps from one event to the next.
 const DECAY: f64 = 0.85;
 
-/// Posts a trackpad gesture to the foreground editor or terminal.
-pub(super) fn run(step: &str) -> bool {
-    let Some((name, points)) = step.split_once(':') else {
-        return false;
-    };
+pub(super) fn run(name: &str, points: &str) {
     let view = match name {
         "editorwheel" => super::files::front_editor_scroll().map(Retained::into_super),
         "terminalwheel" => crate::state::app()
             .front()
             .and_then(|window| window.focused_view())
             .map(Retained::into_super),
-        _ => return false,
+        other => return crate::selftest::fail(format!("no wheel {other}")),
     };
     let Ok(points) = points.parse::<f64>() else {
-        println!("{name} {points}: not a number");
-        return true;
+        return crate::selftest::fail(format!("{name} needs a number, not {points}"));
     };
     let Some(view) = view else {
-        println!("{name} {points}: no matching view in front");
-        return true;
+        return crate::selftest::fail(format!("{name} {points}: no matching view in front"));
     };
     let Some(at) = place(&view) else {
-        println!("{name} {points}: the view has no window");
-        return true;
+        return crate::selftest::fail(format!("{name} {points}: the view has no window"));
     };
     let sign = -points.signum();
     let mut events = vec![(0.0, BEGAN, 0)];
@@ -71,8 +60,7 @@ pub(super) fn run(step: &str) -> bool {
             shared.postEvent_atStart(&event, false);
         }
     }
-    println!("{name} {points}: queued");
-    true
+    say!("{name} {points}: queued");
 }
 
 /// The field of a Quartz event that names the window it goes to, which `NSEvent` reads as its window number.
@@ -83,7 +71,7 @@ unsafe extern "C" {
     fn CGEventSetWindowLocation(event: &CGEvent, point: CGPoint);
 }
 
-/// Where the events happen: the middle of the scroll view, from its window's top left, and the window's number.
+/// From the window's top left.
 struct Place {
     point: CGPoint,
     window: i64,
@@ -103,8 +91,7 @@ fn place(view: &NSView) -> Option<Place> {
     })
 }
 
-/// A scroll event at `at` by `delta` points, down the text for a negative one, in `phase` of the gesture or
-/// `momentum`.
+/// A negative `delta` goes down the text.
 #[expect(clippy::cast_possible_truncation, reason = "a few hundred points")]
 fn event(at: &Place, delta: f64, phase: i64, momentum: i64) -> Option<Retained<NSEvent>> {
     let event = CGEvent::new_scroll_wheel_event2(None, CGScrollEventUnit::Pixel, 1, delta.round() as i32, 0, 0)?;

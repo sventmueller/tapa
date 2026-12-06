@@ -1,6 +1,4 @@
-//! ⌘+, ⌘− and ⌘0 on what has the keyboard, each from its own size under Settings ▸ General: the terminal pane in
-//! front (F189), the editor, the agent tabs or the sidebar with its panels. The zoom lasts until the settings change and
-//! never changes them; ⌘0 goes back to the size in the settings.
+//! ⌘+, ⌘− and ⌘0 on what has the keyboard (F189); the zoom lasts until the settings change and never changes them.
 
 use ide_ui_common::ui_size;
 use objc2::rc::Retained;
@@ -10,7 +8,6 @@ use term_config::Action;
 use crate::state::App;
 use crate::window::Window;
 
-/// What a change of the text size acts on.
 enum Target {
     Terminal(Retained<ide_ui_terminal::TerminalView>),
     Editor(Retained<NSView>),
@@ -18,7 +15,6 @@ enum Target {
     Interface,
 }
 
-/// What has the keyboard in `window`, the session in front where nothing else claims it.
 fn target(window: &Window) -> Option<Target> {
     let responder = window
         .front_ns_window()
@@ -38,12 +34,10 @@ fn target(window: &Window) -> Option<Target> {
     window.focused_view().map(Target::Terminal)
 }
 
-/// Whether one of the three actions has something to act on in `window`.
 pub(super) fn can_run(window: &Window) -> bool {
     target(window).is_some()
 }
 
-/// Runs `action`, one of ⌘+, ⌘− and ⌘0, on what has the keyboard in `window`.
 pub(super) fn run(app: &App, window: &Window, action: Action) {
     let change = match action {
         Action::FontBigger => 1.0,

@@ -1,5 +1,4 @@
-//! Dictation through Lowspeak: the engine's choices under Lowspeak's stored names, which the app reads with lowspeak,
-//! and whether fn dictates.
+//! Dictation through Lowspeak, its choices under Lowspeak's stored names.
 
 use serde::{Deserialize, Serialize};
 

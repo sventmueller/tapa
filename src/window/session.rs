@@ -1,4 +1,4 @@
-//! A new session of a window: its view, the program the default profile names, and its environment.
+//! A new session of a window.
 
 use std::path::{Path, PathBuf};
 
@@ -12,7 +12,7 @@ use term_config::Config;
 
 use crate::state::app;
 
-/// Variables of the app's own environment a shell must not inherit: the terminal it was started from, if any, and
+/// A shell must not inherit these from the app's own environment: the terminal it was started from, if any, and
 /// what only makes sense for the app.
 const NOT_INHERITED: &[&str] = &[
     "TERM",
@@ -32,8 +32,7 @@ const NOT_INHERITED: &[&str] = &[
     "XPC_SERVICE_NAME",
 ];
 
-/// Where a new session starts: the folder of the session in front where `inherit` says so and it still exists,
-/// else the default profile's folder, else the home folder (F51).
+/// Where a new session starts (F51).
 pub(crate) fn start_folder(config: &Config, current: Option<PathBuf>, inherit: bool) -> PathBuf {
     if inherit && let Some(current) = current.filter(|dir| dir.is_dir()) {
         return current;
@@ -54,7 +53,6 @@ fn expand_home(dir: &Path) -> PathBuf {
     }
 }
 
-/// A session view in window `window` that will start in `folder`, running `program` or the default profile's.
 pub(crate) fn make(
     mtm: MainThreadMarker,
     window: u64,
@@ -81,8 +79,7 @@ pub(crate) fn make(
     (view, root)
 }
 
-/// Turns the input field of `view` on or off as its switch does; new sessions follow that choice, which the settings
-/// take over (F209).
+/// New sessions follow the choice, which the settings take over (F209).
 pub(crate) fn toggle_field(view: &TerminalView) {
     view.toggle_field();
     let on = view.field_enabled();
@@ -90,7 +87,7 @@ pub(crate) fn toggle_field(view: &TerminalView) {
         return;
     }
     let written = crate::settings::apply(|doc| {
-        doc.set(&["input", "field"], on);
+        doc.set(term_config::key::INPUT_FIELD, on);
         Ok(true)
     });
     if let Err(error) = written {
@@ -98,17 +95,14 @@ pub(crate) fn toggle_field(view: &TerminalView) {
     }
 }
 
-/// Starts the shell of `view` with the app's environment and the default profile's variables.
 pub(crate) fn spawn(view: &TerminalView) {
     view.spawn_restored(&environment(), crate::restore::take_rows(view.id()));
 }
 
-/// Starts the program of `view` again where it ended, with the environment `spawn` gives.
 pub(crate) fn restart(view: &TerminalView) {
     view.restart(&environment());
 }
 
-/// The app's environment without what a shell must not inherit, with the default profile's variables.
 fn environment() -> Vec<(String, String)> {
     let config = app().config();
     let mut env: Vec<(String, String)> = std::env::vars()

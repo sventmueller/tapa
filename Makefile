@@ -1,6 +1,6 @@
 # Entry points only; the build logic lives in xtask/src.
 .DEFAULT_GOAL := help
-.PHONY: help build run check-dictation selftest esctest ghostty-vt icon sweep lint check audit coverage perf fuzz release release-notarized deploy
+.PHONY: help build run check-dictation selftest selftest-suite esctest ghostty-vt icon sweep lint check audit coverage perf fuzz release release-notarized deploy
 
 help: ## List the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -11,8 +11,11 @@ build: ## Build the release app with dictation (whisper.cpp needs cmake) into ta
 run: ## Build the debug app into target/debug and open it
 	cargo xtask run
 
-selftest: ## Run STEPS (comma-separated actions, type:, wait:, shot:) in the app; pictures in target/selftest
+selftest: ## Run STEPS (comma-separated steps, cargo xtask selftest --list) in the app; pictures in target/selftest
 	cargo xtask selftest "$(STEPS)"
+
+selftest-suite: ## Every scenario of xtask/scenarios (or ONLY=<name part>) in the debug app, which opens windows, so make check leaves it out; output in target/selftest-suite
+	cargo xtask selftest-suite $(ONLY)
 
 esctest: ## esctest in the app (or INCLUDE=<regex>): counts and failing tests
 	cargo xtask esctest $(if $(INCLUDE),--include '$(INCLUDE)')

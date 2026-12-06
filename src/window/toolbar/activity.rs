@@ -65,9 +65,10 @@ fn processes(now: SystemTime) -> Vec<Line> {
 fn append_commands(lines: &mut Vec<Line>, tab: &Tab, number: usize, home: &Path) {
     let Some(terminal) = tab.terminal() else { return };
     let panes = terminal.panes.sessions();
-    let sessions = terminal.sessions.borrow();
     for (index, pane) in panes.iter().copied().enumerate() {
-        let Some(session) = sessions.get(&pane) else { continue };
+        let Some(session) = terminal.session(pane) else {
+            continue;
+        };
         if session.status == ide_ui_workspaces::Status::Ended {
             continue;
         }

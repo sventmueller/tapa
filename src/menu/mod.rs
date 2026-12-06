@@ -1,5 +1,4 @@
-//! The main menu, built from the key bindings of the settings (F167), and the key monitor that runs every binding,
-//! also a chord bound beside the one the menu shows; each action goes to the window in front.
+//! The main menu, built from the key bindings (F167), and the key monitor that runs every bound chord, not only the one the menu shows.
 
 mod bar;
 mod zoom;
@@ -26,20 +25,17 @@ thread_local! {
     static MONITOR: RefCell<Option<Retained<AnyObject>>> = const { RefCell::new(None) };
 }
 
-/// Builds the main menu and starts the key monitor.
 pub(crate) fn install(app: &NSApplication, delegate: &Retained<AppDelegate>, mtm: MainThreadMarker) {
     DELEGATE.with(|cell| *cell.borrow_mut() = Some(delegate.clone()));
     app.setMainMenu(Some(&build(mtm)));
     monitor();
 }
 
-/// Builds the main menu again, after the key bindings changed.
 pub(crate) fn rebuild(mtm: MainThreadMarker) {
     NSApplication::sharedApplication(mtm).setMainMenu(Some(&build(mtm)));
 }
 
-/// The title of `action` in the menu: the one the settings and the palette show, or for an item that shows or hides
-/// something, what choosing it does now.
+/// For an item that shows or hides something, what choosing it does now.
 pub(crate) fn title(action: Action) -> String {
     let shown = |show: &str, hide: &str, on: Option<bool>| on.map(|on| if on { hide } else { show }.to_string());
     let dynamic = match action {
@@ -77,12 +73,11 @@ pub(crate) fn title(action: Action) -> String {
     dynamic.unwrap_or_else(|| crate::settings::action_title(action))
 }
 
-/// Whether `window` shows the sidebar.
 fn sidebar_shown(window: &crate::window::Window) -> bool {
     window.sidebar_shown()
 }
 
-/// Whether the item of `action` can run now, and its title and tick as things are; the app delegate's validation.
+/// The app delegate's menu item validation.
 pub(crate) fn validate(item: &NSMenuItem) -> bool {
     if item.action() == Some(sel!(termCheckForUpdates:)) {
         return crate::updates::can_check();
@@ -172,7 +167,6 @@ fn bindings() -> std::rc::Rc<[Binding]> {
     app().bindings()
 }
 
-/// The first chord bound to `action`, as a menu writes it.
 fn chord_for(bindings: &[Binding], action: Action) -> String {
     bindings
         .iter()
@@ -181,7 +175,6 @@ fn chord_for(bindings: &[Binding], action: Action) -> String {
         .unwrap_or_default()
 }
 
-/// A menu item that runs `action` through the app delegate.
 fn action_item(mtm: MainThreadMarker, bindings: &[Binding], action: Action) -> Retained<NSMenuItem> {
     let entry = item(
         mtm,
@@ -199,7 +192,6 @@ fn action_item(mtm: MainThreadMarker, bindings: &[Binding], action: Action) -> R
     entry
 }
 
-/// The items of `entries`, AppKit's services menu among them if there is one.
 fn items(mtm: MainThreadMarker, bindings: &[Binding], entries: Vec<Entry>) -> Vec<Retained<NSMenuItem>> {
     let mut out = Vec::new();
     for entry in entries {
@@ -231,8 +223,7 @@ fn items(mtm: MainThreadMarker, bindings: &[Binding], entries: Vec<Entry>) -> Ve
     out
 }
 
-/// The shortcut of an editor command by its name in Dango's keymap; Dango's ⌘I and ⌘K are the input field's and
-/// Clear's here.
+/// Dango's ⌘I and ⌘K are the input field's and Clear's here.
 fn editor_shortcut(name: &str) -> String {
     match name {
         "format.bold" => "cmd+b",
@@ -242,7 +233,7 @@ fn editor_shortcut(name: &str) -> String {
     .to_string()
 }
 
-/// The main menu: the app's menus with the editor's Format menu after Edit and the Git menu after View (E22).
+/// The main menu (E22).
 fn build(mtm: MainThreadMarker) -> Retained<NSMenu> {
     let b = bindings();
     let main = NSMenu::new(mtm);
@@ -265,8 +256,7 @@ fn build(mtm: MainThreadMarker) -> Retained<NSMenu> {
     main
 }
 
-/// Runs the binding of every key press in the app's windows before the view sees it, so that each chord the
-/// settings bind works, not only the one its menu item shows.
+/// Runs each key press's binding before the view sees it, so every bound chord works, not only the one its menu item shows.
 fn monitor() {
     let block = RcBlock::new(|event: NonNull<NSEvent>| -> *mut NSEvent {
         // SAFETY: AppKit hands the monitor a live event for the duration of the call.
@@ -287,9 +277,9 @@ fn handle(event: &NSEvent) -> bool {
     let Some(window) = event.window(app.mtm) else {
         return false;
     };
-    if !app.windows.borrow().iter().any(|own| own.owns(&window)) {
+    let Some(own) = app.windows().into_iter().find(|own| own.owns(&window)) else {
         return false;
-    }
+    };
     let Some(chord) = ide_ui_terminal::chord_of(event) else {
         return false;
     };
@@ -301,21 +291,19 @@ fn handle(event: &NSEvent) -> bool {
     else {
         return false;
     };
-    let own = app.windows.borrow().iter().find(|own| own.owns(&window)).cloned();
-    let in_terminal = own.as_ref().is_some_and(|own| own.focused_view().is_some());
+    let in_terminal = own.focused_view().is_some();
     if acts_on_session(action) && !in_terminal {
         return false;
     }
     let zooms = matches!(action, Action::FontBigger | Action::FontSmaller | Action::FontReset);
-    if zooms && !own.is_some_and(|own| zoom::can_run(&own)) {
+    if zooms && !zoom::can_run(&own) {
         return false;
     }
     perform(action);
     true
 }
 
-/// Whether `action` acts on the terminal session in front, so that in an editor, a browser or an agent tab its chord
-/// goes to that view instead, as ⌘↑ moves to the top of a text.
+/// In an editor, a browser or an agent tab, these chords go to that view instead, as ⌘↑ moves to the top of a text.
 fn acts_on_session(action: Action) -> bool {
     matches!(
         action,
@@ -346,7 +334,6 @@ fn acts_on_session(action: Action) -> bool {
     )
 }
 
-/// Runs `action` on the window in front.
 pub(crate) fn perform(action: Action) {
     if crate::settings::handles(action) {
         return;
@@ -402,7 +389,6 @@ pub(crate) fn perform(action: Action) {
     on_window(&app, &window, action);
 }
 
-/// Runs `action`, one that acts on a window, on `window`.
 fn on_window(app: &crate::state::App, window: &std::rc::Rc<crate::window::Window>, action: Action) {
     match action {
         Action::NewTab => window.new_tab(),
@@ -461,7 +447,6 @@ fn on_window(app: &crate::state::App, window: &std::rc::Rc<crate::window::Window
     }
 }
 
-/// Runs `action`, one that acts on the session in front, on `view`.
 fn on_view(view: Option<&ide_ui_terminal::TerminalView>, action: Action) {
     let scroll = |scroll: ide_terminal::Scroll| {
         if let Some(view) = view {
@@ -531,7 +516,7 @@ fn on_view(view: Option<&ide_ui_terminal::TerminalView>, action: Action) {
     }
 }
 
-/// Runs `action`, one of the command blocks' and bookmarks' (F78, F81, F87), on `view`.
+/// Command blocks and bookmarks (F78, F81, F87).
 fn block_action(view: &ide_ui_terminal::TerminalView, action: Action) {
     match action {
         Action::SelectBlock => {

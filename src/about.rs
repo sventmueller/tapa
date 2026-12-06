@@ -13,7 +13,6 @@ use objc2_foundation::{NSDictionary, NSMutableAttributedString, NSRange, NSURL};
 use splat_i18n::t;
 use term_product::{LICENSES, REPOSITORY};
 
-/// Shows the About panel.
 pub(crate) fn show(mtm: MainThreadMarker) {
     let keys = [
         constant!(NSAboutPanelOptionVersion),
@@ -27,7 +26,6 @@ pub(crate) fn show(mtm: MainThreadMarker) {
     unsafe { NSApplication::sharedApplication(mtm).orderFrontStandardAboutPanelWithOptions(&options) };
 }
 
-/// The repository and the licenses in small, centered type, each name linked to its page.
 fn credits() -> Retained<NSMutableAttributedString> {
     let address = REPOSITORY.trim_start_matches("https://");
     let shown = format!("{address}\n{}", t("Lizenz: MIT oder Apache 2.0"));
@@ -65,7 +63,7 @@ fn credits() -> Retained<NSMutableAttributedString> {
 mod tests {
     use super::*;
 
-    /// The page the link at the UTF-16 index `at` of `text` leads to.
+    /// `at` is a UTF-16 index.
     fn link_at(text: &NSMutableAttributedString, at: usize) -> Option<String> {
         // SAFETY: A null effective range is allowed, and `at` lies inside the text.
         let value =

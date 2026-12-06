@@ -1,6 +1,5 @@
-//! The global hotkey through Carbon's `RegisterEventHotKey`, which, unlike watching every key press, needs no
-//! accessibility permission. A chord's character is found on the keyboard layout in use, so `ctrl+ö` works on a
-//! German keyboard; named keys have fixed key codes.
+//! The global hotkey through Carbon's `RegisterEventHotKey`, which needs no accessibility permission; a chord's
+//! character is found on the keyboard layout in use, so `ctrl+ö` works on a German keyboard.
 
 use std::cell::{Cell, RefCell};
 use std::ffi::c_void;
@@ -64,7 +63,6 @@ thread_local! {
     static REGISTERED: RefCell<Vec<EventHotKeyRef>> = const { RefCell::new(Vec::new()) };
 }
 
-/// Makes `chords` the hotkeys, in place of those before.
 pub(super) fn register(chords: &[Chord]) {
     install_handler();
     REGISTERED.with(|registered| {
@@ -129,7 +127,7 @@ fn install_handler() {
     }
 }
 
-/// Carbon calls this on the main thread for each press of a registered hotkey.
+/// Carbon calls this on the main thread.
 extern "C" fn pressed(_call: EventHandlerCallRef, _event: EventRef, _data: *mut c_void) -> OSStatus {
     ide_core::guarded((), super::toggle);
     NO_ERR
@@ -147,7 +145,7 @@ fn modifiers(chord: &Chord) -> u32 {
     .fold(0, |bits, (_, bit)| bits | bit)
 }
 
-/// The key codes of keys that type no character, the same on every layout.
+/// The same on every layout.
 const NAMED: &[(&str, u16)] = &[
     ("enter", 0x24),
     ("tab", 0x30),
@@ -177,7 +175,6 @@ const NAMED: &[(&str, u16)] = &[
     ("f12", 0x6F),
 ];
 
-/// The key code of `key`: a named key's, or the key that types the character on the layout in use.
 fn key_code(key: &str) -> Option<u16> {
     if let Some((_, code)) = NAMED.iter().find(|(name, _)| *name == key) {
         return Some(*code);
@@ -187,7 +184,6 @@ fn key_code(key: &str) -> Option<u16> {
         .find(|code| typed_by(*code).is_some_and(|typed| typed.to_lowercase() == key))
 }
 
-/// What key `code` types without modifiers on the layout in use.
 fn typed_by(code: u16) -> Option<String> {
     let event = CGEvent::new_keyboard_event(None, code, true)?;
     let mut units = [0u16; 4];

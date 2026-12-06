@@ -1,5 +1,4 @@
-//! Key bindings (F167, without key tables and chains in 1.0): chords such as `cmd+shift+t`, the actions they run,
-//! the defaults, and the conflicts a settings window shows.
+//! Key bindings (F167), without key tables and chains in 1.0.
 
 use std::collections::BTreeMap;
 
@@ -129,13 +128,12 @@ actions! {
 /// A chord and the action it runs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Binding {
-    /// The chord.
+    /// The keys pressed together.
     pub chord: Chord,
-    /// The action.
+    /// What pressing the chord runs.
     pub action: Action,
 }
 
-/// The chords and actions of `default_bindings`.
 const DEFAULTS: &[(&str, Action)] = &[
     ("cmd+n", Action::NewWindow),
     ("cmd+shift+n", Action::NewWorkspace),
@@ -223,8 +221,7 @@ pub fn default_bindings() -> Vec<Binding> {
         .collect()
 }
 
-/// The defaults with the user's `changes` over them: a chord bound anew replaces its default, an empty action
-/// unbinds it.
+/// The defaults with the user's `changes` over them; an empty action unbinds a chord.
 pub(crate) fn merged(changes: &BTreeMap<String, String>) -> (Vec<Binding>, Vec<Warning>) {
     let mut warnings = Vec::new();
     let mut bindings = default_bindings();
@@ -232,7 +229,7 @@ pub(crate) fn merged(changes: &BTreeMap<String, String>) -> (Vec<Binding>, Vec<W
         let chord: Chord = match chord.parse() {
             Ok(chord) => chord,
             Err(error) => {
-                warnings.push(Warning(format!("keys: {error}")));
+                warnings.push(Warning::at("keys", format!("keys: {error}")));
                 continue;
             }
         };
@@ -242,7 +239,7 @@ pub(crate) fn merged(changes: &BTreeMap<String, String>) -> (Vec<Binding>, Vec<W
         }
         match Action::named(action) {
             Some(action) => bindings.push(Binding { chord, action }),
-            None => warnings.push(Warning(format!("keys: no action `{action}`"))),
+            None => warnings.push(Warning::at("keys", format!("keys: no action `{action}`"))),
         }
     }
     (bindings, warnings)

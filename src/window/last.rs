@@ -1,7 +1,5 @@
-//! The frame and sidebar width of the window the user last resized or arranged, which a new window opens with while
-//! the settings' columns and rows are those it was taken under. Kept beside the restored state but apart from it and
-//! also with restoring off, as macOS apps keep their window size when they reopen no windows; sizes are no secret
-//! worth sealing.
+//! The frame and sidebar width of the window last resized or arranged, for new windows. Kept apart from the restored
+//! state and also with restoring off, as macOS apps keep their window size; not sealed, as sizes are no secret.
 
 use std::cell::RefCell;
 use std::path::Path;
@@ -16,7 +14,6 @@ use crate::state::app;
 
 const FILE: &str = "window.json";
 
-/// The window last resized or arranged.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub(crate) struct Last {
     /// Origin and size in screen points.
@@ -35,15 +32,13 @@ fn default_width() -> f64 {
 }
 
 impl Last {
-    /// The frame for a new window under `config`: none once the settings' columns or rows changed, as the user then
-    /// asked for that size.
+    /// None once the settings' columns or rows changed, as the user then asked for that size.
     fn frame_for(&self, config: &Config) -> Option<[f64; 4]> {
         let [_, _, width, height] = self.frame;
         let same = self.columns == config.window.columns && self.rows == config.window.rows;
         (same && width > 0.0 && height > 0.0).then_some(self.frame)
     }
 
-    /// The sidebar for a new window under `config`: shown as the settings say, as wide as it was last.
     fn look_for(this: Option<&Last>, config: &Config) -> Look {
         let width = this.map_or(geometry::SIDEBAR_WIDTH, |last| last.sidebar_width);
         Look {
@@ -53,7 +48,6 @@ impl Last {
     }
 }
 
-/// What is known, read from the file the first time, and whether it changed since it was written.
 #[derive(Default)]
 struct Kept {
     read: bool,
@@ -66,21 +60,36 @@ thread_local! {
 }
 
 fn with<R>(f: impl FnOnce(&mut Kept) -> R) -> R {
-    KEPT.with(|kept| {
-        let mut kept = kept.borrow_mut();
-        if !kept.read {
-            kept.read = true;
-            kept.last = read(&crate::restore::folder().join(FILE));
+    if !KEPT.with(|kept| kept.borrow().read) {
+        let last = read(&crate::restore::folder().join(FILE));
+        KEPT.with(|kept| {
+            let mut kept = kept.borrow_mut();
+            if !kept.read {
+                kept.read = true;
+                kept.last = last;
+            }
+        });
+    }
+    KEPT.with(|kept| f(&mut kept.borrow_mut()))
+}
+
+impl Kept {
+    fn remember(&mut self, last: Last) {
+        if self.last != Some(last) {
+            self.last = Some(last);
+            self.changed = true;
         }
-        f(&mut kept)
-    })
+    }
+
+    fn take_changed(&mut self) -> Option<Last> {
+        self.last.filter(|_| std::mem::take(&mut self.changed))
+    }
 }
 
 fn read(path: &Path) -> Option<Last> {
     serde_json::from_slice(&std::fs::read(path).ok()?).ok()
 }
 
-/// Takes `frame`'s window as the last one, unless it fills the screen in full-screen mode.
 pub(super) fn remember(frame: &TabWindow, look: Look) {
     let full_screen = frame
         .ns
@@ -97,15 +106,9 @@ pub(super) fn remember(frame: &TabWindow, look: Look) {
         columns: config.window.columns,
         rows: config.window.rows,
     };
-    with(|kept| {
-        if kept.last != Some(last) {
-            kept.last = Some(last);
-            kept.changed = true;
-        }
-    });
+    with(|kept| kept.remember(last));
 }
 
-/// Takes the window in front as the last one and writes what changed since it was last written.
 pub(crate) fn store() {
     if let Some(window) = crate::state::try_app()
         .and_then(|app| app.front())
@@ -114,7 +117,7 @@ pub(crate) fn store() {
     {
         remember(&front, front.look());
     }
-    let Some(last) = with(|kept| kept.last.filter(|_| std::mem::take(&mut kept.changed))) else {
+    let Some(last) = with(Kept::take_changed) else {
         return;
     };
     let dir = crate::restore::folder();
@@ -126,7 +129,6 @@ pub(crate) fn store() {
     }
 }
 
-/// The frame a new window takes, if the last one's still fits the settings.
 pub(super) fn frame(config: &Config) -> Option<NSRect> {
     let [x, y, width, height] = with(|kept| kept.last)?.frame_for(config)?;
     Some(NSRect::new(
@@ -135,7 +137,6 @@ pub(super) fn frame(config: &Config) -> Option<NSRect> {
     ))
 }
 
-/// The sidebar a new window shows.
 pub(super) fn look(config: &Config) -> Look {
     Last::look_for(with(|kept| kept.last).as_ref(), config)
 }
@@ -180,6 +181,35 @@ mod tests {
             ..last()
         };
         assert!((Last::look_for(Some(&wide), &config).width - geometry::SIDEBAR_MAX).abs() < f64::EPSILON);
+    }
+
+    #[test]
+    fn a_size_is_written_once_after_each_change() {
+        let mut kept = Kept::default();
+        assert_eq!(kept.take_changed(), None);
+        kept.remember(last());
+        assert_eq!(kept.take_changed(), Some(last()));
+        assert_eq!(kept.take_changed(), None, "written already");
+        kept.remember(last());
+        assert_eq!(kept.take_changed(), None, "the same size again is no change");
+        let moved = Last {
+            frame: [0.0, 0.0, 800.0, 600.0],
+            ..last()
+        };
+        kept.remember(moved);
+        assert_eq!(kept.take_changed(), Some(moved));
+    }
+
+    #[test]
+    fn a_file_that_is_not_there_or_not_json_reads_as_nothing() {
+        let dir = std::env::temp_dir().join(format!("tapa-last-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert_eq!(read(&dir.join("missing.json")), None);
+        std::fs::write(dir.join(FILE), b"not json").unwrap();
+        assert_eq!(read(&dir.join(FILE)), None);
+        std::fs::write(dir.join(FILE), serde_json::to_vec(&last()).unwrap()).unwrap();
+        assert_eq!(read(&dir.join(FILE)), Some(last()));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

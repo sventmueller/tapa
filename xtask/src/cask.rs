@@ -2,6 +2,8 @@
 
 use term_product::{BUNDLE_ID, CASK, NAME};
 
+use crate::Error;
+
 use crate::services::SERVICES;
 
 const DRY_RUN_HOMEPAGE: &str = "https://example.invalid/";
@@ -9,12 +11,11 @@ const DRY_RUN_HOMEPAGE: &str = "https://example.invalid/";
 /// The cask's description, which Homebrew's style wants without the app's name and the platform.
 const DESCRIPTION: &str = "Fast, native terminal with workspaces and agents";
 
-/// The homepage a run writes into the Cask, `term_product::HOMEPAGE`.
-pub(crate) fn homepage(dry_run: bool) -> Result<&'static str, String> {
+pub(crate) fn homepage(dry_run: bool) -> Result<&'static str, Error> {
     homepage_of(term_product::HOMEPAGE, dry_run)
 }
 
-fn homepage_of(homepage: &'static str, dry_run: bool) -> Result<&'static str, String> {
+fn homepage_of(homepage: &'static str, dry_run: bool) -> Result<&'static str, Error> {
     match (homepage.is_empty(), dry_run) {
         (false, _) => Ok(homepage),
         (true, true) => Ok(DRY_RUN_HOMEPAGE),
@@ -22,23 +23,18 @@ fn homepage_of(homepage: &'static str, dry_run: bool) -> Result<&'static str, St
     }
 }
 
-/// The Cask's file name in a tap's `Casks/` folder.
 pub(crate) fn file_name() -> String {
     format!("{CASK}.rb")
 }
 
-/// What the Cask of a release says.
 pub(crate) struct Release<'a> {
     pub(crate) version: &'a str,
-    /// The disk image's SHA-256 checksum.
     pub(crate) sha256: &'a str,
-    /// The releases page, see `term_product::RELEASES`.
     pub(crate) releases: &'a str,
     pub(crate) homepage: &'a str,
 }
 
-/// The Cask. Sparkle updates the app in place, so Homebrew leaves updating to it (`auto_updates`); `zap` names what
-/// [`zap`] lists.
+/// Sparkle updates the app in place, so Homebrew leaves updating to it (`auto_updates`).
 pub(crate) fn cask(release: &Release) -> String {
     let Release {
         version,
@@ -76,8 +72,8 @@ end
     )
 }
 
-/// What the app and its XPC services leave below the home folder: the app's folders as `src/migrate.rs` lists them
-/// with its defaults, and each sandboxed service's container, sorted as Homebrew's style wants.
+/// The app's folders as `src/migrate.rs` lists them, its defaults and each sandboxed service's container, sorted as
+/// Homebrew's style wants.
 fn zap() -> Vec<String> {
     let mut paths: Vec<String> = [
         "Application Support/{}",

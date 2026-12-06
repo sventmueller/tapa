@@ -1,7 +1,5 @@
-//! The r/CLI comparison on this Mac (E26), for Tapa, the pinned Ghostty and Alacritty: start, memory idle and after
-//! output, throughput by kind of output, cursor addressing, answer latency idle and under a flood, and CPU at a steady
-//! trickle. `perf probe` measures inside each terminal; this side starts them, keeps the results, prints the table and,
-//! with `--gate`, fails unless Tapa is ahead of the best of the others in every row.
+//! The r/CLI comparison on this Mac (E26) of Tapa, the pinned Ghostty and Alacritty; `perf probe` measures inside each
+//! terminal.
 
 use std::collections::BTreeMap;
 use std::io::Write;
@@ -14,14 +12,12 @@ use crate::perf::{COLUMNS, ROWS, quoted};
 use crate::perf_terminal::Terminal;
 use crate::target_dir;
 
-/// The size of each throughput file, and of the cursor addressing file.
 const THROUGHPUT_BYTES: usize = 64 << 20;
 const CURSOR_BYTES: usize = 4 << 20;
 
-/// A row of the table: what it measures and which way is better. The gate wants Tapa ahead of the best of the others
-/// in every row (E26), or within `OWN_TOLERANCE` of its own value in another row of the same run where the row says
-/// so; the goal beyond that is a theoretical foot, which runs only on Linux: foot's ratio to Alacritty in the r/CLI
-/// post's table applied to Alacritty's value of the same run, where the post has one.
+/// The gate wants Tapa ahead of the best of the others in every row (E26), or where `own` says so within
+/// `OWN_TOLERANCE` of another row of its own; the theoretical foot applies foot's ratio to Alacritty in the r/CLI table
+/// to this run's Alacritty value.
 struct Row {
     key: &'static str,
     label: &'static str,
@@ -30,12 +26,10 @@ struct Row {
     lower_is_better: bool,
     /// foot's value over Alacritty's in the r/CLI table.
     foot: Option<f64>,
-    /// The row of the same run whose value of Tapa's this row's must stay within `OWN_TOLERANCE` of; the gate then
-    /// leaves the others' best out.
+    /// Gated against this row of Tapa's own in the same run instead of the others' best.
     own: Option<&'static str>,
 }
 
-/// How far a row gated against another row of Tapa's may fall behind it.
 const OWN_TOLERANCE: f64 = 0.05;
 
 const fn row(key: &'static str, label: &'static str, unit: &'static str, decimals: usize, lower: bool) -> Row {
@@ -60,7 +54,7 @@ const fn foot(mut row: Row, foot: f64, alacritty: f64) -> Row {
     row
 }
 
-/// The rows, with foot's and Alacritty's values of the r/CLI table (Linux, another machine) for the ratio.
+/// foot's and Alacritty's values are the r/CLI table's, measured on Linux on another machine.
 const TABLE: [Row; 14] = [
     foot(row("start_ms", "Start to first window", "ms", 0, true), 28.0, 82.0),
     foot(
@@ -127,7 +121,6 @@ const TABLE: [Row; 14] = [
     foot(row("cpu_percent", "CPU at steady 250 lines/s", "%", 1, true), 7.5, 3.4),
 ];
 
-/// The samples of every row of one terminal.
 type Metrics = BTreeMap<String, Vec<f64>>;
 
 struct Options {
@@ -208,10 +201,9 @@ fn baseline(dir: &Path, columns: &[(String, bool, Metrics)], renew: bool) -> Res
     Ok(None)
 }
 
-/// Runs `perf probe` inside a new instance of `terminal` and returns what it measured.
 fn probe(terminal: &Terminal, dir: &Path, runs: usize) -> Result<Value, String> {
     for file in ["probe.json", "probe.err"] {
-        let _ = std::fs::remove_file(dir.join(file));
+        crate::files::remove_if_present(dir.join(file))?;
     }
     let program = terminal.program.file_name().ok_or("no program name")?;
     let script = dir.join("probe.command");
@@ -241,7 +233,6 @@ fn probe(terminal: &Terminal, dir: &Path, runs: usize) -> Result<Value, String> 
     Err(std::fs::read_to_string(dir.join("probe.err")).unwrap_or_else(|_| "the probe left no result".into()))
 }
 
-/// The probe's results and the starts as samples per row.
 fn metrics(result: &Value, starts: &[Duration]) -> Metrics {
     let numbers = |v: &Value| -> Vec<f64> { v.as_array().into_iter().flatten().filter_map(Value::as_f64).collect() };
     let megabytes = |v: &Value| vec![v.as_f64().unwrap_or(f64::NAN) / 1e6];
@@ -278,7 +269,7 @@ fn metrics(result: &Value, starts: &[Duration]) -> Metrics {
     metrics
 }
 
-/// The median of `samples` and half their range relative to it, in percent.
+/// Half the range is relative to the median, in percent.
 fn summary(samples: &[f64]) -> (f64, f64) {
     let mut sorted: Vec<f64> = samples.iter().copied().filter(|v| v.is_finite()).collect();
     sorted.sort_by(f64::total_cmp);
@@ -292,7 +283,6 @@ fn summary(samples: &[f64]) -> (f64, f64) {
     (median, spread)
 }
 
-/// The results side by side as a Markdown table, and the rows in which Tapa misses the gate if it runs.
 fn table(
     columns: &[(String, bool, Metrics)],
     baseline: Option<&(String, Metrics)>,
@@ -337,7 +327,6 @@ fn table(
     (table, failures)
 }
 
-/// How Tapa's median fares in a row: ahead of the best of the others, and against the theoretical foot.
 struct Verdict {
     ahead: bool,
     lead: String,
@@ -387,7 +376,6 @@ fn judge(row: &Row, columns: &[(String, bool, Metrics)]) -> Verdict {
     Verdict { ahead, lead, foot }
 }
 
-/// Tapa's `value` in `row` against its `reference` in the row `own` of the same run.
 fn judge_own(row: &Row, own: &str, value: Option<f64>, reference: Option<f64>) -> Verdict {
     let label = TABLE
         .iter()
@@ -412,7 +400,6 @@ fn judge_own(row: &Row, own: &str, value: Option<f64>, reference: Option<f64>) -
     }
 }
 
-/// Appends one line, or one jump, of a kind of output.
 type Piece = fn(&mut Random, &mut Vec<u8>);
 
 /// A tiny xorshift generator, so the files are the same on every run.
@@ -431,7 +418,6 @@ impl Random {
     }
 }
 
-/// The files the probe writes into the terminal, made once.
 fn data(dir: &Path) -> Result<(), String> {
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     let kinds: [(&str, usize, Piece); 5] = [
@@ -471,7 +457,6 @@ fn sgr256_line(random: &mut Random, out: &mut Vec<u8>) {
     colour_line(random, out, false);
 }
 
-/// Runs of a few characters, each after a change of colour or attributes; `true_colour` mixes in 24-bit colours.
 fn colour_line(random: &mut Random, out: &mut Vec<u8>, true_colour: bool) {
     for _ in 0..8 + random.below(24) {
         let _ = match random.below(4) {
@@ -494,7 +479,6 @@ fn colour_line(random: &mut Random, out: &mut Vec<u8>, true_colour: bool) {
     out.extend_from_slice(b"\x1b[0m\n");
 }
 
-/// CJK ideographs, kana and hangul (two cells each), emoji, and Latin letters with a combining accent.
 fn cjk_line(random: &mut Random, out: &mut Vec<u8>) {
     for _ in 0..40 + random.below(40) {
         let (first, span) = match random.below(5) {
@@ -523,7 +507,7 @@ fn cursor_jump(random: &mut Random, out: &mut Vec<u8>) {
 mod tests {
     use super::*;
 
-    /// Tapa's and Ghostty's plain ASCII and ASCII after an image, in MB/s.
+    /// In MB/s.
     fn columns(ascii: f64, after_image: f64) -> Vec<(String, bool, Metrics)> {
         let metrics = |ascii: f64, image: f64| {
             Metrics::from([
@@ -564,5 +548,92 @@ mod tests {
             "throughput": { "ascii_image": { "bytes": 64_000_000, "ms": [250.0, 200.0] } }
         });
         assert_eq!(metrics(&result, &[])["ascii_image_mbs"], [256.0, 320.0]);
+    }
+
+    #[test]
+    fn a_rows_summary_is_the_median_of_the_finite_samples_and_half_their_range() {
+        assert_eq!(summary(&[10.0, 30.0, 20.0, f64::NAN]), (20.0, 50.0));
+        assert_eq!(summary(&[0.0, 0.0]), (0.0, 0.0), "no spread around a median of zero");
+        let (median, spread) = summary(&[]);
+        assert!(median.is_nan() && spread == 0.0);
+    }
+
+    #[test]
+    fn the_options_take_runs_the_gate_the_baseline_and_terminals() {
+        let args = |list: &[&str]| list.iter().map(|arg| arg.to_string()).collect::<Vec<_>>();
+        let plain = options(&[]).unwrap();
+        assert_eq!((plain.runs, plain.gate, plain.baseline), (20, false, false));
+        assert_eq!(plain.terminals, ["tapa"]);
+        let given = options(&args(&["--runs", "5", "--gate", "ghostty", "--baseline", "alacritty"])).unwrap();
+        assert_eq!((given.runs, given.gate, given.baseline), (5, true, true));
+        assert_eq!(given.terminals, ["ghostty", "alacritty"]);
+        assert!(options(&args(&["--runs"])).is_err());
+        assert!(options(&args(&["--runs", "many"])).is_err());
+    }
+
+    #[test]
+    fn the_table_has_a_column_per_terminal_the_baseline_and_the_gate_and_a_line_per_row() {
+        let start = |ms: Vec<f64>| Metrics::from([("start_ms".to_string(), ms)]);
+        let columns = vec![
+            ("Tapa".to_string(), true, start(vec![90.0, 100.0, 110.0])),
+            ("Alacritty".to_string(), false, start(vec![120.0])),
+        ];
+        let baseline = ("Tapa".to_string(), start(vec![95.0]));
+        let (text, failures) = table(&columns, Some(&baseline), true);
+        let lines: Vec<&str> = text.lines().collect();
+        assert_eq!(
+            lines[0],
+            "| Metric | Tapa | Alacritty | Tapa (baseline) | Theoretical foot | Gate: ahead of the best |"
+        );
+        assert_eq!(lines[1], format!("|{}", "---|".repeat(6)));
+        assert_eq!(lines.len(), 2 + TABLE.len());
+        let first = TABLE[0].label;
+        let start_line = lines
+            .iter()
+            .find(|line| line.starts_with(&format!("| {first} |")))
+            .unwrap();
+        assert!(
+            start_line.contains("±10 %"),
+            "the spread of Tapa's starts: {start_line}"
+        );
+        assert!(start_line.contains("✓ -17 %"), "{start_line}");
+        assert!(!failures.contains(&first.to_string()));
+        assert!(
+            failures.contains(&TABLE[1].label.to_string()),
+            "a row without samples fails the gate"
+        );
+        let (ungated, none) = table(&columns, None, false);
+        assert!(none.is_empty() && !ungated.lines().next().unwrap().contains("Gate"));
+    }
+
+    #[test]
+    fn the_output_files_are_the_same_on_every_run_and_well_formed() {
+        let made = |piece: Piece| {
+            let mut random = Random(0x9e37_79b9_7f4a_7c15);
+            let mut out = Vec::new();
+            for _ in 0..50 {
+                piece(&mut random, &mut out);
+            }
+            out
+        };
+        for piece in [ascii_line as Piece, sgr_line, sgr256_line, cjk_line] {
+            let out = made(piece);
+            assert_eq!(out, made(piece), "deterministic");
+            assert_eq!(out.iter().filter(|b| **b == b'\n').count(), 50, "one line per piece");
+            assert!(std::str::from_utf8(&out).is_ok());
+        }
+        let coloured = String::from_utf8(made(sgr256_line)).unwrap();
+        assert!(
+            coloured.lines().all(|line| line.ends_with("\x1b[0m")),
+            "every line resets its colours"
+        );
+        assert!(!coloured.contains("38;2;"), "no 24-bit colour in the 256-colour file");
+        assert!(String::from_utf8(made(sgr_line)).unwrap().contains("38;2;"));
+        let jumps = String::from_utf8(made(cursor_jump)).unwrap();
+        for jump in jumps.split("\x1b[").skip(1) {
+            let (row, rest) = jump.split_once(';').unwrap();
+            let column: u32 = rest.split_once('H').unwrap().0.parse().unwrap();
+            assert!((1..=ROWS).contains(&row.parse().unwrap()) && (1..=COLUMNS).contains(&column));
+        }
     }
 }

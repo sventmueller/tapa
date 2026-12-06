@@ -1,40 +1,50 @@
-//! How tasks start programs: `System` runs them; tests hand in `fake::Fake`, which starts nothing, answers in their
-//! place and keeps the list of what it was asked to run.
+//! How tasks start programs, so that tests can hand in `fake::Fake`, which starts nothing.
 
 use std::process::{Command, ExitStatus, Output, Stdio};
 
-/// What starts the programs of a task.
+use crate::Error;
+
 pub(crate) trait Shell {
-    /// Runs `cmd` with the terminal as its output and waits for its exit.
     fn status(&mut self, cmd: &mut Command) -> std::io::Result<ExitStatus>;
 
-    /// Runs `cmd` and collects its standard output, and its standard error unless `cmd` sends that elsewhere.
     fn output(&mut self, cmd: &mut Command) -> std::io::Result<Output>;
 
-    /// Runs `cmd`; an error names it, and its exit status if it ran.
-    fn run(&mut self, cmd: &mut Command) -> Result<(), String> {
-        let status = self.status(cmd).map_err(|e| format!("{cmd:?}: {e}"))?;
+    fn run(&mut self, cmd: &mut Command) -> Result<(), Error> {
+        let status = self.status(cmd).map_err(|source| spawn(cmd, source))?;
         if status.success() {
             Ok(())
         } else {
-            Err(format!("{cmd:?} failed with {status}"))
+            Err(failed(cmd, status))
         }
     }
 
-    /// What `cmd` printed, with its standard error on the terminal; an error when it failed.
-    fn stdout(&mut self, cmd: &mut Command) -> Result<String, String> {
+    /// Standard error goes to the terminal.
+    fn stdout(&mut self, cmd: &mut Command) -> Result<String, Error> {
         let out = self
             .output(cmd.stderr(Stdio::inherit()))
-            .map_err(|e| format!("{cmd:?}: {e}"))?;
+            .map_err(|source| spawn(cmd, source))?;
         if out.status.success() {
             Ok(String::from_utf8_lossy(&out.stdout).into_owned())
         } else {
-            Err(format!("{cmd:?} failed with {}", out.status))
+            Err(failed(cmd, out.status))
         }
     }
 }
 
-/// The shell that runs the programs on this Mac.
+pub(crate) fn spawn(cmd: &Command, source: std::io::Error) -> Error {
+    Error::Spawn {
+        command: format!("{cmd:?}"),
+        source,
+    }
+}
+
+pub(crate) fn failed(cmd: &Command, status: ExitStatus) -> Error {
+    Error::Failed {
+        command: format!("{cmd:?}"),
+        status,
+    }
+}
+
 pub(crate) struct System;
 
 impl Shell for System {
@@ -51,21 +61,90 @@ impl Shell for System {
 pub(crate) mod fake {
     use std::ffi::OsStr;
     use std::os::unix::process::ExitStatusExt;
-    use std::path::PathBuf;
+    use std::path::{Path, PathBuf};
     use std::process::{Command, ExitStatus, Output};
 
     use super::Shell;
 
-    /// A command as one line: the program and its arguments, separated by spaces.
-    pub(crate) fn line(cmd: &Command) -> String {
-        std::iter::once(cmd.get_program())
-            .chain(cmd.get_args())
-            .map(|part| part.to_string_lossy())
-            .collect::<Vec<_>>()
-            .join(" ")
+    #[derive(Clone, PartialEq, Eq)]
+    pub(crate) struct Call {
+        pub(crate) program: String,
+        pub(crate) args: Vec<String>,
     }
 
-    /// The value `cmd` sets for the environment variable `key`, if it sets one.
+    impl Call {
+        pub(crate) fn of(cmd: &Command) -> Call {
+            Call {
+                program: cmd.get_program().to_string_lossy().into_owned(),
+                args: cmd.get_args().map(|arg| arg.to_string_lossy().into_owned()).collect(),
+            }
+        }
+
+        /// By that name or a path that ends in it.
+        pub(crate) fn runs(&self, program: &str) -> bool {
+            self.program == program || Path::new(&self.program).file_name().is_some_and(|name| name == program)
+        }
+
+        pub(crate) fn is(&self, program: &str, args: &[&str]) -> bool {
+            self.runs(program) && starts_with(&self.args, args)
+        }
+
+        pub(crate) fn git(&self, args: &[&str]) -> bool {
+            self.is("git", &["-C"]) && self.args.get(2..).is_some_and(|rest| starts_with(rest, args))
+        }
+
+        pub(crate) fn has(&self, args: &[&str]) -> bool {
+            args.is_empty() || self.args.windows(args.len()).any(|run| starts_with(run, args))
+        }
+
+        pub(crate) fn after(&self, flag: &str) -> Option<&str> {
+            let at = self.args.iter().position(|arg| arg == flag)?;
+            self.args.get(at + 1).map(String::as_str)
+        }
+
+        pub(crate) fn line(&self) -> String {
+            std::iter::once(&self.program)
+                .chain(&self.args)
+                .map(String::as_str)
+                .collect::<Vec<_>>()
+                .join(" ")
+        }
+    }
+
+    fn starts_with(args: &[String], prefix: &[&str]) -> bool {
+        args.len() >= prefix.len() && args.iter().zip(prefix).all(|(arg, wanted)| arg == wanted)
+    }
+
+    impl std::fmt::Debug for Call {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            write!(f, "{:?}", self.line())
+        }
+    }
+
+    impl std::fmt::Display for Call {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.write_str(&self.line())
+        }
+    }
+
+    impl PartialEq<str> for Call {
+        fn eq(&self, other: &str) -> bool {
+            self.line() == other
+        }
+    }
+
+    impl PartialEq<&str> for Call {
+        fn eq(&self, other: &&str) -> bool {
+            self.line() == *other
+        }
+    }
+
+    impl PartialEq<String> for Call {
+        fn eq(&self, other: &String) -> bool {
+            self.line() == *other
+        }
+    }
+
     pub(crate) fn env(cmd: &Command, key: &str) -> Option<String> {
         cmd.get_envs()
             .find(|(name, _)| *name == key)
@@ -73,7 +152,7 @@ pub(crate) mod fake {
             .map(|value| value.to_string_lossy().into_owned())
     }
 
-    /// The argument after `flag`, or the last one without a flag.
+    /// Without a flag, the last argument.
     pub(crate) fn arg(cmd: &Command, flag: Option<&str>) -> PathBuf {
         let args: Vec<&OsStr> = cmd.get_args().collect();
         let found = match flag {
@@ -83,26 +162,44 @@ pub(crate) mod fake {
         PathBuf::from(found.expect("the command has the argument"))
     }
 
-    /// An empty folder of its own for the test `name`.
     pub(crate) fn scratch(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("xtask-{name}-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
+        if dir.exists() {
+            std::fs::remove_dir_all(&dir).unwrap();
+        }
         std::fs::create_dir_all(&dir).unwrap();
         dir
     }
 
-    /// What a fake program does: its exit code and what it prints.
+    /// Exit code and what it prints.
     pub(crate) type Answer = (i32, String);
 
-    /// A shell that runs nothing: `answer` stands in for each program, given the command and its line, and may leave
-    /// the files behind the real program would.
+    pub(crate) fn for_real(cmd: &Command) -> Answer {
+        let mut copy = Command::new(cmd.get_program());
+        copy.args(cmd.get_args()).stderr(std::process::Stdio::null());
+        if let Some(dir) = cmd.get_current_dir() {
+            copy.current_dir(dir);
+        }
+        for (key, value) in cmd.get_envs() {
+            match value {
+                Some(value) => copy.env(key, value),
+                None => copy.env_remove(key),
+            };
+        }
+        let out = copy.output().expect("the program starts");
+        (
+            out.status.code().unwrap_or(1),
+            String::from_utf8_lossy(&out.stdout).into_owned(),
+        )
+    }
+
+    /// `answer` stands in for each program and may leave the files behind the real program would.
     pub(crate) struct Fake<F> {
-        /// Every command it was handed, by `line`.
-        pub(crate) commands: Vec<String>,
+        pub(crate) commands: Vec<Call>,
         answer: F,
     }
 
-    impl<F: FnMut(&Command, &str) -> Answer> Fake<F> {
+    impl<F: FnMut(&Command, &Call) -> Answer> Fake<F> {
         pub(crate) fn new(answer: F) -> Self {
             Fake {
                 commands: Vec::new(),
@@ -111,19 +208,26 @@ pub(crate) mod fake {
         }
 
         fn answer(&mut self, cmd: &Command) -> Answer {
-            let line = line(cmd);
-            let answer = (self.answer)(cmd, &line);
-            self.commands.push(line);
+            let call = Call::of(cmd);
+            let answer = (self.answer)(cmd, &call);
+            self.commands.push(call);
             answer
         }
 
-        /// The commands whose program is `program`.
-        pub(crate) fn of(&self, program: &str) -> Vec<&str> {
+        pub(crate) fn of(&self, program: &str) -> Vec<String> {
             self.commands
                 .iter()
-                .map(String::as_str)
-                .filter(|line| line.split(' ').next() == Some(program))
+                .filter(|call| call.runs(program))
+                .map(Call::line)
                 .collect()
+        }
+
+        pub(crate) fn position(&self, wanted: impl Fn(&Call) -> bool) -> Option<usize> {
+            self.commands.iter().position(wanted)
+        }
+
+        pub(crate) fn count(&self, wanted: impl Fn(&Call) -> bool) -> usize {
+            self.commands.iter().filter(|call| wanted(call)).count()
         }
     }
 
@@ -131,7 +235,7 @@ pub(crate) mod fake {
         ExitStatus::from_raw(code << 8)
     }
 
-    impl<F: FnMut(&Command, &str) -> Answer> Shell for Fake<F> {
+    impl<F: FnMut(&Command, &Call) -> Answer> Shell for Fake<F> {
         fn status(&mut self, cmd: &mut Command) -> std::io::Result<ExitStatus> {
             Ok(exit(self.answer(cmd).0))
         }
@@ -154,13 +258,16 @@ mod tests {
 
     #[test]
     fn a_failing_program_is_an_error_naming_the_command_and_its_status() {
-        let mut sh = Fake::new(|_: &Command, line: &str| match line {
-            "true" => (0, "printed\n".into()),
-            _ => (3, String::new()),
+        let mut sh = Fake::new(|_: &Command, call: &Call| {
+            if call.is("true", &[]) {
+                (0, "printed\n".into())
+            } else {
+                (3, String::new())
+            }
         });
-        assert_eq!(sh.run(&mut Command::new("true")), Ok(()));
+        sh.run(&mut Command::new("true")).unwrap();
         assert_eq!(sh.stdout(&mut Command::new("true")).unwrap(), "printed\n");
-        let failed = sh.run(Command::new("false").arg("-x")).unwrap_err();
+        let failed = sh.run(Command::new("false").arg("-x")).unwrap_err().to_string();
         assert!(
             failed.contains("\"false\" \"-x\"") && failed.ends_with("exit status: 3"),
             "{failed}"
@@ -168,6 +275,7 @@ mod tests {
         assert!(
             sh.stdout(&mut Command::new("false"))
                 .unwrap_err()
+                .to_string()
                 .contains("exit status: 3")
         );
         assert_eq!(sh.commands, ["true", "true", "false -x", "false"]);
@@ -181,10 +289,15 @@ mod tests {
             System
                 .run(&mut Command::new("/usr/bin/false"))
                 .unwrap_err()
+                .to_string()
                 .contains("failed with")
         );
         let missing = System.run(&mut Command::new("/nonexistent/program")).unwrap_err();
-        assert!(missing.starts_with("\"/nonexistent/program\": "), "{missing}");
+        assert!(matches!(missing, Error::Spawn { .. }), "{missing}");
+        assert!(
+            missing.to_string().starts_with("\"/nonexistent/program\": "),
+            "{missing}"
+        );
         assert!(System.stdout(&mut Command::new("/nonexistent/program")).is_err());
     }
 
@@ -194,7 +307,12 @@ mod tests {
         cmd.args(["build", "--release"])
             .env("GGML_NATIVE", "OFF")
             .env_remove("RUSTC");
-        assert_eq!(line(&cmd), "cargo build --release");
+        let call = Call::of(&cmd);
+        assert_eq!(call, "cargo build --release");
+        assert!(call.is("cargo", &["build"]) && call.has(&["--release"]) && !call.is("cargo", &["--release"]));
+        assert_eq!(call.after("build"), Some("--release"));
+        let git = Call::of(Command::new("/usr/bin/git").args(["-C", "/repo", "push", "--atomic"]));
+        assert!(git.git(&["push"]) && !git.git(&["/repo"]) && git.runs("git"));
         assert_eq!(env(&cmd, "GGML_NATIVE").as_deref(), Some("OFF"));
         assert_eq!(env(&cmd, "RUSTC"), None);
         assert_eq!(env(&cmd, "PATH"), None);

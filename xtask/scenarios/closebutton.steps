@@ -1,0 +1,4 @@
+# The close button of the last window asks nothing for an idle shell and would quit the app.
+closebutton:idle
+expectout:0 questions
+expectout:quits the app

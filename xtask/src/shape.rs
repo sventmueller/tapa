@@ -1,17 +1,13 @@
-//! The shape of types (B7): the line cap of files can be met by spreading one type's `impl` over many files, so the
-//! methods of a type are counted over its whole crate, and the fields of a struct are counted too. Methods inside
-//! `define_class!` stay out of the count, as AppKit needs them on the class itself.
+//! The shape of types (B7): methods count over the whole crate, since spreading a type's `impl` over many files would
+//! meet the line cap; methods inside `define_class!` stay out, as AppKit needs them on the class itself.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-/// The most inherent methods a type may have within its crate.
 pub(crate) const MOST_METHODS: usize = 100;
 
-/// The most named fields a struct may have.
 pub(crate) const MOST_FIELDS: usize = 30;
 
-/// The crate `file` belongs to: the folder below `crates/`, else the top folder below `root`.
 pub(crate) fn crate_of(root: &Path, file: &Path) -> String {
     let relative = file.strip_prefix(root).unwrap_or(file);
     let mut parts = relative
@@ -24,7 +20,6 @@ pub(crate) fn crate_of(root: &Path, file: &Path) -> String {
     }
 }
 
-/// The lines of `text` that `define_class!` does not enclose, as `(line, text)`.
 fn outside_define_class(text: &str) -> Vec<(usize, &str)> {
     let mut kept = Vec::new();
     let mut depth = 0i64;
@@ -42,7 +37,6 @@ fn outside_define_class(text: &str) -> Vec<(usize, &str)> {
     kept
 }
 
-/// How many more brackets `line` opens than it closes, outside strings and comments.
 fn brackets(line: &str) -> i64 {
     let code = line.split("//").next().unwrap_or(line);
     let mut balance = 0;
@@ -61,7 +55,6 @@ fn brackets(line: &str) -> i64 {
     balance
 }
 
-/// The type an inherent `impl` header names, `None` for a trait's `impl` or another line.
 fn inherent_impl(line: &str) -> Option<&str> {
     let rest = line.trim_start().strip_prefix("impl")?;
     if !line.trim_end().ends_with('{') || line.contains(" for ") {
@@ -90,7 +83,6 @@ fn inherent_impl(line: &str) -> Option<&str> {
     (end > 0).then(|| &name[..end])
 }
 
-/// Whether `line` declares a method at `indent`.
 fn method(line: &str, indent: usize) -> bool {
     let Some(rest) = line.strip_prefix(&" ".repeat(indent)) else {
         return false;
@@ -112,7 +104,6 @@ fn method(line: &str, indent: usize) -> bool {
     rest.starts_with("fn ")
 }
 
-/// The type a struct with named fields declares on `line`, with its indentation.
 fn named_struct(line: &str) -> Option<(&str, usize)> {
     let indent = line.len() - line.trim_start().len();
     let mut rest = line.trim_start();
@@ -133,7 +124,6 @@ fn named_struct(line: &str) -> Option<(&str, usize)> {
     (end > 0).then(|| (&rest[..end], indent))
 }
 
-/// Whether `line` is a named field at `indent`.
 fn field(line: &str, indent: usize) -> bool {
     let Some(rest) = line.strip_prefix(&" ".repeat(indent)) else {
         return false;
@@ -152,8 +142,6 @@ fn field(line: &str, indent: usize) -> bool {
     end > 0 && rest[end..].trim_start().starts_with(':') && !rest[end..].trim_start().starts_with("::")
 }
 
-/// Counts in `text` the methods of each inherent `impl` into `methods` and returns the structs over `MOST_FIELDS`
-/// with their field count and line.
 fn count(text: &str, methods: &mut BTreeMap<String, usize>) -> Vec<(String, usize, usize)> {
     let lines = outside_define_class(text);
     let mut wide = Vec::new();
@@ -189,8 +177,6 @@ fn count(text: &str, methods: &mut BTreeMap<String, usize>) -> Vec<(String, usiz
     wide
 }
 
-/// Every type in `files` with more than `MOST_METHODS` inherent methods in its crate or more than `MOST_FIELDS`
-/// fields, as a line for the report.
 pub(crate) fn broken(root: &Path, files: &[PathBuf]) -> Result<Vec<String>, String> {
     let mut methods: BTreeMap<(String, String), usize> = BTreeMap::new();
     let mut broken = Vec::new();
@@ -218,7 +204,7 @@ pub(crate) fn broken(root: &Path, files: &[PathBuf]) -> Result<Vec<String>, Stri
     Ok(broken)
 }
 
-/// Every line of `text` outside comments that holds the product's name `name` (E19), as `(line, text)`.
+/// Outside comments (E19).
 pub(crate) fn product_names<'a>(text: &'a str, name: &str, comment: &str) -> Vec<(usize, &'a str)> {
     text.lines()
         .enumerate()

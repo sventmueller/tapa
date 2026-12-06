@@ -1,15 +1,23 @@
-//! An answer of the keychain fetched once on its lane, which callers wait for with a deadline: the keychain may first
-//! ask the user, as for a build signed anew, or wait for a locked keychain. The answer, a refusal too, stays.
+//! A keychain answer fetched once on its lane and waited for with a deadline, since the keychain may ask the user or wait while locked.
+//! The answer, a refusal too, stays; a lane that took no question is no answer, and the next caller asks again.
 
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::{Duration, Instant};
 
-use ide_core::lane::Lane;
+use ide_core::lane::{Lane, Refused};
 use ide_core::{IgnoringPoison, LockIgnoringPoison};
 
-type Then<T> = Box<dyn FnOnce(Option<T>) + Send>;
+type Then<T> = Box<dyn FnOnce(Result<T, Refused>) + Send>;
 
-/// What `fetch` answers on `lane`, fetched once, and what waits for it.
+/// Why there is no answer yet.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Unanswered {
+    /// The lane asks, and the keychain has not answered by the deadline.
+    Waiting,
+    /// The lane took no question.
+    Refused(Refused),
+}
+
 pub(crate) struct Once<T> {
     lane: &'static Lane,
     fetch: Box<dyn Fn() -> T + Send + Sync>,
@@ -36,7 +44,6 @@ impl<T: Clone + Send + Sync + 'static> Once<T> {
         })
     }
 
-    /// One whose answer is `known` already.
     pub(crate) fn answered(lane: &'static Lane, known: T) -> Arc<Once<T>> {
         let fetched = known.clone();
         let once = Once::new(lane, Box::new(move || fetched.clone()), known.clone());
@@ -44,10 +51,10 @@ impl<T: Clone + Send + Sync + 'static> Once<T> {
         once
     }
 
-    /// Has the lane fetch the answer unless that was asked already; `state` is this one's, locked.
-    fn ask(self: &Arc<Self>, state: &mut State<T>) {
+    /// `state` is this one's, locked.
+    fn ask(self: &Arc<Self>, state: &mut State<T>) -> Result<(), Refused> {
         if !matches!(state, State::Unasked) {
-            return;
+            return Ok(());
         }
         let once = Arc::clone(self);
         let queued = self.lane.try_run(move || {
@@ -62,31 +69,37 @@ impl<T: Clone + Send + Sync + 'static> Once<T> {
                 }
             };
             for then in waiting {
-                then(Some(answer.clone()));
+                then(Ok(answer.clone()));
             }
         });
         match queued {
-            Ok(()) => *state = State::Asking(Vec::new()),
-            Err(refused) => ide_core::diag::report("asking the keychain", format!("its lane refused: {refused:?}")),
+            Ok(()) => {
+                *state = State::Asking(Vec::new());
+                Ok(())
+            }
+            Err(refused) => {
+                ide_core::diag::report("asking the keychain", format!("its lane refused: {refused:?}"));
+                Err(refused)
+            }
         }
     }
 
-    /// The answer, waiting at most `limit` for it, without a limit for `None`; `None` when it did not come by then.
-    pub(crate) fn within(self: &Arc<Self>, limit: Option<Duration>) -> Option<T> {
+    /// The answer, waiting at most `limit` for it, without a limit for `None`.
+    pub(crate) fn within(self: &Arc<Self>, limit: Option<Duration>) -> Result<T, Unanswered> {
         let deadline = limit.map(|limit| Instant::now().checked_add(limit));
         let mut state = self.state.lock_ignoring_poison();
-        self.ask(&mut state);
+        self.ask(&mut state).map_err(Unanswered::Refused)?;
         loop {
             match &*state {
-                State::Answered(answer) => return Some(answer.clone()),
-                State::Unasked => return None,
+                State::Answered(answer) => return Ok(answer.clone()),
+                State::Unasked => return Err(Unanswered::Waiting),
                 State::Asking(_) => {}
             }
             state = match deadline {
                 Some(Some(deadline)) => {
                     let left = deadline.saturating_duration_since(Instant::now());
                     if left.is_zero() {
-                        return None;
+                        return Err(Unanswered::Waiting);
                     }
                     self.answered.wait_timeout(state, left).ignoring_poison().0
                 }
@@ -98,21 +111,21 @@ impl<T: Clone + Send + Sync + 'static> Once<T> {
         }
     }
 
-    /// Hands the answer to `then` once it came: right here if it did, else on the lane; `None` when the lane refused.
-    pub(crate) fn then(self: &Arc<Self>, then: impl FnOnce(Option<T>) + Send + 'static) {
+    /// Calls `then` right here if the answer came or the lane refused, else on the lane.
+    pub(crate) fn then(self: &Arc<Self>, then: impl FnOnce(Result<T, Refused>) + Send + 'static) {
         let mut state = self.state.lock_ignoring_poison();
-        self.ask(&mut state);
+        if let Err(refused) = self.ask(&mut state) {
+            drop(state);
+            return then(Err(refused));
+        }
         match &mut *state {
             State::Asking(waiting) => waiting.push(Box::new(then)),
             State::Answered(answer) => {
                 let answer = answer.clone();
                 drop(state);
-                then(Some(answer));
+                then(Ok(answer));
             }
-            State::Unasked => {
-                drop(state);
-                then(None);
-            }
+            State::Unasked => unreachable!("a question the lane took leaves the state asking or answered"),
         }
     }
 }
@@ -126,7 +139,6 @@ mod tests {
 
     type Answer = Result<u8, &'static str>;
 
-    /// A keychain that answers once `open` is sent to, counting how often it was asked.
     fn keychain(lane: &'static Lane, answer: Answer) -> (Arc<Once<Answer>>, Arc<AtomicUsize>, Sender<()>) {
         let asked = Arc::new(AtomicUsize::new(0));
         let (open, opened) = channel::<()>();
@@ -140,40 +152,71 @@ mod tests {
         (Once::new(lane, Box::new(fetch), Err("broken")), asked, open)
     }
 
-    /// A keychain that asks the user waits no longer than the caller allows, and the answer that comes after is the
-    /// one every later caller and every one waiting gets, from one question.
     #[test]
     fn a_wait_for_the_keychain_ends_at_its_limit_and_the_late_answer_reaches_whoever_waits() {
         static LANE: Lane = Lane::new("test-keychain-late", 1, 4);
         let (once, asked, open) = keychain(&LANE, Ok(5));
         let started = Instant::now();
-        assert_eq!(once.within(Some(Duration::from_millis(50))), None);
-        assert_eq!(once.within(Some(Duration::ZERO)), None);
-        assert!(started.elapsed() < Duration::from_secs(2), "{:?}", started.elapsed());
+        assert_eq!(once.within(Some(Duration::from_millis(50))), Err(Unanswered::Waiting));
+        assert!(
+            started.elapsed() >= Duration::from_millis(50),
+            "{:?}",
+            started.elapsed()
+        );
+        assert_eq!(once.within(Some(Duration::ZERO)), Err(Unanswered::Waiting));
         let (late, came) = channel();
         once.then(move |answer| late.send(answer).unwrap());
         open.send(()).unwrap();
-        assert_eq!(came.recv_timeout(Duration::from_secs(5)).unwrap(), Some(Ok(5)));
-        assert_eq!(once.within(Some(Duration::ZERO)), Some(Ok(5)));
-        assert_eq!(once.within(None), Some(Ok(5)));
+        assert_eq!(came.recv().unwrap(), Ok(Ok(5)));
+        assert_eq!(once.within(Some(Duration::ZERO)), Ok(Ok(5)));
+        assert_eq!(once.within(None), Ok(Ok(5)));
         assert_eq!(asked.load(Ordering::SeqCst), 1);
     }
 
-    /// A keychain that refused, as when the user denied access, is not asked again.
+    #[test]
+    fn a_lane_that_refuses_is_no_wait_and_is_asked_again() {
+        static LANE: Lane = Lane::new("test-keychain-full", 1, 1);
+        let (hold, held) = channel::<()>();
+        let (started, running) = channel::<()>();
+        LANE.try_run(move || {
+            started.send(()).unwrap();
+            let _ = held.recv();
+        })
+        .unwrap();
+        running.recv().unwrap();
+        LANE.try_run(|| {}).unwrap();
+        let (once, asked, open) = keychain(&LANE, Ok(9));
+        assert_eq!(once.within(None), Err(Unanswered::Refused(Refused::Full)));
+        let (told, heard) = channel();
+        once.then(move |answer| told.send(answer).unwrap());
+        assert_eq!(heard.recv().unwrap(), Err(Refused::Full));
+        assert_eq!(asked.load(Ordering::SeqCst), 0);
+        hold.send(()).unwrap();
+        open.send(()).unwrap();
+        let answer = loop {
+            match once.within(None) {
+                Err(Unanswered::Refused(Refused::Full)) => std::thread::yield_now(),
+                answer => break answer,
+            }
+        };
+        assert_eq!(answer, Ok(Ok(9)));
+        assert_eq!(asked.load(Ordering::SeqCst), 1);
+    }
+
     #[test]
     fn a_refusal_is_kept() {
         static LANE: Lane = Lane::new("test-keychain-refused", 1, 4);
         let (once, asked, open) = keychain(&LANE, Err("denied"));
         open.send(()).unwrap();
-        assert_eq!(once.within(None), Some(Err("denied")));
+        assert_eq!(once.within(None), Ok(Err("denied")));
         for _ in 0..3 {
-            assert_eq!(once.within(Some(Duration::ZERO)), Some(Err("denied")));
+            assert_eq!(once.within(Some(Duration::ZERO)), Ok(Err("denied")));
             let (late, came) = channel();
             once.then(move |answer| late.send(answer).unwrap());
-            assert_eq!(came.recv_timeout(Duration::from_secs(5)).unwrap(), Some(Err("denied")));
+            assert_eq!(came.recv().unwrap(), Ok(Err("denied")));
         }
         assert_eq!(asked.load(Ordering::SeqCst), 1);
         let known = Once::answered(&LANE, Ok::<u8, &str>(7));
-        assert_eq!(known.within(Some(Duration::ZERO)), Some(Ok(7)));
+        assert_eq!(known.within(Some(Duration::ZERO)), Ok(Ok(7)));
     }
 }

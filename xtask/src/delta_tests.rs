@@ -7,7 +7,7 @@ use std::process::Command;
 use term_product::NAME;
 
 use super::*;
-use crate::shell::fake::{Answer, Fake, arg, scratch};
+use crate::shell::fake::{Answer, Call, Fake, arg, scratch};
 
 fn versions(listed: &[&str]) -> Vec<String> {
     listed.iter().map(|version| version.to_string()).collect()
@@ -44,7 +44,7 @@ fn a_dry_run_takes_the_images_dist_keeps_and_asks_github_nothing() {
         std::fs::write(dist.join(updates::image_name(version)), version).unwrap();
     }
     std::fs::write(dist.join(updates::latest_image_name()), "latest").unwrap();
-    let mut sh = Fake::new(|_: &Command, _: &str| (0, String::new()));
+    let mut sh = Fake::new(|_: &Command, _: &Call| (0, String::new()));
     let chosen = sources(&mut sh, "1.0.11", true, &dist, &dist.join("work")).unwrap();
     let chosen: Vec<(&str, &Path)> = chosen.iter().map(|s| (s.version.as_str(), s.image.as_path())).collect();
     let image = |version: &str| dist.join(updates::image_name(version));
@@ -57,7 +57,7 @@ fn a_dry_run_takes_the_images_dist_keeps_and_asks_github_nothing() {
         ]
     );
     assert!(sh.commands.is_empty(), "{:?}", sh.commands);
-    let mut none = Fake::new(|_: &Command, _: &str| (0, String::new()));
+    let mut none = Fake::new(|_: &Command, _: &Call| (0, String::new()));
     assert!(
         sources(&mut none, "1.0.0", true, &dist.join("missing"), &dist)
             .unwrap()
@@ -69,29 +69,28 @@ fn a_dry_run_takes_the_images_dist_keeps_and_asks_github_nothing() {
 /// GitHub's answers for the published versions 1.0.8 to 1.0.11 and a draft of 1.0.12, each image's checksum
 /// `published-<version>`; `dist` holds 1.0.10 as published, 1.0.9 as another build of it and no 1.0.8, and a download
 /// has `downloaded`'s checksum.
-fn github(downloaded: &'static str) -> impl FnMut(&Command, &str) -> Answer {
-    move |cmd: &Command, line: &str| {
-        let words: Vec<&str> = line.split(' ').collect();
-        match (words[0], words.get(1).copied(), words.get(2).copied()) {
-            ("gh", Some("release"), Some("list")) => (0, "v1.0.11\nv1.0.10\nv1.0.9\nv1.0.8\nv0.1.0-beta\n".into()),
-            ("gh", Some("release"), Some("view")) => (0, format!("sha256:published-{}\n", &words[3][1..])),
-            ("gh", Some("release"), Some("download")) => {
-                let name = arg(cmd, Some("--pattern"));
-                std::fs::write(arg(cmd, Some("--dir")).join(name), "downloaded").unwrap();
-                (0, String::new())
-            }
-            ("shasum", _, _) => {
-                let path = words[3];
-                let digest = if path.contains("/downloads/") {
-                    downloaded.replace("{}", path.rsplit('-').next().unwrap().trim_end_matches(".dmg"))
-                } else if path.ends_with("1.0.10.dmg") {
-                    "published-1.0.10".into()
-                } else {
-                    "another-build".into()
-                };
-                (0, format!("{digest}  {path}\n"))
-            }
-            _ => (0, String::new()),
+fn github(downloaded: &'static str) -> impl FnMut(&Command, &Call) -> Answer {
+    move |cmd: &Command, call: &Call| {
+        if call.is("gh", &["api", "--paginate"]) {
+            (0, "v1.0.11\nv1.0.10\nv1.0.9\nv1.0.8\nv0.1.0-beta\n".into())
+        } else if call.is("gh", &["release", "view"]) {
+            (0, format!("sha256:published-{}\n", &call.args[2][1..]))
+        } else if call.is("gh", &["release", "download"]) {
+            let name = arg(cmd, Some("--pattern"));
+            std::fs::write(arg(cmd, Some("--dir")).join(name), "downloaded").unwrap();
+            (0, String::new())
+        } else if call.is("shasum", &["-a", "256"]) {
+            let path = call.args[2].as_str();
+            let digest = if path.contains("/downloads/") {
+                downloaded.replace("{}", path.rsplit('-').next().unwrap().trim_end_matches(".dmg"))
+            } else if path.ends_with("1.0.10.dmg") {
+                "published-1.0.10".into()
+            } else {
+                "another-build".into()
+            };
+            (0, format!("{digest}  {path}\n"))
+        } else {
+            (0, String::new())
         }
     }
 }
@@ -115,20 +114,31 @@ fn a_notarized_run_takes_dists_image_only_where_it_is_the_published_one() {
             ("1.0.9", downloads.join(updates::image_name("1.0.9")))
         ]
     );
-    assert!(
-        sh.commands[0].ends_with("--jq .[] | select(.isDraft | not) | .tagName"),
+    assert!(sh.commands[0].is(
+        "gh",
+        &["api", "--paginate", "repos/sventmueller/tapa/releases?per_page=100"]
+    ));
+    assert_eq!(
+        sh.commands[0].after("--jq"),
+        Some(".[] | select(.draft | not) | .tag_name"),
         "drafts are left out"
     );
-    let fetched = sh.commands.iter().filter(|c| c.contains("release download")).count();
+    let fetched = sh
+        .commands
+        .iter()
+        .filter(|c| c.line().contains("release download"))
+        .count();
     assert_eq!(fetched, 2, "1.0.10 is not downloaded");
-    assert!(
-        sh.commands
-            .iter()
-            .any(|c| c.starts_with("gh release download v1.0.9 --repo sventmueller/tapa --pattern Tapa-1.0.9.dmg"))
-    );
+    assert!(sh.commands.iter().any(|c| {
+        c.line()
+            .starts_with("gh release download v1.0.9 --repo sventmueller/tapa --pattern Tapa-1.0.9.dmg")
+    }));
 
     let mut tampered = Fake::new(github("tampered"));
-    let refused = sources(&mut tampered, "1.0.12", false, &dist, &work).err().unwrap();
+    let refused = sources(&mut tampered, "1.0.12", false, &dist, &work)
+        .err()
+        .expect("refused")
+        .to_string();
     assert!(refused.contains("downloaded with SHA-256 tampered"), "{refused}");
     std::fs::remove_dir_all(dist).unwrap();
 }
@@ -137,14 +147,13 @@ const SIGNATURE: &str = "sparkle:edSignature=\"c2ln\" length=\"5\"";
 
 /// hdiutil mounting an image whose app carries Sparkle `sparkle`, and Sparkle's tools; `failing` makes BinaryDelta
 /// fail to create.
-fn stand_in(sparkle: &'static str, failing: bool) -> impl FnMut(&Command, &str) -> Answer {
-    move |cmd: &Command, line: &str| {
-        let words: Vec<&str> = line.split(' ').collect();
-        let program = Path::new(words[0])
+fn stand_in(sparkle: &'static str, failing: bool) -> impl FnMut(&Command, &Call) -> Answer {
+    move |cmd: &Command, call: &Call| {
+        let program = Path::new(&call.program)
             .file_name()
             .and_then(|n| n.to_str())
             .unwrap_or_default();
-        match (program, words.get(1).copied().unwrap_or_default()) {
+        match (program, call.args.first().map_or("", String::as_str)) {
             ("hdiutil", "attach") => {
                 let app = arg(cmd, Some("-mountpoint")).join(format!("{NAME}.app"));
                 let resources = updates::framework(&app).join("Versions/B/Resources");
@@ -217,7 +226,11 @@ fn each_delta_is_made_checked_by_applying_it_and_signed_and_every_image_unmounte
         sh.commands[1],
         format!("{attach} {} {}", old.display(), dir.join("Tapa-1.0.10.dmg").display())
     );
-    assert!(sh.commands[2].starts_with("plutil -extract CFBundleShortVersionString raw -o - "));
+    assert!(
+        sh.commands[2]
+            .line()
+            .starts_with("plutil -extract CFBundleShortVersionString raw -o - ")
+    );
     assert_eq!(
         sh.commands[3],
         format!(
@@ -268,11 +281,11 @@ fn a_dry_run_leaves_the_deltas_unsigned_and_an_old_sparkle_gets_none() {
             .unwrap()
             .is_empty()
     );
-    assert!(!old.commands.iter().any(|c| c.contains("BinaryDelta")));
+    assert!(!old.commands.iter().any(|c| c.runs("BinaryDelta")));
     assert_eq!(
-        old.of("hdiutil")
+        old.commands
             .iter()
-            .filter(|c| c.starts_with("hdiutil detach /"))
+            .filter(|c| c.is("hdiutil", &["detach"]) && c.args.get(1).is_some_and(|mount| mount.starts_with('/')))
             .count(),
         3
     );
@@ -297,13 +310,17 @@ fn a_failing_delta_stops_the_release_with_both_images_unmounted() {
     let mut sh = Fake::new(stand_in("2.10.1", true));
     assert!(create(&mut sh, &dir.join("Tapa.dmg"), &two_sources(&dir), &made).is_err());
     sh.commands.retain(|command| command != "hdiutil info");
-    let hdiutil: Vec<&str> = sh.of("hdiutil").iter().filter_map(|c| c.split(' ').nth(1)).collect();
+    let hdiutil: Vec<&str> = sh
+        .commands
+        .iter()
+        .filter(|c| c.runs("hdiutil"))
+        .filter_map(|c| c.args.first().map(String::as_str))
+        .collect();
     assert_eq!(
         hdiutil,
-        ["detach", "attach", "attach", "detach", "detach"],
-        "a mount left by a run before goes first"
+        ["attach", "attach", "detach", "detach"],
+        "an empty folder a run before left is no mount to detach"
     );
-    assert!(sh.commands[0].starts_with("hdiutil detach -force "));
     std::fs::remove_dir_all(dir).unwrap();
 }
 
@@ -339,18 +356,18 @@ fn an_old_image_the_owner_has_open_is_read_where_it_is_and_left_mounted() {
         .replace("IMAGE", &sources[0].image.display().to_string())
         .replace("MOUNT", &opened.display().to_string());
     let mut stand_in = stand_in("2.10.1", false);
-    let mut sh = Fake::new(move |cmd: &Command, line: &str| {
-        if line == "hdiutil info" {
+    let mut sh = Fake::new(move |cmd: &Command, call: &Call| {
+        if call.is("hdiutil", &["info"]) {
             (0, info.clone())
         } else {
-            stand_in(cmd, line)
+            stand_in(cmd, call)
         }
     });
     let deltas = create(&mut sh, &dir.join("Tapa.dmg"), &sources, &made).unwrap();
     assert_eq!(deltas.len(), 2);
     let opened_image = sources[0].image.display().to_string();
     assert!(
-        !sh.commands.iter().any(|command| command.contains(&opened_image)),
+        !sh.commands.iter().any(|command| command.line().contains(&opened_image)),
         "the open image is neither attached nor detached: {:?}",
         sh.commands
     );
@@ -358,7 +375,7 @@ fn an_old_image_the_owner_has_open_is_read_where_it_is_and_left_mounted() {
     assert!(
         sh.commands
             .iter()
-            .any(|command| command.contains(" create ") && command.contains(&old_app)),
+            .any(|command| command.line().contains(" create ") && command.line().contains(&old_app)),
         "the delta is made from the app where the owner has it open"
     );
     std::fs::remove_dir_all(dir).unwrap();

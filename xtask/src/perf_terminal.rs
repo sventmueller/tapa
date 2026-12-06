@@ -1,6 +1,5 @@
-//! The terminals the bench measures, and how it starts and stops them: Tapa with the bench's settings file, the pinned
-//! Ghostty and Alacritty as programs of their own. It only ever stops an instance it started itself, since the owner's
-//! own Tapa may run the bench.
+//! The terminals the bench measures; it only ever stops an instance it started itself, since the owner's own Tapa may
+//! run the bench.
 
 use std::io::BufRead;
 use std::path::{Path, PathBuf};
@@ -13,8 +12,8 @@ use crate::{home, run as execute, target_dir};
 /// Ghostty bounds its history in bytes; a cell takes eight, so this holds `HISTORY_LINES` rows of `COLUMNS` cells.
 const GHOSTTY_HISTORY_BYTES: u32 = HISTORY_LINES * COLUMNS * 8;
 
-/// A terminal under test: Tapa with the bench's settings file, or a program started directly with `options`, as
-/// Ghostty 1.4 opens no window when `open -n` starts it from here.
+/// Programs other than Tapa start directly with `options`, as Ghostty 1.4 opens no window when `open -n` starts it from
+/// here.
 pub(crate) struct Terminal {
     pub(crate) name: String,
     pub(crate) bundle: Option<PathBuf>,
@@ -29,7 +28,7 @@ impl Terminal {
             return alacritty();
         }
         let bundle = match arg {
-            "ghostty" => crate::perf::ghostty()?,
+            "ghostty" => crate::perf::ghostty(&mut crate::System)?,
             term_product::COMMAND => target_dir().join(format!("release/{}.app", term_product::NAME)),
             path => PathBuf::from(path),
         };
@@ -61,19 +60,17 @@ impl Terminal {
         })
     }
 
-    /// Whether this is Tapa, whose column the gate judges.
     pub(crate) fn is_tapa(&self) -> bool {
         self.bundle.is_some()
     }
 
-    /// Opens a new instance with the protocol's window and face, running `script` if given. Without a script every
-    /// terminal starts as a program of its own, so the starts compare like with like; Tapa takes a script only as a
-    /// file Launch Services opens.
+    /// Without a script every terminal starts as a program of its own, so the starts compare like with like; Tapa takes
+    /// a script only as a file Launch Services opens.
     pub(crate) fn launch(&self, script: Option<&Path>) -> Result<(), String> {
         let mut command = Command::new(&self.program);
         if let Some(bundle) = &self.bundle {
             if let Some(script) = script {
-                return execute(&mut crate::perf::open_tapa(bundle, script)?);
+                return Ok(execute(&mut crate::perf::open_tapa(bundle, script)?)?);
             }
             command.envs(crate::perf::tapa_env()?);
         }
@@ -90,7 +87,6 @@ impl Terminal {
             .map_err(|e| e.to_string())
     }
 
-    /// The running processes of this terminal.
     pub(crate) fn pids(&self) -> Result<Vec<u32>, String> {
         let list = output(Command::new("ps").args(["-axo", "pid=,comm="]))?;
         Ok(list
@@ -102,7 +98,6 @@ impl Terminal {
             .collect())
     }
 
-    /// Ends every instance that is not in `before`, the instances that ran before the bench.
     pub(crate) fn stop_new(&self, before: &[u32]) -> Result<(), String> {
         let started: Vec<u32> = self.pids()?.into_iter().filter(|pid| !before.contains(pid)).collect();
         for pid in &started {
@@ -119,8 +114,7 @@ impl Terminal {
         Ok(())
     }
 
-    /// Start until the new instance's first window shows, warm, `runs` times. The watcher runs before the launch, so
-    /// its own start does not count.
+    /// The watcher runs before the launch, so its own start does not count.
     pub(crate) fn starts(&self, runs: usize) -> Result<Vec<Duration>, String> {
         let mut samples = Vec::new();
         for _ in 0..runs {
@@ -150,10 +144,8 @@ impl Terminal {
         Ok(samples)
     }
 
-    /// Runs `script` in a new instance until it leaves `done`, for at most `limit`, then stops that instance; the pid
-    /// of the instance, which must not be one that ran before.
     pub(crate) fn run_script(&self, script: &Path, done: &Path, limit: Duration) -> Result<Vec<u32>, String> {
-        let _ = std::fs::remove_file(done);
+        crate::files::remove_if_present(done)?;
         execute(Command::new("chmod").arg("+x").arg(script))?;
         let before = self.pids()?;
         self.launch(Some(script))?;
@@ -170,8 +162,7 @@ impl Terminal {
 }
 
 impl Terminal {
-    /// Starts Tapa `runs` times with its start traced (`TERM_TRACE_START`) until its first frame, and returns for
-    /// each stage the milliseconds after the launch of every run, in the order the stages came.
+    /// Per stage, in the order the stages came, the milliseconds after the launch of every run (`TERM_TRACE_START`).
     pub(crate) fn trace_start(&self, runs: usize) -> Result<Vec<(String, Vec<f64>)>, String> {
         if self.bundle.is_none() {
             return Err(format!("{} has no start trace", self.name));
@@ -258,9 +249,7 @@ fn output(command: &mut Command) -> Result<String, String> {
     Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
 }
 
-/// A JavaScript for Automation that says `ready`, then returns `shown` once a process of `program` that is not in
-/// `before` has a window on screen, polling every 2 ms for at most 10 s. It asks CoreGraphics, which needs no
-/// accessibility permission, unlike System Events.
+/// Asks CoreGraphics, which needs no accessibility permission, unlike System Events.
 fn first_window(program: &Path, before: &[u32]) -> String {
     let program = serde_json::to_string(&program.to_string_lossy()).unwrap_or_default();
     format!(

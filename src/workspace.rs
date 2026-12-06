@@ -1,5 +1,4 @@
-//! A workspace (E20): a base folder with its tabs, one of them in front, in the ordered list of `ide_workspaces` that
-//! holds both a window's workspaces and a workspace's tabs.
+//! A workspace (E20): a base folder with its tabs.
 
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
@@ -10,9 +9,7 @@ use ide_workspaces::{Keyed, LastTab, Ordered, Policy, Trust};
 
 use crate::tab::{Tab, TabContent};
 
-/// How the app's windows and workspaces behave where the apps differ: the Terminal is each window's pinned first
-/// workspace, a workspace without tabs gives way, the last window quits the app, workspaces are always on, and trust
-/// is kept per workspace (E20, E21).
+/// How the app's windows and workspaces behave where the apps differ (E20, E21).
 pub(crate) const POLICY: Policy = Policy {
     pinned_first: true,
     last_tab: LastTab::GivesWay,
@@ -21,22 +18,18 @@ pub(crate) const POLICY: Policy = Policy {
     trust: Trust::PerWorkspace,
 };
 
-/// A base folder with its tabs.
 pub(crate) struct Workspace {
     pub(crate) id: u64,
     pub(crate) base: PathBuf,
-    /// Whether it is the window's Terminal: always first, started anew with an empty terminal in the settings'
-    /// folder, never stored and never removed; the others stay until the user removes them.
+    /// The window's Terminal: always first, never stored and never removed.
     pub(crate) scratch: bool,
-    /// The name the user gave it; without one, the base folder's.
     name: RefCell<Option<String>>,
     branch: RefCell<Option<String>>,
-    /// Whether the user trusts it, so that its agents load the project's hooks, MCP servers and settings (E21).
+    /// Its agents then load the project's hooks, MCP servers and settings (E21).
     trusted: Cell<bool>,
     pub(crate) tabs: RefCell<Ordered<Tab>>,
-    /// The file list and the Git panel in its sidebar entry (E22).
+    /// The file list and the Git panel (E22).
     pub(crate) panels: RefCell<crate::panels::Panels>,
-    /// How many files of its repository have changes, as its Git panel counted them last.
     changes: Cell<usize>,
     /// The machine of a remote workspace, whose base is the read-only copy of its files on this Mac (E25, E207).
     remote: Option<Rc<ide_ui_remote::Remote>>,
@@ -59,7 +52,6 @@ impl Keyed for Tab {
 }
 
 impl Workspace {
-    /// A workspace without tabs in `base`, named `name` or after its folder.
     pub(crate) fn new(id: u64, base: PathBuf, name: Option<String>) -> Workspace {
         let branch = ide_ui_workspaces::git::branch(&base);
         Workspace {
@@ -76,7 +68,6 @@ impl Workspace {
         }
     }
 
-    /// A remote workspace without tabs on `remote`'s machine, named `name` or after the folder there (E25).
     pub(crate) fn remote(id: u64, remote: Rc<ide_ui_remote::Remote>, name: Option<String>) -> Workspace {
         Workspace {
             branch: RefCell::new(None),
@@ -85,12 +76,10 @@ impl Workspace {
         }
     }
 
-    /// The machine of a remote workspace.
     pub(crate) fn remote_machine(&self) -> Option<Rc<ide_ui_remote::Remote>> {
         self.remote.clone()
     }
 
-    /// The window's Terminal in `base`.
     pub(crate) fn scratch(id: u64, base: PathBuf) -> Workspace {
         Workspace {
             scratch: true,
@@ -98,7 +87,6 @@ impl Workspace {
         }
     }
 
-    /// The name the sidebar shows.
     pub(crate) fn name(&self) -> String {
         if self.scratch {
             return splat_i18n::t("Terminal").to_string();
@@ -109,12 +97,11 @@ impl Workspace {
         })
     }
 
-    /// The name the user gave it, if any.
     pub(crate) fn custom_name(&self) -> Option<String> {
         self.name.borrow().clone()
     }
 
-    /// Names it `name`; an empty name gives it its folder's again.
+    /// An empty name gives it its folder's again.
     pub(crate) fn rename(&self, name: &str) {
         if self.scratch {
             return;
@@ -126,8 +113,7 @@ impl Workspace {
         self.trusted.get()
     }
 
-    /// Trusts it or takes the trust back; its Git panel finds the repository again and its agents start again under the
-    /// new policy (E16, E21).
+    /// Its Git panel and its agents start again under the new trust (E16, E21).
     pub(crate) fn set_trusted(&self, trusted: bool) {
         if self.trusted.replace(trusted) != trusted {
             ide_ui_git::trust_changed(&self.handle());
@@ -135,17 +121,14 @@ impl Workspace {
         }
     }
 
-    /// The handle the UI crates know it by.
     pub(crate) fn handle(&self) -> ide_ui_common::workspace_host::Workspace {
         ide_ui_common::workspace_host::Workspace::new(ide_ui_common::workspace_host::WorkspaceId::new(self.id))
     }
 
-    /// Shows `count` changed files on the Git symbol of its row; whether that changed the number.
     pub(crate) fn set_changes(&self, count: usize) -> bool {
         self.changes.replace(count) != count
     }
 
-    /// Reads the base folder's branch again, as a command may have switched it.
     pub(crate) fn refresh_branch(&self) {
         // A remote workspace's repository is on its server; a look here could only find one above its copy (E212).
         if self.remote.is_none() {
@@ -153,32 +136,26 @@ impl Workspace {
         }
     }
 
-    /// Its tabs in their order.
     pub(crate) fn tabs(&self) -> Vec<Rc<Tab>> {
         self.tabs.borrow().items().to_vec()
     }
 
-    /// The tab in front.
     pub(crate) fn select_tab(&self, id: TabId) {
         self.tabs.borrow_mut().select(id);
     }
 
-    /// The selected tab.
     pub(crate) fn selected_tab(&self) -> Option<Rc<Tab>> {
         self.tabs.borrow().selected()
     }
 
-    /// The terminal tab whose panes hold session view `view`.
     pub(crate) fn tab_of_view(&self, view: u64) -> Option<Rc<Tab>> {
         self.tabs.borrow().items().iter().find(|tab| tab.holds(view)).cloned()
     }
 
-    /// The programs that run in its tabs, which closing it would end.
     pub(crate) fn busy(&self) -> Vec<String> {
         self.tabs().iter().flat_map(|tab| tab.busy()).collect()
     }
 
-    /// Its row in the sidebar.
     pub(crate) fn entry(&self) -> ide_ui_workspaces::Workspace {
         ide_ui_workspaces::Workspace {
             id: self.id,
@@ -192,5 +169,43 @@ impl Workspace {
             changes: self.changes.get(),
             remote: self.remote.as_ref().map(|remote| crate::remote::sidebar(remote)),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_workspace_is_named_by_the_user_or_after_its_folder_and_the_terminal_keeps_its_name() {
+        let workspace = Workspace::new(2, PathBuf::from("/nowhere/tapa"), Some("  ".into()));
+        assert_eq!(workspace.custom_name(), None, "a blank name is none");
+        assert_eq!(workspace.name(), "tapa");
+        workspace.rename("Terminal app");
+        assert_eq!(workspace.name(), "Terminal app");
+        workspace.rename("");
+        assert_eq!(
+            workspace.custom_name(),
+            None,
+            "an empty name gives it its folder's again"
+        );
+        let scratch = Workspace::scratch(1, PathBuf::from("/nowhere/home"));
+        scratch.rename("Mine");
+        assert_eq!(scratch.custom_name(), None);
+        assert!(scratch.scratch && !workspace.scratch);
+    }
+
+    #[test]
+    fn its_row_shows_name_changes_and_that_it_is_the_terminal() {
+        let workspace = Workspace::scratch(1, PathBuf::from("/nowhere/home"));
+        assert!(workspace.set_changes(3));
+        assert!(!workspace.set_changes(3), "the same count changes nothing");
+        workspace.refresh_branch();
+        let row = workspace.entry();
+        assert_eq!((row.id, row.changes, row.fixed, row.trusted), (1, 3, true, false));
+        assert!(row.tabs.is_empty() && row.remote.is_none() && row.branch.is_none());
+        assert!(workspace.tabs().is_empty() && workspace.busy().is_empty());
+        assert!(workspace.selected_tab().is_none() && workspace.tab_of_view(5).is_none());
+        assert_eq!(workspace.handle().id().get(), 1);
     }
 }

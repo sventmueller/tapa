@@ -1,11 +1,10 @@
-//! The page of splat's hidden renderer of formulas and diagrams, copied from splat's resources into the bundle's as
-//! Dango does: `render.html` and the libraries in `js/`, without those of splat's formula field.
+//! The page of splat's hidden renderer of formulas and diagrams, copied into the bundle's resources without the
+//! libraries of splat's formula field.
 
 use std::path::Path;
 
 const PAGE: &str = "render.html";
 
-/// What only the formula field of splat's editor loads.
 pub(crate) const FORMULA_FIELD: [&str; 4] = [
     "mathlive.min.js",
     "mathlive-fonts",
@@ -13,7 +12,6 @@ pub(crate) const FORMULA_FIELD: [&str; 4] = [
     "LICENSE-mathlive",
 ];
 
-/// Copies the page and its libraries from `splat`, splat's `resources`, into `resources`.
 pub(crate) fn copy(splat: &Path, resources: &Path) -> Result<(), String> {
     std::fs::create_dir_all(resources).map_err(|e| e.to_string())?;
     copy_file(&splat.join(PAGE), &resources.join(PAGE))?;

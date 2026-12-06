@@ -1,98 +1,155 @@
-//! The key of every sealed file: a generic password in the login keychain, its service the bundle identifier (E19),
-//! made on first use and readable only on this Mac.
+//! The sealed files' key, a generic password in the login keychain under the bundle identifier (E19), made on first use.
+//! The login keychain moves with the user's account, as to a new Mac.
 
-use objc2_core_foundation::{CFBoolean, CFData, CFDictionary, CFRetained, CFString, CFType};
-use objc2_security::{
-    SecItemAdd, SecItemCopyMatching, kSecAttrAccessible, kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
-    kSecAttrAccount, kSecAttrService, kSecClass, kSecClassGenericPassword, kSecReturnData, kSecValueData,
-};
-
+use crate::item::{self, Refusal};
 use crate::{KEY_LEN, SealError, new_key};
 
-/// The keychain item's account, beside the service; named after its first user, the restored state.
+/// Named after its first user, the restored state.
 const ACCOUNT: &str = "restore";
 
-#[expect(non_upper_case_globals, reason = "the Security framework's names")]
-const errSecSuccess: i32 = 0;
-#[expect(non_upper_case_globals, reason = "the Security framework's names")]
-const errSecItemNotFound: i32 = -25300;
-
-/// The key from the keychain, made and stored when there is none yet; this asks the keychain, which may ask the user.
-pub(crate) fn fetch() -> Result<[u8; KEY_LEN], SealError> {
-    if let Some(key) = stored()? {
-        return Ok(key);
+impl From<Refusal> for SealError {
+    fn from(refusal: Refusal) -> SealError {
+        SealError::System(refusal.call, refusal.status)
     }
+}
+
+trait Items {
+    fn read(&self) -> Result<Option<Vec<u8>>, Refusal>;
+    fn add(&self, key: &[u8; KEY_LEN]) -> Result<(), Refusal>;
+    fn delete(&self) -> Result<(), Refusal>;
+}
+
+struct Login(String);
+
+impl Items for Login {
+    fn read(&self) -> Result<Option<Vec<u8>>, Refusal> {
+        item::read(&self.0, ACCOUNT)
+    }
+
+    fn add(&self, key: &[u8; KEY_LEN]) -> Result<(), Refusal> {
+        item::add(&self.0, ACCOUNT, key)
+    }
+
+    fn delete(&self) -> Result<(), Refusal> {
+        item::delete(&self.0, ACCOUNT)
+    }
+}
+
+/// Made and stored when there is none yet; the keychain may ask the user.
+pub(crate) fn fetch() -> Result<[u8; KEY_LEN], SealError> {
+    fetch_from(&Login(item::current_service()))
+}
+
+fn fetch_from(items: &impl Items) -> Result<[u8; KEY_LEN], SealError> {
+    let Some(stored) = items.read()? else {
+        let key = new_key()?;
+        items.add(&key)?;
+        return Ok(key);
+    };
+    match <[u8; KEY_LEN]>::try_from(stored.as_slice()) {
+        Ok(key) => Ok(key),
+        Err(_) => replace(items, stored.len()),
+    }
+}
+
+/// Removed and added anew rather than updated, so the item gets exactly the attributes a first start gives it.
+fn replace(items: &impl Items, length: usize) -> Result<[u8; KEY_LEN], SealError> {
     let key = new_key()?;
-    add(&key)?;
+    items
+        .delete()
+        .and_then(|()| items.add(&key))
+        .map_err(|refusal| SealError::DamagedKey {
+            length,
+            call: refusal.call,
+            status: refusal.status,
+        })?;
+    ide_core::diag::report(
+        "the key of the sealed files",
+        format!(
+            "the keychain held {length} bytes in place of a key of {KEY_LEN}; it was replaced by a new key, and what \
+             the damaged one sealed cannot be opened"
+        ),
+    );
     Ok(key)
 }
 
-fn service() -> CFRetained<CFString> {
-    CFString::from_str(&ide_core::identity().bundle_id)
-}
+#[cfg(test)]
+mod tests {
+    use std::sync::Mutex;
 
-fn stored() -> Result<Option<[u8; KEY_LEN]>, SealError> {
-    let service = service();
-    let account = CFString::from_str(ACCOUNT);
-    let Some(yes) = true_value() else {
-        return Err(SealError::System("kCFBooleanTrue", 0));
-    };
-    // SAFETY: The constants are the Security framework's, valid for the life of the process.
-    let (keys, values): (Vec<&CFType>, Vec<&CFType>) = unsafe {
-        (
-            vec![kSecClass, kSecAttrService, kSecAttrAccount, kSecReturnData],
-            vec![kSecClassGenericPassword, &service, &account, yes],
-        )
-    };
-    let query = CFDictionary::<CFType, CFType>::from_slices(&keys, &values);
-    let mut result: *const CFType = std::ptr::null();
-    // SAFETY: The query holds CF keys and values as SecItem expects; `result` receives a retained CFData.
-    let status = unsafe { SecItemCopyMatching(query.as_opaque(), &raw mut result) };
-    if status == errSecItemNotFound {
-        return Ok(None);
-    }
-    if status != errSecSuccess || result.is_null() {
-        return Err(SealError::System("SecItemCopyMatching", status));
-    }
-    // SAFETY: A successful match with kSecReturnData hands over one retained CFData.
-    let data: CFRetained<CFType> = unsafe { CFRetained::from_raw(std::ptr::NonNull::from(&*result)) };
-    let bytes = data.downcast_ref::<CFData>().map(CFData::to_vec).unwrap_or_default();
-    Ok(bytes.try_into().ok())
-}
+    use ide_core::LockIgnoringPoison;
 
-fn add(key: &[u8; KEY_LEN]) -> Result<(), SealError> {
-    let service = service();
-    let account = CFString::from_str(ACCOUNT);
-    let data = CFData::from_bytes(key);
-    // SAFETY: The constants are the Security framework's, valid for the life of the process.
-    let (keys, values): (Vec<&CFType>, Vec<&CFType>) = unsafe {
-        (
-            vec![
-                kSecClass,
-                kSecAttrService,
-                kSecAttrAccount,
-                kSecValueData,
-                kSecAttrAccessible,
-            ],
-            vec![
-                kSecClassGenericPassword,
-                &service,
-                &account,
-                &data,
-                kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
-            ],
-        )
-    };
-    let attributes = CFDictionary::<CFType, CFType>::from_slices(&keys, &values);
-    // SAFETY: The attributes hold CF keys and values as SecItem expects; no result is asked for.
-    let status = unsafe { SecItemAdd(attributes.as_opaque(), std::ptr::null_mut()) };
-    if status != errSecSuccess {
-        return Err(SealError::System("SecItemAdd", status));
-    }
-    Ok(())
-}
+    use super::*;
 
-pub(crate) fn true_value() -> Option<&'static CFType> {
-    // SAFETY: Core Foundation's constant, valid for the life of the process.
-    unsafe { objc2_core_foundation::kCFBooleanTrue }.map(|yes: &CFBoolean| -> &CFType { yes })
+    /// `refuses` makes `delete` fail with that status.
+    #[derive(Default)]
+    struct Fake {
+        item: Mutex<Option<Vec<u8>>>,
+        refuses: Option<i32>,
+    }
+
+    impl Items for Fake {
+        fn read(&self) -> Result<Option<Vec<u8>>, Refusal> {
+            Ok(self.item.lock_ignoring_poison().clone())
+        }
+
+        fn add(&self, key: &[u8; KEY_LEN]) -> Result<(), Refusal> {
+            let mut item = self.item.lock_ignoring_poison();
+            if item.is_some() {
+                return Err(Refusal {
+                    call: "SecItemAdd",
+                    status: objc2_security::errSecDuplicateItem,
+                });
+            }
+            *item = Some(key.to_vec());
+            Ok(())
+        }
+
+        fn delete(&self) -> Result<(), Refusal> {
+            if let Some(status) = self.refuses {
+                return Err(Refusal {
+                    call: "SecItemDelete",
+                    status,
+                });
+            }
+            *self.item.lock_ignoring_poison() = None;
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn a_key_is_made_once_and_then_read() {
+        let fake = Fake::default();
+        let made = fetch_from(&fake).unwrap();
+        assert_eq!(fetch_from(&fake).unwrap(), made);
+    }
+
+    /// A stored item of the wrong length is no missing one, which would add a second item the keychain refuses.
+    #[test]
+    fn a_damaged_key_is_replaced_by_a_new_one_that_stays() {
+        let fake = Fake {
+            item: Mutex::new(Some(vec![1; 5])),
+            refuses: None,
+        };
+        let new = fetch_from(&fake).unwrap();
+        assert_eq!(fake.item.lock_ignoring_poison().as_deref(), Some(new.as_slice()));
+        assert_eq!(fetch_from(&fake).unwrap(), new);
+    }
+
+    #[test]
+    fn a_damaged_key_the_keychain_keeps_is_its_own_error() {
+        let fake = Fake {
+            item: Mutex::new(Some(Vec::new())),
+            refuses: Some(-25308),
+        };
+        assert_eq!(
+            fetch_from(&fake),
+            Err(SealError::DamagedKey {
+                length: 0,
+                call: "SecItemDelete",
+                status: -25308
+            })
+        );
+        assert_eq!(fake.item.lock_ignoring_poison().as_deref(), Some(&[][..]));
+    }
 }

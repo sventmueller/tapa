@@ -1,5 +1,4 @@
-//! The browser tabs in the app (E22): `ide-ui-browser` adds them to a workspace through `ide_ui_common::workspace_host`,
-//! and the app is that crate's `Host` for the state of its tabs and the search engine of the settings.
+//! The browser tabs (E22), for which the app is `ide-ui-browser`'s `Host`.
 
 use std::cell::OnceCell;
 use std::rc::Rc;
@@ -10,7 +9,6 @@ use crate::state::app;
 use crate::tab::Tab;
 use crate::window::Window;
 
-/// The app as the browser tabs' host.
 struct BrowserHost;
 
 static HOST: BrowserHost = BrowserHost;
@@ -33,12 +31,11 @@ impl ide_ui_browser::Host for BrowserHost {
     }
 }
 
-/// Hands the browser tabs their host; once, before the first window opens.
+/// Once, before the first window opens.
 pub(crate) fn install() {
     ide_ui_browser::install(&HOST);
 }
 
-/// Opens a browser tab in the window's selected workspace at `url`, or one that invites an address.
 pub(crate) fn open(window: &Window, url: Option<&str>) {
     let Some(workspace) = window.selected_workspace() else {
         return;
@@ -49,13 +46,12 @@ pub(crate) fn open(window: &Window, url: Option<&str>) {
     let _ = ide_ui_browser::open_tab(app().mtm, WorkspaceId::new(workspace.id), url);
 }
 
-/// The address the browser tab `tab` of workspace `workspace` shows, which the restore keeps.
 pub(crate) fn kept(workspace: u64, tab: &Tab) -> Option<String> {
     tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::Browser)?;
     ide_ui_browser::url_of_tab(WorkspaceId::new(workspace), TabId::new(tab.id))
 }
 
-/// Opens the browser tab at `url` again in workspace `workspace`, loading only once it first shows; its tab's id.
+/// Loads only once it first shows.
 pub(crate) fn reopen(workspace: u64, url: &str) -> Option<u64> {
     ide_ui_browser::open_restored_tab(app().mtm, WorkspaceId::new(workspace), url).map(TabId::get)
 }

@@ -1,7 +1,5 @@
-//! The agents pane (E21), after Dango's: the mode, model and effort each agent's new
-//! sessions start with; which agents new tabs offer, each with where its program is and the ways to install, update
-//! or go back (`install`), and the ACP registry; and the rules Claude stored with "Immer erlauben". The app keeps no
-//! credentials and has no agent of its own (E21), so Dango's own agent stays out.
+//! The agents pane (E21), after Dango's.
+//! The app keeps no credentials and has no agent of its own (E21), so Dango's own agent stays out.
 
 use std::rc::Rc;
 
@@ -10,7 +8,7 @@ use ide_ui_common::util::ns;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use splat_i18n::{t, tf};
-use term_config::{ClaudeMode, CodexApproval, Config};
+use term_config::{ClaudeMode, CodexApproval, Config, Key, key};
 
 use super::form::{Fields, Form, Items, Read, Shown, Write, secondary};
 use super::panes::{fixed, popup_row, word};
@@ -19,10 +17,10 @@ mod install;
 mod register;
 #[cfg(feature = "selftest")]
 pub(crate) use install::existing as installs_target;
+pub(super) use install::pane_closed;
 #[cfg(feature = "selftest")]
 pub(crate) use register::window_text as register_text;
 
-/// The width of a model's field.
 const MODEL_WIDTH: f64 = 220.0;
 
 pub(super) fn pane(fields: &Fields, rules: &super::rules::Rules) -> Retained<NSView> {
@@ -34,7 +32,7 @@ pub(super) fn pane(fields: &Fields, rules: &super::rules::Rules) -> Retained<NSV
         fields,
         &mut form,
         |c| c.agent.opencode.model.clone(),
-        &["agent", "opencode", "model"],
+        key::AGENT_OPENCODE_MODEL,
         "anthropic/claude-sonnet",
     );
     form.hint(t(
@@ -67,14 +65,14 @@ fn claude_rows(fields: &Fields, form: &mut Form) {
         modes,
         word(
             |c: &Config| c.agent.claude.permission_mode.id().to_string(),
-            &["agent", "claude", "permission_mode"],
+            key::AGENT_CLAUDE_PERMISSION_MODE,
         ),
     );
     model_row(
         fields,
         form,
         |c| c.agent.claude.model.clone(),
-        &["agent", "claude", "model"],
+        key::AGENT_CLAUDE_MODEL,
         "opus, sonnet …",
     );
     let efforts = efforts(&["low", "medium", "high", "xhigh", "max"]);
@@ -83,7 +81,7 @@ fn claude_rows(fields: &Fields, form: &mut Form) {
         form,
         t("Denkaufwand:"),
         efforts,
-        optional(|c| c.agent.claude.effort.clone(), &["agent", "claude", "effort"]),
+        optional(|c| c.agent.claude.effort.clone(), key::AGENT_CLAUDE_EFFORT),
     );
 }
 
@@ -102,14 +100,14 @@ fn codex_rows(fields: &Fields, form: &mut Form) {
         approvals,
         word(
             |c: &Config| c.agent.codex.approval.id().to_string(),
-            &["agent", "codex", "approval"],
+            key::AGENT_CODEX_APPROVAL,
         ),
     );
     model_row(
         fields,
         form,
         |c| c.agent.codex.model.clone(),
-        &["agent", "codex", "model"],
+        key::AGENT_CODEX_MODEL,
         "gpt-5-codex",
     );
     popup_row(
@@ -117,46 +115,38 @@ fn codex_rows(fields: &Fields, form: &mut Form) {
         form,
         t("Denkaufwand:"),
         efforts(&["minimal", "low", "medium", "high"]),
-        optional(|c| c.agent.codex.effort.clone(), &["agent", "codex", "effort"]),
+        optional(|c| c.agent.codex.effort.clone(), key::AGENT_CODEX_EFFORT),
     );
 }
 
-/// A model's field, which leaves the model to the agent while it is empty.
-fn model_row(
-    fields: &Fields,
-    form: &mut Form,
-    get: fn(&Config) -> String,
-    path: &'static [&'static str],
-    example: &str,
-) {
+fn model_row(fields: &Fields, form: &mut Form, get: fn(&Config) -> String, place: Key, example: &str) {
     let (field, _) = fields.text(
         MODEL_WIDTH,
         Box::new(move |c| Shown::Text(get(c))),
-        optional_write(path),
+        optional_write(place),
     );
     field.setPlaceholderString(Some(&ns(t("Wie beim Agenten"))));
     field.setToolTip(Some(&ns(&tf("Etwa {}", &[example]))));
     form.row(t("Modell:"), &field);
 }
 
-/// A text the file holds at `path`, which goes from the file once it is empty.
-fn optional(get: fn(&Config) -> String, path: &'static [&'static str]) -> (Read, Write) {
-    (Box::new(move |c| Shown::Text(get(c))), optional_write(path))
+/// An empty text removes it from the file.
+fn optional(get: fn(&Config) -> String, place: Key) -> (Read, Write) {
+    (Box::new(move |c| Shown::Text(get(c))), optional_write(place))
 }
 
-fn optional_write(path: &'static [&'static str]) -> Write {
+fn optional_write(place: Key) -> Write {
     Rc::new(move |doc, shown| {
         let text = shown.text().trim();
         if text.is_empty() {
-            doc.remove(path);
+            doc.remove(place);
         } else {
-            doc.set(path, text);
+            doc.set(place, text);
         }
         Ok(true)
     })
 }
 
-/// The effort levels `levels`, after the choice that leaves it to the model.
 fn efforts(levels: &'static [&'static str]) -> Items {
     Box::new(move |_| {
         std::iter::once((t("Wie das Modell").to_string(), String::new()))
@@ -180,7 +170,6 @@ fn effort_title(level: &str) -> &'static str {
     }
 }
 
-/// A switch for each agent the app knows, whether new tabs offer it, with where its program is beside it.
 fn offer_rows(fields: &Fields, form: &mut Form) {
     form.heading(t("Neue Tabs"));
     let agents: Vec<Agent> = [Agent::Claude, Agent::Codex, Agent::OpenCode]
@@ -197,9 +186,9 @@ fn offer_rows(fields: &Fields, form: &mut Form) {
             Box::new(move |c| Shown::Bool(c.agent.offers(&read_id, default))),
             Rc::new(move |doc, shown| {
                 if shown.on() == default {
-                    doc.remove(&["agent", "offer", &id]);
+                    doc.remove_entry(key::AGENT_OFFER, &id);
                 } else {
-                    doc.set(&["agent", "offer", &id], shown.on());
+                    doc.set_entry(key::AGENT_OFFER, &id, shown.on());
                 }
                 Ok(true)
             }),
@@ -217,7 +206,6 @@ fn offer_rows(fields: &Fields, form: &mut Form) {
     ));
 }
 
-/// Looks again for each agent's program, which the user may have installed since, and shows where it is.
 pub(super) fn shown() {
     if let Some(target) = install::existing() {
         target.refresh();

@@ -1,5 +1,4 @@
-//! The profiles pane (F161): the list of profiles, adding, renaming, deleting and choosing the default, and each
-//! profile's font, colours, command, folder and environment, with what it inherits shown greyed with its origin.
+//! The profiles pane (F161).
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
@@ -13,15 +12,13 @@ use objc2::rc::Retained;
 use objc2::{MainThreadMarker, sel};
 use objc2_app_kit::{NSButton, NSStackView, NSView};
 use splat_i18n::{t, tf};
-use term_config::{Config, Document, EditError, Origin, Part, Profile, number, strings};
+use term_config::{Config, Document, EditError, Origin, Part, Profile, key, number, strings};
 
 use super::form::{Fields, Form, Items, Shown, Write};
-use super::panes::{format_number, read_number, themes};
+use super::panes::{format_number, read_in, themes};
 
-/// The profile the pane shows, by name.
 pub(super) type Chosen = Rc<RefCell<String>>;
 
-/// The name the pane shows: the chosen one while it exists, else the default profile or the first.
 fn shown_name(config: &Config, chosen: &Chosen) -> Option<String> {
     let names: Vec<&str> = config.profiles.iter().map(|p| p.name.as_str()).collect();
     let current = chosen.borrow().clone();
@@ -52,7 +49,6 @@ fn owns(chosen: &Chosen, part: Part) -> impl Fn(&Config) -> bool + 'static {
     move |config| config.origin(&chosen.borrow(), part) == Origin::Own
 }
 
-/// Where the chosen profile takes `part` from, as a note; empty when it sets it itself.
 fn origin_note(config: &Config, chosen: &Chosen, part: Part) -> String {
     let name = chosen.borrow().clone();
     if !config.profiles.iter().any(|p| p.name == name) {
@@ -65,7 +61,6 @@ fn origin_note(config: &Config, chosen: &Chosen, part: Part) -> String {
     }
 }
 
-/// What the window says when a change to the profiles was refused.
 pub(super) fn explain(error: &EditError) -> String {
     match error {
         EditError::Empty => t("Ein Profil braucht einen Namen.").to_string(),
@@ -77,7 +72,6 @@ pub(super) fn explain(error: &EditError) -> String {
     }
 }
 
-/// A write to the chosen profile.
 fn on_profile(
     chosen: &Chosen,
     change: impl Fn(&mut Document, &str, &Shown) -> Result<(), EditError> + 'static,
@@ -90,7 +84,6 @@ fn on_profile(
     })
 }
 
-/// The pane.
 pub(super) fn pane(fields: &Fields, chosen: &Chosen) -> Retained<NSView> {
     let mut form = Form::new(fields.mtm());
     list_rows(fields, &mut form, chosen);
@@ -199,8 +192,8 @@ fn inherit_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
             Shown::Text(parent.unwrap_or_default())
         }),
         on_profile(chosen, |doc, name, shown| match shown.text() {
-            "" => doc.remove_from_profile(name, &["inherits"]),
-            parent => doc.set_in_profile(name, &["inherits"], parent),
+            "" => doc.remove_from_profile(name, key::PROFILE_INHERITS),
+            parent => doc.set_in_profile(name, key::PROFILE_INHERITS, parent),
         }),
     );
     fields.enable_when(tag, exists(chosen));
@@ -214,7 +207,7 @@ fn inherit_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
             if shown.on() {
                 doc.set_default_profile(&default_write.borrow());
             } else {
-                doc.remove(&["default_profile"]);
+                doc.remove(key::DEFAULT_PROFILE);
             }
             Ok(true)
         }),
@@ -240,10 +233,10 @@ fn font_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
                     .and_then(|p| p.font)
                     .unwrap_or_else(|| config.font.clone());
                 let result = if shown.on() {
-                    doc.set_in_profile(&name, &["font", "family"], face.family.as_str())
-                        .and_then(|()| doc.set_in_profile(&name, &["font", "size"], number(face.size)))
+                    doc.set_in_profile(&name, key::PROFILE_FONT_FAMILY, face.family.as_str())
+                        .and_then(|()| doc.set_in_profile(&name, key::PROFILE_FONT_SIZE, number(face.size)))
                 } else {
-                    doc.remove_from_profile(&name, &["font"])
+                    doc.remove_from_profile(&name, key::PROFILE_FONT)
                 };
                 result.map_err(|error| explain(&error))?;
                 Ok(true)
@@ -270,7 +263,7 @@ fn font_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
             )
         }),
         on_profile(chosen, |doc, name, shown| {
-            doc.set_in_profile(name, &["font", "family"], shown.text())
+            doc.set_in_profile(name, key::PROFILE_FONT_FAMILY, shown.text())
         }),
     );
     fields.enable_when(tag, owns(chosen, Part::Font));
@@ -289,8 +282,8 @@ fn font_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
         {
             let chosen = chosen.clone();
             Rc::new(move |doc, shown| {
-                let size = read_number(shown.text(), 6.0, 72.0, false)?;
-                doc.set_in_profile(&chosen.borrow(), &["font", "size"], number(size))
+                let size = read_in(shown.text(), key::FONT_SIZE)?;
+                doc.set_in_profile(&chosen.borrow(), key::PROFILE_FONT_SIZE, number(size))
                     .map_err(|e| explain(&e))?;
                 Ok(true)
             })
@@ -317,10 +310,10 @@ fn theme_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
                     .and_then(|p| p.theme)
                     .unwrap_or_else(|| config.theme.clone());
                 let result = if shown.on() {
-                    doc.set_in_profile(&name, &["theme", "light"], colours.light.as_str())
-                        .and_then(|()| doc.set_in_profile(&name, &["theme", "dark"], colours.dark.as_str()))
+                    doc.set_in_profile(&name, key::PROFILE_THEME_LIGHT, colours.light.as_str())
+                        .and_then(|()| doc.set_in_profile(&name, key::PROFILE_THEME_DARK, colours.dark.as_str()))
                 } else {
-                    doc.remove_from_profile(&name, &["theme"])
+                    doc.remove_from_profile(&name, key::PROFILE_THEME)
                 };
                 result.map_err(|error| explain(&error))?;
                 Ok(true)
@@ -336,7 +329,11 @@ fn theme_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
     form.under(&note);
     for (title, dark) in [(t("Hell:"), false), (t("Dunkel:"), true)] {
         let read = chosen.clone();
-        let key = if dark { "dark" } else { "light" };
+        let place = if dark {
+            key::PROFILE_THEME_DARK
+        } else {
+            key::PROFILE_THEME_LIGHT
+        };
         let (popup, tag) = fields.popup(
             themes(dark),
             Box::new(move |config| {
@@ -344,7 +341,7 @@ fn theme_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
                 Shown::Text(if dark { colours.dark } else { colours.light })
             }),
             on_profile(chosen, move |doc, name, shown| {
-                doc.set_in_profile(name, &["theme", key], shown.text())
+                doc.set_in_profile(name, place, shown.text())
             }),
         );
         fields.enable_when(tag, owns(chosen, Part::Theme));
@@ -368,9 +365,9 @@ fn session_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
         on_profile(chosen, |doc, name, shown| {
             let words: Vec<&str> = shown.text().split_whitespace().collect();
             if words.is_empty() {
-                doc.remove_from_profile(name, &["command"])
+                doc.remove_from_profile(name, key::PROFILE_COMMAND)
             } else {
-                doc.set_in_profile(name, &["command"], strings(words))
+                doc.set_in_profile(name, key::PROFILE_COMMAND, strings(words))
             }
         }),
     );
@@ -393,8 +390,8 @@ fn session_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
             )
         }),
         on_profile(chosen, |doc, name, shown| match shown.text().trim() {
-            "" => doc.remove_from_profile(name, &["directory"]),
-            folder => doc.set_in_profile(name, &["directory"], folder),
+            "" => doc.remove_from_profile(name, key::PROFILE_DIRECTORY),
+            folder => doc.set_in_profile(name, key::PROFILE_DIRECTORY, folder),
         }),
     );
     folder.setPlaceholderString(Some(&ns(t("Aktive Sitzung oder Benutzerordner"))));
@@ -440,9 +437,9 @@ fn env_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
                 }
                 let name = chosen.borrow().clone();
                 let result = if table.is_empty() {
-                    doc.remove_from_profile(&name, &["env"])
+                    doc.remove_from_profile(&name, key::PROFILE_ENV)
                 } else {
-                    doc.set_in_profile(&name, &["env"], toml_edit::Value::InlineTable(table))
+                    doc.set_in_profile(&name, key::PROFILE_ENV, toml_edit::Value::InlineTable(table))
                 };
                 result.map_err(|error| explain(&error))?;
                 Ok(true)
@@ -472,7 +469,6 @@ fn env_rows(fields: &Fields, form: &mut Form, chosen: &Chosen) {
     form.under(&note);
 }
 
-/// Asks before deleting the profile `name`; whether the user agreed.
 pub(super) fn confirm_delete(mtm: MainThreadMarker, name: &str) -> bool {
     crate::quit::confirm(
         mtm,

@@ -12,7 +12,6 @@ use term_config::theme::Themes;
 
 use crate::state::{app, try_app};
 
-/// The app as the session views' host.
 pub(crate) struct AppHost;
 
 impl ide_ui_terminal::Host for AppHost {
@@ -68,7 +67,9 @@ impl ide_ui_terminal::Host for AppHost {
 
     fn switch_off(&self, path: &[&str]) {
         let written = crate::settings::apply(|doc| {
-            doc.set(path, false);
+            let key =
+                term_config::key::named(&path.join(".")).ok_or_else(|| format!("no setting {}", path.join(".")))?;
+            doc.set(key, false);
             Ok(true)
         });
         if let Err(error) = written {
@@ -106,7 +107,6 @@ impl ide_ui_terminal::Host for AppHost {
     }
 }
 
-/// The folder new sessions start in when nothing else decides: the user's home.
 pub(crate) fn home() -> PathBuf {
     ide_core::home()
 }

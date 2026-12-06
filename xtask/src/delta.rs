@@ -1,11 +1,8 @@
-//! Sparkle's delta updates (F75): beside its disk image, a release offers a patch from each of the last `SOURCES`
-//! published versions, made with Sparkle's `BinaryDelta` between the app in that version's image and the app in the
-//! new image, checked by applying it, and signed for Sparkle as the image is. Sparkle downloads the patch from the
-//! installed version and falls back to the image when there is none or it does not apply.
+//! Sparkle's delta updates (F75) from each of the last `SOURCES` published versions; Sparkle falls back to the image
+//! when none applies.
 //!
-//! Sparkle's `generate_appcast` would make them too, from the old archives laid beside the new one, but it writes the
-//! whole feed itself; here the feed stays `updates::appcast`'s, which the deploy checks, and a delta starts only from
-//! an image that is the published one.
+//! Not made with `generate_appcast`, which writes the whole feed itself, while the deploy checks the feed
+//! `updates::appcast` writes.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -13,45 +10,37 @@ use std::process::{Command, Stdio};
 use term_product::NAME;
 
 use crate::deploy::{REPOSITORY, gh};
+use crate::error::report_cleanup;
 use crate::*;
 
 /// How many of the published versions before a release get a delta to it.
 pub(crate) const SOURCES: usize = 3;
 
-/// A published version a release offers a delta from, and that version's disk image on this Mac.
 pub(crate) struct Source {
     pub(crate) version: String,
     pub(crate) image: PathBuf,
 }
 
-/// A delta update the release offers.
 pub(crate) struct Delta {
-    /// The version it patches.
     pub(crate) from: String,
     pub(crate) file: PathBuf,
-    /// The `sparkle:edSignature` and `length` attributes, a dry run's placeholder with the real length.
+    /// In a dry run a placeholder with the real length.
     pub(crate) signature: String,
 }
 
-/// How `create` makes the deltas.
 pub(crate) struct Made<'a> {
-    /// The release's version, which the deltas lead to.
     pub(crate) version: &'a str,
-    /// The unpacked Sparkle release, whose `BinaryDelta` makes the deltas and `sign_update` signs them.
     pub(crate) sparkle: &'a Path,
     pub(crate) sign: bool,
-    /// Where the images are mounted, downloaded and the deltas made.
     pub(crate) work: &'a Path,
 }
 
-/// The version's numbers, to compare by.
 fn numbers(version: &str) -> Option<(u64, u64, u64)> {
     let mut parts = version.split('.').map(str::parse::<u64>);
     let numbers = (parts.next()?.ok()?, parts.next()?.ok()?, parts.next()?.ok()?);
     parts.next().is_none().then_some(numbers)
 }
 
-/// The `SOURCES` highest of `versions` below `version`, highest first.
 pub(crate) fn latest_before(versions: &[String], version: &str) -> Vec<String> {
     let Some(release) = numbers(version) else {
         return Vec::new();
@@ -70,17 +59,15 @@ pub(crate) fn latest_before(versions: &[String], version: &str) -> Vec<String> {
         .collect()
 }
 
-/// Where the release of `version` finds the images it makes deltas from: in a dry run the images `dist` keeps of
-/// earlier versions, with nothing asked of GitHub; otherwise the images of the last `SOURCES` published versions, each
-/// `dist`'s if it is the published one, else downloaded into `work`. A notarized run calls it before the long build,
-/// so a missing image stops it early.
+/// A dry run asks nothing of GitHub; a notarized run calls this before the long build, so a missing image stops it
+/// early.
 pub(crate) fn sources(
     sh: &mut dyn Shell,
     version: &str,
     dry_run: bool,
     dist: &Path,
     work: &Path,
-) -> Result<Vec<Source>, String> {
+) -> Result<Vec<Source>, Error> {
     if !dry_run {
         let chosen = latest_before(&published(sh)?, version);
         return chosen
@@ -125,20 +112,8 @@ pub(crate) fn sources(
         .collect())
 }
 
-/// The versions published on GitHub, drafts left out.
-fn published(sh: &mut dyn Shell) -> Result<Vec<String>, String> {
-    let listed = sh.stdout(&mut gh(&[
-        "release",
-        "list",
-        "--repo",
-        REPOSITORY,
-        "--limit",
-        "1000",
-        "--json",
-        "tagName,isDraft",
-        "--jq",
-        ".[] | select(.isDraft | not) | .tagName",
-    ]))?;
+fn published(sh: &mut dyn Shell) -> Result<Vec<String>, Error> {
+    let listed = crate::deploy::releases(sh, ".[] | select(.draft | not) | .tag_name")?;
     Ok(listed
         .lines()
         .filter_map(|tag| tag.trim().strip_prefix('v'))
@@ -147,10 +122,9 @@ fn published(sh: &mut dyn Shell) -> Result<Vec<String>, String> {
         .collect())
 }
 
-/// The image of the published `version`: `dist`'s if it has the checksum GitHub names for the release's, else the
-/// release's, downloaded into `work`. `dist` may hold another build of a published version, which a notarized run
-/// without a deploy leaves there, and a delta from it would not apply to the installed copies.
-fn published_image(sh: &mut dyn Shell, version: &str, dist: &Path, work: &Path) -> Result<PathBuf, String> {
+/// `dist` may hold another build of a published version, which a notarized run without a deploy leaves there, and a
+/// delta from it would not apply to the installed copies.
+fn published_image(sh: &mut dyn Shell, version: &str, dist: &Path, work: &Path) -> Result<PathBuf, Error> {
     let name = updates::image_name(version);
     let tag = format!("v{version}");
     let query = format!(".assets[] | select(.name == \"{name}\") | .digest");
@@ -185,16 +159,12 @@ fn published_image(sh: &mut dyn Shell, version: &str, dist: &Path, work: &Path) 
     let fetched = downloads.join(&name);
     let actual = updates::sha256(sh, &fetched)?;
     if actual != wanted {
-        return Err(format!(
-            "{name} of {tag} downloaded with SHA-256 {actual}, GitHub names {wanted}"
-        ));
+        return Err(format!("{name} of {tag} downloaded with SHA-256 {actual}, GitHub names {wanted}").into());
     }
     Ok(fetched)
 }
 
-/// The deltas from each of `sources` to the app in `image`, each checked by applying it to the old app, signed as
-/// `made` says.
-pub(crate) fn create(sh: &mut dyn Shell, image: &Path, sources: &[Source], made: &Made) -> Result<Vec<Delta>, String> {
+pub(crate) fn create(sh: &mut dyn Shell, image: &Path, sources: &[Source], made: &Made) -> Result<Vec<Delta>, Error> {
     if sources.is_empty() {
         return Ok(Vec::new());
     }
@@ -222,9 +192,8 @@ pub(crate) fn create(sh: &mut dyn Shell, image: &Path, sources: &[Source], made:
         .collect()
 }
 
-/// The delta from the app in `source`'s image to `new`, once applying it gave the new app; none if the old app's
-/// Sparkle applies no delta this tool makes.
-fn patch(sh: &mut dyn Shell, source: &Source, new: &Path, made: &Made) -> Result<Option<PathBuf>, String> {
+/// None if the old app's Sparkle applies no delta this tool makes.
+fn patch(sh: &mut dyn Shell, source: &Source, new: &Path, made: &Made) -> Result<Option<PathBuf>, Error> {
     let mount = made.work.join("mounts").join(&source.version);
     mounted(sh, &source.image, &mount, |sh, mount| {
         let old = mount.join(format!("{NAME}.app"));
@@ -262,8 +231,7 @@ fn patch(sh: &mut dyn Shell, source: &Source, new: &Path, made: &Made) -> Result
     })
 }
 
-/// The newest delta format the Sparkle in `app` applies, by its version; none without Sparkle.
-fn delta_format(sh: &mut dyn Shell, app: &Path) -> Result<Option<u32>, String> {
+fn delta_format(sh: &mut dyn Shell, app: &Path) -> Result<Option<u32>, Error> {
     let plist = updates::framework(app).join("Versions/B/Resources/Info.plist");
     if !plist.exists() {
         return Ok(None);
@@ -287,25 +255,27 @@ fn format_for(sparkle: &str) -> Option<u32> {
     }
 }
 
-/// Runs `work` with the folder `image` is mounted at: read-only at `mount`, out of the Finder's sight, and unmounted
-/// again however `work` ends; a mount left there by an interrupted run is unmounted first. An image the owner already
-/// has mounted elsewhere is read where it is and left mounted, since `hdiutil` refuses to attach it a second time.
+/// An image the owner already has mounted elsewhere is read where it is and left mounted, since `hdiutil` refuses to
+/// attach it a second time.
 fn mounted<T>(
     sh: &mut dyn Shell,
     image: &Path,
     mount: &Path,
-    work: impl FnOnce(&mut dyn Shell, &Path) -> Result<T, String>,
-) -> Result<T, String> {
+    work: impl FnOnce(&mut dyn Shell, &Path) -> Result<T, Error>,
+) -> Result<T, Error> {
     let info = sh.stdout(Command::new("hdiutil").arg("info"))?;
     if let Some(elsewhere) = existing_mount(&info, image) {
         return work(sh, &elsewhere);
     }
-    if mount.exists() {
-        let _ = sh.run(
-            Command::new("hdiutil")
-                .args(["detach", "-force"])
-                .arg(mount)
-                .stdout(Stdio::null()),
+    if is_mount_point(mount) {
+        report_cleanup(
+            "detaching a mount left from before",
+            sh.run(
+                Command::new("hdiutil")
+                    .args(["detach", "-force"])
+                    .arg(mount)
+                    .stdout(Stdio::null()),
+            ),
         );
     }
     files::create_dir_all(mount)?;
@@ -325,11 +295,25 @@ fn mounted<T>(
     )?;
     let done = work(sh, mount);
     let detached = sh.run(Command::new("hdiutil").arg("detach").arg(mount).stdout(Stdio::null()));
-    let done = done?;
-    detached.map(|()| done)
+    match done {
+        Ok(done) => detached.map(|()| done),
+        Err(error) => {
+            report_cleanup(&format!("detaching {}", image.display()), detached);
+            Err(error)
+        }
+    }
 }
 
-/// Where `hdiutil info` says `image` is mounted already, if it is.
+/// Whether something is mounted at `path`, unlike an empty folder an earlier run left behind.
+pub(crate) fn is_mount_point(path: &Path) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    let parent = path.parent().unwrap_or(path);
+    match (std::fs::metadata(path), std::fs::metadata(parent)) {
+        (Ok(at), Ok(above)) => at.dev() != above.dev(),
+        _ => false,
+    }
+}
+
 pub(crate) fn existing_mount(info: &str, image: &Path) -> Option<PathBuf> {
     let wanted = std::fs::canonicalize(image).unwrap_or_else(|_| image.to_path_buf());
     info.split("================================================")

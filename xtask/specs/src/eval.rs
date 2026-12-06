@@ -1,5 +1,4 @@
-//! Evaluates the literal part of TypeScript modules to JSON: what an expression is when it is made of literals and of
-//! names that top-level constants and relative imports give.
+//! Evaluates the literal part of TypeScript modules to JSON.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -12,7 +11,7 @@ use oxc_ast::ast::{
 use oxc_span::{GetSpan, SourceType};
 use serde_json::{Map, Number, Value};
 
-/// How deep names may refer to names before the evaluation gives up, against cycles.
+/// Against cycles of names.
 const DEEPEST: usize = 48;
 
 enum Import {
@@ -29,7 +28,6 @@ struct Module<'a> {
     default: Option<&'a Expression<'a>>,
 }
 
-/// The modules parsed so far, by path.
 pub(crate) struct Modules<'a> {
     allocator: &'a Allocator,
     modules: HashMap<PathBuf, Option<Module<'a>>>,
@@ -43,7 +41,6 @@ impl<'a> Modules<'a> {
         }
     }
 
-    /// What `file` exports as its default, as far as it is literal.
     pub(crate) fn default_export(&mut self, file: &Path) -> Option<Value> {
         let expression = self.module(file)?.default?;
         self.eval(file, expression, 0)
@@ -125,7 +122,6 @@ impl<'a> Modules<'a> {
         Some(module)
     }
 
-    /// What `name`, exported by `file`, is.
     fn exported(&mut self, file: &Path, name: &str, depth: usize) -> Option<Value> {
         let module = self.module(file)?;
         if name == "default" {
@@ -136,7 +132,6 @@ impl<'a> Modules<'a> {
         self.name(file, &local, depth + 1)
     }
 
-    /// What the name `name` in `file` is.
     fn name(&mut self, file: &Path, name: &str, depth: usize) -> Option<Value> {
         if depth > DEEPEST {
             return None;
@@ -164,7 +159,6 @@ impl<'a> Modules<'a> {
             .join(" ")
     }
 
-    /// What `expression` in `file` is, as far as it is literal.
     fn eval(&mut self, file: &Path, expression: &'a Expression<'a>, depth: usize) -> Option<Value> {
         if depth > DEEPEST {
             return None;
@@ -238,8 +232,7 @@ impl<'a> Modules<'a> {
         }
     }
 
-    /// A call of an arrow function of this module that returns an expression, such as cargo's spec, which takes the
-    /// toolchain as an argument: its body, the parameters left unknown.
+    /// Such as cargo's spec, which takes the toolchain as an argument; the parameters stay unknown.
     fn call(&mut self, file: &Path, callee: &'a Expression<'a>, depth: usize) -> Option<Value> {
         let Expression::Identifier(id) = callee else {
             return None;
@@ -286,8 +279,7 @@ impl<'a> Modules<'a> {
         Some(out)
     }
 
-    /// A generator or a list of them: what is literal in each, and under `dynamic` the source of the generator or
-    /// its script, which the dynamic sources recognise.
+    /// Under `dynamic` the generator's source or script, which the dynamic sources recognise.
     fn generators(&mut self, file: &Path, expression: &'a Expression<'a>, depth: usize) -> Value {
         if let Expression::ArrayExpression(array) = expression {
             let all = array
@@ -346,7 +338,6 @@ fn default_expression<'a>(kind: &'a ExportDefaultDeclarationKind<'a>) -> Option<
     kind.as_expression()
 }
 
-/// The file a relative import names; none for a package's.
 fn relative(dir: &Path, source: &str) -> Option<PathBuf> {
     if !source.starts_with('.') {
         return None;

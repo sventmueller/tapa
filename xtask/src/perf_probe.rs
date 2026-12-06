@@ -1,6 +1,4 @@
-//! What `perf suite` measures from inside the terminal under test, where it runs as `perf probe <program> <folder>`:
-//! the terminal's answers to a device attributes query (DA1) on the probe's own tty, its memory through `footprint`
-//! and `ps`, and its CPU time through `ps`.
+//! What `perf suite` measures from inside the terminal under test, where it runs as `perf probe <program> <folder>`.
 
 use std::fs::File;
 use std::io::{Read, Write};
@@ -10,20 +8,17 @@ use std::time::{Duration, Instant};
 
 use serde_json::{Map, Value, json};
 
-/// Answers timed while the terminal has nothing else to do.
 const IDLE_REPLIES: usize = 500;
-/// The output under which answers are timed, as in the r/CLI table.
+/// As in the r/CLI table.
 const FLOOD_BYTES: usize = 140_000_000;
-/// The steady trickle whose CPU cost is measured.
+/// Lines per second.
 const TRICKLE_RATE: u32 = 250;
 const TRICKLE_SECONDS: u32 = 20;
 /// How long the terminal gets before its memory is read.
 const SETTLE: Duration = Duration::from_secs(3);
 
-/// The kinds of output whose throughput is measured, each a file the suite made.
 pub(crate) const KINDS: [&str; 5] = ["ascii", "sgr", "sgr256", "cjk", "cursor"];
-/// The ASCII file once more, each run after `IMAGE` was left in the history; measured last, so no other row runs
-/// after it.
+/// Measured last, so no other row runs after `IMAGE` was left in the history.
 pub(crate) const AFTER_IMAGE: &str = "ascii_image";
 /// A 1 × 1 kitty image, sent directly as raw RGBA pixels (`f=32`) so no terminal needs a decoder, and placed at the
 /// cursor without an answer.
@@ -48,8 +43,7 @@ pub(crate) fn probe(args: &[String]) -> Result<(), String> {
     outcome.map(|_| ())
 }
 
-/// Memory idle and after the first flood of `FLOOD_BYTES`, then each kind of output and the flood `runs` times, and
-/// the trickle once per seven runs, as each of its runs already averages over `TRICKLE_SECONDS`.
+/// The trickle runs once per seven runs, as each of its runs already averages over `TRICKLE_SECONDS`.
 fn measure(program: &str, dir: &Path, runs: usize) -> Result<Value, String> {
     let pid = terminal(program)?;
     // Some terminals start the program before their window has its size, and resize it a moment later.
@@ -119,7 +113,6 @@ fn read(dir: &Path, name: &str) -> Result<Vec<u8>, String> {
     std::fs::read(dir.join(format!("{name}.txt"))).map_err(|e| e.to_string())
 }
 
-/// The pid of the nearest ancestor whose executable is called `program`: the terminal the probe runs in.
 fn terminal(program: &str) -> Result<u32, String> {
     let mut pid = std::process::id();
     while pid > 1 {
@@ -145,8 +138,8 @@ fn ps(pid: u32, format: &str) -> Result<String, String> {
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
 }
 
-/// The tty switched to reading byte by byte without echo, so the terminal's answers reach the probe unseen; output
-/// processing stays as it was. Dropping it restores the settings.
+/// Raw input without echo, so the terminal's answers reach the probe unseen, output processing unchanged; dropping it
+/// restores the settings.
 struct Keyboard(String);
 
 impl Keyboard {
@@ -159,7 +152,7 @@ impl Keyboard {
 
 impl Drop for Keyboard {
     fn drop(&mut self) {
-        let _ = stty(&[&self.0]);
+        crate::error::report_cleanup("restoring the terminal's settings", stty(&[&self.0]).map(|_| ()));
     }
 }
 
@@ -176,7 +169,6 @@ fn stty(args: &[&str]) -> Result<String, String> {
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
 }
 
-/// The controlling terminal, unbuffered in both directions.
 fn tty() -> Result<File, String> {
     File::options()
         .read(true)
@@ -185,7 +177,6 @@ fn tty() -> Result<File, String> {
         .map_err(|e| e.to_string())
 }
 
-/// Resets the attributes, clears the screen and waits `pause`.
 fn settle(tty: &mut File, pause: Duration) -> Result<(), String> {
     tty.write_all(b"\x1b[0m\x1b[2J\x1b[H").map_err(|e| e.to_string())?;
     reply(tty)?;
@@ -193,8 +184,7 @@ fn settle(tty: &mut File, pause: Duration) -> Result<(), String> {
     Ok(())
 }
 
-/// The time from asking for the primary device attributes until the terminal's answer has arrived; everything
-/// written before the question has been processed by then.
+/// Everything written before the question has been processed once the answer arrives.
 fn reply(tty: &mut File) -> Result<Duration, String> {
     let asked = Instant::now();
     tty.write_all(b"\x1b[c").map_err(|e| e.to_string())?;
@@ -214,7 +204,6 @@ fn reply(tty: &mut File) -> Result<Duration, String> {
     }
 }
 
-/// How long the terminal took to take in and process all of `data`.
 fn swallow(tty: &mut File, data: &[u8]) -> Result<Duration, String> {
     let started = Instant::now();
     for chunk in data.chunks(64 * 1024) {
@@ -224,8 +213,7 @@ fn swallow(tty: &mut File, data: &[u8]) -> Result<Duration, String> {
     Ok(started.elapsed())
 }
 
-/// Places `IMAGE` on the screen's first row, which `settle` left the cursor on, and lets as many lines follow as the
-/// screen has, which push that row into the history.
+/// Relies on `settle` leaving the cursor on the first row.
 fn leave_image(tty: &mut File) -> Result<(), String> {
     let rows = usize::try_from(crate::perf::ROWS).map_err(|e| e.to_string())?;
     tty.write_all(&[IMAGE, &b"\n".repeat(rows)].concat())
@@ -233,7 +221,6 @@ fn leave_image(tty: &mut File) -> Result<(), String> {
     reply(tty).map(drop)
 }
 
-/// Answers timed while a second writer pours `FLOOD_BYTES` of `data` into the terminal.
 fn flood(tty: &mut File, data: &[u8]) -> Result<Vec<Duration>, String> {
     let mut writer = self::tty()?;
     std::thread::scope(|scope| {
@@ -261,7 +248,7 @@ fn flood(tty: &mut File, data: &[u8]) -> Result<Vec<Duration>, String> {
     })
 }
 
-/// The terminal's CPU, in percent of one core, while lines arrive at `TRICKLE_RATE` per second.
+/// In percent of one core.
 fn trickle(tty: &mut File, pid: u32) -> Result<f64, String> {
     let line = format!(
         "{}\n",
@@ -282,7 +269,7 @@ fn trickle(tty: &mut File, pid: u32) -> Result<f64, String> {
     Ok(used / wall.as_secs_f64() * 100.0)
 }
 
-/// The CPU time `pid` has used, in seconds, as `ps` reports it to the hundredth.
+/// In seconds, to the hundredth as `ps` reports it.
 fn cpu(pid: u32) -> Result<f64, String> {
     let text = ps(pid, "time=")?;
     text.trim()
@@ -337,5 +324,13 @@ mod tests {
         let padding = payload.bytes().filter(|b| *b == b'=').count();
         assert_eq!(payload.len() / 4 * 3 - padding, 4, "one pixel of four bytes");
         assert!(!KINDS.contains(&AFTER_IMAGE), "it has no file of its own");
+    }
+
+    #[test]
+    fn the_median_of_durations_is_the_upper_middle_in_milliseconds() {
+        let mut samples = [3, 1, 4, 2].map(Duration::from_millis);
+        assert_eq!(median(&mut samples), 3.0);
+        assert!(median(&mut []).is_nan());
+        assert_eq!(millis(Duration::from_micros(1500)), 1.5);
     }
 }

@@ -22,7 +22,6 @@ const FLAGS: &[&str] = &[
     "--v=3",
 ];
 
-/// How one test ended.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Outcome {
     Passed,
@@ -31,7 +30,6 @@ enum Outcome {
     Skipped,
 }
 
-/// `cargo xtask esctest [--include <regex>]`.
 pub(crate) fn main(args: &[String]) -> Result<(), String> {
     let value = |name: &str| {
         args.iter()
@@ -67,7 +65,6 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-/// The esctest folder of the checkout in the tool cache, cloned on first use.
 fn checkout() -> Result<PathBuf, String> {
     let source = home().join(".cache/tapa-tools/src/esctest2");
     if !source.join("esctest/esctest.py").exists() {
@@ -77,7 +74,6 @@ fn checkout() -> Result<PathBuf, String> {
     Ok(source)
 }
 
-/// Runs the tests matching `include` in the app and reads their outcomes from esctest's log.
 fn run_in_app(checkout: &Path, include: &str) -> Result<BTreeMap<String, Outcome>, String> {
     let dir = target_dir().join("esctest");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
@@ -112,7 +108,7 @@ fn run_in_app(checkout: &Path, include: &str) -> Result<BTreeMap<String, Outcome
     Ok(outcomes(&text))
 }
 
-/// Each test's outcome by name, from the lines esctest logs at level 2.
+/// From the lines esctest logs at level 2.
 fn outcomes(log: &str) -> BTreeMap<String, Outcome> {
     let mut outcomes = BTreeMap::new();
     let mut current: Option<String> = None;

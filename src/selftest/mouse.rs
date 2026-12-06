@@ -1,53 +1,23 @@
-//! The self-test's mouse: `drag:<x>/<y>-<x>/<y>` presses the left button at the first point of the terminal in front
-//! and lets go at the second, through the window as a real drag does; points are fractions of the terminal's width
-//! and height from its top left. `rowscreen:<from>.<to>` writes where a real mouse presses sidebar row `from` and
-//! lets go above row `to`, for a tool outside the app that drags it with CoreGraphics.
+//! The self-test's mouse steps; points are fractions of the terminal's width and height from its top left.
 
 use objc2_app_kit::{NSEvent, NSEventModifierFlags, NSEventType};
 use objc2_foundation::NSPoint;
 
+use super::basic::view;
+use crate::selftest::fail;
 use crate::state::app;
 
-/// Runs `step` if it is `drag:` or `mouse:`; whether it was.
-pub(super) fn run(step: &str) -> bool {
-    if step == "windowframe" {
-        window_frame();
-        return true;
-    }
-    if let Some(spec) = step.strip_prefix("screen:") {
-        screen(spec);
-        return true;
-    }
-    if let Some(spec) = step.strip_prefix("mouse:") {
-        single(spec);
-        return true;
-    }
-    if let Some(spec) = step.strip_prefix("rowdrag:") {
-        row_drag(spec);
-        return true;
-    }
-    if let Some(spec) = step.strip_prefix("rowscreen:") {
-        row_screen(spec);
-        return true;
-    }
-    if let Some(title) = step.strip_prefix("contextmenu:") {
-        context_menu(title);
-        return true;
-    }
-    let Some(spec) = step.strip_prefix("drag:") else {
-        return false;
-    };
+pub(super) fn drag(spec: &str) {
     let Some((from, to)) = spec
         .split_once('-')
         .and_then(|(a, b)| Some((fraction(a)?, fraction(b)?)))
     else {
-        println!("drag {spec}: not <x>/<y>-<x>/<y>");
-        return true;
+        return fail(format!("drag needs <x>/<y>-<x>/<y>, not {spec}"));
     };
-    let Some(view) = app().front().and_then(|window| window.focused_view()) else {
-        return true;
+    let Some(view) = view("drag") else { return };
+    let Some(window) = view.window() else {
+        return fail("the terminal of drag has no window");
     };
-    let Some(window) = view.window() else { return true };
     let mtm = objc2::MainThreadMarker::new().expect("the self-test runs on the main thread");
     #[expect(
         deprecated,
@@ -55,7 +25,7 @@ pub(super) fn run(step: &str) -> bool {
     )]
     objc2_app_kit::NSApplication::sharedApplication(mtm).activateIgnoringOtherApps(true);
     window.makeKeyAndOrderFront(None);
-    println!("drag key {}", window.isKeyWindow());
+    say!("drag key {}", window.isKeyWindow());
     let bounds = view.bounds();
     let at = |(x, y): (f64, f64)| {
         let down = if view.isFlipped() { y } else { 1.0 - y };
@@ -96,8 +66,7 @@ pub(super) fn run(step: &str) -> bool {
         .with_session(ide_terminal::Session::selected_text)
         .flatten()
         .map_or(0, |text| text.len());
-    println!("drag {spec}: hit {class}, selected {selected} bytes");
-    true
+    say!("drag {spec}: hit {class}, selected {selected} bytes");
 }
 
 fn fraction(text: &str) -> Option<(f64, f64)> {
@@ -105,21 +74,20 @@ fn fraction(text: &str) -> Option<(f64, f64)> {
     Some((x.parse().ok()?, y.parse().ok()?))
 }
 
-/// `mouse:<down|drag|up>:<x>/<y>`: one event of a drag, so steps such as `wait:` can come between them.
-fn single(spec: &str) {
+pub(super) fn single(spec: &str) {
     let Some((kind, point)) = spec.split_once(':').and_then(|(kind, at)| Some((kind, fraction(at)?))) else {
-        println!("mouse {spec}: not <down|drag|up>:<x>/<y>");
-        return;
+        return fail(format!("mouse needs <down|drag|up>:<x>/<y>, not {spec}"));
     };
     let kind = match kind {
         "down" => NSEventType::LeftMouseDown,
         "drag" => NSEventType::LeftMouseDragged,
-        _ => NSEventType::LeftMouseUp,
+        "up" => NSEventType::LeftMouseUp,
+        other => return fail(format!("no mouse event {other}")),
     };
-    let Some(view) = app().front().and_then(|window| window.focused_view()) else {
-        return;
+    let Some(view) = view("mouse") else { return };
+    let Some(window) = view.window() else {
+        return fail("the terminal of mouse has no window");
     };
-    let Some(window) = view.window() else { return };
     let bounds = view.bounds();
     let down = if view.isFlipped() { point.1 } else { 1.0 - point.1 };
     let at = view.convertPoint_toView(
@@ -142,20 +110,18 @@ fn single(spec: &str) {
     }
 }
 
-/// `screen:<x>/<y>-<x>/<y>`: writes the two points of the terminal in front as global display coordinates, top left
-/// origin, to `$TAPA_SELFTEST_DIR/screen.txt`, for a tool outside the app that drives the real mouse.
-fn screen(spec: &str) {
+/// Global display coordinates with a top left origin.
+pub(super) fn screen(spec: &str) {
     let Some((from, to)) = spec
         .split_once('-')
         .and_then(|(a, b)| Some((fraction(a)?, fraction(b)?)))
     else {
-        return;
+        return fail(format!("screen needs <x>/<y>-<x>/<y>, not {spec}"));
     };
-    let Some(view) = app().front().and_then(|window| window.focused_view()) else {
-        return;
+    let Some(view) = view("screen") else { return };
+    let (Some(window), Some(height)) = (view.window(), primary_height()) else {
+        return fail("the terminal of screen is on no display");
     };
-    let Some(window) = view.window() else { return };
-    let Some(height) = primary_height() else { return };
     let bounds = view.bounds();
     let global = |(x, y): (f64, f64)| {
         let down = if view.isFlipped() { y } else { 1.0 - y };
@@ -166,20 +132,18 @@ fn screen(spec: &str) {
     let ((x1, y1), (x2, y2)) = (global(from), global(to));
     let dir = std::env::var_os("TAPA_SELFTEST_DIR").map_or_else(std::env::temp_dir, std::path::PathBuf::from);
     let _ = std::fs::write(dir.join("screen.txt"), format!("{x1} {y1} {x2} {y2}"));
-    println!("screen {spec}: {x1} {y1} {x2} {y2}");
+    say!("screen {spec}: {x1} {y1} {x2} {y2}");
 }
 
-/// `windowframe`: writes the front window's frame as global display coordinates, top left origin, to
-/// `$TAPA_SELFTEST_DIR/window.txt`, for a tool outside the app that drives the real mouse.
-fn window_frame() {
-    let Some(window) = app()
+/// Global display coordinates with a top left origin.
+pub(super) fn window_frame(_: &str) {
+    let window = app()
         .front()
         .and_then(|window| window.focused_view())
-        .and_then(|view| view.window())
-    else {
-        return;
+        .and_then(|view| view.window());
+    let (Some(window), Some(height)) = (window, primary_height()) else {
+        return fail("no terminal window on a display for windowframe");
     };
-    let Some(height) = primary_height() else { return };
     let frame = window.frame();
     let top = height - frame.origin.y - frame.size.height;
     let dir = std::env::var_os("TAPA_SELFTEST_DIR").map_or_else(std::env::temp_dir, std::path::PathBuf::from);
@@ -187,14 +151,15 @@ fn window_frame() {
         dir.join("window.txt"),
         format!("{} {top} {} {}", frame.origin.x, frame.size.width, frame.size.height),
     );
-    println!(
+    say!(
         "windowframe: {} {top} {} {}",
-        frame.origin.x, frame.size.width, frame.size.height
+        frame.origin.x,
+        frame.size.width,
+        frame.size.height
     );
 }
 
-/// The height of the display with the menu bar, which CoreGraphics' global coordinates, top left origin, are flipped
-/// against whichever display a window is on.
+/// CoreGraphics' global coordinates, top left origin, are flipped against the display with the menu bar.
 fn primary_height() -> Option<f64> {
     let mtm = objc2::MainThreadMarker::new()?;
     objc2_app_kit::NSScreen::screens(mtm)
@@ -203,22 +168,20 @@ fn primary_height() -> Option<f64> {
         .map(|screen| screen.frame().size.height)
 }
 
-/// `rowscreen:<from>.<to>`: the middle of sidebar row `from` and the top edge of row `to` in global display
-/// coordinates, top left origin, into `$TAPA_SELFTEST_DIR/screen.txt`.
-fn row_screen(spec: &str) {
+pub(super) fn row_screen(spec: &str) {
     let (from, to) = spec.split_once('.').unwrap_or((spec, "0"));
     let (Ok(from), Ok(to)) = (from.parse::<usize>(), to.parse::<usize>()) else {
-        return println!("rowscreen {spec}: not <from>.<to>");
+        return fail(format!("rowscreen needs <from>.<to>, not {spec}"));
     };
     let Some((sidebar, window)) = app().front().and_then(|front| front.probe().front_sidebar()) else {
-        return println!("rowscreen {spec}: no sidebar");
+        return fail("no sidebar for rowscreen");
     };
     let (Some(start), Some(end), Some(height)) = (
         sidebar.row_point(from, 0.5),
         sidebar.row_point(to, 0.05),
         primary_height(),
     ) else {
-        return println!("rowscreen {spec}: no such row");
+        return fail(format!("no sidebar rows {spec}"));
     };
     let global = |point: NSPoint| {
         let at = window.convertPointToScreen(point);
@@ -227,15 +190,16 @@ fn row_screen(spec: &str) {
     let ((x1, y1), (x2, y2)) = (global(start), global(end));
     let dir = std::env::var_os("TAPA_SELFTEST_DIR").map_or_else(std::env::temp_dir, std::path::PathBuf::from);
     let _ = std::fs::write(dir.join("screen.txt"), format!("{x1} {y1} {x2} {y2}"));
-    println!("rowscreen {spec}: {x1} {y1} {x2} {y2}");
+    say!("rowscreen {spec}: {x1} {y1} {x2} {y2}");
 }
 
-/// The context menu of the terminal in front, as a right click there opens it: its items printed, `title` chosen.
-fn context_menu(title: &str) {
+pub(super) fn context_menu(title: &str) {
     let Some(view) = app().front().and_then(|window| window.focused_view()) else {
-        return println!("contextmenu: no terminal");
+        return fail("no terminal in front for contextmenu");
     };
-    let Some(window) = view.window() else { return };
+    let Some(window) = view.window() else {
+        return fail("the terminal of contextmenu has no window");
+    };
     let at = view.convertPoint_toView(NSPoint::new(10.0, 10.0), None);
     let event = NSEvent::mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure(
         NSEventType::RightMouseDown,
@@ -249,27 +213,27 @@ fn context_menu(title: &str) {
         1.0,
     );
     let Some(menu) = event.and_then(|event| view.menuForEvent(&event)) else {
-        return println!("contextmenu: none");
+        return fail("the terminal has no context menu");
     };
     let titles: Vec<String> = menu.itemArray().iter().map(|item| item.title().to_string()).collect();
-    println!("contextmenu: {titles:?}");
-    if let Some(at) = titles.iter().position(|own| own == title) {
-        menu.performActionForItemAtIndex(isize::try_from(at).unwrap_or(0));
+    say!("contextmenu: {titles:?}");
+    match titles.iter().position(|own| own == title) {
+        Some(at) => menu.performActionForItemAtIndex(isize::try_from(at).unwrap_or(0)),
+        None if title.is_empty() => {}
+        None => fail(format!("the context menu has no item {title}")),
     }
 }
 
-/// `rowdrag:<from>.<to>`: presses the mouse on sidebar row `from` and lets go on the top edge of row `to`, the events
-/// queued in the app for the table's own tracking, as a drag of the row by hand.
-fn row_drag(spec: &str) {
+pub(super) fn row_drag(spec: &str) {
     let (from, to) = spec.split_once('.').unwrap_or((spec, "0"));
     let (Ok(from), Ok(to)) = (from.parse::<usize>(), to.parse::<usize>()) else {
-        return println!("rowdrag {spec}: not <from>.<to>");
+        return fail(format!("rowdrag needs <from>.<to>, not {spec}"));
     };
     let Some((sidebar, window)) = app().front().and_then(|front| front.probe().front_sidebar()) else {
-        return;
+        return fail("no sidebar for rowdrag");
     };
     let (Some(start), Some(end)) = (sidebar.row_point(from, 0.5), sidebar.row_point(to, 0.05)) else {
-        return println!("rowdrag {spec}: no such row");
+        return fail(format!("no sidebar rows {spec}"));
     };
     let mtm = objc2::MainThreadMarker::new().expect("the self-test runs on the main thread");
     let shared = objc2_app_kit::NSApplication::sharedApplication(mtm);

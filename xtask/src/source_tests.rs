@@ -54,8 +54,9 @@ fn commit(git: &Git, message: &str) {
         .unwrap();
 }
 
-/// The sibling `name` beside `git`'s repository in `dir`, with one commit of `lib.rs` pushed to a bare origin it tracks.
-fn sibling(dir: &Path, git: &Git, name: &str) -> Git {
+/// The sibling `name` beside `git`'s repository in `dir`, with one commit of `lib.rs` pushed to a bare origin it
+/// tracks.
+pub(crate) fn sibling(dir: &Path, git: &Git, name: &str) -> Git {
     let sibling = git.sibling(name);
     let origin = dir.join(format!("{name}-origin.git")).display().to_string();
     let parent = Git {
@@ -197,7 +198,7 @@ fn the_fingerprint_follows_the_siblings_commits_and_changes() {
 #[test]
 fn deploy_needs_clean_siblings_whose_commits_their_upstream_has() {
     let (dir, git) = repository("source-siblings-ready");
-    let missing = siblings_ready(&mut System, &git).unwrap_err();
+    let missing = siblings_ready(&mut System, &git).unwrap_err().to_string();
     assert!(missing.starts_with("../splat is missing"), "{missing}");
     let splat = sibling(&dir, &git, "splat");
     let lowspeak = sibling(&dir, &git, "lowspeak");
@@ -209,10 +210,10 @@ fn deploy_needs_clean_siblings_whose_commits_their_upstream_has() {
     assert_eq!(commits["dango"], head(&dango));
 
     write(&lowspeak, "new.rs", "\n");
-    let dirty = siblings_ready(&mut System, &git).unwrap_err();
+    let dirty = siblings_ready(&mut System, &git).unwrap_err().to_string();
     assert!(dirty.starts_with("../lowspeak has changes"), "{dirty}");
     commit(&lowspeak, "local");
-    let ahead = siblings_ready(&mut System, &git).unwrap_err();
+    let ahead = siblings_ready(&mut System, &git).unwrap_err().to_string();
     assert!(
         ahead.starts_with("../lowspeak has commits that origin/main lacks"),
         "{ahead}"
@@ -221,7 +222,7 @@ fn deploy_needs_clean_siblings_whose_commits_their_upstream_has() {
     assert_eq!(siblings_ready(&mut System, &git).unwrap()["lowspeak"], head(&lowspeak));
 
     splat.output(&mut System, &["branch", "--unset-upstream"]).unwrap();
-    let untracked = siblings_ready(&mut System, &git).unwrap_err();
+    let untracked = siblings_ready(&mut System, &git).unwrap_err().to_string();
     assert!(untracked.contains("no upstream"), "{untracked}");
     std::fs::remove_dir_all(dir).unwrap();
 }
@@ -230,7 +231,7 @@ fn deploy_needs_clean_siblings_whose_commits_their_upstream_has() {
 fn deploy_pushes_main_and_its_tag_from_clean_main_only() {
     let (dir, git) = repository("source-deploy");
     let head = fp(&git, Content::Head);
-    let refused = |git: &Git| ready(&mut System, git).unwrap_err();
+    let refused = |git: &Git| ready(&mut System, git).unwrap_err().to_string();
 
     git.output(&mut System, &["switch", "--quiet", "-c", "topic"]).unwrap();
     assert!(
@@ -245,9 +246,9 @@ fn deploy_pushes_main_and_its_tag_from_clean_main_only() {
     assert!(!origin_refs(&dir).contains("refs/heads/main"), "nothing pushed");
     std::fs::remove_file(git.dir().join("new.txt")).unwrap();
 
-    assert_eq!(ready(&mut System, &git), Ok(head));
+    assert_eq!(ready(&mut System, &git).unwrap(), head);
     git.output(&mut System, &["tag", "v0.1.0"]).unwrap();
-    assert_eq!(push(&mut System, &git, "v0.1.0", false), Ok(()));
+    push(&mut System, &git, "v0.1.0", false).unwrap();
     let pushed = origin_refs(&dir);
     let main = git.output(&mut System, &["rev-parse", BRANCH]).unwrap();
     assert!(pushed.contains(&format!("refs/heads/main {}", main.trim())), "{pushed}");
@@ -266,7 +267,7 @@ fn deploy_pushes_main_and_its_tag_from_clean_main_only() {
         kept.contains(&format!("refs/heads/main {}", main.trim())),
         "nothing pushed: {kept}"
     );
-    assert_eq!(push(&mut System, &git, "v0.1.0", true), Ok(()));
+    push(&mut System, &git, "v0.1.0", true).unwrap();
     let fixed = git.output(&mut System, &["rev-parse", BRANCH]).unwrap();
     let pushed = origin_refs(&dir);
     assert!(

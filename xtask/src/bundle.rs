@@ -1,5 +1,4 @@
-//! The app bundle: the program, its property list with the services programs in the terminal may ask for (F217), the
-//! addresses and files it opens (F216), its texts and themes, and an ad-hoc signature for this Mac.
+//! The app bundle with its property list (F216, F217) and an ad-hoc signature for this Mac.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -10,7 +9,7 @@ use crate::services::SERVICES;
 use crate::universal::universal_programs;
 use crate::*;
 
-/// The oldest macOS the app runs on (A2).
+/// Assumption A2.
 const MINIMUM_SYSTEM: &str = "14.0";
 
 /// What macOS shows when a program in the terminal asks for a protected service; macOS charges the terminal with
@@ -86,7 +85,6 @@ pub(crate) const USAGE: &[(&str, &str)] = &[
     ),
 ];
 
-/// The interface languages the app ships, each a `<language>.lproj` folder in `resources`, sorted.
 pub(crate) fn languages(resources: &Path) -> Vec<String> {
     let mut found: Vec<String> = std::fs::read_dir(resources)
         .into_iter()
@@ -98,7 +96,6 @@ pub(crate) fn languages(resources: &Path) -> Vec<String> {
     found
 }
 
-/// The property list of the bundle; `feed` switches Sparkle on.
 pub(crate) fn info_plist(
     bundle_id: &str,
     name: &str,
@@ -208,7 +205,6 @@ pub(crate) fn info_plist(
     )
 }
 
-/// What a bundle is called and answers to.
 pub(crate) struct Identity {
     pub(crate) name: String,
     pub(crate) bundle_id: String,
@@ -216,7 +212,7 @@ pub(crate) struct Identity {
 }
 
 impl Identity {
-    /// The release's, which the distribution shares, or the debug build's of its own.
+    /// The distribution shares the release's identity; the debug build has its own.
     pub(crate) fn of(release: bool) -> Identity {
         if release {
             Identity {
@@ -234,20 +230,22 @@ impl Identity {
     }
 }
 
-/// The app's program inside a bundle.
 pub(crate) fn executable(app: &Path) -> PathBuf {
     app.join("Contents/MacOS").join(PROGRAM)
 }
 
-/// The app's program and its services' programs, in the order `lay_out` takes them.
+/// In the order `lay_out` takes them.
 pub(crate) fn program_names() -> Vec<&'static str> {
     std::iter::once(PROGRAM)
         .chain(SERVICES.iter().map(|service| service.program))
         .collect()
 }
 
-/// Builds the program and puts it into `target/<profile>/<name>.app`; the bundle's path.
-pub(crate) fn bundle(release: bool) -> Result<PathBuf, String> {
+pub(crate) fn bundle(release: bool) -> Result<PathBuf, Error> {
+    bundle_with(&mut System, release)
+}
+
+fn bundle_with(sh: &mut dyn Shell, release: bool) -> Result<PathBuf, Error> {
     let mut cargo = Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
     cargo.current_dir(root()).args(["build", "-p", PACKAGE]);
     for name in program_names() {
@@ -257,10 +255,15 @@ pub(crate) fn bundle(release: bool) -> Result<PathBuf, String> {
         // Dictation builds whisper.cpp with cmake, which the debug app and its self-test leave out.
         cargo.args(["--release", "--features", "dictation"]);
     }
-    if std::env::args().any(|arg| matches!(arg.as_str(), "--selftest" | "selftest" | "esctest" | "vttest")) {
+    if std::env::args().any(|arg| {
+        matches!(
+            arg.as_str(),
+            "--selftest" | "selftest" | "selftest-suite" | "esctest" | "vttest"
+        )
+    }) {
         cargo.args(["--features", "selftest"]);
     }
-    run(&mut cargo)?;
+    sh.run(&mut cargo)?;
     let profile = if release { "release" } else { "debug" };
     let identity = Identity::of(release);
     let app = target_dir().join(profile).join(format!("{}.app", identity.name));
@@ -273,41 +276,43 @@ pub(crate) fn bundle(release: bool) -> Result<PathBuf, String> {
         url,
         key: term_product::UPDATE_PUBLIC_KEY,
     });
-    lay_out(&app, &programs, &identity, &version()?, feed.as_ref())?;
-    let signer = local_identity();
+    lay_out(sh, &app, &programs, &identity, &version()?, feed.as_ref())?;
+    let signer = local_signer(sh).0;
     for service in SERVICES {
-        run(Command::new("codesign")
-            .args(["--force", "--sign", &signer, "--timestamp=none", "--entitlements"])
-            .arg(service.write_entitlements()?)
-            .arg(service.bundle(&app)))?;
+        sh.run(
+            Command::new("codesign")
+                .args(["--force", "--sign", &signer, "--timestamp=none", "--entitlements"])
+                .arg(service.write_entitlements()?)
+                .arg(service.bundle(&app)),
+        )?;
     }
     for part in updates::nested_code(&app).into_iter().chain([app.clone()]) {
-        run(Command::new("codesign")
-            .args(["--force", "--sign", &signer, "--timestamp=none"])
-            .arg(&part))?;
+        sh.run(
+            Command::new("codesign")
+                .args(["--force", "--sign", &signer, "--timestamp=none"])
+                .arg(&part),
+        )?;
     }
     Ok(app)
 }
 
-/// The distribution in `target/distribution/`: the universal programs with dictation, Sparkle reading `feed`,
-/// unsigned.
-pub(crate) fn distribution(version: &str, feed: &updates::Feed) -> Result<PathBuf, String> {
-    let programs = universal_programs(&mut System, &program_names(), &["dictation"])?;
+pub(crate) fn distribution(sh: &mut dyn Shell, version: &str, feed: &updates::Feed) -> Result<PathBuf, Error> {
+    let programs = universal_programs(sh, &program_names(), &["dictation"])?;
     let identity = Identity::of(true);
     let app = target_dir().join("distribution").join(format!("{}.app", identity.name));
-    lay_out(&app, &programs, &identity, version, Some(feed))?;
+    lay_out(sh, &app, &programs, &identity, version, Some(feed))?;
     Ok(app)
 }
 
-/// Lays the bundle out at `app` around `programs`, the app's first, then its services' as `SERVICES` lists them;
-/// with a feed, Sparkle comes along.
+/// `programs` holds the app's first, then its services' as `SERVICES` lists them.
 fn lay_out(
+    sh: &mut dyn Shell,
     app: &Path,
     programs: &[PathBuf],
     identity: &Identity,
     version: &str,
     feed: Option<&updates::Feed>,
-) -> Result<(), String> {
+) -> Result<(), Error> {
     let contents = app.join("Contents");
     if app.exists() {
         files::remove_dir_all(app)?;
@@ -319,14 +324,14 @@ fn lay_out(
     files::write(contents.join("Info.plist"), plist)?;
     files::copy(&programs[0], executable(app))?;
     for (service, program) in SERVICES.iter().zip(&programs[1..]) {
-        service.assemble(app, program, &identity.bundle_id, version, MINIMUM_SYSTEM)?;
+        service.assemble(sh, app, program, &identity.bundle_id, version, MINIMUM_SYSTEM)?;
     }
     copy_tree(&root().join("resources"), &contents.join("Resources"))?;
     copy_specs(&root(), &contents.join("Resources"))?;
     crate::render_page::copy(&root().join("../splat/resources"), &contents.join("Resources"))?;
     if feed.is_some() {
-        let sparkle = updates::sparkle(&mut System)?;
-        updates::embed_sparkle(&mut System, app, &sparkle)?;
+        let sparkle = updates::sparkle(sh)?;
+        updates::embed_sparkle(sh, app, &sparkle)?;
     }
     Ok(())
 }
@@ -358,7 +363,6 @@ const RUNTIME_EXCEPTIONS: [(&str, &str); 7] = [
     ),
 ];
 
-/// The entitlements of the distribution's app.
 pub(crate) fn entitlements() -> String {
     let keys: String = RUNTIME_EXCEPTIONS
         .iter()
@@ -370,11 +374,9 @@ pub(crate) fn entitlements() -> String {
     )
 }
 
-/// Signs the distribution with the hardened runtime, inside out as Sparkle's documentation prescribes instead of
-/// `--deep`: the services with their own entitlements, Sparkle's `Autoupdate`, `Updater.app` and framework, then the
-/// app with `entitlements`; then has codesign check the result. Notarization needs the secure timestamp, a request to
-/// Apple that a dry run skips.
-pub(crate) fn sign(sh: &mut dyn Shell, app: &Path, identity: &str, timestamp: bool) -> Result<(), String> {
+/// Inside out as Sparkle's documentation prescribes instead of `--deep`; notarization needs the secure timestamp, a
+/// request to Apple that a dry run skips.
+pub(crate) fn sign(sh: &mut dyn Shell, app: &Path, identity: &str, timestamp: bool) -> Result<(), Error> {
     let claims = target_dir().join(format!("{BUNDLE_ID}.entitlements"));
     files::write(&claims, entitlements())?;
     let mut parts: Vec<(PathBuf, Option<PathBuf>)> = Vec::new();
@@ -400,13 +402,11 @@ pub(crate) fn sign(sh: &mut dyn Shell, app: &Path, identity: &str, timestamp: bo
     )
 }
 
-/// Hash and name of the first valid Developer ID Application certificate, which notarization requires.
-pub(crate) fn developer_id(sh: &mut dyn Shell) -> Result<(String, String), String> {
+pub(crate) fn developer_id(sh: &mut dyn Shell) -> Result<(String, String), Error> {
     let listed = sh.stdout(Command::new("security").args(["find-identity", "-v", "-p", "codesigning"]))?;
     first_developer_id(&listed).ok_or_else(|| "no Developer ID Application certificate in the keychain".into())
 }
 
-/// The first Developer ID Application identity in the output of `security find-identity -v`.
 pub(crate) fn first_developer_id(listed: &str) -> Option<(String, String)> {
     listed.lines().find_map(|line| {
         let name = line.split('"').nth(1)?;
@@ -416,17 +416,10 @@ pub(crate) fn first_developer_id(listed: &str) -> Option<(String, String)> {
     })
 }
 
-/// The identity local builds and dry runs are signed with, and its name: the Developer ID when the keychain holds
-/// one, else none (`-`).
-///
-/// An ad-hoc signature changes with every build, so the keychain takes each build for another program and asks again
-/// for the key of the restored state; a certificate's signature stays the same across builds.
+/// The Developer ID when the keychain holds one, else ad hoc (`-`), whose signature changes with every build, so the
+/// keychain asks again for the restored state's key.
 pub(crate) fn local_signer(sh: &mut dyn Shell) -> (String, String) {
     developer_id(sh).unwrap_or_else(|_| ("-".to_string(), "an ad hoc signature".to_string()))
-}
-
-fn local_identity() -> String {
-    local_signer(&mut System).0
 }
 
 /// Where Finder keeps a folder's window settings once it has shown the folder.
@@ -438,8 +431,7 @@ const SPECS: [&str; 2] = [
     "../dango/crates/ide-suggest/specs/LICENSE-fig",
 ];
 
-/// Copies `SPECS` from the workspace at `root` into `resources` under their own names.
-fn copy_specs(root: &Path, resources: &Path) -> Result<(), String> {
+fn copy_specs(root: &Path, resources: &Path) -> Result<(), Error> {
     for file in SPECS {
         let from = root.join(file);
         let name = from.file_name().ok_or("a spec file without a name")?;
@@ -448,11 +440,11 @@ fn copy_specs(root: &Path, resources: &Path) -> Result<(), String> {
     Ok(())
 }
 
-fn copy_tree(from: &Path, to: &Path) -> Result<(), String> {
+fn copy_tree(from: &Path, to: &Path) -> Result<(), Error> {
     let Ok(entries) = std::fs::read_dir(from) else {
         return Ok(());
     };
-    std::fs::create_dir_all(to).map_err(|e| e.to_string())?;
+    files::create_dir_all(to)?;
     for entry in entries.flatten() {
         if entry.file_name() == FINDER_STORE {
             continue;
@@ -462,7 +454,7 @@ fn copy_tree(from: &Path, to: &Path) -> Result<(), String> {
         if path.is_dir() {
             copy_tree(&path, &target)?;
         } else {
-            std::fs::copy(&path, &target).map_err(|e| format!("{}: {e}", path.display()))?;
+            files::copy(&path, &target)?;
         }
     }
     Ok(())
@@ -471,6 +463,7 @@ fn copy_tree(from: &Path, to: &Path) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::shell::fake::Call;
 
     #[test]
     fn the_property_list_claims_ssh_scripts_and_folders_and_explains_every_service() {
@@ -508,7 +501,7 @@ mod tests {
         );
         assert_eq!(first_developer_id("     0 valid identities found\n"), None);
         let mut bare =
-            crate::shell::fake::Fake::new(|_: &Command, _: &str| (0, "     0 valid identities found\n".into()));
+            crate::shell::fake::Fake::new(|_: &Command, _: &Call| (0, "     0 valid identities found\n".into()));
         assert_eq!(local_signer(&mut bare).0, "-");
     }
 
@@ -547,16 +540,16 @@ mod tests {
     #[test]
     fn the_distribution_is_signed_inside_out_with_the_hardened_runtime() {
         let app = Path::new("/d/T.app");
-        let mut sh = crate::shell::fake::Fake::new(|_: &Command, _: &str| (0, String::new()));
+        let mut sh = crate::shell::fake::Fake::new(|_: &Command, _: &Call| (0, String::new()));
         sign(&mut sh, app, "HASH", true).unwrap();
         let signed = sh.of("codesign");
         assert_eq!(signed.len(), SERVICES.len() + 2);
         assert!(signed[0].ends_with(&SERVICES[0].bundle(app).display().to_string()));
         assert!(signed[0].contains("--sign HASH --options runtime --timestamp --entitlements"));
-        let last_signed = signed[signed.len() - 2];
+        let last_signed = &signed[signed.len() - 2];
         assert!(last_signed.ends_with(" /d/T.app") && last_signed.contains(&format!("{BUNDLE_ID}.entitlements")));
         assert_eq!(signed[signed.len() - 1], "codesign --verify --deep --strict /d/T.app");
-        let mut sh = crate::shell::fake::Fake::new(|_: &Command, _: &str| (0, String::new()));
+        let mut sh = crate::shell::fake::Fake::new(|_: &Command, _: &Call| (0, String::new()));
         sign(&mut sh, app, "HASH", false).unwrap();
         assert!(sh.of("codesign")[0].contains("--timestamp=none"));
     }

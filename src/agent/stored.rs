@@ -1,5 +1,4 @@
-//! What the app keeps for the agent tabs beside the sealed restore: what the user picked last for each agent and the
-//! folders where Claude stored permission rules, in `agents.json` in the data folder.
+//! What the app keeps for the agent tabs beside the sealed restore, in `agents.json` in the data folder.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -28,7 +27,7 @@ fn load_from(path: &Path) -> Stored {
     read(path).unwrap_or_default()
 }
 
-/// What the file at `path` holds; none for a file that holds something else, which stays as it is.
+/// `None` for a file that holds something else, which stays as it is.
 fn read(path: &Path) -> Option<Stored> {
     match ide_core::atomic_write::read_json(path) {
         Ok(stored) => Some(stored.unwrap_or_default()),
@@ -52,7 +51,6 @@ fn update_in(path: &Path, change: impl FnOnce(&mut Stored) -> bool) {
     }
 }
 
-/// What the user picked last for agent `agent`; what they did not pick, the settings give.
 pub(crate) fn choice(agent: &str, config: &term_config::Agent) -> AgentChoice {
     let mut choice = load().choices.remove(agent).unwrap_or_default();
     let defaults = defaults(agent, config);
@@ -68,8 +66,7 @@ pub(crate) fn choice(agent: &str, config: &term_config::Agent) -> AgentChoice {
     choice
 }
 
-/// Keeps `choice` as what the user picked last for agent `agent`; what the settings give anyway stays theirs, so
-/// that changing the settings still reaches it.
+/// What the settings give anyway stays theirs, so that changing the settings still reaches it.
 pub(crate) fn remember(agent: &str, mut choice: AgentChoice, config: &term_config::Agent) {
     let defaults = defaults(agent, config);
     for (slot, default) in [
@@ -87,12 +84,10 @@ pub(crate) fn remember(agent: &str, mut choice: AgentChoice, config: &term_confi
     });
 }
 
-/// The folders where Claude stored a permission rule from the app.
 pub(crate) fn rule_folders() -> Vec<PathBuf> {
     load().claude_rule_folders
 }
 
-/// Notes `folder` as one where Claude stored a permission rule.
 pub(crate) fn remember_rule_folder(folder: PathBuf) {
     update(|stored| {
         let new = !stored.claude_rule_folders.contains(&folder);
@@ -103,7 +98,6 @@ pub(crate) fn remember_rule_folder(folder: PathBuf) {
     });
 }
 
-/// The mode, model and effort the settings give new sessions of agent `agent`; none where they leave it to the agent.
 fn defaults(agent: &str, config: &term_config::Agent) -> AgentChoice {
     use ide_ui_agent::Agent;
     let given = |text: &str| (!text.trim().is_empty()).then(|| text.trim().to_string());

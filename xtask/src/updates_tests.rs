@@ -2,7 +2,7 @@
 //! Sparkle's tools.
 
 use super::*;
-use crate::shell::fake::{Fake, arg, scratch};
+use crate::shell::fake::{Call, Fake, arg, scratch};
 
 fn notes() -> Vec<(String, String)> {
     vec![("en".into(), "- New.\n".into()), ("de".into(), "- Neu.\n".into())]
@@ -86,7 +86,9 @@ fn the_feed_offers_each_signed_delta_from_the_version_it_patches() {
         "{feed}"
     );
     assert!(feed.contains("</sparkle:deltas>\n    </item>"), "{feed}");
-    let offered = enclosures(&feed);
+    let release = offered(&feed).unwrap();
+    assert_eq!(release.version, "1.0.11");
+    let offered = release.enclosures;
     assert_eq!(
         offered,
         [
@@ -174,14 +176,14 @@ fn the_updater_is_on_only_with_a_feed() {
 }
 
 /// curl, shasum and tar as they behave for Sparkle's archive whose checksum is `checksum`.
-fn download(checksum: &'static str) -> impl FnMut(&Command, &str) -> (i32, String) {
-    move |cmd: &Command, line: &str| match line.split(' ').next() {
-        Some("curl") => {
+fn download(checksum: &'static str) -> impl FnMut(&Command, &Call) -> (i32, String) {
+    move |cmd: &Command, call: &Call| match call.program.as_str() {
+        "curl" => {
             std::fs::write(arg(cmd, Some("-o")), "archive").unwrap();
             (0, String::new())
         }
-        Some("shasum") => (0, format!("{checksum}  archive\n")),
-        Some("tar") => {
+        "shasum" => (0, format!("{checksum}  archive\n")),
+        "tar" => {
             std::fs::create_dir_all(arg(cmd, Some("-C")).join("Sparkle.framework")).unwrap();
             (0, String::new())
         }
@@ -198,8 +200,16 @@ fn sparkle_is_downloaded_once_checked_against_its_checksum_and_unpacked() {
     assert!(dir.join("Sparkle.framework").is_dir());
     let archive = target.join(format!("Sparkle-{SPARKLE_VERSION}.tar.xz"));
     assert!(!archive.exists() && !target.join(format!("sparkle-{SPARKLE_VERSION}.partial")).exists());
-    assert!(sh.commands[0].starts_with("curl -fsSL --proto =https --proto-redir =https -o"));
-    assert!(sh.commands[0].ends_with(&format!("{SPARKLE_VERSION}/Sparkle-{SPARKLE_VERSION}.tar.xz")));
+    assert!(
+        sh.commands[0]
+            .line()
+            .starts_with("curl -fsSL --proto =https --proto-redir =https -o")
+    );
+    assert!(
+        sh.commands[0]
+            .line()
+            .ends_with(&format!("{SPARKLE_VERSION}/Sparkle-{SPARKLE_VERSION}.tar.xz"))
+    );
     assert_eq!(sh.commands.len(), 3);
     assert_eq!(sparkle_in(&mut sh, &target).unwrap(), dir);
     assert_eq!(sh.commands.len(), 3, "an unpacked release is not downloaded again");
@@ -207,7 +217,7 @@ fn sparkle_is_downloaded_once_checked_against_its_checksum_and_unpacked() {
 
     let target = scratch("sparkle-tampered");
     let mut sh = Fake::new(download("0bad"));
-    let failed = sparkle_in(&mut sh, &target).unwrap_err();
+    let failed = sparkle_in(&mut sh, &target).unwrap_err().to_string();
     assert!(
         failed.ends_with(&format!("has checksum 0bad, expected {SPARKLE_SHA256}")),
         "{failed}"
@@ -224,7 +234,7 @@ fn the_embedded_framework_leaves_out_the_xpc_services_of_sandboxed_apps() {
     std::fs::create_dir_all(app.join("Contents/Resources")).unwrap();
     std::fs::create_dir_all(dir.join("sparkle")).unwrap();
     std::fs::write(dir.join("sparkle/LICENSE"), "MIT").unwrap();
-    let mut sh = Fake::new(|cmd: &Command, _: &str| {
+    let mut sh = Fake::new(|cmd: &Command, _: &Call| {
         let framework = arg(cmd, None);
         std::fs::create_dir_all(framework.join("Versions/B/XPCServices/Installer.xpc")).unwrap();
         std::fs::create_dir_all(framework.join("Versions/B/Autoupdate")).unwrap();
@@ -255,8 +265,8 @@ fn a_notarized_release_needs_the_keychains_key_to_be_the_published_one() {
     let target = scratch("sparkle-key");
     std::fs::create_dir_all(target.join(format!("sparkle-{SPARKLE_VERSION}/Sparkle.framework"))).unwrap();
     let answering = |present: i32, key: &'static str| {
-        move |_: &Command, line: &str| {
-            if line.starts_with("security find-generic-password") {
+        move |_: &Command, call: &Call| {
+            if call.is("security", &["find-generic-password"]) {
                 (present, String::new())
             } else {
                 (0, format!("{key}\n"))
@@ -274,19 +284,25 @@ fn a_notarized_release_needs_the_keychains_key_to_be_the_published_one() {
         format!("{} -p --account {UPDATE_KEY_ACCOUNT}", generate_keys(&target).display())
     );
     let mut other = Fake::new(answering(0, "OTHER"));
-    let wrong = update_key_of(&mut other, false, "PUBLIC", &target).unwrap_err();
+    let wrong = update_key_of(&mut other, false, "PUBLIC", &target)
+        .unwrap_err()
+        .to_string();
     assert!(
         wrong.starts_with("the keychain's update signing key OTHER under"),
         "{wrong}"
     );
     let mut absent = Fake::new(answering(44, ""));
     assert_eq!(
-        update_key_of(&mut absent, false, "PUBLIC", &target).unwrap_err(),
+        update_key_of(&mut absent, false, "PUBLIC", &target)
+            .unwrap_err()
+            .to_string(),
         missing_key(false)
     );
     let mut unpublished = Fake::new(answering(0, ""));
     assert_eq!(
-        update_key_of(&mut unpublished, false, "", &target).unwrap_err(),
+        update_key_of(&mut unpublished, false, "", &target)
+            .unwrap_err()
+            .to_string(),
         missing_key(true)
     );
     assert_eq!(
@@ -297,7 +313,7 @@ fn a_notarized_release_needs_the_keychains_key_to_be_the_published_one() {
     assert_eq!(update_key_of(&mut asked, true, "PUBLIC", &target).unwrap(), "PUBLIC");
     assert!(asked.commands.is_empty(), "a dry run asks the keychain nothing");
 
-    let mut signer = Fake::new(|_: &Command, _: &str| (0, "sparkle:edSignature=\"x\" length=\"1\"\n".into()));
+    let mut signer = Fake::new(|_: &Command, _: &Call| (0, "sparkle:edSignature=\"x\" length=\"1\"\n".into()));
     let signed = sign_update(&mut signer, &target, Path::new("/i.dmg")).unwrap();
     assert_eq!(signed, "sparkle:edSignature=\"x\" length=\"1\"\n");
     assert_eq!(
@@ -307,9 +323,9 @@ fn a_notarized_release_needs_the_keychains_key_to_be_the_published_one() {
             target.join("bin/sign_update").display()
         )]
     );
-    let mut empty = Fake::new(|_: &Command, _: &str| (0, String::new()));
+    let mut empty = Fake::new(|_: &Command, _: &Call| (0, String::new()));
     assert_eq!(
-        sha256(&mut empty, Path::new("/i.dmg")).unwrap_err(),
+        sha256(&mut empty, Path::new("/i.dmg")).unwrap_err().to_string(),
         "no checksum for /i.dmg"
     );
     std::fs::remove_dir_all(target).unwrap();
@@ -330,4 +346,45 @@ fn a_release_is_built_for_real_only_once_its_address_is_known() {
     );
     assert!(image_name("1.2.3").ends_with("-1.2.3.dmg") && !image_name("1.2.3").contains(' '));
     assert_eq!(latest_image_name(), format!("{NAME}.dmg"));
+}
+
+#[test]
+fn a_feed_is_read_as_xml_and_anything_but_one_release_with_its_downloads_is_refused() {
+    let feed = r#"<?xml version="1.0"?>
+<rss xmlns:s="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><item>
+  <s:version> 1.0.4 </s:version>
+  <description xml:lang="de"><![CDATA[- Neu & "besser".]]></description>
+  <enclosure type="application/octet-stream" length='9' s:edSignature="c2ln" url="https://h.example/T-1.0.4.dmg"/>
+</item></channel></rss>"#;
+    let release = offered(feed).unwrap();
+    assert_eq!(
+        release.version, "1.0.4",
+        "another prefix for Sparkle's namespace reads the same"
+    );
+    assert_eq!(release.notes, [("de".to_string(), "- Neu & \"besser\".".to_string())]);
+    assert_eq!(
+        release.enclosures,
+        [Enclosure {
+            url: "https://h.example/T-1.0.4.dmg".into(),
+            length: "9".into(),
+            signature: "c2ln".into(),
+            delta_from: None,
+        }]
+    );
+    for (broken, refusal) in [
+        ("<rss><channel><item>", "the update feed: "),
+        ("<rss><channel></channel></rss>", "offers 0 releases"),
+        ("<rss><channel><item/><item/></channel></rss>", "offers 2 releases"),
+        (
+            "<rss><channel><item><enclosure url=\"u\" length=\"1\"/></item></channel></rss>",
+            "no sparkle:version",
+        ),
+        (
+            &feed.replace(" length='9'", ""),
+            "an enclosure of the update feed has no length",
+        ),
+    ] {
+        let error = offered(broken).unwrap_err();
+        assert!(error.contains(refusal), "{error}");
+    }
 }

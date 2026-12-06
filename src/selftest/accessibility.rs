@@ -1,6 +1,4 @@
-//! The self-test's step `axtree:<name>`: the accessibility tree of the settings window while it is open, else of the
-//! front window, as VoiceOver reads it through AppKit, into `<name>.ax.txt` of the self-test's folder; it prints each
-//! control that has no name to read out.
+//! The self-test's step `axtree:<name>`: the accessibility tree as VoiceOver reads it through AppKit.
 
 use std::fmt::Write as _;
 use std::path::PathBuf;
@@ -33,31 +31,25 @@ const CONTROLS: &[&str] = &[
 /// Where the walk stops: web content lives in another process, and a table's rows can be many.
 const LIMIT: usize = 4000;
 
-/// Runs `step` if it is `axtree:`; whether it was.
-pub(super) fn run(step: &str) -> bool {
-    let Some(name) = step.strip_prefix("axtree:") else {
-        return false;
-    };
+pub(super) fn run(name: &str) {
     let window = crate::settings::ns_window().or_else(|| app().front().and_then(|window| window.front_ns_window()));
     let Some(window) = window else {
-        println!("axtree {name}: no window");
-        return true;
+        return crate::selftest::fail(format!("axtree {name}: no window"));
     };
     let mut walk = Walk::default();
     walk.visit(&window, 0);
     if let Some(dir) = std::env::var_os("TAPA_SELFTEST_DIR") {
         let _ = std::fs::write(PathBuf::from(dir).join(format!("{name}.ax.txt")), &walk.text);
     }
-    println!(
+    say!(
         "axtree {name}: {} elements, {} controls, {} without a name",
         walk.count,
         walk.controls,
         walk.unnamed.len()
     );
     for line in &walk.unnamed {
-        println!("axtree {name} unnamed: {line}");
+        say!("axtree {name} unnamed: {line}");
     }
-    true
 }
 
 #[derive(Default)]
@@ -110,7 +102,6 @@ impl Walk {
     }
 }
 
-/// Whether a static text inside `element` names it, as a button's or a cell's text does.
 fn named_by_children(element: &AnyObject) -> bool {
     children(element).iter().any(|child| {
         string(child, sel!(accessibilityRole)).as_deref() == Some("AXStaticText")
@@ -118,7 +109,6 @@ fn named_by_children(element: &AnyObject) -> bool {
     })
 }
 
-/// The text of the label that names `element`, the title element a form row sets.
 fn title_element(element: &AnyObject) -> Option<String> {
     let title = object(element, sel!(accessibilityTitleUIElement), "AXTitleUIElement")?;
     string(&title, sel!(accessibilityValue))
@@ -131,8 +121,7 @@ fn responds(element: &AnyObject, selector: Sel) -> bool {
     unsafe { msg_send![element, respondsToSelector: selector] }
 }
 
-/// What the getter `selector` answers, or else the older attribute `attribute`, which AppKit's own elements such as
-/// a table's rows still answer only to.
+/// AppKit's own elements such as a table's rows still answer only to the older attribute.
 fn object(element: &AnyObject, selector: Sel, attribute: &str) -> Option<Retained<AnyObject>> {
     if responds(element, selector) {
         // SAFETY: The accessibility getters take no argument and return an object or nil.
@@ -149,7 +138,6 @@ fn object(element: &AnyObject, selector: Sel, attribute: &str) -> Option<Retaine
     unsafe { msg_send![element, accessibilityAttributeValue: &*name] }
 }
 
-/// What the getter `selector` answers as a string, or none; a value that is not a string counts as none.
 fn string(element: &AnyObject, selector: Sel) -> Option<String> {
     let name = selector.name().to_string_lossy();
     let attribute = match name.strip_prefix("accessibility").unwrap_or(&name) {
@@ -160,7 +148,7 @@ fn string(element: &AnyObject, selector: Sel) -> Option<String> {
     value.downcast::<NSString>().ok().map(|text| text.to_string())
 }
 
-/// The accessibility children of `element` that VoiceOver reaches, the ignored ones replaced by theirs.
+/// VoiceOver skips the ignored ones and reaches their children.
 fn children(element: &AnyObject) -> Vec<Retained<AnyObject>> {
     let Some(all) = object(element, sel!(accessibilityChildren), "AXChildren") else {
         return Vec::new();

@@ -1,20 +1,17 @@
-//! The app's XPC services in `Contents/XPCServices`: each a program of the app's package in a bundle of its own,
-//! signed before the app with entitlements of its own (E22, as Dango bundles them).
+//! The app's XPC services in `Contents/XPCServices`, each signed before the app with entitlements of its own (E22).
 
 use std::path::{Path, PathBuf};
 
-/// A helper program the app starts as an XPC service, from `Contents/XPCServices/<name>.xpc`.
+use crate::Error;
+
 pub(crate) struct Service {
-    /// The bundle's name.
     pub(crate) name: &'static str,
-    /// The program of the app's package that the service runs.
     pub(crate) program: &'static str,
-    /// The entitlements it is signed with, each set to true.
     pub(crate) entitlements: &'static [&'static str],
 }
 
-/// The app's XPC services. The decoder reads untrusted pictures and runs in the App Sandbox, which the app itself
-/// never does, as its shells would inherit it.
+/// The decoder reads untrusted pictures in the App Sandbox, which the app itself never takes, as its shells would
+/// inherit it.
 pub(crate) const SERVICES: &[Service] = &[Service {
     // splat_decoder looks it up as the app's identifier with `.decoder`.
     name: "Decoder",
@@ -36,7 +33,7 @@ impl Service {
         self.bundle(app).join("Contents/MacOS").join(self.program)
     }
 
-    /// The app's identifier with the service's name, so that each build reaches its own service.
+    /// So that each build reaches its own service.
     pub(crate) fn bundle_id(&self, app_id: &str) -> String {
         format!("{app_id}.{}", self.name.to_lowercase())
     }
@@ -74,7 +71,6 @@ impl Service {
         )
     }
 
-    /// The service's entitlements as a property list.
     pub(crate) fn entitlements_plist(&self) -> String {
         let keys: String = self
             .entitlements
@@ -84,29 +80,28 @@ impl Service {
         format!("{PLIST_HEAD}<dict>\n{keys}</dict>\n</plist>\n")
     }
 
-    /// Writes the entitlements into `target/` for codesign; their file.
-    pub(crate) fn write_entitlements(&self) -> Result<PathBuf, String> {
+    pub(crate) fn write_entitlements(&self) -> Result<PathBuf, Error> {
         let file = crate::target_dir().join(format!("{}.entitlements", self.program));
-        std::fs::write(&file, self.entitlements_plist()).map_err(|e| format!("{}: {e}", file.display()))?;
+        crate::files::write(&file, self.entitlements_plist())?;
         Ok(file)
     }
 
-    /// Lays the service's bundle out inside `app` around `program`, the built program.
     pub(crate) fn assemble(
         &self,
+        sh: &mut dyn crate::Shell,
         app: &Path,
         program: &Path,
         app_id: &str,
         version: &str,
         minimum_system: &str,
-    ) -> Result<(), String> {
+    ) -> Result<(), Error> {
         let executable = self.executable(app);
         let folder = executable.parent().ok_or("no MacOS folder")?;
-        std::fs::create_dir_all(folder).map_err(|e| e.to_string())?;
-        std::fs::copy(program, &executable).map_err(|e| format!("{}: {e}", program.display()))?;
+        crate::files::create_dir_all(folder)?;
+        crate::files::copy(program, &executable)?;
         let plist = self.bundle(app).join("Contents/Info.plist");
-        std::fs::write(&plist, self.info_plist(app_id, version, minimum_system)).map_err(|e| e.to_string())?;
-        crate::run(std::process::Command::new("plutil").args(["-lint", "-s"]).arg(&plist))
+        crate::files::write(&plist, self.info_plist(app_id, version, minimum_system))?;
+        sh.run(std::process::Command::new("plutil").args(["-lint", "-s"]).arg(&plist))
     }
 }
 

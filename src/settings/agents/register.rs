@@ -1,6 +1,4 @@
-//! The window of the ACP registry as the user last fetched it, as Dango shows it: each entry with what it is, what
-//! installing it would fetch and a button to install it, or to update it to the entry's version where the app has an
-//! older one.
+//! The window of the ACP registry as last fetched, as Dango shows it.
 
 use std::cell::RefCell;
 
@@ -23,22 +21,19 @@ use splat_i18n::{t, tf};
 use super::super::form::secondary;
 use super::install::Target;
 
-/// The width of an entry's description.
 const TEXT_WIDTH: f64 = 460.0;
 
 thread_local! {
-    /// The window, kept while the app runs, and the entries it lists in order, which its buttons' tags count.
+    /// The window, kept while the app runs, and its entries in order, which the buttons' tags index.
     static WINDOW: RefCell<Option<Retained<NSPanel>>> = const { RefCell::new(None) };
     static SHOWN: RefCell<Vec<Entry>> = const { RefCell::new(Vec::new()) };
 }
 
-/// The entry the button with tag `index` stands for.
 pub(super) fn shown_entry(index: usize) -> Option<Entry> {
     SHOWN.with(|shown| shown.borrow().get(index).cloned())
 }
 
-/// What `entry` offers this Mac given the version installed of it, and the title of its button, none where it has
-/// none.
+/// What `entry` offers this Mac, and its button's title if any.
 pub(crate) fn offer(entry: &Entry, installed: Option<&str>) -> (String, Option<String>) {
     let plan = Plan::of_entry(entry);
     if let Some(version) = installed {
@@ -140,7 +135,6 @@ fn panel(mtm: MainThreadMarker) -> Retained<NSPanel> {
     })
 }
 
-/// Opens the window with the registry's entries, if the user fetched it.
 pub(super) fn show(target: &Target) {
     let Some((register, _)) = ide_session::install::cached_register() else {
         return;
@@ -173,7 +167,6 @@ fn fill(target: &Target, panel: &NSPanel, register: &Register) {
     panel.setContentView(Some(&scroll));
 }
 
-/// Shows the window's entries again, if it is open, after an installation or a new fetch.
 pub(super) fn refresh(target: &Target) {
     let open = WINDOW
         .with(|window| window.borrow().clone())
@@ -183,7 +176,6 @@ pub(super) fn refresh(target: &Target) {
     }
 }
 
-/// The entries the window lists, each with its state and button, for the self-test.
 #[cfg(feature = "selftest")]
 pub(crate) fn window_text() -> Option<Vec<String>> {
     let open = WINDOW.with(|window| window.borrow().clone())?;

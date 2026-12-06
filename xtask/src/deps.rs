@@ -8,7 +8,6 @@ use serde_json::Value;
 
 use crate::root;
 
-/// The dependency every member has and no code uses (E24).
 const HACK: &str = "term-workspace-hack";
 
 /// A member's dependency as cargo names it in code.
@@ -19,7 +18,6 @@ struct Dependency {
     kind: &'static str,
 }
 
-/// Every dependency of a workspace member whose name appears in none of the member's Rust files.
 pub(crate) fn unused() -> Result<Vec<String>, String> {
     let output = Command::new(env!("CARGO"))
         .current_dir(root())
@@ -56,7 +54,6 @@ pub(crate) fn unused() -> Result<Vec<String>, String> {
     Ok(broken)
 }
 
-/// Each member's folder with its dependencies but the workspace-hack, by the name code uses for them.
 fn members(metadata: &Value) -> Result<Vec<(PathBuf, Vec<Dependency>)>, String> {
     let packages = metadata["packages"]
         .as_array()
@@ -95,7 +92,6 @@ fn members(metadata: &Value) -> Result<Vec<(PathBuf, Vec<Dependency>)>, String> 
     Ok(members)
 }
 
-/// The Rust files of the member in `dir`, its nested members aside.
 fn rust_files(dir: &Path) -> Vec<PathBuf> {
     let mut files = Vec::new();
     let mut folders = vec![dir.to_path_buf()];
@@ -120,7 +116,6 @@ fn rust_files(dir: &Path) -> Vec<PathBuf> {
     files
 }
 
-/// Whether `sources` name `name` as a whole word.
 fn mentions(sources: &str, name: &str) -> bool {
     sources.match_indices(name).any(|(at, _)| {
         let before = sources[..at].chars().next_back();

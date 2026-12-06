@@ -1,12 +1,10 @@
-//! Live reload (F160): the settings file is looked at twice a second, and a change in its time or size calls back.
-//! Polling, because editors replace the file instead of writing into it, which ends a watch on the old file.
+//! Live reload (F160) by polling, because editors replace the file instead of writing into it, which ends a watch on the old file.
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, SystemTime};
 
-/// How often the file is looked at.
 const PERIOD: Duration = Duration::from_millis(500);
 
 /// Watches a file while it lives.

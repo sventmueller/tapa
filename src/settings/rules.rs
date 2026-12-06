@@ -1,6 +1,5 @@
-//! The rules Claude stored per project with "Immer erlauben", as Dango's settings list them: read from each project's
-//! `.claude` settings files and removed one at a time straight from the file, so the settings window runs no program
-//! in a project folder (E16). ACP agents keep theirs where the app cannot reach them.
+//! Claude's per-project rules stored with "Immer erlauben", read from and removed straight in each project's `.claude` settings files, so the settings window runs no program in a project folder (E16).
+//! ACP agents keep theirs where the app cannot reach them.
 
 use std::cell::{OnceCell, RefCell};
 use std::path::PathBuf;
@@ -25,10 +24,8 @@ use splat_i18n::t;
 const HEIGHT: f64 = 120.0;
 /// The widths of the project's and the rule's column; the last takes the rest.
 const COLUMNS: [f64; 2] = [190.0, 190.0];
-/// The list's width.
 const WIDTH: f64 = 520.0;
 
-/// One rule of the list.
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Row {
     project: PathBuf,
@@ -36,13 +33,10 @@ struct Row {
     rule: String,
 }
 
-/// The folders whose rules the list shows: those where Claude stored one from the app, the open workspaces' and the
-/// recent ones, each once.
 fn folders() -> Vec<PathBuf> {
     let open: Vec<PathBuf> = crate::state::try_app()
         .map(|app| {
-            app.windows
-                .borrow()
+            app.windows()
                 .iter()
                 .flat_map(|window| window.workspaces())
                 .map(|workspace| workspace.base.clone())
@@ -87,7 +81,6 @@ fn scope_name(scope: Scope) -> &'static str {
     }
 }
 
-/// What the list keeps.
 pub(crate) struct Ivars {
     rows: RefCell<Vec<Row>>,
     table: OnceCell<Retained<NSTableView>>,
@@ -151,7 +144,6 @@ impl Rules {
         unsafe { msg_send![super(this), init] }
     }
 
-    /// The list with its button and what it explains.
     pub(crate) fn view(&self) -> Retained<NSView> {
         let mtm = self.mtm();
         let table = NSTableView::new(mtm);
@@ -204,7 +196,6 @@ impl Rules {
         Retained::into_super(stack)
     }
 
-    /// Reads the rules again from the projects' files and shows them.
     pub(crate) fn reload(&self) {
         *self.ivars().rows.borrow_mut() = rows();
         if let Some(table) = self.ivars().table.get() {

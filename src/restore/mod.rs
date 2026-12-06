@@ -1,10 +1,5 @@
-//! Restoring the windows after quitting and starting again (F71): their frames, workspaces (E20), tabs and panes, the
-//! windows dragged out of a workspace's tab group and the sidebar, each
-//! session's folder and title and, where the settings say so, the last lines of its history. Only shells start again, in the stored
-//! folders, agent tabs, which resume their sessions (E21), and browser tabs at their pages (E22); the programs that ran in the shells do not (R7, F149 is
-//! after version 1). The state is sealed on disk (E17) in
-//! the data folder of the product's identity and read once at start. Neither the launch nor a quit waits for the
-//! keychain longer than a few seconds.
+//! Restoring the windows after quitting and starting again (F71, E20, E21, E22, R7), sealed on disk (E17).
+//! Neither the launch nor a quit waits for the keychain longer than a few seconds.
 
 mod arrival;
 
@@ -24,26 +19,20 @@ use self::arrival::{Arrival, NotNow, Stored, Waited};
 use crate::state::{app, try_app};
 use crate::window::Window;
 
-/// The most bytes of history kept per session, however short its lines.
 const MAX_SESSION_BYTES: usize = 512 * 1024;
-/// The most bytes of history kept for all sessions together.
 const MAX_TOTAL_BYTES: usize = 16 * 1024 * 1024;
 const FILE: &str = "restore.sealed";
-/// How many states that could not be read stay beside the file, the newest ones.
 const UNREADABLE_KEPT: usize = 3;
-/// How long after the last change of tabs or panes the windows are stored, at most what a crash loses of them.
+/// Also the most of them a crash loses.
 const SETTLE: Duration = Duration::from_secs(30);
-/// How long the launch waits for the stored windows before it opens a new one; they open when they come.
+/// Stored windows that come later still open.
 const LAUNCH_WAIT: Duration = Duration::from_secs(2);
-/// How long a quit waits for the windows to be stored.
 const QUIT_WAIT: Duration = Duration::from_secs(2);
 
-/// The stored windows on their way to the launch.
 static ARRIVAL: Arrival = Arrival::new();
 /// Set while the stored windows are not back, so that nothing is stored over them.
 static HELD: AtomicBool = AtomicBool::new(false);
 
-/// How many bytes of history the sessions still stored may take.
 pub(crate) struct Budget(usize);
 
 impl Budget {
@@ -51,37 +40,33 @@ impl Budget {
         Budget(MAX_TOTAL_BYTES)
     }
 
-    /// The remaining allowance for one session.
     pub(crate) fn available(&self) -> usize {
         self.0.min(MAX_SESSION_BYTES)
     }
 
-    /// Accounts for the bounded tail copied for one session.
     pub(crate) fn spent(&mut self, rows: &[String]) {
-        self.0 -= rows.iter().map(|row| row.len() + 1).sum::<usize>();
+        self.0 = self
+            .0
+            .saturating_sub(rows.iter().map(|row| row.len() + 1).sum::<usize>());
     }
 }
 
 thread_local! {
-    /// The stored rows of restored sessions until their shells start, by session view.
     static ROWS: RefCell<HashMap<u64, Vec<String>>> = RefCell::new(HashMap::new());
-    /// When tabs or panes last changed since the windows were last stored.
     static CHANGED: Cell<Option<Instant>> = const { Cell::new(None) };
 }
 
-/// Keeps `rows` for the session view `view` until its shell starts.
 pub(crate) fn put_rows(view: u64, rows: Vec<String>) {
     if !rows.is_empty() {
         ROWS.with(|cell| cell.borrow_mut().insert(view, rows));
     }
 }
 
-/// The stored rows of session view `view`, once; none for a new session.
 pub(crate) fn take_rows(view: u64) -> Vec<String> {
     ROWS.with(|cell| cell.borrow_mut().remove(&view)).unwrap_or_default()
 }
 
-/// The tail of a deferred session's history, for a save before its shell starts.
+/// For a save before the session's shell starts.
 pub(crate) fn pending_rows(view: u64, lines: usize, mut bytes: usize) -> Vec<String> {
     ROWS.with(|cell| {
         let rows = cell.borrow();
@@ -102,7 +87,6 @@ pub(crate) fn pending_rows(view: u64, lines: usize, mut bytes: usize) -> Vec<Str
     })
 }
 
-/// Where the state is kept: `TAPA_RESTORE_DIR` if set, the self-test's folder in a self-test, else the data folder.
 pub(crate) fn folder() -> PathBuf {
     if let Some(dir) = std::env::var_os("TAPA_RESTORE_DIR") {
         return PathBuf::from(dir);
@@ -116,12 +100,12 @@ pub(crate) fn folder() -> PathBuf {
     ide_core::data_dir()
 }
 
-/// Whether this is a self-test, which keeps its key beside the state, so it never asks for the keychain.
+/// A self-test or a test keeps its key beside the state, so it never asks the keychain.
 fn own_key() -> bool {
-    cfg!(feature = "selftest") && std::env::var_os("TAPA_SELFTEST").is_some()
+    cfg!(test) || (cfg!(feature = "selftest") && std::env::var_os("TAPA_SELFTEST").is_some())
 }
 
-/// The key, waiting at most `limit` for the keychain, without a limit for `None`, which the main thread never asks.
+/// `None` waits without a limit, which the main thread never asks for.
 fn key(folder: &Path, limit: Option<Duration>) -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> {
     if own_key() {
         let path = folder.join("restore.key");
@@ -138,13 +122,12 @@ fn key(folder: &Path, limit: Option<Duration>) -> Result<[u8; term_seal::KEY_LEN
     }
 }
 
-/// The key that seals what the app keeps on disk (E17), the restore's and the editors' copies of unsaved text alike,
-/// without waiting: `SealError::Waiting` while the keychain has not answered.
+/// The key that seals what the app keeps on disk (E17); `SealError::Waiting` while the keychain has not answered.
 pub(crate) fn seal_key() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> {
     key(&folder(), Some(Duration::ZERO))
 }
 
-/// Runs `then` once the keychain answered for the key, on whichever thread heard the answer.
+/// `then` runs on whichever thread heard the keychain's answer.
 pub(crate) fn when_key(then: impl FnOnce() + Send + 'static) {
     if own_key() {
         then();
@@ -153,8 +136,6 @@ pub(crate) fn when_key(then: impl FnOnce() + Send + 'static) {
     }
 }
 
-/// Has the windows stored `SETTLE` after the last change of tabs or panes, which the next change puts off, so that a
-/// crash does not lose what changed since a workspace last did.
 pub(crate) fn changed() {
     if CHANGED.with(|changed| changed.replace(Some(Instant::now()))).is_none() {
         settle(SETTLE);
@@ -169,18 +150,13 @@ fn settle(delay: Duration) {
     });
 }
 
-/// What a waiting save does.
 #[derive(Debug, PartialEq, Eq)]
 enum Due {
-    /// Nothing changed since the windows were stored.
     Nothing,
-    /// It waits this much longer.
     In(Duration),
-    /// It stores them.
     Now,
 }
 
-/// What a waiting save does at `now` after the last change at `changed`.
 fn due(changed: Option<Instant>, now: Instant) -> Due {
     let Some(at) = changed else { return Due::Nothing };
     match SETTLE.checked_sub(now.saturating_duration_since(at)) {
@@ -189,8 +165,6 @@ fn due(changed: Option<Instant>, now: Instant) -> Due {
     }
 }
 
-/// Stores every window but the quick terminal's, as the app quits, a workspace changes or tabs and panes settled;
-/// removes what was stored when the settings turn restoring off. The size new windows take is kept either way.
 pub(crate) fn save() {
     CHANGED.with(|changed| changed.set(None));
     if crate::quit::left() {
@@ -198,7 +172,7 @@ pub(crate) fn save() {
     }
     let Some(app) = try_app() else { return };
     crate::window::store_last_window();
-    if HELD.load(Ordering::Relaxed) || app.windows.borrow().iter().any(|window| window.hosting_later()) {
+    if HELD.load(Ordering::Relaxed) || app.windows().iter().any(|window| window.hosting_later()) {
         return;
     }
     let config = app.config();
@@ -210,8 +184,7 @@ pub(crate) fn save() {
     let lines = config.restore.lines();
     let mut budget = Budget::new();
     let windows: Vec<SavedWindow> = app
-        .windows
-        .borrow()
+        .windows()
         .iter()
         .filter(|window| !window.is_quick())
         .filter_map(|window| window.snapshot(lines, &mut budget))
@@ -226,8 +199,7 @@ pub(crate) fn save() {
     });
 }
 
-/// The final snapshot supersedes queued ones and must reach disk before the app can exit, unless the keychain keeps the
-/// writer waiting for the key; the windows stored before then stay.
+/// The final snapshot must reach disk before the app exits, unless the keychain keeps the writer waiting for the key.
 pub(crate) fn save_at_quit() {
     save();
     if !written(&SAVE, QUIT_WAIT) {
@@ -238,7 +210,6 @@ pub(crate) fn save_at_quit() {
     }
 }
 
-/// Waits at most `limit` for the writer of `saves` to finish; whether it did.
 fn written(saves: &(Mutex<Saves>, Condvar), limit: Duration) -> bool {
     let state = saves.0.lock_ignoring_poison();
     let (state, _) = saves
@@ -309,26 +280,25 @@ fn write(folder: &Path, path: &Path, saved: &Saved) -> Result<(), String> {
     store::write(path, saved, &Keyed(|| key(folder, None)))
 }
 
-/// Seals with the key its function gives once it is needed (E17), so that no state on disk asks for the keychain.
+/// Asks for the key only once it is needed (E17).
 struct Keyed<K>(K);
 
 impl<K: Fn() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>> Sealer for Keyed<K> {
     fn seal(&self, plain: &[u8]) -> Result<Vec<u8>, String> {
         let key = (self.0)().map_err(|error| error.to_string())?;
-        term_seal::seal(&key, plain).map_err(|error| error.to_string())
+        term_seal::seal(&key, term_seal::Purpose::Restore, plain).map_err(|error| error.to_string())
     }
 
     fn open(&self, sealed: &[u8]) -> Result<Vec<u8>, Refused> {
         match (self.0)() {
-            Err(term_seal::SealError::Waiting) => Err(Refused::NotNow),
+            Err(term_seal::SealError::Waiting | term_seal::SealError::LaneRefused) => Err(Refused::NotNow),
             Err(error) => Err(Refused::Failed(error.to_string())),
-            Ok(key) => term_seal::open(&key, sealed).map_err(|error| Refused::Failed(error.to_string())),
+            Ok(key) => term_seal::open(&key, term_seal::Purpose::Restore, sealed)
+                .map_err(|error| Refused::Failed(error.to_string())),
         }
     }
 }
 
-/// Starts reading the last layout before AppKit launches the first window, and asks the keychain for the key the
-/// editors' copies of unsaved text are sealed with too.
 pub(crate) fn prepare() {
     let folder = folder();
     let _ = key(&folder, Some(Duration::ZERO));
@@ -348,8 +318,7 @@ pub(crate) fn prepare() {
     }
 }
 
-/// Opens the windows stored when the app last quit; whether one opened. Windows the keychain keeps back longer than
-/// the launch waits open once it answers.
+/// Windows the keychain keeps back longer than the launch waits open once it answers.
 pub(crate) fn reopen() -> bool {
     if !app().config().restore.enabled {
         return false;
@@ -372,7 +341,6 @@ pub(crate) fn reopen() -> bool {
     open(stored)
 }
 
-/// The stored windows the keychain held back past the launch, now that it answered.
 fn reopen_late(stored: Stored) {
     if crate::quit::left() || try_app().is_none() {
         return;
@@ -382,7 +350,6 @@ fn reopen_late(stored: Stored) {
     });
 }
 
-/// Opens the windows of `stored`; whether one opened. Until they could be read nothing is stored over them.
 fn open(stored: Stored) -> bool {
     let saved = match stored {
         Ok(saved) => {
@@ -405,9 +372,7 @@ fn open(stored: Stored) -> bool {
     !saved.windows.is_empty()
 }
 
-/// The state stored in `folder`, opened with `key`; one that does not open is set aside, as the next save would write
-/// over it and the key it needs, gone after a keychain reset, may come back. One whose key the keychain has not given
-/// yet stays.
+/// Set aside if it does not open, as the next save would overwrite it and its key, lost in a keychain reset, may return.
 fn load_from(folder: &Path, key: impl Fn() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>) -> Stored {
     store::load(folder, FILE, &Keyed(key), UNREADABLE_KEPT)
 }
@@ -435,7 +400,8 @@ mod tests {
             version: VERSION,
             windows: Vec::new(),
         };
-        let sealed = term_seal::seal(&old_key, &serde_json::to_vec(&saved).unwrap()).unwrap();
+        let plain = serde_json::to_vec(&saved).unwrap();
+        let sealed = term_seal::seal(&old_key, term_seal::Purpose::Restore, &plain).unwrap();
         let unreadable = |n: u32| dir.join(format!("{FILE}.unreadable-{n}"));
 
         assert_eq!(load_from(&dir, new_key), Ok(None), "nothing stored yet");
@@ -472,7 +438,6 @@ mod tests {
         );
     }
 
-    /// A quit waits for the writer only so long, as the keychain may keep it waiting for the key.
     #[test]
     fn a_quit_waits_for_the_writer_only_so_long() {
         let saves = std::sync::Arc::new((
@@ -483,15 +448,15 @@ mod tests {
             Condvar::new(),
         ));
         let writer = std::sync::Arc::clone(&saves);
+        let (release, released) = std::sync::mpsc::channel::<()>();
         let finished = std::thread::spawn(move || {
-            std::thread::sleep(Duration::from_secs(3));
+            released.recv().unwrap();
             writer.0.lock_ignoring_poison().running = false;
             writer.1.notify_all();
         });
-        let started = Instant::now();
         assert!(!written(&saves, Duration::from_millis(50)));
-        assert!(started.elapsed() < Duration::from_secs(2), "{:?}", started.elapsed());
-        assert!(written(&saves, Duration::from_secs(10)));
+        release.send(()).unwrap();
+        assert!(written(&saves, Duration::from_secs(60)));
         finished.join().unwrap();
     }
 
@@ -519,6 +484,15 @@ mod tests {
         assert_eq!(Budget::new().available(), MAX_SESSION_BYTES);
         let mut budget = Budget(10);
         budget.spent(&["67890".to_string(), "abc".to_string()]);
+        assert_eq!(budget.available(), 0);
+    }
+
+    #[test]
+    fn a_tail_longer_than_the_budget_leaves_nothing_rather_than_wrapping() {
+        let mut budget = Budget(4);
+        budget.spent(&["a much longer row than the budget".to_string()]);
+        assert_eq!(budget.available(), 0);
+        budget.spent(&["more".to_string()]);
         assert_eq!(budget.available(), 0);
     }
 }

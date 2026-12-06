@@ -1,5 +1,4 @@
-//! The keys pane (F167): every action with its chords, editable as text or by pressing the chord, and the chords
-//! an action takes from another reported beside the warnings of the file's `[keys]`.
+//! The keys pane (F167).
 
 use std::cell::RefCell;
 use std::ptr::NonNull;
@@ -25,7 +24,6 @@ use super::form::{Fields, Form, Shown};
 /// Escape, which ends recording without a chord.
 const ESCAPE: u16 = 0x35;
 
-/// The title of `action` as the menus, the palette and the window show it; the file's name where none is given.
 pub(crate) fn title(action: Action) -> String {
     let titles = [
         (Action::NewWindow, t("Neues Fenster")),
@@ -109,7 +107,6 @@ pub(crate) fn title(action: Action) -> String {
     }
 }
 
-/// The chords bound to `action` in `config`.
 fn chords_of(config: &Config, action: Action) -> Vec<Chord> {
     let (bindings, _) = config.bindings();
     bindings
@@ -119,10 +116,9 @@ fn chords_of(config: &Config, action: Action) -> Vec<Chord> {
         .collect()
 }
 
-/// What the pane says about the bindings in force: the file's mistakes and chords bound twice.
 pub(super) fn warnings(config: &Config) -> Vec<String> {
     let (bindings, warnings) = config.bindings();
-    let mut out: Vec<String> = warnings.into_iter().map(|warning| warning.0).collect();
+    let mut out: Vec<String> = warnings.into_iter().map(|warning| warning.text().to_owned()).collect();
     for (chord, actions) in term_config::conflicts(&bindings) {
         let names: Vec<String> = actions.iter().map(|action| format!("„{}“", title(*action))).collect();
         out.push(tf(
@@ -133,7 +129,6 @@ pub(super) fn warnings(config: &Config) -> Vec<String> {
     out
 }
 
-/// The notes for chords `action` took from other actions.
 fn taken_notes(action: Action, taken: &[(Chord, Action)]) -> Vec<String> {
     taken
         .iter()
@@ -146,7 +141,6 @@ fn taken_notes(action: Action, taken: &[(Chord, Action)]) -> Vec<String> {
         .collect()
 }
 
-/// Binds `action` to `chords` in the file, noting what other actions lose.
 pub(super) fn bind(
     doc: &mut term_config::Document,
     action: Action,
@@ -158,7 +152,7 @@ pub(super) fn bind(
     true
 }
 
-/// The pane, and the chord field of each action in the order of `Action::ALL`.
+/// The chord fields come in the order of `Action::ALL`.
 pub(super) fn pane(
     fields: &Fields,
     notes: &Rc<RefCell<Vec<String>>>,
@@ -238,7 +232,6 @@ pub(super) fn pane(
     (Retained::into_super(stack), chord_fields)
 }
 
-/// Listens for the next key press in the settings window, which it keeps from the window, and hands its chord to `done`, or `None` for Escape.
 pub(super) fn record(done: impl Fn(Option<Chord>) + 'static) -> Option<Retained<AnyObject>> {
     let block = RcBlock::new(move |pointer: NonNull<NSEvent>| -> *mut NSEvent {
         // SAFETY: AppKit hands the monitor a live event for the duration of the call.
@@ -262,7 +255,6 @@ pub(super) fn record(done: impl Fn(Option<Chord>) + 'static) -> Option<Retained<
     unsafe { NSEvent::addLocalMonitorForEventsMatchingMask_handler(NSEventMask::KeyDown, &block) }
 }
 
-/// Ends a recording `record` started.
 pub(super) fn stop(monitor: &AnyObject) {
     // SAFETY: The monitor is the object `addLocalMonitorForEventsMatchingMask_handler` returned, removed once.
     unsafe { NSEvent::removeMonitor(monitor) };

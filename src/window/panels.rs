@@ -1,6 +1,4 @@
-//! The panels of the workspaces (E22): a row's switch or a command shows the file list or the Git panel of a
-//! workspace in the sidebar in place of the workspaces, its way back shows the list again, and the panel's view moves
-//! into the sidebar of the tab window the user works in.
+//! The panels of the workspaces (E22), whose view moves into the sidebar of the tab window the user works in.
 
 use std::rc::Rc;
 
@@ -11,8 +9,7 @@ use crate::workspace::Workspace;
 use ide_workspaces::panels;
 
 impl Window {
-    /// Shows `panel` of workspace `id` in place of the list, selecting the workspace, or the list again.
-    pub(crate) fn toggle_panel(self: &Rc<Self>, id: u64, panel: Panel) {
+    pub(super) fn toggle_panel(self: &Rc<Self>, id: u64, panel: Panel) {
         let open = self
             .workspaces
             .get(id)
@@ -20,7 +17,6 @@ impl Window {
         self.set_panel_open(id, panel, !open);
     }
 
-    /// Shows or hides `panel` of the selected workspace, as its command does.
     pub(crate) fn toggle_selected_panel(self: &Rc<Self>, panel: Panel) {
         if self.is_quick() {
             return objc2_app_kit::NSBeep();
@@ -30,8 +26,6 @@ impl Window {
         }
     }
 
-    /// Shows `panel` of workspace `id` in place of the list, which selects the workspace, or the list again and lets
-    /// go of what the panel holds.
     pub(crate) fn set_panel_open(self: &Rc<Self>, id: u64, panel: Panel, open: bool) {
         let Some(workspace) = self.workspaces.get(id) else {
             return;
@@ -55,7 +49,6 @@ impl Window {
         }
     }
 
-    /// Shows `count` changed files on the Git symbol of workspace `id`'s row.
     pub(crate) fn set_change_count(&self, id: u64, count: usize) {
         if self
             .workspaces
@@ -66,8 +59,6 @@ impl Window {
         }
     }
 
-    /// Shows the selected workspace's panel in the sidebar of the tab window the user works in, and the list in the
-    /// sidebars of the workspaces without one.
     pub(super) fn show_panels(&self) {
         let target = self.frames.panel_frame(self.selected_tab_id());
         for frame in self.frames.all() {
@@ -81,7 +72,6 @@ impl Window {
     }
 }
 
-/// The panel of `workspace` that shows, with its title; its view and buttons only `with_content`.
 fn panel_view(workspace: &Workspace, with_content: bool) -> Option<PanelView> {
     let panel = workspace.panels.borrow().shown()?;
     let handle = workspace.handle();

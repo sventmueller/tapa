@@ -1,7 +1,6 @@
 //! `cargo run --manifest-path xtask/specs/Cargo.toml -- <withfig/autocomplete checkout>` turns the static part of the
-//! Fig completion specs into `crates/ide-suggest/specs/fig.tsv` (E8): one spec per line, its name, a tab and its
-//! JSON. Only literals are taken over: objects, arrays, strings, numbers and what top-level constants and relative
-//! imports name; functions, generators' scripts and anything computed drop out (R10). Nothing of the checkout runs.
+//! Fig completion specs into `fig.tsv` for `ide-suggest` (E8); only literals are taken over, and nothing of the
+//! checkout runs (R10).
 
 mod eval;
 
@@ -32,11 +31,10 @@ const KEPT: &[&str] = &[
     "dynamic",
 ];
 
-/// Folders of sub-specs left out: the cloud CLIs' own (each service a spec, 67 of 78 MB) and examples; their
-/// top-level spec stays.
+/// The cloud CLIs' sub-specs (67 of 78 MB) and examples; their top-level spec stays.
 const SKIPPED_TREES: &[&str] = &["aws", "gcloud", "az", "example"];
 
-/// The most characters of a description kept: the field shows one line.
+/// The field shows one line.
 const LONGEST_DESCRIPTION: usize = 100;
 
 fn main() -> ExitCode {
@@ -113,8 +111,7 @@ fn spec_name(src: &Path, file: &Path) -> Option<String> {
     (!skipped).then_some(name)
 }
 
-/// The value with only the keys `ide-suggest` reads, names and arguments always as lists; `None` when nothing is
-/// left. `role` is what the value is: a spec, an option, an argument or a suggestion.
+/// `role` is a spec, an option, an argument or a suggestion.
 fn clean(value: &Value, role: &str) -> Option<Value> {
     if role == "suggestion"
         && let Value::String(name) = value
@@ -193,7 +190,6 @@ fn take_generators(generators: &Value, out: &mut Map<String, Value>) {
     }
 }
 
-/// The first sentence of `text` on one line, cut at a word to at most `LONGEST_DESCRIPTION` characters.
 fn short(text: &str) -> String {
     let line = text.split_whitespace().collect::<Vec<_>>().join(" ");
     let sentence = line.find(". ").map_or(line.as_str(), |end| &line[..=end]);

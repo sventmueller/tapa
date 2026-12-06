@@ -1,5 +1,4 @@
-//! Tapa, a terminal for macOS on AppKit: its windows with workspaces, tabs and panes, the menus built from
-//! the key bindings of the settings, and the start that hands the crates the product's identity (E3).
+//! Tapa, a terminal for macOS on AppKit; the start hands the crates the product's identity (E3).
 
 mod about;
 mod agent;
@@ -103,7 +102,6 @@ fn main() {
     app.run();
 }
 
-/// The interface texts of the language macOS picked from the app's resources.
 fn localized_strings() -> String {
     NSBundle::mainBundle()
         .pathForResource_ofType(

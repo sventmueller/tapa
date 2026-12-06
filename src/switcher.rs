@@ -26,12 +26,7 @@ impl Destination {
             Self::Pane(view) => bring_forward(view),
             Self::Tab(id) => {
                 let app = app();
-                let window = app
-                    .windows
-                    .borrow()
-                    .iter()
-                    .find(|window| window.tab(id).is_some())
-                    .cloned();
+                let window = app.windows().into_iter().find(|window| window.tab(id).is_some());
                 if let Some(window) = window {
                     select(&window, id);
                 }
@@ -41,27 +36,23 @@ impl Destination {
     }
 }
 
-/// What the switcher shows of a session.
 #[derive(Debug, Clone, PartialEq)]
 struct Place {
     destination: Destination,
     icon: ide_ui_icons::Icon,
-    /// The title an agent or program set, if it is worth showing.
     title: Option<String>,
     folder: PathBuf,
-    /// Where it is in a remote workspace, shown in place of `folder`.
     place: Option<String>,
     branch: Option<String>,
-    /// The program in front, empty where it is not known.
+    /// Empty where it is not known.
     program: String,
-    /// The window's and the tab's place, counted from 1; the window's only where there are several.
+    /// Counted from 1; the window's only where there are several.
     window: Option<usize>,
-    /// The workspace's name, where the window has several.
+    /// Only where the window has several.
     workspace: Option<String>,
     tab: usize,
 }
 
-/// Opens the switcher over the window in front, or closes it.
 pub(crate) fn toggle() {
     let Some(window) = app().front().and_then(|front| front.front_ns_window()) else {
         return;
@@ -73,7 +64,6 @@ pub(crate) fn toggle_in(window: &objc2_app_kit::NSWindow) {
     search::toggle(window);
 }
 
-/// Brings session `view` forward: its window in front, its tab selected, its pane with the keyboard.
 pub(crate) fn bring_forward(view: u64) {
     let app = app();
     let Some(window) = app.window_of_view(view) else { return };
@@ -94,7 +84,6 @@ fn select(window: &std::rc::Rc<Window>, tab: u64) {
     NSApplication::sharedApplication(app().mtm).activate();
 }
 
-/// Every session of every window, those of the window in front first.
 fn places() -> Vec<Place> {
     let windows = windows_front_first();
     let several = windows.len() > 1;
@@ -121,9 +110,7 @@ fn places() -> Vec<Place> {
                     continue;
                 }
                 let Some(terminal) = tab.terminal() else { continue };
-                let sessions = terminal.sessions.borrow();
-                for view in terminal.panes.sessions() {
-                    let Some(session) = sessions.get(&view) else { continue };
+                for (view, session) in terminal.pane_sessions() {
                     let front = foreground(view);
                     places.push(Place {
                         destination: Destination::Pane(view),
@@ -149,7 +136,7 @@ fn places() -> Vec<Place> {
 
 pub(crate) fn windows_front_first() -> Vec<std::rc::Rc<Window>> {
     let app = app();
-    let mut windows = app.windows.borrow().clone();
+    let mut windows = app.windows();
     if let Some(front) = app.front() {
         windows.sort_by_key(|window| window.id() != front.id());
     }
@@ -162,8 +149,6 @@ pub(crate) fn foreground(view: u64) -> Foreground {
         .unwrap_or(Foreground::Unknown)
 }
 
-/// The palette's entry for `place`: the title or else the folder, and on the right the folder below a title, the
-/// program and where it is; the full folder and the branch find it too.
 fn entry(place: &Place, tag: usize, home: &Path) -> Entry {
     let folder = place.place.clone().unwrap_or_else(|| short_folder(&place.folder, home));
     let mut right = Vec::new();

@@ -1,5 +1,4 @@
-//! The files below a workspace's base path that match what the user typed after `@` in an agent's composer: a walk
-//! that leaves out version control, dependencies and build output, and stops after a bound.
+//! The files below a workspace's base path matching what the user typed after `@` in an agent's composer.
 
 use std::path::Path;
 
@@ -10,8 +9,6 @@ const SKIPPED: [&str; 4] = [".git", "node_modules", "target", ".build"];
 /// The most entries one walk looks at, so a home folder as base path does not take long.
 const MOST_SEEN: usize = 50_000;
 
-/// Up to `limit` files below `base` whose path relative to it contains `query`, case aside, those whose name does
-/// first.
 pub(crate) fn matching(base: &Path, query: &str, limit: usize) -> Vec<Hit> {
     let query = query.to_lowercase();
     let mut named = Vec::new();

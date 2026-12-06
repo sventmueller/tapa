@@ -5,7 +5,6 @@ use std::path::Path;
 
 use crate::root;
 
-/// Copies every theme of `source`, a checkout's `ghostty` folder, into `resources/themes`.
 pub(crate) fn import(source: &Path) -> Result<(), String> {
     let target = root().join("resources/themes");
     std::fs::create_dir_all(&target).map_err(|e| e.to_string())?;

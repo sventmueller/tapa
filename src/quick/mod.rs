@@ -1,6 +1,4 @@
-//! The quick terminal (F45): one window that drops in from an edge of the active screen on a global hotkey and
-//! slides away on the next, keeping its sessions in between. The hotkey is every chord the key bindings give
-//! `quick_terminal`, registered with Carbon, which needs no accessibility permission.
+//! The quick terminal (F45); its hotkey is registered with Carbon, which needs no accessibility permission.
 
 mod hotkey;
 
@@ -12,13 +10,12 @@ use crate::state::app;
 use crate::window::Window;
 
 thread_local! {
-    /// The quick terminal's window, once opened.
     static WINDOW: Cell<Option<u64>> = const { Cell::new(None) };
     /// Counts the slides, so a slide out that finishes after a slide in began does not hide the window.
     static SLIDE: Cell<u64> = const { Cell::new(0) };
 }
 
-/// Registers the hotkey; again after the settings changed.
+/// Again after the settings changed.
 pub(crate) fn install() {
     let chords: Vec<term_config::Chord> = app()
         .bindings()
@@ -29,7 +26,6 @@ pub(crate) fn install() {
     hotkey::register(&chords);
 }
 
-/// Shows the quick terminal, or hides it when it is in front with the keyboard.
 pub(crate) fn toggle() {
     let app = app();
     match WINDOW.get().and_then(|id| app.window(id)) {
@@ -43,7 +39,6 @@ pub(crate) fn toggle() {
     }
 }
 
-/// Whether the quick terminal is in front, so that its toggle hides it.
 pub(crate) fn in_front() -> bool {
     WINDOW
         .get()
@@ -51,19 +46,16 @@ pub(crate) fn in_front() -> bool {
         .is_some_and(|window| window.quick_in_front())
 }
 
-/// Starts another slide and returns its number.
 pub(crate) fn next_slide() -> u64 {
     let next = SLIDE.get() + 1;
     SLIDE.set(next);
     next
 }
 
-/// The number of the latest slide.
 pub(crate) fn slide() -> u64 {
     SLIDE.get()
 }
 
-/// The edge the quick terminal slides in from.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Edge {
     Top,
@@ -83,9 +75,7 @@ impl From<QuickPosition> for Edge {
     }
 }
 
-/// The frames, as x, y, width and height from the bottom left, of a quick terminal at `edge` of a screen whose
-/// usable part is `visible` and whole is `full`: where it shows, `size` of the screen deep and `span` of the edge
-/// wide, and where it waits just beyond the screen's edge.
+/// x, y, width and height from the bottom left: where it shows, and where it waits just beyond the screen's edge.
 pub(crate) fn frames(visible: [f64; 4], full: [f64; 4], edge: Edge, size: f64, span: f64) -> ([f64; 4], [f64; 4]) {
     let [vx, vy, vw, vh] = visible;
     let [fx, fy, fw, fh] = full;

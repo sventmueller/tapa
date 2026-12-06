@@ -1,0 +1,12 @@
+# An editor tab: open a file, type, save it.
+gitrepo:/tmp/tapa-selftest-editor
+workspace:/tmp/tapa-selftest-editor
+open:a.txt
+editortext:opened
+expectout:a new file
+editortype:typed-
+editortext:typed
+expectout:unsaved true
+save
+expectout:unsaved false
+expectout:typed-

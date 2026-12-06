@@ -1,0 +1,17 @@
+# An agent tab with the claude stand-in, never the real CLI: a prompt, its approval and the answer.
+agent:claude
+agentstatus:opened
+expectout:agentstatus opened
+agentsay:hello from the self-test
+agenttext:answered
+expectout:Deine Nachricht: hello from the self-test
+agentargs:started
+expectout:--output-format=stream-json
+agenttext:asks
+expectout:Freigabe für Edit
+agentanswer:allow
+agenttext:allowed
+expectnotout:wartet
+expectout:Erledigt: [hello.txt](hello.txt)
+agentstatus:after
+expectout:live true

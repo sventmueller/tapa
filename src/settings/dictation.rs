@@ -1,6 +1,4 @@
-//! The dictation pane: Lowspeak's engine as this app uses it, written to the settings' `[dictation]` section, the
-//! download of a missing local model, the API keys in the keychain and fn; Lowspeak's own choices are offered for
-//! taking over once. A build without the feature `dictation` says that it has none.
+//! The dictation pane; a build without the feature `dictation` says that it has none.
 
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;

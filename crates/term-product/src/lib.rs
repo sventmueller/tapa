@@ -1,8 +1,6 @@
-//! The product's name and the identifiers its stored data hangs on, in one place for the app and the build tool
-//! (E19). Only the app depends on this crate; the other crates get the identity handed over at start (E3).
+//! The product's name and the identifiers its stored data hangs on (E19); only the app and the build tool depend on this crate (E3).
 //!
-//! The display name may change at any time. The identifiers below it name settings, keychain items and folders on
-//! users' Macs; changing one of them after a release strands that data.
+//! The display name may change; changing an identifier after a release strands the settings, keychain items and folders on users' Macs.
 
 #![forbid(unsafe_code)]
 
@@ -24,7 +22,7 @@ pub const FORMER_BUNDLE_ID: &str = "local.vt-terminal";
 /// The token of the Homebrew Cask, which users install with.
 pub const CASK: &str = "tapa";
 
-/// How the cask and the website describe the app, always with "terminal" for the name alone is hard to find (R20).
+/// How the cask and the website describe the app, with "terminal" since the name alone is hard to find (R20).
 pub const TAGLINE: &str = "Tapa terminal: fast, native, comfortable";
 
 /// The command line tool the app installs (F172).
@@ -33,30 +31,26 @@ pub const COMMAND: &str = "tapa";
 /// The URL scheme the app answers (F177).
 pub const URL_SCHEME: &str = "tapa";
 
-/// The folder in a project that would hold the app's own settings for it, which the shared crates' identity needs
-/// (Dango's G2); the app keeps nothing there yet.
+/// The folder in a project for the app's own settings, which the shared crates' identity needs (Dango's G2).
 pub const PROJECT_DIR: &str = ".tapa";
 
 /// The product's web page, which the cask names.
 pub const HOMEPAGE: &str = "https://github.com/sventmueller/tapa";
 
-/// The project on GitHub, where the Help menu leads: its problem form, its ideas and the repository itself.
+/// The project on GitHub, where the Help menu leads.
 pub const REPOSITORY: &str = "https://github.com/sventmueller/tapa";
 
 /// The licenses the code is under, each with its file in the repository, as the About panel links them.
 pub const LICENSES: [(&str, &str); 2] = [("MIT", "LICENSE-MIT"), ("Apache 2.0", "LICENSE-APACHE")];
 
-/// The releases page in GitHub's layout: each release's files under `/download/v<version>/`, the newest one's under
-/// `/latest/download/`; while empty, builds carry no updater.
+/// The releases page; GitHub serves each release's files under `/download/v<version>/` and the newest one's under `/latest/download/`.
+/// While empty, builds carry no updater.
 pub const RELEASES: &str = "https://github.com/sventmueller/tapa/releases";
 
-/// The public half of the EdDSA key every update must be signed with, as Sparkle's `generate_keys -p` prints it for
-/// its default account, shared with Splat and Lowspeak; installed copies accept nothing else, so losing the private
-/// half ends their updates.
+/// The public half of the EdDSA key every update must be signed with, from Sparkle's `generate_keys -p` and shared with Splat and Lowspeak; losing the private half ends installed copies' updates.
 pub const UPDATE_PUBLIC_KEY: &str = "21sUy80rKTKlgQLPk+T7UrAkoqVQ+VV+6rfHKVAL4EU=";
 
-/// Where installed copies look for updates: the feed is a file of the newest release, so publishing a release
-/// publishes the update. None while `RELEASES` or `UPDATE_PUBLIC_KEY` is empty.
+/// Where installed copies look for updates, a file of the newest release; `None` while `RELEASES` or `UPDATE_PUBLIC_KEY` is empty.
 pub fn feed_url() -> Option<String> {
     (!RELEASES.is_empty() && !UPDATE_PUBLIC_KEY.is_empty()).then(|| format!("{RELEASES}/latest/download/appcast.xml"))
 }

@@ -1,8 +1,7 @@
-//! A tab's panes on screen (E12): one session per pane, split side by side or one above the other as deep as the user
-//! splits, mirrored from `ide_core::panes::PaneTree` into nested split views whenever its shape changes. Dividers write
-//! their shares back into the tree; zoom shows the active pane alone; panes that do not have the focus are dimmed.
+//! A tab's panes on screen (E12), mirrored from `ide_core::panes::PaneTree` into nested split views.
 //! Written anew after Dango's `src/window/panes`, which is woven into its windows and documents (E2).
 
+mod model;
 mod resize;
 mod restore;
 mod split;
@@ -95,25 +94,7 @@ impl Panes {
 
     /// Puts session `id` with its view `root` into a new pane at `side` of the active one, which it becomes.
     pub fn split(&self, side: Side, id: u64, root: Retained<NSView>) {
-        {
-            let mut tree = self.0.tree.borrow_mut();
-            if tree.is_zoomed() {
-                let active = tree.active();
-                tree.toggle_zoom(active);
-            }
-            let pane = match tree.focused() {
-                Some(anchor) => tree.insert(
-                    id,
-                    Place::Beside {
-                        anchor,
-                        side,
-                        companion: false,
-                    },
-                ),
-                None => tree.insert(id, Place::Active),
-            };
-            tree.set_active(pane);
-        }
+        model::split(&mut self.0.tree.borrow_mut(), side, id);
         self.0.views.borrow_mut().insert(id, root);
         self.rebuild();
     }
@@ -132,16 +113,7 @@ impl Panes {
 
     /// Makes the pane of session `id` the active one, as clicking into it does.
     pub fn focus(&self, id: u64) {
-        let changed = {
-            let mut tree = self.0.tree.borrow_mut();
-            match tree.pane_of(id) {
-                Some(pane) if pane != tree.active() => {
-                    tree.set_active(pane);
-                    true
-                }
-                _ => false,
-            }
-        };
+        let changed = model::focus(&mut self.0.tree.borrow_mut(), id);
         if changed {
             self.dim();
         }
@@ -158,30 +130,13 @@ impl Panes {
 
     /// Lets the active pane fill the tab, or shows all panes again.
     pub fn toggle_zoom(&self) {
-        {
-            let mut tree = self.0.tree.borrow_mut();
-            let active = tree.active();
-            tree.toggle_zoom(active);
-        }
+        model::toggle_zoom(&mut self.0.tree.borrow_mut());
         self.rebuild();
     }
 
     /// Gives every part of every split the same share.
     pub fn equalize(&self) {
-        {
-            let mut tree = self.0.tree.borrow_mut();
-            let splits: Vec<(ide_core::panes::SplitId, usize)> = tree
-                .root()
-                .splits()
-                .iter()
-                .map(|split| (split.id(), split.children().len()))
-                .collect();
-            for (id, parts) in splits {
-                #[expect(clippy::cast_precision_loss, reason = "a split has a handful of parts")]
-                let share = 1.0 / parts.max(1) as f64;
-                tree.set_shares(id, &vec![share; parts]);
-            }
-        }
+        model::equalize(&mut self.0.tree.borrow_mut());
         self.rebuild();
     }
 
@@ -197,12 +152,9 @@ impl Panes {
         self.0.tree.borrow().to_layout(reopen)
     }
 
-    /// Builds the views anew from the tree: nested split views, or the zoomed pane alone.
     fn rebuild(&self) {
-        let inner = &self.0;
-        inner.building.set(true);
+        let _building = Building::raise(&self.0.building);
         self.rebuild_views();
-        inner.building.set(false);
     }
 
     fn rebuild_views(&self) {
@@ -211,12 +163,14 @@ impl Panes {
             child.removeFromSuperview();
         }
         inner.delegates.borrow_mut().clear();
-        let tree = inner.tree.borrow();
-        let shown = if tree.is_zoomed() {
-            tree.focused().and_then(|id| inner.views.borrow().get(&id).cloned())
+        let (zoomed, focused, root) = {
+            let tree = inner.tree.borrow();
+            (tree.is_zoomed(), tree.focused(), tree.root().clone())
+        };
+        let shown = if zoomed {
+            focused.and_then(|id| inner.views.borrow().get(&id).cloned())
         } else {
-            drop(tree);
-            self.build(&self.0.tree.borrow().root().clone())
+            self.build(&root)
         };
         let Some(shown) = shown else { return };
         shown.setFrame(inner.container.bounds());
@@ -251,14 +205,32 @@ impl Panes {
         }
     }
 
-    /// Dims every pane but the active one while the tab is split.
     fn dim(&self) {
-        let tree = self.0.tree.borrow();
-        let focused = tree.focused();
-        let split = tree.is_split() && !tree.is_zoomed();
-        for (id, view) in self.0.views.borrow().iter() {
-            let alpha = if !split || Some(*id) == focused { 1.0 } else { DIMMED };
+        let alphas: Vec<(Retained<NSView>, f64)> = {
+            let tree = self.0.tree.borrow();
+            let views = self.0.views.borrow();
+            views
+                .iter()
+                .map(|(id, view)| (view.clone(), model::opacity(&tree, *id)))
+                .collect()
+        };
+        for (view, alpha) in alphas {
             view.setAlphaValue(alpha);
         }
+    }
+}
+
+/// Raises the building flag until dropped, also when a panic unwinds.
+struct Building<'a>(&'a std::cell::Cell<bool>, bool);
+
+impl<'a> Building<'a> {
+    fn raise(flag: &'a std::cell::Cell<bool>) -> Self {
+        Self(flag, flag.replace(true))
+    }
+}
+
+impl Drop for Building<'_> {
+    fn drop(&mut self) {
+        self.0.set(self.1);
     }
 }

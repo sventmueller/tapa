@@ -1,12 +1,10 @@
-//! The command palette's entries (F102): every action of the key bindings with its title and the shortcut the
-//! settings bind it to, titled as the menu and the settings title it and run through the same path as the menu.
+//! The command palette's entries (F102), run through the same path as the menu.
 
 use ide_ui_terminal::palette::Entry;
 use term_config::Action;
 
 use crate::state::app;
 
-/// Every action but the palette's own, with the first chord bound to it.
 fn entries() -> Vec<Entry> {
     let bindings = app().bindings();
     Action::ALL
@@ -30,7 +28,6 @@ fn entries() -> Vec<Entry> {
         .collect()
 }
 
-/// Opens the palette over the window in front, or closes it.
 pub(crate) fn toggle() {
     let Some(window) = app().front().and_then(|front| front.front_ns_window()) else {
         return;

@@ -1,13 +1,12 @@
-//! Takes over what builds under `term_product::FORMER_BUNDLE_ID` kept (E19): data folders, defaults and keychain
-//! items, at the first start under the current identifier and at the next ones until the keychain items came along.
-//! Folders move; defaults and keychain items are copied, so the former ones stay until the user removes them.
+//! Takes over what builds under `term_product::FORMER_BUNDLE_ID` kept (E19); defaults and keychain items are copied, so
+//! the former ones stay until the user removes them.
 
 use std::path::{Path, PathBuf};
 
 use ide_ui_common::util::ns;
 use objc2_foundation::NSUserDefaults;
 
-/// The folders and files named after the bundle identifier, below the home folder: the folder and the name's suffix.
+/// Below the home folder: the folder and the name's suffix.
 const PLACES: &[(&str, &str)] = &[
     ("Library/Application Support", ""),
     ("Library/Caches", ""),
@@ -18,11 +17,9 @@ const PLACES: &[(&str, &str)] = &[
     ("Library/Saved Application State", ".savedState"),
 ];
 
-/// The file in the data folder that says the takeover ran.
 const MARKER: &str = ".former-id-taken-over";
 
-/// Runs the takeover unless it succeeded before, the keychain's part off the main thread; a self-test moves folders and
-/// defaults but leaves the keychain alone and so does not count as the run.
+/// A self-test leaves the keychain alone and so does not count as the run.
 pub(crate) fn run() {
     let current = ide_core::identity().bundle_id.clone();
     let Some(former) = former_id(&current, term_product::BUNDLE_ID, term_product::FORMER_BUNDLE_ID) else {
@@ -49,8 +46,7 @@ pub(crate) fn run() {
     term_seal::on_keychain_lane(move || finish(&marker, &former, term_seal::former::copy_from(&former)));
 }
 
-/// Writes `marker` once the keychain items were copied; until then every start tries again, as a key left behind
-/// leaves what it sealed unreadable.
+/// Until then every start tries again, as a key left behind leaves what it sealed unreadable.
 fn finish(marker: &Path, former: &str, copied: Result<Vec<String>, term_seal::secrets::SecretError>) {
     match copied {
         Ok(copied) if !copied.is_empty() => ide_core::diag::report("keychain items taken over", copied.join(", ")),
@@ -63,13 +59,11 @@ fn finish(marker: &Path, former: &str, copied: Result<Vec<String>, term_seal::se
     let _ = std::fs::write(marker, format!("{former}\n"));
 }
 
-/// The former identifier that corresponds to `current`: the same suffix, such as `.debug`, after the former base.
 fn former_id(current: &str, base: &str, former_base: &str) -> Option<String> {
     let suffix = current.strip_prefix(base)?;
     (suffix.is_empty() || suffix.starts_with('.')).then(|| format!("{former_base}{suffix}"))
 }
 
-/// Every place of the former identifier with the place of the current one, below `home`.
 fn moves(home: &Path, former: &str, current: &str) -> Vec<(PathBuf, PathBuf)> {
     PLACES
         .iter()
@@ -83,8 +77,7 @@ fn moves(home: &Path, former: &str, current: &str) -> Vec<(PathBuf, PathBuf)> {
         .collect()
 }
 
-/// Moves `from` to `to` when `to` does not exist; when both are folders, moves each entry `to` lacks, so what the
-/// current build already made wins and the rest stays in `from`.
+/// What the current build already made wins and the rest stays in `from`.
 fn take_over(from: &Path, to: &Path) -> std::io::Result<()> {
     if !from.exists() {
         return Ok(());
@@ -108,7 +101,6 @@ fn take_over(from: &Path, to: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
-/// Copies the former defaults domain when the current one holds nothing yet.
 fn copy_defaults(former: &str, current: &str) {
     let defaults = NSUserDefaults::standardUserDefaults();
     if defaults
@@ -193,7 +185,7 @@ mod tests {
     fn the_takeover_counts_as_done_only_once_the_keychain_items_came_along() {
         let home = scratch("marker");
         let marker = home.join("data").join(MARKER);
-        let refused = term_seal::secrets::SecretError("SecItemCopyMatching", -25308);
+        let refused = term_seal::secrets::SecretError::Keychain("SecItemCopyMatching", -25308);
         finish(&marker, "old", Err(refused));
         assert!(!marker.exists(), "the next start tries again");
         finish(&marker, "old", Ok(vec!["restore".into()]));

@@ -3,12 +3,12 @@
 use std::collections::BTreeMap;
 use std::ops::{Deref, DerefMut};
 
-use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
 use crate::Warning;
 use crate::agent::Agent;
 use crate::browser::Browser;
+use crate::check::section;
 use crate::dictation::Dictation;
 use crate::editor::{Editor, Files};
 use crate::keys::Binding;
@@ -80,8 +80,7 @@ impl DerefMut for Config {
 }
 
 impl Config {
-    /// The bindings in force: the defaults with the user's changes over them; warnings for chords or actions that
-    /// do not exist.
+    /// The defaults with the user's changes over them, and warnings for unknown chords or actions.
     pub fn bindings(&self) -> (Vec<Binding>, Vec<Warning>) {
         crate::keys::merged(&self.keys)
     }
@@ -117,19 +116,17 @@ impl Appearance {
 pub struct Window {
     /// Light, dark, or as the system has it, for the whole app.
     pub appearance: Appearance,
-    /// The size of the interface's text in points: the sidebar, the tab bars, the panels, the window's title and the
-    /// editors' bars; the code, the terminal and the agent tabs have sizes of their own.
+    /// The interface's text size in points; the code, the terminal and the agent tabs have sizes of their own.
     pub interface_font_size: f64,
     /// New windows show the sidebar of workspaces (E9, E20).
     pub sidebar: bool,
-    /// A click on the selected workspace's name or on the pencil in its row renames it; without, only the row's menu
-    /// does, and the rows show no pencil.
+    /// A click on the selected workspace's name or its pencil renames it; without, only the row's menu does.
     pub rename_on_click: bool,
     /// Which new sessions start in the folder of the one in front (F51).
     pub inherit_directory: Inherit,
     /// Asks before closing a tab, window or the app while a program runs (F213).
     pub confirm_close: bool,
-    /// Columns and rows of a new window.
+    /// Columns of a new window.
     pub columns: u16,
     /// Rows of a new window.
     pub rows: u16,
@@ -205,9 +202,9 @@ pub(crate) fn read(mut table: toml::Table, warnings: &mut Vec<Warning>) -> Confi
     let keys = section(take("keys"), "keys", defaults.keys, warnings);
     table.remove("version");
     for unknown in table.keys() {
-        warnings.push(Warning(format!("unknown setting `{unknown}`")));
+        warnings.push(Warning::at(unknown.as_str(), format!("unknown setting `{unknown}`")));
     }
-    Config {
+    let mut config = Config {
         version: VERSION,
         terminal_settings: ide_terminal_config::Config {
             default_profile,
@@ -227,16 +224,7 @@ pub(crate) fn read(mut table: toml::Table, warnings: &mut Vec<Warning>) -> Confi
         files,
         dictation,
         keys,
-    }
-}
-
-fn section<T: DeserializeOwned>(value: Option<toml::Value>, name: &str, default: T, warnings: &mut Vec<Warning>) -> T {
-    let Some(value) = value else { return default };
-    match value.try_into() {
-        Ok(read) => read,
-        Err(error) => {
-            warnings.push(Warning(format!("{name}: {error}")));
-            default
-        }
-    }
+    };
+    crate::check::ranges(&mut config, warnings);
+    config
 }

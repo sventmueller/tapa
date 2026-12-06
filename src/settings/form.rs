@@ -1,5 +1,4 @@
-//! The controls of the settings window, each bound to a field: how it shows the settings in force and what it writes
-//! into the file when the user changes it. A control's tag is its field's place in the list.
+//! The settings window's controls, each bound to a field of the file; a control's tag is its field's place in the list.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -18,12 +17,10 @@ use objc2_app_kit::{
 use objc2_foundation::{NSArray, NSRect};
 use term_config::{Config, Document};
 
-/// A control's value: on or off, or a text, for a pop-up the value of the item chosen.
+/// A control's value; for a pop-up, the chosen item's value rather than its title.
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) enum Shown {
-    /// A checkbox.
     Bool(bool),
-    /// A text field, a label or a pop-up.
     Text(String),
 }
 
@@ -40,13 +37,11 @@ impl Shown {
     }
 }
 
-/// What the settings in force show in a control.
 pub(crate) type Read = Box<dyn Fn(&Config) -> Shown>;
-/// What a control's new value changes in the file; `false` when it changed nothing there.
+/// `false` when the file did not change.
 pub(crate) type Write = Rc<dyn Fn(&mut Document, &Shown) -> Result<bool, String>>;
-/// The items of a pop-up, title and value.
+/// Title and value of each item.
 pub(crate) type Items = Box<dyn Fn(&Config) -> Vec<(String, String)>>;
-/// Whether the settings in force let a control be changed.
 type When = Box<dyn Fn(&Config) -> bool>;
 
 enum Control {
@@ -60,7 +55,6 @@ enum Control {
     },
 }
 
-/// A control and its field.
 struct Field {
     control: Control,
     read: Read,
@@ -68,7 +62,6 @@ struct Field {
     enabled: Option<When>,
 }
 
-/// Every field of the window.
 pub(crate) struct Fields {
     mtm: MainThreadMarker,
     target: Retained<AnyObject>,
@@ -114,7 +107,6 @@ impl Fields {
         tag
     }
 
-    /// Has the field `tag` enabled only while `when` holds.
     pub(crate) fn enable_when(&self, tag: isize, when: impl Fn(&Config) -> bool + 'static) {
         let mut list = self.list.borrow_mut();
         if let Some(field) = usize::try_from(tag).ok().and_then(|at| list.get_mut(at)) {
@@ -122,7 +114,6 @@ impl Fields {
         }
     }
 
-    /// A checkbox titled `title`.
     pub(crate) fn check(&self, title: &str, read: Read, write: Write) -> (Retained<NSButton>, isize) {
         // SAFETY: A nil target and no action until `add` gives it both.
         let button = unsafe { NSButton::checkboxWithTitle_target_action(&ns(title), None, None, self.mtm) };
@@ -130,7 +121,6 @@ impl Fields {
         (button, tag)
     }
 
-    /// A text field `width` points wide that writes when Return is pressed or it loses the keyboard.
     pub(crate) fn text(&self, width: f64, read: Read, write: Write) -> (Retained<NSTextField>, isize) {
         let field = NSTextField::textFieldWithString(&ns(""), self.mtm);
         if let Some(cell) = field.cell() {
@@ -141,14 +131,12 @@ impl Fields {
         (field, tag)
     }
 
-    /// A label whose text follows the settings, such as where an inherited value comes from.
     pub(crate) fn note(&self, read: Read) -> Retained<NSTextField> {
         let note = secondary(self.mtm, "");
         self.add(Control::Label(note.clone()), read, None);
         note
     }
 
-    /// A pop-up of `items`, which may change with the settings.
     pub(crate) fn popup(&self, items: Items, read: Read, write: Write) -> (Retained<NSPopUpButton>, isize) {
         let button = NSPopUpButton::initWithFrame_pullsDown(NSPopUpButton::alloc(self.mtm), NSRect::ZERO, false);
         let control = Control::Popup {
@@ -160,8 +148,7 @@ impl Fields {
         (button, tag)
     }
 
-    /// The value the control `tag` holds now, and what writes it; `None` while it still shows what `config` says,
-    /// as a text field does that only lost the keyboard, which must not turn an inherited value into an own one.
+    /// `None` while the control still shows what `config` says, so a text field that only lost the keyboard does not turn an inherited value into an own one.
     pub(crate) fn taken(&self, tag: isize, config: &Config) -> Option<(Shown, Write)> {
         let list = self.list.borrow();
         let field = list.get(usize::try_from(tag).ok()?)?;
@@ -180,7 +167,7 @@ impl Fields {
         Some((shown, field.write.clone()?))
     }
 
-    /// Shows `config` in every control, except a text field the user is typing in unless it is `force`.
+    /// `force` names the field refreshed even while the user types in it.
     pub(crate) fn refresh(&self, config: &Config, force: Option<isize>) {
         for (at, field) in self.list.borrow().iter().enumerate() {
             let forced = force.is_some_and(|tag| usize::try_from(tag).ok() == Some(at));
@@ -213,8 +200,7 @@ impl Fields {
         }
     }
 
-    /// Puts `items` into `button` and chooses `chosen`; a value the file names that is not among them gets an item of
-    /// its own, so the pop-up never shows something the file does not say.
+    /// A value the file names that is not among `items` gets an item of its own, so the pop-up never shows something the file does not say.
     fn fill(&self, button: &NSPopUpButton, items: &[(String, String)], values: &RefCell<Vec<String>>, chosen: &str) {
         let mut items = items.to_vec();
         if !items.iter().any(|(_, value)| value == chosen) {
@@ -236,14 +222,11 @@ impl Fields {
     }
 }
 
-/// How wide explanatory text under a control grows before it wraps.
 const HINT_WIDTH: f64 = 340.0;
 /// The narrowest a form's column of titles gets, so that the panes line up their controls.
 const TITLES: f64 = 150.0;
-/// The tallest a pane gets before it scrolls.
 pub(crate) const MAX_HEIGHT: f64 = 600.0;
 
-/// Small secondary text under a control, which explains it, as macOS settings put it.
 pub(crate) fn secondary(mtm: MainThreadMarker, text: &str) -> Retained<NSTextField> {
     let hint = NSTextField::wrappingLabelWithString(&ns(text), mtm);
     hint.setTextColor(Some(&objc2_app_kit::NSColor::secondaryLabelColor()));
@@ -253,18 +236,12 @@ pub(crate) fn secondary(mtm: MainThreadMarker, text: &str) -> Retained<NSTextFie
     hint
 }
 
-/// What a row of a form holds.
 enum Line {
-    /// A title, empty for none, and the view beside it.
     Row(Option<Retained<NSTextField>>, Retained<NSView>),
-    /// A section's heading across both columns.
     Heading(Retained<NSTextField>),
-    /// A view across both columns.
     Wide(Retained<NSView>),
 }
 
-/// Rows of a label and a control, laid out as macOS settings are: labels right-aligned before their controls, a
-/// group's label beside its first row, space between the groups and a bold heading before a section.
 pub(crate) struct Form {
     mtm: MainThreadMarker,
     rows: Vec<Line>,
@@ -282,7 +259,7 @@ impl Form {
         }
     }
 
-    /// A row of `title`, empty for none, and `view`; VoiceOver names an editable control by its title.
+    /// VoiceOver names an editable control by its title.
     pub(crate) fn row(&mut self, title: &str, view: &NSView) {
         let title = (!title.is_empty()).then(|| label(self.mtm, title));
         let named = view.downcast_ref::<NSPopUpButton>().is_some()
@@ -295,12 +272,10 @@ impl Form {
         self.rows.push(Line::Row(title, view.retain()));
     }
 
-    /// Space before the next row, which starts another group.
     pub(crate) fn gap(&mut self) {
         self.gaps.push(self.rows.len());
     }
 
-    /// A bold heading before the next rows, which start a section.
     pub(crate) fn heading(&mut self, title: &str) {
         let heading = label(self.mtm, title);
         heading.setFont(Some(&NSFont::boldSystemFontOfSize(NSFont::systemFontSize())));
@@ -308,24 +283,20 @@ impl Form {
         self.rows.push(Line::Heading(heading));
     }
 
-    /// `view` across both columns, such as a list.
     pub(crate) fn wide(&mut self, view: &NSView) {
         self.rows.push(Line::Wide(view.retain()));
     }
 
-    /// Explanatory text under the row before, in the controls' column.
     pub(crate) fn hint(&mut self, text: &str) {
         let hint = secondary(self.mtm, text);
         self.under(&hint);
     }
 
-    /// `view`, secondary text, under the row before, in the controls' column.
     pub(crate) fn under(&mut self, view: &NSView) {
         self.hints.push(self.rows.len());
         self.rows.push(Line::Row(None, view.retain()));
     }
 
-    /// The grid of the rows.
     pub(crate) fn build(self) -> Retained<NSGridView> {
         let empty = || objc2_app_kit::NSGridCell::emptyContentView(self.mtm);
         let mut widest: f64 = TITLES;
@@ -365,7 +336,6 @@ impl Form {
             grid.rowAtIndex(isize::try_from(at).unwrap_or(0))
                 .setTopPadding(space::GROUP - space::M);
         }
-        // Explanatory text sits close under its control, as in macOS settings.
         for &at in &self.hints {
             grid.rowAtIndex(isize::try_from(at).unwrap_or(0))
                 .setTopPadding(-space::XS);
@@ -374,7 +344,6 @@ impl Form {
     }
 }
 
-/// `view` as a pane, scrolling once it is taller than `MAX_HEIGHT`.
 pub(crate) fn scrolling(view: &NSView) -> Retained<NSView> {
     let height = view.fittingSize().height;
     if height <= MAX_HEIGHT {
@@ -396,10 +365,9 @@ pub(crate) fn scrolling(view: &NSView) -> Retained<NSView> {
     Retained::into_super(scroll)
 }
 
-/// The room a pane that scrolls keeps beside it for the scroller.
 const SCROLLER: f64 = 16.0;
 
-/// Hides `view` and, where it sits in a form, its row, so an empty note leaves no gap.
+/// Hides its form row too, so an empty note leaves no gap.
 fn hide_row(view: &NSView, hidden: bool) {
     view.setHidden(hidden);
     // SAFETY: Read on the main thread, where the view tree keeps the parent alive while the call runs.

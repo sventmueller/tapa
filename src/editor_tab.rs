@@ -1,6 +1,4 @@
-//! The editor tabs in the app (E22): `ide-ui-editor` adds them to a workspace through `ide_ui_common::workspace_host`, and
-//! the app is that crate's `Host` for the settings, the key that seals its copies of unsaved text (E17) and the
-//! unsaved mark of a tab. Pictures, PDF files and what Quick Look shows open in the preview's tabs instead.
+//! The editor tabs (E22), for which the app is `ide-ui-editor`'s `Host`.
 
 use std::io;
 use std::path::{Path, PathBuf};
@@ -27,20 +25,19 @@ thread_local! {
     static STATE: Rc<State> = Rc::new(State::default());
 }
 
-/// Seals the copies of unsaved text with the key and scheme of the restored state (E17).
+/// The key and scheme of the restored state (E17).
 struct Key([u8; term_seal::KEY_LEN]);
 
 impl Sealer for Key {
     fn seal(&self, plain: &[u8]) -> io::Result<Vec<u8>> {
-        term_seal::seal(&self.0, plain).map_err(io::Error::other)
+        term_seal::seal(&self.0, term_seal::Purpose::Recovery, plain).map_err(io::Error::other)
     }
 
     fn open(&self, sealed: &[u8]) -> io::Result<Vec<u8>> {
-        term_seal::open(&self.0, sealed).map_err(io::Error::other)
+        term_seal::open(&self.0, term_seal::Purpose::Recovery, sealed).map_err(io::Error::other)
     }
 }
 
-/// The app as the editors' host.
 struct EditorHost;
 
 static HOST: EditorHost = EditorHost;
@@ -74,11 +71,11 @@ impl ide_ui_editor::Host for EditorHost {
     }
 
     fn set_vim_mode(&self, on: bool) {
-        write(&["editor", "vim"], on);
+        write(term_config::key::EDITOR_VIM, on);
     }
 
     fn set_show_whitespace(&self, on: bool) {
-        write(&["editor", "show_whitespace"], on);
+        write(term_config::key::EDITOR_SHOW_WHITESPACE, on);
     }
 
     fn copies(&self) -> Result<Recovery, NoCopies> {
@@ -87,7 +84,7 @@ impl ide_ui_editor::Host for EditorHost {
                 ide_core::data_dir().join("recovery"),
                 Arc::new(Key(key)),
             )),
-            Err(SealError::Waiting) => Err(NoCopies::Waiting),
+            Err(SealError::Waiting | SealError::LaneRefused) => Err(NoCopies::Waiting),
             Err(error) => Err(NoCopies::Never(error.to_string())),
         }
     }
@@ -133,10 +130,9 @@ impl ide_ui_editor::Host for EditorHost {
     }
 }
 
-/// Writes the switch at `path` of the settings file, which the editors then read again.
-fn write(path: &[&str], on: bool) {
+fn write(place: term_config::Key, on: bool) {
     let written = crate::settings::apply(|doc| {
-        doc.set(path, on);
+        doc.set(place, on);
         Ok(true)
     });
     if let Err(error) = written {
@@ -144,27 +140,19 @@ fn write(path: &[&str], on: bool) {
     }
 }
 
-/// Hands the editors their host; once, before the first window opens.
+/// Once, before the first window opens.
 pub(crate) fn install() {
     ide_ui_editor::install(&HOST);
 }
 
-/// The size of the editors' text as the user chose it.
 fn font_size() -> f64 {
     app().config().editor.font_size
 }
 
-/// The window and the workspace whose id is `workspace`, while it is open.
 fn find(workspace: WorkspaceId) -> Option<(Rc<Window>, Rc<crate::workspace::Workspace>)> {
-    let app = try_app()?;
-    let windows = app.windows.borrow();
-    windows.iter().find_map(|window| {
-        let found = window.workspaces().into_iter().find(|own| own.id == workspace.get())?;
-        Some((window.clone(), found))
-    })
+    crate::window::with_workspace(workspace.get())
 }
 
-/// The handle the UI crates know the window's selected workspace by, unless it is the quick terminal's.
 fn selected(window: &Window) -> Option<Handle> {
     if window.is_quick() {
         return None;
@@ -173,8 +161,6 @@ fn selected(window: &Window) -> Option<Handle> {
     Some(Handle::new(WorkspaceId::new(workspace.id)))
 }
 
-/// Opens `path` in workspace `workspace`: a picture, a PDF or what Quick Look shows in a preview tab, every other file
-/// in an editor tab, the preview tab with `preview`.
 pub(crate) fn open_in(workspace: WorkspaceId, path: &Path, preview: bool) {
     if crate::preview_tab::open_document(workspace, path) {
         return;
@@ -182,7 +168,6 @@ pub(crate) fn open_in(workspace: WorkspaceId, path: &Path, preview: bool) {
     ide_ui_editor::open_tab(&Handle::new(workspace), path, font_size(), preview);
 }
 
-/// Opens `path` in the window's selected workspace.
 #[cfg(feature = "selftest")]
 pub(crate) fn open(window: &Window, path: &Path) {
     match selected(window) {
@@ -191,7 +176,6 @@ pub(crate) fn open(window: &Window, path: &Path) {
     }
 }
 
-/// "Öffnen …": asks in a sheet for files, starting in the selected workspace's base folder, and opens them there.
 pub(crate) fn ask_and_open(window: &Window) {
     let (Some(workspace), Some(ns_window)) = (selected(window), window.front_ns_window()) else {
         return objc2_app_kit::NSBeep();
@@ -224,7 +208,6 @@ pub(crate) fn ask_and_open(window: &Window) {
     panel.beginSheetModalForWindow_completionHandler(&ns_window, &handler);
 }
 
-/// "Neue Datei": an empty, untitled editor tab in the window's selected workspace.
 pub(crate) fn new_file(window: &Window) {
     match selected(window) {
         Some(workspace) => ide_ui_editor::new_untitled(&workspace, font_size()),
@@ -232,21 +215,16 @@ pub(crate) fn new_file(window: &Window) {
     }
 }
 
-/// "Alles sichern": saves every editor with unsaved changes.
 pub(crate) fn save_all() {
     ide_ui_editor::save_every(Box::new(|_| ()));
 }
 
-/// The file the editor tab `tab` of workspace `workspace` shows, which the restore keeps; none for another tab and an
-/// untitled one.
 pub(crate) fn kept(workspace: u64, tab: &Tab) -> Option<PathBuf> {
     tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::File)?;
     let (path, _) = ide_ui_editor::tab_document(&Handle::new(WorkspaceId::new(workspace)), TabId::new(tab.id))?;
     path
 }
 
-/// Opens the editor tab of `path` again in workspace `workspace` of `window`; its tab's id, or none when the file is
-/// gone.
 pub(crate) fn reopen(window: &Rc<Window>, workspace: u64, path: &Path) -> Option<u64> {
     if !path.is_file() {
         return None;
@@ -264,9 +242,6 @@ pub(crate) fn reopen(window: &Rc<Window>, workspace: u64, path: &Path) -> Option
     Some(id)
 }
 
-/// Opens in editor tabs the copies of unsaved text a crash left behind, each in the workspace that holds its file,
-/// else in the one in front, marked unsaved so that the user saves or discards them; once the keychain answered for
-/// the key they are sealed with.
 pub(crate) fn offer_recovered() {
     if crate::restore::seal_key() == Err(SealError::Waiting) {
         crate::restore::when_key(|| ide_core::main_soon(|| guarded((), open_recovered)));
@@ -282,7 +257,7 @@ fn open_recovered() {
     }
     let Some(app) = try_app() else { return };
     let front = app.front().and_then(|window| selected(&window));
-    let windows = app.windows.borrow().clone();
+    let windows = app.windows();
     for copy in pending {
         let holder = copy.path.as_ref().or(copy.project.as_ref()).and_then(|path| {
             windows.iter().find_map(|window| {

@@ -1,7 +1,4 @@
-//! The settings window (F159, E14): panes in a toolbar as macOS settings have them, each control writing its one
-//! field into the settings file, which keeps the user's comments and unknown keys. The file stays the truth: a change
-//! from outside reaches the window through the reload the file watch runs, and what the file gets wrong shows as the
-//! warnings of reading it instead of being overwritten.
+//! The settings window (F159, E14), writing single fields into the settings file, which stays the truth: comments and unknown keys survive, and what the file gets wrong shows as warnings instead of being overwritten.
 
 mod agents;
 mod dictation;
@@ -41,7 +38,7 @@ use form::Fields;
 pub(crate) use keys::title as action_title;
 use target::Target;
 
-/// The window's panes, in the order of the toolbar.
+/// The window's panes, in toolbar order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Pane {
     Window,
@@ -72,7 +69,7 @@ impl Pane {
         Pane::Keys,
     ];
 
-    /// The toolbar identifier, also the name the self-test opens the pane by.
+    /// Also the name the self-test opens the pane by.
     pub(crate) fn id(self) -> &'static str {
         match self {
             Pane::Window => "window",
@@ -126,13 +123,11 @@ impl Pane {
     }
 }
 
-/// The space around the panes, as macOS settings keep it.
 const MARGIN: f64 = 20.0;
 /// What a toolbar item takes beside its label, and the toolbar beside its items.
 const ITEM_PADDING: f64 = 18.0;
 const TOOLBAR_PADDING: f64 = 40.0;
 
-/// The width the toolbar needs to show every pane's item, none of them in its overflow menu.
 fn toolbar_width(mtm: MainThreadMarker) -> f64 {
     let label = NSTextField::labelWithString(&ns(""), mtm);
     label.setFont(Some(&NSFont::systemFontOfSize(NSFont::smallSystemFontSize())));
@@ -146,7 +141,6 @@ fn toolbar_width(mtm: MainThreadMarker) -> f64 {
     (items + TOOLBAR_PADDING).ceil()
 }
 
-/// The open window and what its controls need.
 pub(crate) struct Settings {
     mtm: MainThreadMarker,
     window: Retained<NSWindow>,
@@ -169,11 +163,8 @@ thread_local! {
     static CLOSED: RefCell<Option<Rc<Settings>>> = const { RefCell::new(None) };
 }
 
-/// The user default that keeps the pane shown last across launches, as macOS settings windows do.
 const LAST_PANE: &str = "SettingsPane";
-/// The name the window's frame is saved under.
 const FRAME_NAME: &str = "Settings";
-/// Escape's key code.
 const ESCAPE: u16 = 0x35;
 
 fn last_pane() -> Pane {
@@ -188,13 +179,12 @@ fn remember_pane(pane: Pane) {
     unsafe { NSUserDefaults::standardUserDefaults().setObject_forKey(Some(&ns(pane.id())), &ns(LAST_PANE)) };
 }
 
-/// Runs `f` on the open window, holding no borrow of it while `f` runs, so `f` may reload the settings.
+/// Holds no borrow of the window while `f` runs, so `f` may reload the settings.
 fn with_open<R>(f: impl FnOnce(&Settings) -> R) -> Option<R> {
     let open = OPEN.with(|cell| cell.borrow().clone())?;
     Some(f(&open))
 }
 
-/// Brings the settings window forward, opening it on the pane shown last.
 pub(crate) fn show() {
     if with_open(|settings| settings.window.makeKeyAndOrderFront(None)).is_some() {
         return;
@@ -210,13 +200,11 @@ pub(crate) fn show() {
     settings.window.makeKeyAndOrderFront(None);
 }
 
-/// Opens the window on the agents' pane, where agents are installed and offered.
 pub(crate) fn show_agents() {
     show();
     with_open(|settings| settings.show_pane(Pane::Agents));
 }
 
-/// Opens the window on the pane `id`; whether there is such a pane.
 #[cfg(feature = "selftest")]
 pub(crate) fn show_pane(id: &str) -> bool {
     let Some(pane) = Pane::ALL.iter().find(|pane| pane.id() == id) else {
@@ -227,7 +215,6 @@ pub(crate) fn show_pane(id: &str) -> bool {
     true
 }
 
-/// Scrolls the pane shown to its end, for the self-test's pictures of a pane that scrolls.
 #[cfg(feature = "selftest")]
 pub(crate) fn scroll_to_end() {
     with_open(|settings| {
@@ -245,19 +232,16 @@ pub(crate) fn scroll_to_end() {
     });
 }
 
-/// The settings window while it is open, for the self-test's pictures.
 #[cfg(feature = "selftest")]
 pub(crate) fn ns_window() -> Option<Retained<NSWindow>> {
     with_open(|settings| settings.window.clone()).filter(|window| window.isVisible())
 }
 
-/// Shows the settings the app just read; the reload after every change of the file calls it.
 pub(crate) fn config_changed() {
     with_open(|settings| settings.refresh(None));
 }
 
-/// Closes the settings window for the close actions while it is in front, instead of the terminal behind it;
-/// whether it did.
+/// Closes the settings window for the close actions while it is in front, instead of the terminal behind it.
 pub(crate) fn handles(action: Action) -> bool {
     if !matches!(action, Action::Close | Action::CloseTab | Action::CloseWindow) {
         return false;
@@ -268,13 +252,10 @@ pub(crate) fn handles(action: Action) -> bool {
         .is_some()
 }
 
-/// Whether the settings window has the keyboard.
 pub(crate) fn is_key() -> bool {
     with_open(|settings| settings.window.isKeyWindow()).unwrap_or(false)
 }
 
-/// Closes the settings window on Escape, as long as no text field is being edited and no shortcut recorded; whether
-/// it did.
 pub(crate) fn escape(event: &NSEvent) -> bool {
     let modifiers = NSEventModifierFlags::Command
         | NSEventModifierFlags::Control
@@ -294,12 +275,12 @@ pub(crate) fn escape(event: &NSEvent) -> bool {
     window.map(|window| window.performClose(None)).is_some()
 }
 
-/// Forgets the window, which closed.
 fn closed() {
     with_open(|settings| {
         settings.window.makeFirstResponder(None);
         settings.stop_recording();
     });
+    agents::pane_closed();
     let open = OPEN.with(|cell| cell.borrow_mut().take());
     if let Some(open) = open {
         // The window's delegate is among what it holds, and AppKit is still inside that delegate's call.
@@ -308,7 +289,6 @@ fn closed() {
     }
 }
 
-/// Whether `event` is for the settings window.
 fn owns_event(event: &NSEvent) -> bool {
     with_open(|settings| {
         event
@@ -318,7 +298,6 @@ fn owns_event(event: &NSEvent) -> bool {
     .unwrap_or(false)
 }
 
-/// The toolbar item of `pane`, which shows it.
 fn toolbar_item(target: &Target, pane: Pane) -> Retained<NSToolbarItem> {
     let item = NSToolbarItem::initWithItemIdentifier(NSToolbarItem::alloc(target.mtm()), &ns(pane.id()));
     item.setLabel(&ns(pane.title()));
@@ -333,9 +312,8 @@ fn toolbar_item(target: &Target, pane: Pane) -> Retained<NSToolbarItem> {
     item
 }
 
-/// The new text of the settings file after `change`, or `None` when it changed nothing; a file that is no valid TOML
-/// is refused, so the window never overwrites what the user is in the middle of writing.
-fn edited(text: &str, change: impl FnOnce(&mut Document) -> Result<bool, String>) -> Result<Option<String>, String> {
+/// A file that is no valid TOML is refused, so the window never overwrites what the user is in the middle of writing.
+fn edited(text: &str, change: impl FnOnce(&mut Document) -> Result<bool, String>) -> Result<Option<Document>, String> {
     let mut doc = Document::parse(text).map_err(|error| {
         tf(
             "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}",
@@ -345,11 +323,10 @@ fn edited(text: &str, change: impl FnOnce(&mut Document) -> Result<bool, String>
     if !change(&mut doc)? {
         return Ok(None);
     }
-    let new = doc.text();
-    Ok((new != text).then_some(new))
+    Ok((doc.text() != text).then_some(doc))
 }
 
-/// Changes the settings file at `path`, through a link to where it really is, and reloads it.
+/// Changes the settings file through a link to where it really is.
 fn apply_at(path: &Path, change: impl FnOnce(&mut Document) -> Result<bool, String>) -> Result<bool, String> {
     let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
     let text = match std::fs::read_to_string(&path) {
@@ -365,7 +342,7 @@ fn apply_at(path: &Path, change: impl FnOnce(&mut Document) -> Result<bool, Stri
     let Some(new) = edited(&text, change)? else {
         return Ok(false);
     };
-    ide_core::atomic_write::write(&path, new.as_bytes()).map_err(|error| {
+    new.save(&path).map_err(|error| {
         tf(
             "Die Einstellungsdatei lässt sich nicht schreiben: {}",
             &[&error.to_string()],
@@ -374,7 +351,6 @@ fn apply_at(path: &Path, change: impl FnOnce(&mut Document) -> Result<bool, Stri
     Ok(true)
 }
 
-/// Changes the app's settings file and has the app take up the change at once.
 pub(crate) fn apply(change: impl FnOnce(&mut Document) -> Result<bool, String>) -> Result<(), String> {
     if apply_at(&app().config_path, change)? {
         crate::state::reload();
@@ -419,8 +395,7 @@ impl Settings {
         stack.addArrangedSubview(&notice);
         fields.refresh(&app().config(), None);
         let views: Vec<Retained<NSView>> = views.iter().map(|view| form::scrolling(view)).collect();
-        // One block as wide as the widest pane, in which every pane starts at the same edge, so the column of titles
-        // stays where it is from pane to pane.
+        // Every pane starts at the same edge of one block as wide as the widest pane, so the column of titles stays put from pane to pane.
         let widest = views.iter().map(|view| view.fittingSize().width).fold(0.0, f64::max);
         let content = NSView::new(mtm);
         content.addSubview(&stack);
@@ -457,7 +432,6 @@ impl Settings {
         }
     }
 
-    /// Shows `pane`, the window growing or shrinking to it from its top edge.
     fn show_pane(&self, pane: Pane) {
         self.stop_recording();
         for view in self.stack.arrangedSubviews().iter() {
@@ -497,12 +471,17 @@ impl Settings {
             .setFrame_display_animate(next, true, self.window.isVisible());
     }
 
-    /// Shows the settings in force and what is wrong with them; `force` is a field updated even while it is edited.
+    /// `force` is a field updated even while it is edited.
     fn refresh(&self, force: Option<isize>) {
         let app = app();
         let config = app.config();
         self.fields.refresh(&config, force);
-        let mut lines: Vec<String> = app.warnings.borrow().iter().map(|warning| warning.0.clone()).collect();
+        let mut lines: Vec<String> = app
+            .warnings
+            .borrow()
+            .iter()
+            .map(|warning| warning.text().to_owned())
+            .collect();
         lines.extend(keys::warnings(&config));
         lines.extend(self.notes.borrow().iter().cloned());
         lines.dedup();
@@ -515,7 +494,6 @@ impl Settings {
         self.notice.setHidden(text.is_empty());
     }
 
-    /// The user changed the control `tag`.
     fn changed(&self, tag: isize) {
         let Some((shown, write)) = self.fields.taken(tag, &app().config()) else {
             return;
@@ -557,7 +535,7 @@ impl Settings {
         self.refresh(None);
     }
 
-    /// Waits for the chord of the action at `tag` in `Action::ALL`.
+    /// `tag` is the action's index in `Action::ALL`.
     fn record(&self, tag: isize) {
         let Some((&action, field)) = usize::try_from(tag)
             .ok()
@@ -619,6 +597,7 @@ fn new_window(mtm: MainThreadMarker, target: &Target) -> Retained<NSWindow> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use term_config::key;
 
     #[test]
     fn a_change_is_written_into_the_users_text() {
@@ -626,7 +605,7 @@ mod tests {
         let path = dir.join("config.toml");
         std::fs::write(&path, "# mine\n[font]\nsize = 13 # small\n[odd]\nx = 1\n").unwrap();
         let written = apply_at(&path, |doc| {
-            doc.set(&["font", "size"], term_config::number(14.0));
+            doc.set(key::FONT_SIZE, term_config::number(14.0));
             Ok(true)
         });
         assert_eq!(written, Ok(true));
@@ -643,7 +622,7 @@ mod tests {
         let path = dir.join("config.toml");
         std::fs::write(&path, "font = [").unwrap();
         let written = apply_at(&path, |doc| {
-            doc.set(&["font", "size"], 14);
+            doc.set(key::FONT_SIZE, 14);
             Ok(true)
         });
         assert!(written.is_err());
@@ -655,7 +634,7 @@ mod tests {
         let dir = ide_core::testing::scratch("settings-new");
         let path = dir.join("config.toml");
         apply_at(&path, |doc| {
-            doc.set(&["cursor", "blink"], false);
+            doc.set(key::CURSOR_BLINK, false);
             Ok(true)
         })
         .unwrap();
@@ -666,8 +645,10 @@ mod tests {
 
     #[test]
     fn a_refused_change_writes_nothing() {
-        assert_eq!(edited("version = 1\n", |_| Err("no".into())), Err("no".to_string()));
-        assert_eq!(edited("version = 1\n", |_| Ok(true)), Ok(None));
+        let text =
+            |change: Result<bool, String>| edited("version = 1\n", |_| change).map(|doc| doc.map(|doc| doc.text()));
+        assert_eq!(text(Err("no".into())), Err("no".to_string()));
+        assert_eq!(text(Ok(true)), Ok(None));
     }
 
     #[test]

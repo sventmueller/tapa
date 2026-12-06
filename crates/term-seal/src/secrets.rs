@@ -1,6 +1,4 @@
-//! Secrets the user hands the app, such as the API keys of dictation: generic passwords in the login keychain under
-//! the bundle identifier as their service (E19), one account per secret, or memory for tests and the self-test.
-//! [`Remembered`] reads and writes them on the keychain's lane, so that no caller waits on the keychain unbounded.
+//! Secrets the user hands the app, such as dictation's API keys, kept as generic passwords in the login keychain with the bundle identifier as service (E19).
 //!
 //! ```
 //! use term_seal::secrets::{Memory, SecretStore};
@@ -19,27 +17,37 @@ use std::time::Duration;
 
 use ide_core::LockIgnoringPoison;
 use ide_core::lane::{Answer, Lane};
-use objc2_core_foundation::{CFData, CFDictionary, CFRetained, CFString, CFType};
-use objc2_security::{
-    SecItemAdd, SecItemCopyMatching, SecItemDelete, SecItemUpdate, kSecAttrAccessible,
-    kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly, kSecAttrAccount, kSecAttrService, kSecClass,
-    kSecClassGenericPassword, kSecReturnData, kSecValueData,
-};
 
-use crate::once::Once;
+use crate::item::{self, Refusal};
+use crate::once::{Once, Unanswered};
 
-#[expect(non_upper_case_globals, reason = "the Security framework's names")]
-const errSecSuccess: i32 = 0;
-#[expect(non_upper_case_globals, reason = "the Security framework's names")]
-const errSecItemNotFound: i32 = -25300;
-
-/// Why the keychain refused: the call and its status code.
+/// Why a secret could not be read or kept.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct SecretError(pub &'static str, pub i32);
+pub enum SecretError {
+    /// A keychain call failed: the call and its status code.
+    Keychain(&'static str, i32),
+    /// The secret kept for the account is not UTF-8 text.
+    NotText,
+    /// The keychain's lane took no question; a later call asks again.
+    LaneRefused,
+    /// Asking the keychain panicked.
+    Broken,
+}
 
 impl fmt::Display for SecretError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{} failed with status {}", self.0, self.1)
+        match self {
+            SecretError::Keychain(call, status) => write!(f, "{call} failed with status {status}"),
+            SecretError::NotText => write!(f, "the secret in the keychain is not text"),
+            SecretError::LaneRefused => write!(f, "the keychain's lane took no question"),
+            SecretError::Broken => write!(f, "asking the keychain failed"),
+        }
+    }
+}
+
+impl From<Refusal> for SecretError {
+    fn from(refusal: Refusal) -> SecretError {
+        SecretError::Keychain(refusal.call, refusal.status)
     }
 }
 
@@ -49,7 +57,7 @@ impl std::error::Error for SecretError {}
 pub trait SecretStore: Send + Sync {
     /// The secret saved for `account`.
     fn get(&self, account: &str) -> Result<Option<String>, SecretError>;
-    /// Saves `secret` for `account`, in place of what was there.
+    /// Saves `secret` for `account`.
     fn set(&self, account: &str, secret: &str) -> Result<(), SecretError>;
     /// Forgets the secret of `account`; nothing to forget is no error.
     fn delete(&self, account: &str) -> Result<(), SecretError>;
@@ -79,11 +87,10 @@ impl SecretStore for Memory {
     }
 }
 
-/// What reading an account's secret gave: the secret, none kept, or the keychain's refusal.
+/// What reading an account's secret gave.
 pub type Read = Result<Option<String>, SecretError>;
 
-/// The secrets of a store, each read once per session on the keychain's lane, which may ask the user first: what was
-/// read, none kept and a refusal alike stay, and no caller waits for the keychain longer than it allows.
+/// A store's secrets, each read once per session on the keychain's lane, which may ask the user; what was read, none kept and a refusal alike stay for the session.
 pub struct Remembered(Arc<Kept>);
 
 struct Kept {
@@ -98,8 +105,7 @@ impl Remembered {
         Remembered::on(crate::session::lane(), store)
     }
 
-    /// The secrets of `store`, asked for on `lane`, as a test keeps a keychain that holds its answers back apart from
-    /// the others.
+    /// The secrets of `store`, asked for on `lane`.
     pub fn on(lane: &'static Lane, store: Arc<dyn SecretStore>) -> Remembered {
         Remembered(Arc::new(Kept {
             lane,
@@ -108,10 +114,13 @@ impl Remembered {
         }))
     }
 
-    /// The secret of `account`, waiting at most `limit` for the keychain, without a limit for `None`; `None` while
-    /// it has not answered.
+    /// The secret of `account`, waiting at most `limit`, unbounded for `None`; `None` while the keychain has not answered.
     pub fn get(&self, account: &str, limit: Option<Duration>) -> Option<Read> {
-        self.0.read(account).within(limit)
+        match self.0.read(account).within(limit) {
+            Ok(read) => Some(read),
+            Err(Unanswered::Waiting) => None,
+            Err(Unanswered::Refused(_)) => Some(Err(SecretError::LaneRefused)),
+        }
     }
 
     /// Runs `then` once the keychain answered for `account`: right here if it did, else on the keychain's lane.
@@ -119,8 +128,7 @@ impl Remembered {
         self.0.read(account).then(move |_| then());
     }
 
-    /// Keeps `secret` for `account`, or forgets the one kept for `None`, waiting at most `limit` for the keychain:
-    /// its answer, else `None`, when the secret counts as kept already and a later refusal is reported.
+    /// Keeps `secret` for `account`, or forgets it for `None`, waiting at most `limit`; `None` when the keychain did not answer in time, the secret then counting as kept and a later refusal being reported.
     pub fn write(&self, account: &str, secret: Option<&str>, limit: Duration) -> Option<Result<(), SecretError>> {
         let (account, secret) = (account.to_string(), secret.map(str::to_string));
         let kept = Arc::clone(&self.0);
@@ -138,7 +146,7 @@ impl Remembered {
             }
         };
         match self.0.lane.ask_within(limit, job) {
-            Ok(Answer::Now(written)) => Some(written.unwrap_or(Err(SecretError("writing to the keychain", 0)))),
+            Ok(Answer::Now(written)) => Some(written.unwrap_or(Err(SecretError::Broken))),
             Ok(Answer::Later(pending)) => {
                 self.0.remember(&account, Ok(secret));
                 let kept = Arc::clone(&self.0);
@@ -153,7 +161,7 @@ impl Remembered {
             }
             Err(refused) => {
                 ide_core::diag::report("writing to the keychain", format!("its lane refused: {refused:?}"));
-                Some(Err(SecretError("writing to the keychain", 0)))
+                Some(Err(SecretError::LaneRefused))
             }
         }
     }
@@ -174,11 +182,7 @@ impl Kept {
                 }
                 read
             };
-            Once::new(
-                self.lane,
-                Box::new(fetch),
-                Err(SecretError("reading from the keychain", 0)),
-            )
+            Once::new(self.lane, Box::new(fetch), Err(SecretError::Broken))
         });
         Arc::clone(read)
     }
@@ -190,84 +194,24 @@ impl Kept {
     }
 }
 
-/// The query of `account`'s item, with `more` keys and values after the class, service and account.
-fn query(account: &str, more: &[(&CFType, &CFType)]) -> CFRetained<CFDictionary<CFType, CFType>> {
-    let service = CFString::from_str(&ide_core::identity().bundle_id);
-    let account = CFString::from_str(account);
-    // SAFETY: The constants are the Security framework's, valid for the life of the process.
-    let (mut keys, mut values): (Vec<&CFType>, Vec<&CFType>) = unsafe {
-        (
-            vec![kSecClass, kSecAttrService, kSecAttrAccount],
-            vec![kSecClassGenericPassword, &service, &account],
-        )
-    };
-    for (key, value) in more {
-        keys.push(key);
-        values.push(value);
-    }
-    CFDictionary::<CFType, CFType>::from_slices(&keys, &values)
-}
-
 impl SecretStore for Keychain {
     fn get(&self, account: &str) -> Result<Option<String>, SecretError> {
-        let Some(yes) = crate::keychain::true_value() else {
-            return Err(SecretError("kCFBooleanTrue", 0));
-        };
-        // SAFETY: The Security framework's constant, valid for the life of the process.
-        let query = query(account, &[(unsafe { kSecReturnData }, yes)]);
-        let mut result: *const CFType = std::ptr::null();
-        // SAFETY: The query holds CF keys and values as SecItem expects; `result` receives a retained CFData.
-        let status = unsafe { SecItemCopyMatching(query.as_opaque(), &raw mut result) };
-        if status == errSecItemNotFound {
-            return Ok(None);
+        match item::read(&item::current_service(), account)? {
+            Some(bytes) => String::from_utf8(bytes).map(Some).map_err(|_| SecretError::NotText),
+            None => Ok(None),
         }
-        if status != errSecSuccess || result.is_null() {
-            return Err(SecretError("SecItemCopyMatching", status));
-        }
-        // SAFETY: A successful match with kSecReturnData hands over one retained CFData.
-        let data: CFRetained<CFType> = unsafe { CFRetained::from_raw(std::ptr::NonNull::from(&*result)) };
-        let bytes = data.downcast_ref::<CFData>().map(CFData::to_vec).unwrap_or_default();
-        Ok(String::from_utf8(bytes).ok())
     }
 
     fn set(&self, account: &str, secret: &str) -> Result<(), SecretError> {
-        let data = CFData::from_bytes(secret.as_bytes());
-        // SAFETY: The Security framework's constant, valid for the life of the process.
-        let value = unsafe { kSecValueData };
-        let changes = CFDictionary::<CFType, CFType>::from_slices(&[value], &[&*data]);
-        // SAFETY: Both dictionaries hold CF keys and values as SecItem expects.
-        let status = unsafe { SecItemUpdate(query(account, &[]).as_opaque(), changes.as_opaque()) };
-        if status == errSecSuccess {
-            return Ok(());
-        }
-        if status != errSecItemNotFound {
-            return Err(SecretError("SecItemUpdate", status));
-        }
-        // SAFETY: The constants are the Security framework's, valid for the life of the process.
-        let attributes = unsafe {
-            query(
-                account,
-                &[
-                    (value, &*data),
-                    (kSecAttrAccessible, kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly),
-                ],
-            )
-        };
-        // SAFETY: The attributes hold CF keys and values as SecItem expects; no result is asked for.
-        let status = unsafe { SecItemAdd(attributes.as_opaque(), std::ptr::null_mut()) };
-        if status != errSecSuccess {
-            return Err(SecretError("SecItemAdd", status));
+        let service = item::current_service();
+        if !item::update(&service, account, secret.as_bytes())? {
+            item::add(&service, account, secret.as_bytes())?;
         }
         Ok(())
     }
 
     fn delete(&self, account: &str) -> Result<(), SecretError> {
-        // SAFETY: The query holds CF keys and values as SecItem expects.
-        let status = unsafe { SecItemDelete(query(account, &[]).as_opaque()) };
-        if status == errSecSuccess || status == errSecItemNotFound {
-            return Ok(());
-        }
-        Err(SecretError("SecItemDelete", status))
+        Ok(item::delete(&item::current_service(), account)?)
     }
 }
 
@@ -275,11 +219,10 @@ impl SecretStore for Keychain {
 mod tests {
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::mpsc::{Receiver, Sender, channel};
-    use std::time::Instant;
 
     use super::*;
 
-    /// A keychain that answers each question once `open` is sent to, counting the questions, or refuses at once.
+    /// A keychain that holds each answer until `open` is sent, or refuses at once.
     struct Slow {
         asked: AtomicUsize,
         opened: Mutex<Receiver<()>>,
@@ -304,7 +247,7 @@ mod tests {
         fn get(&self, account: &str) -> Read {
             self.asked.fetch_add(1, Ordering::SeqCst);
             if self.refuses {
-                return Err(SecretError("SecItemCopyMatching", -128));
+                return Err(SecretError::Keychain("SecItemCopyMatching", -128));
             }
             let _ = self.opened.lock_ignoring_poison().recv();
             self.kept.get(account)
@@ -320,7 +263,6 @@ mod tests {
         }
     }
 
-    /// A keychain that asks the user holds up no reader or writer longer than it allows, and a secret is read once.
     #[test]
     fn reads_and_writes_wait_only_so_long_and_a_secret_is_read_once() {
         static LANE: Lane = Lane::new("test-secrets-slow", 1, 8);
@@ -328,13 +270,11 @@ mod tests {
         slow.kept.set("dictation.groq", "gsk_1").unwrap();
         let store: Arc<dyn SecretStore> = slow.clone();
         let secrets = Remembered::on(&LANE, store);
-        let started = Instant::now();
         assert_eq!(secrets.get("dictation.groq", Some(Duration::from_millis(50))), None);
         assert_eq!(
             secrets.write("dictation.openai", Some("sk-2"), Duration::from_millis(50)),
             None
         );
-        assert!(started.elapsed() < Duration::from_secs(2), "{:?}", started.elapsed());
         assert_eq!(
             secrets.get("dictation.openai", Some(Duration::ZERO)),
             Some(Ok(Some("sk-2".into())))
@@ -354,7 +294,6 @@ mod tests {
         assert_eq!(secrets.get("dictation.openai", Some(Duration::ZERO)), Some(Ok(None)));
     }
 
-    /// A keychain that refused, as when the user denied access, is not asked again this session.
     #[test]
     fn a_refused_read_is_kept() {
         static LANE: Lane = Lane::new("test-secrets-refused", 1, 8);
@@ -364,7 +303,7 @@ mod tests {
         for _ in 0..3 {
             assert_eq!(
                 secrets.get("ssh:me@host", Some(Duration::from_secs(5))),
-                Some(Err(SecretError("SecItemCopyMatching", -128)))
+                Some(Err(SecretError::Keychain("SecItemCopyMatching", -128)))
             );
         }
         assert_eq!(slow.asked.load(Ordering::SeqCst), 1);

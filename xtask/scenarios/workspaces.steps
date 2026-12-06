@@ -1,0 +1,15 @@
+# Workspaces in the sidebar: one opened in a folder, renamed, moved and closed.
+sidebar:start
+expectout:* Terminal
+workspace:/tmp
+sidebar:opened
+expectout:* tmp | /tmp
+rename:1=Renamed
+sidebar:renamed
+expectout:* Renamed | /tmp
+expectnotout:* tmp | /tmp
+recent:folders
+expectout:/tmp
+row:close.1
+sidebar:closed
+expectnotout:Renamed

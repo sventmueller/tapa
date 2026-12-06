@@ -1,5 +1,4 @@
-//! The login shell's environment, which agents start with so that they find what the user's PATH holds: read once in
-//! the background in the home folder, as nothing from a project folder may run (E16).
+//! The login shell's environment, which agents start with, read once in the home folder since nothing from a project folder may run (E16).
 
 use std::sync::{Condvar, Mutex, OnceLock};
 use std::time::Duration;
@@ -14,7 +13,6 @@ fn shared() -> &'static Shared {
     SHARED.get_or_init(|| (Mutex::new(None), Condvar::new()))
 }
 
-/// Starts reading the environment; once.
 pub(crate) fn start() {
     static STARTED: OnceLock<()> = OnceLock::new();
     if STARTED.set(()).is_err() {
@@ -37,7 +35,6 @@ pub(crate) fn start() {
     });
 }
 
-/// The environment, waiting up to `wait` for it.
 pub(crate) fn environment(wait: Duration) -> Option<Vec<(String, String)>> {
     let (lock, ready) = shared();
     let guard = lock.lock().unwrap_or_else(std::sync::PoisonError::into_inner);

@@ -1,7 +1,7 @@
 //! Recovery and publication boundaries without Apple or GitHub.
 
 use super::*;
-use crate::shell::fake::{Fake, scratch};
+use crate::shell::fake::{Call, Fake, scratch};
 
 fn prepared_repository(name: &str) -> (std::path::PathBuf, Git, Deployment) {
     let (dir, git) = source::tests::repository(name);
@@ -18,9 +18,9 @@ fn prepared_repository(name: &str) -> (std::path::PathBuf, Git, Deployment) {
 }
 
 /// The version in the working tree's `Cargo.toml`.
-fn committed_version(git: &Git) -> Option<String> {
+fn working_tree_version(git: &Git) -> Option<String> {
     let manifest = files::read_to_string(git.dir().join(version::MANIFEST)).unwrap();
-    version::of_manifest(&manifest).map(str::to_string)
+    version::of_manifest(&manifest)
 }
 
 #[test]
@@ -28,7 +28,7 @@ fn a_raised_version_left_by_an_interrupted_deploy_is_put_back_and_nothing_else()
     let (dir, git, prepared) = prepared_repository("deploy-interrupted");
     version::write(&mut System, &git, "0.1.1").unwrap();
     drop_uncommitted_version(&mut System, &git).unwrap();
-    assert_eq!(committed_version(&git), Some("0.1.0".into()));
+    assert_eq!(working_tree_version(&git), Some("0.1.0".into()));
     assert_eq!(source::ready(&mut System, &git).unwrap(), prepared.fingerprint);
 
     version::write(&mut System, &git, "0.1.1").unwrap();
@@ -40,7 +40,7 @@ fn a_raised_version_left_by_an_interrupted_deploy_is_put_back_and_nothing_else()
     files::write(&lock, edited).unwrap();
     drop_uncommitted_version(&mut System, &git).unwrap();
     assert_eq!(
-        committed_version(&git),
+        working_tree_version(&git),
         Some("0.1.1".into()),
         "another change in Cargo.lock stays"
     );
@@ -53,7 +53,7 @@ fn the_version_commit_keeps_the_fingerprint_and_a_retry_never_bumps_it_again() {
     commit_version(&mut System, &git, &mut prepared).unwrap();
     let committed = prepared.commit.clone();
     assert_ne!(committed, prepared.source_commit);
-    assert_eq!(committed_version(&git), Some("0.1.1".into()));
+    assert_eq!(working_tree_version(&git), Some("0.1.1".into()));
     assert_eq!(
         git.output(&mut System, &["diff", "--name-only", "HEAD^", "HEAD"])
             .unwrap(),
@@ -81,7 +81,7 @@ fn a_failed_version_commit_restores_the_clean_source_for_a_retry() {
         git.output(&mut System, &["rev-parse", "HEAD"]).unwrap().trim(),
         prepared.source_commit
     );
-    assert_eq!(committed_version(&git), Some("0.1.0".into()));
+    assert_eq!(working_tree_version(&git), Some("0.1.0".into()));
     assert!(git.output(&mut System, &["status", "--porcelain"]).unwrap().is_empty());
     assert_eq!(source::ready(&mut System, &git).unwrap(), prepared.fingerprint);
     files::remove_file(&hook).unwrap();
@@ -99,7 +99,6 @@ fn a_version_tag_is_reused_only_for_the_same_commit() {
     files::remove_dir_all(&dir).unwrap();
 }
 
-/// The versions the deltas of `deployment` start from.
 fn deltas() -> Vec<String> {
     vec!["0.1.1".into(), "0.1.2".into()]
 }
@@ -147,23 +146,23 @@ fn a_version_published_anew_resumes_without_a_version_commit() {
 
 #[test]
 fn only_a_published_release_is_withdrawn_into_a_draft() {
-    let mut published = Fake::new(|_: &Command, _: &str| (0, "false\n".into()));
+    let mut published = Fake::new(|_: &Command, _: &Call| (0, "false\n".into()));
     withdraw(&mut published, "v0.1.3").unwrap();
     let edit = published.commands.last().unwrap();
     assert!(
-        edit.contains("release edit v0.1.3") && edit.contains("--draft=true"),
+        edit.is("gh", &["release", "edit", "v0.1.3"]) && edit.has(&["--draft=true"]),
         "{edit}"
     );
-    let mut draft = Fake::new(|_: &Command, _: &str| (0, "true\n".into()));
+    let mut draft = Fake::new(|_: &Command, _: &Call| (0, "true\n".into()));
     withdraw(&mut draft, "v0.1.3").unwrap();
     assert_eq!(draft.commands.len(), 1, "a draft stays as it is");
 }
 
 #[test]
 fn changed_or_missing_assets_stop_a_resumed_deploy() {
-    let mut sh = Fake::new(|_: &Command, _: &str| (0, "digest  file\n".into()));
+    let mut sh = Fake::new(|_: &Command, _: &Call| (0, "digest  file\n".into()));
     deployment().verify(&mut sh, Path::new("/dist")).unwrap();
-    let mut changed = Fake::new(|_: &Command, _: &str| (0, "changed  file\n".into()));
+    let mut changed = Fake::new(|_: &Command, _: &Call| (0, "changed  file\n".into()));
     assert!(
         deployment()
             .verify(&mut changed, Path::new("/dist"))
@@ -186,33 +185,35 @@ fn changed_or_missing_assets_stop_a_resumed_deploy() {
 
 #[test]
 fn staging_uploads_every_file_into_a_draft_and_never_publishes_it() {
-    let mut sh = Fake::new(|_: &Command, _: &str| (0, String::new()));
+    let mut sh = Fake::new(|_: &Command, _: &Call| (0, String::new()));
     stage(&mut sh, Path::new("/dist"), &deployment()).unwrap();
-    assert!(sh.commands[1].contains("--draft --target main"));
+    assert!(sh.commands[1].is("gh", &["release", "create", "v0.1.3"]));
+    assert!(sh.commands[1].has(&["--draft", "--target", "main"]));
     let upload = sh.commands.last().unwrap();
+    assert!(upload.is("gh", &["release", "upload", "v0.1.3"]), "{upload}");
     for file in deployment().files.into_keys().chain([MANIFEST.into()]) {
-        assert!(upload.contains(&format!("/dist/{file}")), "{upload}");
+        assert!(upload.args.contains(&format!("/dist/{file}")), "{upload}");
     }
     assert!(
         !sh.commands
             .iter()
-            .any(|c| c.contains("--draft=false") || c.contains("git push"))
+            .any(|c| c.has(&["--draft=false"]) || c.git(&["push"]))
     );
 }
 
 #[test]
 fn a_published_release_is_never_overwritten_and_a_failed_upload_stops() {
-    let mut published = Fake::new(|_: &Command, _: &str| (0, "false\n".into()));
+    let mut published = Fake::new(|_: &Command, _: &Call| (0, "false\n".into()));
     assert!(
         stage(&mut published, Path::new("/dist"), &deployment())
             .unwrap_err()
             .contains("already published")
     );
     assert_eq!(published.commands.len(), 1);
-    let mut failed = Fake::new(|_: &Command, line: &str| {
-        if line.contains("release upload") {
+    let mut failed = Fake::new(|_: &Command, call: &Call| {
+        if call.is("gh", &["release", "upload"]) {
             (1, String::new())
-        } else if line.contains("release view") {
+        } else if call.is("gh", &["release", "view"]) {
             (0, String::new())
         } else {
             (0, "true\n".into())
@@ -226,35 +227,40 @@ fn a_published_release_is_never_overwritten_and_a_failed_upload_stops() {
 fn a_draft_keeps_only_the_files_the_deploy_uploads() {
     let stale = updates::delta_name("0.1.0", "0.1.3");
     let held = format!("{}\n{MANIFEST}\n{stale}\n", updates::image_name("0.1.3"));
-    let mut sh = Fake::new(move |_: &Command, line: &str| {
-        if line.contains("release view") {
+    let mut sh = Fake::new(move |_: &Command, call: &Call| {
+        if call.is("gh", &["release", "view"]) {
             (0, held.clone())
         } else {
             (0, "true\n".into())
         }
     });
     stage(&mut sh, Path::new("/dist"), &deployment()).unwrap();
-    let removed: Vec<&String> = sh.commands.iter().filter(|c| c.contains("delete-asset")).collect();
+    let removed: Vec<String> = sh
+        .commands
+        .iter()
+        .filter(|c| c.is("gh", &["release", "delete-asset"]))
+        .map(Call::line)
+        .collect();
     assert_eq!(
         removed,
-        [&format!(
+        [format!(
             "gh release delete-asset v0.1.3 {stale} --repo {REPOSITORY} --yes"
         )]
     );
-    assert!(sh.commands.last().unwrap().contains("release upload"));
+    assert!(sh.commands.last().unwrap().is("gh", &["release", "upload"]));
 }
 
 fn github(
     main: &'static str,
     draft: &'static str,
     changed: Option<&'static str>,
-) -> impl FnMut(&Command, &str) -> (i32, String) {
-    move |_: &Command, line: &str| {
-        if line.contains("ls-remote origin refs/heads/main") {
+) -> impl FnMut(&Command, &Call) -> (i32, String) {
+    move |_: &Command, call: &Call| {
+        if call.git(&["ls-remote", "origin", "refs/heads/main"]) {
             (0, format!("{main}\trefs/heads/main\n"))
-        } else if line.starts_with("shasum") {
+        } else if call.runs("shasum") {
             (0, "manifest  /dist/deployment.json\n".into())
-        } else if line.contains("release view") {
+        } else if call.is("gh", &["release", "view"]) {
             let files = deployment().files.into_keys().map(|file| {
                 let digest = if Some(file.as_str()) == changed {
                     "other"
@@ -280,7 +286,8 @@ fn publishing_needs_the_release_commit_on_origin_and_every_notarized_file_in_the
     publish(&mut sh, &git, Path::new("/dist"), &deployment()).unwrap();
     let edit = sh.commands.last().unwrap();
     assert!(
-        edit.contains("release edit v0.1.3") && edit.contains("--target release --draft=false --latest"),
+        edit.is("gh", &["release", "edit", "v0.1.3"])
+            && edit.has(&["--target", "release", "--draft=false", "--latest"]),
         "{edit}"
     );
     for (main, draft, changed, refusal) in [
@@ -291,7 +298,7 @@ fn publishing_needs_the_release_commit_on_origin_and_every_notarized_file_in_the
         let mut sh = Fake::new(github(main, draft, changed));
         let error = publish(&mut sh, &git, Path::new("/dist"), &deployment()).unwrap_err();
         assert!(error.contains(refusal), "{error}");
-        assert!(!sh.commands.iter().any(|c| c.contains("release edit")));
+        assert!(!sh.commands.iter().any(|c| c.is("gh", &["release", "edit"])));
     }
 }
 
@@ -348,7 +355,7 @@ fn the_manifest_lists_the_deltas_the_feed_offers() {
     let dist = scratch("deploy-prepare");
     files::write(dist.join(updates::image_name("0.1.3")), "image").unwrap();
     files::write(dist.join(updates::FEED), feed("0.1.3", "c2ln", 5, &["0.1.2"])).unwrap();
-    let mut sh = Fake::new(|_: &Command, _: &str| (0, "digest  file\n".into()));
+    let mut sh = Fake::new(|_: &Command, _: &Call| (0, "digest  file\n".into()));
     let prepared = prepare(&mut sh, &dist, "0.1.3", "source", "", "green".into(), BTreeMap::new()).unwrap();
     assert_eq!(prepared.files.keys().cloned().collect::<Vec<_>>(), {
         let mut listed = assets("0.1.3", &["0.1.2".into()]);
@@ -384,10 +391,12 @@ fn the_release_commit_and_the_draft_carry_the_products_name() {
     let subject = git.output(&mut System, &["log", "-1", "--format=%s"]).unwrap();
     assert_eq!(subject.trim(), format!("Release {NAME} 0.1.1"));
     files::remove_dir_all(&dir).unwrap();
-    let mut sh = Fake::new(|_: &Command, _: &str| (0, String::new()));
+    let mut sh = Fake::new(|_: &Command, _: &Call| (0, String::new()));
     stage(&mut sh, Path::new("/dist"), &deployment()).unwrap();
+    let title = format!("{NAME} 0.1.3");
+    let notes = format!("/dist/{NAME}-0.1.3.md");
     assert!(
-        sh.commands[1].contains(&format!("--title {NAME} 0.1.3 --notes-file /dist/{NAME}-0.1.3.md")),
+        sh.commands[1].has(&["--title", &title, "--notes-file", &notes]),
         "{}",
         sh.commands[1]
     );

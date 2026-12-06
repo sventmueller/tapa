@@ -1,14 +1,8 @@
-//! The release (F75): the universal distribution, signed with the hardened runtime, packed into a disk image with a
-//! link to /Applications, offered by the update feed, with delta updates from the versions before, and the Homebrew
-//! Cask.
+//! The release (F75): the universal app, signed and notarized, in a disk image with a link to /Applications, with the
+//! update feed, delta updates and the Homebrew Cask.
 //!
-//! A dry run, the default, does all of it on this Mac: it signs as local builds are signed, with the Developer ID or
-//! ad hoc, and without the secure timestamp, leaves notarization, stapling and the EdDSA signatures out, makes the
-//! deltas from the images `dist/` keeps, writes into `target/release-dry-run/` and leaves the version alone; nothing
-//! goes to Apple or anywhere else. `--notarize` signs with the Developer ID, has Apple notarize the app and the image,
-//! staples both, makes the deltas from the published images, signs the image and the deltas for Sparkle with the
-//! keychain's key and writes the release into `dist/`. Only deploy raises the version and uploads the release; adding the
-//! Cask to a tap stays manual. The steps are Dango's; the update key is the one Splat and Lowspeak share.
+//! A dry run, the default, stays on this Mac and writes into `target/release-dry-run/`; `--notarize` writes the release
+//! into `dist/`. Only deploy raises the version and uploads the release.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -16,53 +10,43 @@ use std::process::{Command, Stdio};
 use term_product::NAME;
 
 use crate::bundle::{developer_id, languages, local_signer};
+use crate::error::report_cleanup;
 use crate::services::SERVICES;
 use crate::universal::{check_universal, universal_dsym};
 use crate::updates::{Entry, appcast, image_name, image_url};
 use crate::*;
 
-/// What a run does.
 pub(crate) struct Options {
     /// Signs with the Developer ID and sends the app and the image to Apple's notary service.
     pub(crate) notarize: bool,
-    /// Has Finder lay out the image's window, which opens it on screen; a notarized release always does.
+    /// Opens the image on screen for Finder to lay out its window; a notarized release always does.
     pub(crate) layout: bool,
 }
 
-/// Created once with `xcrun notarytool store-credentials notary --apple-id <Apple ID> --team-id <team ID>`, the same
-/// profile Splat, Lowspeak and Dango use.
+/// Created once with `xcrun notarytool store-credentials notary --apple-id <Apple ID> --team-id <team ID>`.
 pub(crate) const NOTARY_PROFILE: &str = "notary";
 
-/// What the release brings, written by hand before a notarized run.
 const NOTES: &str = "RELEASE_NOTES.md";
 
-/// The folder with one subfolder per other interface language, which holds `NOTES` in that language beside the README.
 const TRANSLATED_NOTES: &str = "assets/readme";
 
-/// Where the notes in `language`, other than English, are written.
 fn translated_notes(language: &str) -> String {
     format!("{TRANSLATED_NOTES}/{language}/{NOTES}")
 }
 
-/// How notes waiting for the owner's review begin: an HTML comment, which a notarized release refuses and a dry run
-/// leaves out of the feed.
+/// A notarized release refuses notes that begin so; a dry run leaves them out of the feed.
 const DRAFT: &str = "<!-- DRAFT";
 
-/// Builds the release and returns the folder that holds the disk image, its notes, the feed and the Cask.
-pub(crate) fn release(options: Options) -> Result<PathBuf, String> {
-    release_version(options, &version()?)
+pub(crate) fn release(options: Options) -> Result<PathBuf, Error> {
+    release_version(&mut System, options, &version()?)
 }
 
-/// Builds a particular version, the one in `Cargo.toml`, which the programs carry too; deploy writes the next one there
-/// first and commits it only once notarization succeeded.
-pub(crate) fn release_version(options: Options, version: &str) -> Result<PathBuf, String> {
+/// Deploy writes `version` into `Cargo.toml` first and commits it only once notarization succeeded.
+pub(crate) fn release_version(sh: &mut dyn Shell, options: Options, version: &str) -> Result<PathBuf, Error> {
     let compiled = crate::version()?;
     if compiled != version {
-        return Err(format!(
-            "Cargo.toml holds {compiled}, so the programs could not carry {version}"
-        ));
+        return Err(format!("Cargo.toml holds {compiled}, so the programs could not carry {version}").into());
     }
-    let sh: &mut dyn Shell = &mut System;
     let dry_run = !options.notarize;
     let releases = updates::releases(dry_run)?;
     let homepage = cask::homepage(dry_run)?;
@@ -71,12 +55,12 @@ pub(crate) fn release_version(options: Options, version: &str) -> Result<PathBuf
     } else {
         root().join("dist")
     };
-    // The notes must be new against the release before, which only `dist/` holds; a dry run may repeat itself.
-    let previous_feed = (!dry_run)
-        .then(|| std::fs::read_to_string(out.join(updates::FEED)).ok())
-        .flatten()
-        .filter(|feed| !offers(feed, version));
-    let notes = notes(&root(), dry_run, previous_feed.as_deref())?;
+    let previous = if dry_run {
+        Vec::new()
+    } else {
+        previous_notes(&out, version)?
+    };
+    let notes = notes(&root(), dry_run, &previous)?;
     let (identity, name) = if dry_run {
         print!("{}", preflight(sh));
         local_signer(sh)
@@ -91,7 +75,7 @@ pub(crate) fn release_version(options: Options, version: &str) -> Result<PathBuf
     let deltas_work = target_dir().join("release-deltas");
     let sources = delta::sources(sh, version, dry_run, &root().join("dist"), &deltas_work)?;
     let feed = updates::feed_url(releases);
-    let app = bundle::distribution(version, &updates::Feed { url: &feed, key })?;
+    let app = bundle::distribution(sh, version, &updates::Feed { url: &feed, key })?;
     println!("signing {version} with {name}");
     let sparkle = updates::sparkle(sh)?;
     let (image, signature) = package(
@@ -131,9 +115,8 @@ pub(crate) fn release_version(options: Options, version: &str) -> Result<PathBuf
     Ok(out)
 }
 
-/// Copies the debug symbols of the distributed programs beside the release, outside the image, where crash reports of
-/// this version are symbolicated from: `<out>/<NAME>-<version>-dSYMs/<program>.dSYM`.
-fn keep_dsyms(sh: &mut dyn Shell, out: &Path, version: &str) -> Result<PathBuf, String> {
+/// Kept outside the image, for symbolicating this version's crash reports.
+fn keep_dsyms(sh: &mut dyn Shell, out: &Path, version: &str) -> Result<PathBuf, Error> {
     let kept = out.join(format!("{NAME}-{version}-dSYMs"));
     for name in std::iter::once(PROGRAM).chain(SERVICES.iter().map(|service| service.program)) {
         sh.run(
@@ -145,21 +128,15 @@ fn keep_dsyms(sh: &mut dyn Shell, out: &Path, version: &str) -> Result<PathBuf, 
     Ok(kept)
 }
 
-/// How `package` signs and checks the release.
 struct Signing<'a> {
     identity: &'a str,
-    /// Signs with the secure timestamp, has Apple notarize the app and the image and signs the image for Sparkle.
     notarize: bool,
     layout: bool,
-    /// The unpacked Sparkle release, whose `sign_update` signs the image.
     sparkle: &'a Path,
-    /// Where `check_image` mounts the image.
     mount: &'a Path,
 }
 
-/// Signs the assembled app, packs it into the disk image, signs and checks that, and returns it with the signature
-/// and length the feed offers it with.
-fn package(sh: &mut dyn Shell, app: &Path, signing: &Signing) -> Result<(PathBuf, String), String> {
+fn package(sh: &mut dyn Shell, app: &Path, signing: &Signing) -> Result<(PathBuf, String), Error> {
     check_universal(sh, app)?;
     bundle::sign(sh, app, signing.identity, signing.notarize)?;
     if signing.notarize {
@@ -189,8 +166,7 @@ fn package(sh: &mut dyn Shell, app: &Path, signing: &Signing) -> Result<(PathBuf
     Ok((image, signature))
 }
 
-/// What a notarized release needs from this Mac and the owner, and whether it is there, for a dry run to print. Asks
-/// the keychain only for items' attributes and Apple for nothing.
+/// Asks the keychain only for items' attributes and Apple for nothing.
 fn preflight(sh: &mut dyn Shell) -> String {
     let mark = |ok: bool| if ok { "ok     " } else { "MISSING" };
     let developer = developer_id(sh);
@@ -233,19 +209,14 @@ fn preflight(sh: &mut dyn Shell) -> String {
     .concat()
 }
 
-/// Runs `cargo xtask strings`, which joins the crates' texts into `resources/` and fails on a key without an English
-/// entry or without a translation in one of the interface languages; a release stops on it before the universal build.
-fn check_translations(sh: &mut dyn Shell) -> Result<(), String> {
+fn check_translations(sh: &mut dyn Shell) -> Result<(), Error> {
     println!("checking that every interface language translates every text");
-    sh.run(&mut translation_check()).map_err(|e| {
-        format!(
-            "{e}\nthe interface is not translated completely; the output above names each text, and `cargo xtask \
-             strings` runs the check again"
-        )
-    })
+    sh.run(&mut translation_check()).context(
+        "the interface is not translated completely; the output above names each text, and `cargo xtask strings` \
+         runs the check again",
+    )
 }
 
-/// This build tool's own `strings` task.
 fn translation_check() -> Command {
     let xtask = std::env::current_exe().unwrap_or_else(|_| "xtask".into());
     let mut command = Command::new(xtask);
@@ -253,10 +224,22 @@ fn translation_check() -> Command {
     command
 }
 
-/// The notes in English from `NOTES`, then in each other interface language from `TRANSLATED_NOTES`. A notarized
-/// release needs every one of them, reviewed and new since `previous_feed`, and names all that are missing at once; a
-/// dry run makes do with what there is and says what is missing or still a draft.
-fn notes(root: &Path, dry_run: bool, previous_feed: Option<&str>) -> Result<Vec<(String, String)>, String> {
+/// A feed of `version` itself comes from a repeated run, whose notes are not the release before's.
+fn previous_notes(out: &Path, version: &str) -> Result<Vec<String>, Error> {
+    let file = out.join(updates::FEED);
+    if !file.exists() {
+        return Ok(Vec::new());
+    }
+    let feed = updates::offered(&files::read_to_string(&file)?)
+        .with_context(|| format!("reading the release before from {}", file.display()))?;
+    Ok(if feed.version == version {
+        Vec::new()
+    } else {
+        feed.notes.into_iter().map(|(_, text)| text).collect()
+    })
+}
+
+fn notes(root: &Path, dry_run: bool, previous: &[String]) -> Result<Vec<(String, String)>, Error> {
     let languages = languages(&root.join("resources"));
     let others = languages
         .iter()
@@ -272,12 +255,13 @@ fn notes(root: &Path, dry_run: bool, previous_feed: Option<&str>) -> Result<Vec<
         if draft && !dry_run {
             return Err(format!(
                 "{file} is still a draft: review it, then delete the comment it begins with ({DRAFT} …)"
-            ));
+            )
+            .into());
         }
         if draft {
             println!("dry run with {file}, still a draft");
         }
-        notes.push((language, checked_notes(&file, text, previous_feed)?));
+        notes.push((language, checked_notes(&file, text, previous)?));
     }
     if !missing.is_empty() {
         let list = missing.join(", ");
@@ -285,7 +269,8 @@ fn notes(root: &Path, dry_run: bool, previous_feed: Option<&str>) -> Result<Vec<
             return Err(format!(
                 "release notes missing for {list}; the update dialog shows them in every interface language: write \
                  {NOTES} for en and {TRANSLATED_NOTES}/<language>/{NOTES} for the others"
-            ));
+            )
+            .into());
         }
         println!("dry run without release notes for {list}");
     }
@@ -295,7 +280,6 @@ fn notes(root: &Path, dry_run: bool, previous_feed: Option<&str>) -> Result<Vec<
     Ok(notes)
 }
 
-/// `written` without the draft comment it begins with, and whether it had one.
 fn without_draft(written: &str) -> (&str, bool) {
     let trimmed = written.trim_start();
     if !trimmed.starts_with(DRAFT) {
@@ -307,41 +291,35 @@ fn without_draft(written: &str) -> (&str, bool) {
     }
 }
 
-/// Whether `feed` offers `version`, which makes it that version's own feed, published anew, not the one before.
-fn offers(feed: &str, version: &str) -> bool {
-    feed.contains(&format!("<sparkle:version>{version}</sparkle:version>"))
-}
-
-/// The notes written in `file`, neither empty nor those of the release before.
-fn checked_notes(file: &str, written: &str, previous_feed: Option<&str>) -> Result<String, String> {
+fn checked_notes(file: &str, written: &str, previous: &[String]) -> Result<String, Error> {
     let written = written.trim();
     if written.is_empty() {
-        return Err(format!("{file} is empty; write what this release brings"));
+        return Err(format!("{file} is empty; write what this release brings").into());
     }
-    if previous_feed.is_some_and(|feed| feed.contains(written)) {
-        return Err(format!("{file} still holds the notes of the previous release"));
+    if previous.iter().any(|notes| notes.contains(written)) {
+        return Err(format!("{file} still holds the notes of the previous release").into());
     }
     Ok(format!("{written}\n"))
 }
 
-/// Checks the saved notary login before the universal build, which takes many minutes.
-fn check_notary_profile(sh: &mut dyn Shell) -> Result<(), String> {
+/// Checked before the universal build, which takes many minutes.
+fn check_notary_profile(sh: &mut dyn Shell) -> Result<(), Error> {
     sh.run(
         Command::new("xcrun")
             .args(["notarytool", "history", "--keychain-profile", NOTARY_PROFILE])
             .stdout(Stdio::null()),
     )
-    .map_err(|e| {
+    .with_context(|| {
         format!(
-            "{e}\nno usable notarization login in the keychain profile \"{NOTARY_PROFILE}\"; create it with \
-             `xcrun notarytool store-credentials {NOTARY_PROFILE} --apple-id <Apple ID> --team-id <team ID>`"
+            "no usable notarization login in the keychain profile \"{NOTARY_PROFILE}\"; create it with `xcrun \
+             notarytool store-credentials {NOTARY_PROFILE} --apple-id <Apple ID> --team-id <team ID>`"
         )
     })
 }
 
-/// Has Apple notarize the app and staples the ticket to it. The image's own ticket reaches Gatekeeper only when the
-/// image is opened in the Finder; Homebrew copies the app out otherwise, which would need a connection on first launch.
-fn notarize_app(sh: &mut dyn Shell, app: &Path) -> Result<(), String> {
+/// The image's own ticket reaches Gatekeeper only when the image is opened in the Finder, and Homebrew copies the app
+/// out of it.
+fn notarize_app(sh: &mut dyn Shell, app: &Path) -> Result<(), Error> {
     let archive = app.with_extension("zip");
     sh.run(
         Command::new("ditto")
@@ -354,9 +332,7 @@ fn notarize_app(sh: &mut dyn Shell, app: &Path) -> Result<(), String> {
     sh.run(Command::new("xcrun").args(["stapler", "staple"]).arg(app))
 }
 
-/// Uploads a disk image or zip archive to Apple's notary service and waits for the verdict; on a rejection it prints
-/// the service's log, which names each problem.
-fn notarize(sh: &mut dyn Shell, file: &Path) -> Result<(), String> {
+fn notarize(sh: &mut dyn Shell, file: &Path) -> Result<(), Error> {
     println!("waiting for Apple's notary service, usually a few minutes");
     let mut submit = Command::new("xcrun");
     submit
@@ -371,31 +347,38 @@ fn notarize(sh: &mut dyn Shell, file: &Path) -> Result<(), String> {
         ])
         .arg(file)
         .stderr(Stdio::inherit());
-    let out = sh.output(&mut submit).map_err(|e| format!("{submit:?}: {e}"))?;
-    let result = String::from_utf8_lossy(&out.stdout);
-    let status = json_string(&result, "status");
+    let out = sh
+        .output(&mut submit)
+        .map_err(|source| crate::shell::spawn(&submit, source))?;
+    let verdict = serde_json::from_slice::<Verdict>(&out.stdout);
+    let status = verdict.as_ref().ok().and_then(|verdict| verdict.status.as_deref());
     if status == Some("Accepted") && out.status.success() {
         return Ok(());
     }
-    if let Some(id) = json_string(&result, "id") {
-        let _ = sh.run(Command::new("xcrun").args(["notarytool", "log", id, "--keychain-profile", NOTARY_PROFILE]));
+    if let Some(id) = verdict.as_ref().ok().and_then(|verdict| verdict.id.as_deref()) {
+        report_cleanup(
+            "fetching the notary service's log",
+            sh.run(Command::new("xcrun").args(["notarytool", "log", id, "--keychain-profile", NOTARY_PROFILE])),
+        );
     }
-    Err(format!(
+    let failed = format!(
         "notarization failed: status {}, notarytool {}",
         status.unwrap_or("unknown"),
         out.status
-    ))
+    );
+    match verdict {
+        Ok(_) => Err(failed.into()),
+        Err(unread) => Err(Error::parse("notarytool's answer", unread)).context(failed),
+    }
 }
 
-/// The value of a top-level string field in notarytool's flat JSON output.
-fn json_string<'a>(json: &'a str, key: &str) -> Option<&'a str> {
-    let rest = &json[json.find(&format!("\"{key}\""))? + key.len() + 2..];
-    let rest = rest.trim_start().strip_prefix(':')?.trim_start().strip_prefix('"')?;
-    rest.split('"').next()
+#[derive(serde::Deserialize)]
+struct Verdict {
+    id: Option<String>,
+    status: Option<String>,
 }
 
-/// Gatekeeper's verdict on the stapled image, as a Mac that downloaded it gives it.
-fn assess(sh: &mut dyn Shell, image: &Path) -> Result<(), String> {
+fn assess(sh: &mut dyn Shell, image: &Path) -> Result<(), Error> {
     sh.run(
         Command::new("spctl")
             .args([
@@ -410,16 +393,17 @@ fn assess(sh: &mut dyn Shell, image: &Path) -> Result<(), String> {
     )
 }
 
-/// Checks the image as far as this Mac can on its own: it is intact, and the app in it is signed, universal and beside
-/// a link to /Applications. Mounted without showing up in the Finder.
-fn check_image(sh: &mut dyn Shell, image: &Path, mount: &Path) -> Result<(), String> {
+fn check_image(sh: &mut dyn Shell, image: &Path, mount: &Path) -> Result<(), Error> {
     sh.run(Command::new("hdiutil").arg("verify").arg(image).stdout(Stdio::null()))?;
-    if mount.exists() {
-        let _ = sh.run(
-            Command::new("hdiutil")
-                .args(["detach", "-force"])
-                .arg(mount)
-                .stdout(Stdio::null()),
+    if crate::delta::is_mount_point(mount) {
+        report_cleanup(
+            "detaching a mount left from before",
+            sh.run(
+                Command::new("hdiutil")
+                    .args(["detach", "-force"])
+                    .arg(mount)
+                    .stdout(Stdio::null()),
+            ),
         );
     }
     files::create_dir_all(mount)?;
@@ -445,18 +429,21 @@ fn check_image(sh: &mut dyn Shell, image: &Path, mount: &Path) -> Result<(), Str
                 .arg(&app),
         )?;
         check_universal(sh, &app)?;
-        let link = std::fs::read_link(mount.join("Applications")).map_err(|e| format!("Applications link: {e}"))?;
+        let link = files::read_link(mount.join("Applications"))?;
         if link != Path::new("/Applications") {
-            return Err(format!("the Applications link leads to {}", link.display()));
+            return Err(format!("the Applications link leads to {}", link.display()).into());
         }
         Ok(())
     };
     let checked = checked();
-    sh.run(Command::new("hdiutil").arg("detach").arg(mount).stdout(Stdio::null()))?;
-    checked
+    let detached = sh.run(Command::new("hdiutil").arg("detach").arg(mount).stdout(Stdio::null()));
+    if checked.is_err() {
+        report_cleanup(&format!("detaching {}", image.display()), detached);
+        return checked;
+    }
+    detached
 }
 
-/// What goes into the release folder.
 struct Published<'a> {
     version: &'a str,
     image: &'a Path,
@@ -467,10 +454,7 @@ struct Published<'a> {
     deltas: &'a [delta::Delta],
 }
 
-/// Writes the image, the delta updates, the English notes, the feed and the Cask into `out`, a dry run's emptied
-/// first, a notarized one's without the deltas of a run of this version before, and checks the feed is well-formed XML
-/// and the Cask valid Ruby.
-fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -> Result<(), String> {
+fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -> Result<(), Error> {
     if dry_run && out.exists() {
         files::remove_dir_all(out)?;
     }
@@ -526,14 +510,11 @@ fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -
     sh.run(Command::new("ruby").arg("-c").arg(&cask_file).stdout(Stdio::null()))
 }
 
-/// The English notes' file name among a release's files, which the GitHub release shows.
 pub(crate) fn notes_name(version: &str) -> String {
     format!("{}-{version}.md", NAME.replace(' ', "-"))
 }
 
-/// Packs the app with a link to /Applications into an LZMA-compressed, read-only image next to it; with `layout`,
-/// Finder sets its window up first.
-fn disk_image(sh: &mut dyn Shell, app: &Path, layout: bool) -> Result<PathBuf, String> {
+fn disk_image(sh: &mut dyn Shell, app: &Path, layout: bool) -> Result<PathBuf, Error> {
     let out = app.parent().ok_or("the app has no parent folder")?;
     let staging = out.join("dmg-staging");
     let writable = out.join(format!("{NAME}-writable.dmg"));
@@ -548,8 +529,7 @@ fn disk_image(sh: &mut dyn Shell, app: &Path, layout: bool) -> Result<PathBuf, S
     }
     files::create_dir_all(&staging)?;
     sh.run(Command::new("ditto").arg(app).arg(staging.join(format!("{NAME}.app"))))?;
-    std::os::unix::fs::symlink("/Applications", staging.join("Applications"))
-        .map_err(|e| format!("{}: {e}", staging.display()))?;
+    files::symlink("/Applications", staging.join("Applications"))?;
     sh.run(
         Command::new("hdiutil")
             .args(["create", "-volname", NAME, "-format", "UDRW", "-ov", "-srcfolder"])
@@ -573,8 +553,7 @@ fn disk_image(sh: &mut dyn Shell, app: &Path, layout: bool) -> Result<PathBuf, S
     Ok(image)
 }
 
-/// Mounts the writable image where Finder sees it, has Finder lay out its window and unmounts it again.
-fn lay_out_image(sh: &mut dyn Shell, writable: &Path) -> Result<(), String> {
+fn lay_out_image(sh: &mut dyn Shell, writable: &Path) -> Result<(), Error> {
     let attached = sh.stdout(
         Command::new("hdiutil")
             .args(["attach", "-readwrite", "-noverify", "-noautoopen"])
@@ -591,10 +570,9 @@ fn lay_out_image(sh: &mut dyn Shell, writable: &Path) -> Result<(), String> {
                 .stdout(Stdio::null()),
         )?;
     }
-    laid_out.map_err(|e| format!("laying out the disk image window: {e}"))
+    laid_out.context("laying out the disk image window")
 }
 
-/// Where `hdiutil attach` says it mounted the image.
 fn mount_point(attached: &str) -> Option<PathBuf> {
     attached
         .lines()
@@ -602,18 +580,16 @@ fn mount_point(attached: &str) -> Option<PathBuf> {
         .map(PathBuf::from)
 }
 
-/// The centres of the two icons in points from the top left of the window's content, either side of the arrow in
-/// the background.
+/// Icon centres in points from the top left of the window's content, either side of the background's arrow.
 const APP_ICON_AT: (u32, u32) = (120, 150);
 const APPLICATIONS_ICON_AT: (u32, u32) = (380, 150);
 
 /// Finder keeps window size, icon positions and background in the image's .DS_Store, so only Finder itself can
 /// write them, on the mounted image. Needs the Automation permission for Finder.
 ///
-/// `assets/dmg-background.tiff` holds `assets/dmg-background.svg`, Splat's and Dango's, rendered by resvg at 500 × 300 and
-/// 1000 × 600 pixels, joined with `tiffutil -cathidpicheck`; with a single 500 × 300 image, Retina screens show it
-/// blurred.
-fn lay_out(sh: &mut dyn Shell, background: &Path, mount: &Path) -> Result<(), String> {
+/// `assets/dmg-background.tiff` is `assets/dmg-background.svg` rendered by resvg at 500 × 300 and 1000 × 600 pixels and
+/// joined with `tiffutil -cathidpicheck`; a single size shows blurred on Retina screens.
+fn lay_out(sh: &mut dyn Shell, background: &Path, mount: &Path) -> Result<(), Error> {
     files::create_dir_all(mount.join(".background"))?;
     files::copy(background, mount.join(".background/background.tiff"))?;
     let disk = mount
@@ -623,7 +599,7 @@ fn lay_out(sh: &mut dyn Shell, background: &Path, mount: &Path) -> Result<(), St
     sh.run(Command::new("osascript").args(["-e", &finder_script(disk)]))?;
     // Finder saves the .DS_Store in the background once the window has closed.
     let store = mount.join(".DS_Store");
-    let mut checked = Err(format!("Finder wrote no {}", store.display()));
+    let mut checked = Err(format!("Finder wrote no {}", store.display()).into());
     for _ in 0..20 {
         if let Ok(bytes) = std::fs::read(&store) {
             checked = check_layout(&bytes);
@@ -665,14 +641,14 @@ end tell"#,
     )
 }
 
-/// Checks the layout Finder stored, which is what every Mac opening the image shows.
-fn check_layout(store: &[u8]) -> Result<(), String> {
+fn check_layout(store: &[u8]) -> Result<(), Error> {
     for hidden in [".background", ".fseventsd"] {
         if icon_position(store, hidden).is_some() {
             return Err(format!(
                 "Finder placed the hidden {hidden} in the window, which it does only while it shows hidden files; \
                  hide them with ⇧⌘. in a Finder window and build again"
-            ));
+            )
+            .into());
         }
     }
     for (name, expected) in [
@@ -681,7 +657,7 @@ fn check_layout(store: &[u8]) -> Result<(), String> {
     ] {
         let found = icon_position(store, &name);
         if found != Some(expected) {
-            return Err(format!("Finder placed {name} at {found:?} instead of {expected:?}"));
+            return Err(format!("Finder placed {name} at {found:?} instead of {expected:?}").into());
         }
     }
     Ok(())
@@ -707,23 +683,45 @@ mod package_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::shell::fake::Call;
 
     #[test]
     fn the_notes_must_be_new_and_not_empty() {
-        assert_eq!(checked_notes(NOTES, "- New.\n\n", None).unwrap(), "- New.\n");
-        assert!(checked_notes(NOTES, " \n", None).is_err());
-        let feed = "<![CDATA[- New.]]>";
-        let stale = checked_notes(&translated_notes("de"), "- New.\n", Some(feed)).unwrap_err();
+        assert_eq!(checked_notes(NOTES, "- New.\n\n", &[]).unwrap(), "- New.\n");
+        assert!(checked_notes(NOTES, " \n", &[]).is_err());
+        let before = ["- New.".to_string()];
+        let stale = checked_notes(&translated_notes("de"), "- New.\n", &before).unwrap_err();
         assert!(stale.contains("assets/readme/de/RELEASE_NOTES.md"), "{stale}");
-        assert!(checked_notes(NOTES, "- Newer.\n", Some(feed)).is_ok());
+        assert!(checked_notes(NOTES, "- Newer.\n", &before).is_ok());
     }
 
     #[test]
     fn a_version_published_anew_is_not_its_own_release_before() {
-        let feed = "<sparkle:version>1.0.3</sparkle:version>";
-        assert!(offers(feed, "1.0.3"));
-        assert!(!offers(feed, "1.0.4"));
-        assert!(!offers(feed, "1.0.30"));
+        let out = crate::shell::fake::scratch("release-previous-notes");
+        assert!(
+            previous_notes(&out, "1.0.4").unwrap().is_empty(),
+            "the first release has none before it"
+        );
+        let feed = appcast(&Entry {
+            version: "1.0.3",
+            url: "https://h.example/T-1.0.3.dmg",
+            signature: "sparkle:edSignature=\"c2ln\" length=\"5\"",
+            date: "Sat, 07 Nov 2026 12:00:00 +0000",
+            notes: &[("en".into(), "- Old.\n".into()), ("de".into(), "- Alt.\n".into())],
+            deltas: &[],
+        })
+        .unwrap();
+        files::write(out.join(updates::FEED), feed).unwrap();
+        assert_eq!(previous_notes(&out, "1.0.4").unwrap(), ["- Old.", "- Alt."]);
+        assert!(previous_notes(&out, "1.0.3").unwrap().is_empty());
+        assert_eq!(previous_notes(&out, "1.0.30").unwrap().len(), 2);
+        files::write(out.join(updates::FEED), "<rss><item>").unwrap();
+        assert!(
+            previous_notes(&out, "1.0.4")
+                .unwrap_err()
+                .contains("reading the release before")
+        );
+        std::fs::remove_dir_all(out).unwrap();
     }
 
     #[test]
@@ -732,14 +730,13 @@ mod tests {
         assert_eq!(without_draft(draft), ("\nT 0.1.0 is the first release.\n", true));
         assert_eq!(without_draft("- New.\n"), ("- New.\n", false));
         assert_eq!(without_draft("<!-- DRAFT never closed"), ("", true));
-        assert!(checked_notes(NOTES, without_draft("<!-- DRAFT -->\n").0, None).is_err());
+        assert!(checked_notes(NOTES, without_draft("<!-- DRAFT -->\n").0, &[]).is_err());
     }
 
-    /// Every interface language has notes, and they read as notes once their draft comment is gone.
     #[test]
     fn the_drafted_notes_are_notes() {
         let languages = languages(&root().join("resources"));
-        assert_eq!(languages.len(), 35);
+        assert_eq!(languages, crate::strings::LANGUAGES);
         let files = languages.iter().map(|language| match language.as_str() {
             "en" => NOTES.to_string(),
             other => translated_notes(other),
@@ -747,7 +744,7 @@ mod tests {
         for file in files {
             let written = files::read_to_string(root().join(&file)).unwrap();
             let (text, _) = without_draft(&written);
-            let notes = checked_notes(&file, text, None).unwrap();
+            let notes = checked_notes(&file, text, &[]).unwrap();
             assert!(!notes.contains("]]>") && !notes.contains("<!--"), "{file}");
         }
     }
@@ -763,10 +760,21 @@ mod tests {
 
     #[test]
     fn the_notary_verdict_is_read_from_its_json() {
-        let json = r#"{"id":"2b1c-77","message":"Processing complete","status":"Invalid"}"#;
-        assert_eq!(json_string(json, "status"), Some("Invalid"));
-        assert_eq!(json_string(json, "id"), Some("2b1c-77"));
-        assert_eq!(json_string(json, "missing"), None);
+        let json = r#"{"id":"2b1c-77","message":"Processing \"complete\"","status":"Invalid"}"#;
+        let verdict: Verdict = serde_json::from_str(json).unwrap();
+        assert_eq!(verdict.status.as_deref(), Some("Invalid"));
+        assert_eq!(verdict.id.as_deref(), Some("2b1c-77"));
+        let bare: Verdict = serde_json::from_str("{}").unwrap();
+        assert!(bare.id.is_none() && bare.status.is_none());
+
+        let mut garbled = crate::shell::fake::Fake::new(|_: &Command, _: &Call| (1, "Error: no network".into()));
+        let failed = notarize(&mut garbled, Path::new("/x/T.dmg")).unwrap_err();
+        assert!(matches!(failed, Error::Context { .. }), "{failed}");
+        assert!(
+            failed.contains("status unknown") && failed.contains("notarytool's answer"),
+            "{failed}"
+        );
+        assert_eq!(garbled.commands.len(), 1, "no id, no log to fetch");
     }
 
     fn placed(name: &str, (x, y): (u32, u32)) -> Vec<u8> {
@@ -801,7 +809,7 @@ mod tests {
         let mount = crate::shell::fake::scratch("release-lay-out");
         let background = root().join("assets/dmg-background.tiff");
         let store = mount.join(".DS_Store");
-        let mut sh = crate::shell::fake::Fake::new(|_: &Command, _: &str| {
+        let mut sh = crate::shell::fake::Fake::new(|_: &Command, _: &Call| {
             let app = format!("{NAME}.app");
             let laid_out = [placed(&app, APP_ICON_AT), placed("Applications", APPLICATIONS_ICON_AT)].concat();
             std::fs::write(&store, laid_out).unwrap();

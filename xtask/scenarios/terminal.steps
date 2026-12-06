@@ -1,0 +1,8 @@
+# Typing into the shell and reading the screen back.
+type:echo tapa-$((40+2))\n
+expect:tapa-42
+expectnot:tapa-43
+text:screen
+expectout:tapa-42
+type:clear\n
+expectnot:tapa-42

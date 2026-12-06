@@ -1,5 +1,4 @@
-//! A split of the tree as an `NSSplitView`: its parts at their shares, and a delegate that writes the shares back
-//! when the user drags a divider.
+//! A split of the tree as an `NSSplitView`, whose delegate writes the shares back when the user drags a divider.
 
 use std::rc::{Rc, Weak};
 
@@ -15,7 +14,6 @@ use crate::Inner;
 /// The least a pane keeps beside a divider the user drags, in points.
 const LEAST: f64 = 80.0;
 
-/// What a split's delegate keeps.
 pub(crate) struct State {
     split: SplitId,
     side_by_side: bool,
@@ -74,17 +72,17 @@ impl Delegate {
                 if state.side_by_side { size.width } else { size.height }
             })
             .collect();
-        let total: f64 = lengths.iter().sum();
-        if total <= 0.0 || lengths.len() != state.shares.len() {
+        let Some(shares) = crate::model::shares_of(&lengths, state.shares.len()) else {
             return;
-        }
-        let shares: Vec<f64> = lengths.iter().map(|length| length / total).collect();
+        };
         state.shares.clone_from(&shares);
-        panes.tree.borrow_mut().set_shares(state.split, &shares);
+        let split = state.split;
+        drop(state);
+        panes.tree.borrow_mut().set_shares(split, &shares);
     }
 }
 
-/// A split view of `children` side by side or one above the other, with its delegate, which the caller keeps alive.
+/// The caller keeps the delegate alive.
 pub(crate) fn make(
     mtm: MainThreadMarker,
     split: SplitId,
@@ -115,7 +113,6 @@ pub(crate) fn make(
     (Retained::into_super(view), delegate)
 }
 
-/// Lays out `view` and the split views inside it at the shares their delegates hold.
 pub(crate) fn apply_shares(view: &NSView) {
     let Some(split) = view.downcast_ref::<NSSplitView>() else {
         return;
@@ -133,14 +130,9 @@ pub(crate) fn apply_shares(view: &NSView) {
     let size = split.bounds().size;
     let length = if split.isVertical() { size.width } else { size.height };
     let children = split.subviews();
-    let dividers = split.dividerThickness() * (children.len().saturating_sub(1) as f64);
-    let room = (length - dividers).max(0.0);
-    let mut position = 0.0;
-    for (index, share) in shares.iter().enumerate().take(children.len().saturating_sub(1)) {
-        position += share * room;
-        let index = isize::try_from(index).unwrap_or(0);
-        split.setPosition_ofDividerAtIndex(position, index);
-        position += split.dividerThickness();
+    let positions = crate::model::divider_positions(&shares, children.len(), length, split.dividerThickness());
+    for (index, position) in positions.into_iter().enumerate() {
+        split.setPosition_ofDividerAtIndex(position, isize::try_from(index).unwrap_or(0));
     }
     for child in children.iter() {
         apply_shares(&child);

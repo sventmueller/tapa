@@ -1,11 +1,5 @@
-//! The self-test's steps for what asks in a modal alert or save panel, which no other step can answer:
-//! `modal:<answer>=<step>` runs `step` from the run loop, so that the main queue keeps running while its question
-//! shows, then prints the question, takes the picture `modal` of an alert and answers it with the button titled
-//! `answer`; a save panel is answered `ok` or `cancel` (`saveasname:<path>` first has it offer that file). `attended:on` has the app ask the
-//! questions the self-test otherwise answers itself, such as whether to save before closing, `attended:off` stops
-//! that again before the end, whose quit would ask too. `activate` brings the app to the front, which actions sent
-//! along the responder chain, such as `save_as`, need; `send:<selector>` sends such an action, `ideSaveAs:` for
-//! one, to the front window's first responder without it.
+//! The self-test's steps for modal alerts and save panels, which no other step can answer, and for actions sent along
+//! the responder chain.
 
 use std::time::Duration;
 
@@ -14,56 +8,42 @@ use objc2_app_kit::{
     NSApplication, NSButton, NSModalResponseCancel, NSModalResponseOK, NSSavePanel, NSTextField, NSView, NSWindow,
 };
 
-/// How long the step waits for the question, its answer and what follows.
-pub(super) const TIME: Duration = Duration::from_millis(3500);
+const TIME: Duration = Duration::from_millis(3500);
 
-/// How long the question shows before it is answered.
 const SHOWN: Duration = Duration::from_millis(1500);
 
-/// Runs `step` if it is `attended:`, `activate`, `send:` or `saveasname:`; whether it was.
-pub(super) fn other(step: &str) -> bool {
-    if let Some(on) = step.strip_prefix("attended:") {
-        if on == "on" {
-            ide_core::unattended::unset();
-        } else {
-            ide_core::unattended::set();
-        }
-        println!("attended {on}");
-    } else if step == "activate" {
-        activate();
-    } else if let Some(selector) = step.strip_prefix("send:") {
-        send(selector);
-    } else if let Some(path) = step.strip_prefix("saveasname:") {
-        ide_ui_editor::offer_next(path.into());
-    } else {
-        return false;
+pub(super) fn attended(on: &str) {
+    match on {
+        "on" => ide_core::unattended::unset(),
+        "off" => ide_core::unattended::set(),
+        other => return crate::selftest::fail(format!("attended:{other} is not on or off")),
     }
-    true
+    say!("attended {on}");
 }
 
-/// Runs `step` if it is `modal:`; whether it was.
-pub(super) fn run(step: &str) -> bool {
-    let Some(rest) = step.strip_prefix("modal:") else {
-        return false;
-    };
+pub(super) fn save_as_name(path: &str) {
+    ide_ui_editor::offer_next(path.into());
+}
+
+pub(super) fn run(rest: &str, done: super::registry::Done) {
     let Some((answer, inner)) = rest.split_once('=') else {
         crate::selftest::fail(format!("modal needs <answer>=<step>, not {rest}"));
-        return true;
+        return done();
     };
     let (answer, inner) = (answer.to_string(), inner.to_string());
     let shown = inner.clone();
     ide_core::main_after(SHOWN, move || respond(&shown, &answer));
     ide_core::main_thread::main_on_run_loop(move || {
-        if !super::perform(&inner) {
-            crate::selftest::fail(format!("unknown step {inner}"));
+        if !super::registry::run_now(&inner) {
+            crate::selftest::fail(format!("{inner} is no step that modal can run"));
         }
-        println!("modal {inner}: step over");
+        say!("modal {inner}: step over");
     });
-    true
+    super::basic::after(TIME, done);
 }
 
-/// Brings the app and its front window to the front, as actions sent along the responder chain need a key window.
-fn activate() {
+/// Actions sent along the responder chain need a key window.
+pub(super) fn activate(_: &str) {
     let Some(mtm) = MainThreadMarker::new() else { return };
     #[expect(
         deprecated,
@@ -74,19 +54,18 @@ fn activate() {
     if let Some(window) = &window {
         window.makeKeyAndOrderFront(None);
     }
-    println!("activate: key {}", window.is_some_and(|window| window.isKeyWindow()));
+    say!("activate: key {}", window.is_some_and(|window| window.isKeyWindow()));
 }
 
-/// Sends the action `selector` to the first responder of the front window, as its menu item does while the window is
-/// key, which it is not while another app is in front.
-fn send(selector: &str) {
+/// A menu item sends it only while the window is key, which it is not while another app is in front.
+pub(super) fn send(selector: &str) {
     let Some(mtm) = MainThreadMarker::new() else { return };
     let window = crate::state::app().front().and_then(|window| window.front_ns_window());
     let Some(responder) = window.and_then(|window| window.firstResponder()) else {
-        return println!("send {selector}: no first responder");
+        return crate::selftest::fail(format!("send {selector}: no first responder"));
     };
     let Ok(name) = std::ffi::CString::new(selector) else {
-        return;
+        return crate::selftest::fail(format!("{selector:?} is no selector"));
     };
     let target: &objc2::runtime::AnyObject = &responder;
     // SAFETY: The self-test sends only actions, which take the sender, here none.
@@ -97,14 +76,14 @@ fn send(selector: &str) {
             None,
         )
     };
-    println!("send {selector}: {sent}");
+    say!("send {selector}: {sent}");
 }
 
 fn respond(step: &str, answer: &str) {
     let Some(mtm) = MainThreadMarker::new() else { return };
     let app = NSApplication::sharedApplication(mtm);
     let Some(window) = app.modalWindow() else {
-        return println!("modal {step}: nothing asks");
+        return crate::selftest::fail(format!("modal {step}: nothing asks"));
     };
     if let Some(panel) = window.downcast_ref::<NSSavePanel>() {
         return save_panel(step, panel, answer);
@@ -113,17 +92,17 @@ fn respond(step: &str, answer: &str) {
     if let Some(view) = window.contentView() {
         collect(&view, &mut texts);
     }
-    println!("modal {step}: asks {texts:?}");
+    say!("modal {step}: asks {texts:?}");
     let dir = std::env::var_os("TAPA_SELFTEST_DIR").map_or_else(|| "target/selftest".into(), std::path::PathBuf::from);
     super::menus::picture(&window, &dir.join("modal.png"));
     match button(&window, answer) {
         Some(button) => {
-            println!("modal {step}: answers {answer}");
+            say!("modal {step}: answers {answer}");
             // SAFETY: A click without a sender, on the main thread, sends the button's action as a real click does.
             unsafe { button.performClick(None) };
         }
         None => {
-            println!("modal {step}: no button {answer}, cancelled");
+            crate::selftest::fail(format!("modal {step}: no button {answer}, cancelled"));
             app.abortModal();
         }
     }
@@ -134,7 +113,7 @@ fn save_panel(step: &str, panel: &NSSavePanel, answer: &str) {
         .directoryURL()
         .and_then(|url| url.path())
         .map(|path| path.to_string());
-    println!(
+    say!(
         "modal {step}: save panel offers {:?} in {folder:?}, answers {answer}",
         panel.nameFieldStringValue().to_string()
     );

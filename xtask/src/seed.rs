@@ -1,8 +1,6 @@
-//! Fills the build folder of a new worktree with the dependencies the main checkout has built, as APFS clones that take
-//! no space until either side writes them, so the worktree builds only its own crates. git runs it for every
-//! `git worktree add` through the post-checkout hook in `xtask/hooks`; Claude Code, which creates its worktrees without
-//! git's hooks, through its PreToolUse hook before the first command in one.
-//! Taken over from Dango's `xtask/src/seed.rs` at commit e9710234.
+//! Fills a new worktree's build folder with the main checkout's dependencies as APFS clones, so the worktree builds
+//! only its own crates. Run by the post-checkout hook in `xtask/hooks`, and by Claude Code's PreToolUse hook, since
+//! Claude Code creates worktrees without git's hooks.
 
 use std::collections::{BTreeMap, HashSet};
 use std::fs;
@@ -15,14 +13,12 @@ use std::time::SystemTime;
 use crate::sweep::{self, POLICY};
 use crate::{Shell, System, files};
 
-/// The file in a filled build folder that names its worktree, so that the sweep removes the folder with the worktree;
-/// Dango's sweep reads the same name.
+/// Names the worktree, so that the sweep, Dango's too, removes the folder with it.
 pub(crate) const WORKTREE: &str = ".xtask-worktree";
 
 /// The file in a worktree's git folder that says it was filled, whatever came of it.
 const SEEDED: &str = "xtask-seeded";
 
-/// `cargo xtask seed <worktree>`, or `seed --hook` with the input of a Claude Code hook.
 pub(crate) fn seed(args: &[String]) -> Result<(), String> {
     match args {
         [flag] if flag == "--hook" => from_hook(),
@@ -31,7 +27,6 @@ pub(crate) fn seed(args: &[String]) -> Result<(), String> {
     }
 }
 
-/// Fills the worktree the hook's command runs in, once.
 fn from_hook() -> Result<(), String> {
     let mut input = String::new();
     std::io::stdin()
@@ -72,7 +67,6 @@ fn seed_worktree(worktree: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// The root and git folder of the worktree of the checkout `main` that `dir` lies in, unless that is `main` itself.
 fn linked_worktree(dir: &Path, main: &Path) -> Option<(PathBuf, PathBuf)> {
     let dir = dir.canonicalize().ok()?;
     let root = dir.ancestors().find(|d| d.join(".git").exists())?;
@@ -82,7 +76,6 @@ fn linked_worktree(dir: &Path, main: &Path) -> Option<(PathBuf, PathBuf)> {
     git_dir.starts_with(worktrees).then(|| (root.to_path_buf(), git_dir))
 }
 
-/// The packages of the main checkout's builds that come from a registry, not from a folder.
 fn registry_packages() -> Result<HashSet<String>, String> {
     let shown = System.stdout(sweep::cargo().current_dir(crate::root()).args([
         "metadata",
@@ -100,8 +93,7 @@ fn registry_packages() -> Result<HashSet<String>, String> {
         .collect())
 }
 
-/// Clones the recent debug units of `packages` from the build folder `from` into `to`, which it marks as `worktree`'s,
-/// and says how many; `None` while a build holds either folder.
+/// `None` while a build holds either folder.
 pub(crate) fn fill(
     from: &Path,
     to: &Path,
@@ -140,7 +132,7 @@ pub(crate) fn fill(
     Ok(Some(cloned))
 }
 
-/// Copies the folder `from` to `to`; on APFS `fs::copy` clones each file, which keeps the times cargo compares.
+/// On APFS `fs::copy` clones each file, which keeps the times cargo compares.
 fn clone_dir(from: &Path, to: &Path) -> Result<(), String> {
     files::create_dir_all(to)?;
     for entry in files::read_dir(from)? {
@@ -159,8 +151,7 @@ fn clone_dir(from: &Path, to: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// The units in `build` of `packages`, by package, read within the sweep's `max_age` of the newest read there; older
-/// ones are of an earlier compiler or dependency version, which the sweep removes anyway.
+/// Older units are of an earlier compiler or dependency version, which the sweep removes anyway.
 fn recent_units(build: &Path, packages: &HashSet<String>) -> BTreeMap<String, Vec<PathBuf>> {
     let read = |unit: &Path| sweep::last_read(&unit.join("fingerprint")).or_else(|| sweep::last_read(unit));
     let units: Vec<(String, SystemTime, PathBuf)> = sweep::subdirs(build)

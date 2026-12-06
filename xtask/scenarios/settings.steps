@@ -1,0 +1,10 @@
+# The settings window opens on its panes and a setting written takes no warning.
+settings:window
+axtree:window
+expectout:elements
+settings:keys
+settings:agents
+agentrows:pane
+expectout:agentrows pane
+setting:font.size=15
+expectout:warnings []

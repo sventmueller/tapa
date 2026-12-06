@@ -1,11 +1,10 @@
-//! Files encrypted on disk (E17), the restored state and the editor's recovery copies: AES-256 in counter mode and
-//! HMAC-SHA-256 over the whole file, both from CommonCrypto, with a random key kept in the keychain under the bundle
-//! identifier as its service (E19), asked for once per session.
+//! Files sealed on disk with AES-256-CTR and HMAC-SHA-256 under a keychain key (E17, E19), such as the restored state and the editor's recovery copies.
 
 use std::ffi::c_void;
 use std::ptr;
 
 pub mod former;
+mod item;
 mod keychain;
 mod once;
 pub mod secrets;
@@ -14,11 +13,13 @@ mod session;
 pub use session::lane as keychain_lane;
 pub use session::{key, key_within, on_keychain_lane, on_keychain_lane_within, when_key};
 
-/// What a sealed file starts with, and the version of its layout.
-const MAGIC: &[u8; 4] = b"TRS1";
+/// Magic and layout version of files sealed with one key for every purpose.
+const MAGIC_SHARED: &[u8; 4] = b"TRS1";
+/// Magic and layout version of files sealed with keys of their purpose.
+const MAGIC: &[u8; 4] = b"TRS2";
 const IV_LEN: usize = 16;
 const TAG_LEN: usize = 32;
-/// The length of the key, of which the keys for encrypting and for the tag are derived.
+/// The length of a key in bytes.
 pub const KEY_LEN: usize = 32;
 
 const K_CC_ENCRYPT: u32 = 0;
@@ -65,15 +66,46 @@ unsafe extern "C" {
     fn CCRandomGenerateBytes(bytes: *mut c_void, count: usize) -> i32;
 }
 
+/// What a sealed file is for; a file opens only as what it was sealed as.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Purpose {
+    /// The stored windows and what they show.
+    Restore,
+    /// The editors' copies of unsaved text.
+    Recovery,
+}
+
+impl Purpose {
+    fn label(self) -> &'static [u8] {
+        match self {
+            Purpose::Restore => b"restore",
+            Purpose::Recovery => b"recovery",
+        }
+    }
+}
+
 /// Why a sealed file could not be opened or made.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SealError {
-    /// The file is not one this build sealed, or was changed after.
+    /// The file is not one this build sealed, was sealed for another purpose, or was changed after.
     Damaged,
     /// CommonCrypto or the keychain refused, with its status.
     System(&'static str, i32),
     /// The keychain has not answered yet, as while it asks the user.
     Waiting,
+    /// The keychain's lane took no question, as when it holds as many as it takes; a later call asks again.
+    LaneRefused,
+    /// Asking the keychain panicked.
+    Broken,
+    /// The keychain holds a value of the wrong length in place of the key and refused to replace it.
+    DamagedKey {
+        /// How many bytes the keychain item holds.
+        length: usize,
+        /// The keychain call that failed.
+        call: &'static str,
+        /// The status it answered.
+        status: i32,
+    },
 }
 
 impl std::error::Error for SealError {}
@@ -84,11 +116,17 @@ impl std::fmt::Display for SealError {
             SealError::Damaged => write!(f, "the sealed file is damaged or sealed with another key"),
             SealError::System(what, status) => write!(f, "{what} failed with status {status}"),
             SealError::Waiting => write!(f, "the keychain has not answered yet"),
+            SealError::LaneRefused => write!(f, "the keychain's lane took no question"),
+            SealError::Broken => write!(f, "asking the keychain failed"),
+            SealError::DamagedKey { length, call, status } => write!(
+                f,
+                "the keychain holds a damaged key of {length} bytes, which {call} could not replace (status {status}); \
+                 what it sealed cannot be opened"
+            ),
         }
     }
 }
 
-/// `count` random bytes from the system's generator.
 fn random(count: usize) -> Result<Vec<u8>, SealError> {
     let mut bytes = vec![0u8; count];
     // SAFETY: The buffer holds `count` writable bytes.
@@ -99,7 +137,7 @@ fn random(count: usize) -> Result<Vec<u8>, SealError> {
     Ok(bytes)
 }
 
-/// A new random key, as the keychain keeps one and a self-test keeps its own.
+/// A new random key.
 pub fn new_key() -> Result<[u8; KEY_LEN], SealError> {
     random(KEY_LEN)?.try_into().map_err(|_| SealError::Damaged)
 }
@@ -120,9 +158,13 @@ fn hmac(key: &[u8], data: &[u8]) -> [u8; TAG_LEN] {
     out
 }
 
-/// The keys for encrypting and for the tag, each derived from `key` for its one use; the labels predate the recovery
-/// copies and stay, so files sealed before still open.
-fn derived(key: &[u8; KEY_LEN]) -> ([u8; TAG_LEN], [u8; TAG_LEN]) {
+fn derived(key: &[u8; KEY_LEN], purpose: Purpose) -> ([u8; TAG_LEN], [u8; TAG_LEN]) {
+    let label = |use_: &[u8]| [b"term-seal 2 ".as_slice(), use_, b"\0", purpose.label()].concat();
+    (hmac(key, &label(b"encryption")), hmac(key, &label(b"tag")))
+}
+
+/// The keys of files of the first layout.
+fn derived_shared(key: &[u8; KEY_LEN]) -> ([u8; TAG_LEN], [u8; TAG_LEN]) {
     (hmac(key, b"restore encryption"), hmac(key, b"restore tag"))
 }
 
@@ -170,12 +212,19 @@ fn ctr(key: &[u8; TAG_LEN], iv: &[u8], data: &[u8]) -> Result<Vec<u8>, SealError
     Ok(out)
 }
 
-/// `plain` encrypted with `key` and tagged: magic, IV, cipher text, tag.
-pub fn seal(key: &[u8; KEY_LEN], plain: &[u8]) -> Result<Vec<u8>, SealError> {
-    let (encryption, tag_key) = derived(key);
+/// `plain` encrypted with `key` for `purpose` and tagged: magic, IV, cipher text, tag.
+pub fn seal(key: &[u8; KEY_LEN], purpose: Purpose, plain: &[u8]) -> Result<Vec<u8>, SealError> {
+    seal_with(derived(key, purpose), MAGIC, plain)
+}
+
+fn seal_with(
+    (encryption, tag_key): ([u8; TAG_LEN], [u8; TAG_LEN]),
+    magic: &[u8; 4],
+    plain: &[u8],
+) -> Result<Vec<u8>, SealError> {
     let iv = random(IV_LEN)?;
-    let mut out = Vec::with_capacity(MAGIC.len() + IV_LEN + plain.len() + TAG_LEN);
-    out.extend_from_slice(MAGIC);
+    let mut out = Vec::with_capacity(magic.len() + IV_LEN + plain.len() + TAG_LEN);
+    out.extend_from_slice(magic);
     out.extend_from_slice(&iv);
     out.extend_from_slice(&ctr(&encryption, &iv, plain)?);
     let tag = hmac(&tag_key, &out);
@@ -183,12 +232,21 @@ pub fn seal(key: &[u8; KEY_LEN], plain: &[u8]) -> Result<Vec<u8>, SealError> {
     Ok(out)
 }
 
-/// What `seal` made of `sealed` with `key`, after its tag checks out.
-pub fn open(key: &[u8; KEY_LEN], sealed: &[u8]) -> Result<Vec<u8>, SealError> {
-    if sealed.len() < MAGIC.len() + IV_LEN + TAG_LEN || !sealed.starts_with(MAGIC) {
+/// Opens what `seal` made after its tag checks out; a file of the first layout opens for any purpose and is sealed anew on the next write.
+pub fn open(key: &[u8; KEY_LEN], purpose: Purpose, sealed: &[u8]) -> Result<Vec<u8>, SealError> {
+    if sealed.starts_with(MAGIC) {
+        open_with(derived(key, purpose), sealed)
+    } else if sealed.starts_with(MAGIC_SHARED) {
+        open_with(derived_shared(key), sealed)
+    } else {
+        Err(SealError::Damaged)
+    }
+}
+
+fn open_with((encryption, tag_key): ([u8; TAG_LEN], [u8; TAG_LEN]), sealed: &[u8]) -> Result<Vec<u8>, SealError> {
+    if sealed.len() < MAGIC.len() + IV_LEN + TAG_LEN {
         return Err(SealError::Damaged);
     }
-    let (encryption, tag_key) = derived(key);
     let (body, tag) = sealed.split_at(sealed.len() - TAG_LEN);
     let expected = hmac(&tag_key, body);
     // Compared without stopping at the first difference, so the time taken tells nothing about the tag.
@@ -208,27 +266,69 @@ mod tests {
     fn what_is_sealed_opens_with_its_key_only() {
         let key = [7u8; KEY_LEN];
         let plain = b"{\"windows\":[]} and some more text to cross a block".to_vec();
-        let sealed = seal(&key, &plain).unwrap();
+        let sealed = seal(&key, Purpose::Restore, &plain).unwrap();
+        assert!(sealed.starts_with(MAGIC));
         assert!(!sealed.windows(plain.len()).any(|part| part == plain.as_slice()));
-        assert_eq!(open(&key, &sealed).unwrap(), plain);
-        assert_eq!(open(&[8u8; KEY_LEN], &sealed), Err(SealError::Damaged));
+        assert_eq!(open(&key, Purpose::Restore, &sealed).unwrap(), plain);
+        assert_eq!(
+            open(&[8u8; KEY_LEN], Purpose::Restore, &sealed),
+            Err(SealError::Damaged)
+        );
+    }
+
+    #[test]
+    fn a_file_sealed_for_one_purpose_does_not_open_for_another() {
+        let key = [4u8; KEY_LEN];
+        let restore = seal(&key, Purpose::Restore, b"windows").unwrap();
+        let recovery = seal(&key, Purpose::Recovery, b"unsaved text").unwrap();
+        assert_eq!(open(&key, Purpose::Recovery, &restore), Err(SealError::Damaged));
+        assert_eq!(open(&key, Purpose::Restore, &recovery), Err(SealError::Damaged));
+        assert_eq!(open(&key, Purpose::Recovery, &recovery).unwrap(), b"unsaved text");
+    }
+
+    /// Made by the sealing of release 1.0.22 with the key of 32 bytes 0x42.
+    const SEALED_BY_1_0_22: &str = "54525331160d689cc819bf00e739741453ea7a207aefbc6d3dca61a44bed730d7fc2206740ba6d78dd6ba9a3\
+                                    9ae9d5dcc4ccca863789fb8a19468f54e7b91df047ad7d42e7b30e85ff1141bc3093a1414d3bfe25";
+
+    #[test]
+    fn a_file_of_the_first_layout_still_opens_and_is_sealed_anew() {
+        let key = [0x42u8; KEY_LEN];
+        let old = hex(SEALED_BY_1_0_22);
+        let plain = b"windows sealed by release 1.0.22";
+        assert_eq!(open(&key, Purpose::Restore, &old).unwrap(), plain);
+        assert_eq!(open(&key, Purpose::Recovery, &old).unwrap(), plain);
+        assert_eq!(
+            open(&[0x43u8; KEY_LEN], Purpose::Restore, &old),
+            Err(SealError::Damaged)
+        );
+        let mut changed = old.clone();
+        changed[MAGIC.len() + IV_LEN] ^= 1;
+        assert_eq!(open(&key, Purpose::Restore, &changed), Err(SealError::Damaged));
+        let mut relabelled = old;
+        relabelled[..MAGIC.len()].copy_from_slice(MAGIC);
+        assert_eq!(open(&key, Purpose::Restore, &relabelled), Err(SealError::Damaged));
+        assert!(seal(&key, Purpose::Restore, plain).unwrap().starts_with(MAGIC));
     }
 
     #[test]
     fn a_changed_or_short_file_does_not_open() {
         let key = [1u8; KEY_LEN];
-        let mut sealed = seal(&key, b"hello").unwrap();
+        let mut sealed = seal(&key, Purpose::Recovery, b"hello").unwrap();
         let middle = sealed.len() / 2;
         sealed[middle] ^= 1;
-        assert_eq!(open(&key, &sealed), Err(SealError::Damaged));
-        assert_eq!(open(&key, b"TRS1"), Err(SealError::Damaged));
-        assert_eq!(open(&key, &[0u8; 80]), Err(SealError::Damaged));
+        assert_eq!(open(&key, Purpose::Recovery, &sealed), Err(SealError::Damaged));
+        assert_eq!(open(&key, Purpose::Recovery, MAGIC), Err(SealError::Damaged));
+        assert_eq!(open(&key, Purpose::Recovery, MAGIC_SHARED), Err(SealError::Damaged));
+        assert_eq!(open(&key, Purpose::Recovery, &[0u8; 80]), Err(SealError::Damaged));
     }
 
     #[test]
     fn two_seals_of_the_same_text_differ() {
         let key = [3u8; KEY_LEN];
-        assert_ne!(seal(&key, b"same").unwrap(), seal(&key, b"same").unwrap());
+        assert_ne!(
+            seal(&key, Purpose::Restore, b"same").unwrap(),
+            seal(&key, Purpose::Restore, b"same").unwrap()
+        );
     }
 
     #[test]

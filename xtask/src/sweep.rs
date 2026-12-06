@@ -1,7 +1,5 @@
-//! Keeps the build folders bounded that cargo's `build-dir` shares between all workspaces of this Mac. Cargo never
-//! removes a unit it no longer builds, such as one of an earlier compiler, dependency or feature set, or of a deleted
-//! worktree, so the folders grow with every such change until something removes them.
-//! Taken over from Dango's `xtask/src/sweep.rs` at commit e9710234; either one sweeps every workspace's folder.
+//! Keeps the build folders bounded that cargo's `build-dir` shares between all workspaces of this Mac, since cargo
+//! never removes a unit it no longer builds.
 
 use std::collections::HashMap;
 use std::ffi::OsStr;
@@ -17,7 +15,6 @@ use crate::{Shell, System, files, flags};
 
 const DAY: u64 = 24 * 60 * 60;
 
-/// Which units a sweep removes.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Policy {
     /// A unit goes when the builds of its workspace have not read it for longer than this.
@@ -30,7 +27,6 @@ pub(crate) struct Policy {
     pub(crate) cap: u64,
 }
 
-/// The policy of `cargo xtask sweep`.
 pub(crate) const POLICY: Policy = Policy {
     max_age: Duration::from_secs(7 * DAY),
     abandoned: Duration::from_secs(30 * DAY),
@@ -39,16 +35,13 @@ pub(crate) const POLICY: Policy = Policy {
     cap: 80_000_000_000,
 };
 
-/// What a sweep removed and left.
 #[derive(Debug, Default)]
 pub(crate) struct Report {
     /// Each build folder with removals: its path below the root, the units and their bytes.
     pub(crate) folders: Vec<(String, usize, u64)>,
-    /// The bytes of the units that stay.
     pub(crate) left: u64,
     /// The build folders a build held, whose units all stayed.
     pub(crate) busy: usize,
-    /// What could not be removed, and why.
     pub(crate) failures: Vec<String>,
 }
 
@@ -78,7 +71,6 @@ impl Unit {
     }
 }
 
-/// `cargo xtask sweep [--dry-run]`.
 pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
     let [dry_run] = flags(args, ["--dry-run"])?;
     let Some(root) = shared_root(&build_dir(&crate::root())?) else {
@@ -90,7 +82,6 @@ pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-/// The build folder of the workspace in `dir`, as cargo reports it.
 pub(crate) fn build_dir(dir: &Path) -> Result<PathBuf, String> {
     let shown = System.stdout(cargo().current_dir(dir).args([
         "metadata",
@@ -106,13 +97,11 @@ pub(crate) fn build_dir(dir: &Path) -> Result<PathBuf, String> {
         .ok_or_else(|| "cargo metadata names no build_directory".into())
 }
 
-/// The cargo that runs this task, or the one on the PATH.
 pub(crate) fn cargo() -> Command {
     Command::new(std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into()))
 }
 
-/// The folder that holds every workspace's build folder when `build-dir` names them by `{workspace-path-hash}`, which
-/// cargo writes as two hex digits, a slash and fourteen more.
+/// Cargo writes `build-dir`'s `{workspace-path-hash}` as two hex digits, a slash and fourteen more.
 pub(crate) fn shared_root(build_dir: &Path) -> Option<PathBuf> {
     let shard = build_dir.parent()?;
     if is_hex(name(build_dir), 14) && is_hex(name(shard), 2) {
@@ -122,7 +111,6 @@ pub(crate) fn shared_root(build_dir: &Path) -> Option<PathBuf> {
     }
 }
 
-/// Sweeps every build folder under `root` with `policy` at `now`; a dry run only reports.
 pub(crate) fn sweep_under(root: &Path, policy: Policy, now: SystemTime, dry_run: bool) -> Report {
     let folders = build_folders(root);
     let orphaned: Vec<bool> = folders.iter().map(|folder| worktree_gone(folder)).collect();
@@ -173,7 +161,9 @@ pub(crate) fn sweep_under(root: &Path, policy: Policy, now: SystemTime, dry_run:
         }
         let idle = last_read(path).is_some_and(|read| age(now, read) > policy.keep);
         if !dry_run && kept[folder] == 0 && !busy[folder] && (idle || orphaned[folder]) {
-            report.failures.extend(files::remove_dir_all(path).err());
+            report
+                .failures
+                .extend(files::remove_dir_all(path).err().map(String::from));
         }
     }
     if !dry_run {
@@ -186,9 +176,6 @@ pub(crate) fn sweep_under(root: &Path, policy: Policy, now: SystemTime, dry_run:
     report
 }
 
-/// Which of `units` go: those of a worktree that is gone, then, unless read within `keep`, those the builds of their
-/// workspace have not read for `max_age`, all of a workspace no build has read for `abandoned`, and the least recently
-/// read while the rest is larger than `cap`.
 fn choose(units: &[Unit], policy: Policy, now: SystemTime) -> Vec<bool> {
     let mut newest: HashMap<usize, SystemTime> = HashMap::new();
     for unit in units {
@@ -227,7 +214,7 @@ pub(crate) fn age(now: SystemTime, then: SystemTime) -> Duration {
     now.duration_since(then).unwrap_or_default()
 }
 
-/// Whether `folder` was filled for a worktree (`cargo xtask seed`) that no longer exists.
+/// Filled by `cargo xtask seed`.
 fn worktree_gone(folder: &Path) -> bool {
     fs::read(folder.join(crate::seed::WORKTREE))
         .is_ok_and(|path| !Path::new(OsStr::from_bytes(&path)).join("Cargo.toml").exists())
@@ -282,10 +269,8 @@ pub(crate) fn lock(dest: &Path) -> Option<File> {
     None
 }
 
-/// How often `lock` tries before it takes a folder as held by a build.
 const LOCK_TRIES: u32 = 10;
 
-/// The units of a profile's folder in either layout, and its incremental caches.
 fn units_of(dest: &Path) -> Vec<Unit> {
     let build = dest.join("build");
     let fingerprints = dest.join(".fingerprint");
@@ -325,7 +310,6 @@ fn units_of(dest: &Path) -> Vec<Unit> {
     found
 }
 
-/// Removes a unit; a package's folder in cargo 1.100's layout goes with its last unit.
 fn remove(unit: &Unit) -> Result<(), String> {
     for path in &unit.paths {
         match fs::symlink_metadata(path) {
@@ -368,7 +352,6 @@ fn touched(meta: &fs::Metadata) -> Option<SystemTime> {
     }
 }
 
-/// The bytes `path` takes on disk, with everything in it.
 fn disk_usage(path: &Path) -> u64 {
     let Ok(meta) = fs::symlink_metadata(path) else {
         return 0;
@@ -381,7 +364,6 @@ fn disk_usage(path: &Path) -> u64 {
     }
 }
 
-/// The files of `deps/` by the hash of the unit they belong to.
 fn by_hash(paths: Vec<PathBuf>) -> HashMap<String, Vec<PathBuf>> {
     let mut found: HashMap<String, Vec<PathBuf>> = HashMap::new();
     for path in paths {

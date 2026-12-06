@@ -1,5 +1,4 @@
-//! Key bindings in the file (F167): giving an action its chords with the fewest entries in `[keys]`, and which other
-//! action loses a chord that way, for the settings window to warn about.
+//! Key bindings in the file (F167), with the fewest entries in `[keys]`.
 
 use std::collections::BTreeMap;
 
@@ -58,8 +57,7 @@ impl Document {
             .collect()
     }
 
-    /// Gives `action` exactly `chords`: a chord taken from another action is rebound, a chord it loses goes back to
-    /// its default or is unbound. Returns the chords other actions lose, each with the action that had it.
+    /// Gives `action` exactly `chords` and returns the chords other actions lose, each with the action that had it.
     pub fn bind(&mut self, action: Action, chords: &[Chord]) -> Vec<(Chord, Action)> {
         let entries = self.key_entries();
         let (bindings, _) = merged(&entries);
@@ -81,15 +79,13 @@ impl Document {
         taken
     }
 
-    /// Writes the entry that binds `chord` to `action`, or with `bound` false takes it from `action`, back to the
-    /// default where that is another action.
     fn write_key(&mut self, entries: &BTreeMap<String, String>, chord: &Chord, action: Action, bound: bool) {
         let written: Vec<&String> = entries
             .keys()
             .filter(|raw| raw.parse::<Chord>().ok().as_ref() == Some(chord))
             .collect();
         for raw in &written {
-            self.remove(&["keys", raw.as_str()]);
+            self.remove_entry(crate::key::KEYS, raw);
         }
         let by_default = default_of(chord) == Some(action);
         let value = match (bound, by_default) {
@@ -98,7 +94,7 @@ impl Document {
             _ => return,
         };
         let raw = written.first().map_or_else(|| chord.to_string(), |raw| (*raw).clone());
-        self.set(&["keys", raw.as_str()], value);
+        self.set_entry(crate::key::KEYS, &raw, value);
     }
 }
 

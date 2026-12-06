@@ -1,6 +1,4 @@
-//! The dictation pane of a build with dictation. The pop-ups, the vocabulary and fn are fields of the settings file
-//! like any other pane's; the offer, the download, the keys and fn's permission are buttons of their own, which a
-//! note of the form brings up to date with every refresh of the window.
+//! The dictation pane of a build with dictation.
 
 use std::rc::Rc;
 
@@ -23,19 +21,18 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{NSNumber, NSNumberFormatter, NSNumberFormatterStyle, NSObjectProtocol};
 use splat_i18n::{t, tf};
-use term_config::{Config, Document, strings};
+use term_config::{Config, Document, Key, key, strings};
 
 use super::super::form::{Fields, Form, Items, Read, Shown, Write, secondary};
 
-/// The width of the vocabulary's field.
 const VOCABULARY_WIDTH: f64 = 300.0;
 
-/// What the buttons of the pane change, the tag of each.
+/// The buttons' tags.
 const TAKE: isize = 1;
 const IGNORE: isize = 0;
 
 struct Views {
-    /// The target of the buttons, which hold it only weakly.
+    /// Kept here since the buttons hold their target only weakly.
     _actions: Retained<DictationActions>,
     offer: Retained<NSStackView>,
     download_row: Retained<NSStackView>,
@@ -54,10 +51,8 @@ struct KeyRow {
     remove: Retained<NSButton>,
 }
 
-/// Where a provider's key is, as its row shows it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Key {
-    /// The keychain has not answered yet.
+enum KeyState {
     Loading,
     Kept,
     InLowspeak,
@@ -141,7 +136,6 @@ fn provider_of(sender: Option<&AnyObject>) -> Option<ApiProvider> {
     PROVIDERS.get(usize::try_from(tag_of(sender)?).ok()?).copied()
 }
 
-/// Takes Lowspeak's choices into the settings file, or leaves them, and does not offer them again.
 fn answer_offer(take: bool) {
     if take {
         let stored = Stored::from(&dictation::lowspeak_choices());
@@ -158,22 +152,21 @@ fn answer_offer(take: bool) {
 }
 
 fn write_section(doc: &mut Document, stored: &Stored) {
-    let text = |doc: &mut Document, key: &str, value: &str| doc.set(&["dictation", key], value);
-    text(doc, "mode", &stored.mode);
-    text(doc, "local_model", &stored.local_model);
-    text(doc, "online_model", &stored.online_model);
-    text(doc, "language", &stored.language);
-    text(doc, "post_processing", &stored.post_processing);
+    let text = |doc: &mut Document, at: Key, value: &str| doc.set(at, value);
+    text(doc, key::DICTATION_MODE, &stored.mode);
+    text(doc, key::DICTATION_LOCAL_MODEL, &stored.local_model);
+    text(doc, key::DICTATION_ONLINE_MODEL, &stored.online_model);
+    text(doc, key::DICTATION_LANGUAGE, &stored.language);
+    text(doc, key::DICTATION_POST_PROCESSING, &stored.post_processing);
     let microphone = stored.microphone.as_ref();
-    text(doc, "microphone", microphone.map_or("", |m| &m.id));
-    text(doc, "microphone_name", microphone.map_or("", |m| &m.name));
+    text(doc, key::DICTATION_MICROPHONE, microphone.map_or("", |m| &m.id));
+    text(doc, key::DICTATION_MICROPHONE_NAME, microphone.map_or("", |m| &m.name));
     doc.set(
-        &["dictation", "vocabulary"],
+        key::DICTATION_VOCABULARY,
         strings(stored.vocabulary.iter().map(String::as_str)),
     );
 }
 
-/// The choices the settings in force hold.
 fn chosen(config: &Config) -> Choices {
     crate::dictation::on::choices(&config.dictation)
 }
@@ -286,13 +279,13 @@ pub(super) fn pane(fields: &Fields) -> Retained<NSView> {
     let (language, _) = fields.popup(
         language_items(texts),
         raw(|c| c.settings.language.raw_value()),
-        at("language"),
+        at(key::DICTATION_LANGUAGE),
     );
     form.row(t("Sprache:"), &language);
     let (post, _) = fields.popup(
         post_processing_items(texts),
         raw(|c| c.settings.post_processing.raw_value()),
-        at("post_processing"),
+        at(key::DICTATION_POST_PROCESSING),
     );
     form.row(t("Nachbearbeitung:"), &post);
     let (microphone, _) = fields.popup(microphone_items(texts), microphone_read(), microphone_write());
@@ -310,7 +303,7 @@ pub(super) fn pane(fields: &Fields) -> Retained<NSView> {
         t("Mit fn diktieren, solange Lowspeak nicht läuft"),
         Box::new(|config| Shown::Bool(config.dictation.with_fn)),
         Rc::new(|doc, shown| {
-            doc.set(&["dictation", "with_fn"], shown.on());
+            doc.set(key::DICTATION_WITH_FN, shown.on());
             Ok(true)
         }),
     );
@@ -319,7 +312,7 @@ pub(super) fn pane(fields: &Fields) -> Retained<NSView> {
     Retained::into_super(form.build())
 }
 
-/// Hides `view` and its row of the form, so a row with nothing to say leaves no gap.
+/// Hides the form row too, so a row with nothing to say leaves no gap.
 fn hide_row(view: &NSView, hidden: bool) {
     view.setHidden(hidden);
     // SAFETY: Read on the main thread, where the view tree keeps the parent alive while the call runs.
@@ -332,15 +325,13 @@ fn hide_row(view: &NSView, hidden: bool) {
     }
 }
 
-/// A pop-up's value read as one of the choices' names.
 fn raw(get: fn(&Choices) -> &'static str) -> Read {
     Box::new(move |config| Shown::Text(get(&chosen(config)).to_string()))
 }
 
-/// Writes a pop-up's value as the field `key` of the section.
-fn at(key: &'static str) -> Write {
+fn at(place: Key) -> Write {
     Rc::new(move |doc, shown| {
-        doc.set(&["dictation", key], shown.text());
+        doc.set(place, shown.text());
         Ok(true)
     })
 }
@@ -372,7 +363,6 @@ fn transcription_value(choices: &Choices) -> String {
     }
 }
 
-/// The online models by provider, then the local models, each marked when it is not on this Mac.
 fn transcription_items(texts: &'static Texts) -> Items {
     Box::new(move |_| {
         let mut items = Vec::new();
@@ -407,9 +397,13 @@ fn transcription_write() -> Write {
         let Some((mode, model)) = shown.text().split_once(':') else {
             return Ok(false);
         };
-        doc.set(&["dictation", "mode"], mode);
-        let key = if mode == "local" { "local_model" } else { "online_model" };
-        doc.set(&["dictation", key], model);
+        doc.set(key::DICTATION_MODE, mode);
+        let place = if mode == "local" {
+            key::DICTATION_LOCAL_MODEL
+        } else {
+            key::DICTATION_ONLINE_MODEL
+        };
+        doc.set(place, model);
         Ok(true)
     })
 }
@@ -451,8 +445,8 @@ fn microphone_write() -> Write {
             .find(|(own, _, _)| own == id)
             .map(|(_, name, _)| name)
             .unwrap_or_default();
-        doc.set(&["dictation", "microphone"], id);
-        doc.set(&["dictation", "microphone_name"], name.as_str());
+        doc.set(key::DICTATION_MICROPHONE, id);
+        doc.set(key::DICTATION_MICROPHONE_NAME, name.as_str());
         Ok(true)
     })
 }
@@ -464,12 +458,11 @@ fn vocabulary_read() -> Read {
 fn vocabulary_write() -> Write {
     Rc::new(|doc, shown| {
         let terms = lowspeak::config::vocabulary::parse(shown.text());
-        doc.set(&["dictation", "vocabulary"], strings(terms.iter().map(String::as_str)));
+        doc.set(key::DICTATION_VOCABULARY, strings(terms.iter().map(String::as_str)));
         Ok(true)
     })
 }
 
-/// Brings the offer, the download, the keys and fn's note up to date.
 fn show(views: &Views, config: &Config) {
     let texts = dictation::lowspeak_texts();
     hide_row(
@@ -481,7 +474,6 @@ fn show(views: &Views, config: &Config) {
     show_fn(views);
 }
 
-/// The row under the transcription: a chosen local model that is not on this Mac, with its download.
 fn show_download(views: &Views, texts: &Texts, current: &Choices) {
     let chosen = current.settings.local_model;
     let running = dictation::downloading();
@@ -515,39 +507,39 @@ fn show_download(views: &Views, texts: &Texts, current: &Choices) {
     }
 }
 
-/// Where `provider`'s key is; asking the keychain, which may ask the user first, never waits.
-fn key_of(provider: ApiProvider) -> Key {
+/// Never waits for the keychain, which may ask the user first.
+fn key_of(provider: ApiProvider) -> KeyState {
     if dictation::key_loading(provider) {
         dictation::when_key_loaded(provider, super::super::config_changed);
-        Key::Loading
+        KeyState::Loading
     } else if dictation::has_key(provider) {
-        Key::Kept
+        KeyState::Kept
     } else if dictation::lowspeak_has_key(provider) {
-        Key::InLowspeak
+        KeyState::InLowspeak
     } else {
-        Key::Missing
+        KeyState::Missing
     }
 }
 
 /// The row's line, the title of its button and what VoiceOver reads for that button.
-fn key_texts(name: &str, key: Key) -> (String, &'static str, String) {
+fn key_texts(name: &str, key: KeyState) -> (String, &'static str, String) {
     match key {
-        Key::Loading => (
+        KeyState::Loading => (
             tf("{}: wird aus dem Schlüsselbund geladen …", &[name]),
             t("Ändern …"),
             tf("Schlüssel für {} ändern", &[name]),
         ),
-        Key::Kept => (
+        KeyState::Kept => (
             tf("{}: im Schlüsselbund", &[name]),
             t("Ändern …"),
             tf("Schlüssel für {} ändern", &[name]),
         ),
-        Key::InLowspeak => (
+        KeyState::InLowspeak => (
             tf("{}: in Lowspeak", &[name]),
             t("Schlüssel übernehmen …"),
             tf("Schlüssel für {} aus Lowspeak übernehmen", &[name]),
         ),
-        Key::Missing => (
+        KeyState::Missing => (
             tf("{}: kein Schlüssel", &[name]),
             t("Eingeben …"),
             tf("Schlüssel für {} eingeben", &[name]),
@@ -562,16 +554,15 @@ fn show_keys(views: &Views) {
         let (line, action, spoken) = key_texts(name, key);
         row.state.setStringValue(&ns(&line));
         row.change.setTitle(&ns(action));
-        // Each provider has the same two buttons, which VoiceOver could not tell apart by their titles; it reads the
-        // cell, not the button.
+        // VoiceOver reads the cell, not the button, and could not tell each provider's two buttons apart by their titles.
         if let Some(cell) = row.change.cell() {
             cell.setAccessibilityLabel(Some(&ns(&spoken)));
         }
         if let Some(cell) = row.remove.cell() {
             cell.setAccessibilityLabel(Some(&ns(&tf("Schlüssel für {} entfernen", &[name]))));
         }
-        row.change.setEnabled(key != Key::Loading);
-        row.remove.setEnabled(key == Key::Kept);
+        row.change.setEnabled(key != KeyState::Loading);
+        row.remove.setEnabled(key == KeyState::Kept);
     }
 }
 

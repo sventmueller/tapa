@@ -1,132 +1,211 @@
-//! The self-test's steps for workspaces and tabs (E20): `sidebar:<name>` prints the workspaces of the window in front,
-//! the selected one marked `*`, each with its tabs below; `tabbar:<name>` prints whether the native tab bar of the
-//! window in front shows and the titles of its tabs; `tabs:<name>` prints every tab group of the window, on screen or
-//! off it, with its workspace, frame, sidebar and tabs; `tabout:` moves the tab in front into a window of its own,
-//! `mergeall` merges the windows of its workspace again; `sidebarwidth:<points>` drags the sidebar of the window in
-//! front to that width, `windowsize:<width>x<height>` resizes that window as a drag at its edge does; `row:<new|close|rename|trust>.<index>` does what the menu of the sidebar's row `<index>` does;
-//! `workspace:<path>` opens a workspace in that folder as the panel of New Workspace would; `rename:<index>=<name>`
-//! names a workspace, `namerename:<index>` prints which rows show the pencil and clicks the name of row `<index>`,
-//! printing whether that renames it; `rowmove:<from>.<to>` drags a sidebar row to another place as the mouse does; `tabmove:<from>.<to>` drags a tab of the front window's tab bar to another place;
-//! `gear:` clicks the settings button at the foot of the sidebar in front; `fullscreen:<name>` prints how the sidebar
-//! sits below the toolbar in full screen, `togglefullscreen` enters or leaves full screen, `toolbarslide:<points>` slides the toolbar's window down as
-//! the menu bar does;
-//! `plusmenu:<name>` prints the entries of the tab bar's `+` menu, `plus:<title>` chooses one;
-//! `toolbar:<name>` prints the toolbar's items and branch; `recent:<name>` the folders New Workspace offers; `sheetshot:<name>` takes a picture of the sheet
-//! on the window in front and `sheetclose:` cancels it.
+//! The self-test's steps for workspaces, tabs, the sidebar, the toolbar and the window's size (E20).
 
 use ide_ui_workspaces::RowAction;
 
-use crate::state::app;
+use super::basic::{front, number, pair};
+use crate::selftest::fail;
 use crate::tab::TabContent;
 
-/// Runs `step` if it is one of these; whether it was.
-pub(super) fn run(step: &str) -> bool {
-    let Some(window) = app().front() else {
-        return false;
-    };
-    let probe = window.probe();
-    if let Some(name) = step.strip_prefix("sidebar:") {
+pub(super) fn sidebar(name: &str) {
+    if let Some(window) = front("sidebar") {
         print_sidebar(&window, name);
-    } else if let Some(name) = step.strip_prefix("tabbar:") {
-        println!("tabbar {name}: {}", probe.tab_bar_state());
-    } else if let Some(name) = step.strip_prefix("tabs:") {
-        for line in probe.groups_state() {
-            println!("tabs {name}: {line}");
-        }
-    } else if step == "tabout:" {
-        if let Some(ns_window) = window.front_ns_window() {
-            ns_window.moveTabToNewWindow(None);
-        }
-    } else if step == "mergeall" || step == "mergeall:" {
-        if let Some(ns_window) = window.front_ns_window() {
-            ns_window.mergeAllWindows(None);
-        }
-    } else if let Some(width) = step.strip_prefix("sidebarwidth:") {
-        probe.set_sidebar_width(width.parse().unwrap_or(230.0));
-    } else if let Some(size) = step.strip_prefix("windowsize:") {
-        let (width, height) = size.split_once('x').unwrap_or((size, "600"));
-        probe.set_size(width.parse().unwrap_or(900.0), height.parse().unwrap_or(600.0));
-    } else if let Some(name) = step.strip_prefix("fullscreen:") {
-        println!("fullscreen {name}: {}", probe.full_screen_state());
-    } else if step == "togglefullscreen" {
-        if let Some(ns_window) = window.front_ns_window() {
-            ns_window.toggleFullScreen(None);
-        }
-    } else if let Some(by) = step.strip_prefix("toolbarslide:") {
-        probe.slide_toolbar(by.parse().unwrap_or(0.0));
-    } else if step == "gear:" {
-        println!("gear: {:?}", probe.press_settings());
-    } else if let Some(name) = step.strip_prefix("plusmenu:") {
-        println!("plusmenu {name}: {}", probe.plus_menu_entries().join(" | "));
-    } else if let Some(title) = step.strip_prefix("plus:") {
-        println!("plus {title}: {}", probe.choose_plus_entry(title));
-    } else if let Some(name) = step.strip_prefix("toolbar:") {
-        println!("toolbar {name}: {}", probe.toolbar_state());
-    } else if let Some(name) = step.strip_prefix("sheetshot:") {
-        shoot_sheet(&window, name);
-    } else if step == "sheetclose:" {
-        if let Some(ns_window) = window.front_ns_window()
-            && let Some(sheet) = ns_window.attachedSheet()
-        {
-            ns_window.endSheet_returnCode(&sheet, objc2_app_kit::NSModalResponseCancel);
-        }
-    } else if let Some(name) = step.strip_prefix("recent:") {
-        println!("recent {name}: {:?}", crate::recent::folders());
-    } else if let Some(spec) = step.strip_prefix("row:") {
-        let (action, index) = spec.split_once('.').unwrap_or((spec, "0"));
-        let action = match action {
-            "close" => RowAction::Close,
-            "rename" => RowAction::Rename,
-            "trust" => RowAction::ToggleTrust,
-            _ => RowAction::NewTab,
-        };
-        if let Some(workspace) = window.workspaces().get(index.parse::<usize>().unwrap_or(0)) {
-            window.row_action(workspace.id, action);
-        }
-    } else if let Some(path) = step.strip_prefix("workspace:") {
-        let path = match path.strip_prefix('~') {
-            Some(rest) => ide_core::home().join(rest.trim_start_matches('/')),
-            None => path.into(),
-        };
-        window.open_workspace(path);
-    } else if let Some(spec) = step.strip_prefix("rename:") {
-        let (index, name) = spec.split_once('=').unwrap_or((spec, ""));
-        if let Some(workspace) = window.workspaces().get(index.parse::<usize>().unwrap_or(0)) {
-            window.set_workspace_name(workspace.id, name);
-        }
-    } else if let Some(index) = step.strip_prefix("namerename:") {
-        if let Some((sidebar, _)) = probe.front_sidebar() {
-            let (pencils, renames) = sidebar.click_name(index.parse().unwrap_or(0));
-            println!("namerename {index}: pencils {pencils:?}, renames {renames}");
-        }
-    } else if let Some(spec) = step.strip_prefix("rowmove:") {
-        let (from, to) = spec.split_once('.').unwrap_or((spec, "0"));
-        probe.drag_row(from.parse().unwrap_or(0), to.parse().unwrap_or(0));
-    } else if let Some(spec) = step.strip_prefix("tabmove:") {
-        let (from, to) = spec.split_once('.').unwrap_or((spec, "0"));
-        if let Some(tab) = probe.front_group_tabs().get(from.parse::<usize>().unwrap_or(0)) {
-            probe.move_tab(*tab, to.parse().unwrap_or(0));
-        }
-    } else {
-        return false;
     }
-    true
 }
 
-/// Asks the runner for a picture of the sheet on `window`'s window in front, named `name`.
+pub(super) fn tab_bar(name: &str) {
+    if let Some(window) = front("tabbar") {
+        say!("tabbar {name}: {}", window.probe().tab_bar_state());
+    }
+}
+
+pub(super) fn tabs(name: &str) {
+    if let Some(window) = front("tabs") {
+        for line in window.probe().groups_state() {
+            say!("tabs {name}: {line}");
+        }
+    }
+}
+
+/// Fails `step` without one.
+fn ns_window(step: &str) -> Option<objc2::rc::Retained<objc2_app_kit::NSWindow>> {
+    let window = front(step)?.front_ns_window();
+    if window.is_none() {
+        fail(format!("no window shows for {step}"));
+    }
+    window
+}
+
+pub(super) fn tab_out(_: &str) {
+    if let Some(window) = ns_window("tabout") {
+        window.moveTabToNewWindow(None);
+    }
+}
+
+pub(super) fn merge_all(_: &str) {
+    if let Some(window) = ns_window("mergeall") {
+        window.mergeAllWindows(None);
+    }
+}
+
+pub(super) fn toggle_full_screen(_: &str) {
+    if let Some(window) = ns_window("togglefullscreen") {
+        window.toggleFullScreen(None);
+    }
+}
+
+pub(super) fn sidebar_width(width: &str) {
+    if let (Some(width), Some(window)) = (number("sidebarwidth", width), front("sidebarwidth")) {
+        window.probe().set_sidebar_width(width);
+    }
+}
+
+pub(super) fn window_size(size: &str) {
+    if let (Some((width, height)), Some(window)) = (pair("windowsize", size, 'x'), front("windowsize")) {
+        window.probe().set_size(width, height);
+    }
+}
+
+pub(super) fn full_screen(name: &str) {
+    if let Some(window) = front("fullscreen") {
+        say!("fullscreen {name}: {}", window.probe().full_screen_state());
+    }
+}
+
+pub(super) fn toolbar_slide(by: &str) {
+    if let (Some(by), Some(window)) = (number("toolbarslide", by), front("toolbarslide")) {
+        window.probe().slide_toolbar(by);
+    }
+}
+
+pub(super) fn gear(_: &str) {
+    if let Some(window) = front("gear") {
+        say!("gear: {:?}", window.probe().press_settings());
+    }
+}
+
+pub(super) fn plus_menu(name: &str) {
+    if let Some(window) = front("plusmenu") {
+        say!("plusmenu {name}: {}", window.probe().plus_menu_entries().join(" | "));
+    }
+}
+
+pub(super) fn plus(title: &str) {
+    if let Some(window) = front("plus") {
+        let chosen = window.probe().choose_plus_entry(title);
+        say!("plus {title}: {chosen}");
+    }
+}
+
+pub(super) fn toolbar(name: &str) {
+    if let Some(window) = front("toolbar") {
+        say!("toolbar {name}: {}", window.probe().toolbar_state());
+    }
+}
+
+pub(super) fn sheet_shot(name: &str) {
+    if let Some(window) = front("sheetshot") {
+        shoot_sheet(&window, name);
+    }
+}
+
+pub(super) fn sheet_close(_: &str) {
+    let Some(window) = ns_window("sheetclose") else { return };
+    match window.attachedSheet() {
+        Some(sheet) => window.endSheet_returnCode(&sheet, objc2_app_kit::NSModalResponseCancel),
+        None => fail("no sheet to close"),
+    }
+}
+
+pub(super) fn recent(name: &str) {
+    say!("recent {name}: {:?}", crate::recent::folders());
+}
+
+pub(super) fn row(spec: &str) {
+    let Some((action, index)) = spec.split_once('.') else {
+        return fail(format!("row needs <new|rename|close|trust>.<index>, not {spec}"));
+    };
+    let action = match action {
+        "new" => RowAction::NewTab,
+        "close" => RowAction::Close,
+        "rename" => RowAction::Rename,
+        "trust" => RowAction::ToggleTrust,
+        other => return fail(format!("no row action {other}")),
+    };
+    let (Some(index), Some(window)) = (number::<usize>("row", index), front("row")) else {
+        return;
+    };
+    match window.workspaces().get(index) {
+        Some(workspace) => window.row_action(workspace.id, action),
+        None => fail(format!("no sidebar row {index}")),
+    }
+}
+
+pub(super) fn workspace(path: &str) {
+    let path = match path.strip_prefix('~') {
+        Some(rest) => ide_core::home().join(rest.trim_start_matches('/')),
+        None => path.into(),
+    };
+    if let Some(window) = front("workspace") {
+        window.open_workspace(path);
+    }
+}
+
+pub(super) fn rename(spec: &str) {
+    let Some((index, name)) = spec.split_once('=') else {
+        return fail(format!("rename needs <index>=<name>, not {spec}"));
+    };
+    let (Some(index), Some(window)) = (number::<usize>("rename", index), front("rename")) else {
+        return;
+    };
+    match window.workspaces().get(index) {
+        Some(workspace) => window.set_workspace_name(workspace.id, name),
+        None => fail(format!("no sidebar row {index}")),
+    }
+}
+
+pub(super) fn name_rename(index: &str) {
+    let (Some(at), Some(window)) = (number("namerename", index), front("namerename")) else {
+        return;
+    };
+    match window.probe().front_sidebar() {
+        Some((sidebar, _)) => {
+            let (pencils, renames) = sidebar.click_name(at);
+            say!("namerename {index}: pencils {pencils:?}, renames {renames}");
+        }
+        None => fail("no sidebar for namerename"),
+    }
+}
+
+pub(super) fn row_move(spec: &str) {
+    if let (Some((from, to)), Some(window)) = (pair("rowmove", spec, '.'), front("rowmove")) {
+        window.probe().drag_row(from, to);
+    }
+}
+
+pub(super) fn tab_move(spec: &str) {
+    let (Some((from, to)), Some(window)) = (pair::<usize>("tabmove", spec, '.'), front("tabmove")) else {
+        return;
+    };
+    let probe = window.probe();
+    match probe.front_group_tabs().get(from) {
+        Some(tab) => probe.move_tab(*tab, to),
+        None => fail(format!("no tab {from} in the tab bar")),
+    }
+}
+
 fn shoot_sheet(window: &crate::window::Window, name: &str) {
     let sheet = window.front_ns_window().and_then(|ns_window| ns_window.attachedSheet());
     match sheet {
         Some(sheet) => {
             let dir = std::env::var_os("TAPA_SELFTEST_DIR")
                 .map_or_else(|| std::path::PathBuf::from("target/selftest"), std::path::PathBuf::from);
-            println!(
+            say!(
                 "shot {} {}",
                 sheet.windowNumber(),
                 dir.join(format!("{name}.png")).display()
             );
         }
-        None => println!("sheetshot {name}: no sheet"),
+        None => fail(format!("no sheet for sheetshot:{name}")),
     }
 }
 
@@ -137,7 +216,7 @@ fn print_sidebar(window: &crate::window::Window, name: &str) {
     for workspace in window.workspaces() {
         let row = workspace.entry();
         let mark = if selected == Some(row.id) { "*" } else { " " };
-        println!(
+        say!(
             "sidebar {name}: {mark} {} | {} | {:?} | {}",
             row.name,
             row.detail(&home),
@@ -147,7 +226,7 @@ fn print_sidebar(window: &crate::window::Window, name: &str) {
         for tab in workspace.tabs() {
             let entry = tab.entry();
             let mark = if front_tab == Some(tab.id) { "*" } else { " " };
-            println!(
+            say!(
                 "sidebar {name}:     {mark} {} | {} | {:?} | {:?}",
                 entry.heading(&home),
                 entry.detail(&home),

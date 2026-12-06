@@ -5,10 +5,9 @@ use std::process::Command;
 
 use crate::{root, run, target_dir};
 
-/// The edge lengths an icon set holds, each also at twice the size.
+/// Each also at twice the size.
 const SIZES: [u32; 5] = [16, 32, 128, 256, 512];
 
-/// Renders the icon set and joins it into the icon file.
 pub(crate) fn build() -> Result<(), String> {
     let source = root().join("assets/logo/app-icon.svg");
     let set = target_dir().join("AppIcon.iconset");

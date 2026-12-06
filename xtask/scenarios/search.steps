@@ -1,0 +1,7 @@
+# Searching the terminal's text leaves the screen as it was.
+type:echo alpha; echo needle-$((1+1)); echo beta\n
+expect:needle-2
+search:needle-2
+text:after
+expectout:"needle-2"
+expectout:"beta"

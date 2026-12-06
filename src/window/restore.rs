@@ -1,5 +1,4 @@
-//! A window stored as the app quits and opened again at the next start (F71), with its workspaces, their tabs as
-//! windows of each workspace's tab group, the windows dragged out of a group, and the sidebar.
+//! A window stored as the app quits and opened again at the next start (F71).
 
 use ide_ui_common::workspace_host::TabId;
 use std::cell::{Cell, RefCell};
@@ -8,14 +7,16 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use ide_core::panes::layout::{Layout, Node, WindowTab};
+use ide_ui_common::util::FlagGuard;
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use term_ui_panes::Panes;
 
+use super::flags::Lowers;
 use super::frame::Look;
 use super::frames::{Frames, RestoredFrame};
 use super::{Window, geometry, session};
 use crate::restore::{Budget, SavedGroup, SavedSession, SavedWindow, SavedWorkspace, put_rows};
-use crate::state::{app, try_app};
+use crate::state::app;
 use crate::tab::Tab;
 use crate::workspace::Workspace;
 use ide_restore::plan::{self as rules, Hosted, Keep, Plan, Shells};
@@ -33,7 +34,7 @@ fn start_next_shell_tab() {
     }
     let next = RESTORED_SHELLS.with(|shells| shells.borrow_mut().next_due());
     if let Some((window, tab)) = next {
-        if let Some(window) = try_app().and_then(|app| app.window(window))
+        if let Some(window) = crate::window::by_id(window)
             && let Some(tab) = window.tab(tab)
         {
             window.frames.build_waiting(&tab, window.selected_tab_id());
@@ -44,8 +45,7 @@ fn start_next_shell_tab() {
 }
 
 impl Window {
-    /// The window as it is now, with up to `lines` rows of history per session, without its Terminal; none for a
-    /// window that neither shows nor holds a workspace the user keeps.
+    /// Leaves out the Terminal; none for a window that neither shows nor holds a workspace the user keeps.
     pub(crate) fn snapshot(&self, lines: usize, budget: &mut Budget) -> Option<SavedWindow> {
         self.sync_order();
         let budget = RefCell::new(budget);
@@ -77,12 +77,10 @@ impl Window {
         })
     }
 
-    /// Opens `saved` again: a new Terminal, then its workspaces, tabs and panes with shells in their folders, each tab
-    /// in its window, at its frame while that is on a screen.
     pub(crate) fn reopen(saved: &SavedWindow) -> Rc<Window> {
         let window = Window::empty();
-        window.restoring.set(true);
-        let scratch = window.workspaces.add_scratch();
+        let restoring = FlagGuard::raise(&window.restoring);
+        let scratch = window.add_scratch();
         let look = Look {
             collapsed: saved.sidebar_hidden,
             width: saved
@@ -136,7 +134,7 @@ impl Window {
                 reopen.separate(&workspace, &stored.separate);
             }
         }
-        window.restoring.set(false);
+        drop(restoring);
         reopen.queue_shells();
         window.workspaces.select(selected);
         window.show_workspace(selected, None);
@@ -149,7 +147,7 @@ impl Window {
         window
     }
 
-    /// Whether the hosted tabs of workspaces off screen are still to come back, before which nothing is stored.
+    /// Nothing is stored before they came back.
     pub(crate) fn hosting_later(&self) -> bool {
         self.hosting_later.get()
     }
@@ -163,27 +161,25 @@ impl Window {
     }
 }
 
-/// A window opening again from what was stored, with the sidebar its tabs' windows show and where they go.
 struct Reopen<'a> {
     window: &'a Rc<Window>,
     look: Look,
-    /// The stored frame while it is on a screen, else where the first window built went.
     place: Cell<Option<NSRect>>,
 }
 
 impl Reopen<'_> {
-    /// Adds the workspace and its tabs at the place, building their windows now for groups needed at launch.
     fn workspace(&self, stored: &SavedWorkspace, eager: bool) -> Rc<Workspace> {
         let window = self.window;
         let workspace = match &stored.remote {
             Some(target) => {
-                let remote = app().remotes.at(target.clone(), stored.base.clone());
+                let app = app();
+                let remote = app.remotes.at(target.clone(), stored.base.clone());
                 remote.connect();
-                let workspace = Rc::new(Workspace::remote(app().next_id(), remote, stored.name.clone()));
+                let workspace = Rc::new(Workspace::remote(app.next_id(), remote, stored.name.clone()));
                 window.workspaces.insert(workspace.clone());
                 workspace
             }
-            None => window.workspaces.add(stored.base.clone(), stored.name.clone()),
+            None => window.add_workspace(stored.base.clone(), stored.name.clone()),
         };
         workspace.set_trusted(stored.trusted);
         *workspace.panels.borrow_mut() = stored.panels.into();
@@ -216,7 +212,7 @@ impl Reopen<'_> {
         workspace
     }
 
-    /// Gives `front`, the workspace in front without a tab, a terminal, so that its window opens where it was.
+    /// So that its window opens where it was.
     fn terminal_in_front(&self, front: &Workspace) {
         let window = self.window;
         let tab = window.make_tab(front.base.clone(), None);
@@ -225,9 +221,6 @@ impl Reopen<'_> {
         window.attach(&tab, front.id, None, self.place.get(), Some(self.look));
     }
 
-    /// Opens the agent, browser and editor tabs of `workspace` again at their places, resuming the agents' sessions,
-    /// loading each page once its tab first shows and reading the files; a workspace left without a tab, as nothing
-    /// came back, gets a terminal.
     fn hosted(&self, workspace: &Rc<Workspace>, stored: &SavedWorkspace) {
         let window = self.window;
         let mut selected = workspace.tabs.borrow().selected_id().map(TabId::get);
@@ -257,7 +250,6 @@ impl Reopen<'_> {
         }
     }
 
-    /// Shows the windows dragged out of `workspace`'s tab group again, each group at its frame.
     fn separate(&self, workspace: &Workspace, groups: &[SavedGroup]) {
         let window = self.window;
         let tabs = workspace.tabs();
@@ -276,7 +268,6 @@ impl Reopen<'_> {
         }
     }
 
-    /// A terminal tab with the panes of `root`, each session's view in its stored folder with its history.
     fn tab(&self, root: &Node<SavedSession>) -> Option<Rc<Tab>> {
         let window = self.window;
         let mut opened: Vec<(u64, &SavedSession)> = Vec::new();
@@ -300,9 +291,7 @@ impl Reopen<'_> {
             let folder = ide_ui_terminal::find(view).map_or_else(|| saved.folder.clone(), |view| view.cwd());
             tab.add_session(view, folder);
             let Some(terminal) = tab.terminal() else { continue };
-            if let Some(session) = terminal.sessions.borrow_mut().get_mut(&view) {
-                session.title.clone_from(&saved.title);
-            }
+            terminal.set_title(view, saved.title.clone());
             if saved.focused {
                 terminal.panes.focus(view);
             }
@@ -310,7 +299,6 @@ impl Reopen<'_> {
         Some(tab)
     }
 
-    /// Has the shells of the terminal tabs start one after another, those of windows on screen first.
     fn queue_shells(&self) {
         let window = self.window;
         let mut tabs = window.workspaces.tabs();
@@ -325,15 +313,15 @@ impl Reopen<'_> {
     }
 }
 
-/// Opens the agent, browser and editor tabs of the workspaces off screen in `later` again, one workspace after each
-/// frame; nothing is stored until all are back, so that a quit before keeps them.
+/// Nothing is stored until all are back, so that a quit before keeps them.
 fn host_later(window: Rc<Window>, mut later: VecDeque<(Rc<Workspace>, SavedWorkspace)>, look: Look) {
     if crate::quit::left() {
         return;
     }
+    let hosting = Lowers::new(&window.hosting_later);
     let next = later.pop_front().filter(|_| !window.closing.get());
     let Some((workspace, stored)) = next else {
-        window.hosting_later.set(false);
+        drop(hosting);
         crate::restore::changed();
         return;
     };
@@ -342,14 +330,14 @@ fn host_later(window: Rc<Window>, mut later: VecDeque<(Rc<Workspace>, SavedWorks
         let front = workspace.tabs.borrow().selected_id();
         // A workspace that shows by now takes its tabs into its group on screen, the others keep them off screen.
         let on_screen = shown == Some(workspace.id);
-        window.restoring.set(!on_screen);
+        let restoring = (!on_screen).then(|| FlagGuard::raise(&window.restoring));
         let reopen = Reopen {
             window: &window,
             look,
             place: Cell::new(None),
         };
         reopen.hosted(&workspace, &stored);
-        window.restoring.set(false);
+        drop(restoring);
         if let Some(shown) = shown {
             window.workspaces.select(shown);
         }
@@ -357,13 +345,12 @@ fn host_later(window: Rc<Window>, mut later: VecDeque<(Rc<Workspace>, SavedWorks
             window.select(front.get());
         }
     }
+    hosting.keep();
     ide_core::main_thread::after_frame(move || host_later(window, later, look));
     // The next frame comes only with the run loop's next turn, which this empty job brings about.
     ide_core::main_soon(|| {});
 }
 
-/// The tab groups on screen of `workspace` but the one with its tab in front, by the places of their tabs among
-/// `kept`, the ids of the tabs stored in their order.
 fn separate_groups(frames: &Frames, workspace: &Workspace, kept: &[u64]) -> Vec<SavedGroup> {
     let tabs: Vec<u64> = workspace.tabs().iter().map(|tab| tab.id).collect();
     let front = workspace.tabs.borrow().selected_id().map(TabId::get);
@@ -373,8 +360,6 @@ fn separate_groups(frames: &Frames, workspace: &Workspace, kept: &[u64]) -> Vec<
     })
 }
 
-/// What is stored of `workspace`, also without tabs: its tabs with their panes, sessions and history; and the ids of
-/// the tabs stored, in their order. Nothing of the Terminal.
 fn snapshot_workspace(
     workspace: &Workspace,
     lines: usize,
@@ -409,8 +394,6 @@ fn snapshot_workspace(
     Some((stored, kept.ids))
 }
 
-/// What `tab` of workspace `workspace` keeps: an agent's session, an editor's file or a browser's page, else a
-/// terminal's panes with up to `lines` rows of history per session.
 fn keep(workspace: u64, tab: &Tab, lines: usize, budget: &RefCell<&mut Budget>) -> Option<Keep<Node<SavedSession>>> {
     if let Some(session) = tab.as_hosted().and_then(|hosted| crate::agent::kept(&hosted.key()?)) {
         return Some(Keep::Agent(session));
@@ -427,7 +410,7 @@ fn keep(workspace: u64, tab: &Tab, lines: usize, budget: &RefCell<&mut Budget>) 
 fn snapshot_tab(tab: &Tab, lines: usize, budget: &RefCell<&mut Budget>) -> Option<Node<SavedSession>> {
     let focused = tab.focused();
     let terminal = tab.terminal()?;
-    let sessions = terminal.sessions.borrow();
+    let sessions: std::collections::HashMap<u64, crate::tab::Session> = terminal.pane_sessions().into_iter().collect();
     terminal.panes.to_layout(&|view| {
         let known = sessions.get(&view);
         let found = ide_ui_terminal::find(view);

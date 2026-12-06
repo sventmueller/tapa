@@ -1,5 +1,4 @@
-//! The file list of a workspace's sidebar entry in the app (E22): the app is `ide-ui-files`' `Host` for where a file
-//! opens and what follows a change on disk.
+//! The file list (E22), for which the app is `ide-ui-files`' `Host`.
 
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -13,12 +12,10 @@ thread_local! {
     static STATE: Rc<ide_ui_files::State> = Rc::new(ide_ui_files::State::default());
 }
 
-/// The file lists' state in the running app.
 pub(crate) fn state() -> Rc<ide_ui_files::State> {
     STATE.with(Rc::clone)
 }
 
-/// The app as the file lists' host.
 struct FilesHost;
 
 static HOST: FilesHost = FilesHost;
@@ -74,7 +71,7 @@ impl ide_ui_files::Host for FilesHost {
     }
 }
 
-/// Hands the file lists their host; once, before the first window opens.
+/// Once, before the first window opens.
 pub(crate) fn install() {
     ide_ui_files::install(&HOST);
 }

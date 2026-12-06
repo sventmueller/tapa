@@ -1,0 +1,15 @@
+# The Git panel of a fresh repository: stage and commit.
+gitrepo:/tmp/tapa-selftest-repo
+expectout:gitrepo: /tmp/tapa-selftest-repo
+workspace:/tmp/tapa-selftest-repo
+panel:git
+gitpanel:fresh
+expectout:on Some("main")
+expectout:a.txt
+gitstage:a.txt
+gitpanel:staged
+expectout:staged ["a.txt"]
+gitcommit:Add a.txt
+gitpanel:committed
+expectout:staged []
+expectout:commits 2

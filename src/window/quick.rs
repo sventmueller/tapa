@@ -1,6 +1,5 @@
-//! The quick terminal's window (F45): a panel without a frame that slides in from an edge of the active screen above
-//! other apps' windows, also over a full-screen space, without making the app active, and slides away again; its
-//! sessions run on while it is hidden.
+//! The quick terminal's window (F45): a panel without a frame that slides in above other apps' windows, also over a
+//! full-screen space, without making the app active.
 
 use ide_ui_common::workspace_host::TabId;
 use std::rc::Rc;
@@ -19,10 +18,10 @@ use objc2_foundation::{NSRect, NSSize};
 use super::delegate::Delegate;
 use super::{Window, session};
 use crate::quick::{Edge, frames};
-use crate::state::{app, try_app};
+use crate::state::app;
 use crate::tab::TabContent;
 
-/// How long sliding in or out takes.
+/// In seconds.
 const SLIDE: f64 = 0.18;
 
 define_class!(
@@ -45,14 +44,12 @@ define_class!(
     }
 );
 
-/// The quick terminal's panel, one workspace with one tab and no lists (F45).
 pub(super) struct Quick {
     panel: Retained<NSWindow>,
     _delegate: Retained<Delegate>,
 }
 
 impl Quick {
-    /// The panel of window `window`, showing `content`, off screen until it slides in.
     fn new(mtm: MainThreadMarker, window: u64, content: Option<Retained<NSView>>) -> Quick {
         let style =
             NSWindowStyleMask::Borderless | NSWindowStyleMask::NonactivatingPanel | NSWindowStyleMask::Resizable;
@@ -91,37 +88,30 @@ impl Quick {
         }
     }
 
-    /// The panel.
     pub(super) fn panel(&self) -> Retained<NSWindow> {
         self.panel.clone()
     }
 
-    /// Whether `ns_window` is the panel.
     pub(super) fn owns(&self, ns_window: &NSWindow) -> bool {
         std::ptr::eq(&*self.panel, ns_window)
     }
 
-    /// Whether it shows.
     fn shown(&self) -> bool {
         self.panel.isVisible()
     }
 
-    /// Whether it shows with the keyboard, so the hotkey hides it.
     fn in_front(&self) -> bool {
         self.panel.isVisible() && self.panel.isKeyWindow()
     }
 
-    /// Names the panel `title`.
     pub(super) fn show_title(&self, title: &str) {
         self.panel.setTitle(&ide_ui_common::util::ns(title));
     }
 
-    /// Closes the panel, as its window closes.
     pub(super) fn close(&self) {
         self.panel.close();
     }
 
-    /// Slides in on the screen under the pointer and takes the keyboard.
     fn slide_in(&self, mtm: MainThreadMarker) {
         crate::quick::next_slide();
         let (shown, hidden) = place(mtm);
@@ -133,7 +123,6 @@ impl Quick {
         animate(&self.panel, shown, mtm, None);
     }
 
-    /// Slides out and hides, unless window `window`'s next slide began meanwhile; its sessions run on.
     fn slide_out(&self, mtm: MainThreadMarker, window: u64) {
         if !self.panel.isVisible() {
             return;
@@ -143,7 +132,7 @@ impl Quick {
         let done = RcBlock::new(move || {
             ide_core::guarded((), || {
                 if crate::quick::slide() == slide
-                    && let Some(window) = try_app().and_then(|app| app.window(window))
+                    && let Some(window) = crate::window::by_id(window)
                     && let Some(quick) = window.quick.get()
                 {
                     quick.panel.orderOut(None);
@@ -153,21 +142,18 @@ impl Quick {
         animate(&self.panel, hidden, mtm, Some(&done));
     }
 
-    /// The settings changed: while it shows it takes its new place at once.
     pub(super) fn follow_config(&self, mtm: MainThreadMarker) {
         if self.panel.isVisible() {
             self.panel.setFrame_display(place_on(mtm, self.panel.screen()).0, true);
         }
     }
 
-    /// The panel of window `window` lost the keyboard: it slides away where the settings say so, unless an alert or a
-    /// window of its own took it.
     pub(super) fn resigned(&self, window: u64) {
         if !app().config().quick_terminal.autohide {
             return;
         }
         ide_core::main_soon(move || {
-            let Some(window) = try_app().and_then(|app| app.window(window)) else {
+            let Some(window) = crate::window::by_id(window) else {
                 return;
             };
             let Some(quick) = window.quick.get() else { return };
@@ -186,12 +172,11 @@ impl Quick {
 }
 
 impl Window {
-    /// Opens the quick terminal with one workspace of one tab, hidden until `slide_in`.
     pub(crate) fn open_quick() -> Rc<Window> {
         let config = app().config();
         let window = Window::empty();
         let folder = session::start_folder(&config, None, config.window.inherit_directory.window);
-        let workspace = window.workspaces.add(folder.clone(), None);
+        let workspace = window.add_workspace(folder.clone(), None);
         let tab = window.make_tab(folder, None);
         workspace.tabs.borrow_mut().push(tab.clone());
         workspace.select_tab(TabId::new(tab.id));
@@ -204,29 +189,24 @@ impl Window {
         window
     }
 
-    /// Whether this is the quick terminal.
     pub(crate) fn is_quick(&self) -> bool {
         self.quick.get().is_some()
     }
 
-    /// Whether this is the quick terminal and it shows with the keyboard, so the hotkey hides it.
     pub(crate) fn quick_in_front(&self) -> bool {
         self.quick.get().is_some_and(Quick::in_front)
     }
 
-    /// Whether this is a window the user sees: any but a hidden quick terminal.
     pub(crate) fn is_shown(&self) -> bool {
         self.quick.get().is_none_or(Quick::shown)
     }
 
-    /// Slides the quick terminal in on the screen under the pointer and gives it the keyboard.
     pub(crate) fn slide_in(&self) {
         let Some(quick) = self.quick.get() else { return };
         quick.slide_in(self.mtm);
         self.focus_active();
     }
 
-    /// Slides the quick terminal out and hides it; its sessions run on.
     pub(crate) fn slide_out(&self) {
         if let Some(quick) = self.quick.get() {
             quick.slide_out(self.mtm, self.id());
@@ -234,7 +214,6 @@ impl Window {
     }
 }
 
-/// The quick terminal's frames on the screen under the pointer: showing, and just past its edge.
 fn place(mtm: MainThreadMarker) -> (NSRect, NSRect) {
     let pointer = NSEvent::mouseLocation();
     let screen = NSScreen::screens(mtm).iter().find(|screen| {
@@ -275,7 +254,7 @@ fn reduce_motion(_mtm: MainThreadMarker) -> bool {
     NSWorkspace::sharedWorkspace().accessibilityDisplayShouldReduceMotion()
 }
 
-/// Moves `panel` to `frame`, sliding unless the user asked for reduced motion (F73), then runs `done`.
+/// Honours reduced motion (F73).
 fn animate(panel: &NSWindow, frame: NSRect, mtm: MainThreadMarker, done: Option<&RcBlock<dyn Fn()>>) {
     if reduce_motion(mtm) {
         panel.setFrame_display(frame, true);

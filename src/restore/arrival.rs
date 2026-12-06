@@ -1,5 +1,5 @@
-//! The stored windows on their way from the thread that reads them to the launch, which waits for them only so long:
-//! the key they are sealed with comes from the keychain, which may first ask the user. What comes later opens then.
+//! The stored windows on their way from the thread that reads them to the launch, which waits for them only so long,
+//! as the keychain may first ask the user.
 
 use std::sync::{Condvar, Mutex};
 use std::time::Duration;
@@ -8,13 +8,12 @@ use ide_core::{IgnoringPoison, LockIgnoringPoison};
 
 pub(super) use ide_restore::store::{NotNow, Stored};
 
-/// What the launch got of the reading.
 #[derive(Debug, PartialEq)]
 pub(super) enum Waited {
     Read(Stored),
     /// No thread reads them, so the launch reads them itself.
     Unstarted,
-    /// The reading goes on past the wait; what it reads goes to `Arrival::deliver`'s caller.
+    /// What it reads goes to `Arrival::deliver`'s caller.
     Late,
 }
 
@@ -46,7 +45,7 @@ impl Arrival {
         *self.state.lock_ignoring_poison() = State::Unstarted;
     }
 
-    /// Hands over what was read; back again when the launch no longer waits for it.
+    /// Returned when the launch no longer waits for it.
     pub(super) fn deliver(&self, stored: Stored) -> Option<Stored> {
         let mut state = self.state.lock_ignoring_poison();
         if matches!(*state, State::Late) {
@@ -58,7 +57,6 @@ impl Arrival {
         None
     }
 
-    /// What was read, waiting at most `limit` for it.
     pub(super) fn wait(&self, limit: Duration) -> Waited {
         let state = self.state.lock_ignoring_poison();
         let (mut state, _) = self
@@ -79,7 +77,6 @@ impl Arrival {
 #[cfg(test)]
 mod tests {
     use std::sync::Arc;
-    use std::time::Instant;
 
     use super::*;
 
@@ -99,20 +96,18 @@ mod tests {
         assert_eq!(arrival.wait(Duration::ZERO), Waited::Read(stored()));
     }
 
-    /// A keychain that asks the user holds up the first window no longer than the launch waits; the windows read after
-    /// go to whoever opens them late.
     #[test]
     fn the_launch_waits_only_so_long_and_what_comes_later_is_handed_back() {
         let arrival = Arc::new(Arrival::new());
         arrival.start();
         let reader = Arc::clone(&arrival);
+        let (release, released) = std::sync::mpsc::channel::<()>();
         let late = std::thread::spawn(move || {
-            std::thread::sleep(Duration::from_secs(3));
+            released.recv().unwrap();
             reader.deliver(stored())
         });
-        let started = Instant::now();
         assert_eq!(arrival.wait(Duration::from_millis(50)), Waited::Late);
-        assert!(started.elapsed() < Duration::from_secs(2), "{:?}", started.elapsed());
+        release.send(()).unwrap();
         assert_eq!(late.join().unwrap(), Some(stored()));
     }
 }

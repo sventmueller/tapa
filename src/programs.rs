@@ -1,9 +1,7 @@
-//! The names the app gives what runs in front of a session: in the question before closing ends it (F213), in the
-//! activity view and in the tab switcher.
+//! The names the app gives what runs in front of a session (F213).
 
 use ide_terminal::{Agent, Foreground};
 
-/// The name of a coding agent as its command is typed.
 pub(crate) fn agent_name(agent: Agent) -> &'static str {
     match agent {
         Agent::Claude => "claude",
@@ -14,8 +12,6 @@ pub(crate) fn agent_name(agent: Agent) -> &'static str {
     }
 }
 
-/// The program that runs while `front` is in front, which closing the session would end; none while the shell waits or
-/// nobody knows.
 pub(crate) fn running(front: Foreground) -> Option<String> {
     match front {
         Foreground::Agent(agent) => Some(agent_name(agent).to_string()),
@@ -24,7 +20,6 @@ pub(crate) fn running(front: Foreground) -> Option<String> {
     }
 }
 
-/// What the tab switcher names `front` by: also the shell, nothing where nobody knows.
 pub(crate) fn listed(front: Foreground) -> String {
     match front {
         Foreground::Agent(agent) => agent_name(agent).to_string(),

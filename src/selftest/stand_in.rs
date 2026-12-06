@@ -1,16 +1,13 @@
 //! The stand-ins the self-test's agent tabs talk to instead of the real CLIs, so that no agent installed on the Mac
-//! ever starts and nothing leaves it: a shell script as `claude` that keeps its arguments and every line the app
-//! writes and plays a turn with an edit to approve, and this program itself as Codex's app-server, OpenCode's server
-//! and an ACP agent, which it becomes with `TAPA_STAND_IN` set.
+//! ever starts and nothing leaves it.
 
 use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 
-/// The variable that makes this program a stand-in: `codex`, `opencode` or `acp:<scenario>`.
+/// `codex`, `opencode` or `acp:<scenario>`.
 const VARIABLE: &str = "TAPA_STAND_IN";
 
-/// The session id of the stand-in's frames.
 const SESSION: &str = "51e1f7e5-4000-4000-8000-0000000000aa";
 
 const SCRIPT: &str = r#"#!/bin/sh
@@ -41,7 +38,6 @@ while IFS= read -r line; do
 done
 "#;
 
-/// Becomes the stand-in `TAPA_STAND_IN` names; the exit code, or none when the variable is not set.
 pub(crate) fn run() -> Option<i32> {
     let which = std::env::var(VARIABLE).ok()?;
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -69,14 +65,12 @@ pub(crate) fn run() -> Option<i32> {
     Some(code)
 }
 
-/// The folder of the stand-ins: the script, its frames and what it saw.
 pub(crate) fn dir() -> PathBuf {
     std::env::var_os("TAPA_SELFTEST_DIR")
         .map_or_else(|| PathBuf::from("target/selftest"), PathBuf::from)
         .join("agent-stand-in")
 }
 
-/// Writes the `claude` stand-in for a workspace in `cwd`; its program.
 pub(crate) fn claude(cwd: &Path) -> std::io::Result<PathBuf> {
     let dir = dir();
     std::fs::create_dir_all(&dir)?;
@@ -91,7 +85,6 @@ pub(crate) fn claude(cwd: &Path) -> std::io::Result<PathBuf> {
     Ok(program)
 }
 
-/// The arguments the `claude` stand-in was last started with.
 pub(crate) fn claude_args() -> Vec<String> {
     std::fs::read_to_string(dir().join("args.txt"))
         .unwrap_or_default()
@@ -100,7 +93,7 @@ pub(crate) fn claude_args() -> Vec<String> {
         .collect()
 }
 
-/// The environment the program's own stand-ins start with: `which` and a PATH without anything installed.
+/// A PATH without anything installed.
 pub(crate) fn env(which: &str) -> Vec<(String, String)> {
     vec![
         (VARIABLE.into(), which.into()),
@@ -142,8 +135,7 @@ fn message(n: u32, content: &Value) -> Value {
            "parent_tool_use_id": null, "session_id": SESSION, "uuid": uuid(n)})
 }
 
-/// The turn's start, an edit of `hello.txt`, and a moment later, so that the turn shows as running first, its ask
-/// for approval.
+/// The ask for approval comes a moment later, so that the turn shows as running first.
 fn first_turn(cwd: &Path) -> (Vec<Value>, Vec<Value>) {
     let input = json!({"file_path": cwd.join("hello.txt"), "old_string": "hello", "new_string": "hello there"});
     let now = vec![
@@ -165,7 +157,6 @@ fn first_turn(cwd: &Path) -> (Vec<Value>, Vec<Value>) {
     (now, later)
 }
 
-/// What follows the answer: the edit's result and a short reply that ends the turn.
 fn after_answer(cwd: &Path) -> Vec<Value> {
     vec![
         json!({"type": "user", "message": {"role": "user", "content": [{"tool_use_id": "toolu_edit",

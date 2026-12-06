@@ -1,0 +1,4 @@
+# A browser tab on a page the self-test serves.
+browser:local
+page:served
+expectout:JavaScript ran

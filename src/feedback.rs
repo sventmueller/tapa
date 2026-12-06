@@ -1,12 +1,10 @@
-//! The Help menu's way from the app to the project on GitHub, as in Dango and Splat: the problem form filled in with
-//! what the app knows about itself, a new idea among the discussions, and the repository.
+//! The Help menu's way from the app to the project on GitHub, as in Dango and Splat.
 
 use ide_ui_common::util::ns;
 use objc2_app_kit::NSWorkspace;
 use objc2_foundation::{NSBundle, NSProcessInfo, NSString, NSURL};
 use term_product::REPOSITORY;
 
-/// A page of the project on GitHub.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Page {
     Problem,
@@ -16,11 +14,10 @@ pub(crate) enum Page {
 
 #[cfg(feature = "selftest")]
 thread_local! {
-    /// The pages the self-test asked for, which it records instead of starting a browser.
+    /// Recorded instead of starting a browser.
     static OPENED: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
-/// Opens `page` in the user's browser, where they are signed in to GitHub.
 pub(crate) fn open(page: Page) {
     let address = address(page);
     #[cfg(feature = "selftest")]
@@ -32,7 +29,6 @@ pub(crate) fn open(page: Page) {
     }
 }
 
-/// The pages the self-test asked for since the last call.
 #[cfg(feature = "selftest")]
 pub(crate) fn take_opened() -> Vec<String> {
     OPENED.with(std::cell::RefCell::take)
@@ -46,7 +42,6 @@ fn address(page: Page) -> String {
     }
 }
 
-/// The problem form with the app's version, the version of macOS and the kind of Mac filled in.
 fn problem_form() -> String {
     let version = NSBundle::mainBundle()
         .objectForInfoDictionaryKey(&ns("CFBundleShortVersionString"))
@@ -87,6 +82,7 @@ mod tests {
     #[test]
     fn the_idea_form_is_a_category_the_discussion_templates_know() {
         assert!(address(Page::Idea).ends_with("?category=ideas"));
+        assert_eq!(address(Page::Repository), REPOSITORY);
         assert!(include_str!("../.github/DISCUSSION_TEMPLATE/ideas.yml").contains("body:"));
     }
 }

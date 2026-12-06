@@ -6,10 +6,8 @@ use std::path::{Path, PathBuf};
 
 use crate::root;
 
-/// The most lines a Rust file may have; a longer one is two files.
 const MOST_LINES: usize = 1000;
 
-/// The Rust files below `dir`, without build output, vendored code, fuzz targets and hidden folders.
 pub(crate) fn rust_files(dir: &Path, into: &mut Vec<PathBuf>) {
     files_with(dir, &["rs"], into);
 }
@@ -33,7 +31,6 @@ fn files_with(dir: &Path, extensions: &[&str], into: &mut Vec<PathBuf>) {
     }
 }
 
-/// Fails with every file that breaks a rule.
 pub(crate) fn check() -> Result<(), String> {
     let mut files = Vec::new();
     for dir in ["src", "crates", "xtask"] {
@@ -59,8 +56,7 @@ pub(crate) fn check() -> Result<(), String> {
     }
 }
 
-/// Every line of the app and its crates outside `term-product` that holds the product's name (E19), in code or in a
-/// shell script, comments aside.
+/// Outside `term-product` (E19), in code or in a shell script, comments aside.
 fn product_names() -> Result<Vec<String>, String> {
     let mut files = Vec::new();
     for dir in ["src", "crates"] {

@@ -1,15 +1,12 @@
-//! The menu bar as a table: the menus in the order macOS apps have them, App, Shell (Terminal's name for File), Edit,
-//! View, Window and Help, with AppKit's standard items and the actions of the key bindings (F167).
+//! The menu bar as a table, in the order macOS apps have it (F167); Shell is Terminal's name for File.
 
 use objc2::runtime::Sel;
 use objc2::sel;
 use splat_i18n::{t, tf};
 use term_config::Action;
 
-/// One entry of a menu.
 #[derive(Debug)]
 pub(super) enum Entry {
-    /// An action of the key bindings, with the title the settings and the palette show and the shortcut bound to it.
     Action(Action),
     /// An item AppKit sends along the responder chain, with a fixed shortcut.
     Standard(String, Sel, &'static str),
@@ -22,17 +19,14 @@ pub(super) enum Entry {
     /// The Services menu, which AppKit fills.
     Services,
     Separator,
-    /// A submenu.
     Menu(String, Vec<Entry>),
     /// A hidden item with an action of AppKit's, so that AppKit adds no item of its own for it.
     Hidden(Sel),
 }
 
-/// What builds an item of a UI crate.
 pub(super) type MakeItem =
     fn(objc2::MainThreadMarker, &dyn Fn(&str) -> String) -> objc2::rc::Retained<objc2_app_kit::NSMenuItem>;
 
-/// The menus of the menu bar, each with its title.
 pub(super) fn layout(name: &str) -> Vec<(String, Vec<Entry>)> {
     vec![
         (name.to_string(), app(name)),

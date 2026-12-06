@@ -1,27 +1,21 @@
-//! The interface texts (E3): each crate keeps the entries of its own texts in `strings/<language>.strings`; this
-//! joins them into the app's `resources/<language>.lproj/Localizable.strings` and checks that every German key the
-//! code uses has its English entry, and that every language translates every English entry with the same
-//! placeholders.
+//! The interface texts (E3): joins each crate's `strings/<language>.strings` into the app's resources and checks them.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use crate::root;
 
-/// The interface languages, the same as Splat's (F191). macOS picks one of them from the user's preferred languages
-/// by its `.lproj` folder; German is the key and needs no file.
+/// The interface languages (F191); macOS picks one by its `.lproj` folder, and German is the key and needs no file.
 pub(crate) const LANGUAGES: [&str; 35] = [
     "ar", "ca", "cs", "da", "de", "el", "en", "es", "fi", "fr", "he", "hi", "hr", "hu", "id", "it", "ja", "ko", "ms",
     "nl", "no", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sl", "sv", "th", "tr", "uk", "vi", "zh-Hans", "zh-Hant",
 ];
 
-/// The language the keys are written in.
 const SOURCE: &str = "de";
 
 type Entries = BTreeMap<String, String>;
 
-/// The folders whose code and `strings/` count: the app's, each crate's and those of the crates Tapa takes from Dango
-/// (E28), which bring their texts along.
+/// The app's, each own crate's and the Dango crates' Tapa takes (E28), which bring their texts along.
 fn parts() -> Vec<PathBuf> {
     let mut parts = vec![root()];
     if let Ok(entries) = std::fs::read_dir(root().join("crates")) {
@@ -34,7 +28,6 @@ fn parts() -> Vec<PathBuf> {
     parts
 }
 
-/// The paths of the crates `manifest` takes from `../dango/crates`.
 fn shared_crates(manifest: &str) -> Vec<String> {
     let mut paths: Vec<String> = manifest
         .lines()
@@ -47,7 +40,6 @@ fn shared_crates(manifest: &str) -> Vec<String> {
     paths
 }
 
-/// The entries of a `.strings` file.
 fn parse(text: &str) -> Entries {
     let mut entries = BTreeMap::new();
     for line in text.lines() {
@@ -68,7 +60,7 @@ fn parse(text: &str) -> Entries {
     entries
 }
 
-/// The text up to the next unescaped quote, still escaped, and what follows it.
+/// The text comes back still escaped.
 fn split_quoted(text: &str) -> Option<(String, &str)> {
     let mut escaped = false;
     for (at, c) in text.char_indices() {
@@ -81,7 +73,6 @@ fn split_quoted(text: &str) -> Option<(String, &str)> {
     None
 }
 
-/// The keys of `t("…")` and `tf("…", …)` in the Rust files under `dir`.
 fn keys_in(dir: &Path, into: &mut Vec<String>) {
     let Ok(entries) = std::fs::read_dir(dir) else { return };
     for entry in entries.flatten() {
@@ -119,22 +110,18 @@ fn keys_in(dir: &Path, into: &mut Vec<String>) {
     }
 }
 
-/// The `strings/` folder of one part with its entries by language.
 struct Part {
     folder: String,
     by_language: BTreeMap<String, Entries>,
 }
 
-/// What a translation lacks against the English entries of its part.
 #[derive(Default)]
 struct Gaps {
     /// Per part and key, the languages without an entry.
     missing: BTreeMap<(String, String), Vec<String>>,
     /// Per part, the languages without a file.
     no_file: BTreeMap<String, Vec<String>>,
-    /// Entries whose `{}` count or ellipsis differs from the English one.
     mismatched: Vec<String>,
-    /// Entries whose key has no English entry any more.
     stale: Vec<String>,
 }
 
@@ -144,7 +131,6 @@ fn shape(value: &str) -> (usize, bool) {
     (value.matches("{}").count(), value.contains('…'))
 }
 
-/// Compares every language of `part` with its English entries.
 fn compare(part: &Part, gaps: &mut Gaps) {
     let Some(english) = part.by_language.get("en") else {
         return;
@@ -182,7 +168,6 @@ fn compare(part: &Part, gaps: &mut Gaps) {
     }
 }
 
-/// The report of `gaps`, or none when every language has every entry.
 fn report(gaps: &Gaps) -> Option<String> {
     let translated = LANGUAGES.len() - 2;
     let mut out = String::new();
@@ -209,7 +194,6 @@ fn report(gaps: &Gaps) -> Option<String> {
     (!out.is_empty()).then_some(out)
 }
 
-/// Reads the `strings/` folder of every part and collects the keys the code uses.
 fn read_parts(used: &mut Vec<String>) -> Result<Vec<Part>, String> {
     let mut read = Vec::new();
     for path in parts() {
@@ -239,8 +223,6 @@ fn read_parts(used: &mut Vec<String>) -> Result<Vec<Part>, String> {
     Ok(read)
 }
 
-/// Joins the crates' entries into the app's resources and fails on keys without an English entry or without a
-/// translation in one of the languages.
 pub(crate) fn check() -> Result<(), String> {
     let mut used = Vec::new();
     let parts = read_parts(&mut used)?;
@@ -293,8 +275,8 @@ pub(crate) fn check() -> Result<(), String> {
     }
 }
 
-/// Per language, the entries whose German and English keys differ (not only in case) but whose translation is the same, so that a
-/// menu may show two items alike: lines of the translation and the English texts it stands for.
+/// Per language, entries whose keys differ beyond case but whose translations match, so a menu may show two items
+/// alike.
 fn alike(english: &Entries, joined: &BTreeMap<String, Entries>) -> Vec<String> {
     let mut lines = Vec::new();
     for (language, entries) in joined {
@@ -317,8 +299,7 @@ fn alike(english: &Entries, joined: &BTreeMap<String, Entries>) -> Vec<String> {
     lines
 }
 
-/// `cargo xtask strings alike`: prints what [`alike`] finds, for review; it fails on nothing, since a language may
-/// rightly use one word for two English ones.
+/// Fails on nothing, since a language may rightly use one word for two English ones.
 pub(crate) fn print_alike() -> Result<(), String> {
     let parts = read_parts(&mut Vec::new())?;
     let mut joined: BTreeMap<String, Entries> = BTreeMap::new();
