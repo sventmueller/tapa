@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Tetingkap baharu bermula dalam folder ruang kerja, anak tetingkap baharu dalam folder sesi aktif. Tab baharu sentiasa bermula dalam folder ruang kerjanya.";
 "Eine Binärdatei hat keine Abschnitte." = "Fail binari tidak mempunyai hunk.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Fail tidak dapat dibaca atau ditulis.";
+"Eine Datei wiederhergestellt, {} entfernt." = "1 fail dipulihkan, {} dikeluarkan.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Soalan sampingan yang tidak masuk ke dalam perbualan";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Soalan sampingan: ejen menjawab di sini, dan soalan mahupun jawapannya tidak masuk ke dalam perbualan.";
 "Eine neuere Version ist da." = "Versi yang lebih baharu tersedia.";
@@ -757,6 +758,7 @@
 "Header" = "Pengepala";
 "Hell" = "Cerah";
 "Hell:" = "Cerah:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Sesi ejen dalam folder ini dipaparkan di sini.";
 "Hilfe" = "Bantuan";
 "Hintergrund" = "Latar belakang";
 "Hintergrundprozesse dieser Sitzung" = "Proses Latar Belakang Sesi Ini";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Belum Ada Penyedia Disediakan";
 "Noch kein Modell" = "Belum Ada Model";
 "Noch keine Befehle bekannt" = "Belum Ada Perintah Diketahui";
+"Noch keine Sitzung" = "Belum ada sesi";
 "Noch keine Suche" = "Belum ada carian";
 "Noch nicht geladen" = "Belum dimuatkan";
 "Noch nichts zu verdichten." = "Belum ada apa-apa untuk dipadatkan.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Folder";
 "Ordner auf diesem Mac …" = "Folder pada Mac Ini…";
 "Ordner dort (leer: Home-Ordner)" = "Folder di sana (kosong: folder rumah)";
+"Ordner nicht gefunden" = "Folder tidak ditemui";
 "Ordner nicht vertraut" = "Folder Tidak Dipercayai";
 "Ordner vertrauen" = "Percayai Folder";
 "Ordner vertrauen …" = "Percayai Folder…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Kosongkan Terminal";
 "Terminal: {}" = "Terminal: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Terminal dan ejen berjalan pada komputer yang dicapai ssh dengan cara ini; salinan pada Mac ini membaca fail, Git belum ada di sana.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminal dan ejen berjalan pada komputer yang dicapai ssh dengan cara ini; salinan pada Mac ini membaca fail. Git dan program projek yang lain berjalan di sana sebaik sahaja anda membenarkannya.";
 "Test" = "Ujian";
 "Tests" = "Ujian";
 "Text" = "Teks Biasa";

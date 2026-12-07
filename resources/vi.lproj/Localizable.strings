@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Cửa sổ mới bắt đầu trong thư mục của không gian làm việc, khung mới trong thư mục của phiên đang hoạt động. Tab mới luôn bắt đầu trong thư mục của không gian làm việc của nó.";
 "Eine Binärdatei hat keine Abschnitte." = "Tệp nhị phân không có khối thay đổi.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Không thể đọc hoặc ghi một tệp.";
+"Eine Datei wiederhergestellt, {} entfernt." = "Đã khôi phục 1 tệp, đã xóa {}.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Câu hỏi bên lề không đi vào cuộc hội thoại";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Câu hỏi bên lề: tác nhân trả lời ở đây, và cả câu hỏi lẫn câu trả lời đều không đi vào cuộc hội thoại.";
 "Eine neuere Version ist da." = "Đã có phiên bản mới hơn.";
@@ -757,6 +758,7 @@
 "Header" = "Header";
 "Hell" = "Sáng";
 "Hell:" = "Sáng:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Các phiên của tác nhân trong thư mục này hiển thị tại đây.";
 "Hilfe" = "Trợ giúp";
 "Hintergrund" = "Nền";
 "Hintergrundprozesse dieser Sitzung" = "Tiến trình nền của phiên này";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Chưa thiết lập nhà cung cấp";
 "Noch kein Modell" = "Chưa có mô hình";
 "Noch keine Befehle bekannt" = "Chưa biết lệnh nào";
+"Noch keine Sitzung" = "Chưa có phiên nào";
 "Noch keine Suche" = "Chưa tìm kiếm";
 "Noch nicht geladen" = "Chưa tải";
 "Noch nichts zu verdichten." = "Chưa có gì để thu gọn.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Thư mục";
 "Ordner auf diesem Mac …" = "Thư mục trên máy Mac này…";
 "Ordner dort (leer: Home-Ordner)" = "Thư mục ở đó (trống: thư mục nhà)";
+"Ordner nicht gefunden" = "Không tìm thấy thư mục";
 "Ordner nicht vertraut" = "Thư mục chưa được tin cậy";
 "Ordner vertrauen" = "Tin cậy thư mục";
 "Ordner vertrauen …" = "Tin cậy thư mục…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Xóa sạch terminal";
 "Terminal: {}" = "Terminal: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Terminal và tác tử chạy trên máy tính mà ssh kết nối theo cách này; một bản sao trên máy Mac này đọc các tệp, ở đó chưa có Git.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminal và tác tử chạy trên máy tính mà ssh kết nối theo cách này; một bản sao trên máy Mac này đọc các tệp. Git và các chương trình khác của dự án chạy ở đó khi bạn cho phép.";
 "Test" = "Kiểm thử";
 "Tests" = "Kiểm thử";
 "Text" = "Văn bản thuần";

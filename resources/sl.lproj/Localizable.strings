@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Novo okno se začne v mapi delovnega prostora, novo podokno v mapi aktivne seje. Novi zavihki se vedno začnejo v mapi svojega delovnega prostora.";
 "Eine Binärdatei hat keine Abschnitte." = "Binarna datoteka nima odsekov.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Datoteke ni bilo mogoče prebrati ali zapisati.";
+"Eine Datei wiederhergestellt, {} entfernt." = "Obnovljena 1 datoteka, odstranjene: {}.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Vprašanje ob strani, ki ne pride v pogovor";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Vprašanje ob strani: agent odgovori tukaj, niti vprašanje niti odgovor pa ne prideta v pogovor.";
 "Eine neuere Version ist da." = "Na voljo je novejša različica.";
@@ -757,6 +758,7 @@
 "Header" = "Glave";
 "Hell" = "Svetel";
 "Hell:" = "Svetlo:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Tukaj so prikazane seje agentov v tej mapi.";
 "Hilfe" = "Pomoč";
 "Hintergrund" = "Ozadje";
 "Hintergrundprozesse dieser Sitzung" = "Procesi v ozadju te seje";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Še ni nastavljenega ponudnika";
 "Noch kein Modell" = "Še ni modela";
 "Noch keine Befehle bekannt" = "Ukazi še niso znani";
+"Noch keine Sitzung" = "Še ni sej";
 "Noch keine Suche" = "Še brez iskanja";
 "Noch nicht geladen" = "Še ni naloženo";
 "Noch nichts zu verdichten." = "Še ni ničesar za zgostiti.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Mapa";
 "Ordner auf diesem Mac …" = "Mapa na tem Macu…";
 "Ordner dort (leer: Home-Ordner)" = "Mapa tam (prazno: domača mapa)";
+"Ordner nicht gefunden" = "Mape ni bilo mogoče najti";
 "Ordner nicht vertraut" = "Mapi ne zaupate";
 "Ordner vertrauen" = "Zaupaj mapi";
 "Ordner vertrauen …" = "Zaupaj mapi …";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Počisti terminal";
 "Terminal: {}" = "Terminal: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Terminali in agenti tečejo na računalniku, do katerega ssh tako dostopa; datoteke bere kopija na tem Macu, Gita tam še ni.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminali in agenti tečejo na računalniku, do katerega ssh tako dostopa; datoteke bere kopija na tem Macu. Git in drugi programi projekta tečejo tam, ko to dovolite.";
 "Test" = "Test";
 "Tests" = "Testi";
 "Text" = "Navadno besedilo";

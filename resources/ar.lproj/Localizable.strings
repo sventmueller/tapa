@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "تبدأ النافذة الجديدة في مجلد مساحة العمل، والجزء الجديد في مجلد الجلسة النشطة. تبدأ علامات التبويب الجديدة دائمًا في مجلد مساحة عملها.";
 "Eine Binärdatei hat keine Abschnitte." = "لا يحتوي الملف الثنائي على مقاطع.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "تعذّرت قراءة ملف أو الكتابة فيه.";
+"Eine Datei wiederhergestellt, {} entfernt." = "تمت استعادة ملف واحد، وإزالة {}.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "سؤال جانبي لا يدخل في المحادثة";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "سؤال جانبي: يجيب الوكيل هنا، ولا يدخل السؤال ولا الرد في المحادثة.";
 "Eine neuere Version ist da." = "يتوفر إصدار أحدث.";
@@ -757,6 +758,7 @@
 "Header" = "الترويسات";
 "Hell" = "فاتح";
 "Hell:" = "فاتح:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "تظهر هنا جلسات الوكلاء في هذا المجلد.";
 "Hilfe" = "مساعدة";
 "Hintergrund" = "في الخلفية";
 "Hintergrundprozesse dieser Sitzung" = "العمليات في الخلفية لهذه الجلسة";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "لم يتم إعداد أي مزوّد بعد";
 "Noch kein Modell" = "لا يوجد نموذج بعد";
 "Noch keine Befehle bekannt" = "لا توجد أوامر معروفة بعد";
+"Noch keine Sitzung" = "لا توجد جلسات بعد";
 "Noch keine Suche" = "لا يوجد بحث بعد";
 "Noch nicht geladen" = "لم يتم التحميل بعد";
 "Noch nichts zu verdichten." = "لا يوجد ما يُضغط بعد.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "المجلد";
 "Ordner auf diesem Mac …" = "مجلد على هذا الـ Mac…";
 "Ordner dort (leer: Home-Ordner)" = "المجلد هناك (فارغ: مجلد الصفحة الرئيسية)";
+"Ordner nicht gefunden" = "لم يتم العثور على المجلد";
 "Ordner nicht vertraut" = "المجلد غير موثوق";
 "Ordner vertrauen" = "الوثوق بالمجلد";
 "Ordner vertrauen …" = "الوثوق بالمجلد…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "الطرفية";
 "Terminal leeren" = "مسح الطرفية";
 "Terminal: {}" = "الطرفية: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "تعمل الطرفيات والوكلاء على الكمبيوتر الذي يصل إليه ssh بهذه البيانات؛ تقرأ نسخة على هذا الـMac الملفات، ولا يتوفر Git هناك بعد.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "تعمل الطرفيات والوكلاء على الكمبيوتر الذي يصل إليه ssh بهذه البيانات؛ تقرأ نسخة على هذا الـMac الملفات. يعمل Git وبرامج المشروع الأخرى هناك بمجرد أن تسمح بذلك.";
 "Test" = "اختبار";
 "Tests" = "الاختبارات";
 "Text" = "نص عادي";

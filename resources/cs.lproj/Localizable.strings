@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Nové okno začíná ve složce pracovního prostoru, nové podokno ve složce aktivní relace. Nové panely vždy začínají ve složce svého pracovního prostoru.";
 "Eine Binärdatei hat keine Abschnitte." = "Binární soubor nemá bloky.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Soubor se nepodařilo přečíst nebo zapsat.";
+"Eine Datei wiederhergestellt, {} entfernt." = "Obnoven 1 soubor, odstraněné: {}.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Vedlejší otázka, která se do konverzace nedostane";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Vedlejší otázka: agent odpoví tady a otázka ani odpověď se do konverzace nedostanou.";
 "Eine neuere Version ist da." = "Je k dispozici novější verze.";
@@ -757,6 +758,7 @@
 "Header" = "Hlavičky";
 "Hell" = "Světlý";
 "Hell:" = "Světlý:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Zde se zobrazují relace agentů v této složce.";
 "Hilfe" = "Nápověda";
 "Hintergrund" = "Na pozadí";
 "Hintergrundprozesse dieser Sitzung" = "Procesy na pozadí této relace";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Zatím není nastaven žádný poskytovatel";
 "Noch kein Modell" = "Zatím žádný model";
 "Noch keine Befehle bekannt" = "Zatím nejsou známy žádné příkazy";
+"Noch keine Sitzung" = "Zatím žádná relace";
 "Noch keine Suche" = "Zatím žádné hledání";
 "Noch nicht geladen" = "Zatím nenačteno";
 "Noch nichts zu verdichten." = "Zatím není co zestručnit.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Složka";
 "Ordner auf diesem Mac …" = "Složka na tomto Macu…";
 "Ordner dort (leer: Home-Ordner)" = "Složka tam (prázdné: domovská složka)";
+"Ordner nicht gefunden" = "Složka nebyla nalezena";
 "Ordner nicht vertraut" = "Složka není důvěryhodná";
 "Ordner vertrauen" = "Důvěřovat složce";
 "Ordner vertrauen …" = "Důvěřovat složce…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminál";
 "Terminal leeren" = "Vymazat terminál";
 "Terminal: {}" = "Terminál: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Terminály a agenti běží na počítači, ke kterému se ssh takto připojí; soubory čte kopie na tomto Macu, Git tam zatím není.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminály a agenti běží na počítači, ke kterému se ssh takto připojí; soubory čte kopie na tomto Macu. Git a další programy projektu tam poběží, jakmile to povolíte.";
 "Test" = "Test";
 "Tests" = "Testy";
 "Text" = "Prostý text";

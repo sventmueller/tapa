@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Yeni pencere çalışma alanının klasöründe, yeni bölme etkin oturumun klasöründe başlar. Yeni sekmeler her zaman çalışma alanlarının klasöründe başlar.";
 "Eine Binärdatei hat keine Abschnitte." = "İkili dosyanın parçası olmaz.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Bir dosya okunamadı veya yazılamadı.";
+"Eine Datei wiederhergestellt, {} entfernt." = "1 dosya geri yüklendi, {} dosya kaldırıldı.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Konuşmaya girmeyen bir yan soru";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Yan soru: Ajan burada yanıtlar ve ne soru ne de yanıt konuşmaya girer.";
 "Eine neuere Version ist da." = "Daha yeni bir sürüm var.";
@@ -757,6 +758,7 @@
 "Header" = "Üstbilgiler";
 "Hell" = "Açık";
 "Hell:" = "Açık:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Bu klasördeki ajan oturumları burada görünür.";
 "Hilfe" = "Yardım";
 "Hintergrund" = "Arka planda";
 "Hintergrundprozesse dieser Sitzung" = "Bu Oturumdaki Arka Plan İşlemleri";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Henüz Sağlayıcı Ayarlanmadı";
 "Noch kein Modell" = "Henüz Model Yok";
 "Noch keine Befehle bekannt" = "Henüz Bilinen Komut Yok";
+"Noch keine Sitzung" = "Henüz oturum yok";
 "Noch keine Suche" = "Henüz arama yapılmadı";
 "Noch nicht geladen" = "Henüz yüklenmedi";
 "Noch nichts zu verdichten." = "Henüz sıkıştırılacak bir şey yok.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Klasör";
 "Ordner auf diesem Mac …" = "Bu Mac’teki Klasör…";
 "Ordner dort (leer: Home-Ordner)" = "Oradaki klasör (boş: ana klasör)";
+"Ordner nicht gefunden" = "Klasör bulunamadı";
 "Ordner nicht vertraut" = "Klasöre Güvenilmiyor";
 "Ordner vertrauen" = "Klasöre Güven";
 "Ordner vertrauen …" = "Klasöre Güven…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Terminali Temizle";
 "Terminal: {}" = "Terminal: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Terminaller ve aracılar ssh’nin bu şekilde ulaştığı bilgisayarda çalışır; dosyaları bu Mac’teki bir kopya okur, orada henüz Git yoktur.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminaller ve aracılar ssh’nin bu şekilde ulaştığı bilgisayarda çalışır; dosyaları bu Mac’teki bir kopya okur. Git ve projenin diğer programları, izin verdiğinizde orada çalışır.";
 "Test" = "Test";
 "Tests" = "Testler";
 "Text" = "Düz Metin";

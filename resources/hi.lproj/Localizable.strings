@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "नई विंडो वर्कस्पेस के फ़ोल्डर में शुरू होती है, नया पेन सक्रिय सत्र के फ़ोल्डर में। नए टैब हमेशा अपने वर्कस्पेस के फ़ोल्डर में शुरू होते हैं।";
 "Eine Binärdatei hat keine Abschnitte." = "बाइनरी फ़ाइल में कोई हंक नहीं होता।";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "किसी फ़ाइल को पढ़ा या लिखा नहीं जा सका।";
+"Eine Datei wiederhergestellt, {} entfernt." = "1 फ़ाइल पुनर्स्थापित की गई, {} हटाई गईं।";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "अलग से एक सवाल, जो बातचीत में नहीं जाता";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "अलग से एक सवाल : एजेंट यहाँ जवाब देता है, और न सवाल न जवाब बातचीत में जाता है।";
 "Eine neuere Version ist da." = "नया संस्करण उपलब्ध है।";
@@ -757,6 +758,7 @@
 "Header" = "हेडर";
 "Hell" = "हल्का";
 "Hell:" = "लाइट:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "इस फ़ोल्डर में एजेंटों के सेशन यहाँ दिखते हैं।";
 "Hilfe" = "सहायता";
 "Hintergrund" = "बैकग्राउंड";
 "Hintergrundprozesse dieser Sitzung" = "इस सेशन की बैकग्राउंड प्रोसेस";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "अभी कोई प्रदाता सेट अप नहीं है";
 "Noch kein Modell" = "अभी कोई मॉडल नहीं";
 "Noch keine Befehle bekannt" = "अभी कोई कमांड ज्ञात नहीं";
+"Noch keine Sitzung" = "अभी तक कोई सेशन नहीं";
 "Noch keine Suche" = "अभी तक कोई खोज नहीं";
 "Noch nicht geladen" = "अभी लोड नहीं हुआ";
 "Noch nichts zu verdichten." = "अभी कॉम्पैक्ट करने के लिए कुछ नहीं है।";
@@ -1108,6 +1111,7 @@
 "Ordner" = "फ़ोल्डर";
 "Ordner auf diesem Mac …" = "इस Mac पर फ़ोल्डर…";
 "Ordner dort (leer: Home-Ordner)" = "वहाँ का फ़ोल्डर (खाली: होम फ़ोल्डर)";
+"Ordner nicht gefunden" = "फ़ोल्डर नहीं मिला";
 "Ordner nicht vertraut" = "फ़ोल्डर भरोसेमंद नहीं";
 "Ordner vertrauen" = "फ़ोल्डर पर भरोसा करें";
 "Ordner vertrauen …" = "फ़ोल्डर पर भरोसा करें…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "टर्मिनल";
 "Terminal leeren" = "टर्मिनल साफ़ करें";
 "Terminal: {}" = "टर्मिनल: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "टर्मिनल और एजेंट उस कंप्यूटर पर चलते हैं जिस तक ssh इस तरह पहुँचता है; फ़ाइलें इस Mac पर एक कॉपी पढ़ती है, वहाँ Git अभी उपलब्ध नहीं है।";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "टर्मिनल और एजेंट उस कंप्यूटर पर चलते हैं जिस तक ssh इस तरह पहुँचता है; फ़ाइलें इस Mac पर एक कॉपी पढ़ती है। Git और प्रोजेक्ट के दूसरे प्रोग्राम वहाँ तभी चलते हैं जब आप इसकी अनुमति देते हैं।";
 "Test" = "टेस्ट";
 "Tests" = "टेस्ट";
 "Text" = "सादा टेक्स्ट";

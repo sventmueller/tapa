@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Ett nytt fönster startar i arbetsytans mapp, en ny panel i den aktiva sessionens. Nya flikar startar alltid i sin arbetsytas mapp.";
 "Eine Binärdatei hat keine Abschnitte." = "En binärfil har inga ändringsblock.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "En fil kunde inte läsas eller skrivas.";
+"Eine Datei wiederhergestellt, {} entfernt." = "1 fil återställd, {} borttagna.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "En sidofråga som inte hamnar i konversationen";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "En sidofråga: Agenten svarar här, och varken frågan eller svaret hamnar i konversationen.";
 "Eine neuere Version ist da." = "Det finns en nyare version.";
@@ -757,6 +758,7 @@
 "Header" = "Huvuden";
 "Hell" = "Ljust";
 "Hell:" = "Ljust:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Agenternas sessioner i den här mappen visas här.";
 "Hilfe" = "Hjälp";
 "Hintergrund" = "Bakgrund";
 "Hintergrundprozesse dieser Sitzung" = "Bakgrundsprocesser i den här sessionen";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Ingen leverantör konfigurerad än";
 "Noch kein Modell" = "Ingen modell än";
 "Noch keine Befehle bekannt" = "Inga kända kommandon än";
+"Noch keine Sitzung" = "Inga sessioner ännu";
 "Noch keine Suche" = "Ingen sökning än";
 "Noch nicht geladen" = "Inte inläst än";
 "Noch nichts zu verdichten." = "Inget att komprimera än.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Mapp";
 "Ordner auf diesem Mac …" = "Mapp på den här datorn…";
 "Ordner dort (leer: Home-Ordner)" = "Mapp där (tomt: hemmapp)";
+"Ordner nicht gefunden" = "Mappen hittades inte";
 "Ordner nicht vertraut" = "Mappen är inte betrodd";
 "Ordner vertrauen" = "Lita på mappen";
 "Ordner vertrauen …" = "Lita på mappen…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Rensa terminal";
 "Terminal: {}" = "Terminal: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Terminaler och agenter körs på datorn som ssh når på det här sättet; en kopia på den här Macen läser filerna, Git finns inte där än.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminaler och agenter körs på datorn som ssh når på det här sättet; en kopia på den här Macen läser filerna. Git och projektets andra program körs där så snart du tillåter det.";
 "Test" = "Test";
 "Tests" = "Tester";
 "Text" = "Oformaterad text";

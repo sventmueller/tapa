@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Una finestra nova comença a la carpeta de l’espai de treball, un panell nou a la de la sessió activa. Les pestanyes noves sempre comencen a la carpeta del seu espai de treball.";
 "Eine Binärdatei hat keine Abschnitte." = "Un fitxer binari no té fragments.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "No s’ha pogut llegir o escriure un fitxer.";
+"Eine Datei wiederhergestellt, {} entfernt." = "1 fitxer restaurat, {} eliminats.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Una pregunta al marge que no entra a la conversa";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Una pregunta al marge: l’agent respon aquí, i ni la pregunta ni la resposta entren a la conversa.";
 "Eine neuere Version ist da." = "Hi ha una versió més nova.";
@@ -757,6 +758,7 @@
 "Header" = "Capçaleres";
 "Hell" = "Clar";
 "Hell:" = "Clar:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Aquí apareixen les sessions dels agents en aquesta carpeta.";
 "Hilfe" = "Ajuda";
 "Hintergrund" = "Segon pla";
 "Hintergrundprozesse dieser Sitzung" = "Processos en segon pla d’aquesta sessió";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Encara no hi ha cap proveïdor configurat";
 "Noch kein Modell" = "Encara no hi ha cap model";
 "Noch keine Befehle bekannt" = "Encara no es coneix cap ordre";
+"Noch keine Sitzung" = "Encara no hi ha cap sessió";
 "Noch keine Suche" = "Encara no hi ha cap cerca";
 "Noch nicht geladen" = "Encara no s’ha carregat";
 "Noch nichts zu verdichten." = "Encara no hi ha res per compactar.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Carpeta";
 "Ordner auf diesem Mac …" = "Carpeta en aquest Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Carpeta allà (buit: carpeta d’inici)";
+"Ordner nicht gefunden" = "No s’ha trobat la carpeta";
 "Ordner nicht vertraut" = "La carpeta no és de confiança";
 "Ordner vertrauen" = "Confia en la carpeta";
 "Ordner vertrauen …" = "Confia en la carpeta…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Esborrar el terminal";
 "Terminal: {}" = "Terminal: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Els terminals i els agents s’executen a l’ordinador que ssh hi arriba així; una còpia en aquest Mac llegeix els fitxers, allà encara no hi ha Git.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Els terminals i els agents s’executen a l’ordinador que ssh hi arriba així; una còpia en aquest Mac llegeix els fitxers. El Git i els altres programes del projecte s’hi executen quan ho permetis.";
 "Test" = "Prova";
 "Tests" = "Proves";
 "Text" = "Text sense format";

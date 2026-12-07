@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Une nouvelle fenêtre démarre dans le dossier de l’espace de travail, une nouvelle sous-fenêtre dans celui de la session active. Les nouveaux onglets démarrent toujours dans le dossier de leur espace de travail.";
 "Eine Binärdatei hat keine Abschnitte." = "Un fichier binaire n’a pas de blocs.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Impossible de lire ou d’écrire un fichier.";
+"Eine Datei wiederhergestellt, {} entfernt." = "1 fichier restauré, {} supprimés.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Une question annexe qui reste hors de la conversation";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Une question annexe : l’agent répond ici, et ni la question ni la réponse n’entrent dans la conversation.";
 "Eine neuere Version ist da." = "Une version plus récente est disponible.";
@@ -757,6 +758,7 @@
 "Header" = "En-têtes";
 "Hell" = "Clair";
 "Hell:" = "Clair :";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Les sessions des agents dans ce dossier apparaissent ici.";
 "Hilfe" = "Aide";
 "Hintergrund" = "Arrière-plan";
 "Hintergrundprozesse dieser Sitzung" = "Processus en arrière-plan de cette session";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Aucun fournisseur configuré";
 "Noch kein Modell" = "Aucun modèle pour l’instant";
 "Noch keine Befehle bekannt" = "Aucune commande connue pour l’instant";
+"Noch keine Sitzung" = "Aucune session pour l’instant";
 "Noch keine Suche" = "Aucune recherche pour l’instant";
 "Noch nicht geladen" = "Pas encore chargé";
 "Noch nichts zu verdichten." = "Rien à compacter pour l’instant.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Dossier";
 "Ordner auf diesem Mac …" = "Dossier sur ce Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Dossier là-bas (vide : dossier de départ)";
+"Ordner nicht gefunden" = "Dossier introuvable";
 "Ordner nicht vertraut" = "Dossier non approuvé";
 "Ordner vertrauen" = "Faire confiance au dossier";
 "Ordner vertrauen …" = "Faire confiance au dossier…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Effacer le terminal";
 "Terminal: {}" = "Terminal : {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Les terminaux et les agents tournent sur l’ordinateur que ssh atteint ainsi ; une copie sur ce Mac lit les fichiers, Git n’y est pas encore disponible.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Les terminaux et les agents tournent sur l’ordinateur que ssh atteint ainsi ; une copie sur ce Mac lit les fichiers. Git et les autres programmes du projet y tournent dès que vous l’autorisez.";
 "Test" = "Test";
 "Tests" = "Tests";
 "Text" = "Texte brut";

@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "חלון חדש מתחיל בתיקיית סביבת העבודה, חלונית חדשה בתיקייה של ההפעלה הפעילה. כרטיסיות חדשות מתחילות תמיד בתיקיית סביבת העבודה שלהן.";
 "Eine Binärdatei hat keine Abschnitte." = "לקובץ בינארי אין קטעים.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "לא ניתן היה לקרוא או לכתוב קובץ.";
+"Eine Datei wiederhergestellt, {} entfernt." = "קובץ אחד שוחזר, {} הוסרו.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "שאלה צדדית שלא נכנסת לשיחה";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "שאלה צדדית: הסוכן עונה כאן, והשאלה והתשובה לא נכנסות לשיחה.";
 "Eine neuere Version ist da." = "גירסה חדשה יותר זמינה.";
@@ -757,6 +758,7 @@
 "Header" = "כותרות";
 "Hell" = "בהיר";
 "Hell:" = "בהיר:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "הסשנים של הסוכנים בתיקיה זו מופיעים כאן.";
 "Hilfe" = "עזרה";
 "Hintergrund" = "רקע";
 "Hintergrundprozesse dieser Sitzung" = "התהליכים ברקע של סשן זה";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "עדיין לא הוגדר ספק";
 "Noch kein Modell" = "עדיין אין מודל";
 "Noch keine Befehle bekannt" = "עדיין אין פקודות ידועות";
+"Noch keine Sitzung" = "עדיין אין סשנים";
 "Noch keine Suche" = "עדיין אין חיפוש";
 "Noch nicht geladen" = "עדיין לא נטען";
 "Noch nichts zu verdichten." = "עדיין אין מה לדחוס.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "תיקייה";
 "Ordner auf diesem Mac …" = "תיקייה ב‑Mac זה…";
 "Ordner dort (leer: Home-Ordner)" = "התיקייה שם (ריק: תיקיית הבית)";
+"Ordner nicht gefunden" = "התיקיה לא נמצאה";
 "Ordner nicht vertraut" = "התיקיה אינה מהימנה";
 "Ordner vertrauen" = "מתן אמון בתיקיה";
 "Ordner vertrauen …" = "מתן אמון בתיקיה…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "מסוף";
 "Terminal leeren" = "נקה מסוף";
 "Terminal: {}" = "מסוף: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "מסופים וסוכנים פועלים במחשב שאליו ssh מגיע כך; עותק ב‑Mac הזה קורא את הקבצים, Git עדיין אינו זמין שם.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "מסופים וסוכנים פועלים במחשב שאליו ssh מגיע כך; עותק ב‑Mac הזה קורא את הקבצים. Git ושאר התוכניות של הפרויקט פועלים שם ברגע שתאפשר/י זאת.";
 "Test" = "בדיקה";
 "Tests" = "בדיקות";
 "Text" = "טקסט פשוט";

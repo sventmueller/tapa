@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "新窗口从工作区的文件夹开始，新窗格从活跃会话的文件夹开始。新标签页始终从其工作区的文件夹开始。";
 "Eine Binärdatei hat keine Abschnitte." = "二进制文件没有变更块。";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "无法读取或写入某个文件。";
+"Eine Datei wiederhergestellt, {} entfernt." = "已恢复 1 个文件，移除 {} 个。";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "不会进入对话内容的顺便提问";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "顺便提问：智能体会在这里回答，问题和回答都不会进入对话内容。";
 "Eine neuere Version ist da." = "有更新的版本可用。";
@@ -757,6 +758,7 @@
 "Header" = "标头";
 "Hell" = "浅色";
 "Hell:" = "浅色：";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "此文件夹中智能体的会话会显示在这里。";
 "Hilfe" = "帮助";
 "Hintergrund" = "后台";
 "Hintergrundprozesse dieser Sitzung" = "此会话的后台进程";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "尚未设置提供商";
 "Noch kein Modell" = "尚无模型";
 "Noch keine Befehle bekannt" = "尚无已知命令";
+"Noch keine Sitzung" = "尚无会话";
 "Noch keine Suche" = "尚未搜索";
 "Noch nicht geladen" = "尚未载入";
 "Noch nichts zu verdichten." = "尚无可压缩的内容。";
@@ -1108,6 +1111,7 @@
 "Ordner" = "文件夹";
 "Ordner auf diesem Mac …" = "此 Mac 上的文件夹…";
 "Ordner dort (leer: Home-Ordner)" = "那里的文件夹(留空:个人文件夹)";
+"Ordner nicht gefunden" = "未找到文件夹";
 "Ordner nicht vertraut" = "文件夹未受信任";
 "Ordner vertrauen" = "信任文件夹";
 "Ordner vertrauen …" = "信任文件夹…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "终端";
 "Terminal leeren" = "清除终端";
 "Terminal: {}" = "终端：{}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "终端和代理在 ssh 以此方式连接的电脑上运行;文件由这台 Mac 上的副本读取，那里还没有 Git。";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "终端和代理在 ssh 以此方式连接的电脑上运行;文件由这台 Mac 上的副本读取。Git 和项目的其他程序在你允许后在那里运行。";
 "Test" = "测试";
 "Tests" = "测试";
 "Text" = "纯文本";

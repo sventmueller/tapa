@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Nowe okno zaczyna w folderze obszaru roboczego, nowy panel w folderze aktywnej sesji. Nowe karty zawsze zaczynają w folderze swojego obszaru roboczego.";
 "Eine Binärdatei hat keine Abschnitte." = "Plik binarny nie ma fragmentów.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Nie można odczytać lub zapisać pliku.";
+"Eine Datei wiederhergestellt, {} entfernt." = "Przywrócono 1 plik, usunięte: {}.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Pytanie na boku, które nie trafia do rozmowy";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Pytanie na boku: agent odpowiada tutaj, a ani pytanie, ani odpowiedź nie trafiają do rozmowy.";
 "Eine neuere Version ist da." = "Dostępna jest nowsza wersja.";
@@ -757,6 +758,7 @@
 "Header" = "Nagłówki";
 "Hell" = "Jasny";
 "Hell:" = "Jasny:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Tutaj pojawiają się sesje agentów w tym folderze.";
 "Hilfe" = "Pomoc";
 "Hintergrund" = "W tle";
 "Hintergrundprozesse dieser Sitzung" = "Procesy w tle tej sesji";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Jeszcze nie skonfigurowano dostawcy";
 "Noch kein Modell" = "Jeszcze brak modelu";
 "Noch keine Befehle bekannt" = "Nie znamy jeszcze żadnych poleceń";
+"Noch keine Sitzung" = "Brak jeszcze sesji";
 "Noch keine Suche" = "Jeszcze nie wyszukiwano";
 "Noch nicht geladen" = "Jeszcze nie wczytano";
 "Noch nichts zu verdichten." = "Jeszcze nie ma czego kompaktować.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Folder";
 "Ordner auf diesem Mac …" = "Folder na tym Macu…";
 "Ordner dort (leer: Home-Ordner)" = "Folder tam (puste: folder domowy)";
+"Ordner nicht gefunden" = "Nie znaleziono folderu";
 "Ordner nicht vertraut" = "Folder niezaufany";
 "Ordner vertrauen" = "Zaufaj folderowi";
 "Ordner vertrauen …" = "Zaufaj folderowi…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Wyczyść terminal";
 "Terminal: {}" = "Terminal: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Terminale i agenci działają na komputerze, do którego ssh tak dociera; pliki czyta kopia na tym Macu, Gita tam jeszcze nie ma.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminale i agenci działają na komputerze, do którego ssh tak dociera; pliki czyta kopia na tym Macu. Git i inne programy projektu działają tam, gdy na to pozwolisz.";
 "Test" = "Test";
 "Tests" = "Testy";
 "Text" = "Zwykły tekst";

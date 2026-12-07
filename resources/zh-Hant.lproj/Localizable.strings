@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "新視窗從工作區的檔案夾開始，新窗格從使用中工作階段的檔案夾開始。新標籤頁一律從其工作區的檔案夾開始。";
 "Eine Binärdatei hat keine Abschnitte." = "二進位檔案沒有變更區塊。";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "無法讀取或寫入某個檔案。";
+"Eine Datei wiederhergestellt, {} entfernt." = "已復原 1 個檔案，移除 {} 個。";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "不會進入對話內容的順便提問";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "順便提問：代理程式會在這裡回答，問題和回答都不會進入對話內容。";
 "Eine neuere Version ist da." = "有較新的版本可用。";
@@ -757,6 +758,7 @@
 "Header" = "標頭";
 "Hell" = "淺色";
 "Hell:" = "淺色：";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "此檔案夾中代理程式的工作階段會顯示在這裡。";
 "Hilfe" = "輔助說明";
 "Hintergrund" = "背景";
 "Hintergrundprozesse dieser Sitzung" = "此工作階段的背景程序";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "尚未設定供應商";
 "Noch kein Modell" = "尚無模型";
 "Noch keine Befehle bekannt" = "尚無已知指令";
+"Noch keine Sitzung" = "尚無工作階段";
 "Noch keine Suche" = "尚未搜尋";
 "Noch nicht geladen" = "尚未載入";
 "Noch nichts zu verdichten." = "目前還沒有可壓縮的內容。";
@@ -1108,6 +1111,7 @@
 "Ordner" = "資料夾";
 "Ordner auf diesem Mac …" = "此 Mac 上的檔案夾…";
 "Ordner dort (leer: Home-Ordner)" = "該處的檔案夾(留空:個人專屬檔案夾)";
+"Ordner nicht gefunden" = "找不到檔案夾";
 "Ordner nicht vertraut" = "檔案夾未受信任";
 "Ordner vertrauen" = "信任檔案夾";
 "Ordner vertrauen …" = "信任檔案夾…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "終端機";
 "Terminal leeren" = "清除終端機";
 "Terminal: {}" = "終端機：{}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "終端機和代理程式在 ssh 以此方式連線的電腦上執行;檔案由這台 Mac 上的副本讀取，該處尚無 Git。";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "終端機和代理程式在 ssh 以此方式連線的電腦上執行;檔案由這台 Mac 上的副本讀取。Git 和專案的其他程式在你允許後於該處執行。";
 "Test" = "測試";
 "Tests" = "測試";
 "Text" = "純文字";

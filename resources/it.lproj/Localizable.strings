@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Una nuova finestra inizia nella cartella dello spazio di lavoro, un nuovo riquadro in quella della sessione attiva. I nuovi pannelli iniziano sempre nella cartella del loro spazio di lavoro.";
 "Eine Binärdatei hat keine Abschnitte." = "Un file binario non ha blocchi.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Impossibile leggere o scrivere un file.";
+"Eine Datei wiederhergestellt, {} entfernt." = "1 file ripristinato, {} rimossi.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Una domanda a margine che resta fuori dalla conversazione";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Una domanda a margine: l’agente risponde qui, e né la domanda né la risposta entrano nella conversazione.";
 "Eine neuere Version ist da." = "È disponibile una versione più recente.";
@@ -757,6 +758,7 @@
 "Header" = "Intestazioni";
 "Hell" = "Chiaro";
 "Hell:" = "Chiaro:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Qui compaiono le sessioni degli agenti in questa cartella.";
 "Hilfe" = "Aiuto";
 "Hintergrund" = "In background";
 "Hintergrundprozesse dieser Sitzung" = "Processi in background di questa sessione";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Ancora nessun provider configurato";
 "Noch kein Modell" = "Ancora nessun modello";
 "Noch keine Befehle bekannt" = "Ancora nessun comando noto";
+"Noch keine Sitzung" = "Ancora nessuna sessione";
 "Noch keine Suche" = "Nessuna ricerca finora";
 "Noch nicht geladen" = "Non ancora caricato";
 "Noch nichts zu verdichten." = "Ancora niente da compattare.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Cartella";
 "Ordner auf diesem Mac …" = "Cartella su questo Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Cartella lì (vuoto: cartella Inizio)";
+"Ordner nicht gefunden" = "Impossibile trovare la cartella";
 "Ordner nicht vertraut" = "Cartella non attendibile";
 "Ordner vertrauen" = "Fidati della cartella";
 "Ordner vertrauen …" = "Fidati della cartella…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminale";
 "Terminal leeren" = "Cancella terminale";
 "Terminal: {}" = "Terminale: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Terminali e agenti vengono eseguiti sul computer che ssh raggiunge così; una copia su questo Mac legge i file, Git lì non c’è ancora.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminali e agenti vengono eseguiti sul computer che ssh raggiunge così; una copia su questo Mac legge i file. Git e gli altri programmi del progetto vengono eseguiti lì appena lo consenti.";
 "Test" = "Test";
 "Tests" = "Test";
 "Text" = "Testo semplice";

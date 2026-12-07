@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "新規ウインドウはワークスペースのフォルダで、新規ペインはアクティブなセッションのフォルダで開始します。新規タブは常にそのワークスペースのフォルダで開始します。";
 "Eine Binärdatei hat keine Abschnitte." = "バイナリファイルにはハンクがありません。";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "ファイルを読み書きできませんでした。";
+"Eine Datei wiederhergestellt, {} entfernt." = "1個のファイルを復元し、{}個を削除しました。";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "会話に含まれない別枠の質問";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "別枠の質問: エージェントはここで応答し、質問も応答も会話には加わりません。";
 "Eine neuere Version ist da." = "新しいバージョンがあります。";
@@ -757,6 +758,7 @@
 "Header" = "ヘッダ";
 "Hell" = "ライト";
 "Hell:" = "ライト：";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "このフォルダでのエージェントのセッションがここに表示されます。";
 "Hilfe" = "ヘルプ";
 "Hintergrund" = "バックグラウンド";
 "Hintergrundprozesse dieser Sitzung" = "このセッションのバックグラウンドプロセス";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "プロバイダがまだ設定されていません";
 "Noch kein Modell" = "モデルがまだありません";
 "Noch keine Befehle bekannt" = "既知のコマンドはまだありません";
+"Noch keine Sitzung" = "セッションはまだありません";
 "Noch keine Suche" = "まだ検索していません";
 "Noch nicht geladen" = "まだ読み込まれていません";
 "Noch nichts zu verdichten." = "圧縮するものはまだありません。";
@@ -1108,6 +1111,7 @@
 "Ordner" = "フォルダ";
 "Ordner auf diesem Mac …" = "この Mac 上のフォルダ…";
 "Ordner dort (leer: Home-Ordner)" = "向こうのフォルダ(空欄: ホームフォルダ)";
+"Ordner nicht gefunden" = "フォルダが見つかりません";
 "Ordner nicht vertraut" = "信頼されていないフォルダ";
 "Ordner vertrauen" = "フォルダを信頼";
 "Ordner vertrauen …" = "フォルダを信頼…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "ターミナル";
 "Terminal leeren" = "ターミナルを消去";
 "Terminal: {}" = "ターミナル：{}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "ターミナルとエージェントは、ssh がこの設定で接続するコンピュータで動作します。ファイルはこの Mac 上のコピーが読み込みます。そこではまだ Git は使えません。";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "ターミナルとエージェントは、ssh がこの設定で接続するコンピュータで動作します。ファイルはこの Mac 上のコピーが読み込みます。Git とプロジェクトのほかのプログラムは、許可するとそこで動作します。";
 "Test" = "テスト";
 "Tests" = "テスト";
 "Text" = "プレーンテキスト";

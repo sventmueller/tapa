@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Een nieuw venster begint in de map van de werkruimte, een nieuw paneel in die van de actieve sessie. Nieuwe tabbladen beginnen altijd in de map van hun werkruimte.";
 "Eine Binärdatei hat keine Abschnitte." = "Een binair bestand heeft geen hunks.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Een bestand kon niet worden gelezen of geschreven.";
+"Eine Datei wiederhergestellt, {} entfernt." = "1 bestand hersteld, {} verwijderd.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Een tussenvraag die buiten het gesprek blijft";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Een tussenvraag: de agent antwoordt hier, en vraag noch antwoord komt in het gesprek.";
 "Eine neuere Version ist da." = "Er is een nieuwere versie.";
@@ -757,6 +758,7 @@
 "Header" = "Headers";
 "Hell" = "Licht";
 "Hell:" = "Licht:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Sessies van agents in deze map verschijnen hier.";
 "Hilfe" = "Help";
 "Hintergrund" = "Achtergrond";
 "Hintergrundprozesse dieser Sitzung" = "Achtergrondprocessen van deze sessie";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Nog geen aanbieder ingesteld";
 "Noch kein Modell" = "Nog geen model";
 "Noch keine Befehle bekannt" = "Nog geen commando's bekend";
+"Noch keine Sitzung" = "Nog geen sessies";
 "Noch keine Suche" = "Nog geen zoekopdracht";
 "Noch nicht geladen" = "Nog niet geladen";
 "Noch nichts zu verdichten." = "Nog niets om te compacteren.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Map";
 "Ordner auf diesem Mac …" = "Map op deze Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Map daar (leeg: thuismap)";
+"Ordner nicht gefunden" = "Map niet gevonden";
 "Ordner nicht vertraut" = "Map niet vertrouwd";
 "Ordner vertrauen" = "Vertrouw map";
 "Ordner vertrauen …" = "Vertrouw map…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Wis terminal";
 "Terminal: {}" = "Terminal: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Terminals en agenten draaien op de computer die ssh zo bereikt; een kopie op deze Mac leest de bestanden, Git is daar nog niet beschikbaar.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminals en agenten draaien op de computer die ssh zo bereikt; een kopie op deze Mac leest de bestanden. Git en de andere programma’s van het project draaien daar zodra je het toestaat.";
 "Test" = "Test";
 "Tests" = "Tests";
 "Text" = "Platte tekst";

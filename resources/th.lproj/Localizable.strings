@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "หน้าต่างใหม่เริ่มในโฟลเดอร์ของพื้นที่ทำงาน บานใหม่เริ่มในโฟลเดอร์ของเซสชันที่ใช้งานอยู่ แถบใหม่จะเริ่มในโฟลเดอร์ของพื้นที่ทำงานเสมอ";
 "Eine Binärdatei hat keine Abschnitte." = "ไฟล์ไบนารีไม่มีส่วนที่เปลี่ยนแปลง";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "ไม่สามารถอ่านหรือเขียนไฟล์ได้";
+"Eine Datei wiederhergestellt, {} entfernt." = "กู้คืนไฟล์ 1 รายการ เอาออก {} รายการ";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "คำถามแทรกที่ไม่เข้าไปในบทสนทนา";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "คำถามแทรก: เอเจนต์จะตอบที่นี่ และทั้งคำถามและคำตอบจะไม่เข้าไปในบทสนทนา";
 "Eine neuere Version ist da." = "มีเวอร์ชันที่ใหม่กว่า";
@@ -757,6 +758,7 @@
 "Header" = "เฮดเดอร์";
 "Hell" = "สว่าง";
 "Hell:" = "สว่าง:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "เซสชันของเอเจนต์ในโฟลเดอร์นี้จะแสดงที่นี่";
 "Hilfe" = "วิธีใช้";
 "Hintergrund" = "เบื้องหลัง";
 "Hintergrundprozesse dieser Sitzung" = "กระบวนการเบื้องหลังของเซสชันนี้";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "ยังไม่ได้ตั้งค่าผู้ให้บริการ";
 "Noch kein Modell" = "ยังไม่มีโมเดล";
 "Noch keine Befehle bekannt" = "ยังไม่ทราบคำสั่ง";
+"Noch keine Sitzung" = "ยังไม่มีเซสชัน";
 "Noch keine Suche" = "ยังไม่มีการค้นหา";
 "Noch nicht geladen" = "ยังไม่ได้โหลด";
 "Noch nichts zu verdichten." = "ยังไม่มีสิ่งที่จะบีบอัด";
@@ -1108,6 +1111,7 @@
 "Ordner" = "โฟลเดอร์";
 "Ordner auf diesem Mac …" = "โฟลเดอร์บน Mac เครื่องนี้…";
 "Ordner dort (leer: Home-Ordner)" = "โฟลเดอร์ที่นั่น (ว่าง: โฟลเดอร์หลัก)";
+"Ordner nicht gefunden" = "ไม่พบโฟลเดอร์";
 "Ordner nicht vertraut" = "ไม่ได้เชื่อถือโฟลเดอร์";
 "Ordner vertrauen" = "เชื่อถือโฟลเดอร์";
 "Ordner vertrauen …" = "เชื่อถือโฟลเดอร์…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "เทอร์มินัล";
 "Terminal leeren" = "ล้างเทอร์มินัล";
 "Terminal: {}" = "เทอร์มินัล: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "เทอร์มินัลและเอเจนต์ทำงานบนคอมพิวเตอร์ที่ ssh เข้าถึงด้วยข้อมูลนี้ สำเนาบน Mac เครื่องนี้อ่านไฟล์ ที่นั่นยังไม่มี Git";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "เทอร์มินัลและเอเจนต์ทำงานบนคอมพิวเตอร์ที่ ssh เข้าถึงด้วยข้อมูลนี้ สำเนาบน Mac เครื่องนี้อ่านไฟล์ Git และโปรแกรมอื่นของโปรเจกต์จะทำงานที่นั่นเมื่อคุณอนุญาต";
 "Test" = "การทดสอบ";
 "Tests" = "การทดสอบ";
 "Text" = "ข้อความธรรมดา";

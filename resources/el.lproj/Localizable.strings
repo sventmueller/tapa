@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Ένα νέο παράθυρο ξεκινά στον φάκελο του χώρου εργασίας, ένα νέο τμήμα σε αυτόν της ενεργής συνεδρίας. Οι νέες καρτέλες ξεκινούν πάντα στον φάκελο του χώρου εργασίας τους.";
 "Eine Binärdatei hat keine Abschnitte." = "Ένα δυαδικό αρχείο δεν έχει τμήματα.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Δεν ήταν δυνατή η ανάγνωση ή η εγγραφή ενός αρχείου.";
+"Eine Datei wiederhergestellt, {} entfernt." = "Επαναφέρθηκε 1 αρχείο, αφαιρέθηκαν {}.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Μια παράπλευρη ερώτηση που μένει εκτός συνομιλίας";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Μια παράπλευρη ερώτηση: ο πράκτορας απαντά εδώ, και ούτε η ερώτηση ούτε η απάντηση μπαίνουν στη συνομιλία.";
 "Eine neuere Version ist da." = "Υπάρχει νεότερη έκδοση.";
@@ -757,6 +758,7 @@
 "Header" = "Κεφαλίδες";
 "Hell" = "Ανοιχτόχρωμη";
 "Hell:" = "Φωτεινό:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Οι συνεδρίες των πρακτόρων σε αυτόν τον φάκελο εμφανίζονται εδώ.";
 "Hilfe" = "Βοήθεια";
 "Hintergrund" = "Παρασκήνιο";
 "Hintergrundprozesse dieser Sitzung" = "Διεργασίες παρασκηνίου αυτής της συνεδρίας";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Δεν έχει ρυθμιστεί ακόμη πάροχος";
 "Noch kein Modell" = "Κανένα μοντέλο ακόμη";
 "Noch keine Befehle bekannt" = "Δεν υπάρχουν ακόμη γνωστές εντολές";
+"Noch keine Sitzung" = "Δεν υπάρχει ακόμη συνεδρία";
 "Noch keine Suche" = "Δεν έχει γίνει ακόμη αναζήτηση";
 "Noch nicht geladen" = "Δεν έχει φορτωθεί ακόμη";
 "Noch nichts zu verdichten." = "Δεν υπάρχει ακόμη τίποτα για συμπύκνωση.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Φάκελος";
 "Ordner auf diesem Mac …" = "Φάκελος σε αυτό το Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Φάκελος εκεί (κενό: αρχικός φάκελος)";
+"Ordner nicht gefunden" = "Ο φάκελος δεν βρέθηκε";
 "Ordner nicht vertraut" = "Μη έμπιστος φάκελος";
 "Ordner vertrauen" = "Εμπιστοσύνη στον φάκελο";
 "Ordner vertrauen …" = "Εμπιστοσύνη στον φάκελο…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Τερματικό";
 "Terminal leeren" = "Εκκαθάριση τερματικού";
 "Terminal: {}" = "Τερματικό: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Τα τερματικά και οι πράκτορες εκτελούνται στον υπολογιστή που φτάνει έτσι το ssh· τα αρχεία τα διαβάζει ένα αντίγραφο σε αυτό το Mac, Git δεν υπάρχει ακόμη εκεί.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Τα τερματικά και οι πράκτορες εκτελούνται στον υπολογιστή που φτάνει έτσι το ssh· τα αρχεία τα διαβάζει ένα αντίγραφο σε αυτό το Mac. Το Git και τα άλλα προγράμματα του έργου εκτελούνται εκεί μόλις το επιτρέψετε.";
 "Test" = "Δοκιμή";
 "Tests" = "Δοκιμές";
 "Text" = "Απλό κείμενο";

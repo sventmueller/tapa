@@ -581,6 +581,7 @@
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Новое окно открывается в папке рабочей области, новая панель — в папке активного сеанса. Новые вкладки всегда открываются в папке своей рабочей области.";
 "Eine Binärdatei hat keine Abschnitte." = "В двоичном файле нет фрагментов.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Не удалось прочитать или записать файл.";
+"Eine Datei wiederhergestellt, {} entfernt." = "Восстановлен 1 файл, удалено: {}.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Попутный вопрос, который не попадет в диалог";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Попутный вопрос: агент ответит здесь, и ни вопрос, ни ответ не попадут в диалог.";
 "Eine neuere Version ist da." = "Доступна более новая версия.";
@@ -757,6 +758,7 @@
 "Header" = "Заголовки";
 "Hell" = "Светлое";
 "Hell:" = "Светлая:";
+"Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Здесь появляются сеансы агентов в этой папке.";
 "Hilfe" = "Справка";
 "Hintergrund" = "В фоне";
 "Hintergrundprozesse dieser Sitzung" = "Фоновые процессы этого сеанса";
@@ -1060,6 +1062,7 @@
 "Noch kein Anbieter eingerichtet" = "Провайдер еще не настроен";
 "Noch kein Modell" = "Модель еще не выбрана";
 "Noch keine Befehle bekannt" = "Команды пока неизвестны";
+"Noch keine Sitzung" = "Сеансов пока нет";
 "Noch keine Suche" = "Поиск еще не выполнялся";
 "Noch nicht geladen" = "Еще не загружен";
 "Noch nichts zu verdichten." = "Пока нечего сжимать.";
@@ -1108,6 +1111,7 @@
 "Ordner" = "Папка";
 "Ordner auf diesem Mac …" = "Папка на этом Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Папка там (пусто: домашняя папка)";
+"Ordner nicht gefunden" = "Папка не найдена";
 "Ordner nicht vertraut" = "Папка не является доверенной";
 "Ordner vertrauen" = "Доверять папке";
 "Ordner vertrauen …" = "Доверять папке…";
@@ -1352,7 +1356,7 @@
 "Terminal" = "Терминал";
 "Terminal leeren" = "Очистить терминал";
 "Terminal: {}" = "Терминал: {}";
-"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac, Git gibt es dort noch nicht." = "Терминалы и агенты работают на компьютере, к которому так подключается ssh; файлы читает копия на этом Mac, Git там пока нет.";
+"Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Терминалы и агенты работают на компьютере, к которому так подключается ssh; файлы читает копия на этом Mac. Git и другие программы проекта работают там, как только вы это разрешите.";
 "Test" = "Тест";
 "Tests" = "Тесты";
 "Text" = "Простой текст";
