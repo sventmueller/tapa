@@ -23,7 +23,7 @@ impl Probe<'_> {
         let Some(front) = self.window.front_frame() else {
             return "no window".into();
         };
-        let shown = front.ns.tabGroup().is_some_and(|group| group.isTabBarVisible());
+        let shown = front.ns().tabGroup().is_some_and(|group| group.isTabBarVisible());
         format!(
             "{} {:?}",
             if shown { "shown" } else { "hidden" },
@@ -59,7 +59,7 @@ impl Probe<'_> {
                     vec![tab.id]
                 };
                 seen.extend(&ids);
-                let rect = frame.ns.frame();
+                let rect = frame.ns().frame();
                 let Look { collapsed, .. } = frame.look();
                 let width = ids
                     .iter()
@@ -100,13 +100,25 @@ impl Probe<'_> {
     pub(crate) fn full_screen_state(&self) -> String {
         self.window.front_frame().map_or_else(
             || "no window".into(),
-            |front| full_screen::state(&front.ns, &front.sidebar_view),
+            |front| full_screen::state(&front.ns(), &front.sidebar_view),
         )
+    }
+
+    /// Whether the front window is in full screen and shows the selected tab's own views, and its address.
+    pub(crate) fn space_state(&self) -> (bool, bool, usize) {
+        self.window.front_frame().map_or((false, false, 0), |front| {
+            let window = front.ns();
+            (
+                super::exchange::in_full_screen(&front),
+                front.shows_own_views(),
+                std::ptr::from_ref::<objc2_app_kit::NSWindow>(&window).addr(),
+            )
+        })
     }
 
     pub(crate) fn slide_toolbar(&self, by: f64) {
         if let Some(front) = self.window.front_frame() {
-            full_screen::slide_toolbar(&front.ns, by);
+            full_screen::slide_toolbar(&front.ns(), by);
         }
     }
 
@@ -122,22 +134,22 @@ impl Probe<'_> {
 
     pub(crate) fn set_size(&self, width: f64, height: f64) {
         let Some(front) = self.window.front_frame() else { return };
-        let mut frame = front.ns.frame();
+        let mut frame = front.ns().frame();
         frame.origin.y += frame.size.height - height;
         frame.size = objc2_foundation::NSSize::new(width, height);
-        front.ns.setFrame_display(frame, true);
+        front.ns().setFrame_display(frame, true);
         self.window.frames.sync_group(front.tab);
     }
 
     pub(crate) fn move_tab(&self, id: u64, index: usize) {
         let Some(frame) = self.window.frames.of(id) else { return };
-        let Some(group) = frame.ns.tabGroup() else { return };
+        let Some(group) = frame.ns().tabGroup() else { return };
         let Some(index) = tabs::drop_place(group.windows().len(), index) else {
             return;
         };
         let selected = group.selectedWindow();
-        group.removeWindow(&frame.ns);
-        group.insertWindow_atIndex(&frame.ns, isize::try_from(index).unwrap_or(0));
+        group.removeWindow(&frame.ns());
+        group.insertWindow_atIndex(&frame.ns(), isize::try_from(index).unwrap_or(0));
         if let Some(selected) = selected {
             group.setSelectedWindow(Some(&selected));
         }
@@ -149,7 +161,7 @@ impl Probe<'_> {
     pub(crate) fn take_key(&self, tab: u64) {
         self.window.tab_became_key(tab);
         if let Some(frame) = self.window.frames.of(tab) {
-            toolbar::follow_agents(&frame.ns);
+            toolbar::follow_agents(&frame.ns());
         }
     }
 
@@ -164,7 +176,7 @@ impl Probe<'_> {
 
     pub(crate) fn front_sidebar(&self) -> Option<(Retained<ide_ui_workspaces::Sidebar>, Retained<NSWindow>)> {
         let frame = self.window.front_frame()?;
-        Some((frame.sidebar.clone(), frame.ns.clone()))
+        Some((frame.sidebar.clone(), frame.ns()))
     }
 
     pub(crate) fn panel_back(&self) {
@@ -234,7 +246,7 @@ impl Probe<'_> {
                 let dot = window
                     .frames
                     .of(tab.id)
-                    .and_then(|frame| frame.ns.tab().accessoryView(window.mtm))
+                    .and_then(|frame| frame.ns().tab().accessoryView(window.mtm))
                     .map(|view| {
                         let words = objc2_app_kit::NSAccessibility::accessibilityLabel(&*view);
                         format!(" ●{}", words.map(|words| words.to_string()).unwrap_or_default())

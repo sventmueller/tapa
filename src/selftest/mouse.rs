@@ -269,3 +269,39 @@ pub(super) fn row_drag(spec: &str) {
         target.mouseDown(&down);
     }
 }
+
+pub(super) fn row_click(spec: &str) {
+    let Ok(index) = spec.parse::<usize>() else {
+        return fail(format!("rowclick needs a row index, not {spec}"));
+    };
+    let Some((sidebar, window)) = app().front().and_then(|front| front.probe().front_sidebar()) else {
+        return fail("no sidebar for rowclick");
+    };
+    let Some(point) = sidebar.row_point(index, 0.5) else {
+        return fail(format!("no sidebar row {index}"));
+    };
+    let mtm = objc2::MainThreadMarker::new().expect("the self-test runs on the main thread");
+    let event = |kind| {
+        NSEvent::mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure(
+            kind,
+            point,
+            NSEventModifierFlags::empty(),
+            0.0,
+            window.windowNumber(),
+            None,
+            0,
+            1,
+            1.0,
+        )
+    };
+    if let Some(up) = event(NSEventType::LeftMouseUp) {
+        objc2_app_kit::NSApplication::sharedApplication(mtm).postEvent_atStart(&up, false);
+    }
+    // SAFETY: The content view's superview is the window's frame view, which lives as long as the window.
+    let frame_view = window.contentView().and_then(|content| unsafe { content.superview() });
+    if let (Some(down), Some(frame_view)) = (event(NSEventType::LeftMouseDown), frame_view)
+        && let Some(target) = frame_view.hitTest(point)
+    {
+        target.mouseDown(&down);
+    }
+}

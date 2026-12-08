@@ -81,10 +81,16 @@ pub(super) fn follow(window: &NSWindow, sidebar: &NSView, content: &NSView) -> V
 }
 
 pub(super) fn fit(window: &NSWindow, sidebar: &NSView, content: &NSView) {
+    keep_background_out_of_sight(sidebar);
+    // A sidebar that just moved into the window has its safe area of the window before until the next layout.
+    sidebar.layoutSubtreeIfNeeded();
     let added = sidebar.additionalSafeAreaInsets();
     let own = sidebar.safeAreaInsets().top - added.top;
-    let top = (toolbar_reach(window, sidebar, content) - own).max(0.0);
-    if (top - added.top).abs() >= 0.5 {
+    // Right after a switch the toolbar's window may not be there yet, and the inset the sidebar came with holds.
+    let top = toolbar_reach(window, sidebar, content).map(|reach| (reach - own).max(0.0));
+    if let Some(top) = top
+        && (top - added.top).abs() >= 0.5
+    {
         sidebar.setAdditionalSafeAreaInsets(NSEdgeInsets {
             top,
             left: 0.0,
@@ -99,35 +105,62 @@ pub(super) fn fit(window: &NSWindow, sidebar: &NSView, content: &NSView) {
     );
 }
 
-pub(super) fn toolbar_reach(window: &NSWindow, sidebar: &NSView, content: &NSView) -> f64 {
+pub(super) fn toolbar_reach(window: &NSWindow, sidebar: &NSView, _content: &NSView) -> Option<f64> {
     if !window.styleMask().contains(NSWindowStyleMask::FullScreen) {
-        return 0.0;
+        return Some(0.0);
     }
-    let top = |view: &NSView, rect: NSRect| {
-        let rect = view.convertRect_toView(rect, None);
-        rect.origin.y + rect.size.height
-    };
-    let tab_bar = window
-        .tabGroup()
-        .filter(|group| group.isTabBarVisible())
-        .and_then(|_| {
-            let mut frames: Vec<Retained<NSView>> = toolbar_windows(window).into_iter().map(|(_, f)| f).collect();
-            frames.extend(frame_view(window));
-            frames.iter().find_map(|frame| tab_bar(frame))
-        })
-        .map_or(0.0, |bar| bar.bounds().size.height);
-    let below = top(content, content.safeAreaLayoutGuide().frame()) + tab_bar;
-    (top(sidebar, sidebar.bounds()) - below).max(0.0) + toolbar_slide(window)
+    let column = window.convertRectToScreen(sidebar.convertRect_toView(sidebar.bounds(), None));
+    // The toolbar's window holds the tab bar too and slides with the menu bar, so its lower edge is where the
+    // sidebar's rows may start.
+    toolbar_windows(window)
+        .first()
+        .map(|(toolbar, _)| (column.origin.y + column.size.height - toolbar.frame().origin.y).max(0.0))
 }
 
 /// AppKit slides it down in full screen while the window buttons or the menu bar show, leaving the documents' column's
 /// safe area as it is.
+#[cfg(feature = "selftest")]
 pub(super) fn toolbar_slide(window: &NSWindow) -> f64 {
     let frame = window.frame();
     toolbar_windows(window).first().map_or(0.0, |(toolbar, _)| {
         let toolbar = toolbar.frame();
         (frame.origin.y + frame.size.height - toolbar.origin.y - toolbar.size.height).max(0.0)
     })
+}
+
+/// A split view moved into another window gets its sidebar's titlebar background in front of the sidebar, where its
+/// lower edge draws a line across the sidebar's column; the split view keeps it there when asked to reorder it.
+fn keep_background_out_of_sight(sidebar: &NSView) {
+    if let Some((split, column, background)) = sidebar_background(sidebar)
+        && position(&split, &background) > position(&split, &column)
+    {
+        background.setAlphaValue(0.0);
+    }
+}
+
+/// The split view holding `sidebar`, its subview holding `sidebar` and the titlebar background over that column.
+fn sidebar_background(sidebar: &NSView) -> Option<(Retained<NSView>, Retained<NSView>, Retained<NSView>)> {
+    let mut column = objc2::Message::retain(sidebar);
+    loop {
+        // SAFETY: Asking for the superview only reads.
+        let parent = unsafe { column.superview() }?;
+        if parent.downcast_ref::<objc2_app_kit::NSSplitView>().is_some() {
+            let background = parent.subviews().iter().find(|child| {
+                child.class().name().to_bytes().ends_with(b"NSTitlebarBackgroundView")
+                    && same_columns(child.frame(), column.frame())
+            })?;
+            return Some((parent, column, background));
+        }
+        column = parent;
+    }
+}
+
+fn position(parent: &NSView, child: &NSView) -> usize {
+    parent
+        .subviews()
+        .iter()
+        .position(|view| std::ptr::eq(&*view, child))
+        .unwrap_or(0)
 }
 
 /// Must bring the background back before the toolbar returns into `window` on leaving full screen.
@@ -171,13 +204,6 @@ fn is_toolbar_of(toolbar: &NSWindow, window: &NSWindow) -> bool {
         && same_columns(toolbar.frame(), window.frame())
 }
 
-fn tab_bar(view: &NSView) -> Option<Retained<NSView>> {
-    if view.class().name().to_bytes().ends_with(b"NSTabBar") && !view.isHiddenOrHasHiddenAncestor() {
-        return Some(objc2::Message::retain(view));
-    }
-    view.subviews().iter().find_map(|child| tab_bar(&child))
-}
-
 fn background_over(view: &NSView, toolbar: &NSWindow, column: NSRect) -> Option<Retained<NSView>> {
     if view.class().name().to_bytes().ends_with(b"NSTitlebarBackgroundView") {
         let on_screen = toolbar.convertRectToScreen(view.convertRect_toView(view.bounds(), None));
@@ -203,12 +229,13 @@ pub(super) fn state(window: &NSWindow, sidebar: &NSView) -> String {
         .map(|(toolbar, _)| toolbar.frame().origin.y);
     let clearance = row.zip(toolbar).map(|(row, toolbar)| format!("{:.1}", toolbar - row));
     format!(
-        "full screen {}, slide {:.1}, safe top {:.1} (added {:.1}), first row below toolbar by {}",
+        "full screen {}, slide {:.1}, safe top {:.1} (added {:.1}), first row below toolbar by {}, sidebar background out of sight {}",
         window.styleMask().contains(NSWindowStyleMask::FullScreen),
         toolbar_slide(window),
         sidebar.safeAreaInsets().top,
         sidebar.additionalSafeAreaInsets().top,
         clearance.unwrap_or_else(|| "-".into()),
+        background_out_of_sight(sidebar),
     )
 }
 
@@ -230,4 +257,11 @@ fn first_row(view: &NSView) -> Option<(Retained<objc2_app_kit::NSTableView>, NSR
         return Some((objc2::Message::retain(table), table.rectOfRow(0)));
     }
     view.subviews().iter().find_map(|child| first_row(&child))
+}
+
+#[cfg(feature = "selftest")]
+fn background_out_of_sight(sidebar: &NSView) -> bool {
+    sidebar_background(sidebar).is_none_or(|(split, column, background)| {
+        position(&split, &background) < position(&split, &column) || background.alphaValue() == 0.0
+    })
 }

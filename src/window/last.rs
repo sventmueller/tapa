@@ -92,14 +92,14 @@ fn read(path: &Path) -> Option<Last> {
 
 pub(super) fn remember(frame: &TabWindow, look: Look) {
     let full_screen = frame
-        .ns
+        .ns()
         .styleMask()
         .contains(objc2_app_kit::NSWindowStyleMask::FullScreen);
     if full_screen {
         return;
     }
     let config = app().config();
-    let rect = frame.ns.frame();
+    let rect = frame.ns().frame();
     let last = Last {
         frame: [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height],
         sidebar_width: look.width,
@@ -113,7 +113,7 @@ pub(crate) fn store() {
     if let Some(window) = crate::state::try_app()
         .and_then(|app| app.front())
         .filter(|window| !window.is_quick())
-        && let Some(front) = window.front_frame().filter(|front| front.ns.isVisible())
+        && let Some(front) = window.front_frame().filter(|front| front.ns().isVisible())
     {
         remember(&front, front.look());
     }

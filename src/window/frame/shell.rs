@@ -1,0 +1,157 @@
+//! The window a tab shows in, which a switch in full screen exchanges (E20): the windows in a full-screen Space stay,
+//! and the tabs of the workspace that comes take them over with their live views, toolbar and delegate.
+
+use objc2::rc::Retained;
+use objc2::runtime::ProtocolObject;
+use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message};
+use objc2_app_kit::{NSResponder, NSView, NSWindow, NSWindowTitleVisibility, NSWindowToolbarStyle};
+use objc2_foundation::{NSAttributedString, NSRect, NSString};
+
+use super::{TabNsWindow, TabWindow, make_ns_window, tabbing_identifier};
+
+/// What a tab's window shows of it besides its views, which goes along into the next window.
+struct Carried {
+    responder: Option<Retained<NSResponder>>,
+    title: Retained<NSString>,
+    subtitle: Retained<NSString>,
+    tab_title: Retained<NSString>,
+    attributed: Option<Retained<NSAttributedString>>,
+    edited: bool,
+}
+
+/// An empty window for a tab of window `window`, at `frame`.
+pub(in crate::window) fn empty(mtm: MainThreadMarker, window: u64, frame: NSRect) -> Retained<NSWindow> {
+    make_ns_window(mtm, window, 0, Some(frame))
+}
+
+/// `a` and `b` trade windows, each taking its live views along and the toolbar of its new window over.
+pub(in crate::window) fn trade(a: &TabWindow, b: &TabWindow) {
+    let (window_a, window_b) = (a.ns(), b.ns());
+    // The inset under the toolbar belongs to the window, so each sidebar starts with the one its new window had.
+    let (inset_a, inset_b) = (
+        a.sidebar_view.additionalSafeAreaInsets(),
+        b.sidebar_view.additionalSafeAreaInsets(),
+    );
+    a.sidebar_view.setAdditionalSafeAreaInsets(inset_b);
+    b.sidebar_view.setAdditionalSafeAreaInsets(inset_a);
+    // A toolbar made anew lays out all its items again, which is most of what a switch costs.
+    let (toolbar_a, toolbar_b) = (a.toolbar.borrow().clone(), b.toolbar.borrow().clone());
+    let carried_a = a.leave(true);
+    let carried_b = b.leave(true);
+    a.enter(&window_b, carried_a, Some(toolbar_b));
+    b.enter(&window_a, carried_b, Some(toolbar_a));
+}
+
+/// Closes `window`, emptied by a tab that moved out, without telling a delegate.
+pub(in crate::window) fn discard(window: &NSWindow) {
+    window.setDelegate(None);
+    // A window closed within a full-screen tab group can stay in it as the selected tab, empty and taking no input.
+    ide_ui_workspaces::swap::hide(window);
+    window.close();
+}
+
+impl TabWindow {
+    /// Clears the toolbar above the sidebar and keeps the sidebar below it, as full screen has it.
+    pub(in crate::window) fn fit_full_screen(&self) {
+        super::super::full_screen::fit(&self.ns(), &self.sidebar_view, &self.body);
+    }
+
+    /// Moves the tab with its live views out of its window into the empty `window`, leaving its own empty.
+    pub(in crate::window) fn move_to(&self, window: &NSWindow) {
+        let carried = self.leave(false);
+        self.enter(window, carried, None);
+    }
+
+    /// Leaves the window's toolbar in place when `keep_toolbar`.
+    fn leave(&self, keep_toolbar: bool) -> Carried {
+        let window = self.ns();
+        let tab = window.tab();
+        let carried = Carried {
+            responder: window.firstResponder(),
+            title: window.title(),
+            subtitle: window.subtitle(),
+            tab_title: tab.title(),
+            attributed: tab.attributedTitle(),
+            edited: window.isDocumentEdited(),
+        };
+        window.makeFirstResponder(None);
+        if !keep_toolbar {
+            window.setToolbar(None);
+        }
+        window.setContentViewController(None);
+        tab.setAccessoryView(None);
+        window.setDelegate(None);
+        self.full_screen.borrow_mut().clear();
+        carried
+    }
+
+    /// Shows the tab in `window`, with its `toolbar` when it keeps it, else with one made anew.
+    fn enter(&self, window: &NSWindow, carried: Carried, toolbar: Option<Retained<super::super::toolbar::Toolbar>>) {
+        if let Some(own) = window.downcast_ref::<TabNsWindow>() {
+            own.ivars().tab.set(self.tab);
+        }
+        let size = window.contentRectForFrameRect(window.frame()).size;
+        self.split.view().setFrameSize(size);
+        window.setContentViewController(Some(&self.split));
+        window.setContentMinSize(super::geometry::min_content(true));
+        window.setToolbarStyle(NSWindowToolbarStyle::Unified);
+        window.setTitleVisibility(NSWindowTitleVisibility::Hidden);
+        *self.shell.borrow_mut() = window.retain();
+        *self.toolbar.borrow_mut() = match toolbar {
+            Some(toolbar) => {
+                toolbar.retarget(window, (self.tab, self.workspace), &self.split.splitView());
+                toolbar
+            }
+            None => {
+                super::super::toolbar::Toolbar::attach(window.mtm(), window, self.window, (self.tab, self.workspace))
+            }
+        };
+        self.heading.borrow_mut().take();
+        let heading = self.heading_text.borrow().clone();
+        if let Some((folder, branch)) = heading {
+            self.show_heading(&folder, &branch);
+        }
+        window.setDelegate(Some(ProtocolObject::from_ref(&*self.delegate)));
+        window.setTabbingIdentifier(&tabbing_identifier(self.workspace));
+        window.setTitle(&carried.title);
+        window.setSubtitle(&carried.subtitle);
+        window.tab().setTitle(Some(&carried.tab_title));
+        window.tab().setAttributedTitle(carried.attributed.as_deref());
+        window.setDocumentEdited(carried.edited);
+        *self.full_screen.borrow_mut() = super::super::full_screen::follow(window, &self.sidebar_view, &self.body);
+        // The sidebar's inset under the toolbar would otherwise follow only after the window showed it without.
+        self.fit_full_screen();
+        if let Some(mark) = self.tab_mark.take() {
+            self.show_mark(Some(mark));
+        }
+        super::super::toolbar::follow_sidebar(window, self.sidebar_collapsed());
+        let responder = carried.responder.filter(|responder| {
+            responder
+                .downcast_ref::<NSView>()
+                .and_then(|view| view.window())
+                .is_some_and(|own| std::ptr::eq(&*own, window))
+        });
+        if let Some(responder) = responder {
+            window.makeFirstResponder(Some(&responder));
+        }
+    }
+}
+
+#[cfg(feature = "selftest")]
+impl TabWindow {
+    /// Whether the tab's window shows the tab's own views, with a toolbar whose sidebar separator follows them.
+    pub(in crate::window) fn shows_own_views(&self) -> bool {
+        let own: &objc2_app_kit::NSViewController = &self.split;
+        let window = self.ns();
+        let separator_follows = window.toolbar().is_some_and(|toolbar| {
+            toolbar.items().iter().any(|item| {
+                item.downcast::<objc2_app_kit::NSTrackingSeparatorToolbarItem>()
+                    .is_ok_and(|separator| separator.splitView() == self.split.splitView())
+            })
+        });
+        separator_follows
+            && window
+                .contentViewController()
+                .is_some_and(|shown| std::ptr::eq(&*shown, own))
+    }
+}

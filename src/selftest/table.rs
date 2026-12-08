@@ -58,6 +58,7 @@ steps! {
         "togglefullscreen" => Run::Act(workspace::toggle_full_screen), "enters or leaves full screen";
         "fullscreen:<name>" => Run::Probe(workspace::full_screen), "how far the sidebar's first row sits below the toolbar's window, its safe area and the toolbar's slide";
         "toolbarslide:<points>" => Run::Act(workspace::toolbar_slide), "slides the toolbar's window down in full screen as the menu bar does";
+        "space:<name>" => Run::Probe(workspace::space), "the front window: whether it is in full screen, which of the front windows seen in the run it is (1 the first), whether it shows the selected tab's own views, and the selected workspace";
         "sidebar:<name>" => Run::Probe(workspace::sidebar), "prints the workspaces, the selected one marked `*`, each with its tabs";
         "tabbar:<name>" => Run::Probe(workspace::tab_bar), "whether the front window's native tab bar shows, and its tabs";
         "tabs:<name>" => Run::Probe(workspace::tabs), "every tab group of the window, on screen or off it: workspace, frame, sidebar, tabs";
@@ -76,6 +77,7 @@ steps! {
         "rename:<index>=<name>" => Run::Act(workspace::rename), "names the workspace of that row";
         "namerename:<index>" => Run::Act(workspace::name_rename), "which rows show the pencil, then a click on the name of row `<index>` and whether it turned into a field";
         "rowmove:<from>.<to>" => Run::Act(workspace::row_move), "moves a sidebar row as a drop does; the Terminal stays first";
+        "rowclick:<index>" => Run::Act(mouse::row_click), "presses and lets go the mouse on a sidebar row through the table's own tracking, as a click does";
         "rowdrag:<from>.<to>" => Run::Act(mouse::row_drag), "presses the mouse on a sidebar row and drags it through the table's own tracking; only starts the drag, as macOS drives the drop only for a real mouse";
         "tabmove:<from>.<to>" => Run::Act(workspace::tab_move), "moves a tab in the front window's tab bar";
         "plusmenu:<name>" => Run::Probe(workspace::plus_menu), "the entries of the tab bar's `+` menu";

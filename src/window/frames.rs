@@ -26,7 +26,7 @@ impl RestoredFrame {
     fn of(frame: &TabWindow) -> RestoredFrame {
         RestoredFrame {
             workspace: frame.workspace,
-            frame: Some(frame.ns.frame()),
+            frame: Some(frame.ns().frame()),
             look: frame.look(),
         }
     }
@@ -73,7 +73,7 @@ impl Frames {
             .borrow()
             .built()
             .iter()
-            .any(|frame| std::ptr::eq(&*frame.ns, ns_window))
+            .any(|frame| std::ptr::eq(&*frame.ns(), ns_window))
     }
 
     pub(super) fn attach(
@@ -87,7 +87,7 @@ impl Frames {
     ) -> Rc<TabWindow> {
         let anchor = anchor.and_then(|id| self.of(id));
         let near = anchor.clone().or_else(|| self.of(front?));
-        let frame = frame.or_else(|| near.as_ref().map(|near| near.ns.frame()));
+        let frame = frame.or_else(|| near.as_ref().map(|near| near.ns().frame()));
         let look = look
             .or_else(|| near.as_ref().map(|near| near.look()))
             .unwrap_or_else(|| super::last::look(&crate::state::app().config()));
@@ -101,24 +101,26 @@ impl Frames {
         own.update_tab_title(tab, &entry, &ide_core::home());
         own.show_mark(entry.mark());
         if tab.as_hosted().is_some_and(|hosted| hosted.is_dirty()) {
-            own.ns.setDocumentEdited(true);
+            own.ns().setDocumentEdited(true);
         }
         // A window built again for a tab that ran on keeps the keyboard where it was.
         if let Some(view) = tab.focused_view() {
-            own.ns.setInitialFirstResponder(Some(&view));
+            own.ns().setInitialFirstResponder(Some(&view));
         } else if tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File)
             && let Some(editor) = ide_ui_editor::editor_of_tab(
                 &ide_ui_common::workspace_host::Workspace::new(WorkspaceId::new(workspace)),
                 TabId::new(tab.id),
             )
         {
-            own.ns.setInitialFirstResponder(Some(&editor));
+            own.ns().setInitialFirstResponder(Some(&editor));
         }
-        own.ns.setExcludedFromWindowsMenu(true);
+        own.ns().setExcludedFromWindowsMenu(true);
         self.book.borrow_mut().add(own.clone());
         if let Some(anchor) = anchor.filter(|anchor| anchor.is_shown()) {
-            anchor.ns.addTabbedWindow_ordered(&own.ns, NSWindowOrderingMode::Above);
-            own.ns.setExcludedFromWindowsMenu(false);
+            anchor
+                .ns()
+                .addTabbedWindow_ordered(&own.ns(), NSWindowOrderingMode::Above);
+            own.ns().setExcludedFromWindowsMenu(false);
         }
         own
     }
@@ -144,7 +146,7 @@ impl Frames {
         if let Some(frame) = frame
             && close
         {
-            frame.ns.close();
+            frame.ns().close();
         }
     }
 
@@ -157,7 +159,7 @@ impl Frames {
     pub(super) fn close_all(&self) {
         let frames = self.book.borrow_mut().take_all();
         for frame in frames {
-            frame.ns.close();
+            frame.ns().close();
         }
     }
 
@@ -199,8 +201,8 @@ impl Frames {
             .filter_map(|tab| self.of(tab.id))
             .filter(|frame| !frame.is_shown())
             .collect();
-        let place = replacing.map(|replacing| (replacing.ns.frame(), replacing.look()));
-        let windows: Vec<Retained<NSWindow>> = hidden.iter().map(|frame| frame.ns.clone()).collect();
+        let place = replacing.map(|replacing| (replacing.ns().frame(), replacing.look()));
+        let windows: Vec<Retained<NSWindow>> = hidden.iter().map(|frame| frame.ns()).collect();
         swap::place(&windows, place.map(|(rect, _)| rect));
         if let Some((_, look)) = place {
             for frame in &hidden {
@@ -210,23 +212,19 @@ impl Frames {
         let Some((shown, before, after)) = groups::around(&hidden, |frame| Some(frame.tab) == front) else {
             return;
         };
-        let windows = |frames: &[Rc<TabWindow>]| -> Vec<Retained<NSWindow>> {
-            frames.iter().map(|frame| frame.ns.clone()).collect()
-        };
-        swap::regroup(
-            &shown.ns,
-            &windows(before),
-            &windows(after),
-            replacing.map(|replacing| &*replacing.ns),
-            || shown.show_tab_bar(),
-        );
+        let windows =
+            |frames: &[Rc<TabWindow>]| -> Vec<Retained<NSWindow>> { frames.iter().map(|frame| frame.ns()).collect() };
+        let below = replacing.map(TabWindow::ns);
+        swap::regroup(&shown.ns(), &windows(before), &windows(after), below.as_deref(), || {
+            shown.show_tab_bar()
+        });
     }
 
     pub(super) fn take_away(&self, frame: &TabWindow) -> Vec<u64> {
         let frames = self.all();
         let mut gone = Vec::new();
         for window in frame.group() {
-            if let Some(own) = frames.iter().find(|own| std::ptr::eq(&*own.ns, &*window)) {
+            if let Some(own) = frames.iter().find(|own| std::ptr::eq(&*own.ns(), &*window)) {
                 own.hide();
                 if !gone.contains(&own.workspace) {
                     gone.push(own.workspace);
@@ -237,23 +235,23 @@ impl Frames {
     }
 
     pub(super) fn merge(&self, target: &TabWindow, frames: &[Rc<TabWindow>]) {
-        let in_group: Vec<bool> = frames.iter().map(|frame| target.groups_with(&frame.ns)).collect();
+        let in_group: Vec<bool> = frames.iter().map(|frame| target.groups_with(&frame.ns())).collect();
         let look = target.look();
         for (frame, _) in frames.iter().zip(&in_group).filter(|(_, member)| !**member) {
             frame.apply(look);
-            frame.ns.setExcludedFromWindowsMenu(false);
+            frame.ns().setExcludedFromWindowsMenu(false);
         }
         for join in groups::merge(&in_group) {
             match join {
                 Join::Before { window, member } => {
                     frames[member]
-                        .ns
-                        .addTabbedWindow_ordered(&frames[window].ns, NSWindowOrderingMode::Below);
+                        .ns()
+                        .addTabbedWindow_ordered(&frames[window].ns(), NSWindowOrderingMode::Below);
                 }
                 Join::After { window, previous } => {
                     frames[previous]
-                        .ns
-                        .addTabbedWindow_ordered(&frames[window].ns, NSWindowOrderingMode::Above);
+                        .ns()
+                        .addTabbedWindow_ordered(&frames[window].ns(), NSWindowOrderingMode::Above);
                 }
             }
         }
@@ -264,7 +262,7 @@ impl Frames {
         frame
             .group()
             .iter()
-            .filter_map(|window| frames.iter().find(|own| std::ptr::eq(&*own.ns, &**window)))
+            .filter_map(|window| frames.iter().find(|own| std::ptr::eq(&*own.ns(), &**window)))
             .map(|own| own.tab)
             .collect()
     }
@@ -284,10 +282,10 @@ impl Frames {
 
     pub(super) fn sync_group(&self, tab: u64) {
         let Some(own) = self.of(tab) else { return };
-        let rect = own.ns.frame();
+        let rect = own.ns().frame();
         for other in self.group_others(&own) {
-            if other.ns.frame() != rect {
-                other.ns.setFrame_display(rect, false);
+            if other.ns().frame() != rect {
+                other.ns().setFrame_display(rect, false);
             }
         }
         self.sync_look(tab);
@@ -307,8 +305,13 @@ impl Frames {
         let frames = self.all();
         own.group()
             .iter()
-            .filter(|window| !std::ptr::eq(&***window, &*own.ns))
-            .filter_map(|window| frames.iter().find(|frame| std::ptr::eq(&*frame.ns, &**window)).cloned())
+            .filter(|window| !std::ptr::eq(&***window, &*own.ns()))
+            .filter_map(|window| {
+                frames
+                    .iter()
+                    .find(|frame| std::ptr::eq(&*frame.ns(), &**window))
+                    .cloned()
+            })
             .collect()
     }
 
@@ -317,7 +320,7 @@ impl Frames {
         front.slide_sidebar(collapsed);
         let width = front.look().width;
         for frame in self.all() {
-            if frame.tab != front.tab && front.groups_with(&frame.ns) {
+            if frame.tab != front.tab && front.groups_with(&frame.ns()) {
                 frame.apply(Look { collapsed, width });
             }
         }
@@ -333,7 +336,7 @@ impl Frames {
             .collect();
         shown
             .iter()
-            .find(|frame| frame.ns.isKeyWindow())
+            .find(|frame| frame.ns().isKeyWindow())
             .or(shown.first())
             .cloned()
     }
@@ -347,8 +350,8 @@ impl Frames {
 
     pub(super) fn panel_frame(&self, front: Option<u64>) -> Option<Rc<TabWindow>> {
         self.last_key()
-            .filter(|frame| frame.ns.isVisible())
-            .or_else(|| self.of(front?).filter(|frame| frame.ns.isVisible()))
+            .filter(|frame| frame.ns().isVisible())
+            .or_else(|| self.of(front?).filter(|frame| frame.ns().isVisible()))
     }
 
     pub(super) fn follow_config(&self, click_renames: bool) {

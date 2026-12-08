@@ -71,6 +71,29 @@ pub(super) fn full_screen(name: &str) {
     }
 }
 
+thread_local! {
+    /// The front windows `space:` saw, so that its output names a window the same each time it runs.
+    static SEEN: std::cell::RefCell<Vec<usize>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+pub(super) fn space(name: &str) {
+    let Some(window) = front("space") else { return };
+    let (full_screen, own, address) = window.probe().space_state();
+    let number = SEEN.with_borrow_mut(|seen| {
+        let at = seen.iter().position(|seen| *seen == address).unwrap_or_else(|| {
+            seen.push(address);
+            seen.len() - 1
+        });
+        at + 1
+    });
+    let selected = window.selected_workspace().map(|workspace| workspace.name());
+    say!(
+        "space {name}: full screen {full_screen}, window {number}, own views {own}, shows {}, heading {}",
+        selected.unwrap_or_default(),
+        window.probe().heading()
+    );
+}
+
 pub(super) fn toolbar_slide(by: &str) {
     if let (Some(by), Some(window)) = (number("toolbarslide", by), front("toolbarslide")) {
         window.probe().slide_toolbar(by);

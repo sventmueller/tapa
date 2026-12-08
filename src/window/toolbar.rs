@@ -1,6 +1,6 @@
 //! A window's toolbar in the unified style (E20, E22), with the input field's switch for the pane in front (E7, F209).
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 
 use ide_core::guarded;
@@ -10,10 +10,10 @@ use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
 use objc2_app_kit::{
-    NSMenu, NSMenuDelegate, NSMenuItem, NSMenuToolbarItem, NSToolbar, NSToolbarDelegate, NSToolbarDisplayMode,
-    NSToolbarFlexibleSpaceItemIdentifier, NSToolbarItem, NSToolbarItemValidation,
+    NSMenu, NSMenuDelegate, NSMenuItem, NSMenuToolbarItem, NSSplitView, NSToolbar, NSToolbarDelegate,
+    NSToolbarDisplayMode, NSToolbarFlexibleSpaceItemIdentifier, NSToolbarItem, NSToolbarItemValidation,
     NSToolbarSidebarTrackingSeparatorItemIdentifier, NSToolbarSpaceItemIdentifier,
-    NSToolbarToggleSidebarItemIdentifier, NSWindow, NSWindowToolbarStyle,
+    NSToolbarToggleSidebarItemIdentifier, NSTrackingSeparatorToolbarItem, NSWindow, NSWindowToolbarStyle,
 };
 use objc2_foundation::{NSArray, NSObject, NSObjectProtocol, NSString};
 use splat_i18n::t;
@@ -38,8 +38,9 @@ const ON_POINTS: f64 = 17.0;
 
 pub(crate) struct Ivars {
     window: u64,
-    workspace: u64,
-    tab: u64,
+    /// Change when a switch in full screen hands the window, and this toolbar with it, to another tab.
+    workspace: Cell<u64>,
+    tab: Cell<u64>,
     new_menu: RefCell<Option<Retained<NSMenu>>>,
     /// Indexed by the menu items' tags.
     recent: RefCell<Vec<PathBuf>>,
@@ -94,7 +95,7 @@ define_class!(
         fn search_tabs(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 self.on_window(|window| {
-                    if let Some(own) = window.tab_ns_window(self.ivars().tab) {
+                    if let Some(own) = window.tab_ns_window(self.ivars().tab.get()) {
                         crate::switcher::toggle_in(&own);
                     }
                 });
@@ -105,7 +106,7 @@ define_class!(
         fn show_activity(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
                 self.on_window(|window| {
-                    if let Some(item) = window.tab_ns_window(self.ivars().tab).and_then(|own| item(&own, ACTIVITY)) {
+                    if let Some(item) = window.tab_ns_window(self.ivars().tab.get()).and_then(|own| item(&own, ACTIVITY)) {
                         activity::toggle(&item);
                     }
                 });
@@ -183,8 +184,8 @@ impl Toolbar {
     ) -> Retained<Toolbar> {
         let this = Toolbar::alloc(mtm).set_ivars(Ivars {
             window,
-            workspace,
-            tab,
+            workspace: Cell::new(workspace),
+            tab: Cell::new(tab),
             new_menu: RefCell::new(None),
             recent: RefCell::new(Vec::new()),
             agent_menu: RefCell::new(None),
@@ -201,6 +202,33 @@ impl Toolbar {
         ns_window.setToolbar(Some(&toolbar));
         delegate.take_sidebar_button(&toolbar);
         delegate
+    }
+
+    /// Hands the toolbar of `ns_window` to tab `tab` of `workspace`, whose sidebar is the first of `split`, as a switch
+    /// in full screen keeps each window's toolbar.
+    pub(crate) fn retarget(&self, ns_window: &NSWindow, (tab, workspace): (u64, u64), split: &NSSplitView) {
+        self.ivars().tab.set(tab);
+        let Some(toolbar) = ns_window.toolbar() else {
+            return;
+        };
+        for item in toolbar.items().iter() {
+            if let Ok(separator) = item.downcast::<NSTrackingSeparatorToolbarItem>() {
+                separator.setSplitView(split);
+                separator.setDividerIndex(0);
+            }
+        }
+        if self.ivars().workspace.replace(workspace) == workspace {
+            return;
+        }
+        let branch = ns(BRANCH);
+        let at = toolbar
+            .items()
+            .iter()
+            .position(|item| *item.itemIdentifier() == *branch);
+        if let Some(at) = at.and_then(|at| isize::try_from(at).ok()) {
+            toolbar.removeItemAtIndex(at);
+            toolbar.insertItemWithItemIdentifier_atIndex(&branch, at);
+        }
     }
 
     /// Has the system's sidebar button show or hide the sidebars of the whole tab group, not of this window alone.
@@ -227,7 +255,9 @@ impl Toolbar {
         let Some(window) = crate::window::by_id(self.ivars().window) else {
             return false;
         };
-        window.tab(self.ivars().tab).is_some_and(|tab| tab.terminal().is_some())
+        window
+            .tab(self.ivars().tab.get())
+            .is_some_and(|tab| tab.terminal().is_some())
     }
 
     fn on_window(&self, act: impl FnOnce(&std::rc::Rc<super::Window>)) {
@@ -331,7 +361,7 @@ impl Toolbar {
             NEW_WORKSPACE => return Some(self.new_workspace_item(identifier)),
             super::title::ID => return Some(super::title::item(mtm, identifier)),
             BRANCH => {
-                let workspace = ide_ui_common::workspace_host::WorkspaceId::new(self.ivars().workspace);
+                let workspace = ide_ui_common::workspace_host::WorkspaceId::new(self.ivars().workspace.get());
                 return Some(ide_ui_git::toolbar_item(
                     &ide_ui_common::workspace_host::Workspace::new(workspace),
                 ));
@@ -515,7 +545,7 @@ pub(crate) fn state(ns_window: &NSWindow) -> String {
         .collect();
     let branch = delegate_of(ns_window)
         .map(|delegate| {
-            let workspace = ide_ui_common::workspace_host::WorkspaceId::new(delegate.ivars().workspace);
+            let workspace = ide_ui_common::workspace_host::WorkspaceId::new(delegate.ivars().workspace.get());
             ide_ui_git::toolbar_seen(&ide_ui_common::workspace_host::Workspace::new(workspace))
         })
         .and_then(|seen| seen.into_iter().flatten().next())

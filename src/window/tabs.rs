@@ -71,7 +71,7 @@ impl Window {
         workspace.select_tab(TabId::new(id));
         match tabs::bring(id, frame.is_shown(), self.frames.last_key_tab()) {
             Bring::Front => {
-                frame.ns.makeKeyAndOrderFront(None);
+                frame.ns().makeKeyAndOrderFront(None);
                 if tabs::needs_key(id, self.frames.last_key_tab(), self.selected_tab_id()) {
                     self.tab_became_key(id);
                 }

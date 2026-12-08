@@ -2,6 +2,7 @@
 
 mod closing;
 mod delegate;
+mod exchange;
 mod flags;
 mod frame;
 mod frames;
@@ -147,7 +148,7 @@ impl Window {
         if let Some(quick) = self.quick.get() {
             return Some(quick.panel());
         }
-        Some(self.front_frame()?.ns.clone())
+        Some(self.front_frame()?.ns())
     }
 
     pub(crate) fn workspace_ns_windows(&self, workspace: u64) -> Vec<Retained<NSWindow>> {
@@ -155,12 +156,12 @@ impl Window {
             .all()
             .into_iter()
             .filter(|frame| frame.workspace == workspace)
-            .map(|frame| frame.ns.clone())
+            .map(|frame| frame.ns())
             .collect()
     }
 
     fn tab_ns_window(&self, tab: u64) -> Option<Retained<NSWindow>> {
-        Some(self.frames.of(tab)?.ns.clone())
+        Some(self.frames.of(tab)?.ns())
     }
 
     pub(super) fn front_frame(&self) -> Option<Rc<TabWindow>> {
@@ -396,7 +397,7 @@ impl Window {
             frame.update_tab_title(&tab, entry, &home);
             frame.show_mark(entry.mark());
             show_heading(&frame, row, entry, &home);
-            if ide_ui_common::util::window_in_front(&frame.ns) || selected == Some(frame.tab) || !frame.filled.get() {
+            if ide_ui_common::util::window_in_front(&frame.ns()) || selected == Some(frame.tab) || !frame.filled.get() {
                 show_sidebar(&frame, &rows, &tab);
             }
         }
@@ -465,9 +466,9 @@ fn show_heading(frame: &TabWindow, row: &ide_ui_workspaces::Workspace, entry: &i
 fn show_sidebar(frame: &TabWindow, rows: &Rc<[ide_ui_workspaces::Workspace]>, tab: &Tab) {
     frame.filled.set(true);
     frame.sidebar.show(rows.clone(), Some(frame.workspace));
-    toolbar::show_field(&frame.ns, tab.focused_view().map(|view| view.field_look()));
+    toolbar::show_field(&frame.ns(), tab.focused_view().map(|view| view.field_look()));
     // AppKit makes the toolbar's items only once the window shows, after the sidebar's look was applied.
-    toolbar::follow_sidebar(&frame.ns, frame.sidebar_collapsed());
+    toolbar::follow_sidebar(&frame.ns(), frame.sidebar_collapsed());
 }
 
 pub(super) fn fill(body: &NSView, view: &NSView) {

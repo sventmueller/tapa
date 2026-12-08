@@ -1,0 +1,39 @@
+# A switch of workspaces in full screen keeps the window in its Space and shows the other workspace's own views in it; after full screen a switch swaps windows as before. Needs the unlocked screen, as full screen moves to a Space of its own.
+workspace:/tmp
+new_tab
+previous_tab
+space:windowed
+expectout:full screen false, window 1, own views true, shows tmp
+togglefullscreen
+space:entered
+expectout:full screen true, window 1, own views true, shows tmp, heading /tmp
+# macOS sets the style before the move into the Space is done.
+wait:1500
+fullscreen:entered
+expectout:first row below toolbar by 0.0
+expectout:sidebar background out of sight true
+rowclick:0
+space:switched
+expectout:full screen true, window 1, own views true, shows Terminal, heading ~
+# The window of the tab left over goes out of the Space instead of staying in it, empty and selected.
+tabbar:switched
+expectout:shown ["~*"]
+wait:1500
+fullscreen:switched
+expectout:first row below toolbar by 0.0
+expectout:sidebar background out of sight true
+next_workspace
+space:back
+expectout:full screen true, window 1, own views true, shows tmp, heading /tmp
+wait:1500
+fullscreen:back
+expectout:first row below toolbar by 0.0
+expectout:sidebar background out of sight true
+togglefullscreen
+space:left
+expectout:full screen false, window 1, own views true, shows tmp
+wait:1500
+previous_workspace
+space:windowed-switch
+expectout:full screen false, window 2, own views true, shows Terminal
+row:close.1

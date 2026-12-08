@@ -67,7 +67,7 @@ impl Window {
         }
         let look = front.as_ref().map(|front| front.look());
         Some(SavedWindow {
-            frame: front.map(|front| rect(front.ns.frame())),
+            frame: front.map(|front| rect(front.ns().frame())),
             workspaces,
             selected,
             sidebar_hidden: look.is_some_and(|look| look.collapsed),
@@ -198,7 +198,7 @@ impl Reopen<'_> {
             if eager {
                 let frame = window.attach(&tab, workspace.id, None, self.place.get(), Some(self.look));
                 if self.place.get().is_none() {
-                    self.place.set(Some(frame.ns.frame()));
+                    self.place.set(Some(frame.ns().frame()));
                 }
             } else {
                 let recipe = RestoredFrame {
@@ -261,7 +261,7 @@ impl Reopen<'_> {
             }
             for tab in &members {
                 if let Some(own) = window.frames.of(tab.id) {
-                    own.ns.setFrame_display(frame, false);
+                    own.ns().setFrame_display(frame, false);
                 }
             }
             window.frames.bring_back(&members, None, None, window.selected_tab_id());
@@ -304,7 +304,7 @@ impl Reopen<'_> {
         let mut tabs = window.workspaces.tabs();
         tabs.retain(|tab| tab.terminal().is_some());
         // Detached windows already on screen should fill before the tabs behind them.
-        tabs.sort_by_cached_key(|tab| !window.frames.of(tab.id).is_some_and(|frame| frame.ns.isVisible()));
+        tabs.sort_by_cached_key(|tab| !window.frames.of(tab.id).is_some_and(|frame| frame.ns().isVisible()));
         let schedule =
             RESTORED_SHELLS.with(|shells| shells.borrow_mut().queue(tabs.iter().map(|tab| (window.id(), tab.id))));
         if schedule {
@@ -356,7 +356,7 @@ fn separate_groups(frames: &Frames, workspace: &Workspace, kept: &[u64]) -> Vec<
     let front = workspace.tabs.borrow().selected_id().map(TabId::get);
     rules::separate(&tabs, front, kept, |tab| {
         let frame = frames.of(tab).filter(|frame| frame.is_shown())?;
-        Some((frames.group_tabs(&frame), rect(frame.ns.frame())))
+        Some((frames.group_tabs(&frame), rect(frame.ns().frame())))
     })
 }
 

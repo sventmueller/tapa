@@ -1,4 +1,5 @@
 //! The delegate of each of the app's `NSWindow`s; closing asks first while programs run (F213).
+//! A tab's delegate goes with the tab when tabs trade windows in full screen, and with it the tab's undo.
 
 use std::cell::Cell;
 
@@ -6,13 +7,14 @@ use ide_core::guarded;
 use objc2::rc::Retained;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{NSWindow, NSWindowDelegate};
-use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol};
+use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSUndoManager};
 
 pub(crate) struct Ivars {
     pub(crate) window: u64,
     pub(crate) tab: Option<u64>,
     /// Set once the user agreed to close, so the second `windowShouldClose:` does not ask again.
     pub(crate) agreed: Cell<bool>,
+    undo: Retained<NSUndoManager>,
 }
 
 define_class!(
@@ -30,6 +32,11 @@ define_class!(
         fn should_close(&self, _sender: &NSWindow) -> bool {
             // A panic while asking keeps the window, which would otherwise close without asking about unsaved files.
             guarded(false, || self.may_close())
+        }
+
+        #[unsafe(method_id(windowWillReturnUndoManager:))]
+        fn will_return_undo_manager(&self, _window: &NSWindow) -> Option<Retained<NSUndoManager>> {
+            Some(self.ivars().undo.clone())
         }
 
         #[unsafe(method(windowWillClose:))]
@@ -78,6 +85,7 @@ impl Delegate {
             window,
             tab,
             agreed: Cell::new(false),
+            undo: NSUndoManager::new(mtm),
         });
         // SAFETY: NSObject's designated initializer, called once on the newly allocated object.
         unsafe { msg_send![super(this), init] }

@@ -110,7 +110,7 @@ impl HostedTab<'_> {
         if self.hosted().is_some_and(|hosted| hosted.set_dirty(dirty))
             && let Some(frame) = self.window.frames.of(self.tab.id)
         {
-            frame.ns.setDocumentEdited(dirty);
+            frame.ns().setDocumentEdited(dirty);
         }
     }
 

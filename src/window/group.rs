@@ -6,8 +6,8 @@ use std::rc::Rc;
 
 use objc2_foundation::NSRect;
 
-use super::Window;
 use super::frame::{Look, TabWindow};
+use super::{Window, exchange};
 use crate::tab::{Tab, TabContent};
 use ide_workspaces::order as rules;
 
@@ -29,11 +29,17 @@ impl Window {
             return;
         };
         let replacing = replacing.filter(|frame| frame.workspace != id && frame.is_shown());
+        if replacing.as_deref().is_some_and(|frame| {
+            exchange::in_full_screen(frame) && self.frames.shown_of(id).is_none() && exchange::blocked(frame)
+        }) {
+            objc2_app_kit::NSBeep();
+            return;
+        }
         let empty = workspace.tabs.borrow().is_empty();
         let started = empty.then(|| {
             let tab = self.make_tab(workspace.base.clone(), None);
             workspace.tabs.borrow_mut().push(tab.clone());
-            let (frame, look) = replacing.as_ref().map(|r| (r.ns.frame(), r.look())).unzip();
+            let (frame, look) = replacing.as_ref().map(|r| (r.ns().frame(), r.look())).unzip();
             self.attach(&tab, id, None, frame, look);
             tab
         });
@@ -48,6 +54,13 @@ impl Window {
         };
         let swapping = !front_frame.is_shown();
         self.frames.arranging(|| {
+            if let Some(replacing) = replacing
+                .as_deref()
+                .filter(|frame| swapping && exchange::in_full_screen(frame))
+            {
+                self.exchange(&workspace.tabs(), replacing, &front_frame);
+                return;
+            }
             if swapping {
                 super::frame::building(|| {
                     self.frames.bring_back(
@@ -58,7 +71,7 @@ impl Window {
                     );
                 });
             }
-            front_frame.ns.makeKeyAndOrderFront(None);
+            front_frame.ns().makeKeyAndOrderFront(None);
             if let Some(replacing) = replacing.filter(|_| swapping) {
                 self.sync_group_order(&replacing);
                 for gone in self.frames.take_away(&replacing) {
@@ -88,7 +101,7 @@ impl Window {
             .filter_map(|tab| self.frames.of(tab.id))
             .collect();
         self.frames.merge(&target, &frames);
-        target.ns.makeKeyAndOrderFront(None);
+        target.ns().makeKeyAndOrderFront(None);
         self.sync_group_order(&target);
         self.refresh();
         self.tabs_changed();
@@ -109,7 +122,7 @@ impl Window {
         workspace.select_tab(TabId::new(tab));
         self.away.borrow_mut().came_back(workspace.id);
         if let (Some(before), Some(own)) = (self.frames.took_key(tab), self.frames.of(tab))
-            && own.groups_with(&before.ns)
+            && own.groups_with(&before.ns())
         {
             own.apply(before.look());
         }

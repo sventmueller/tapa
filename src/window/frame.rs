@@ -20,9 +20,12 @@ use super::toolbar::Toolbar;
 use super::{Window, geometry};
 use crate::state::app;
 
+pub(super) mod shell;
+
 pub(crate) struct Ivars {
     window: u64,
-    tab: u64,
+    /// Changes as tabs trade windows in full screen.
+    tab: Cell<u64>,
     stale_loop: Cell<bool>,
 }
 
@@ -52,8 +55,7 @@ define_class!(
         #[unsafe(method(newWindowForTab:))]
         fn new_window_for_tab(&self, _sender: Option<&AnyObject>) {
             guarded((), || {
-                let Ivars { window, tab, .. } = *self.ivars();
-                super::plus_menu::open(self, window, tab);
+                super::plus_menu::open(self, self.ivars().window, self.ivars().tab.get());
             });
         }
 
@@ -93,9 +95,8 @@ define_class!(
 
 impl TabNsWindow {
     fn on_window(&self, act: impl FnOnce(&Rc<Window>, u64)) {
-        let Ivars { window, tab, .. } = *self.ivars();
-        if let Some(window) = crate::window::by_id(window) {
-            act(&window, tab);
+        if let Some(window) = crate::window::by_id(self.ivars().window) {
+            act(&window, self.ivars().tab.get());
         }
     }
 }
@@ -109,13 +110,18 @@ pub(crate) struct Look {
 pub(crate) struct TabWindow {
     pub(crate) tab: u64,
     pub(crate) workspace: u64,
-    pub(crate) ns: Retained<NSWindow>,
-    _delegate: Retained<Delegate>,
-    _toolbar: Retained<Toolbar>,
+    /// Exchanged for another tab's in a switch in full screen.
+    shell: RefCell<Retained<NSWindow>>,
+    delegate: Retained<Delegate>,
+    /// The Tapa window the tab belongs to.
+    window: u64,
+    /// The toolbar of the tab's window, which stays with the window when tabs trade windows in full screen.
+    toolbar: RefCell<Retained<Toolbar>>,
     pub(crate) sidebar: Retained<Sidebar>,
     pub(crate) sidebar_view: Retained<NSView>,
     /// Stays with the tab when the window goes.
     content: Retained<NSView>,
+    body: Retained<NSView>,
     sidebar_item: Retained<NSSplitViewItem>,
     split: Retained<NSSplitViewController>,
     width: Cell<f64>,
@@ -123,11 +129,13 @@ pub(crate) struct TabWindow {
     status: Retained<NSImageView>,
     tab_title: RefCell<Option<String>>,
     /// Set once AppKit made the toolbar's items.
-    heading: std::cell::OnceCell<[Retained<objc2_app_kit::NSTextField>; 2]>,
+    heading: RefCell<Option<[Retained<objc2_app_kit::NSTextField>; 2]>>,
+    /// The folder and branch the heading shows, for the toolbar of the next window.
+    heading_text: RefCell<Option<(String, String)>>,
     /// A window behind others of its group still shows its rows in the system's overview of the tabs.
     pub(super) filled: Cell<bool>,
     tab_mark: Cell<Option<Mark>>,
-    _full_screen: Vec<ide_ui_common::util::Observation>,
+    full_screen: RefCell<Vec<ide_ui_common::util::Observation>>,
 }
 
 impl TabWindow {
@@ -140,9 +148,7 @@ impl TabWindow {
         look: Look,
     ) -> Rc<TabWindow> {
         let ns_window = make_ns_window(mtm, window, tab, frame);
-        // SAFETY: The app keeps its own reference, so closing must not release the window under it.
-        unsafe { ns_window.setReleasedWhenClosed(false) };
-        ns_window.setTabbingIdentifier(&ns(&format!("term.workspace.{workspace}")));
+        ns_window.setTabbingIdentifier(&tabbing_identifier(workspace));
         let toolbar = Toolbar::attach(mtm, &ns_window, window, (tab, workspace));
         let delegate = Delegate::new(mtm, window, Some(tab));
         ns_window.setDelegate(Some(ProtocolObject::from_ref(&*delegate)));
@@ -181,32 +187,39 @@ impl TabWindow {
         let this = Rc::new(TabWindow {
             tab,
             workspace,
-            ns: ns_window,
-            _delegate: delegate,
-            _toolbar: toolbar,
+            shell: RefCell::new(ns_window),
+            delegate,
+            window,
+            toolbar: RefCell::new(toolbar),
             sidebar,
             sidebar_view,
             content: content.retain(),
+            body,
             sidebar_item,
             split,
             width: Cell::new(look.width),
             _divider: divider,
             status: status_dot(mtm),
             tab_title: RefCell::new(None),
-            heading: std::cell::OnceCell::new(),
+            heading: RefCell::new(None),
+            heading_text: RefCell::new(None),
             filled: Cell::new(false),
             tab_mark: Cell::new(None),
-            _full_screen: full_screen,
+            full_screen: RefCell::new(full_screen),
         });
         this.apply(look);
         this
     }
 
+    pub(crate) fn ns(&self) -> Retained<NSWindow> {
+        self.shell.borrow().clone()
+    }
+
     /// Must run before the shell starts.
     pub(super) fn fit_rows(&self, view: &ide_ui_terminal::TerminalView, config: &term_config::Config) {
-        self.ns.layoutIfNeeded();
+        self.ns().layoutIfNeeded();
         if let Some((_, lines)) = view.grid() {
-            geometry::fit_rows(&self.ns, config, lines);
+            geometry::fit_rows(&self.ns(), config, lines);
         }
     }
 
@@ -220,15 +233,15 @@ impl TabWindow {
         if self.tab_title.borrow().as_ref() != Some(&title) {
             *self.tab_title.borrow_mut() = Some(title.clone());
             let text = ns(&title);
-            self.ns.setTitle(&text);
-            self.ns.tab().setTitle(Some(&text));
-            self.ns
+            self.ns().setTitle(&text);
+            self.ns().tab().setTitle(Some(&text));
+            self.ns()
                 .tab()
                 .setAttributedTitle(Some(&super::tabs::tab_title(tab, &title)));
         }
         let subtitle = ns(&tab.subtitle(entry, home));
-        if self.ns.subtitle() != subtitle {
-            self.ns.setSubtitle(&subtitle);
+        if self.ns().subtitle() != subtitle {
+            self.ns().setSubtitle(&subtitle);
         }
     }
 
@@ -237,12 +250,11 @@ impl TabWindow {
     }
 
     pub(super) fn show_heading(&self, folder: &str, branch: &str) {
-        if self.heading.get().is_none()
-            && let Some(fields) = super::title::fields(&self.ns)
-        {
-            let _ = self.heading.set(fields);
+        *self.heading_text.borrow_mut() = Some((folder.to_owned(), branch.to_owned()));
+        if self.heading.borrow().is_none() {
+            *self.heading.borrow_mut() = super::title::fields(&self.ns());
         }
-        if let Some(fields) = self.heading.get() {
+        if let Some(fields) = self.heading.borrow().as_ref() {
             super::title::show(fields, folder, branch);
         }
     }
@@ -251,13 +263,13 @@ impl TabWindow {
         if self.tab_mark.replace(mark) == mark {
             return;
         }
-        let tab = self.ns.tab();
+        let tab = self.ns().tab();
         if let Some(mark) = mark {
             self.status
                 .setContentTintColor(Some(&ide_ui_workspaces::mark_color(mark)));
             self.status.setAccessibilityLabel(Some(&ns(mark.spoken())));
         }
-        let current = tab.accessoryView(self.ns.mtm());
+        let current = tab.accessoryView(self.ns().mtm());
         if mark.is_some() && current.is_none() {
             tab.setAccessoryView(Some(&self.status));
         } else if mark.is_none() && current.is_some() {
@@ -268,7 +280,7 @@ impl TabWindow {
     /// Has macOS end the bars over the content with the soft edge of scrolling content, not a line, as a terminal's
     /// text starts right below.
     pub(crate) fn soften_edge(&self) {
-        let mtm = self.ns.mtm();
+        let mtm = self.ns().mtm();
         let Some(body) = self
             .split
             .splitViewItems()
@@ -312,7 +324,7 @@ impl TabWindow {
         if self.sidebar_item.isCollapsed() != look.collapsed {
             self.sidebar_item.setCollapsed(look.collapsed);
         }
-        super::toolbar::follow_sidebar(&self.ns, look.collapsed);
+        super::toolbar::follow_sidebar(&self.ns(), look.collapsed);
         if !look.collapsed && (self.sidebar_view.frame().size.width - look.width).abs() >= 1.0 {
             self.split.splitView().setPosition_ofDividerAtIndex(look.width, 0);
         }
@@ -320,21 +332,21 @@ impl TabWindow {
 
     pub(crate) fn slide_sidebar(&self, collapsed: bool) {
         self.look();
-        super::toolbar::follow_sidebar(&self.ns, collapsed);
+        super::toolbar::follow_sidebar(&self.ns(), collapsed);
         self.sidebar_item.animator().setCollapsed(collapsed);
     }
 
     pub(crate) fn group(&self) -> Vec<Retained<NSWindow>> {
-        let windows = self.ns.tabbedWindows().map(|windows| windows.to_vec());
+        let windows = self.ns().tabbedWindows().map(|windows| windows.to_vec());
         windows
-            .filter(|windows| windows.iter().any(|window| std::ptr::eq(&**window, &*self.ns)))
-            .unwrap_or_else(|| vec![self.ns.clone()])
+            .filter(|windows| windows.iter().any(|window| std::ptr::eq(&**window, &*self.ns())))
+            .unwrap_or_else(|| vec![self.ns()])
     }
 
     /// Keeps the native tab and its new-tab button available in a group with one window.
     pub(super) fn show_tab_bar(&self) {
-        if self.ns.tabGroup().is_some_and(|group| !group.isTabBarVisible()) {
-            self.ns.toggleTabBar(None);
+        if self.ns().tabGroup().is_some_and(|group| !group.isTabBarVisible()) {
+            self.ns().toggleTabBar(None);
         }
     }
 
@@ -348,17 +360,17 @@ impl TabWindow {
 
     /// The tab's view stays with the tab; closing the window closes nothing of it.
     pub(crate) fn release(&self) {
-        self.ns.setDelegate(None);
-        if let Some(toolbar) = self.ns.toolbar() {
+        self.ns().setDelegate(None);
+        if let Some(toolbar) = self.ns().toolbar() {
             toolbar.setDelegate(None);
         }
         self.sidebar.set_panel(None);
         self.content.removeFromSuperview();
-        self.ns.close();
+        self.ns().close();
     }
 
     pub(crate) fn hide(&self) {
-        ide_ui_workspaces::swap::hide(&self.ns);
+        ide_ui_workspaces::swap::hide(&self.ns());
     }
 }
 
@@ -366,6 +378,10 @@ fn status_dot(mtm: MainThreadMarker) -> Retained<NSImageView> {
     let status = NSImageView::new(mtm);
     status.setImage(ide_ui_common::util::symbol_at("circle.fill", "", 7.0).as_deref());
     status
+}
+
+fn tabbing_identifier(workspace: u64) -> Retained<objc2_foundation::NSString> {
+    ns(&format!("term.workspace.{workspace}"))
 }
 
 fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NSRect>) -> Retained<NSWindow> {
@@ -382,7 +398,7 @@ fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NS
     );
     let this = TabNsWindow::alloc(mtm).set_ivars(Ivars {
         window,
-        tab,
+        tab: Cell::new(tab),
         stale_loop: Cell::new(false),
     });
     // SAFETY: NSWindow's designated initializer, called once on the newly allocated window of the main thread.
@@ -402,6 +418,8 @@ fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NS
             button.setAction(Some(objc2::sel!(closeGroup:)));
         }
     }
+    // SAFETY: The app keeps its own reference, so closing must not release the window under it.
+    unsafe { this.setReleasedWhenClosed(false) };
     // Otherwise a table links the key view loop of each row it adds, which lays the row out at once.
     this.setAutorecalculatesKeyViewLoop(true);
     Retained::into_super(this)
@@ -423,7 +441,7 @@ fn watch_divider(
         let Some(window) = crate::window::by_id(window) else {
             return;
         };
-        if window.frames.of(tab).is_some_and(|frame| frame.ns.isKeyWindow()) {
+        if window.frames.of(tab).is_some_and(|frame| frame.ns().isKeyWindow()) {
             window.frames.sync_look(tab);
         }
     })
