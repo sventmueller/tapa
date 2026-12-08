@@ -94,3 +94,27 @@ impl Window {
         });
     }
 }
+
+/// Switches `window` to `workspace` as a switch in full screen does, which the AppKit tests cannot enter.
+#[cfg(test)]
+#[allow(
+    dead_code,
+    reason = "only the AppKit tests call it, not the unit tests of the binary"
+)]
+pub(crate) fn exchange_to(window: &Window, workspace: u64) {
+    use ide_ui_common::workspace_host::TabId;
+    let replacing = window
+        .selected_tab_id()
+        .and_then(|tab| window.frames.of(tab))
+        .expect("a tab in front");
+    let coming = window.workspaces.get(workspace).expect("the workspace");
+    let front = ide_workspaces::order::front(&coming.tabs.borrow()).expect("a tab of the workspace");
+    coming.select_tab(TabId::new(front.id));
+    window.workspaces.select(workspace);
+    window.frames.build_waiting(&front, window.selected_tab_id());
+    let front_frame = window.frames.of(front.id).expect("the front tab's window");
+    window
+        .frames
+        .arranging(|| window.exchange(&coming.tabs(), &replacing, &front_frame));
+    window.tab_became_key(front.id);
+}

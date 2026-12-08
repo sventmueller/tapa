@@ -3,6 +3,12 @@
 mod closing;
 mod delegate;
 mod exchange;
+#[cfg(test)]
+#[allow(
+    unused_imports,
+    reason = "only the AppKit tests call it, not the unit tests of the binary"
+)]
+pub(crate) use exchange::exchange_to;
 mod flags;
 mod frame;
 mod frames;

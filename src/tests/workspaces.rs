@@ -15,6 +15,7 @@ pub(super) fn tests() -> Vec<Test> {
         test!(trust_follows_the_menu_and_the_row),
         test!(the_rows_menu_opens_a_tab_and_closes_the_workspace),
         test!(the_terminal_is_never_closed_as_a_workspace),
+        test!(a_switch_in_full_screen_trades_the_windows_and_keeps_their_toolbars),
     ]
 }
 
@@ -131,4 +132,43 @@ fn the_terminal_is_never_closed_as_a_workspace(_mtm: MainThreadMarker) {
     settle();
     assert_eq!(window.workspaces().len(), 1);
     assert_eq!(window.tabs().len(), 1);
+}
+
+fn a_switch_in_full_screen_trades_the_windows_and_keeps_their_toolbars(_mtm: MainThreadMarker) {
+    let window = window();
+    let scratch = window.selected_workspace().expect("the Terminal workspace").id;
+    window.open_workspace(folder("traded"));
+    settle();
+    let other = window.selected_workspace().expect("a workspace").id;
+    perform(Action::NewTab);
+    settle();
+    window.select_workspace(scratch);
+    settle();
+    let shell = window.front_ns_window().expect("a window shows");
+    let toolbar = shell.toolbar().expect("a toolbar");
+    crate::window::exchange_to(&window, other);
+    settle();
+    let coming = window.workspace_ns_windows(other);
+    assert_eq!(coming.len(), 2, "both tabs of the workspace show: {coming:?}");
+    assert!(
+        coming.contains(&shell),
+        "the workspace that comes takes over the window that showed"
+    );
+    let kept = shell.toolbar().expect("a toolbar");
+    assert!(std::ptr::eq(&*kept, &*toolbar), "the window keeps its toolbar");
+    assert!(
+        window.workspace_ns_windows(scratch).iter().all(|own| !own.isVisible()),
+        "the workspace that went is off screen"
+    );
+    crate::window::exchange_to(&window, scratch);
+    settle();
+    assert_eq!(window.selected_workspace().map(|workspace| workspace.id), Some(scratch));
+    assert!(
+        window.workspace_ns_windows(scratch).contains(&shell),
+        "the workspace comes back into the window in front"
+    );
+    assert!(
+        window.workspace_ns_windows(other).iter().all(|own| !own.isVisible()),
+        "both tabs of the workspace that went are off screen"
+    );
 }
