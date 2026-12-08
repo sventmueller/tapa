@@ -79,7 +79,7 @@ toml_edit = "0.25"
 
 [workspace.package]
 # The product's one version, which only `cargo xtask deploy` raises.
-version = "1.0.25"
+version = "1.0.26"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
