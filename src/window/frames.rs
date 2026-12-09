@@ -223,7 +223,17 @@ impl Frames {
     pub(super) fn take_away(&self, frame: &TabWindow) -> Vec<u64> {
         let frames = self.all();
         let mut gone = Vec::new();
-        for window in frame.group() {
+        let mut windows = frame.group();
+        // Taking the selected tab out of its group has AppKit move the tab bar to the next one and order it in.
+        let selected = (windows.len() > 1)
+            .then(|| frame.ns().tabGroup().and_then(|group| group.selectedWindow()))
+            .flatten();
+        if let Some(at) = selected.and_then(|front| windows.iter().position(|window| std::ptr::eq(&**window, &*front)))
+        {
+            let front = windows.remove(at);
+            windows.push(front);
+        }
+        for window in windows {
             if let Some(own) = frames.iter().find(|own| std::ptr::eq(&*own.ns(), &*window)) {
                 own.hide();
                 if !gone.contains(&own.workspace) {
