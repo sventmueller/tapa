@@ -413,3 +413,60 @@ fn a_real_delta_between_two_images_applies_and_is_small() {
     assert!(!mounted.contains(&work.display().to_string()), "{mounted}");
     std::fs::remove_dir_all(work).unwrap();
 }
+
+#[test]
+fn a_format_4_delta_that_does_not_apply_is_made_again_in_format_3() {
+    let dir = scratch("delta-fallback");
+    let (work, sparkle) = (dir.join("work"), dir.join("sparkle"));
+    let made = Made {
+        version: "1.0.11",
+        sparkle: &sparkle,
+        sign: true,
+        work: &work,
+    };
+    let mut normal = stand_in("2.10.1", false);
+    let mut format = String::new();
+    let mut sh = Fake::new(move |cmd: &Command, call: &Call| {
+        match call.args.first().map(String::as_str) {
+            Some("create") => format.clone_from(&call.args[2]),
+            Some("apply") if format == "4" => return (1, String::new()),
+            _ => {}
+        }
+        normal(cmd, call)
+    });
+    let sources = &two_sources(&dir)[..1];
+    let deltas = create(&mut sh, &dir.join("Tapa.dmg"), sources, &made).unwrap();
+    assert_eq!(deltas.len(), 1);
+    let tool = sparkle.join("bin/BinaryDelta").display().to_string();
+    let creates: Vec<String> = sh
+        .of(&tool)
+        .iter()
+        .filter(|line| line.contains(" create "))
+        .map(|line| line.split_whitespace().nth(3).unwrap_or_default().to_string())
+        .collect();
+    assert_eq!(creates, ["4", "3"]);
+    assert!(!work.join("applied").join(format!("{NAME}.app")).exists());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn a_format_3_delta_that_does_not_apply_stops_the_release() {
+    let dir = scratch("delta-no-fallback");
+    let (work, sparkle) = (dir.join("work"), dir.join("sparkle"));
+    let made = Made {
+        version: "1.0.11",
+        sparkle: &sparkle,
+        sign: true,
+        work: &work,
+    };
+    let mut normal = stand_in("2.10.1", false);
+    let mut sh = Fake::new(move |cmd: &Command, call: &Call| {
+        if call.args.first().map(String::as_str) == Some("apply") {
+            return (1, String::new());
+        }
+        normal(cmd, call)
+    });
+    let sources = &two_sources(&dir)[..1];
+    assert!(create(&mut sh, &dir.join("Tapa.dmg"), sources, &made).is_err());
+    std::fs::remove_dir_all(dir).unwrap();
+}

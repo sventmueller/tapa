@@ -205,30 +205,57 @@ fn patch(sh: &mut dyn Shell, source: &Source, new: &Path, made: &Made) -> Result
             return Ok(None);
         };
         let file = made.work.join(updates::delta_name(&source.version, made.version));
-        if file.exists() {
-            files::remove_file(&file)?;
-        }
         let tool = made.sparkle.join("bin/BinaryDelta");
         println!("making the delta from {} to {}", source.version, made.version);
-        sh.run(
-            Command::new(&tool)
-                .args(["create", "--version", &format.to_string()])
-                .arg(&old)
-                .arg(new)
-                .arg(&file),
-        )?;
-        let applied = made.work.join("applied").join(format!("{NAME}.app"));
-        if applied.exists() {
-            files::remove_dir_all(&applied)?;
+        let mut formats = vec![format];
+        if format > OLDEST_FORMAT {
+            formats.push(OLDEST_FORMAT);
         }
-        files::create_dir_all(made.work.join("applied"))?;
-        // Applying compares the patched app with the new one's checksum in the delta, as Sparkle does.
-        sh.run(Command::new(&tool).arg("apply").arg(&old).arg(&applied).arg(&file))?;
-        if applied.exists() {
-            files::remove_dir_all(&applied)?;
+        for (attempt, format) in formats.iter().enumerate() {
+            let made_one = make_and_apply(sh, &tool, *format, (&old, new), &file, made.work);
+            match made_one {
+                Ok(()) => return Ok(Some(file)),
+                Err(why) if attempt + 1 < formats.len() => println!(
+                    "the format {format} delta from {} did not apply ({why}); making it in format {OLDEST_FORMAT}",
+                    source.version
+                ),
+                Err(why) => return Err(why),
+            }
         }
-        Ok(Some(file))
+        Ok(None)
     })
+}
+
+/// Makes the delta from `old` to `new` in `format` and applies it, which compares the patched app with the new one's
+/// checksum in the delta, as Sparkle does.
+fn make_and_apply(
+    sh: &mut dyn Shell,
+    tool: &Path,
+    format: u32,
+    (old, new): (&Path, &Path),
+    file: &Path,
+    work: &Path,
+) -> Result<(), Error> {
+    if file.exists() {
+        files::remove_file(file)?;
+    }
+    sh.run(
+        Command::new(tool)
+            .args(["create", "--version", &format.to_string()])
+            .arg(old)
+            .arg(new)
+            .arg(file),
+    )?;
+    let applied = work.join("applied").join(format!("{NAME}.app"));
+    if applied.exists() {
+        files::remove_dir_all(&applied)?;
+    }
+    files::create_dir_all(work.join("applied"))?;
+    let outcome = sh.run(Command::new(tool).arg("apply").arg(old).arg(&applied).arg(file));
+    if applied.exists() {
+        files::remove_dir_all(&applied)?;
+    }
+    outcome.map(|_| ())
 }
 
 fn delta_format(sh: &mut dyn Shell, app: &Path) -> Result<Option<u32>, Error> {
@@ -243,6 +270,9 @@ fn delta_format(sh: &mut dyn Shell, app: &Path) -> Result<Option<u32>, Error> {
     )?;
     Ok(format_for(version.trim()))
 }
+
+/// Sparkle 2.10.1 makes format 4 deltas of some binaries that fail to apply, while format 3 of the same apps does.
+const OLDEST_FORMAT: u32 = 3;
 
 /// Format 4 needs Sparkle 2.7, format 3 Sparkle 2.1, as Sparkle's documentation of delta updates lists them.
 fn format_for(sparkle: &str) -> Option<u32> {
