@@ -1,5 +1,6 @@
 //! The runner of the AppKit tests: each runs on the main thread in turn, every window kept off the screen.
 
+mod companion;
 mod editor;
 mod menus;
 pub(crate) mod offscreen;
@@ -44,6 +45,7 @@ fn all() -> Vec<Test> {
         restore::tests(),
         overlays::tests(),
         editor::tests(),
+        companion::tests(),
     ]
     .into_iter()
     .flatten()

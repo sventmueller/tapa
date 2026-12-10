@@ -202,3 +202,20 @@ impl ide_ui_companion::Host for CompanionHost {
 fn clamped(n: usize) -> u32 {
     u32::try_from(n).unwrap_or(u32::MAX)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_terminal_waits_on_the_iphone_whenever_it_wants_the_user() {
+        assert_eq!(status_of(Shown::Running), Status::Running);
+        assert_eq!(status_of(Shown::Waiting), Status::Waiting);
+        assert_eq!(status_of(Shown::Attention), Status::Waiting);
+        assert_eq!(status_of(Shown::Failed), Status::Failed);
+        for done in [Shown::Idle, Shown::Succeeded, Shown::Ended] {
+            assert_eq!(status_of(done), Status::Idle);
+        }
+        assert_eq!(clamped(usize::MAX), u32::MAX);
+    }
+}

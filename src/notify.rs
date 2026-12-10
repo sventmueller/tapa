@@ -563,6 +563,78 @@ mod tests {
         assert!(shown.remove(&format!("{PREFIX}1:new")).is_none());
     }
 
+    fn shown(identifier: &str) -> bool {
+        SHOWN.with(|shown| shown.borrow().get(identifier).is_some())
+    }
+
+    #[test]
+    fn a_program_s_notification_is_kept_under_its_identifier_until_it_closes() {
+        let view = 9_000_101;
+        let named = Notification {
+            id: Some("build".into()),
+            focus: false,
+            ..notification(Some("cargo"), "done")
+        };
+        post(view, &named, "~/Repos/tapa");
+        let identifier = format!("{PREFIX}{view}:build");
+        assert!(shown(&identifier));
+        close(view, "build");
+        assert!(!shown(&identifier));
+
+        post(view, &notification(None, "plain"), "~/Repos/tapa");
+        assert!(
+            shown(&format!("{PREFIX}{view}")),
+            "one without an id replaces the session's last"
+        );
+    }
+
+    #[test]
+    fn buttons_make_a_category_once_and_every_answer_closes_the_notification() {
+        let view = 9_000_102;
+        let buttons = vec!["Retry".to_string(), "Skip".to_string()];
+        let first = category(&buttons, false).unwrap();
+        assert_eq!(category(&buttons, false).as_deref(), Some(first.as_str()));
+        assert_ne!(
+            category(&buttons, true),
+            Some(first),
+            "reporting the close is a category of its own"
+        );
+        assert!(category(&[], false).is_none());
+
+        let asking = Notification {
+            focus: false,
+            buttons,
+            ..notification(Some("deploy"), "go on?")
+        };
+        post(view, &asking, "~/Repos/tapa");
+        let anonymous = SHOWN.with(|shown| {
+            shown
+                .borrow()
+                .asked
+                .keys()
+                .find(|identifier| identifier.starts_with(&format!("{PREFIX}{view}:#")))
+                .cloned()
+        });
+        let identifier = anonymous.expect("one with buttons but no id gets a number of its own");
+        responded(view, &identifier, &format!("{BUTTON_PREFIX}1"));
+        assert!(!shown(&identifier));
+
+        post(view, &asking, "~/Repos/tapa");
+        let again = SHOWN.with(|shown| {
+            shown
+                .borrow()
+                .asked
+                .keys()
+                .find(|identifier| identifier.starts_with(&format!("{PREFIX}{view}:#")))
+                .cloned()
+        });
+        let again = again.unwrap();
+        // SAFETY: UserNotifications sets its exported identifiers when it loads and never changes them.
+        let dismiss = unsafe { UNNotificationDismissActionIdentifier }.to_string();
+        responded(view, &again, &dismiss);
+        assert!(!shown(&again));
+    }
+
     #[test]
     fn the_identifier_names_the_session() {
         assert_eq!(view_of(&format!("{PREFIX}42")), Some(42));

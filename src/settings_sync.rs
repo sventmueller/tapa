@@ -6,6 +6,9 @@
 
 mod values;
 
+#[cfg(test)]
+mod round_tests;
+
 use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
 use std::ptr::NonNull;
