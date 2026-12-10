@@ -7,3 +7,15 @@ type:sleep 30\n
 iphone:running
 expectout:tmp | /tmp
 expectout:Terminal | /tmp | sleep 30 | Running
+# Only the agents the settings offer; trust here decides only what an agent loads, so the Terminal workspace, never trusted, takes terminals and threads from the iPhone.
+setting:agent.offer.opencode=false
+iphone:offered
+expectout:Terminal | ~ | untrusted |  | agents claude codex-acp antigravity-acp
+iphonedo:terminal.0=echo from-iphone
+expectout:"running":"echo from-iphone"
+iphonedo:type.0=echo typed
+expectout:done
+iphonedo:agent.0=claude
+expectout:done
+iphone:opened
+expectout:Agent | Neue Sitzung

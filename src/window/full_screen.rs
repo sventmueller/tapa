@@ -110,24 +110,36 @@ pub(super) fn fit(window: &NSWindow, sidebar: &NSView, content: &NSView) {
 /// Moves the content down with the toolbar instead of shrinking it, so the terminal keeps its rows while the menu bar
 /// shows.
 fn shift(body: &NSView, by: f64) {
+    let Some(content) = content_of(body) else { return };
     for constraint in body.constraints().iter() {
-        // SAFETY: Asking for the constraint's item only reads.
-        let item = unsafe { constraint.firstItem() };
-        let moves_content = item
-            .as_deref()
-            .and_then(|item| item.downcast_ref::<NSView>())
-            .is_some_and(|view| {
-                // SAFETY: Asking for the superview only reads.
-                unsafe { view.superview() }.is_some_and(|parent| std::ptr::eq(&*parent, body))
-            })
+        if is_item(&constraint, &content)
             && matches!(
                 constraint.firstAttribute(),
                 NSLayoutAttribute::Top | NSLayoutAttribute::Bottom
-            );
-        if moves_content && (constraint.constant() - by).abs() >= 0.5 {
+            )
+            && (constraint.constant() - by).abs() >= 0.5
+        {
             constraint.setConstant(by);
         }
     }
+}
+
+/// The view `fill` hangs below the safe area, unlike the scroll view behind it that only picks the bars' edge.
+fn content_of(body: &NSView) -> Option<Retained<NSView>> {
+    body.constraints().iter().find_map(|constraint| {
+        // SAFETY: Asking for the constraint's items only reads.
+        let (first, second) = unsafe { (constraint.firstItem(), constraint.secondItem()) };
+        let to_guide = second.is_some_and(|item| item.downcast_ref::<objc2_app_kit::NSLayoutGuide>().is_some());
+        if !to_guide || constraint.firstAttribute() != NSLayoutAttribute::Top {
+            return None;
+        }
+        first?.downcast::<NSView>().ok()
+    })
+}
+
+fn is_item(constraint: &objc2_app_kit::NSLayoutConstraint, view: &NSView) -> bool {
+    // SAFETY: Asking for the constraint's item only reads.
+    unsafe { constraint.firstItem() }.is_some_and(|item| std::ptr::eq(Retained::as_ptr(&item).cast::<NSView>(), view))
 }
 
 pub(super) fn toolbar_reach(window: &NSWindow, sidebar: &NSView, _content: &NSView) -> Option<f64> {
@@ -135,11 +147,11 @@ pub(super) fn toolbar_reach(window: &NSWindow, sidebar: &NSView, _content: &NSVi
         return Some(0.0);
     }
     let column = window.convertRectToScreen(sidebar.convertRect_toView(sidebar.bounds(), None));
-    // The toolbar's window holds the tab bar too and slides with the menu bar, so its lower edge is where the
-    // sidebar's rows may start.
-    toolbar_windows(window)
-        .first()
-        .map(|(toolbar, _)| (column.origin.y + column.size.height - toolbar.frame().origin.y).max(0.0))
+    // The toolbar's window holds the tab bar too and slides with the menu bar; the rows start level with the tab bar
+    // as in a window, else below the toolbar.
+    let toolbar = toolbar_windows(window).first()?.0.frame().origin.y;
+    let start = tab_bar_top(window).unwrap_or(toolbar);
+    Some((column.origin.y + column.size.height - start).max(0.0))
 }
 
 /// AppKit slides it down in full screen while the window buttons or the menu bar show, leaving the documents' column's
@@ -241,6 +253,24 @@ fn background_over(view: &NSView, toolbar: &NSWindow, column: NSRect) -> Option<
         .find_map(|child| background_over(&child, toolbar, column))
 }
 
+/// The upper edge on screen of the tab bar shown, which in full screen lies in the toolbar's window.
+fn tab_bar_top(window: &NSWindow) -> Option<f64> {
+    let mut frames: Vec<(Retained<NSWindow>, Retained<NSView>)> = toolbar_windows(window);
+    frames.extend(frame_view(window).map(|frame| (objc2::Message::retain(window), frame)));
+    frames.iter().find_map(|(owner, frame)| {
+        let bar = tab_bar(frame)?;
+        let rect = owner.convertRectToScreen(bar.convertRect_toView(bar.bounds(), None));
+        Some(rect.origin.y + rect.size.height)
+    })
+}
+
+fn tab_bar(view: &NSView) -> Option<Retained<NSView>> {
+    if view.class().name().to_bytes().ends_with(b"NSTabBar") && !view.isHiddenOrHasHiddenAncestor() {
+        return Some(objc2::Message::retain(view));
+    }
+    view.subviews().iter().find_map(|child| tab_bar(&child))
+}
+
 fn same_columns(a: NSRect, b: NSRect) -> bool {
     (a.origin.x - b.origin.x).abs() < SLACK && (a.size.width - b.size.width).abs() < SLACK
 }
@@ -255,15 +285,18 @@ pub(super) fn state(window: &NSWindow, sidebar: &NSView, body: &NSView) -> Strin
         .first()
         .map(|(toolbar, _)| toolbar.frame().origin.y);
     let clearance = row.zip(toolbar).map(|(row, toolbar)| format!("{:.1}", toolbar - row));
-    let content = body.subviews().firstObject().map(|view| {
+    let content = content_of(body).map(|view| {
         let rect = window.convertRectToScreen(view.convertRect_toView(view.bounds(), None));
         rect.origin.y + rect.size.height
     });
     let content = content
         .zip(toolbar)
         .map(|(top, toolbar)| format!("{:.1}", toolbar - top));
+    let tab_bar = row
+        .zip(tab_bar_top(window))
+        .map_or_else(|| "-".into(), |(row, bar)| format!("{:.1}", bar - row));
     format!(
-        "full screen {}, slide {:.1}, safe top {:.1} (added {:.1}), first row below toolbar by {}, content below toolbar by {}, sidebar background out of sight {}",
+        "first row below tab bar top by {tab_bar}, full screen {}, slide {:.1}, safe top {:.1} (added {:.1}), first row below toolbar by {}, content below toolbar by {}, sidebar background out of sight {}",
         window.styleMask().contains(NSWindowStyleMask::FullScreen),
         toolbar_slide(window),
         sidebar.safeAreaInsets().top,

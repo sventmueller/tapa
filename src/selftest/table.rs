@@ -61,6 +61,7 @@ steps! {
         "space:<name>" => Run::Probe(workspace::space), "the front window: whether it is in full screen, which of the front windows seen in the run it is (1 the first), whether it shows the selected tab's own views, and the selected workspace";
         "sidebar:<name>" => Run::Probe(workspace::sidebar), "prints the workspaces, the selected one marked `*`, each with its tabs";
         "iphone:<name>" => Run::Probe(workspace::iphone), "what this Mac would publish to the iPhone companion: each workspace with its path, trust and branch, and its sessions with kind, title, detail and status";
+        "iphonedo:<terminal|agent|type>.<row>[=<text>]" => Run::Act(workspace::iphone_do), "carries out a command of the iPhone for the workspace in that sidebar row as if it came through iCloud and prints the answers: a new terminal running the text, a new thread of the agent so named, or the text typed as a line into its first terminal";
         "tabbar:<name>" => Run::Probe(workspace::tab_bar), "whether the front window's native tab bar shows, and its tabs";
         "tabs:<name>" => Run::Probe(workspace::tabs), "every tab group of the window, on screen or off it: workspace, frame, sidebar, tabs";
         "tabout:" => Run::Act(workspace::tab_out), "Move Tab to New Window";

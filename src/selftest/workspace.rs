@@ -272,11 +272,13 @@ pub(super) fn iphone(name: &str) {
     for workspace in &snapshot.workspaces {
         let trust = if workspace.trusted { "trusted" } else { "untrusted" };
         let branch = workspace.git.as_ref().and_then(|git| git.branch.clone());
+        let agents: Vec<&str> = workspace.agents.iter().map(|agent| agent.id.as_str()).collect();
         say!(
-            "iphone {name}: {} | {} | {trust} | {}",
+            "iphone {name}: {} | {} | {trust} | {} | agents {}",
             workspace.name,
             workspace.path,
-            branch.unwrap_or_default()
+            branch.unwrap_or_default(),
+            agents.join(" ")
         );
         for session in snapshot
             .sessions
@@ -291,5 +293,47 @@ pub(super) fn iphone(name: &str) {
                 session.status
             );
         }
+    }
+}
+
+pub(super) fn iphone_do(spec: &str) {
+    use ide_companion::{Action, Kind};
+    let (what, arg) = spec.split_once('=').unwrap_or((spec, ""));
+    let Some((what, row)) = what.split_once('.') else {
+        return fail(format!("iphonedo needs <what>.<row>[=<text>], not {spec}"));
+    };
+    let snapshot = crate::companion::snapshot();
+    let Some(workspace) = row.parse::<usize>().ok().and_then(|row| snapshot.workspaces.get(row)) else {
+        return fail(format!("iphonedo: no workspace in row {row}"));
+    };
+    let text = Some(arg.to_owned()).filter(|arg| !arg.is_empty());
+    let action = match what {
+        "terminal" => Action::NewTerminal {
+            workspace: workspace.id.clone(),
+            command: text,
+        },
+        "agent" => Action::NewThread {
+            workspace: workspace.id.clone(),
+            agent: arg.to_owned(),
+            prompt: None,
+        },
+        "type" => {
+            let Some(session) = snapshot
+                .sessions
+                .iter()
+                .find(|session| session.workspace == workspace.id && session.kind == Kind::Terminal)
+            else {
+                return fail(format!("iphonedo: no terminal in row {row}"));
+            };
+            Action::TypeLine {
+                session: session.id.clone(),
+                text: arg.to_owned(),
+                running: None,
+            }
+        }
+        _ => return fail(format!("iphonedo knows terminal, agent and type, not {what}")),
+    };
+    for answer in crate::companion::carry_out(&action) {
+        say!("iphonedo {spec}: {answer}");
     }
 }

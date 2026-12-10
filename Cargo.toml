@@ -204,6 +204,7 @@ selftest = [
     "ide-ui-terminal/selftest",
     "ide-ui-activity/selftest",
     "ide-ui-agent/selftest",
+    "ide-ui-companion/selftest",
     "ide-ui-remote/selftest",
     "ide-ui-browser/selftest",
     "ide-ui-editor/selftest",

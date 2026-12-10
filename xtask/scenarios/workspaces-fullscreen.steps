@@ -10,8 +10,16 @@ expectout:full screen true, window 1, own views true, shows tmp, heading /tmp
 # macOS sets the style before the move into the Space is done.
 wait:1500
 fullscreen:entered
-expectout:first row below toolbar by 0.0
+expectout:first row below tab bar top by 0.0
+expectout:content below toolbar by 0.0
 expectout:sidebar background out of sight true
+# The menu bar shown slides the toolbar down, and the terminal moves down with it.
+toolbarslide:24
+fullscreen:slid
+expectout:slide 24.0
+expectout:first row below tab bar top by 0.0
+expectout:content below toolbar by 0.0
+toolbarslide:-24
 rowclick:0
 space:switched
 expectout:full screen true, window 1, own views true, shows Terminal, heading ~
@@ -20,14 +28,14 @@ tabbar:switched
 expectout:shown ["~*"]
 wait:1500
 fullscreen:switched
-expectout:first row below toolbar by 0.0
+expectout:first row below tab bar top by 0.0
 expectout:sidebar background out of sight true
 next_workspace
 space:back
 expectout:full screen true, window 1, own views true, shows tmp, heading /tmp
 wait:1500
 fullscreen:back
-expectout:first row below toolbar by 0.0
+expectout:first row below tab bar top by 0.0
 expectout:sidebar background out of sight true
 togglefullscreen
 space:left

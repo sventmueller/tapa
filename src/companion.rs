@@ -51,6 +51,12 @@ pub(crate) fn snapshot() -> ide_companion::Snapshot {
     ide_ui_companion::snapshot(&HOST.state(), "Mac", "selftest")
 }
 
+/// Carries out `action` as if the iPhone had sent it to this Mac, for the self-test; gives the answers.
+#[cfg(feature = "selftest")]
+pub(crate) fn carry_out(action: &ide_companion::Action) -> Vec<String> {
+    ide_ui_companion::carry_out_here("selftest", action)
+}
+
 fn find(workspace: Handle) -> Option<(Rc<Window>, Rc<Workspace>)> {
     crate::window::with_workspace(workspace.id().get())
 }
@@ -129,9 +135,10 @@ impl ide_ui_companion::Host for CompanionHost {
         let (ahead, behind) = git.ahead_behind.unwrap_or((0, 0));
         Some(GitSummary {
             branch: git.branch,
-            changes: u32::try_from(git.changed).unwrap_or(u32::MAX),
+            changes: clamped(git.changed),
             ahead,
             behind,
+            lines: git.lines.map(|(added, removed)| (clamped(added), clamped(removed))),
         })
     }
 
@@ -185,4 +192,13 @@ impl ide_ui_companion::Host for CompanionHost {
     fn unsaved_below(&self, root: &Path) -> Vec<PathBuf> {
         ide_ui_editor::unsaved_below(root)
     }
+
+    fn runs_untrusted(&self) -> bool {
+        // Trust here only decides whether an agent loads the project's hooks, MCP servers and settings (E21).
+        true
+    }
+}
+
+fn clamped(n: usize) -> u32 {
+    u32::try_from(n).unwrap_or(u32::MAX)
 }
