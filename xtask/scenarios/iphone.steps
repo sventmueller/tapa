@@ -1,0 +1,9 @@
+# What the iPhone companion sees of this Mac: the workspaces in the sidebar's order, each with its terminal and what runs in it.
+iphone:start
+expectout:app Tapa
+expectout:Terminal | ~
+workspace:/tmp
+type:sleep 30\n
+iphone:running
+expectout:tmp | /tmp
+expectout:Terminal | /tmp | sleep 30 | Running

@@ -34,6 +34,12 @@ pub const URL_SCHEME: &str = "tapa";
 /// The folder in a project for the app's own settings, which the shared crates' identity needs (Dango's G2).
 pub const PROJECT_DIR: &str = ".tapa";
 
+/// The iCloud container the iPhone companion app reads, which belongs to that app (Dango's E240) and is shared with it.
+pub const ICLOUD_CONTAINER: &str = "iCloud.app.dango";
+
+/// The team of the developer portal that signs the app and owns that container.
+pub const TEAM_ID: &str = "R5F5FUKVSD";
+
 /// The product's web page, which the cask names.
 pub const HOMEPAGE: &str = "https://github.com/sventmueller/tapa";
 

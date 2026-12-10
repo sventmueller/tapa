@@ -177,7 +177,7 @@ fn offer_rows(fields: &Fields, form: &mut Form) {
         .chain(AcpAgent::known().into_iter().map(Agent::Acp))
         .collect();
     let target = install::target(fields.mtm());
-    for (at, agent) in agents.into_iter().enumerate() {
+    for agent in agents {
         let id = agent.id().to_string();
         let default = agent.offered_by_default();
         let read_id = id.clone();
@@ -193,8 +193,9 @@ fn offer_rows(fields: &Fields, form: &mut Form) {
                 Ok(true)
             }),
         );
+        let name = agent.name().to_string();
         let line = target.line(agent, &check);
-        form.row(if at == 0 { t("Anbieten:") } else { "" }, &line);
+        form.row(&name, &line);
     }
     form.hint(t(
         "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung.",

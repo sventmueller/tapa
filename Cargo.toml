@@ -38,6 +38,8 @@ ide-suggest = { path = "../dango/crates/ide-suggest" }
 ide-ui-terminal = { path = "../dango/crates/ide-ui-terminal" }
 ide-ui-dictation = { path = "../dango/crates/ide-ui-dictation" }
 ide-ui-git = { path = "../dango/crates/ide-ui-git" }
+ide-ui-companion = { path = "../dango/crates/ide-ui-companion" }
+ide-companion = { path = "../dango/crates/ide-companion" }
 ide-ui-editor = { path = "../dango/crates/ide-ui-editor" }
 ide-ui-files = { path = "../dango/crates/ide-ui-files" }
 term-ui-panes = { path = "crates/term-ui-panes" }
@@ -158,6 +160,8 @@ ide-ui-files.workspace = true
 ide-document.workspace = true
 ide-git.workspace = true
 ide-ui-git.workspace = true
+ide-ui-companion.workspace = true
+ide-companion.workspace = true
 ide-ui-preview.workspace = true
 splat-decoder.workspace = true
 # Dictation through Lowspeak, which builds whisper.cpp with cmake; only the feature `dictation` builds it.

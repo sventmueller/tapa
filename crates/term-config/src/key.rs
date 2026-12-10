@@ -93,6 +93,7 @@ keys! {
     RESTORE_ENABLED = ["restore", "enabled"];
     RESTORE_SCROLLBACK = ["restore", "scrollback"];
     RESTORE_SCROLLBACK_LINES = ["restore", "scrollback_lines"] in 0.0..=10000.0 whole;
+    IPHONE_ENABLED = ["iphone", "enabled"];
     FONT_FAMILY = ["font", "family"];
     FONT_SIZE = ["font", "size"] in 6.0..=72.0;
     FONT_LIGATURES = ["font", "ligatures"];

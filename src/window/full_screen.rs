@@ -8,7 +8,7 @@ use ide_ui_common::util::Observation;
 use objc2::MainThreadMarker;
 use objc2::rc::{Retained, Weak};
 use objc2::runtime::AnyObject;
-use objc2_app_kit::{NSApplication, NSView, NSWindow, NSWindowStyleMask};
+use objc2_app_kit::{NSApplication, NSLayoutAttribute, NSView, NSWindow, NSWindowStyleMask};
 use objc2_foundation::{NSEdgeInsets, NSNotification, NSRect, NSRunLoop};
 
 /// How far two edges may lie apart and still count as one, for rounding in AppKit's layout.
@@ -63,8 +63,9 @@ pub(super) fn follow(window: &NSWindow, sidebar: &NSView, content: &NSView) -> V
         leaving,
         Some(window_object),
         move |_| {
-            if let (Some(window), Some(sidebar)) = (back.0.load(), back.1.load()) {
+            if let (Some(window), Some(sidebar), Some(content)) = (back.0.load(), back.1.load(), back.2.load()) {
                 clear_above(&window, &sidebar, false);
+                shift(&content, 0.0);
             }
         },
     ));
@@ -103,6 +104,30 @@ pub(super) fn fit(window: &NSWindow, sidebar: &NSView, content: &NSView) {
         sidebar,
         window.styleMask().contains(NSWindowStyleMask::FullScreen),
     );
+    shift(content, toolbar_slide(window));
+}
+
+/// Moves the content down with the toolbar instead of shrinking it, so the terminal keeps its rows while the menu bar
+/// shows.
+fn shift(body: &NSView, by: f64) {
+    for constraint in body.constraints().iter() {
+        // SAFETY: Asking for the constraint's item only reads.
+        let item = unsafe { constraint.firstItem() };
+        let moves_content = item
+            .as_deref()
+            .and_then(|item| item.downcast_ref::<NSView>())
+            .is_some_and(|view| {
+                // SAFETY: Asking for the superview only reads.
+                unsafe { view.superview() }.is_some_and(|parent| std::ptr::eq(&*parent, body))
+            })
+            && matches!(
+                constraint.firstAttribute(),
+                NSLayoutAttribute::Top | NSLayoutAttribute::Bottom
+            );
+        if moves_content && (constraint.constant() - by).abs() >= 0.5 {
+            constraint.setConstant(by);
+        }
+    }
 }
 
 pub(super) fn toolbar_reach(window: &NSWindow, sidebar: &NSView, _content: &NSView) -> Option<f64> {
@@ -119,8 +144,10 @@ pub(super) fn toolbar_reach(window: &NSWindow, sidebar: &NSView, _content: &NSVi
 
 /// AppKit slides it down in full screen while the window buttons or the menu bar show, leaving the documents' column's
 /// safe area as it is.
-#[cfg(feature = "selftest")]
 pub(super) fn toolbar_slide(window: &NSWindow) -> f64 {
+    if !window.styleMask().contains(NSWindowStyleMask::FullScreen) {
+        return 0.0;
+    }
     let frame = window.frame();
     toolbar_windows(window).first().map_or(0.0, |(toolbar, _)| {
         let toolbar = toolbar.frame();
@@ -219,7 +246,7 @@ fn same_columns(a: NSRect, b: NSRect) -> bool {
 }
 
 #[cfg(feature = "selftest")]
-pub(super) fn state(window: &NSWindow, sidebar: &NSView) -> String {
+pub(super) fn state(window: &NSWindow, sidebar: &NSView, body: &NSView) -> String {
     let row = first_row(sidebar).map(|(table, rect)| {
         let rect = window.convertRectToScreen(table.convertRect_toView(rect, None));
         rect.origin.y + rect.size.height
@@ -228,13 +255,21 @@ pub(super) fn state(window: &NSWindow, sidebar: &NSView) -> String {
         .first()
         .map(|(toolbar, _)| toolbar.frame().origin.y);
     let clearance = row.zip(toolbar).map(|(row, toolbar)| format!("{:.1}", toolbar - row));
+    let content = body.subviews().firstObject().map(|view| {
+        let rect = window.convertRectToScreen(view.convertRect_toView(view.bounds(), None));
+        rect.origin.y + rect.size.height
+    });
+    let content = content
+        .zip(toolbar)
+        .map(|(top, toolbar)| format!("{:.1}", toolbar - top));
     format!(
-        "full screen {}, slide {:.1}, safe top {:.1} (added {:.1}), first row below toolbar by {}, sidebar background out of sight {}",
+        "full screen {}, slide {:.1}, safe top {:.1} (added {:.1}), first row below toolbar by {}, content below toolbar by {}, sidebar background out of sight {}",
         window.styleMask().contains(NSWindowStyleMask::FullScreen),
         toolbar_slide(window),
         sidebar.safeAreaInsets().top,
         sidebar.additionalSafeAreaInsets().top,
         clearance.unwrap_or_else(|| "-".into()),
+        content.unwrap_or_else(|| "-".into()),
         background_out_of_sight(sidebar),
     )
 }

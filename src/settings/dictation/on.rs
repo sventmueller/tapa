@@ -16,8 +16,8 @@ use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, NSObject};
 use objc2::{MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
 use objc2_app_kit::{
-    NSAccessibility, NSButton, NSControlSize, NSGridView, NSProgressIndicator, NSProgressIndicatorStyle, NSStackView,
-    NSTextField, NSView,
+    NSAccessibility, NSButton, NSControlSize, NSProgressIndicator, NSProgressIndicatorStyle, NSStackView, NSTextField,
+    NSView,
 };
 use objc2_foundation::{NSNumber, NSNumberFormatter, NSNumberFormatterStyle, NSObjectProtocol};
 use splat_i18n::{t, tf};
@@ -314,15 +314,7 @@ pub(super) fn pane(fields: &Fields) -> Retained<NSView> {
 
 /// Hides the form row too, so a row with nothing to say leaves no gap.
 fn hide_row(view: &NSView, hidden: bool) {
-    view.setHidden(hidden);
-    // SAFETY: Read on the main thread, where the view tree keeps the parent alive while the call runs.
-    let parent = unsafe { view.superview() };
-    let grid = parent.and_then(|parent| parent.downcast::<NSGridView>().ok());
-    if let Some(cell) = grid.and_then(|grid| grid.cellForView(view))
-        && let Some(row) = cell.row()
-    {
-        row.setHidden(hidden);
-    }
+    super::super::layout::show(view, !hidden);
 }
 
 fn raw(get: fn(&Choices) -> &'static str) -> Read {

@@ -172,6 +172,8 @@ fn load(always: bool) {
     crate::quick::install();
     crate::settings::config_changed();
     crate::agent::config_changed();
+    crate::companion::config_changed();
+    crate::settings_sync::config_changed();
     crate::dictation::config_changed();
     let now = app.config();
     if now.editor != before.editor {

@@ -265,3 +265,31 @@ fn print_sidebar(window: &crate::window::Window, name: &str) {
         }
     }
 }
+
+pub(super) fn iphone(name: &str) {
+    let snapshot = crate::companion::snapshot();
+    say!("iphone {name}: app {}", snapshot.app);
+    for workspace in &snapshot.workspaces {
+        let trust = if workspace.trusted { "trusted" } else { "untrusted" };
+        let branch = workspace.git.as_ref().and_then(|git| git.branch.clone());
+        say!(
+            "iphone {name}: {} | {} | {trust} | {}",
+            workspace.name,
+            workspace.path,
+            branch.unwrap_or_default()
+        );
+        for session in snapshot
+            .sessions
+            .iter()
+            .filter(|session| session.workspace == workspace.id)
+        {
+            say!(
+                "iphone {name}:     {:?} | {} | {} | {:?}",
+                session.kind,
+                session.title,
+                session.detail,
+                session.status
+            );
+        }
+    }
+}

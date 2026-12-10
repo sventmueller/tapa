@@ -156,7 +156,8 @@ pub(super) fn view_picture_step(name: &str) {
 }
 
 pub(super) fn picture(name: &str) {
-    match app().front().and_then(|window| window.front_ns_window()) {
+    let settings = crate::settings::ns_window();
+    match settings.or_else(|| app().front().and_then(|window| window.front_ns_window())) {
         Some(window) => super::menus::picture(&window, &folder().join(format!("{name}.png"))),
         None => fail(format!("no window for picture:{name}")),
     }

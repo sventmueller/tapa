@@ -380,6 +380,7 @@ impl Window {
 
     pub(crate) fn refresh(&self) {
         self.refresh_queued.set(false);
+        ide_ui_companion::changed();
         if let Some(quick) = self.quick.get() {
             if let Some(tab) = self.workspaces.selected_tab() {
                 quick.show_title(&tab.title());

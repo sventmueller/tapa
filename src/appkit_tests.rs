@@ -11,6 +11,7 @@ mod about;
 mod agent;
 mod app;
 mod browser;
+mod companion;
 mod diag;
 mod dictation;
 mod editor_tab;
@@ -36,6 +37,7 @@ mod restore;
 #[cfg(feature = "selftest")]
 mod selftest;
 mod settings;
+mod settings_sync;
 mod state;
 mod switcher;
 mod tab;

@@ -17,7 +17,7 @@ steps! {
         "stall:<ms>" => Run::Then(basic::stall), "prints the longest block of the main thread in that time";
         "agentperf:<n>" => Run::Then(basic::agent_perf), "streams n entries into visible and hidden agent timelines and prints the time per frame";
         "shot:<name>" => Run::Act(basic::shot), "a picture of the front window, or the settings window in front of it, by `screencapture`, which may fail here";
-        "picture:<name>" => Run::Act(steps::picture), "draws the front window into `<name>.png` without the screen";
+        "picture:<name>" => Run::Act(steps::picture), "draws the front window, or the settings window in front of it, into `<name>.png` without the screen";
         "viewpicture:<name>" => Run::Act(steps::view_picture_step), "draws the terminal in front into `<name>.png`";
         "palette:<query>" => Run::Act(steps::palette), "types into the open palette, a trailing `\\n` runs the first hit";
         "copy:<keys>" => Run::Act(steps::copy), "keys for copy mode in vim notation such as `<Esc>` or `<C-v>`, no commas";
@@ -60,6 +60,7 @@ steps! {
         "toolbarslide:<points>" => Run::Act(workspace::toolbar_slide), "slides the toolbar's window down in full screen as the menu bar does";
         "space:<name>" => Run::Probe(workspace::space), "the front window: whether it is in full screen, which of the front windows seen in the run it is (1 the first), whether it shows the selected tab's own views, and the selected workspace";
         "sidebar:<name>" => Run::Probe(workspace::sidebar), "prints the workspaces, the selected one marked `*`, each with its tabs";
+        "iphone:<name>" => Run::Probe(workspace::iphone), "what this Mac would publish to the iPhone companion: each workspace with its path, trust and branch, and its sessions with kind, title, detail and status";
         "tabbar:<name>" => Run::Probe(workspace::tab_bar), "whether the front window's native tab bar shows, and its tabs";
         "tabs:<name>" => Run::Probe(workspace::tabs), "every tab group of the window, on screen or off it: workspace, frame, sidebar, tabs";
         "tabout:" => Run::Act(workspace::tab_out), "Move Tab to New Window";

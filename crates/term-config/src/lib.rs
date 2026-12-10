@@ -15,6 +15,7 @@ mod edit;
 mod editor;
 pub mod key;
 pub use key::Key;
+mod iphone;
 mod keys;
 mod migrate;
 #[cfg(test)]
@@ -33,6 +34,7 @@ pub use ide_terminal_config::{
     Chord, Cursor, CursorStyle, Font, Input, KeyError, OptionAsMeta, Profile, ProfileError, Terminal, ThemeChoice,
     theme,
 };
+pub use iphone::Iphone;
 pub use keys::{Action, Binding, conflicts, default_bindings};
 pub use quick::{QuickPosition, QuickTerminal};
 pub use restore::{MAX_RESTORED_LINES, Restore};

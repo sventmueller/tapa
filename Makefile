@@ -8,8 +8,8 @@ help: ## List the targets
 build: ## Build the release app with dictation (whisper.cpp needs cmake) into target/release, signed ad hoc for this Mac
 	cargo xtask bundle --release
 
-run: ## Build the debug app into target/debug and open it
-	cargo xtask run
+run: ## Build the debug app into target/debug and open it; with assets/provisioning/debug.provisionprofile signed for iCloud
+	cargo xtask run $(if $(wildcard assets/provisioning/debug.provisionprofile),--icloud)
 
 selftest: ## Run STEPS (comma-separated steps, cargo xtask selftest --list) in the app; pictures in target/selftest
 	cargo xtask selftest "$(STEPS)"

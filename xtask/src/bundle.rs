@@ -277,6 +277,9 @@ fn bundle_with(sh: &mut dyn Shell, release: bool) -> Result<PathBuf, Error> {
         key: term_product::UPDATE_PUBLIC_KEY,
     });
     lay_out(sh, &app, &programs, &identity, &version()?, feed.as_ref())?;
+    if std::env::args().any(|arg| arg == "--icloud") {
+        return sign_for_icloud(sh, &app, &identity, release);
+    }
     let signer = local_signer(sh).0;
     for service in SERVICES {
         sh.run(
@@ -294,6 +297,56 @@ fn bundle_with(sh: &mut dyn Shell, release: bool) -> Result<PathBuf, Error> {
         )?;
     }
     Ok(app)
+}
+
+/// Signs the built app with the profile that grants it the iPhone companion's CloudKit container: the debug build
+/// with the Apple Development certificate the debug profile names, the release with the Developer ID.
+fn sign_for_icloud(sh: &mut dyn Shell, app: &Path, identity: &Identity, release: bool) -> Result<PathBuf, Error> {
+    let grant = crate::icloud::Grant::of(release).ok_or_else(|| {
+        format!(
+            "{} is missing: download the profile that grants {} the container from the developer portal",
+            crate::icloud::profile(release).display(),
+            identity.bundle_id
+        )
+    })?;
+    let signer = if release {
+        developer_id(sh)?.0
+    } else {
+        crate::icloud::development_identity(sh)?
+    };
+    grant.embed(app)?;
+    for service in SERVICES {
+        sh.run(
+            Command::new("codesign")
+                .args(["--force", "--sign", &signer, "--timestamp=none", "--entitlements"])
+                .arg(service.write_entitlements()?)
+                .arg(service.bundle(app)),
+        )?;
+    }
+    for part in updates::nested_code(app) {
+        sh.run(
+            Command::new("codesign")
+                .args(["--force", "--sign", &signer, "--timestamp=none"])
+                .arg(&part),
+        )?;
+    }
+    let claims = target_dir().join(format!("{}.icloud.entitlements", identity.bundle_id));
+    files::write(&claims, grant.entitlements(&flags(), &identity.bundle_id))?;
+    sh.run(
+        Command::new("codesign")
+            .args([
+                "--force",
+                "--sign",
+                &signer,
+                "--options",
+                "runtime",
+                "--timestamp=none",
+                "--entitlements",
+            ])
+            .arg(&claims)
+            .arg(app),
+    )?;
+    Ok(app.to_path_buf())
 }
 
 pub(crate) fn distribution(sh: &mut dyn Shell, version: &str, feed: &updates::Feed) -> Result<PathBuf, Error> {
@@ -363,11 +416,16 @@ const RUNTIME_EXCEPTIONS: [(&str, &str); 7] = [
     ),
 ];
 
-pub(crate) fn entitlements() -> String {
-    let keys: String = RUNTIME_EXCEPTIONS
+/// The hardened runtime's exceptions the app needs, as entries of an entitlements file.
+fn flags() -> String {
+    RUNTIME_EXCEPTIONS
         .iter()
         .map(|(_, key)| format!("\t<key>{key}</key>\n\t<true/>\n"))
-        .collect();
+        .collect()
+}
+
+pub(crate) fn entitlements() -> String {
+    let keys = flags();
     format!(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \
          \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n{keys}</dict>\n</plist>\n"
@@ -378,7 +436,13 @@ pub(crate) fn entitlements() -> String {
 /// request to Apple that a dry run skips.
 pub(crate) fn sign(sh: &mut dyn Shell, app: &Path, identity: &str, timestamp: bool) -> Result<(), Error> {
     let claims = target_dir().join(format!("{BUNDLE_ID}.entitlements"));
-    files::write(&claims, entitlements())?;
+    match crate::icloud::Grant::of(true) {
+        Some(grant) => {
+            grant.embed(app)?;
+            files::write(&claims, grant.entitlements(&flags(), BUNDLE_ID))?;
+        }
+        None => files::write(&claims, entitlements())?,
+    }
     let mut parts: Vec<(PathBuf, Option<PathBuf>)> = Vec::new();
     for service in SERVICES {
         parts.push((service.bundle(app), Some(service.write_entitlements()?)));
@@ -539,18 +603,32 @@ mod tests {
 
     #[test]
     fn the_distribution_is_signed_inside_out_with_the_hardened_runtime() {
-        let app = Path::new("/d/T.app");
+        let dir = crate::shell::fake::scratch("bundle-sign");
+        let app = &dir.join("T.app");
+        std::fs::create_dir_all(app.join("Contents")).unwrap();
         let mut sh = crate::shell::fake::Fake::new(|_: &Command, _: &Call| (0, String::new()));
         sign(&mut sh, app, "HASH", true).unwrap();
+        assert_eq!(
+            app.join("Contents/embedded.provisionprofile").is_file(),
+            crate::icloud::Grant::of(true).is_some()
+        );
         let signed = sh.of("codesign");
         assert_eq!(signed.len(), SERVICES.len() + 2);
         assert!(signed[0].ends_with(&SERVICES[0].bundle(app).display().to_string()));
         assert!(signed[0].contains("--sign HASH --options runtime --timestamp --entitlements"));
         let last_signed = &signed[signed.len() - 2];
-        assert!(last_signed.ends_with(" /d/T.app") && last_signed.contains(&format!("{BUNDLE_ID}.entitlements")));
-        assert_eq!(signed[signed.len() - 1], "codesign --verify --deep --strict /d/T.app");
+        let app_text = app.display().to_string();
+        assert!(
+            last_signed.ends_with(&format!(" {app_text}"))
+                && last_signed.contains(&format!("{BUNDLE_ID}.entitlements"))
+        );
+        assert_eq!(
+            signed[signed.len() - 1],
+            format!("codesign --verify --deep --strict {app_text}")
+        );
         let mut sh = crate::shell::fake::Fake::new(|_: &Command, _: &Call| (0, String::new()));
         sign(&mut sh, app, "HASH", false).unwrap();
         assert!(sh.of("codesign")[0].contains("--timestamp=none"));
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }

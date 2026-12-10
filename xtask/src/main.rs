@@ -8,6 +8,7 @@ mod deploy;
 mod deps;
 mod error;
 mod esctest;
+mod icloud;
 mod icon;
 mod perf;
 mod perf_probe;

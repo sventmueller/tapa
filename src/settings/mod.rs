@@ -6,28 +6,24 @@ mod editor;
 mod fonts;
 mod form;
 mod keys;
+mod layout;
 mod panes;
 mod profiles;
 mod rules;
+mod sync;
 mod target;
+mod window;
 
 use std::cell::{Cell, RefCell};
 use std::path::Path;
 use std::rc::Rc;
 
-use ide_ui_common::{
-    style::space,
-    util::{ns, symbol},
-};
+use ide_ui_common::util::ns;
+use objc2::MainThreadMarker;
 use objc2::rc::Retained;
-use objc2::runtime::{AnyObject, ProtocolObject};
-use objc2::{MainThreadMarker, MainThreadOnly, sel};
-use objc2_app_kit::{
-    NSBackingStoreType, NSColor, NSEvent, NSEventModifierFlags, NSFont, NSStackView, NSTextField, NSTextView,
-    NSToolbar, NSToolbarItem, NSUserInterfaceLayoutOrientation, NSView, NSWindow, NSWindowStyleMask,
-    NSWindowToolbarStyle,
-};
-use objc2_foundation::{NSPoint, NSRect, NSSize, NSUserDefaults};
+use objc2::runtime::AnyObject;
+use objc2_app_kit::{NSEvent, NSEventModifierFlags, NSTextField, NSTextView, NSWindow};
+use objc2_foundation::NSUserDefaults;
 use splat_i18n::{t, tf};
 use term_config::{Action, Chord, Document, unique_profile_name};
 
@@ -38,7 +34,7 @@ use form::Fields;
 pub(crate) use keys::title as action_title;
 use target::Target;
 
-/// The window's panes, in toolbar order.
+/// The window's panes, in sidebar order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Pane {
     Window,
@@ -123,33 +119,14 @@ impl Pane {
     }
 }
 
-const MARGIN: f64 = 20.0;
-/// What a toolbar item takes beside its label, and the toolbar beside its items.
-const ITEM_PADDING: f64 = 18.0;
-const TOOLBAR_PADDING: f64 = 40.0;
-
-fn toolbar_width(mtm: MainThreadMarker) -> f64 {
-    let label = NSTextField::labelWithString(&ns(""), mtm);
-    label.setFont(Some(&NSFont::systemFontOfSize(NSFont::smallSystemFontSize())));
-    let items: f64 = Pane::ALL
-        .iter()
-        .map(|pane| {
-            label.setStringValue(&ns(pane.title()));
-            label.fittingSize().width + ITEM_PADDING
-        })
-        .sum();
-    (items + TOOLBAR_PADDING).ceil()
-}
-
 pub(crate) struct Settings {
     mtm: MainThreadMarker,
     window: Retained<NSWindow>,
+    parts: window::Parts,
     _target: Retained<Target>,
-    _toolbar: Retained<NSToolbar>,
-    stack: Retained<NSStackView>,
     notice: Retained<NSTextField>,
-    views: Vec<Retained<NSView>>,
-    shown: Cell<Pane>,
+    shown: Cell<Option<Pane>>,
+    sync: Retained<sync::SyncRow>,
     fields: Fields,
     notes: Rc<RefCell<Vec<String>>>,
     chosen: profiles::Chosen,
@@ -164,7 +141,7 @@ thread_local! {
 }
 
 const LAST_PANE: &str = "SettingsPane";
-const FRAME_NAME: &str = "Settings";
+const FRAME_NAME: &str = "SettingsSidebar";
 const ESCAPE: u16 = 0x35;
 
 fn last_pane() -> Pane {
@@ -196,8 +173,8 @@ pub(crate) fn show() {
         settings.window.center();
     }
     settings.window.setFrameAutosaveName(&ns(FRAME_NAME));
-    settings.fit();
     settings.window.makeKeyAndOrderFront(None);
+    settings.parts.align();
 }
 
 pub(crate) fn show_agents() {
@@ -218,16 +195,9 @@ pub(crate) fn show_pane(id: &str) -> bool {
 #[cfg(feature = "selftest")]
 pub(crate) fn scroll_to_end() {
     with_open(|settings| {
-        let view = &settings.views[settings.shown.get().index()];
-        if let Some(scroll) = view.downcast_ref::<objc2_app_kit::NSScrollView>()
-            && let Some(document) = scroll.documentView()
-        {
-            let end = if document.isFlipped() {
-                document.frame().size.height
-            } else {
-                0.0
-            };
-            document.scrollPoint(NSPoint::new(0.0, end));
+        let page = settings.shown.get().and_then(|pane| settings.parts.page(pane));
+        if let Some(document) = page.and_then(|scroll| scroll.documentView()) {
+            document.scrollPoint(objc2_foundation::NSPoint::new(0.0, document.frame().size.height));
         }
     });
 }
@@ -275,6 +245,18 @@ pub(crate) fn escape(event: &NSEvent) -> bool {
     window.map(|window| window.performClose(None)).is_some()
 }
 
+/// Once per run: the open window's sync row follows the sync's status.
+fn listen_to_sync() {
+    thread_local! {
+        static LISTENING: Cell<bool> = const { Cell::new(false) };
+    }
+    if !LISTENING.with(|listening| listening.replace(true)) {
+        crate::settings_sync::on_change(|| {
+            with_open(|settings| settings.sync.reload());
+        });
+    }
+}
+
 fn closed() {
     with_open(|settings| {
         settings.window.makeFirstResponder(None);
@@ -296,20 +278,6 @@ fn owns_event(event: &NSEvent) -> bool {
             .is_some_and(|window| std::ptr::eq(&*window, &*settings.window))
     })
     .unwrap_or(false)
-}
-
-fn toolbar_item(target: &Target, pane: Pane) -> Retained<NSToolbarItem> {
-    let item = NSToolbarItem::initWithItemIdentifier(NSToolbarItem::alloc(target.mtm()), &ns(pane.id()));
-    item.setLabel(&ns(pane.title()));
-    item.setImage(symbol(pane.symbol(), pane.title()).as_deref());
-    item.setTag(isize::try_from(pane.index()).unwrap_or(0));
-    // SAFETY: The target answers `termSettingsPane:`, which takes the sender; the item holds the target weakly and
-    // the window keeps it alive while the toolbar lives.
-    unsafe {
-        item.setTarget(Some(target));
-        item.setAction(Some(sel!(termSettingsPane:)));
-    }
-    item
 }
 
 /// A file that is no valid TOML is refused, so the window never overwrites what the user is in the middle of writing.
@@ -366,8 +334,9 @@ impl Settings {
         let chosen: profiles::Chosen = Rc::new(RefCell::new(app().config().default_profile.clone()));
         let (keys_view, chord_fields) = keys::pane(&fields, &notes);
         let rules = rules::Rules::new(mtm);
+        let (window_view, sync) = panes::window(&fields);
         let views = vec![
-            panes::window(&fields),
+            window_view,
             panes::font(&fields),
             panes::theme(&fields),
             panes::cursor(&fields),
@@ -379,50 +348,19 @@ impl Settings {
             profiles::pane(&fields, &chosen),
             keys_view,
         ];
-        let window = new_window(mtm, &target);
-        let toolbar = NSToolbar::initWithIdentifier(NSToolbar::alloc(mtm), &ns("settings"));
-        toolbar.setDelegate(Some(ProtocolObject::from_ref(&*target)));
-        window.setToolbar(Some(&toolbar));
-        window.setToolbarStyle(NSWindowToolbarStyle::Preference);
-        let notice = NSTextField::wrappingLabelWithString(&ns(""), mtm);
-        notice.setTextColor(Some(&NSColor::systemOrangeColor()));
-        notice.setFont(Some(&NSFont::systemFontOfSize(NSFont::smallSystemFontSize())));
-        notice.setPreferredMaxLayoutWidth(520.0);
-        let stack = NSStackView::new(mtm);
-        stack.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
-        stack.setAlignment(objc2_app_kit::NSLayoutAttribute::Leading);
-        stack.setSpacing(space::SECTION);
-        stack.addArrangedSubview(&notice);
+        let notice = window::notice(mtm);
         fields.refresh(&app().config(), None);
-        let views: Vec<Retained<NSView>> = views.iter().map(|view| form::scrolling(view)).collect();
-        // Every pane starts at the same edge of one block as wide as the widest pane, so the column of titles stays put from pane to pane.
-        let widest = views.iter().map(|view| view.fittingSize().width).fold(0.0, f64::max);
-        let content = NSView::new(mtm);
-        content.addSubview(&stack);
-        stack.setTranslatesAutoresizingMaskIntoConstraints(false);
-        ide_ui_common::util::activate([
-            stack
-                .topAnchor()
-                .constraintEqualToAnchor_constant(&content.topAnchor(), MARGIN),
-            stack
-                .bottomAnchor()
-                .constraintEqualToAnchor_constant(&content.bottomAnchor(), -MARGIN),
-            stack.centerXAnchor().constraintEqualToAnchor(&content.centerXAnchor()),
-            stack.widthAnchor().constraintEqualToConstant(widest.ceil()),
-            content
-                .widthAnchor()
-                .constraintGreaterThanOrEqualToConstant((widest + 2.0 * MARGIN).ceil().max(toolbar_width(mtm))),
-        ]);
-        window.setContentView(Some(&content));
+        let parts = window::build(mtm, &target, &views, &notice);
+        sync.reload();
+        listen_to_sync();
         Settings {
             mtm,
-            window,
+            window: parts.window.clone(),
+            parts,
             _target: target,
-            _toolbar: toolbar,
-            stack,
             notice,
-            views,
-            shown: Cell::new(Pane::Window),
+            shown: Cell::new(None),
+            sync,
             fields,
             notes,
             chosen,
@@ -433,42 +371,25 @@ impl Settings {
     }
 
     fn show_pane(&self, pane: Pane) {
+        if self.shown.get() == Some(pane) {
+            return;
+        }
         self.stop_recording();
-        for view in self.stack.arrangedSubviews().iter() {
-            if !std::ptr::eq(&*view, &**self.notice as &NSView) {
-                self.stack.removeView(&view);
-            }
-        }
-        self.stack.addArrangedSubview(&self.views[pane.index()]);
-        self.shown.set(pane);
-        if let Some(toolbar) = self.window.toolbar() {
-            toolbar.setSelectedItemIdentifier(Some(&ns(pane.id())));
-        }
-        self.window.setTitle(&ns(pane.title()));
+        self.shown.set(Some(pane));
+        self.parts.select(pane);
         if pane == Pane::Agents {
             self.rules.reload();
             agents::shown();
         }
         remember_pane(pane);
         self.refresh(None);
-        self.fit();
     }
 
-    fn fit(&self) {
-        let Some(content) = self.window.contentView() else {
-            return;
-        };
-        content.layoutSubtreeIfNeeded();
-        let size = content.fittingSize();
-        let frame = self.window.frame();
-        let wanted = self.window.frameRectForContentRect(NSRect::new(
-            NSPoint::new(0.0, 0.0),
-            NSSize::new(size.width, size.height),
-        ));
-        let top = frame.origin.y + frame.size.height;
-        let next = NSRect::new(NSPoint::new(frame.origin.x, top - wanted.size.height), wanted.size);
-        self.window
-            .setFrame_display_animate(next, true, self.window.isVisible());
+    /// Shows the pane the user marked in the sidebar.
+    fn follow_sidebar(&self) {
+        if let Some(pane) = self.parts.marked() {
+            self.show_pane(pane);
+        }
     }
 
     /// `force` is a field updated even while it is edited.
@@ -476,6 +397,7 @@ impl Settings {
         let app = app();
         let config = app.config();
         self.fields.refresh(&config, force);
+        self.sync.reload();
         let mut lines: Vec<String> = app
             .warnings
             .borrow()
@@ -574,24 +496,6 @@ impl Settings {
             field.setPlaceholderString(Some(&ns(t("Kein Kürzel"))));
         }
     }
-}
-
-fn new_window(mtm: MainThreadMarker, target: &Target) -> Retained<NSWindow> {
-    let style = NSWindowStyleMask::Titled | NSWindowStyleMask::Closable;
-    // SAFETY: A new window of the main thread's AppKit; the settings keep their own reference.
-    let window = unsafe {
-        NSWindow::initWithContentRect_styleMask_backing_defer(
-            NSWindow::alloc(mtm),
-            NSRect::new(NSPoint::new(0.0, 0.0), NSSize::new(560.0, 300.0)),
-            style,
-            NSBackingStoreType::Buffered,
-            false,
-        )
-    };
-    // SAFETY: The settings keep their own reference, so closing must not release the window under them.
-    unsafe { window.setReleasedWhenClosed(false) };
-    window.setDelegate(Some(ProtocolObject::from_ref(target)));
-    window
 }
 
 #[cfg(test)]

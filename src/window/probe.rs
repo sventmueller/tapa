@@ -100,7 +100,7 @@ impl Probe<'_> {
     pub(crate) fn full_screen_state(&self) -> String {
         self.window.front_frame().map_or_else(
             || "no window".into(),
-            |front| full_screen::state(&front.ns(), &front.sidebar_view),
+            |front| full_screen::state(&front.ns(), &front.sidebar_view, &front.body),
         )
     }
 

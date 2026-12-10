@@ -11,6 +11,7 @@ use crate::browser::Browser;
 use crate::check::section;
 use crate::dictation::Dictation;
 use crate::editor::{Editor, Files};
+use crate::iphone::Iphone;
 use crate::keys::Binding;
 use crate::quick::QuickTerminal;
 use crate::restore::Restore;
@@ -34,6 +35,8 @@ pub struct Config {
     pub restore: Restore,
     /// The agent tabs (E21).
     pub agent: Agent,
+    /// The iPhone companion app.
+    pub iphone: Iphone,
     /// The browser tabs (E22).
     pub browser: Browser,
     /// The editor tabs (E22).
@@ -56,6 +59,7 @@ impl Default for Config {
             quick_terminal: QuickTerminal::default(),
             restore: Restore::default(),
             agent: Agent::default(),
+            iphone: Iphone::default(),
             browser: Browser::default(),
             editor: Editor::default(),
             files: Files::default(),
@@ -188,6 +192,7 @@ pub(crate) fn read(mut table: toml::Table, warnings: &mut Vec<Warning>) -> Confi
     );
     let restore = section(take("restore"), "restore", defaults.restore, warnings);
     let agent = section(take("agent"), "agent", defaults.agent, warnings);
+    let iphone = section(take("iphone"), "iphone", defaults.iphone, warnings);
     let browser = section(take("browser"), "browser", defaults.browser, warnings);
     let editor = section(take("editor"), "editor", defaults.editor, warnings);
     let files = section(take("files"), "files", defaults.files, warnings);
@@ -219,6 +224,7 @@ pub(crate) fn read(mut table: toml::Table, warnings: &mut Vec<Warning>) -> Confi
         quick_terminal,
         restore,
         agent,
+        iphone,
         browser,
         editor,
         files,

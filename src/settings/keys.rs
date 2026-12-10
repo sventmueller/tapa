@@ -12,9 +12,7 @@ use ide_ui_common::{
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::sel;
-use objc2_app_kit::{
-    NSButton, NSEvent, NSEventMask, NSEventModifierFlags, NSScrollView, NSStackView, NSTextField, NSView,
-};
+use objc2_app_kit::{NSButton, NSEvent, NSEventMask, NSEventModifierFlags, NSStackView, NSTextField, NSView};
 use objc2_foundation::NSArray;
 use splat_i18n::{t, tf};
 use term_config::{Action, Chord, Config, chords_text, parse_chords};
@@ -189,41 +187,16 @@ pub(super) fn pane(
         chord_fields.push(field);
     }
     let grid = form.build();
-    let scroll = NSScrollView::new(fields.mtm());
-    scroll.setHasVerticalScroller(true);
-    scroll.setDrawsBackground(false);
-    scroll.setBorderType(objc2_app_kit::NSBorderType::BezelBorder);
-    // The grid sits inset in a view of its own, as NSGridView has no margins and the list has a border.
-    let inset = NSView::new(fields.mtm());
-    inset.addSubview(&grid);
-    let margins = objc2_foundation::NSEdgeInsets {
-        top: space::M,
-        left: space::M,
-        bottom: space::M,
-        right: space::M,
-    };
-    ide_ui_common::util::pin_inset(&grid, &inset, margins);
-    scroll.setDocumentView(Some(&inset));
-    inset.setTranslatesAutoresizingMaskIntoConstraints(false);
-    let clip = scroll.contentView();
-    ide_ui_common::util::activate([
-        inset.topAnchor().constraintEqualToAnchor(&clip.topAnchor()),
-        inset.leadingAnchor().constraintEqualToAnchor(&clip.leadingAnchor()),
-        inset.trailingAnchor().constraintEqualToAnchor(&clip.trailingAnchor()),
-        scroll.heightAnchor().constraintEqualToConstant(420.0),
-        scroll
-            .widthAnchor()
-            .constraintEqualToAnchor_constant(&inset.widthAnchor(), 20.0),
-    ]);
-    let hint = super::form::secondary(
+    let hint = super::layout::note_field(
         fields.mtm(),
         t(
             "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen.",
         ),
+        super::layout::WIDTH,
     );
     let views: [Retained<NSView>; 2] = [
         Retained::into_super(Retained::into_super(hint)),
-        Retained::into_super(scroll),
+        Retained::into_super(grid),
     ];
     let stack = NSStackView::stackViewWithViews(&NSArray::from_retained_slice(&views), fields.mtm());
     stack.setOrientation(objc2_app_kit::NSUserInterfaceLayoutOrientation::Vertical);

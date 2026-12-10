@@ -199,7 +199,7 @@ impl Target {
         let rollback = button(self, "", sel!(termAgentsRollback:), at);
         install.setHidden(true);
         rollback.setHidden(true);
-        let views = [view(check), view(&state), view(&install), view(&rollback)];
+        let views = [view(&state), view(&install), view(&rollback), view(check)];
         self.ivars().lines.borrow_mut().push(Line {
             agent,
             state,

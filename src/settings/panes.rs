@@ -103,7 +103,7 @@ pub(super) fn popup_row(fields: &Fields, form: &mut Form, title: &str, items: It
     form.row(title, &button);
 }
 
-pub(super) fn window(fields: &Fields) -> Retained<NSView> {
+pub(super) fn window(fields: &Fields) -> (Retained<NSView>, Retained<super::sync::SyncRow>) {
     let mut form = Form::new(fields.mtm());
     popup_row(
         fields,
@@ -191,37 +191,49 @@ pub(super) fn window(fields: &Fields) -> Retained<NSView> {
         unsafe { NSButton::buttonWithTitle_target_action(&ns(t("Im Texteditor öffnen")), None, None, fields.mtm()) };
     set_action(&open, fields.target(), sel!(termSettingsOpenFile:));
     form.row(t("Einstellungsdatei:"), &open);
-    Retained::into_super(form.build())
+    let sync = super::sync::section(fields.mtm(), &mut form);
+    iphone_section(fields, &mut form);
+    (Retained::into_super(form.build()), sync)
+}
+
+/// The switch that lets the iPhone app reach this Mac, in a build that may use iCloud.
+fn iphone_section(fields: &Fields, form: &mut Form) {
+    if crate::companion::available() {
+        form.heading(t("iPhone"));
+        check_row(
+            fields,
+            form,
+            "",
+            t("Mit der iPhone-App verbinden"),
+            flag(|c| c.iphone.enabled, key::IPHONE_ENABLED),
+        );
+        form.hint(t(
+            "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud.",
+        ));
+    }
 }
 
 /// The text sizes in one place, as Dango has them.
 fn font_sizes(fields: &Fields, form: &mut Form) {
-    let sizes: [(&str, &str, (Read, Write)); 4] = [
+    let sizes: [(&str, (Read, Write)); 4] = [
         (
-            t("Schriftgröße:"),
             t("Oberfläche"),
             amount(|c| c.window.interface_font_size, key::WINDOW_INTERFACE_FONT_SIZE),
         ),
-        ("", t("Editor"), amount(|c| c.editor.font_size, key::EDITOR_FONT_SIZE)),
-        ("", t("Terminal"), amount(|c| c.font.size, key::FONT_SIZE)),
-        ("", t("Agenten"), amount(|c| c.agent.font_size, key::AGENT_FONT_SIZE)),
+        (t("Editor"), amount(|c| c.editor.font_size, key::EDITOR_FONT_SIZE)),
+        (t("Terminal"), amount(|c| c.font.size, key::FONT_SIZE)),
+        (t("Agenten"), amount(|c| c.agent.font_size, key::AGENT_FONT_SIZE)),
     ];
-    for (title, caption, (read, write)) in sizes {
+    form.heading(t("Schriftgrößen"));
+    for (at, (caption, (read, write))) in sizes.into_iter().enumerate() {
         let (field, _) = fields.text(60.0, read, write);
-        let caption = label(fields.mtm(), caption);
-        ide_ui_common::util::set_title_element(&field, &caption);
-        let views: [Retained<NSView>; 2] = [
-            Retained::into_super(Retained::into_super(field)),
-            Retained::into_super(Retained::into_super(caption)),
-        ];
-        let row = NSStackView::stackViewWithViews(&NSArray::from_retained_slice(&views), fields.mtm());
-        row.setSpacing(space::S);
-        row.setAlignment(objc2_app_kit::NSLayoutAttribute::FirstBaseline);
-        form.row(title, &row);
+        form.row(caption, &field);
+        if at == 0 {
+            form.hint(t(
+                "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors.",
+            ));
+        }
     }
-    form.hint(t(
-        "Der Oberfläche folgen Seitenleiste, Tabs, Panels, Fenstertitel und die Leisten des Editors.",
-    ));
 }
 
 fn size_row(fields: &Fields, form: &mut Form) {

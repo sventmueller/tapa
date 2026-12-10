@@ -9,7 +9,9 @@ use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_se
 use objc2_app_kit::{
     NSApplication, NSApplicationDelegate, NSApplicationTerminateReply, NSMenuItem, NSMenuItemValidation,
 };
-use objc2_foundation::{NSArray, NSNotification, NSObject, NSObjectProtocol, NSURL};
+use objc2_foundation::{
+    NSArray, NSData, NSDictionary, NSError, NSNotification, NSObject, NSObjectProtocol, NSString, NSURL,
+};
 use term_config::Action;
 
 use crate::feedback::Page;
@@ -50,11 +52,30 @@ define_class!(
                     guarded((), crate::editor_tab::offer_recovered);
                 });
                 crate::dictation::launched();
+                crate::companion::launched(self.mtm());
+                crate::settings_sync::launched();
                 // The start peaks at about twice what the app then holds.
                 ide_core::memory::give_back_soon();
                 #[cfg(feature = "selftest")]
                 crate::selftest::start();
             });
+        }
+
+        #[unsafe(method(application:didRegisterForRemoteNotificationsWithDeviceToken:))]
+        fn registered_for_pushes(&self, _app: &NSApplication, _token: &NSData) {
+            guarded((), || ide_ui_companion::latency("registered for pushes"));
+        }
+
+        #[unsafe(method(application:didFailToRegisterForRemoteNotificationsWithError:))]
+        fn failed_to_register_for_pushes(&self, _app: &NSApplication, error: &NSError) {
+            guarded((), || {
+                ide_core::diag::report("registering for the iPhone's pushes", error.localizedDescription());
+            });
+        }
+
+        #[unsafe(method(application:didReceiveRemoteNotification:))]
+        fn received_push(&self, _app: &NSApplication, user_info: &NSDictionary<NSString, AnyObject>) {
+            guarded((), || ide_ui_companion::received_push(user_info));
         }
 
         #[unsafe(method(applicationDidBecomeActive:))]

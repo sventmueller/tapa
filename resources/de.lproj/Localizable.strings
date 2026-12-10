@@ -1,2 +1,16 @@
 /* Joined by `cargo xtask strings` from the crates' strings/ folders; edit those. */
 "3D-Ansicht wechseln" = "3D-Ansicht wechseln";
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac.";
+"Abgleich:" = "Abgleich:";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac.";
+"Mit der iPhone-App verbinden" = "Mit der iPhone-App verbinden";
+"Schriftgrößen" = "Schriftgrößen";
+"Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen.";
+"Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud Drive hat die Datei nicht zum Schreiben freigegeben";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud Drive hat nicht rechtzeitig geantwortet";
+"iCloud Drive ist auf diesem Mac aus." = "iCloud Drive ist auf diesem Mac aus.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner.";
+"iPhone" = "iPhone";
+"Über iCloud Drive mit meinen anderen Macs abgleichen" = "Über iCloud Drive mit meinen anderen Macs abgleichen";

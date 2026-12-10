@@ -4,8 +4,11 @@ use ide_core::guarded;
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::{MainThreadMarker, MainThreadOnly, define_class, msg_send};
-use objc2_app_kit::{NSControl, NSToolbar, NSToolbarDelegate, NSToolbarItem, NSWindowDelegate};
-use objc2_foundation::{NSArray, NSNotification, NSObject, NSObjectProtocol, NSString};
+use objc2_app_kit::{
+    NSControl, NSControlTextEditingDelegate, NSTableColumn, NSTableView, NSTableViewDataSource, NSTableViewDelegate,
+    NSView, NSWindowDelegate,
+};
+use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol};
 
 use super::{Pane, with_open};
 
@@ -18,6 +21,8 @@ define_class!(
 
     unsafe impl NSObjectProtocol for Target {}
 
+    unsafe impl NSControlTextEditingDelegate for Target {}
+
     unsafe impl NSWindowDelegate for Target {
         #[unsafe(method(windowWillClose:))]
         fn will_close(&self, _notification: &NSNotification) {
@@ -25,28 +30,27 @@ define_class!(
         }
     }
 
-    unsafe impl NSToolbarDelegate for Target {
-        #[unsafe(method_id(toolbar:itemForItemIdentifier:willBeInsertedIntoToolbar:))]
-        fn item(&self, _toolbar: &NSToolbar, identifier: &NSString, _flag: bool) -> Option<Retained<NSToolbarItem>> {
+    unsafe impl NSTableViewDataSource for Target {
+        #[unsafe(method(numberOfRowsInTableView:))]
+        fn row_count(&self, _table: &NSTableView) -> isize {
+            guarded(0, || isize::try_from(Pane::ALL.len()).unwrap_or(0))
+        }
+    }
+
+    unsafe impl NSTableViewDelegate for Target {
+        #[unsafe(method_id(tableView:viewForTableColumn:row:))]
+        fn view_for(&self, _table: &NSTableView, _column: Option<&NSTableColumn>, row: isize) -> Option<Retained<NSView>> {
             guarded(None, || {
-                let pane = Pane::ALL.iter().find(|pane| pane.id() == identifier.to_string())?;
-                Some(super::toolbar_item(self, *pane))
+                let pane = usize::try_from(row).ok().and_then(|at| Pane::ALL.get(at))?;
+                Some(super::window::sidebar_cell(self.mtm(), *pane))
             })
         }
 
-        #[unsafe(method_id(toolbarDefaultItemIdentifiers:))]
-        fn defaults(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            identifiers()
-        }
-
-        #[unsafe(method_id(toolbarAllowedItemIdentifiers:))]
-        fn allowed(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            identifiers()
-        }
-
-        #[unsafe(method_id(toolbarSelectableItemIdentifiers:))]
-        fn selectable(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            identifiers()
+        #[unsafe(method(tableViewSelectionDidChange:))]
+        fn selection_changed(&self, _notification: &NSNotification) {
+            guarded((), || {
+                with_open(|settings| settings.follow_sidebar());
+            });
         }
     }
 
@@ -56,18 +60,6 @@ define_class!(
             guarded((), || {
                 let tag = tag_of(sender);
                 with_open(|settings| settings.changed(tag));
-            });
-        }
-
-        #[unsafe(method(termSettingsPane:))]
-        fn pane(&self, sender: Option<&AnyObject>) {
-            guarded((), || {
-                let tag = sender
-                    .and_then(|sender| sender.downcast_ref::<NSToolbarItem>())
-                    .map_or(0, |item| item.tag());
-                if let Some(pane) = usize::try_from(tag).ok().and_then(|at| Pane::ALL.get(at)) {
-                    with_open(|settings| settings.show_pane(*pane));
-                }
             });
         }
 
@@ -104,14 +96,6 @@ fn tag_of(sender: Option<&AnyObject>) -> isize {
     sender
         .and_then(|sender| sender.downcast_ref::<NSControl>())
         .map_or(-1, |control| control.tag())
-}
-
-fn identifiers() -> Retained<NSArray<NSString>> {
-    let ids: Vec<Retained<NSString>> = Pane::ALL
-        .iter()
-        .map(|pane| ide_ui_common::util::ns(pane.id()))
-        .collect();
-    NSArray::from_retained_slice(&ids)
 }
 
 impl Target {

@@ -9,7 +9,7 @@ pub use profiles::{EditError, Origin, Part, unique_profile_name};
 use std::io;
 use std::path::Path;
 
-use toml_edit::{DocumentMut, InlineTable, Item, Table, TableLike, Value};
+use toml_edit::{ArrayOfTables, DocumentMut, InlineTable, Item, Table, TableLike, Value};
 
 use crate::Warning;
 use crate::key::{Key, Map};
@@ -90,6 +90,29 @@ impl Document {
     /// Sets the value at a dotted path the user typed, such as `font.size`, which no key vouches for.
     pub fn set_unchecked(&mut self, path: &[&str], value: impl Into<Value>) {
         self.set_path(path, value.into());
+    }
+
+    /// Takes the value at a dotted path out of the file, which no key vouches for.
+    pub fn remove_unchecked(&mut self, path: &[&str]) {
+        self.remove_path(path);
+    }
+
+    /// Replaces the array of tables at a dotted path, such as `[[profile]]`, as a whole.
+    pub fn set_tables_unchecked(&mut self, path: &[&str], tables: ArrayOfTables) {
+        let Some((last, parents)) = path.split_last() else {
+            return;
+        };
+        let mut table: &mut dyn TableLike = self.doc.as_table_mut();
+        for part in parents {
+            if table.get(part).and_then(Item::as_table_like).is_none() {
+                table.insert(part, Item::Table(Table::new()));
+            }
+            let Some(child) = table.get_mut(part).and_then(Item::as_table_like_mut) else {
+                return;
+            };
+            table = child;
+        }
+        table.insert(last, Item::ArrayOfTables(tables));
     }
 
     fn set_path(&mut self, path: &[&str], value: Value) {

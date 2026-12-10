@@ -2,9 +2,10 @@ use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, Sel};
 use objc2::{DowncastTarget, MainThreadMarker, Message, sel};
 use objc2_app_kit::{
-    NSApplication, NSButton, NSControl, NSControlStateValueOff, NSControlStateValueOn, NSPopUpButton, NSTextField,
-    NSView, NSWindow,
+    NSAccessibility, NSApplication, NSButton, NSControl, NSControlStateValueOff, NSControlStateValueOn, NSPopUpButton,
+    NSSwitch, NSTableCellView, NSTableView, NSTextField, NSView, NSWindow,
 };
+use objc2_foundation::NSIndexSet;
 use term_config::Action;
 
 use crate::state::app;
@@ -14,8 +15,8 @@ use super::{Test, settle, test};
 
 pub(super) fn tests() -> Vec<Test> {
     vec![
-        test!(the_settings_window_shows_each_pane_from_its_toolbar_and_closes),
-        test!(every_checkbox_writes_its_setting_and_takes_it_back),
+        test!(the_settings_window_shows_each_pane_from_its_sidebar_and_closes),
+        test!(every_switch_writes_its_setting_and_takes_it_back),
         test!(every_pop_up_writes_its_choice_and_takes_it_back),
         test!(a_number_out_of_range_is_refused_with_a_warning),
         test!(the_terminals_font_size_is_written_and_taken_up),
@@ -63,25 +64,47 @@ fn send_from(mtm: MainThreadMarker, action: Sel, target: Option<&AnyObject>, sen
     assert!(sent, "nobody took {action:?}");
 }
 
-fn show_pane(mtm: MainThreadMarker, window: &NSWindow, id: &str) -> String {
-    let toolbar = window.toolbar().expect("a toolbar");
-    let item = toolbar
-        .items()
+fn sidebar(window: &NSWindow) -> Retained<NSTableView> {
+    controls_all::<NSTableView>(&window.contentView().expect("the window's content"))
+        .into_iter()
+        .find(|table| {
+            table
+                .accessibilityLabel()
+                .is_some_and(|name| name.to_string() == "Einstellungen")
+        })
+        .expect("the sidebar")
+}
+
+/// Marks the pane in the sidebar as a click does and gives back the row's title.
+fn show_pane(_mtm: MainThreadMarker, window: &NSWindow, id: &str) -> String {
+    let at = crate::settings::Pane::ALL
         .iter()
-        .find(|item| item.itemIdentifier().to_string() == id)
+        .position(|pane| pane.id() == id)
         .unwrap_or_else(|| panic!("no pane {id}"));
-    send_from(mtm, item.action().expect("an action"), item.target().as_deref(), &item);
+    let table = sidebar(window);
+    table.selectRowIndexes_byExtendingSelection(&NSIndexSet::indexSetWithIndex(at), false);
     settle();
-    item.label().to_string()
+    let row = table
+        .viewAtColumn_row_makeIfNecessary(0, isize::try_from(at).unwrap_or(0), true)
+        .and_then(|cell| cell.downcast::<NSTableCellView>().ok())
+        .expect("the sidebar's row");
+    // SAFETY: The cell's text field is the label the sidebar gave it, read on the main thread.
+    let title = unsafe { row.textField() };
+    title.expect("the row's title").stringValue().to_string()
 }
 
 fn pane_ids(window: &NSWindow) -> Vec<String> {
-    let toolbar = window.toolbar().expect("a toolbar");
-    toolbar
-        .items()
+    let rows = usize::try_from(sidebar(window).numberOfRows()).unwrap_or(0);
+    crate::settings::Pane::ALL
         .iter()
-        .map(|item| item.itemIdentifier().to_string())
+        .take(rows)
+        .map(|pane| pane.id().to_string())
         .collect()
+}
+
+fn marked(window: &NSWindow) -> Option<String> {
+    let row = usize::try_from(sidebar(window).selectedRow()).ok()?;
+    crate::settings::Pane::ALL.get(row).map(|pane| pane.id().to_string())
 }
 
 fn controls<T: Message + DowncastTarget>(view: &NSView) -> Vec<Retained<T>> {
@@ -102,20 +125,14 @@ fn content(window: &NSWindow) -> Retained<NSView> {
     window.contentView().expect("the window's content")
 }
 
-fn the_settings_window_shows_each_pane_from_its_toolbar_and_closes(mtm: MainThreadMarker) {
+fn the_settings_window_shows_each_pane_from_its_sidebar_and_closes(mtm: MainThreadMarker) {
     let window = open(mtm);
     let ids = pane_ids(&window);
     assert_eq!(ids.len(), 11, "{ids:?}");
     for id in &ids {
         let title = show_pane(mtm, &window, id);
         assert_eq!(window.title().to_string(), title);
-        assert_eq!(
-            window
-                .toolbar()
-                .and_then(|bar| bar.selectedItemIdentifier())
-                .map(|id| id.to_string()),
-            Some(id.clone())
-        );
+        assert_eq!(marked(&window), Some(id.clone()));
     }
     crate::menu::perform(Action::Settings);
     settle();
@@ -129,47 +146,44 @@ fn the_settings_window_shows_each_pane_from_its_toolbar_and_closes(mtm: MainThre
     assert!(settings_window(mtm).is_none());
     let window = open(mtm);
     assert_eq!(
-        window
-            .toolbar()
-            .and_then(|bar| bar.selectedItemIdentifier())
-            .map(|id| id.to_string())
-            .as_deref(),
+        marked(&window).as_deref(),
         Some("keys"),
         "it opens on the pane shown last"
     );
     close(&window, &before);
 }
 
-fn every_checkbox_writes_its_setting_and_takes_it_back(mtm: MainThreadMarker) {
+fn every_switch_writes_its_setting_and_takes_it_back(mtm: MainThreadMarker) {
     let before = config_text();
     let original = app().config();
     let window = open(mtm);
     let mut toggled = 0;
     for id in pane_ids(&window) {
         show_pane(mtm, &window, &id);
-        let checkboxes = controls::<NSButton>(&content(&window))
-            .into_iter()
-            .filter(|button| button.downcast_ref::<NSPopUpButton>().is_none());
-        for button in checkboxes {
-            let was = button.state();
+        for switch in controls::<NSSwitch>(&content(&window)) {
+            let name = switch
+                .accessibilityLabel()
+                .map(|name| name.to_string())
+                .unwrap_or_default();
+            let was = switch.state();
             let text = config_text();
-            button.setState(if was == NSControlStateValueOn {
+            switch.setState(if was == NSControlStateValueOn {
                 NSControlStateValueOff
             } else {
                 NSControlStateValueOn
             });
-            send(mtm, &button);
+            send(mtm, &switch);
             settle();
-            assert_ne!(config_text(), text, "{id}: {} wrote nothing", button.title());
-            assert_ne!(button.state(), was, "{id}: {} shows what it wrote", button.title());
-            button.setState(was);
-            send(mtm, &button);
+            assert_ne!(config_text(), text, "{id}: {name} wrote nothing");
+            assert_ne!(switch.state(), was, "{id}: {name} shows what it wrote");
+            switch.setState(was);
+            send(mtm, &switch);
             settle();
-            assert_eq!(button.state(), was);
+            assert_eq!(switch.state(), was);
             toggled += 1;
         }
     }
-    assert!(toggled > 20, "only {toggled} checkboxes");
+    assert!(toggled > 20, "only {toggled} switches");
     assert!(*app().config() == *original, "the settings are back as they were");
     close(&window, &before);
 }
@@ -278,26 +292,15 @@ fn the_terminals_font_size_is_written_and_taken_up(mtm: MainThreadMarker) {
     assert_eq!(view.font_size(), size);
 }
 
+/// The editable field a row titles `caption`, as VoiceOver finds it.
 fn captioned(view: &NSView, caption: &str) -> Option<Retained<NSTextField>> {
-    for sub in view.subviews().iter() {
-        if let Some(row) = sub.downcast_ref::<objc2_app_kit::NSStackView>() {
-            let fields: Vec<Retained<NSTextField>> = row
-                .arrangedSubviews()
-                .iter()
-                .filter_map(|view| view.downcast::<NSTextField>().ok())
-                .collect();
-            if fields
-                .iter()
-                .any(|label| !label.isEditable() && label.stringValue().to_string() == caption)
-            {
-                return fields.into_iter().find(|field| field.isEditable());
-            }
-        }
-        if let Some(found) = captioned(&sub, caption) {
-            return Some(found);
-        }
-    }
-    None
+    controls_all::<NSTextField>(view).into_iter().find(|field| {
+        field.isEditable()
+            && field
+                .accessibilityTitleUIElement()
+                .and_then(|title| title.downcast::<NSTextField>().ok())
+                .is_some_and(|title| title.stringValue().to_string() == caption)
+    })
 }
 
 fn a_change_of_the_file_shows_in_the_window(mtm: MainThreadMarker) {
@@ -305,10 +308,14 @@ fn a_change_of_the_file_shows_in_the_window(mtm: MainThreadMarker) {
     let window = open(mtm);
     show_pane(mtm, &window, "cursor");
     let blink = || {
-        controls::<NSButton>(&content(&window))
+        controls::<NSSwitch>(&content(&window))
             .into_iter()
-            .find(|button| button.title().to_string() == "Blinken")
-            .expect("the cursor's blink checkbox")
+            .find(|switch| {
+                switch
+                    .accessibilityLabel()
+                    .is_some_and(|name| name.to_string() == "Blinken")
+            })
+            .expect("the cursor's blink switch")
     };
     let on = app().config().cursor.blink;
     std::fs::write(&app().config_path, format!("{before}\n[cursor]\nblink = {}\n", !on)).expect("the settings file");

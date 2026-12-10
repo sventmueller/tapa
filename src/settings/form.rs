@@ -3,18 +3,17 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use ide_ui_common::{
-    style::space,
-    util::{label, ns, set_action},
-};
+use ide_ui_common::util::{ns, set_action};
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::{MainThreadMarker, MainThreadOnly, Message, sel};
 use objc2_app_kit::{
-    NSButton, NSControl, NSControlStateValueOff, NSControlStateValueOn, NSFont, NSGridCellPlacement, NSGridView,
-    NSPopUpButton, NSScrollView, NSTextField, NSView,
+    NSAccessibility, NSControl, NSControlSize, NSControlStateValueOff, NSControlStateValueOn, NSFont, NSPopUpButton,
+    NSStackView, NSSwitch, NSTextField, NSView,
 };
-use objc2_foundation::{NSArray, NSRect};
+use objc2_foundation::NSRect;
+
+use super::layout::{self, Row};
 use term_config::{Config, Document};
 
 /// A control's value; for a pop-up, the chosen item's value rather than its title.
@@ -45,7 +44,7 @@ pub(crate) type Items = Box<dyn Fn(&Config) -> Vec<(String, String)>>;
 type When = Box<dyn Fn(&Config) -> bool>;
 
 enum Control {
-    Check(Retained<NSButton>),
+    Check(Retained<NSSwitch>),
     Text(Retained<NSTextField>),
     Label(Retained<NSTextField>),
     Popup {
@@ -114,11 +113,13 @@ impl Fields {
         }
     }
 
-    pub(crate) fn check(&self, title: &str, read: Read, write: Write) -> (Retained<NSButton>, isize) {
-        // SAFETY: A nil target and no action until `add` gives it both.
-        let button = unsafe { NSButton::checkboxWithTitle_target_action(&ns(title), None, None, self.mtm) };
-        let tag = self.add(Control::Check(button.clone()), read, Some(write));
-        (button, tag)
+    /// A switch named `title`, which a form row shows as its title.
+    pub(crate) fn check(&self, title: &str, read: Read, write: Write) -> (Retained<NSSwitch>, isize) {
+        let switch = NSSwitch::new(self.mtm);
+        switch.setControlSize(NSControlSize::Small);
+        switch.setAccessibilityLabel(Some(&ns(title)));
+        let tag = self.add(Control::Check(switch.clone()), read, Some(write));
+        (switch, tag)
     }
 
     pub(crate) fn text(&self, width: f64, read: Read, write: Write) -> (Retained<NSTextField>, isize) {
@@ -190,7 +191,7 @@ impl Fields {
                 }
                 Control::Label(note) => {
                     note.setStringValue(&ns(shown.text()));
-                    hide_row(note, shown.text().is_empty());
+                    layout::show(note, !shown.text().is_empty());
                 }
                 Control::Popup { button, items, values } => {
                     self.fill(button, &items(config), values, shown.text());
@@ -223,9 +224,6 @@ impl Fields {
 }
 
 const HINT_WIDTH: f64 = 340.0;
-/// The narrowest a form's column of titles gets, so that the panes line up their controls.
-const TITLES: f64 = 150.0;
-pub(crate) const MAX_HEIGHT: f64 = 600.0;
 
 pub(crate) fn secondary(mtm: MainThreadMarker, text: &str) -> Retained<NSTextField> {
     let hint = NSTextField::wrappingLabelWithString(&ns(text), mtm);
@@ -237,145 +235,107 @@ pub(crate) fn secondary(mtm: MainThreadMarker, text: &str) -> Retained<NSTextFie
 }
 
 enum Line {
-    Row(Option<Retained<NSTextField>>, Retained<NSView>),
-    Heading(Retained<NSTextField>),
+    Row(Option<String>, Retained<NSView>),
+    Under(Retained<NSView>),
+    Hint(String),
+    Heading(String),
+    Gap,
     Wide(Retained<NSView>),
 }
 
+/// A pane's rows in the order the pane adds them, laid out by [`Form::build`] as sections of rounded groups.
 pub(crate) struct Form {
     mtm: MainThreadMarker,
-    rows: Vec<Line>,
-    gaps: Vec<usize>,
-    hints: Vec<usize>,
+    lines: Vec<Line>,
 }
 
 impl Form {
     pub(crate) fn new(mtm: MainThreadMarker) -> Form {
-        Form {
-            mtm,
-            rows: Vec::new(),
-            gaps: Vec::new(),
-            hints: Vec::new(),
-        }
+        Form { mtm, lines: Vec::new() }
     }
 
-    /// VoiceOver names an editable control by its title.
+    /// A switch shows its own name as the row's title; a `title` beside it heads the switches that follow.
     pub(crate) fn row(&mut self, title: &str, view: &NSView) {
-        let title = (!title.is_empty()).then(|| label(self.mtm, title));
-        let named = view.downcast_ref::<NSPopUpButton>().is_some()
-            || view.downcast_ref::<NSTextField>().is_some_and(NSTextField::isEditable);
-        if let (Some(title), Some(control)) = (&title, view.downcast_ref::<NSControl>())
-            && named
-        {
-            ide_ui_common::util::set_title_element(control, title);
-        }
-        self.rows.push(Line::Row(title, view.retain()));
+        let title = (!title.is_empty()).then(|| title.to_string());
+        self.lines.push(Line::Row(title, view.retain()));
     }
 
+    /// Starts a new group.
     pub(crate) fn gap(&mut self) {
-        self.gaps.push(self.rows.len());
+        self.lines.push(Line::Gap);
     }
 
     pub(crate) fn heading(&mut self, title: &str) {
-        let heading = label(self.mtm, title);
-        heading.setFont(Some(&NSFont::boldSystemFontOfSize(NSFont::systemFontSize())));
-        self.gaps.push(self.rows.len());
-        self.rows.push(Line::Heading(heading));
+        self.lines.push(Line::Heading(title.to_string()));
     }
 
+    /// A view as wide as the page, outside the groups.
     pub(crate) fn wide(&mut self, view: &NSView) {
-        self.rows.push(Line::Wide(view.retain()));
+        self.lines.push(Line::Wide(view.retain()));
     }
 
+    /// Explains the row before it, in grey under its title.
     pub(crate) fn hint(&mut self, text: &str) {
-        let hint = secondary(self.mtm, text);
-        self.under(&hint);
+        self.lines.push(Line::Hint(text.to_string()));
     }
 
+    /// A view under the row before it.
     pub(crate) fn under(&mut self, view: &NSView) {
-        self.hints.push(self.rows.len());
-        self.rows.push(Line::Row(None, view.retain()));
+        self.lines.push(Line::Under(view.retain()));
     }
 
-    pub(crate) fn build(self) -> Retained<NSGridView> {
-        let empty = || objc2_app_kit::NSGridCell::emptyContentView(self.mtm);
-        let mut widest: f64 = TITLES;
-        let rows: Vec<Retained<NSArray<NSView>>> = self
-            .rows
-            .iter()
-            .map(|line| match line {
+    pub(crate) fn build(self) -> Retained<NSStackView> {
+        let mtm = self.mtm;
+        let mut sections: Vec<Retained<NSView>> = Vec::new();
+        let mut rows: Vec<Row> = Vec::new();
+        let flush = |rows: &mut Vec<Row>, sections: &mut Vec<Retained<NSView>>| {
+            if !rows.is_empty() {
+                sections.push(layout::grid(mtm, rows));
+                rows.clear();
+            }
+        };
+        for line in self.lines {
+            match line {
                 Line::Row(title, view) => {
-                    let title = title.clone().map_or_else(empty, |title| {
-                        widest = widest.max(title.fittingSize().width);
-                        Retained::into_super(Retained::into_super(title))
-                    });
-                    NSArray::from_retained_slice(&[title, view.clone()])
+                    if let Some(name) = switch_name(&view) {
+                        if let Some(title) = title.filter(|title| layout::plain(title) != name) {
+                            flush(&mut rows, &mut sections);
+                            sections.push(layout::heading(mtm, &title));
+                        }
+                        rows.push(Row::new(mtm, &name, &view));
+                    } else if let Some(title) = title {
+                        rows.push(Row::new(mtm, &title, &view));
+                    } else {
+                        rows.push(Row::under(&view));
+                    }
                 }
-                Line::Heading(heading) => NSArray::from_retained_slice(&[
-                    Retained::into_super(Retained::into_super(heading.clone())),
-                    empty(),
-                ]),
-                Line::Wide(view) => NSArray::from_retained_slice(&[view.clone(), empty()]),
-            })
-            .collect();
-        let grid = NSGridView::gridViewWithViews(&NSArray::from_retained_slice(&rows), self.mtm);
-        grid.setRowSpacing(space::M);
-        grid.setColumnSpacing(space::M);
-        grid.columnAtIndex(0).setXPlacement(NSGridCellPlacement::Trailing);
-        grid.columnAtIndex(0).setWidth(widest.ceil());
-        grid.columnAtIndex(1).setXPlacement(NSGridCellPlacement::Leading);
-        grid.setRowAlignment(objc2_app_kit::NSGridRowAlignment::FirstBaseline);
-        for (at, line) in self.rows.iter().enumerate() {
-            if matches!(line, Line::Heading(_) | Line::Wide(_)) {
-                let row = grid.rowAtIndex(isize::try_from(at).unwrap_or(0));
-                row.mergeCellsInRange(objc2_foundation::NSRange::new(0, 2));
-                row.cellAtIndex(0).setXPlacement(NSGridCellPlacement::Leading);
+                Line::Under(view) => rows.push(Row::under(&view)),
+                Line::Hint(text) => {
+                    let note = layout::note_field(mtm, &text, layout::TEXT);
+                    match rows.pop() {
+                        Some(row) if row.takes_detail() => rows.push(row.with_detail(note)),
+                        Some(row) => rows.extend([row, Row::under(&note)]),
+                        None => sections.push(Retained::into_super(Retained::into_super(note))),
+                    }
+                }
+                Line::Heading(title) => {
+                    flush(&mut rows, &mut sections);
+                    sections.push(layout::heading(mtm, &title));
+                }
+                Line::Gap => flush(&mut rows, &mut sections),
+                Line::Wide(view) => {
+                    flush(&mut rows, &mut sections);
+                    sections.push(view);
+                }
             }
         }
-        for &at in self.gaps.iter().filter(|at| **at > 0 && **at < self.rows.len()) {
-            grid.rowAtIndex(isize::try_from(at).unwrap_or(0))
-                .setTopPadding(space::GROUP - space::M);
-        }
-        for &at in &self.hints {
-            grid.rowAtIndex(isize::try_from(at).unwrap_or(0))
-                .setTopPadding(-space::XS);
-        }
-        grid
+        flush(&mut rows, &mut sections);
+        layout::stack(mtm, &sections)
     }
 }
 
-pub(crate) fn scrolling(view: &NSView) -> Retained<NSView> {
-    let height = view.fittingSize().height;
-    if height <= MAX_HEIGHT {
-        return view.retain();
-    }
-    let width = view.fittingSize().width;
-    let scroll = NSScrollView::new(view.mtm());
-    scroll.setHasVerticalScroller(true);
-    scroll.setDrawsBackground(false);
-    scroll.setDocumentView(Some(view));
-    view.setTranslatesAutoresizingMaskIntoConstraints(false);
-    let clip = scroll.contentView();
-    ide_ui_common::util::activate([
-        view.topAnchor().constraintEqualToAnchor(&clip.topAnchor()),
-        view.leadingAnchor().constraintEqualToAnchor(&clip.leadingAnchor()),
-        scroll.heightAnchor().constraintEqualToConstant(MAX_HEIGHT),
-        scroll.widthAnchor().constraintEqualToConstant(width + SCROLLER),
-    ]);
-    Retained::into_super(scroll)
-}
-
-const SCROLLER: f64 = 16.0;
-
-/// Hides its form row too, so an empty note leaves no gap.
-fn hide_row(view: &NSView, hidden: bool) {
-    view.setHidden(hidden);
-    // SAFETY: Read on the main thread, where the view tree keeps the parent alive while the call runs.
-    let parent = unsafe { view.superview() };
-    let grid = parent.and_then(|parent| parent.downcast::<NSGridView>().ok());
-    if let Some(cell) = grid.and_then(|grid| grid.cellForView(view))
-        && let Some(row) = cell.row()
-    {
-        row.setHidden(hidden);
-    }
+/// The name a switch of [`Fields::check`] carries for its row.
+fn switch_name(view: &NSView) -> Option<String> {
+    let switch = view.downcast_ref::<NSSwitch>()?;
+    switch.accessibilityLabel().map(|name| name.to_string())
 }

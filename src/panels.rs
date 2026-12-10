@@ -110,6 +110,11 @@ pub(crate) fn closed(workspace: &Handle, panel: Panel) {
     }
 }
 
+/// The Git panels' state, from which the iPhone companion reads a workspace's branch and changes.
+pub(crate) fn git_state() -> Rc<ide_ui_git::State> {
+    GIT_STATE.with(Rc::clone)
+}
+
 pub(crate) fn workspace_closed(workspace: &Handle) {
     ide_ui_files::detach(&crate::files::state(), workspace);
     GIT_STATE.with(|state| ide_ui_git::detach(state, workspace));
@@ -193,6 +198,8 @@ impl ide_ui_git::Host for GitHost {
     fn set_change_count(&self, workspace: WorkspaceId, count: usize) {
         if let Some(window) = window_of(workspace) {
             window.set_change_count(workspace.get(), count);
+            // The iPhone shows the branch, changes and ahead/behind of the last read, which only this call reports.
+            ide_ui_companion::changed();
         }
     }
 

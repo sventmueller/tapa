@@ -104,6 +104,10 @@ impl ide_ui_agent::SessionEventsHost for AgentHost {
     fn post_notice(&self, workspace: WorkspaceId, key: &str, title: &str, body: &str) {
         crate::notify::post_agent(workspace.get(), key, title, body);
     }
+
+    fn thread_changed(&self, _tab: &ide_ui_agent::AgentTab) {
+        ide_ui_companion::thread_changed();
+    }
 }
 
 impl ide_ui_agent::ViewsHost for AgentHost {
