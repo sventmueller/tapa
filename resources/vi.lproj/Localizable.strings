@@ -22,6 +22,9 @@
 "ACP-Register" = "Sổ đăng ký ACP";
 "API-Schlüssel" = "Khóa API";
 "API-Schlüssel für {}" = "Khóa API cho {}";
+"API-Schlüssel hinzufügen" = "Thêm khóa API";
+"API-Schlüssel hinzufügen …" = "Thêm khóa API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Khóa API, tính phí theo token";
 "API-Schlüssel:" = "Khóa API:";
 "Abbrechen" = "Hủy";
 "Abbrechen …" = "Hủy…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Đã đọc từ bộ nhớ đệm: {}";
 "Cache geschrieben: {}" = "Đã ghi vào bộ nhớ đệm: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Đăng nhập bằng gói đăng ký ChatGPT…";
 "Cherry-Pick abbrechen?" = "Hủy cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick đang diễn ra";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code đã từ chối tua lại: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Không thể khởi động Claude Code: {}";
 "Claude Code nicht gefunden" = "Không tìm thấy Claude Code";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code gửi đến Anthropic: mô tả của bạn, toàn bộ cuộc hội thoại của phiên này cùng các đường dẫn trong đó, và nhật ký lỗi đã được làm sạch. Nếu không có tài khoản Anthropic, thay vào đó nó sẽ lưu báo cáo dưới dạng ZIP trên máy Mac này.";
+"Claude-Abo anmelden …" = "Đăng nhập bằng gói đăng ký Claude…";
 "Claude:" = "Claude:";
 "Code" = "Mã";
 "Code an {} senden?" = "Gửi mã đến {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Trường đọc chính tả không còn mở. Văn bản đang ở trong bảng nhớ tạm.";
 "Das Gedächtnis wird noch aufgebaut." = "Bộ nhớ vẫn đang được xây dựng.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Tài khoản không có số dư hoặc không có gói phù hợp";
+"Das Konto ließ sich nicht anlegen." = "Không thể tạo tài khoản.";
 "Das Modell hat die Antwort verweigert ({})." = "Mô hình đã từ chối trả lời ({}).";
 "Das Modell hat die Antwort verweigert." = "Mô hình đã từ chối trả lời.";
 "Das Modell hat keine Nachricht geschrieben." = "Mô hình không viết thông điệp nào.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Tiến trình hiển thị trang đã gặp sự cố.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remote đã từ chối push. Hãy pull các commit mới của remote trước.";
 "Der Remote ist nicht erreichbar." = "Không thể kết nối với remote.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Khóa từ Claude Console vẫn nằm trong Chuỗi khóa của máy Mac này.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Khóa không được phép dùng mô hình hoặc tính năng này";
 "Der Schlüssel fehlt" = "Thiếu khóa";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Khóa từ platform.openai.com vẫn nằm trong Chuỗi khóa của máy Mac này, và Codex nhận một bản sao trong thư mục của tài khoản này.";
 "Der Schlüsselbund lehnt ab: {}" = "Chuỗi khóa từ chối: {}";
 "Der Server antwortet nicht." = "Máy chủ không phản hồi.";
 "Der Server braucht einen Namen." = "Máy chủ cần có tên.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Tin nhắn của bạn";
 "Eigene Schrift" = "Phông chữ tùy chỉnh";
 "Eigener Agent" = "Tác nhân tích hợp";
+"Eigenes Claude-Konto" = "Tài khoản Claude của tôi";
+"Eigenes Codex-Konto" = "Tài khoản Codex của tôi";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Tác nhân khởi động từ PATH của shell đăng nhập, không bao giờ từ không gian làm việc, nếu không thì từ phiên bản mà ứng dụng đã cài theo yêu cầu của bạn. Mỗi tác nhân dùng đăng nhập riêng.";
 "Ein Commit" = "Một commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook chạy lệnh với quyền của tác nhân.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Mục tiêu mà tác nhân thực hiện qua nhiều lượt";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Máy chủ riêng áp dụng cho mọi phiên của các tác nhân này; môi trường và header được lưu trong Chuỗi khóa.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Cửa sổ mới bắt đầu trong thư mục của không gian làm việc, khung mới trong thư mục của phiên đang hoạt động. Tab mới luôn bắt đầu trong thư mục của không gian làm việc của nó.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Thông tin đăng nhập sẽ được chuyển vào Thùng rác, khóa API sẽ bị xóa khỏi Chuỗi khóa.";
 "Eine Binärdatei hat keine Abschnitte." = "Tệp nhị phân không có khối thay đổi.";
 "Eine Datei dieses Namens gibt es schon." = "Đã có tệp với tên này.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Không thể đọc hoặc ghi một tệp.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Xung đột";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Xung đột trong {} tệp. Hãy giải quyết chúng trong trình soạn thảo, rồi đánh dấu các tệp là đã giải quyết.";
 "Konnte keinen Thread starten: {}" = "Không thể khởi động luồng: {}";
+"Konten" = "Tài khoản";
 "Kontext" = "Ngữ cảnh";
 "Kontext aufschlüsseln" = "Phân tích ngữ cảnh";
 "Konto" = "Tài khoản";
+"Konto „{}“ entfernen?" = "Xóa tài khoản “{}”?";
 "Kopieren" = "Sao chép";
 "Kopiermodus" = "Chế độ sao chép";
 "Kopiermodus: Block" = "Chế độ sao chép: Khối";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Tối đa";
 "Mehr als {} Treffer — Suche eingrenzen" = "Hơn {} kết quả — hãy thu hẹp tìm kiếm";
 "Mehrere Einträge durch Leerzeichen trennen." = "Phân tách nhiều mục bằng dấu cách.";
+"Mehrere Konten verwenden" = "Dùng nhiều tài khoản";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Hiển thị trước khi dán nhiều dòng";
 "Meine behalten" = "Giữ bản của tôi";
 "Meiste Tokens an einem Tag" = "Nhiều token nhất trong một ngày";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Tin nhắn";
 "Nachrichten nach Art" = "Tin nhắn theo loại";
 "Name" = "Tên";
+"Name des ChatGPT-Abos" = "Tên gói đăng ký ChatGPT";
+"Name des Claude-Abos" = "Tên gói đăng ký Claude";
 "Name:" = "Tên:";
 "Navigation" = "Điều hướng";
 "Nein" = "Không";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Kết nối tới {} thất bại";
 "Verbindung zu {} getrennt" = "Mất kết nối tới {}";
 "Verbrauch" = "Mức dùng";
+"Verbrauch wird gelesen …" = "Đang đọc mức dùng…";
 "Verbunden" = "Đã kết nối";
 "Verdichte …" = "Đang thu gọn…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Thu gọn không thành công, luồng tiếp tục mà không thu gọn: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Hiển thị tác nhân phụ và tiến trình nền";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Hiển thị các không gian làm việc của máy Mac này cho ứng dụng iPhone qua tài khoản iCloud của bạn và nhận lệnh từ ứng dụng. Khi tắt, máy Mac này không ghi gì vào iCloud nữa.";
 "Zeigt die Änderungen im Git-Panel" = "Hiển thị các thay đổi trong khung Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Hiển thị trên thanh công cụ một menu tài khoản để bạn chuyển Claude và Codex giữa thông tin đăng nhập của riêng bạn, các gói đăng ký khác và khóa API. Các luồng mới chạy bằng tài khoản đã chọn.";
 "Zeigt, womit die Sitzung läuft" = "Hiển thị những gì phiên đang chạy cùng";
 "Zeile des Cursors hervorheben" = "Tô sáng dòng có con trỏ";
 "Zeile {} der Anfrage" = "dòng {} của yêu cầu";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Không thể chuyển “{}” vào Thùng rác: {}";
 "„{}“ lässt sich nicht öffnen." = "Không thể mở “{}”.";
 "„{}“ nennt keinen Host." = "“{}” không nêu máy chủ.";
+"„{}“ umbenennen" = "Đổi tên “{}”";
 "„{}“ wurde auf der Platte gelöscht." = "“{}” đã bị xóa trên ổ đĩa.";
 "„{}“ wurde außerhalb geändert." = "“{}” đã được thay đổi ở nơi khác.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}” đã bị xóa. Loại bỏ nội dung của tệp?";

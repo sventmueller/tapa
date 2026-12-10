@@ -1,3 +1,4 @@
+use ide_ui_common::workspace_host::TabKind;
 use ide_ui_workspaces::RowAction;
 use objc2::MainThreadMarker;
 use term_config::Action;
@@ -16,6 +17,7 @@ pub(super) fn tests() -> Vec<Test> {
         test!(the_rows_menu_opens_a_tab_and_closes_the_workspace),
         test!(the_terminal_is_never_closed_as_a_workspace),
         test!(a_switch_in_full_screen_trades_the_windows_and_keeps_their_toolbars),
+        test!(a_tab_opened_in_a_workspace_off_screen_waits_there_for_it),
     ]
 }
 
@@ -171,4 +173,55 @@ fn a_switch_in_full_screen_trades_the_windows_and_keeps_their_toolbars(_mtm: Mai
         window.workspace_ns_windows(other).iter().all(|own| !own.isVisible()),
         "both tabs of the workspace that went are off screen"
     );
+}
+
+fn a_tab_opened_in_a_workspace_off_screen_waits_there_for_it(mtm: MainThreadMarker) {
+    let window = window();
+    let scratch = window.selected_workspace().expect("the Terminal workspace").id;
+    window.open_workspace(folder("waiting"));
+    settle();
+    let away = window.selected_workspace().expect("a workspace");
+    perform(Action::NewTab);
+    settle();
+    window.select_workspace(scratch);
+    settle();
+    let view = objc2_app_kit::NSView::new(mtm);
+    let opened = window
+        .add_hosted(away.id, TabKind::File, None, "opened.rs", view)
+        .expect("a tab");
+    settle();
+    assert_eq!(
+        window.selected_workspace().map(|workspace| workspace.id),
+        Some(scratch),
+        "a tab opened off screen leaves the workspace in front where it is"
+    );
+    assert!(
+        window.workspace_ns_windows(away.id).iter().all(|own| !own.isVisible()),
+        "the workspace it opened in stays off screen"
+    );
+    assert_eq!(away.selected_tab().map(|tab| tab.id), Some(opened));
+    let order: Vec<u64> = away.tabs().iter().map(|tab| tab.id).collect();
+    window.select_workspace(away.id);
+    settle();
+    assert_eq!(
+        window.selected_tab_id(),
+        Some(opened),
+        "it comes back with the tab in front"
+    );
+    let shown = window.front_ns_window().expect("a window shows");
+    let bar: Vec<u64> = shown
+        .tabbedWindows()
+        .map(|tabbed| {
+            tabbed
+                .iter()
+                .filter_map(|ns| crate::window::tab_of_ns_window(&window, &ns))
+                .collect()
+        })
+        .unwrap_or_default();
+    assert_eq!(bar, order, "its tab bar holds the tabs in the workspace's order");
+    window.select_workspace(scratch);
+    settle();
+    window.select_workspace(away.id);
+    settle();
+    assert_eq!(window.selected_tab_id(), Some(opened));
 }

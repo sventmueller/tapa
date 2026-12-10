@@ -22,6 +22,9 @@
 "ACP-Register" = "Registr ACP";
 "API-Schlüssel" = "Klíč API";
 "API-Schlüssel für {}" = "Klíč API pro {}";
+"API-Schlüssel hinzufügen" = "Přidat klíč API";
+"API-Schlüssel hinzufügen …" = "Přidat klíč API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Klíč API, účtování podle tokenů";
 "API-Schlüssel:" = "Klíče API:";
 "Abbrechen" = "Zrušit";
 "Abbrechen …" = "Zrušit…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Načteno z mezipaměti: {}";
 "Cache geschrieben: {}" = "Zapsáno do mezipaměti: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Přihlásit se k předplatnému ChatGPT…";
 "Cherry-Pick abbrechen?" = "Přerušit cherry-pick?";
 "Cherry-Pick läuft" = "Probíhá cherry-pick";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code odmítl přetočení zpět: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code se nepodařilo spustit: {}";
 "Claude Code nicht gefunden" = "Claude Code nebyl nalezen";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code odešle společnosti Anthropic: váš popis, celou konverzaci této relace včetně cest v ní a svůj očištěný log chyb. Bez účtu Anthropic místo toho uloží hlášení jako ZIP na tento Mac.";
+"Claude-Abo anmelden …" = "Přihlásit se k předplatnému Claude…";
 "Claude:" = "Claude:";
 "Code" = "Kód";
 "Code an {} senden?" = "Odeslat kód poskytovateli {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Pole pro diktování už není otevřené. Text je ve schránce.";
 "Das Gedächtnis wird noch aufgebaut." = "Paměť se teprve vytváří.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Účet nemá kredit nebo vhodný tarif";
+"Das Konto ließ sich nicht anlegen." = "Účet se nepodařilo vytvořit.";
 "Das Modell hat die Antwort verweigert ({})." = "Model odmítl odpovědět ({}).";
 "Das Modell hat die Antwort verweigert." = "Model odmítl odpovědět.";
 "Das Modell hat keine Nachricht geschrieben." = "Model nenapsal žádnou zprávu.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proces, který zobrazoval stránku, spadl.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Vzdálený repozitář push odmítl. Nejprve stáhněte jeho nové commity (pull).";
 "Der Remote ist nicht erreichbar." = "Vzdálený repozitář není dostupný.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Klíč z Claude Console zůstane v klíčence tohoto Macu.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Klíč nesmí používat tento model nebo tuto funkci";
 "Der Schlüssel fehlt" = "Chybí klíč";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Klíč z platform.openai.com zůstane v klíčence tohoto Macu a Codex dostane jeho kopii ve složce tohoto účtu.";
 "Der Schlüsselbund lehnt ab: {}" = "Klíčenka odmítá: {}";
 "Der Server antwortet nicht." = "Server neodpovídá.";
 "Der Server braucht einen Namen." = "Server potřebuje název.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Vaše zprávy";
 "Eigene Schrift" = "Vlastní písmo";
 "Eigener Agent" = "Vlastní agent";
+"Eigenes Claude-Konto" = "Můj účet Claude";
+"Eigenes Codex-Konto" = "Můj účet Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agent se spouští z PATH přihlašovacího shellu, nikdy z pracovního prostoru, jinak z verze, kterou aplikace nainstalovala na tvé přání. Každý používá vlastní přihlášení.";
 "Ein Commit" = "Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook spouští svůj příkaz s povoleními agenta.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Cíl, na kterém agent pracuje po několik kol";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Vlastní server platí pro každou relaci těchto agentů; jeho prostředí a hlavičky jsou uloženy v Klíčence.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Nové okno začíná ve složce pracovního prostoru, nové podokno ve složce aktivní relace. Nové panely vždy začínají ve složce svého pracovního prostoru.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Přihlášení se přesune do koše, klíč API se smaže z klíčenky.";
 "Eine Binärdatei hat keine Abschnitte." = "Binární soubor nemá bloky.";
 "Eine Datei dieses Namens gibt es schon." = "Soubor s tímto názvem už existuje.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Soubor se nepodařilo přečíst nebo zapsat.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Konflikty";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Soubory s konflikty: {}. Vyřešte je v editoru a pak soubory označte jako vyřešené.";
 "Konnte keinen Thread starten: {}" = "Nepodařilo se spustit vlákno: {}";
+"Konten" = "Účty";
 "Kontext" = "Kontext";
 "Kontext aufschlüsseln" = "Zobrazit rozpis kontextu";
 "Konto" = "Účet";
+"Konto „{}“ entfernen?" = "Odstranit účet „{}“?";
 "Kopieren" = "Zkopírovat";
 "Kopiermodus" = "Režim kopírování";
 "Kopiermodus: Block" = "Režim kopírování: blok";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maximální";
 "Mehr als {} Treffer — Suche eingrenzen" = "Výsledky: více než {} — zpřesněte hledání";
 "Mehrere Einträge durch Leerzeichen trennen." = "Více položek oddělte mezerami.";
+"Mehrere Konten verwenden" = "Používat více účtů";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Víceřádkové vložení nejprve zobrazit";
 "Meine behalten" = "Ponechat moji verzi";
 "Meiste Tokens an einem Tag" = "Nejvíce tokenů za den";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Zprávy";
 "Nachrichten nach Art" = "Zprávy podle druhu";
 "Name" = "Název";
+"Name des ChatGPT-Abos" = "Název předplatného ChatGPT";
+"Name des Claude-Abos" = "Název předplatného Claude";
 "Name:" = "Název:";
 "Navigation" = "Navigace";
 "Nein" = "Ne";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Připojení k {} selhalo";
 "Verbindung zu {} getrennt" = "Připojení k {} bylo přerušeno";
 "Verbrauch" = "Spotřeba";
+"Verbrauch wird gelesen …" = "Načítání spotřeby…";
 "Verbunden" = "Připojeno";
 "Verdichte …" = "Zestručňování…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Zestručnění se nezdařilo, vlákno pokračuje nezestručněné: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Zobrazí subagenty a procesy na pozadí";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Ukazuje aplikaci pro iPhone pracovní prostory tohoto Macu přes váš účet iCloud a přijímá její příkazy. Když je vypnuto, tento Mac už do iCloudu nic nezapisuje.";
 "Zeigt die Änderungen im Git-Panel" = "Zobrazí změny v podokně Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Zobrazí na panelu nástrojů nabídku účtů, kterou u Claude a Codexu přepínáte mezi vlastním přihlášením, dalšími předplatnými a klíči API. Nová vlákna běží se zvoleným účtem.";
 "Zeigt, womit die Sitzung läuft" = "Ukáže, s čím relace běží";
 "Zeile des Cursors hervorheben" = "Zvýraznit řádek kurzoru";
 "Zeile {} der Anfrage" = "řádek {} požadavku";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "„{}“ se nepodařilo přesunout do koše: {}";
 "„{}“ lässt sich nicht öffnen." = "„{}“ nelze otevřít.";
 "„{}“ nennt keinen Host." = "„{}“ neuvádí hostitele.";
+"„{}“ umbenennen" = "Přejmenovat „{}“";
 "„{}“ wurde auf der Platte gelöscht." = "Soubor „{}“ byl na disku smazán.";
 "„{}“ wurde außerhalb geändert." = "Soubor „{}“ byl změněn jinde.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "Soubor „{}“ byl smazán. Zahodit jeho obsah?";

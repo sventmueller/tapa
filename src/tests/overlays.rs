@@ -115,6 +115,21 @@ fn the_switcher_finds_a_file_of_a_workspace_and_opens_it(_mtm: MainThreadMarker)
     let tab = workspace.selected_tab().expect("the editor in front");
     let hosted = tab.as_hosted().expect("an editor tab");
     assert_eq!(hosted.title(), "needle.txt");
+    std::fs::write(project.join("haystack.txt"), "found too\n").expect("a file");
+    let scratch = window.workspaces()[0].id;
+    window.select_workspace(scratch);
+    settle();
+    let ns_window = window.front_ns_window().expect("a window");
+    perform(Action::TabSwitcher);
+    settle();
+    let field = palette_field(&ns_window).expect("the switcher's field");
+    type_into(&field, "haystack");
+    press(&field, sel!(insertNewline:));
+    until("the file of a workspace off screen to open in front", || {
+        window
+            .selected_workspace()
+            .is_some_and(|front| front.base == project && front.tabs().len() == 3)
+    });
 }
 
 fn the_switcher_brings_a_session_forward(_mtm: MainThreadMarker) {

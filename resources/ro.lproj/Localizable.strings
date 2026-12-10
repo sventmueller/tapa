@@ -22,6 +22,9 @@
 "ACP-Register" = "Registru ACP";
 "API-Schlüssel" = "Cheie API";
 "API-Schlüssel für {}" = "Cheie API pentru {}";
+"API-Schlüssel hinzufügen" = "Adăugați o cheie API";
+"API-Schlüssel hinzufügen …" = "Adăugați o cheie API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Cheie API, facturare pe tokenuri";
 "API-Schlüssel:" = "Chei API:";
 "Abbrechen" = "Anulați";
 "Abbrechen …" = "Anulați…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Citit din cache: {}";
 "Cache geschrieben: {}" = "Scris în cache: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Autentificați-vă cu un abonament ChatGPT…";
 "Cherry-Pick abbrechen?" = "Abandonați cherry-pick-ul?";
 "Cherry-Pick läuft" = "Cherry-pick în desfășurare";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code a refuzat derularea înapoi: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code nu a putut porni: {}";
 "Claude Code nicht gefunden" = "Claude Code nu a fost găsit";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code trimite la Anthropic: descrierea dvs., întreaga discuție a acestei sesiuni cu căile din ea și jurnalul său de erori curățat. Fără cont Anthropic, salvează în schimb raportul ca ZIP pe acest Mac.";
+"Claude-Abo anmelden …" = "Autentificați-vă cu un abonament Claude…";
 "Claude:" = "Claude:";
 "Code" = "Cod";
 "Code an {} senden?" = "Trimiteți codul către {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Câmpul dictării nu mai este deschis. Textul se află în clipboard.";
 "Das Gedächtnis wird noch aufgebaut." = "Memoria este încă în curs de construire.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Contul nu are credit sau un abonament potrivit";
+"Das Konto ließ sich nicht anlegen." = "Contul nu a putut fi creat.";
 "Das Modell hat die Antwort verweigert ({})." = "Modelul a refuzat să răspundă ({}).";
 "Das Modell hat die Antwort verweigert." = "Modelul a refuzat să răspundă.";
 "Das Modell hat keine Nachricht geschrieben." = "Modelul nu a scris niciun mesaj.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Procesul care afișa pagina s-a închis neașteptat.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remote-ul a respins push-ul. Aduceți mai întâi commiturile noi ale acestuia (pull).";
 "Der Remote ist nicht erreichbar." = "Remote-ul nu poate fi accesat.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Cheia din Claude Console rămâne în portcheiul acestui Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Cheia nu are voie să folosească acest model sau această funcție";
 "Der Schlüssel fehlt" = "Cheia lipsește";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Cheia de pe platform.openai.com rămâne în portcheiul acestui Mac, iar Codex primește o copie în dosarul acestui cont.";
 "Der Schlüsselbund lehnt ab: {}" = "Portcheiul refuză: {}";
 "Der Server antwortet nicht." = "Serverul nu răspunde.";
 "Der Server braucht einen Namen." = "Serverul are nevoie de un nume.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Mesajele dvs.";
 "Eigene Schrift" = "Font propriu";
 "Eigener Agent" = "Agent propriu";
+"Eigenes Claude-Konto" = "Contul meu Claude";
+"Eigenes Codex-Konto" = "Contul meu Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Un agent pornește din PATH-ul shellului de autentificare, niciodată din spațiul de lucru, altfel din versiunea pe care aplicația a instalat-o la cererea dvs. Fiecare folosește propria autentificare.";
 "Ein Commit" = "Un commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Un hook execută comanda cu permisiunile agentului.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Un obiectiv la care agentul lucrează pe parcursul mai multor runde";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Un server propriu se aplică fiecărei sesiuni a acestor agenți; mediul și antetele sunt păstrate în portchei.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "O fereastră nouă începe în dosarul spațiului de lucru, un panou nou în cel al sesiunii active. Filele noi încep mereu în dosarul spațiului lor de lucru.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "O autentificare este mutată în Coș, o cheie API este ștearsă din portchei.";
 "Eine Binärdatei hat keine Abschnitte." = "Un fișier binar nu are fragmente.";
 "Eine Datei dieses Namens gibt es schon." = "Există deja un fișier cu acest nume.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Un fișier nu a putut fi citit sau scris.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Conflicte";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Fișiere cu conflicte: {}. Rezolvați-le în editor, apoi marcați fișierele ca rezolvate.";
 "Konnte keinen Thread starten: {}" = "Nu s-a putut porni un fir de execuție: {}";
+"Konten" = "Conturi";
 "Kontext" = "Context";
 "Kontext aufschlüsseln" = "Detaliați contextul";
 "Konto" = "Cont";
+"Konto „{}“ entfernen?" = "Eliminați contul „{}”?";
 "Kopieren" = "Copiați";
 "Kopiermodus" = "Mod copiere";
 "Kopiermodus: Block" = "Mod copiere: bloc";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maximă";
 "Mehr als {} Treffer — Suche eingrenzen" = "Rezultate: peste {} — restrângeți căutarea";
 "Mehrere Einträge durch Leerzeichen trennen." = "Separați mai multe intrări prin spații.";
+"Mehrere Konten verwenden" = "Folosiți mai multe conturi";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Arătați întâi lipirile pe mai multe linii";
 "Meine behalten" = "Păstrați versiunea mea";
 "Meiste Tokens an einem Tag" = "Cele mai multe tokenuri într-o zi";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Mesaje";
 "Nachrichten nach Art" = "Mesaje după tip";
 "Name" = "Nume";
+"Name des ChatGPT-Abos" = "Numele abonamentului ChatGPT";
+"Name des Claude-Abos" = "Numele abonamentului Claude";
 "Name:" = "Nume:";
 "Navigation" = "Navigare";
 "Nein" = "Nu";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Conexiunea la {} a eșuat";
 "Verbindung zu {} getrennt" = "Conexiunea la {} s-a întrerupt";
 "Verbrauch" = "Consum";
+"Verbrauch wird gelesen …" = "Se citește consumul…";
 "Verbunden" = "Conectat";
 "Verdichte …" = "Se compactează…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Compactarea a eșuat, conversația continuă necompactată: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Afișează subagenții și procesele în fundal";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Arată aplicației pentru iPhone spațiile de lucru ale acestui Mac prin contul dvs. iCloud și preia comenzile ei. Dezactivat, acest Mac nu mai scrie nimic în iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Afișează modificările în panoul Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Afișează în bara de instrumente un meniu de conturi cu care comutați, pentru Claude și Codex, între autentificarea proprie, alte abonamente și chei API. Conversațiile noi rulează cu contul ales.";
 "Zeigt, womit die Sitzung läuft" = "Arată cu ce rulează sesiunea";
 "Zeile des Cursors hervorheben" = "Evidențiați linia cursorului";
 "Zeile {} der Anfrage" = "rândul {} din cerere";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "„{}” nu a putut fi mutat în Coș: {}";
 "„{}“ lässt sich nicht öffnen." = "„{}” nu poate fi deschis.";
 "„{}“ nennt keinen Host." = "„{}” nu indică nicio gazdă.";
+"„{}“ umbenennen" = "Redenumiți „{}”";
 "„{}“ wurde auf der Platte gelöscht." = "„{}” a fost șters de pe disc.";
 "„{}“ wurde außerhalb geändert." = "„{}” a fost modificat în altă parte.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "„{}” a fost șters. Renunțați la conținut?";

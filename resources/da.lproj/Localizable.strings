@@ -22,6 +22,9 @@
 "ACP-Register" = "ACP-register";
 "API-Schlüssel" = "API-nøgle";
 "API-Schlüssel für {}" = "API-nøgle til {}";
+"API-Schlüssel hinzufügen" = "Tilføj API-nøgle";
+"API-Schlüssel hinzufügen …" = "Tilføj API-nøgle…";
+"API-Schlüssel, Abrechnung nach Tokens" = "API-nøgle, afregnes pr. token";
 "API-Schlüssel:" = "API-nøgler:";
 "Abbrechen" = "Annuller";
 "Abbrechen …" = "Annuller…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Cache læst: {}";
 "Cache geschrieben: {}" = "Cache skrevet: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Log ind med ChatGPT-abonnement…";
 "Cherry-Pick abbrechen?" = "Afbryd cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick i gang";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code afviste tilbagespolingen: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code kunne ikke starte: {}";
 "Claude Code nicht gefunden" = "Claude Code blev ikke fundet";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code sender til Anthropic: din beskrivelse, hele samtalen i denne session med stierne i den og sin rensede fejllog. Uden en Anthropic-konto gemmer den i stedet rapporten som en ZIP på denne Mac.";
+"Claude-Abo anmelden …" = "Log ind med Claude-abonnement…";
 "Claude:" = "Claude:";
 "Code" = "Kode";
 "Code an {} senden?" = "Send kode til {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Dikteringsfeltet er ikke længere åbent. Teksten ligger i udklipsholderen.";
 "Das Gedächtnis wird noch aufgebaut." = "Hukommelsen er stadig ved at blive opbygget.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Kontoen har ingen kredit eller ikke et passende abonnement";
+"Das Konto ließ sich nicht anlegen." = "Kontoen kunne ikke oprettes.";
 "Das Modell hat die Antwort verweigert ({})." = "Modellen nægtede at svare ({}).";
 "Das Modell hat die Antwort verweigert." = "Modellen nægtede at svare.";
 "Das Modell hat keine Nachricht geschrieben." = "Modellen skrev ingen besked.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Processen, der viste siden, gik ned.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remoten afviste pushet. Hent først dens nye commits (pull).";
 "Der Remote ist nicht erreichbar." = "Remoten kan ikke nås.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Nøglen fra Claude Console bliver i denne Macs nøglering.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Nøglen må ikke bruge denne model eller funktion";
 "Der Schlüssel fehlt" = "Nøglen mangler";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Nøglen fra platform.openai.com bliver i denne Macs nøglering, og Codex får en kopi i denne kontos mappe.";
 "Der Schlüsselbund lehnt ab: {}" = "Nøgleringen afviser: {}";
 "Der Server antwortet nicht." = "Serveren svarer ikke.";
 "Der Server braucht einen Namen." = "Serveren skal have et navn.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Dine beskeder";
 "Eigene Schrift" = "Egen skrift";
 "Eigener Agent" = "Egen agent";
+"Eigenes Claude-Konto" = "Min Claude-konto";
+"Eigenes Codex-Konto" = "Min Codex-konto";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "En agent starter fra login-shellens PATH, aldrig fra arbejdsområdet, ellers fra den version, appen har installeret på dit ønske. Hver bruger sit eget login.";
 "Ein Commit" = "Et commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Et hook kører sin kommando med agentens tilladelser.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Et mål, som agenten arbejder på over flere runder";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Din egen server gælder for alle sessioner hos disse agenter; dens miljø og headere ligger i nøgleringen.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Et nyt vindue starter i arbejdsområdets mappe, en ny rude i den aktive sessions. Nye faner starter altid i deres arbejdsområdes mappe.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Et login flyttes til papirkurven, en API-nøgle slettes fra nøgleringen.";
 "Eine Binärdatei hat keine Abschnitte." = "Et binært arkiv har ingen blokke.";
 "Eine Datei dieses Namens gibt es schon." = "Der findes allerede et arkiv med dette navn.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Et arkiv kunne ikke læses eller skrives.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Konflikter";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Konflikter i {} arkiver. Løs dem i editoren, og marker derefter arkiverne som løst.";
 "Konnte keinen Thread starten: {}" = "Kunne ikke starte en tråd: {}";
+"Konten" = "Konti";
 "Kontext" = "Kontekst";
 "Kontext aufschlüsseln" = "Vis kontekstens fordeling";
 "Konto" = "Konto";
+"Konto „{}“ entfernen?" = "Fjern kontoen “{}”?";
 "Kopieren" = "Kopier";
 "Kopiermodus" = "Kopitilstand";
 "Kopiermodus: Block" = "Kopitilstand: blok";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maksimal";
 "Mehr als {} Treffer — Suche eingrenzen" = "Over {} resultater – indsnævr søgningen";
 "Mehrere Einträge durch Leerzeichen trennen." = "Adskil flere poster med mellemrum.";
+"Mehrere Konten verwenden" = "Brug flere konti";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Vis indsættelse af flere linjer først";
 "Meine behalten" = "Behold min";
 "Meiste Tokens an einem Tag" = "Flest tokens på én dag";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Beskeder";
 "Nachrichten nach Art" = "Beskeder efter type";
 "Name" = "Navn";
+"Name des ChatGPT-Abos" = "Navn på ChatGPT-abonnementet";
+"Name des Claude-Abos" = "Navn på Claude-abonnementet";
 "Name:" = "Navn:";
 "Navigation" = "Navigation";
 "Nein" = "Nej";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Forbindelsen til {} mislykkedes";
 "Verbindung zu {} getrennt" = "Forbindelsen til {} blev afbrudt";
 "Verbrauch" = "Forbrug";
+"Verbrauch wird gelesen …" = "Læser forbrug…";
 "Verbunden" = "Forbundet";
 "Verdichte …" = "Komprimerer…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Komprimeringen mislykkedes; tråden fortsætter ukomprimeret: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Viser subagenter og baggrundsprocesser";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Viser denne Macs arbejdsområder i iPhone-appen via din iCloud-konto og modtager dens kommandoer. Slået fra skriver denne Mac ikke længere noget til iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Viser ændringerne i Git-panelet";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Viser en kontomenu på værktøjslinjen, hvor du for Claude og Codex skifter mellem dit eget login, flere abonnementer og API-nøgler. Nye tråde kører med den valgte konto.";
 "Zeigt, womit die Sitzung läuft" = "Viser, hvad sessionen kører med";
 "Zeile des Cursors hervorheben" = "Fremhæv markørens linje";
 "Zeile {} der Anfrage" = "linje {} i forespørgslen";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” kunne ikke flyttes til papirkurven: {}";
 "„{}“ lässt sich nicht öffnen." = "“{}” kan ikke åbnes.";
 "„{}“ nennt keinen Host." = "“{}” angiver ingen vært.";
+"„{}“ umbenennen" = "Omdøb “{}”";
 "„{}“ wurde auf der Platte gelöscht." = "“{}” blev slettet på disken.";
 "„{}“ wurde außerhalb geändert." = "“{}” blev ændret et andet sted.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}” blev slettet. Kassér indholdet?";

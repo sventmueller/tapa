@@ -22,6 +22,9 @@
 "ACP-Register" = "Register ACP";
 "API-Schlüssel" = "Ključ API";
 "API-Schlüssel für {}" = "Ključ API za {}";
+"API-Schlüssel hinzufügen" = "Dodaj ključ API";
+"API-Schlüssel hinzufügen …" = "Dodaj ključ API …";
+"API-Schlüssel, Abrechnung nach Tokens" = "Ključ API, obračun po žetonih";
 "API-Schlüssel:" = "Ključi API:";
 "Abbrechen" = "Prekliči";
 "Abbrechen …" = "Prekliči …";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Prebrano iz predpomnilnika: {}";
 "Cache geschrieben: {}" = "Zapisano v predpomnilnik: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Vpiši se z naročnino ChatGPT …";
 "Cherry-Pick abbrechen?" = "Želite prekiniti cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick poteka";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code je zavrnil previjanje nazaj: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code se ni mogel zagnati: {}";
 "Claude Code nicht gefunden" = "Claude Code ni najden";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code pošlje podjetju Anthropic: vaš opis, celoten pogovor te seje s potmi v njem in svoj očiščeni dnevnik napak. Brez računa Anthropic namesto tega shrani poročilo kot ZIP v ta Mac.";
+"Claude-Abo anmelden …" = "Vpiši se z naročnino Claude …";
 "Claude:" = "Claude:";
 "Code" = "Koda";
 "Code an {} senden?" = "Želite poslati kodo ponudniku {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Polje narekovanja ni več odprto. Besedilo je v odložišču.";
 "Das Gedächtnis wird noch aufgebaut." = "Spomin se še gradi.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Račun nima dobroimetja ali ustreznega paketa";
+"Das Konto ließ sich nicht anlegen." = "Računa ni bilo mogoče ustvariti.";
 "Das Modell hat die Antwort verweigert ({})." = "Model je zavrnil odgovor ({}).";
 "Das Modell hat die Antwort verweigert." = "Model je zavrnil odgovor.";
 "Das Modell hat keine Nachricht geschrieben." = "Model ni napisal sporočila.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proces, ki je prikazoval stran, se je zrušil.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Oddaljeni repozitorij je zavrnil push. Najprej prenesite njegove nove commite (pull).";
 "Der Remote ist nicht erreichbar." = "Oddaljeni repozitorij ni dosegljiv.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Ključ iz Claude Console ostane v verigi ključev tega Maca.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Ključ ne sme uporabljati tega modela ali te funkcije";
 "Der Schlüssel fehlt" = "Ključ manjka";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Ključ s platform.openai.com ostane v verigi ključev tega Maca, Codex pa dobi njegovo kopijo v mapi tega računa.";
 "Der Schlüsselbund lehnt ab: {}" = "Veriga ključev zavrača: {}";
 "Der Server antwortet nicht." = "Strežnik se ne odziva.";
 "Der Server braucht einen Namen." = "Strežnik potrebuje ime.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Vaša sporočila";
 "Eigene Schrift" = "Lastna pisava";
 "Eigener Agent" = "Lastni agent";
+"Eigenes Claude-Konto" = "Moj račun Claude";
+"Eigenes Codex-Konto" = "Moj račun Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agent se zažene iz PATH prijavne lupine, nikoli iz delovnega prostora, sicer iz različice, ki jo je aplikacija namestila na tvojo željo. Vsak uporablja svojo prijavo.";
 "Ein Commit" = "En commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook zažene ukaz z dovoljenji agenta.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Cilj, na katerem agent dela več krogov";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Lastni strežnik velja za vsako sejo teh agentov; okolje in glave so shranjeni v verigi ključev.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Novo okno se začne v mapi delovnega prostora, novo podokno v mapi aktivne seje. Novi zavihki se vedno začnejo v mapi svojega delovnega prostora.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Vpis se premakne v Koš, ključ API se izbriše iz verige ključev.";
 "Eine Binärdatei hat keine Abschnitte." = "Binarna datoteka nima odsekov.";
 "Eine Datei dieses Namens gibt es schon." = "Datoteka s tem imenom že obstaja.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Datoteke ni bilo mogoče prebrati ali zapisati.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Konflikti";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Konflikti v datotekah ({}). Razrešite jih v urejevalniku in nato datoteke označite kot razrešene.";
 "Konnte keinen Thread starten: {}" = "Niti ni bilo mogoče zagnati: {}";
+"Konten" = "Računi";
 "Kontext" = "Kontekst";
 "Kontext aufschlüsseln" = "Razčleni kontekst";
 "Konto" = "Račun";
+"Konto „{}“ entfernen?" = "Želite odstraniti račun »{}«?";
 "Kopieren" = "Kopiraj";
 "Kopiermodus" = "Način kopiranja";
 "Kopiermodus: Block" = "Način kopiranja: blok";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Največja";
 "Mehr als {} Treffer — Suche eingrenzen" = "Rezultati: več kot {} – zožite iskanje";
 "Mehrere Einträge durch Leerzeichen trennen." = "Več vnosov ločite s presledki.";
+"Mehrere Konten verwenden" = "Uporabi več računov";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Najprej prikaži lepljenje več vrstic";
 "Meine behalten" = "Obdrži mojo";
 "Meiste Tokens an einem Tag" = "Največ žetonov v enem dnevu";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Sporočila";
 "Nachrichten nach Art" = "Sporočila po vrsti";
 "Name" = "Ime";
+"Name des ChatGPT-Abos" = "Ime naročnine ChatGPT";
+"Name des Claude-Abos" = "Ime naročnine Claude";
 "Name:" = "Ime:";
 "Navigation" = "Navigacija";
 "Nein" = "Ne";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Povezava z {} ni uspela";
 "Verbindung zu {} getrennt" = "Povezava z {} je prekinjena";
 "Verbrauch" = "Poraba";
+"Verbrauch wird gelesen …" = "Branje porabe …";
 "Verbunden" = "Povezano";
 "Verdichte …" = "Zgoščevanje …";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Zgoščevanje ni uspelo, nit se nadaljuje nezgoščena: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Prikaže podagente in procese v ozadju";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Prek vašega računa iCloud aplikaciji za iPhone prikaže delovne prostore tega Maca in sprejema njene ukaze. Ko je izklopljeno, ta Mac ne zapisuje več ničesar v iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Prikaže spremembe v podoknu Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "V orodni vrstici prikaže meni računov, s katerim za Claude in Codex preklapljate med lastno prijavo, dodatnimi naročninami in ključi API. Nove niti se izvajajo z izbranim računom.";
 "Zeigt, womit die Sitzung läuft" = "Pokaže, s čim teče seja";
 "Zeile des Cursors hervorheben" = "Poudari vrstico kazalke";
 "Zeile {} der Anfrage" = "vrstica {} zahteve";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "»{}« ni bilo mogoče premakniti v Koš: {}";
 "„{}“ lässt sich nicht öffnen." = "»{}« ni mogoče odpreti.";
 "„{}“ nennt keinen Host." = "»{}« ne navaja gostitelja.";
+"„{}“ umbenennen" = "Preimenuj »{}«";
 "„{}“ wurde auf der Platte gelöscht." = "Datoteka »{}« je bila izbrisana z diska.";
 "„{}“ wurde außerhalb geändert." = "Datoteka »{}« je bila spremenjena drugje.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "Datoteka »{}« je bila izbrisana. Želite zavreči njeno vsebino?";

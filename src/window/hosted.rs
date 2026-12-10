@@ -36,7 +36,11 @@ impl Window {
         }
         workspace.tabs.borrow_mut().insert_after_selected(tab.clone());
         self.attach(&tab, workspace.id, anchor, None, None);
-        if !self.restoring.get() {
+        let in_front = self.selected_workspace().is_some_and(|front| front.id == workspace.id);
+        if !in_front {
+            // A workspace off screen takes the tab into its tab group only when it comes back.
+            workspace.select_tab(TabId::new(tab.id));
+        } else if !self.restoring.get() {
             self.select(tab.id);
         }
         self.tabs_changed();

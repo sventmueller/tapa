@@ -33,28 +33,7 @@ impl Window {
     }
 
     pub(crate) fn new_tab_in(self: &Rc<Self>, folder: Option<PathBuf>) {
-        if self.is_quick() {
-            objc2_app_kit::NSBeep();
-            return;
-        }
-        let Some(workspace) = self.selected_workspace() else {
-            return;
-        };
-        let config = app().config();
-        let folder = folder
-            .filter(|folder| folder.is_dir())
-            .unwrap_or_else(|| session::start_folder(&config, None, false));
-        let tab = self.make_tab(folder, None);
-        let anchor = workspace.tabs.borrow().selected_id().map(TabId::get);
-        if let Some(anchor) = anchor.and_then(|id| self.frames.of(id)) {
-            self.sync_group_order(&anchor);
-        }
-        workspace.tabs.borrow_mut().insert_after_selected(tab.clone());
-        self.attach(&tab, workspace.id, anchor, None, None);
-        self.select(tab.id);
-        self.start_sessions(&tab);
-        self.refresh();
-        self.tabs_changed();
+        open_tab(self, folder, None);
     }
 
     pub(crate) fn select(self: &Rc<Self>, id: u64) {
@@ -127,6 +106,40 @@ impl Window {
             self.focus_active();
         }
     }
+}
+
+/// Runs `line` in the login shell in a new tab of the selected workspace of `window`.
+pub(crate) fn run_in_new_tab(window: &Rc<Window>, folder: PathBuf, line: &str) {
+    let program = ide_terminal::Program::Command {
+        program: ide_core::shell_env::user_shell(),
+        args: vec!["-l".into(), "-c".into(), line.into()],
+    };
+    open_tab(window, Some(folder), Some(program));
+}
+
+fn open_tab(window: &Rc<Window>, folder: Option<PathBuf>, program: Option<ide_terminal::Program>) {
+    if window.is_quick() {
+        objc2_app_kit::NSBeep();
+        return;
+    }
+    let Some(workspace) = window.selected_workspace() else {
+        return;
+    };
+    let config = app().config();
+    let folder = folder
+        .filter(|folder| folder.is_dir())
+        .unwrap_or_else(|| session::start_folder(&config, None, false));
+    let tab = window.make_tab(folder, program);
+    let anchor = workspace.tabs.borrow().selected_id().map(TabId::get);
+    if let Some(anchor) = anchor.and_then(|id| window.frames.of(id)) {
+        window.sync_group_order(&anchor);
+    }
+    workspace.tabs.borrow_mut().insert_after_selected(tab.clone());
+    window.attach(&tab, workspace.id, anchor, None, None);
+    window.select(tab.id);
+    window.start_sessions(&tab);
+    window.refresh();
+    window.tabs_changed();
 }
 
 const ICON_HEIGHT: f64 = 14.0;

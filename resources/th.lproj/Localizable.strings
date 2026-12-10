@@ -22,6 +22,9 @@
 "ACP-Register" = "รีจิสทรี ACP";
 "API-Schlüssel" = "คีย์ API";
 "API-Schlüssel für {}" = "คีย์ API สำหรับ {}";
+"API-Schlüssel hinzufügen" = "เพิ่มคีย์ API";
+"API-Schlüssel hinzufügen …" = "เพิ่มคีย์ API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "คีย์ API คิดค่าบริการตามโทเค็น";
 "API-Schlüssel:" = "คีย์ API:";
 "Abbrechen" = "ยกเลิก";
 "Abbrechen …" = "ยกเลิก…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "อ่านจากแคช: {}";
 "Cache geschrieben: {}" = "เขียนลงแคช: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "ลงชื่อเข้าด้วยการสมัครใช้บริการ ChatGPT…";
 "Cherry-Pick abbrechen?" = "ยกเลิก Cherry-Pick หรือไม่";
 "Cherry-Pick läuft" = "Cherry-Pick กำลังดำเนินการ";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code ปฏิเสธการกรอกลับ: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "ไม่สามารถเริ่ม Claude Code ได้: {}";
 "Claude Code nicht gefunden" = "ไม่พบ Claude Code";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code จะส่งสิ่งต่อไปนี้ให้ Anthropic: คำอธิบายของคุณ บทสนทนาทั้งหมดของเซสชันนี้พร้อมพาธในนั้น และล็อกข้อผิดพลาดที่ล้างข้อมูลแล้ว หากไม่มีบัญชี Anthropic จะบันทึกรายงานเป็น ZIP ไว้บน Mac เครื่องนี้แทน";
+"Claude-Abo anmelden …" = "ลงชื่อเข้าด้วยการสมัครใช้บริการ Claude…";
 "Claude:" = "Claude:";
 "Code" = "โค้ด";
 "Code an {} senden?" = "ส่งโค้ดไปยัง {} หรือไม่";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "ช่องของการป้อนตามคำบอกไม่ได้เปิดอยู่แล้ว ข้อความอยู่ในคลิปบอร์ดแล้ว";
 "Das Gedächtnis wird noch aufgebaut." = "ยังคงสร้างความจำอยู่";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "บัญชีไม่มีเครดิตหรือไม่มีแพ็กเกจที่รองรับ";
+"Das Konto ließ sich nicht anlegen." = "ไม่สามารถสร้างบัญชีได้";
 "Das Modell hat die Antwort verweigert ({})." = "โมเดลปฏิเสธที่จะตอบ ({})";
 "Das Modell hat die Antwort verweigert." = "โมเดลปฏิเสธที่จะตอบ";
 "Das Modell hat keine Nachricht geschrieben." = "โมเดลไม่ได้เขียนข้อความใดๆ";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "กระบวนการที่แสดงหน้าเว็บนี้ขัดข้อง";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remote ปฏิเสธการ Push ให้ Pull Commit ใหม่จาก Remote ก่อน";
 "Der Remote ist nicht erreichbar." = "ไม่สามารถเข้าถึง Remote ได้";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "คีย์จาก Claude Console จะยังคงอยู่ในพวงกุญแจของ Mac เครื่องนี้";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "คีย์นี้ไม่มีสิทธิ์ใช้โมเดลหรือฟังก์ชันนี้";
 "Der Schlüssel fehlt" = "ไม่มีคีย์";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "คีย์จาก platform.openai.com จะยังคงอยู่ในพวงกุญแจของ Mac เครื่องนี้ และ Codex จะได้รับสำเนาในโฟลเดอร์ของบัญชีนี้";
 "Der Schlüsselbund lehnt ab: {}" = "พวงกุญแจปฏิเสธ: {}";
 "Der Server antwortet nicht." = "เซิร์ฟเวอร์ไม่ตอบสนอง";
 "Der Server braucht einen Namen." = "เซิร์ฟเวอร์ต้องมีชื่อ";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "ข้อความของคุณ";
 "Eigene Schrift" = "แบบอักษรที่กำหนดเอง";
 "Eigener Agent" = "เอเจนต์ในตัว";
+"Eigenes Claude-Konto" = "บัญชี Claude ของฉัน";
+"Eigenes Codex-Konto" = "บัญชี Codex ของฉัน";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "เอเจนต์เริ่มจาก PATH ของเชลล์ล็อกอิน ไม่เคยเริ่มจากพื้นที่ทำงาน หรือมิฉะนั้นจากเวอร์ชันที่แอปติดตั้งตามคำขอของคุณ แต่ละตัวใช้การลงชื่อเข้าใช้ของตนเอง";
 "Ein Commit" = "Commit หนึ่งรายการ";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook จะเรียกใช้คำสั่งด้วยสิทธิ์ของเอเจนต์";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "เป้าหมายที่เอเจนต์ทำงานต่อเนื่องหลายรอบ";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "เซิร์ฟเวอร์ของคุณเองมีผลกับทุกเซสชันของเอเจนต์เหล่านี้ สภาพแวดล้อมและเฮดเดอร์จะเก็บไว้ในพวงกุญแจ";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "หน้าต่างใหม่เริ่มในโฟลเดอร์ของพื้นที่ทำงาน บานใหม่เริ่มในโฟลเดอร์ของเซสชันที่ใช้งานอยู่ แถบใหม่จะเริ่มในโฟลเดอร์ของพื้นที่ทำงานเสมอ";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "การลงชื่อเข้าจะถูกย้ายไปที่ถังขยะ ส่วนคีย์ API จะถูกลบออกจากพวงกุญแจ";
 "Eine Binärdatei hat keine Abschnitte." = "ไฟล์ไบนารีไม่มีส่วนที่เปลี่ยนแปลง";
 "Eine Datei dieses Namens gibt es schon." = "มีไฟล์ชื่อนี้อยู่แล้ว";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "ไม่สามารถอ่านหรือเขียนไฟล์ได้";
@@ -919,9 +930,11 @@
 "Konflikte" = "ความขัดแย้ง";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "มีความขัดแย้งในไฟล์ {} รายการ แก้ไขในตัวแก้ไข แล้วทำเครื่องหมายไฟล์ว่าแก้ไขแล้ว";
 "Konnte keinen Thread starten: {}" = "ไม่สามารถเริ่มเธรดได้: {}";
+"Konten" = "บัญชี";
 "Kontext" = "บริบท";
 "Kontext aufschlüsseln" = "แจกแจงบริบท";
 "Konto" = "บัญชี";
+"Konto „{}“ entfernen?" = "เอาบัญชี “{}” ออกหรือไม่";
 "Kopieren" = "คัดลอก";
 "Kopiermodus" = "โหมดคัดลอก";
 "Kopiermodus: Block" = "โหมดคัดลอก: บล็อก";
@@ -1001,6 +1014,7 @@
 "Maximal" = "สูงสุด";
 "Mehr als {} Treffer — Suche eingrenzen" = "ผลการค้นหามากกว่า {} รายการ — จำกัดการค้นหาให้แคบลง";
 "Mehrere Einträge durch Leerzeichen trennen." = "แยกหลายรายการด้วยการเว้นวรรค";
+"Mehrere Konten verwenden" = "ใช้หลายบัญชี";
 "Mehrzeiliges Einsetzen vorher zeigen" = "แสดงการวางหลายบรรทัดก่อน";
 "Meine behalten" = "เก็บของฉันไว้";
 "Meiste Tokens an einem Tag" = "โทเค็นมากที่สุดในหนึ่งวัน";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "ข้อความ";
 "Nachrichten nach Art" = "ข้อความตามประเภท";
 "Name" = "ชื่อ";
+"Name des ChatGPT-Abos" = "ชื่อการสมัครใช้บริการ ChatGPT";
+"Name des Claude-Abos" = "ชื่อการสมัครใช้บริการ Claude";
 "Name:" = "ชื่อ:";
 "Navigation" = "การนำทาง";
 "Nein" = "ไม่ใช่";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "เชื่อมต่อกับ {} ไม่สำเร็จ";
 "Verbindung zu {} getrennt" = "การเชื่อมต่อกับ {} ขาดหาย";
 "Verbrauch" = "การใช้";
+"Verbrauch wird gelesen …" = "กำลังอ่านการใช้…";
 "Verbunden" = "เชื่อมต่อแล้ว";
 "Verdichte …" = "กำลังบีบอัด…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "บีบอัดไม่สำเร็จ เธรดจะดำเนินต่อโดยไม่บีบอัด: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "แสดงเอเจนต์ย่อยและกระบวนการเบื้องหลัง";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "แสดงพื้นที่ทำงานของ Mac เครื่องนี้ให้แอป iPhone ผ่านบัญชี iCloud ของคุณและรับคำสั่งจากแอป เมื่อปิด Mac เครื่องนี้จะไม่เขียนสิ่งใดลง iCloud อีก";
 "Zeigt die Änderungen im Git-Panel" = "แสดงการเปลี่ยนแปลงในแผง Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "แสดงเมนูบัญชีในแถบเครื่องมือ ซึ่งคุณใช้สลับ Claude และ Codex ระหว่างการลงชื่อเข้าของคุณเอง การสมัครใช้บริการอื่นๆ และคีย์ API เธรดใหม่จะทำงานด้วยบัญชีที่เลือก";
 "Zeigt, womit die Sitzung läuft" = "แสดงสิ่งที่เซสชันใช้ทำงาน";
 "Zeile des Cursors hervorheben" = "เน้นบรรทัดของเคอร์เซอร์";
 "Zeile {} der Anfrage" = "บรรทัด {} ของคำขอ";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "ไม่สามารถย้าย “{}” ไปที่ถังขยะได้: {}";
 "„{}“ lässt sich nicht öffnen." = "ไม่สามารถเปิด “{}” ได้";
 "„{}“ nennt keinen Host." = "“{}” ไม่ได้ระบุโฮสต์";
+"„{}“ umbenennen" = "เปลี่ยนชื่อ “{}”";
 "„{}“ wurde auf der Platte gelöscht." = "“{}” ถูกลบบนดิสก์แล้ว";
 "„{}“ wurde außerhalb geändert." = "“{}” ถูกเปลี่ยนแปลงจากที่อื่น";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}” ถูกลบแล้ว ละทิ้งเนื้อหาหรือไม่";

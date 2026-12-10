@@ -22,6 +22,9 @@
 "ACP-Register" = "ACP-register";
 "API-Schlüssel" = "API-sleutel";
 "API-Schlüssel für {}" = "API-sleutel voor {}";
+"API-Schlüssel hinzufügen" = "API-sleutel toevoegen";
+"API-Schlüssel hinzufügen …" = "Voeg API-sleutel toe…";
+"API-Schlüssel, Abrechnung nach Tokens" = "API-sleutel, afrekening per token";
 "API-Schlüssel:" = "API-sleutels:";
 "Abbrechen" = "Annuleer";
 "Abbrechen …" = "Annuleer…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Cache gelezen: {}";
 "Cache geschrieben: {}" = "Cache geschreven: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Log in met ChatGPT-abonnement…";
 "Cherry-Pick abbrechen?" = "Cherry-pick afbreken?";
 "Cherry-Pick läuft" = "Cherry-pick bezig";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code heeft het terugspoelen geweigerd: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code kon niet starten: {}";
 "Claude Code nicht gefunden" = "Claude Code niet gevonden";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code stuurt naar Anthropic: je beschrijving, het hele gesprek van deze sessie met de paden erin, en zijn opgeschoonde foutenlog. Zonder Anthropic-account bewaart het het rapport in plaats daarvan als ZIP op deze Mac.";
+"Claude-Abo anmelden …" = "Log in met Claude-abonnement…";
 "Claude:" = "Claude:";
 "Code" = "Code";
 "Code an {} senden?" = "Code naar {} sturen?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Het veld van de dicteerfunctie is niet meer open. De tekst staat op het klembord.";
 "Das Gedächtnis wird noch aufgebaut." = "Het geheugen wordt nog opgebouwd.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Het account heeft geen tegoed of geen passend abonnement";
+"Das Konto ließ sich nicht anlegen." = "Het account kon niet worden aangemaakt.";
 "Das Modell hat die Antwort verweigert ({})." = "Het model weigerde te antwoorden ({}).";
 "Das Modell hat die Antwort verweigert." = "Het model weigerde te antwoorden.";
 "Das Modell hat keine Nachricht geschrieben." = "Het model heeft geen bericht geschreven.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Het proces dat de pagina toonde, is gecrasht.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "De remote heeft de push geweigerd. Haal eerst zijn nieuwe commits op (pull).";
 "Der Remote ist nicht erreichbar." = "De remote is niet bereikbaar.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "De sleutel uit de Claude Console blijft in de sleutelhanger van deze Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "De sleutel mag dit model of deze functie niet gebruiken";
 "Der Schlüssel fehlt" = "De sleutel ontbreekt";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "De sleutel van platform.openai.com blijft in de sleutelhanger van deze Mac, en Codex krijgt een kopie in de map van dit account.";
 "Der Schlüsselbund lehnt ab: {}" = "De sleutelhanger weigert: {}";
 "Der Server antwortet nicht." = "De server antwoordt niet.";
 "Der Server braucht einen Namen." = "De server heeft een naam nodig.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Je berichten";
 "Eigene Schrift" = "Eigen lettertype";
 "Eigener Agent" = "Ingebouwde agent";
+"Eigenes Claude-Konto" = "Mijn Claude-account";
+"Eigenes Codex-Konto" = "Mijn Codex-account";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Een agent start vanuit het PATH van de login-shell, nooit vanuit de werkruimte, en anders vanuit de versie die de app op jouw verzoek heeft geïnstalleerd. Elke agent gebruikt zijn eigen aanmelding.";
 "Ein Commit" = "Een commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Een hook voert zijn commando uit met de toestemmingen van de agent.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Een doel waaraan de agent over meerdere beurten werkt";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Een eigen server geldt voor elke sessie van deze agents; de omgeving en headers ervan staan in de sleutelhanger.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Een nieuw venster begint in de map van de werkruimte, een nieuw paneel in die van de actieve sessie. Nieuwe tabbladen beginnen altijd in de map van hun werkruimte.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Een login gaat naar de prullenmand, een API-sleutel wordt uit de sleutelhanger verwijderd.";
 "Eine Binärdatei hat keine Abschnitte." = "Een binair bestand heeft geen hunks.";
 "Eine Datei dieses Namens gibt es schon." = "Er bestaat al een bestand met deze naam.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Een bestand kon niet worden gelezen of geschreven.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Conflicten";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Conflicten in {} bestanden. Los ze op in de editor en markeer de bestanden daarna als opgelost.";
 "Konnte keinen Thread starten: {}" = "Kon geen thread starten: {}";
+"Konten" = "Accounts";
 "Kontext" = "Context";
 "Kontext aufschlüsseln" = "Splits context uit";
 "Konto" = "Account";
+"Konto „{}“ entfernen?" = "Account '{}' verwijderen?";
 "Kopieren" = "Kopieer";
 "Kopiermodus" = "Kopieermodus";
 "Kopiermodus: Block" = "Kopieermodus: blok";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maximaal";
 "Mehr als {} Treffer — Suche eingrenzen" = "Meer dan {} resultaten — verfijn de zoekopdracht";
 "Mehrere Einträge durch Leerzeichen trennen." = "Scheid meerdere items met spaties.";
+"Mehrere Konten verwenden" = "Meerdere accounts gebruiken";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Toon plakken van meerdere regels eerst";
 "Meine behalten" = "Behoud de mijne";
 "Meiste Tokens an einem Tag" = "Meeste tokens op één dag";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Berichten";
 "Nachrichten nach Art" = "Berichten per soort";
 "Name" = "Naam";
+"Name des ChatGPT-Abos" = "Naam van het ChatGPT-abonnement";
+"Name des Claude-Abos" = "Naam van het Claude-abonnement";
 "Name:" = "Naam:";
 "Navigation" = "Navigatie";
 "Nein" = "Nee";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Verbinding met {} mislukt";
 "Verbindung zu {} getrennt" = "Verbinding met {} verbroken";
 "Verbrauch" = "Verbruik";
+"Verbrauch wird gelesen …" = "Verbruik lezen…";
 "Verbunden" = "Verbonden";
 "Verdichte …" = "Compacteren…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Compacteren is mislukt; de thread gaat niet-gecompacteerd verder: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Toont subagents en achtergrondprocessen";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Toont de werkruimtes van deze Mac aan de iPhone-app via je iCloud-account en neemt de opdrachten ervan aan. Uitgeschakeld schrijft deze Mac niets meer naar iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Toont de wijzigingen in het Git-paneel";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Toont in de knoppenbalk een accountmenu waarmee je voor Claude en Codex wisselt tussen je eigen login, andere abonnementen en API-sleutels. Nieuwe threads draaien met het gekozen account.";
 "Zeigt, womit die Sitzung läuft" = "Toont waarmee de sessie draait";
 "Zeile des Cursors hervorheben" = "Markeer de regel van de cursor";
 "Zeile {} der Anfrage" = "regel {} van het verzoek";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "'{}' kon niet naar de prullenmand worden verplaatst: {}";
 "„{}“ lässt sich nicht öffnen." = "'{}' kan niet worden geopend.";
 "„{}“ nennt keinen Host." = "'{}' noemt geen host.";
+"„{}“ umbenennen" = "Wijzig naam van '{}'";
 "„{}“ wurde auf der Platte gelöscht." = "'{}' is op schijf verwijderd.";
 "„{}“ wurde außerhalb geändert." = "'{}' is elders gewijzigd.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "'{}' is verwijderd. Inhoud weggooien?";

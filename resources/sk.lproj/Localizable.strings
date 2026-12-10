@@ -22,6 +22,9 @@
 "ACP-Register" = "Register ACP";
 "API-Schlüssel" = "Kľúč API";
 "API-Schlüssel für {}" = "Kľúč API pre {}";
+"API-Schlüssel hinzufügen" = "Pridať kľúč API";
+"API-Schlüssel hinzufügen …" = "Pridať kľúč API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Kľúč API, účtovanie podľa tokenov";
 "API-Schlüssel:" = "Kľúče API:";
 "Abbrechen" = "Zrušiť";
 "Abbrechen …" = "Zrušiť…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Načítané z vyrovnávacej pamäte: {}";
 "Cache geschrieben: {}" = "Zapísané do vyrovnávacej pamäte: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Prihlásiť sa predplatným ChatGPT…";
 "Cherry-Pick abbrechen?" = "Prerušiť cherry-pick?";
 "Cherry-Pick läuft" = "Prebieha cherry-pick";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code zamietol pretočenie späť: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code sa nepodarilo spustiť: {}";
 "Claude Code nicht gefunden" = "Claude Code sa nenašiel";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code odošle spoločnosti Anthropic: váš popis, celú konverzáciu tejto relácie s cestami v nej a svoj vyčistený log chýb. Bez účtu Anthropic namiesto toho uloží hlásenie ako ZIP v tomto Macu.";
+"Claude-Abo anmelden …" = "Prihlásiť sa predplatným Claude…";
 "Claude:" = "Claude:";
 "Code" = "Kód";
 "Code an {} senden?" = "Odoslať kód poskytovateľovi {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Pole diktovania už nie je otvorené. Text je v schránke.";
 "Das Gedächtnis wird noch aufgebaut." = "Pamäť sa ešte vytvára.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Účet nemá kredit alebo vhodný tarif";
+"Das Konto ließ sich nicht anlegen." = "Účet sa nepodarilo vytvoriť.";
 "Das Modell hat die Antwort verweigert ({})." = "Model odmietol odpovedať ({}).";
 "Das Modell hat die Antwort verweigert." = "Model odmietol odpovedať.";
 "Das Modell hat keine Nachricht geschrieben." = "Model nenapísal žiadnu správu.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proces, ktorý zobrazoval stránku, neočakávane zlyhal.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Vzdialený repozitár odmietol push. Najprv stiahnite jeho nové commity (pull).";
 "Der Remote ist nicht erreichbar." = "Vzdialený repozitár je nedostupný.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Kľúč z Claude Console zostane v kľúčenke tohto Macu.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Kľúč nesmie používať tento model alebo túto funkciu";
 "Der Schlüssel fehlt" = "Chýba kľúč";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Kľúč z platform.openai.com zostane v kľúčenke tohto Macu a Codex dostane jeho kópiu v priečinku tohto účtu.";
 "Der Schlüsselbund lehnt ab: {}" = "Kľúčenka odmieta: {}";
 "Der Server antwortet nicht." = "Server neodpovedá.";
 "Der Server braucht einen Namen." = "Server potrebuje názov.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Vaše správy";
 "Eigene Schrift" = "Vlastné písmo";
 "Eigener Agent" = "Vlastný agent";
+"Eigenes Claude-Konto" = "Môj účet Claude";
+"Eigenes Codex-Konto" = "Môj účet Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agent sa spúšťa z PATH prihlasovacieho shellu, nikdy z pracovného priestoru, inak z verzie, ktorú aplikácia nainštalovala na tvoje želanie. Každý používa vlastné prihlásenie.";
 "Ein Commit" = "Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook spúšťa príkaz s povoleniami agenta.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Cieľ, na ktorom agent pracuje počas viacerých kôl";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Vlastný server platí pre každú reláciu týchto agentov; prostredie a hlavičky sú uložené v kľúčenke.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Nové okno začína v priečinku pracovného priestoru, nové podokno v priečinku aktívnej relácie. Nové taby vždy začínajú v priečinku svojho pracovného priestoru.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Prihlásenie sa presunie do koša, kľúč API sa vymaže z kľúčenky.";
 "Eine Binärdatei hat keine Abschnitte." = "Binárny súbor nemá úseky.";
 "Eine Datei dieses Namens gibt es schon." = "Súbor s týmto názvom už existuje.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Súbor sa nepodarilo prečítať alebo zapísať.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Konflikty";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Konflikty v súboroch (počet: {}). Vyriešte ich v editore a potom súbory označte ako vyriešené.";
 "Konnte keinen Thread starten: {}" = "Nepodarilo sa spustiť vlákno: {}";
+"Konten" = "Účty";
 "Kontext" = "Kontext";
 "Kontext aufschlüsseln" = "Rozpísať kontext";
 "Konto" = "Účet";
+"Konto „{}“ entfernen?" = "Odstrániť účet „{}“?";
 "Kopieren" = "Kopírovať";
 "Kopiermodus" = "Režim kopírovania";
 "Kopiermodus: Block" = "Režim kopírovania: blok";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maximálna";
 "Mehr als {} Treffer — Suche eingrenzen" = "Výsledky: viac ako {} — zúžte vyhľadávanie";
 "Mehrere Einträge durch Leerzeichen trennen." = "Viac položiek oddeľte medzerami.";
+"Mehrere Konten verwenden" = "Používať viac účtov";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Viacriadkové vloženie najprv zobraziť";
 "Meine behalten" = "Ponechať moju verziu";
 "Meiste Tokens an einem Tag" = "Najviac tokenov za deň";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Správy";
 "Nachrichten nach Art" = "Správy podľa druhu";
 "Name" = "Názov";
+"Name des ChatGPT-Abos" = "Názov predplatného ChatGPT";
+"Name des Claude-Abos" = "Názov predplatného Claude";
 "Name:" = "Názov:";
 "Navigation" = "Navigácia";
 "Nein" = "Nie";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Pripojenie k {} zlyhalo";
 "Verbindung zu {} getrennt" = "Pripojenie k {} sa prerušilo";
 "Verbrauch" = "Spotreba";
+"Verbrauch wird gelesen …" = "Načítava sa spotreba…";
 "Verbunden" = "Pripojené";
 "Verdichte …" = "Zhusťuje sa…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Zhustenie zlyhalo, vlákno pokračuje bez zhustenia: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Zobrazí subagentov a procesy na pozadí";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Ukazuje aplikácii pre iPhone pracovné priestory tohto Macu cez váš účet iCloud a prijíma jej príkazy. Keď je vypnuté, tento Mac už do iCloudu nič nezapisuje.";
 "Zeigt die Änderungen im Git-Panel" = "Zobrazí zmeny v paneli Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Zobrazí na paneli s nástrojmi ponuku účtov, ktorou pri Claude a Codexe prepínate medzi vlastným prihlásením, ďalšími predplatnými a kľúčmi API. Nové vlákna bežia so zvoleným účtom.";
 "Zeigt, womit die Sitzung läuft" = "Zobrazí, s čím relácia beží";
 "Zeile des Cursors hervorheben" = "Zvýrazniť riadok kurzora";
 "Zeile {} der Anfrage" = "riadok {} požiadavky";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "„{}“ sa nepodarilo presunúť do koša: {}";
 "„{}“ lässt sich nicht öffnen." = "„{}“ sa nedá otvoriť.";
 "„{}“ nennt keinen Host." = "„{}“ neuvádza hostiteľa.";
+"„{}“ umbenennen" = "Premenovať „{}“";
 "„{}“ wurde auf der Platte gelöscht." = "Súbor „{}“ bol na disku vymazaný.";
 "„{}“ wurde außerhalb geändert." = "Súbor „{}“ bol zmenený inde.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "Súbor „{}“ bol vymazaný. Zahodiť jeho obsah?";

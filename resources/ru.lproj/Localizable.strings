@@ -22,6 +22,9 @@
 "ACP-Register" = "Реестр ACP";
 "API-Schlüssel" = "Ключ API";
 "API-Schlüssel für {}" = "Ключ API для {}";
+"API-Schlüssel hinzufügen" = "Добавить ключ API";
+"API-Schlüssel hinzufügen …" = "Добавить ключ API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Ключ API, оплата по токенам";
 "API-Schlüssel:" = "Ключи API:";
 "Abbrechen" = "Отменить";
 "Abbrechen …" = "Отменить…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Прочитано из кэша: {}";
 "Cache geschrieben: {}" = "Записано в кэш: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Войти с подпиской ChatGPT…";
 "Cherry-Pick abbrechen?" = "Прервать cherry-pick?";
 "Cherry-Pick läuft" = "Выполняется cherry-pick";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code отклонил откат: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Не удалось запустить Claude Code: {}";
 "Claude Code nicht gefunden" = "Claude Code не найден";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code отправляет в Anthropic: Ваше описание, весь диалог этого сеанса с путями в нем и свой очищенный журнал ошибок. Без учетной записи Anthropic он вместо этого сохраняет отчет в виде ZIP на этом Mac.";
+"Claude-Abo anmelden …" = "Войти с подпиской Claude…";
 "Claude:" = "Claude:";
 "Code" = "Код";
 "Code an {} senden?" = "Отправить код в {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Поле, в которое шла диктовка, больше не открыто. Текст находится в буфере обмена.";
 "Das Gedächtnis wird noch aufgebaut." = "Память еще формируется.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "У учетной записи нет средств или подходящего тарифа";
+"Das Konto ließ sich nicht anlegen." = "Не удалось создать учетную запись.";
 "Das Modell hat die Antwort verweigert ({})." = "Модель отказалась отвечать ({}).";
 "Das Modell hat die Antwort verweigert." = "Модель отказалась отвечать.";
 "Das Modell hat keine Nachricht geschrieben." = "Модель не написала сообщение.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Процесс, отображавший страницу, аварийно завершился.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Удаленный репозиторий отклонил push. Сначала получите его новые коммиты (pull).";
 "Der Remote ist nicht erreichbar." = "Удаленный репозиторий недоступен.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Ключ из Claude Console остается в связке ключей этого Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Ключ не дает права использовать эту модель или функцию";
 "Der Schlüssel fehlt" = "Ключ отсутствует";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Ключ с platform.openai.com остается в связке ключей этого Mac, а Codex получает его копию в папке этой учетной записи.";
 "Der Schlüsselbund lehnt ab: {}" = "Связка ключей отказывает: {}";
 "Der Server antwortet nicht." = "Сервер не отвечает.";
 "Der Server braucht einen Namen." = "Серверу нужно имя.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Ваши сообщения";
 "Eigene Schrift" = "Свой шрифт";
 "Eigener Agent" = "Собственный агент";
+"Eigenes Claude-Konto" = "Моя учетная запись Claude";
+"Eigenes Codex-Konto" = "Моя учетная запись Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Агент запускается из PATH оболочки входа, никогда из рабочей области, а иначе из версии, которую приложение установило по твоей просьбе. Каждый использует собственный вход.";
 "Ein Commit" = "Коммит";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Хук выполняет команду с разрешениями агента.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Цель, над которой агент работает в течение нескольких запросов";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Собственный сервер действует для каждого сеанса этих агентов; окружение и заголовки хранятся в связке ключей.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Новое окно открывается в папке рабочей области, новая панель — в папке активного сеанса. Новые вкладки всегда открываются в папке своей рабочей области.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Данные входа перемещаются в Корзину, ключ API удаляется из связки ключей.";
 "Eine Binärdatei hat keine Abschnitte." = "В двоичном файле нет фрагментов.";
 "Eine Datei dieses Namens gibt es schon." = "Файл с таким именем уже существует.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Не удалось прочитать или записать файл.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Конфликты";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Файлов с конфликтами: {}. Разрешите конфликты в редакторе, затем отметьте файлы как разрешенные.";
 "Konnte keinen Thread starten: {}" = "Не удалось запустить поток: {}";
+"Konten" = "Учетные записи";
 "Kontext" = "Контекст";
 "Kontext aufschlüsseln" = "Разбивка контекста";
 "Konto" = "Учетная запись";
+"Konto „{}“ entfernen?" = "Удалить учетную запись «{}»?";
 "Kopieren" = "Скопировать";
 "Kopiermodus" = "Режим копирования";
 "Kopiermodus: Block" = "Режим копирования: блок";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Максимальная";
 "Mehr als {} Treffer — Suche eingrenzen" = "Результатов: более {} — уточните поиск";
 "Mehrere Einträge durch Leerzeichen trennen." = "Разделяйте несколько записей пробелами.";
+"Mehrere Konten verwenden" = "Использовать несколько учетных записей";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Сначала показывать многострочную вставку";
 "Meine behalten" = "Оставить мою версию";
 "Meiste Tokens an einem Tag" = "Больше всего токенов за день";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Сообщения";
 "Nachrichten nach Art" = "Сообщения по типам";
 "Name" = "Название";
+"Name des ChatGPT-Abos" = "Название подписки ChatGPT";
+"Name des Claude-Abos" = "Название подписки Claude";
 "Name:" = "Имя:";
 "Navigation" = "Навигация";
 "Nein" = "Нет";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Не удалось подключиться к {}";
 "Verbindung zu {} getrennt" = "Подключение к {} прервано";
 "Verbrauch" = "Расход";
+"Verbrauch wird gelesen …" = "Чтение расхода…";
 "Verbunden" = "Подключено";
 "Verdichte …" = "Сжатие…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Не удалось выполнить сжатие, чат продолжается без сжатия: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Показывает субагентов и фоновые процессы";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Показывает приложению для iPhone рабочие области этого Mac через вашу учетную запись iCloud и принимает его команды. Если выключено, этот Mac больше ничего не записывает в iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Показывает изменения на панели Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Показывает на панели инструментов меню учетных записей, в котором Вы переключаете Claude и Codex между собственным входом, другими подписками и ключами API. Новые чаты работают с выбранной учетной записью.";
 "Zeigt, womit die Sitzung läuft" = "Показывает, с чем работает сеанс";
 "Zeile des Cursors hervorheben" = "Выделять строку курсора";
 "Zeile {} der Anfrage" = "строка {} запроса";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Не удалось переместить «{}» в Корзину: {}";
 "„{}“ lässt sich nicht öffnen." = "Не удается открыть «{}».";
 "„{}“ nennt keinen Host." = "В «{}» не указан хост.";
+"„{}“ umbenennen" = "Переименовать «{}»";
 "„{}“ wurde auf der Platte gelöscht." = "Файл «{}» удален с диска.";
 "„{}“ wurde außerhalb geändert." = "Файл «{}» изменен извне.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "Файл «{}» удален. Отбросить его содержимое?";

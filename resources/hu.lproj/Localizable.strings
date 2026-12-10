@@ -22,6 +22,9 @@
 "ACP-Register" = "ACP-jegyzék";
 "API-Schlüssel" = "API-kulcs";
 "API-Schlüssel für {}" = "API-kulcs ehhez: {}";
+"API-Schlüssel hinzufügen" = "API-kulcs hozzáadása";
+"API-Schlüssel hinzufügen …" = "API-kulcs hozzáadása…";
+"API-Schlüssel, Abrechnung nach Tokens" = "API-kulcs, tokenalapú elszámolás";
 "API-Schlüssel:" = "API-kulcsok:";
 "Abbrechen" = "Mégsem";
 "Abbrechen …" = "Mégsem…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Gyorsítótárból olvasva: {}";
 "Cache geschrieben: {}" = "Gyorsítótárba írva: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Bejelentkezés ChatGPT-előfizetéssel…";
 "Cherry-Pick abbrechen?" = "Megszakítja a cherry-picket?";
 "Cherry-Pick läuft" = "Cherry-pick folyamatban";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "A Claude Code elutasította a visszatekerést: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "A Claude Code nem indult el: {}";
 "Claude Code nicht gefunden" = "A Claude Code nem található";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "A Claude Code elküldi az Anthropicnak: az Ön leírását, a munkamenet teljes beszélgetését a benne szereplő útvonalakkal, valamint a megtisztított hibanaplóját. Anthropic-fiók nélkül ehelyett ZIP-fájlként menti a jelentést ezen a Macen.";
+"Claude-Abo anmelden …" = "Bejelentkezés Claude-előfizetéssel…";
 "Claude:" = "Claude:";
 "Code" = "Kód";
 "Code an {} senden?" = "Elküldi a kódot ide: {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "A diktálás mezője már nincs nyitva. A szöveg a vágólapon van.";
 "Das Gedächtnis wird noch aufgebaut." = "A memória még épül.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "A fióknak nincs egyenlege vagy megfelelő előfizetése";
+"Das Konto ließ sich nicht anlegen." = "A fiók nem hozható létre.";
 "Das Modell hat die Antwort verweigert ({})." = "A modell megtagadta a választ ({}).";
 "Das Modell hat die Antwort verweigert." = "A modell megtagadta a választ.";
 "Das Modell hat keine Nachricht geschrieben." = "A modell nem írt üzenetet.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Az oldalt megjelenítő folyamat összeomlott.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "A távoli tároló elutasította a pusht. Előbb töltse le az új commitjait (pull).";
 "Der Remote ist nicht erreichbar." = "A távoli tároló nem érhető el.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "A Claude Console-ból származó kulcs ennek a Macnek a kulcskarikájában marad.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "A kulcs nem használhatja ezt a modellt vagy funkciót";
 "Der Schlüssel fehlt" = "Hiányzik a kulcs";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "A platform.openai.com-ról származó kulcs ennek a Macnek a kulcskarikájában marad, a Codex pedig egy másolatot kap belőle ennek a fióknak a mappájában.";
 "Der Schlüsselbund lehnt ab: {}" = "A kulcskarika elutasítja: {}";
 "Der Server antwortet nicht." = "A szerver nem válaszol.";
 "Der Server braucht einen Namen." = "A szervernek név kell.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Saját üzenetek";
 "Eigene Schrift" = "Saját betűtípus";
 "Eigener Agent" = "Beépített ügynök";
+"Eigenes Claude-Konto" = "Saját Claude-fiók";
+"Eigenes Codex-Konto" = "Saját Codex-fiók";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Egy ügynök a bejelentkezési shell PATH-jából indul, sosem a munkaterületről, különben abból a verzióból, amelyet az app a kérésedre telepített. Mindegyik a saját bejelentkezését használja.";
 "Ein Commit" = "Egy commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "A hook az ügynök engedélyeivel futtatja a parancsát.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Egy cél, amelyen az ügynök több körön át dolgozik";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "A saját szerver ezen ügynökök minden munkamenetére érvényes; környezete és fejlécei a kulcskarikában vannak.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Az új ablak a munkaterület mappájában indul, az új panel az aktív munkamenetében. Az új lapok mindig a munkaterületük mappájában indulnak.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "A bejelentkezés a kukába kerül, az API-kulcs törlődik a kulcskarikából.";
 "Eine Binärdatei hat keine Abschnitte." = "Egy bináris fájlnak nincsenek blokkjai.";
 "Eine Datei dieses Namens gibt es schon." = "Már létezik ilyen nevű fájl.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Egy fájl nem olvasható vagy nem írható.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Ütközések";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Ütközések {} fájlban. Oldja fel őket a szerkesztőben, majd jelölje meg a fájlokat feloldottként.";
 "Konnte keinen Thread starten: {}" = "Nem sikerült szálat indítani: {}";
+"Konten" = "Fiókok";
 "Kontext" = "Kontextus";
 "Kontext aufschlüsseln" = "Kontextus lebontása";
 "Konto" = "Fiók";
+"Konto „{}“ entfernen?" = "Eltávolítja a(z) „{}” fiókot?";
 "Kopieren" = "Másolás";
 "Kopiermodus" = "Másolási mód";
 "Kopiermodus: Block" = "Másolási mód: blokk";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maximális";
 "Mehr als {} Treffer — Suche eingrenzen" = "Több mint {} találat – szűkítse a keresést";
 "Mehrere Einträge durch Leerzeichen trennen." = "Több bejegyzést szóközzel válasszon el.";
+"Mehrere Konten verwenden" = "Több fiók használata";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Többsoros beillesztés előzetes megjelenítése";
 "Meine behalten" = "Saját megtartása";
 "Meiste Tokens an einem Tag" = "Legtöbb token egy nap alatt";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Üzenetek";
 "Nachrichten nach Art" = "Üzenetek típus szerint";
 "Name" = "Név";
+"Name des ChatGPT-Abos" = "A ChatGPT-előfizetés neve";
+"Name des Claude-Abos" = "A Claude-előfizetés neve";
 "Name:" = "Név:";
 "Navigation" = "Navigáció";
 "Nein" = "Nem";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Nem sikerült kapcsolódni: {}";
 "Verbindung zu {} getrennt" = "Megszakadt a kapcsolat: {}";
 "Verbrauch" = "Felhasználás";
+"Verbrauch wird gelesen …" = "Felhasználás beolvasása…";
 "Verbunden" = "Csatlakozva";
 "Verdichte …" = "Tömörítés…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "A tömörítés nem sikerült, a szál tömörítés nélkül folytatódik: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Megjeleníti az alügynököket és a háttérfolyamatokat";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Az iCloud-fiókodon keresztül megmutatja az iPhone-appnak ennek a Macnek a munkaterületeit, és fogadja a parancsait. Kikapcsolva ez a Mac semmit sem ír többé az iCloudba.";
 "Zeigt die Änderungen im Git-Panel" = "Megjeleníti a módosításokat a Git-panelen";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Fiókmenüt jelenít meg az eszközsoron, amellyel a Claude és a Codex esetében válthat a saját bejelentkezése, további előfizetések és API-kulcsok között. Az új szálak a kiválasztott fiókkal futnak.";
 "Zeigt, womit die Sitzung läuft" = "Megmutatja, mivel fut a munkamenet";
 "Zeile des Cursors hervorheben" = "A kurzor sorának kiemelése";
 "Zeile {} der Anfrage" = "a kérés {}. sora";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "A(z) „{}” nem helyezhető át a kukába: {}";
 "„{}“ lässt sich nicht öffnen." = "A(z) „{}” nem nyitható meg.";
 "„{}“ nennt keinen Host." = "A(z) „{}” nem nevez meg hosztot.";
+"„{}“ umbenennen" = "A(z) „{}” átnevezése";
 "„{}“ wurde auf der Platte gelöscht." = "A(z) „{}” törölve lett a lemezen.";
 "„{}“ wurde außerhalb geändert." = "A(z) „{}” máshol módosult.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "A(z) „{}” törölve lett. Elveti a tartalmát?";

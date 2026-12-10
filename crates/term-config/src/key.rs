@@ -122,6 +122,7 @@ keys! {
     INPUT_HIGHLIGHTING = ["input", "highlighting"];
     INPUT_UNDERLINE_ERRORS = ["input", "underline_errors"];
     AGENT_FONT_SIZE = ["agent", "font_size"] in 10.0..=24.0;
+    AGENT_ACCOUNTS = ["agent", "accounts"];
     AGENT_CLAUDE_PERMISSION_MODE = ["agent", "claude", "permission_mode"];
     AGENT_CLAUDE_MODEL = ["agent", "claude", "model"];
     AGENT_CLAUDE_EFFORT = ["agent", "claude", "effort"];

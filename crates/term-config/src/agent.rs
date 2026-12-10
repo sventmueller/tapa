@@ -18,6 +18,8 @@ pub struct Agent {
     pub opencode: OpenCode,
     /// Whether new tabs offer an agent, by the id its threads name; an agent not listed keeps what the app gives it.
     pub offer: BTreeMap<String, bool>,
+    /// Whether the toolbar offers further Claude and Codex accounts; off, every session uses the agent's own login.
+    pub accounts: bool,
 }
 
 impl Default for Agent {
@@ -28,6 +30,7 @@ impl Default for Agent {
             codex: Codex::default(),
             opencode: OpenCode::default(),
             offer: BTreeMap::new(),
+            accounts: false,
         }
     }
 }
@@ -133,10 +136,11 @@ mod tests {
 
     #[test]
     fn the_agent_section_reads_the_names_the_agents_use() {
-        let text = "version = 1\n[agent]\nfont_size = 15\n[agent.claude]\npermission_mode = \"acceptEdits\"\n[agent.codex]\napproval = \"read-only\"\n";
+        let text = "version = 1\n[agent]\nfont_size = 15\naccounts = true\n[agent.claude]\npermission_mode = \"acceptEdits\"\n[agent.codex]\napproval = \"read-only\"\n";
         let (config, warnings) = crate::Config::parse(text);
         assert!(warnings.is_empty(), "{warnings:?}");
         assert_eq!(config.agent.font_size, 15.0);
+        assert!(config.agent.accounts);
         assert_eq!(config.agent.claude.permission_mode, ClaudeMode::AcceptEdits);
         assert_eq!(config.agent.codex.approval, CodexApproval::ReadOnly);
         assert_eq!(config.agent.codex.approval.id(), "read-only");

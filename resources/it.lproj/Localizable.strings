@@ -22,6 +22,9 @@
 "ACP-Register" = "Registro ACP";
 "API-Schlüssel" = "Chiave API";
 "API-Schlüssel für {}" = "Chiave API per {}";
+"API-Schlüssel hinzufügen" = "Aggiungi chiave API";
+"API-Schlüssel hinzufügen …" = "Aggiungi chiave API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Chiave API, fatturazione a token";
 "API-Schlüssel:" = "Chiavi API:";
 "Abbrechen" = "Annulla";
 "Abbrechen …" = "Annulla…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Cache letta: {}";
 "Cache geschrieben: {}" = "Cache scritta: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Accedi con un abbonamento ChatGPT…";
 "Cherry-Pick abbrechen?" = "Interrompere il cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick in corso";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code ha rifiutato il riavvolgimento: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Impossibile avviare Claude Code: {}";
 "Claude Code nicht gefunden" = "Claude Code non trovato";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code invia ad Anthropic: la tua descrizione, l’intera conversazione di questa sessione con i percorsi che contiene e il suo log degli errori ripulito. Senza un account Anthropic, salva invece il rapporto come ZIP su questo Mac.";
+"Claude-Abo anmelden …" = "Accedi con un abbonamento Claude…";
 "Claude:" = "Claude:";
 "Code" = "Codice";
 "Code an {} senden?" = "Inviare il codice a {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Il campo della dettatura non è più aperto. Il testo è negli appunti.";
 "Das Gedächtnis wird noch aufgebaut." = "La memoria è ancora in fase di creazione.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "L’account non ha credito o un piano adatto";
+"Das Konto ließ sich nicht anlegen." = "Impossibile creare l’account.";
 "Das Modell hat die Antwort verweigert ({})." = "Il modello ha rifiutato di rispondere ({}).";
 "Das Modell hat die Antwort verweigert." = "Il modello ha rifiutato di rispondere.";
 "Das Modell hat keine Nachricht geschrieben." = "Il modello non ha scritto alcun messaggio.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Il processo che mostrava la pagina si è chiuso in modo anomalo.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Il remote ha rifiutato il push. Prima recupera i suoi nuovi commit (pull).";
 "Der Remote ist nicht erreichbar." = "Il remote non è raggiungibile.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "La chiave della Claude Console resta nel Portachiavi di questo Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "La chiave non può usare questo modello o questa funzione";
 "Der Schlüssel fehlt" = "Manca la chiave";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "La chiave di platform.openai.com resta nel Portachiavi di questo Mac, e Codex ne riceve una copia nella cartella di questo account.";
 "Der Schlüsselbund lehnt ab: {}" = "Il Portachiavi rifiuta: {}";
 "Der Server antwortet nicht." = "Il server non risponde.";
 "Der Server braucht einen Namen." = "Il server ha bisogno di un nome.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "I tuoi messaggi";
 "Eigene Schrift" = "Font personalizzato";
 "Eigener Agent" = "Agente integrato";
+"Eigenes Claude-Konto" = "Il mio account Claude";
+"Eigenes Codex-Konto" = "Il mio account Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Un agente si avvia dal PATH della shell di login, mai dallo spazio di lavoro, altrimenti dalla versione che l’app ha installato su tua richiesta. Ognuno usa il proprio accesso.";
 "Ein Commit" = "Un commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Un hook esegue il suo comando con i permessi dell’agente.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Un obiettivo su cui l’agente lavora per più turni";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Un server personale vale per ogni sessione di questi agenti; il suo ambiente e le sue intestazioni sono conservati nel Portachiavi.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Una nuova finestra inizia nella cartella dello spazio di lavoro, un nuovo riquadro in quella della sessione attiva. I nuovi pannelli iniziano sempre nella cartella del loro spazio di lavoro.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Un accesso va nel Cestino, una chiave API viene eliminata dal Portachiavi.";
 "Eine Binärdatei hat keine Abschnitte." = "Un file binario non ha blocchi.";
 "Eine Datei dieses Namens gibt es schon." = "Esiste già un file con questo nome.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Impossibile leggere o scrivere un file.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Conflitti";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Conflitti in {} file. Risolvili nell’editor, poi segna i file come risolti.";
 "Konnte keinen Thread starten: {}" = "Impossibile avviare un thread: {}";
+"Konten" = "Account";
 "Kontext" = "Contesto";
 "Kontext aufschlüsseln" = "Analizza il contesto";
 "Konto" = "Account";
+"Konto „{}“ entfernen?" = "Rimuovere l’account “{}”?";
 "Kopieren" = "Copia";
 "Kopiermodus" = "Modalità copia";
 "Kopiermodus: Block" = "Modalità copia: blocco";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Massima";
 "Mehr als {} Treffer — Suche eingrenzen" = "Più di {} risultati — restringi la ricerca";
 "Mehrere Einträge durch Leerzeichen trennen." = "Separa più voci con spazi.";
+"Mehrere Konten verwenden" = "Usa più account";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Mostra prima gli incolla su più righe";
 "Meine behalten" = "Mantieni la mia";
 "Meiste Tokens an einem Tag" = "Più token in un giorno";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Messaggi";
 "Nachrichten nach Art" = "Messaggi per tipo";
 "Name" = "Nome";
+"Name des ChatGPT-Abos" = "Nome dell’abbonamento ChatGPT";
+"Name des Claude-Abos" = "Nome dell’abbonamento Claude";
 "Name:" = "Nome:";
 "Navigation" = "Navigazione";
 "Nein" = "No";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Connessione a {} non riuscita";
 "Verbindung zu {} getrennt" = "Connessione a {} interrotta";
 "Verbrauch" = "Consumo";
+"Verbrauch wird gelesen …" = "Lettura del consumo…";
 "Verbunden" = "Connesso";
 "Verdichte …" = "Compattazione…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Compattazione non riuscita; il thread prosegue senza compattazione: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Mostra i subagenti e i processi in background";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Mostra all'app per iPhone gli spazi di lavoro di questo Mac tramite il tuo account iCloud e ne accetta i comandi. Disattivato, questo Mac non scrive più nulla su iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Mostra le modifiche nel riquadro Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Mostra nella barra strumenti un menu degli account con cui passi, per Claude e Codex, tra il tuo accesso, altri abbonamenti e chiavi API. I nuovi thread usano l’account scelto.";
 "Zeigt, womit die Sitzung läuft" = "Mostra con cosa viene eseguita la sessione";
 "Zeile des Cursors hervorheben" = "Evidenzia la riga del cursore";
 "Zeile {} der Anfrage" = "riga {} della richiesta";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Impossibile spostare “{}” nel Cestino: {}";
 "„{}“ lässt sich nicht öffnen." = "Impossibile aprire “{}”.";
 "„{}“ nennt keinen Host." = "“{}” non indica alcun host.";
+"„{}“ umbenennen" = "Rinomina “{}”";
 "„{}“ wurde auf der Platte gelöscht." = "“{}” è stato eliminato dal disco.";
 "„{}“ wurde außerhalb geändert." = "“{}” è stato modificato altrove.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}” è stato eliminato. Scartare il contenuto?";

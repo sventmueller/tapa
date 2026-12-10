@@ -22,6 +22,9 @@
 "ACP-Register" = "ACP-rekisteri";
 "API-Schlüssel" = "API-avain";
 "API-Schlüssel für {}" = "Palvelun {} API-avain";
+"API-Schlüssel hinzufügen" = "Lisää API-avain";
+"API-Schlüssel hinzufügen …" = "Lisää API-avain…";
+"API-Schlüssel, Abrechnung nach Tokens" = "API-avain, laskutus tokenien mukaan";
 "API-Schlüssel:" = "API-avaimet:";
 "Abbrechen" = "Kumoa";
 "Abbrechen …" = "Kumoa…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Välimuistista luettu: {}";
 "Cache geschrieben: {}" = "Välimuistiin kirjoitettu: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Kirjaudu sisään ChatGPT-tilauksella…";
 "Cherry-Pick abbrechen?" = "Keskeytetäänkö cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick käynnissä";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code hylkäsi taaksepäin kelauksen: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Codea ei voitu käynnistää: {}";
 "Claude Code nicht gefunden" = "Claude Codea ei löytynyt";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code lähettää Anthropicille: kuvauksesi, tämän istunnon koko keskustelun siinä olevine polkuineen sekä siistityn virhelokinsa. Ilman Anthropic-tiliä se tallentaa raportin sen sijaan ZIP-tiedostona tähän Maciin.";
+"Claude-Abo anmelden …" = "Kirjaudu sisään Claude-tilauksella…";
 "Claude:" = "Claude:";
 "Code" = "Koodi";
 "Code an {} senden?" = "Lähetetäänkö koodi palveluun {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Sanelun kenttä ei ole enää auki. Teksti on leikepöydällä.";
 "Das Gedächtnis wird noch aufgebaut." = "Muistia rakennetaan vielä.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Tilillä ei ole saldoa tai tähän sopivaa tilausta";
+"Das Konto ließ sich nicht anlegen." = "Tiliä ei voitu luoda.";
 "Das Modell hat die Antwort verweigert ({})." = "Malli kieltäytyi vastaamasta ({}).";
 "Das Modell hat die Antwort verweigert." = "Malli kieltäytyi vastaamasta.";
 "Das Modell hat keine Nachricht geschrieben." = "Malli ei kirjoittanut viestiä.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Sivua näyttänyt prosessi kaatui.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Etärepositorio hylkäsi pushin. Hae ensin sen uudet commitit (Pull).";
 "Der Remote ist nicht erreichbar." = "Etärepositorioon ei saada yhteyttä.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Consolen avain pysyy tämän Macin avainnipussa.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Avain ei saa käyttää tätä mallia tai ominaisuutta";
 "Der Schlüssel fehlt" = "Avain puuttuu";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "platform.openai.comin avain pysyy tämän Macin avainnipussa, ja Codex saa siitä kopion tämän tilin kansioon.";
 "Der Schlüsselbund lehnt ab: {}" = "Avainnippu hylkää: {}";
 "Der Server antwortet nicht." = "Palvelin ei vastaa.";
 "Der Server braucht einen Namen." = "Palvelin tarvitsee nimen.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Omat viestit";
 "Eigene Schrift" = "Oma fontti";
 "Eigener Agent" = "Oma agentti";
+"Eigenes Claude-Konto" = "Oma Claude-tili";
+"Eigenes Codex-Konto" = "Oma Codex-tili";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agentti käynnistyy kirjautumiskuoren PATH-polusta, ei koskaan työtilasta, tai muuten versiosta, jonka sovellus asensi pyynnöstäsi. Kukin käyttää omaa kirjautumistaan.";
 "Ein Commit" = "Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook suorittaa komentonsa agentin luvilla.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Tavoite, jonka parissa agentti työskentelee useiden vuorojen ajan";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Oma palvelin on käytössä näiden agenttien jokaisessa istunnossa; sen ympäristö ja otsakkeet säilytetään avainnipussa.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Uusi ikkuna alkaa työtilan kansiossa, uusi paneeli aktiivisen istunnon kansiossa. Uudet välilehdet alkavat aina työtilansa kansiossa.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Kirjautuminen siirretään roskakoriin, API-avain poistetaan avainnipusta.";
 "Eine Binärdatei hat keine Abschnitte." = "Binääritiedostossa ei ole lohkoja.";
 "Eine Datei dieses Namens gibt es schon." = "Samanniminen tiedosto on jo olemassa.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Tiedostoa ei voitu lukea tai kirjoittaa.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Ristiriidat";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Ristiriitoja {} tiedostossa. Ratkaise ne editorissa ja merkitse tiedostot sitten ratkaistuiksi.";
 "Konnte keinen Thread starten: {}" = "Säiettä ei voitu käynnistää: {}";
+"Konten" = "Tilit";
 "Kontext" = "Konteksti";
 "Kontext aufschlüsseln" = "Erittele konteksti";
 "Konto" = "Tili";
+"Konto „{}“ entfernen?" = "Poistetaanko tili ”{}”?";
 "Kopieren" = "Kopioi";
 "Kopiermodus" = "Kopiointitila";
 "Kopiermodus: Block" = "Kopiointitila: lohko";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maksimi";
 "Mehr als {} Treffer — Suche eingrenzen" = "Yli {} tulosta – rajaa hakua";
 "Mehrere Einträge durch Leerzeichen trennen." = "Erota useat merkinnät välilyönneillä.";
+"Mehrere Konten verwenden" = "Käytä useita tilejä";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Näytä monirivinen sijoitus ensin";
 "Meine behalten" = "Säilytä omani";
 "Meiste Tokens an einem Tag" = "Eniten tokeneita yhtenä päivänä";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Viestit";
 "Nachrichten nach Art" = "Viestit tyypeittäin";
 "Name" = "Nimi";
+"Name des ChatGPT-Abos" = "ChatGPT-tilauksen nimi";
+"Name des Claude-Abos" = "Claude-tilauksen nimi";
 "Name:" = "Nimi:";
 "Navigation" = "Navigointi";
 "Nein" = "Ei";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Yhteys kohteeseen {} epäonnistui";
 "Verbindung zu {} getrennt" = "Yhteys kohteeseen {} katkesi";
 "Verbrauch" = "Kulutus";
+"Verbrauch wird gelesen …" = "Luetaan kulutusta…";
 "Verbunden" = "Yhdistetty";
 "Verdichte …" = "Tiivistetään…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Tiivistäminen epäonnistui, ja ketju jatkuu tiivistämättä: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Näyttää aliagentit ja taustaprosessit";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Näyttää tämän Macin työtilat iPhone-apille iCloud-tilisi kautta ja ottaa vastaan sen komennot. Pois päältä tämä Mac ei enää kirjoita mitään iCloudiin.";
 "Zeigt die Änderungen im Git-Panel" = "Näyttää muutokset Git-paneelissa";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Näyttää työkalupalkissa tilivalikon, jolla vaihdat Clauden ja Codexin välillä oman kirjautumisesi, muiden tilausten ja API-avainten kesken. Uudet ketjut käyttävät valittua tiliä.";
 "Zeigt, womit die Sitzung läuft" = "Näyttää, millä istunto toimii";
 "Zeile des Cursors hervorheben" = "Korosta kohdistimen rivi";
 "Zeile {} der Anfrage" = "pyynnön rivi {}";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Kohdetta ”{}” ei voitu siirtää roskakoriin: {}";
 "„{}“ lässt sich nicht öffnen." = "Kohdetta ”{}” ei voi avata.";
 "„{}“ nennt keinen Host." = "Osoitteesta ”{}” puuttuu palvelin.";
+"„{}“ umbenennen" = "Nimeä ”{}” uudelleen";
 "„{}“ wurde auf der Platte gelöscht." = "”{}” poistettiin levyltä.";
 "„{}“ wurde außerhalb geändert." = "”{}” muutettiin muualla.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "”{}” poistettiin. Hylätäänkö sen sisältö?";

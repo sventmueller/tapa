@@ -4,7 +4,7 @@ use term_config::Action;
 use crate::menu::perform;
 use crate::state::app;
 
-use super::support::window;
+use super::support::{config_text, window};
 use super::{Test, settle, test};
 
 pub(super) fn tests() -> Vec<Test> {
@@ -15,6 +15,7 @@ pub(super) fn tests() -> Vec<Test> {
         test!(the_sidebar_hides_and_shows_with_the_menu_title_following),
         test!(the_window_shows_its_tab_in_a_window_of_reasonable_size),
         test!(the_terminal_text_grows_shrinks_and_goes_back_to_the_setting),
+        test!(the_accounts_setting_shows_and_hides_the_account_menu),
     ]
 }
 
@@ -112,4 +113,37 @@ fn the_terminal_text_grows_shrinks_and_goes_back_to_the_setting(_mtm: MainThread
 
 fn view_size_after(setting: f64, change: f64) -> f64 {
     (setting + change).clamp(6.0, 72.0)
+}
+
+fn the_accounts_setting_shows_and_hides_the_account_menu(_mtm: MainThreadMarker) {
+    let window = window();
+    let ns_window = window.front_ns_window().expect("a window");
+    let ids = || -> Vec<String> {
+        ns_window
+            .toolbar()
+            .map(|toolbar| {
+                toolbar
+                    .items()
+                    .iter()
+                    .map(|item| item.itemIdentifier().to_string())
+                    .collect()
+            })
+            .unwrap_or_default()
+    };
+    assert!(!ids().iter().any(|id| id == "term.accounts"), "off by default");
+    let before = config_text();
+    std::fs::write(&app().config_path, "[agent]\naccounts = true\n").expect("the settings file");
+    crate::state::reload();
+    let shown = ids();
+    let at = shown
+        .iter()
+        .position(|id| id == "term.accounts")
+        .expect("the account menu shows");
+    assert_eq!(shown[at - 1], "term.activity", "it follows the activity");
+    std::fs::write(&app().config_path, before).expect("the settings file");
+    crate::state::reload();
+    assert!(
+        !ids().iter().any(|id| id == "term.accounts"),
+        "it goes with the setting"
+    );
 }

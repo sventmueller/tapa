@@ -62,14 +62,12 @@ impl Window {
                 return;
             }
             if swapping {
-                super::frame::building(|| {
-                    self.frames.bring_back(
-                        &workspace.tabs(),
-                        Some(front.id),
-                        replacing.as_deref(),
-                        self.selected_tab_id(),
-                    );
-                });
+                self.frames.bring_back(
+                    &workspace.tabs(),
+                    Some(front.id),
+                    replacing.as_deref(),
+                    self.selected_tab_id(),
+                );
             }
             front_frame.ns().makeKeyAndOrderFront(None);
             if let Some(replacing) = replacing.filter(|_| swapping) {

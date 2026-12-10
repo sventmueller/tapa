@@ -1,5 +1,6 @@
 //! The agents pane (E21), after Dango's.
-//! The app keeps no credentials and has no agent of its own (E21), so Dango's own agent stays out.
+//! The app has no agent of its own (E21), so Dango's own agent stays out; it keeps an agent account's API key only when the
+//! user adds one (E221).
 
 use std::rc::Rc;
 
@@ -11,7 +12,7 @@ use splat_i18n::{t, tf};
 use term_config::{ClaudeMode, CodexApproval, Config, Key, key};
 
 use super::form::{Fields, Form, Items, Read, Shown, Write, secondary};
-use super::panes::{fixed, popup_row, word};
+use super::panes::{check_row, fixed, flag, popup_row, word};
 
 mod install;
 mod register;
@@ -39,6 +40,17 @@ pub(super) fn pane(fields: &Fields, rules: &super::rules::Rules) -> Retained<NSV
         "Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten.",
     ));
     offer_rows(fields, &mut form);
+    form.heading(t("Konten"));
+    check_row(
+        fields,
+        &mut form,
+        "",
+        t("Mehrere Konten verwenden"),
+        flag(|c| c.agent.accounts, key::AGENT_ACCOUNTS),
+    );
+    form.hint(t(
+        "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto.",
+    ));
     form.heading(t("Gespeicherte Regeln von Claude"));
     form.wide(&rules.view());
     form.wide(&secondary(

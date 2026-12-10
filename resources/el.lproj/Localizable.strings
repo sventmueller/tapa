@@ -22,6 +22,9 @@
 "ACP-Register" = "Μητρώο ACP";
 "API-Schlüssel" = "Κλειδί API";
 "API-Schlüssel für {}" = "Κλειδί API για {}";
+"API-Schlüssel hinzufügen" = "Προσθήκη κλειδιού API";
+"API-Schlüssel hinzufügen …" = "Προσθήκη κλειδιού API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Κλειδί API, χρέωση ανά token";
 "API-Schlüssel:" = "Κλειδιά API:";
 "Abbrechen" = "Ακύρωση";
 "Abbrechen …" = "Ακύρωση…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Ανάγνωση cache: {}";
 "Cache geschrieben: {}" = "Εγγραφή cache: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Σύνδεση με συνδρομή ChatGPT…";
 "Cherry-Pick abbrechen?" = "Ματαίωση cherry-pick;";
 "Cherry-Pick läuft" = "Cherry-pick σε εξέλιξη";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Το Claude Code απέρριψε την επιστροφή: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Δεν ήταν δυνατή η εκκίνηση του Claude Code: {}";
 "Claude Code nicht gefunden" = "Δεν βρέθηκε το Claude Code";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Το Claude Code στέλνει στην Anthropic: την περιγραφή σας, ολόκληρη τη συνομιλία αυτής της συνεδρίας με τις διαδρομές που περιέχει και το εκκαθαρισμένο αρχείο καταγραφής σφαλμάτων του. Χωρίς λογαριασμό Anthropic, αποθηκεύει αντί γι’ αυτό την αναφορά ως ZIP σε αυτό το Mac.";
+"Claude-Abo anmelden …" = "Σύνδεση με συνδρομή Claude…";
 "Claude:" = "Claude:";
 "Code" = "Κώδικας";
 "Code an {} senden?" = "Αποστολή κώδικα στο {};";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Το πεδίο της υπαγόρευσης δεν είναι πλέον ανοιχτό. Το κείμενο βρίσκεται στο πρόχειρο.";
 "Das Gedächtnis wird noch aufgebaut." = "Η μνήμη δημιουργείται ακόμη.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Ο λογαριασμός δεν έχει υπόλοιπο ή κατάλληλο πρόγραμμα";
+"Das Konto ließ sich nicht anlegen." = "Δεν ήταν δυνατή η δημιουργία του λογαριασμού.";
 "Das Modell hat die Antwort verweigert ({})." = "Το μοντέλο αρνήθηκε να απαντήσει ({}).";
 "Das Modell hat die Antwort verweigert." = "Το μοντέλο αρνήθηκε να απαντήσει.";
 "Das Modell hat keine Nachricht geschrieben." = "Το μοντέλο δεν έγραψε μήνυμα.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Η διεργασία που εμφάνιζε τη σελίδα κατέρρευσε.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Το remote απέρριψε το push. Φέρτε πρώτα τα νέα commit του (pull).";
 "Der Remote ist nicht erreichbar." = "Το remote δεν είναι προσβάσιμο.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Το κλειδί από το Claude Console παραμένει στην κλειδοθήκη αυτού του Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Το κλειδί δεν έχει άδεια χρήσης αυτού του μοντέλου ή αυτής της λειτουργίας";
 "Der Schlüssel fehlt" = "Λείπει το κλειδί";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Το κλειδί από το platform.openai.com παραμένει στην κλειδοθήκη αυτού του Mac, και το Codex λαμβάνει ένα αντίγραφο στον φάκελο αυτού του λογαριασμού.";
 "Der Schlüsselbund lehnt ab: {}" = "Η κλειδοθήκη αρνείται: {}";
 "Der Server antwortet nicht." = "Ο διακομιστής δεν αποκρίνεται.";
 "Der Server braucht einen Namen." = "Ο διακομιστής χρειάζεται ένα όνομα.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Τα μηνύματά σας";
 "Eigene Schrift" = "Προσαρμοσμένη γραμματοσειρά";
 "Eigener Agent" = "Ενσωματωμένος πράκτορας";
+"Eigenes Claude-Konto" = "Ο δικός μου λογαριασμός Claude";
+"Eigenes Codex-Konto" = "Ο δικός μου λογαριασμός Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Ένας πράκτορας ξεκινά από το PATH του κελύφους σύνδεσης, ποτέ από τον χώρο εργασίας, αλλιώς από την έκδοση που εγκατέστησε η εφαρμογή κατόπιν αιτήματός σου. Ο καθένας χρησιμοποιεί τη δική του σύνδεση.";
 "Ein Commit" = "Ένα commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Ένα hook εκτελεί την εντολή του με τις άδειες του πράκτορα.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Ένας στόχος στον οποίο εργάζεται ο πράκτορας για πολλούς γύρους";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Ένας δικός σας διακομιστής ισχύει για κάθε συνεδρία αυτών των πρακτόρων· το περιβάλλον και οι κεφαλίδες του φυλάσσονται στην κλειδοθήκη.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Ένα νέο παράθυρο ξεκινά στον φάκελο του χώρου εργασίας, ένα νέο τμήμα σε αυτόν της ενεργής συνεδρίας. Οι νέες καρτέλες ξεκινούν πάντα στον φάκελο του χώρου εργασίας τους.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Μια σύνδεση μεταφέρεται στον Κάδο, ένα κλειδί API διαγράφεται από την κλειδοθήκη.";
 "Eine Binärdatei hat keine Abschnitte." = "Ένα δυαδικό αρχείο δεν έχει τμήματα.";
 "Eine Datei dieses Namens gibt es schon." = "Υπάρχει ήδη αρχείο με αυτό το όνομα.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Δεν ήταν δυνατή η ανάγνωση ή η εγγραφή ενός αρχείου.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Διενέξεις";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Διενέξεις σε {} αρχεία. Επιλύστε τες στον επεξεργαστή και, στη συνέχεια, σημειώστε τα αρχεία ως επιλυμένα.";
 "Konnte keinen Thread starten: {}" = "Δεν ήταν δυνατή η εκκίνηση νήματος: {}";
+"Konten" = "Λογαριασμοί";
 "Kontext" = "Συμφραζόμενα";
 "Kontext aufschlüsseln" = "Ανάλυση συμφραζομένων";
 "Konto" = "Λογαριασμός";
+"Konto „{}“ entfernen?" = "Αφαίρεση του λογαριασμού «{}»;";
 "Kopieren" = "Αντιγραφή";
 "Kopiermodus" = "Λειτουργία αντιγραφής";
 "Kopiermodus: Block" = "Λειτουργία αντιγραφής: μπλοκ";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Μέγιστο";
 "Mehr als {} Treffer — Suche eingrenzen" = "Περισσότερα από {} αποτελέσματα — περιορίστε την αναζήτηση";
 "Mehrere Einträge durch Leerzeichen trennen." = "Χωρίστε πολλές καταχωρίσεις με κενά.";
+"Mehrere Konten verwenden" = "Χρήση πολλών λογαριασμών";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Εμφάνιση πρώτα των επικολλήσεων πολλών γραμμών";
 "Meine behalten" = "Διατήρηση της δικής μου";
 "Meiste Tokens an einem Tag" = "Περισσότερα token σε μία ημέρα";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Μηνύματα";
 "Nachrichten nach Art" = "Μηνύματα ανά είδος";
 "Name" = "Όνομα";
+"Name des ChatGPT-Abos" = "Όνομα της συνδρομής ChatGPT";
+"Name des Claude-Abos" = "Όνομα της συνδρομής Claude";
 "Name:" = "Όνομα:";
 "Navigation" = "Πλοήγηση";
 "Nein" = "Όχι";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Η σύνδεση με {} απέτυχε";
 "Verbindung zu {} getrennt" = "Η σύνδεση με {} διακόπηκε";
 "Verbrauch" = "Κατανάλωση";
+"Verbrauch wird gelesen …" = "Ανάγνωση κατανάλωσης…";
 "Verbunden" = "Συνδέθηκε";
 "Verdichte …" = "Συμπύκνωση…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Η συμπύκνωση απέτυχε, το νήμα συνεχίζει χωρίς συμπύκνωση: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Δείχνει υποπράκτορες και διεργασίες παρασκηνίου";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Δείχνει στην εφαρμογή iPhone τους χώρους εργασίας αυτού του Mac μέσω του λογαριασμού σας iCloud και δέχεται τις εντολές της. Όταν είναι απενεργοποιημένο, αυτό το Mac δεν γράφει πλέον τίποτα στο iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Δείχνει τις αλλαγές στο πλαίσιο Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Εμφανίζει στη γραμμή εργαλείων ένα μενού λογαριασμών, με το οποίο εναλλάσσετε για το Claude και το Codex μεταξύ της δικής σας σύνδεσης, άλλων συνδρομών και κλειδιών API. Τα νέα νήματα εκτελούνται με τον επιλεγμένο λογαριασμό.";
 "Zeigt, womit die Sitzung läuft" = "Δείχνει με τι εκτελείται η συνεδρία";
 "Zeile des Cursors hervorheben" = "Επισήμανση της γραμμής του δρομέα";
 "Zeile {} der Anfrage" = "γραμμή {} του αιτήματος";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Δεν ήταν δυνατή η μεταφορά του «{}» στον Κάδο: {}";
 "„{}“ lässt sich nicht öffnen." = "Δεν είναι δυνατό το άνοιγμα του «{}».";
 "„{}“ nennt keinen Host." = "Το «{}» δεν περιέχει host.";
+"„{}“ umbenennen" = "Μετονομασία «{}»";
 "„{}“ wurde auf der Platte gelöscht." = "Το «{}» διαγράφηκε από τον δίσκο.";
 "„{}“ wurde außerhalb geändert." = "Το «{}» άλλαξε εκτός της εφαρμογής.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "Το «{}» διαγράφηκε. Απόρριψη του περιεχομένου του;";

@@ -22,6 +22,9 @@
 "ACP-Register" = "ACP रजिस्ट्री";
 "API-Schlüssel" = "API कुंजी";
 "API-Schlüssel für {}" = "{} के लिए API कुंजी";
+"API-Schlüssel hinzufügen" = "API कुंजी जोड़ें";
+"API-Schlüssel hinzufügen …" = "API कुंजी जोड़ें…";
+"API-Schlüssel, Abrechnung nach Tokens" = "API कुंजी, टोकन के हिसाब से बिलिंग";
 "API-Schlüssel:" = "API कुंजियाँ :";
 "Abbrechen" = "रद्द करें";
 "Abbrechen …" = "रद्द करें…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "कैश से पढ़ा गया : {}";
 "Cache geschrieben: {}" = "कैश में लिखा गया : {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "ChatGPT सब्सक्रिप्शन से साइन इन करें…";
 "Cherry-Pick abbrechen?" = "चेरी-पिक रद्द करें?";
 "Cherry-Pick läuft" = "चेरी-पिक जारी है";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code ने रिवाइंड अस्वीकार किया : {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code शुरू नहीं हो सका : {}";
 "Claude Code nicht gefunden" = "Claude Code नहीं मिला";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code, Anthropic को भेजता है : आपका विवरण, इस सेशन की पूरी बातचीत उसमें मौजूद पाथ के साथ, और उसका साफ़ किया गया त्रुटि लॉग। Anthropic खाते के बिना वह इसके बजाय रिपोर्ट को ZIP के रूप में इस Mac पर सहेज देता है।";
+"Claude-Abo anmelden …" = "Claude सब्सक्रिप्शन से साइन इन करें…";
 "Claude:" = "Claude:";
 "Code" = "कोड";
 "Code an {} senden?" = "{} को कोड भेजें?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "डिक्टेशन वाला फ़ील्ड अब खुला नहीं है। टेक्स्ट क्लिपबोर्ड पर है।";
 "Das Gedächtnis wird noch aufgebaut." = "मेमोरी अभी बन रही है।";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "खाते में बैलेंस नहीं है या इसके लिए उपयुक्त प्लान नहीं है";
+"Das Konto ließ sich nicht anlegen." = "खाता नहीं बनाया जा सका।";
 "Das Modell hat die Antwort verweigert ({})." = "मॉडल ने जवाब देने से मना कर दिया ({})।";
 "Das Modell hat die Antwort verweigert." = "मॉडल ने जवाब देने से मना कर दिया।";
 "Das Modell hat keine Nachricht geschrieben." = "मॉडल ने कोई संदेश नहीं लिखा।";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "पेज दिखाने वाली प्रक्रिया क्रैश हो गई।";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "रिमोट ने पुश अस्वीकार कर दिया। पहले उसके नए कमिट लाएँ (पुल)।";
 "Der Remote ist nicht erreichbar." = "रिमोट तक नहीं पहुँचा जा सका।";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Console की कुंजी इस Mac के कीचेन में ही रहती है।";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "यह कुंजी इस मॉडल या सुविधा का उपयोग नहीं कर सकती";
 "Der Schlüssel fehlt" = "कुंजी नहीं है";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "platform.openai.com की कुंजी इस Mac के कीचेन में ही रहती है, और Codex को इस खाते के फ़ोल्डर में उसकी एक कॉपी मिलती है।";
 "Der Schlüsselbund lehnt ab: {}" = "कीचेन अस्वीकार करता है : {}";
 "Der Server antwortet nicht." = "सर्वर जवाब नहीं दे रहा।";
 "Der Server braucht einen Namen." = "सर्वर को एक नाम चाहिए।";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "आपके संदेश";
 "Eigene Schrift" = "अपना फ़ॉन्ट";
 "Eigener Agent" = "बिल्ट-इन एजेंट";
+"Eigenes Claude-Konto" = "मेरा Claude खाता";
+"Eigenes Codex-Konto" = "मेरा Codex खाता";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "एजेंट लॉगिन शेल के PATH से शुरू होता है, कभी वर्कस्पेस से नहीं, वरना उस संस्करण से जिसे ऐप ने आपके कहने पर इंस्टॉल किया। हर एजेंट अपने साइन-इन का उपयोग करता है।";
 "Ein Commit" = "एक कमिट";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "हुक अपनी कमांड एजेंट की अनुमतियों के साथ चलाता है।";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "एक लक्ष्य, जिस पर एजेंट कई टर्न तक काम करता है";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "आपका अपना सर्वर इन एजेंट के हर सेशन पर लागू होता है; उसका एनवायरनमेंट और हेडर कीचेन में रखे जाते हैं।";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "नई विंडो वर्कस्पेस के फ़ोल्डर में शुरू होती है, नया पेन सक्रिय सत्र के फ़ोल्डर में। नए टैब हमेशा अपने वर्कस्पेस के फ़ोल्डर में शुरू होते हैं।";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "साइन इन ट्रैश में चला जाता है, API कुंजी कीचेन से डिलीट हो जाती है।";
 "Eine Binärdatei hat keine Abschnitte." = "बाइनरी फ़ाइल में कोई हंक नहीं होता।";
 "Eine Datei dieses Namens gibt es schon." = "इस नाम की फ़ाइल पहले से मौजूद है।";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "किसी फ़ाइल को पढ़ा या लिखा नहीं जा सका।";
@@ -919,9 +930,11 @@
 "Konflikte" = "कॉन्फ़्लिक्ट";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "{} फ़ाइलों में कॉन्फ़्लिक्ट। इन्हें एडिटर में हल करें, फिर फ़ाइलों को हल के रूप में चिह्नित करें।";
 "Konnte keinen Thread starten: {}" = "थ्रेड शुरू नहीं हो सका: {}";
+"Konten" = "खाते";
 "Kontext" = "कॉन्टेक्स्ट";
 "Kontext aufschlüsseln" = "कॉन्टेक्स्ट का ब्योरा दिखाएँ";
 "Konto" = "खाता";
+"Konto „{}“ entfernen?" = "खाता “{}” हटाएँ?";
 "Kopieren" = "कॉपी";
 "Kopiermodus" = "कॉपी मोड";
 "Kopiermodus: Block" = "कॉपी मोड: ब्लॉक";
@@ -1001,6 +1014,7 @@
 "Maximal" = "अधिकतम";
 "Mehr als {} Treffer — Suche eingrenzen" = "{} से अधिक परिणाम — खोज सीमित करें";
 "Mehrere Einträge durch Leerzeichen trennen." = "कई प्रविष्टियों को रिक्त स्थान से अलग करें।";
+"Mehrere Konten verwenden" = "कई खाते इस्तेमाल करें";
 "Mehrzeiliges Einsetzen vorher zeigen" = "कई पंक्तियों वाला पेस्ट पहले दिखाएँ";
 "Meine behalten" = "अपना संस्करण रखें";
 "Meiste Tokens an einem Tag" = "एक दिन में सबसे ज़्यादा टोकन";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "संदेश";
 "Nachrichten nach Art" = "प्रकार के अनुसार संदेश";
 "Name" = "नाम";
+"Name des ChatGPT-Abos" = "ChatGPT सब्सक्रिप्शन का नाम";
+"Name des Claude-Abos" = "Claude सब्सक्रिप्शन का नाम";
 "Name:" = "नाम:";
 "Navigation" = "नेविगेशन";
 "Nein" = "नहीं";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "{} से कनेक्शन विफल";
 "Verbindung zu {} getrennt" = "{} से कनेक्शन टूट गया";
 "Verbrauch" = "उपयोग";
+"Verbrauch wird gelesen …" = "उपयोग पढ़ा जा रहा है…";
 "Verbunden" = "कनेक्ट है";
 "Verdichte …" = "कॉम्पैक्ट हो रहा है…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "कॉम्पैक्ट करना विफल रहा; थ्रेड बिना कॉम्पैक्ट किए जारी है : {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "सब-एजेंट और बैकग्राउंड प्रोसेस दिखाता है";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "आपके iCloud खाते के ज़रिए iPhone ऐप को इस Mac के कार्यक्षेत्र दिखाता है और उसके आदेश लेता है। बंद होने पर यह Mac iCloud में कुछ नहीं लिखता।";
 "Zeigt die Änderungen im Git-Panel" = "Git पैनल में बदलाव दिखाता है";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "टूलबार में एक खाता मेनू दिखाता है, जिससे आप Claude और Codex के लिए अपने साइन इन, अन्य सब्सक्रिप्शन और API कुंजियों के बीच स्विच करते हैं। नए थ्रेड चुने गए खाते से चलते हैं।";
 "Zeigt, womit die Sitzung läuft" = "दिखाता है कि सेशन किसके साथ चल रहा है";
 "Zeile des Cursors hervorheben" = "कर्सर की पंक्ति हाइलाइट करें";
 "Zeile {} der Anfrage" = "अनुरोध की पंक्ति {}";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” को ट्रैश में नहीं ले जाया जा सका : {}";
 "„{}“ lässt sich nicht öffnen." = "“{}” को खोला नहीं जा सकता।";
 "„{}“ nennt keinen Host." = "“{}” में कोई होस्ट नहीं है।";
+"„{}“ umbenennen" = "“{}” का नाम बदलें";
 "„{}“ wurde auf der Platte gelöscht." = "“{}” को डिस्क पर डिलीट कर दिया गया।";
 "„{}“ wurde außerhalb geändert." = "“{}” को एडिटर के बाहर बदला गया।";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}” को डिलीट कर दिया गया। इसका कॉन्टेंट त्यागें?";

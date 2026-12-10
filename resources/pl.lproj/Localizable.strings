@@ -22,6 +22,9 @@
 "ACP-Register" = "Rejestr ACP";
 "API-Schlüssel" = "Klucz API";
 "API-Schlüssel für {}" = "Klucz API dla {}";
+"API-Schlüssel hinzufügen" = "Dodaj klucz API";
+"API-Schlüssel hinzufügen …" = "Dodaj klucz API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Klucz API, rozliczanie według tokenów";
 "API-Schlüssel:" = "Klucze API:";
 "Abbrechen" = "Anuluj";
 "Abbrechen …" = "Anuluj…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Odczyt z pamięci podręcznej: {}";
 "Cache geschrieben: {}" = "Zapis do pamięci podręcznej: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Zaloguj się subskrypcją ChatGPT…";
 "Cherry-Pick abbrechen?" = "Przerwać cherry-pick?";
 "Cherry-Pick läuft" = "Trwa cherry-pick";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code odrzucił przewinięcie do tyłu: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Nie można uruchomić Claude Code: {}";
 "Claude Code nicht gefunden" = "Nie znaleziono Claude Code";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code wysyła do Anthropic: twój opis, całą rozmowę z tej sesji wraz ze ścieżkami w niej oraz swój oczyszczony log błędów. Bez konta Anthropic zachowuje zamiast tego zgłoszenie jako ZIP na tym Macu.";
+"Claude-Abo anmelden …" = "Zaloguj się subskrypcją Claude…";
 "Claude:" = "Claude:";
 "Code" = "Kod";
 "Code an {} senden?" = "Wysłać kod do {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Pole dyktowania nie jest już otwarte. Tekst jest w schowku.";
 "Das Gedächtnis wird noch aufgebaut." = "Pamięć jest jeszcze tworzona.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Konto nie ma środków lub odpowiedniego planu";
+"Das Konto ließ sich nicht anlegen." = "Nie udało się utworzyć konta.";
 "Das Modell hat die Antwort verweigert ({})." = "Model odmówił odpowiedzi ({}).";
 "Das Modell hat die Antwort verweigert." = "Model odmówił odpowiedzi.";
 "Das Modell hat keine Nachricht geschrieben." = "Model nie napisał wiadomości.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proces wyświetlający stronę uległ awarii.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Repozytorium zdalne odrzuciło push. Najpierw pobierz jego nowe commity (pull).";
 "Der Remote ist nicht erreichbar." = "Repozytorium zdalne jest nieosiągalne.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Klucz z Claude Console pozostaje w pęku kluczy tego Maca.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Klucz nie może używać tego modelu ani tej funkcji";
 "Der Schlüssel fehlt" = "Brak klucza";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Klucz z platform.openai.com pozostaje w pęku kluczy tego Maca, a Codex dostaje jego kopię w folderze tego konta.";
 "Der Schlüsselbund lehnt ab: {}" = "Pęk kluczy odmawia: {}";
 "Der Server antwortet nicht." = "Serwer nie odpowiada.";
 "Der Server braucht einen Namen." = "Serwer wymaga nazwy.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Twoje wiadomości";
 "Eigene Schrift" = "Własna czcionka";
 "Eigener Agent" = "Wbudowany agent";
+"Eigenes Claude-Konto" = "Moje konto Claude";
+"Eigenes Codex-Konto" = "Moje konto Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agent uruchamia się z PATH powłoki logowania, nigdy z obszaru roboczego, a w przeciwnym razie z wersji zainstalowanej przez aplikację na twoje życzenie. Każdy używa własnego logowania.";
 "Ein Commit" = "Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook wykonuje swoje polecenie z uprawnieniami agenta.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Cel, nad którym agent pracuje przez wiele tur";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Własny serwer obowiązuje dla każdej sesji tych agentów; jego środowisko i nagłówki są przechowywane w pęku kluczy.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Nowe okno zaczyna w folderze obszaru roboczego, nowy panel w folderze aktywnej sesji. Nowe karty zawsze zaczynają w folderze swojego obszaru roboczego.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Dane logowania trafią do Kosza, klucz API zostanie usunięty z pęku kluczy.";
 "Eine Binärdatei hat keine Abschnitte." = "Plik binarny nie ma fragmentów.";
 "Eine Datei dieses Namens gibt es schon." = "Plik o tej nazwie już istnieje.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Nie można odczytać lub zapisać pliku.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Konflikty";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Pliki z konfliktami: {}. Rozwiąż je w edytorze, a potem oznacz pliki jako rozwiązane.";
 "Konnte keinen Thread starten: {}" = "Nie można uruchomić wątku: {}";
+"Konten" = "Konta";
 "Kontext" = "Kontekst";
 "Kontext aufschlüsseln" = "Rozbij kontekst";
 "Konto" = "Konto";
+"Konto „{}“ entfernen?" = "Usunąć konto „{}”?";
 "Kopieren" = "Kopiuj";
 "Kopiermodus" = "Tryb kopiowania";
 "Kopiermodus: Block" = "Tryb kopiowania: blok";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maksymalna";
 "Mehr als {} Treffer — Suche eingrenzen" = "Ponad {} wyników — zawęź wyszukiwanie";
 "Mehrere Einträge durch Leerzeichen trennen." = "Kilka wpisów oddziel spacjami.";
+"Mehrere Konten verwenden" = "Używaj wielu kont";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Najpierw pokazuj wklejanie wielu wierszy";
 "Meine behalten" = "Zachowaj moją";
 "Meiste Tokens an einem Tag" = "Najwięcej tokenów w ciągu jednego dnia";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Wiadomości";
 "Nachrichten nach Art" = "Wiadomości według rodzaju";
 "Name" = "Nazwa";
+"Name des ChatGPT-Abos" = "Nazwa subskrypcji ChatGPT";
+"Name des Claude-Abos" = "Nazwa subskrypcji Claude";
 "Name:" = "Nazwa:";
 "Navigation" = "Nawigacja";
 "Nein" = "Nie";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Nie udało się połączyć z {}";
 "Verbindung zu {} getrennt" = "Utracono połączenie z {}";
 "Verbrauch" = "Zużycie";
+"Verbrauch wird gelesen …" = "Odczytywanie zużycia…";
 "Verbunden" = "Połączono";
 "Verdichte …" = "Kompaktowanie…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Kompaktowanie nie powiodło się; wątek trwa dalej bez kompaktowania: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Pokazuje subagentów i procesy w tle";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Pokazuje aplikacji na iPhone'a obszary robocze tego Maca przez Twoje konto iCloud i przyjmuje jej polecenia. Po wyłączeniu ten Mac nie zapisuje już niczego w iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Pokazuje zmiany w panelu Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Pokazuje na pasku narzędzi menu kont, w którym przełączasz Claude i Codex między własnym logowaniem, kolejnymi subskrypcjami i kluczami API. Nowe wątki działają na wybranym koncie.";
 "Zeigt, womit die Sitzung läuft" = "Pokazuje, z czym działa sesja";
 "Zeile des Cursors hervorheben" = "Wyróżniaj wiersz kursora";
 "Zeile {} der Anfrage" = "wiersz {} zapytania";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Nie można przenieść „{}” do Kosza: {}";
 "„{}“ lässt sich nicht öffnen." = "Nie można otworzyć „{}”.";
 "„{}“ nennt keinen Host." = "„{}” nie wskazuje hosta.";
+"„{}“ umbenennen" = "Zmień nazwę „{}”";
 "„{}“ wurde auf der Platte gelöscht." = "„{}” został usunięty z dysku.";
 "„{}“ wurde außerhalb geändert." = "„{}” został zmieniony w innym miejscu.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "„{}” został usunięty. Odrzucić jego zawartość?";

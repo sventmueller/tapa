@@ -22,6 +22,9 @@
 "ACP-Register" = "ACP 注册表";
 "API-Schlüssel" = "API 密钥";
 "API-Schlüssel für {}" = "{} 的 API 密钥";
+"API-Schlüssel hinzufügen" = "添加 API 密钥";
+"API-Schlüssel hinzufügen …" = "添加 API 密钥…";
+"API-Schlüssel, Abrechnung nach Tokens" = "API 密钥，按 Token 计费";
 "API-Schlüssel:" = "API 密钥：";
 "Abbrechen" = "取消";
 "Abbrechen …" = "取消…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "缓存读取：{}";
 "Cache geschrieben: {}" = "缓存写入：{}";
 "ChatGPT ({})" = "ChatGPT（{}）";
+"ChatGPT-Abo anmelden …" = "使用 ChatGPT 订阅登录…";
 "Cherry-Pick abbrechen?" = "要中止拣选吗？";
 "Cherry-Pick läuft" = "正在拣选";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code 拒绝了回退：{}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "无法启动 Claude Code：{}";
 "Claude Code nicht gefunden" = "找不到 Claude Code";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code 会向 Anthropic 发送：你的描述、此会话的完整对话内容（包括其中的路径）以及其经过清理的错误日志。如果没有 Anthropic 账户，它会改为将报告以 ZIP 格式存储在这台 Mac 上。";
+"Claude-Abo anmelden …" = "使用 Claude 订阅登录…";
 "Claude:" = "Claude：";
 "Code" = "代码";
 "Code an {} senden?" = "要将代码发送给 {} 吗？";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "接收听写的输入栏已关闭。文本已在剪贴板中。";
 "Das Gedächtnis wird noch aufgebaut." = "记忆仍在建立中。";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "该账户没有余额或没有适用的套餐";
+"Das Konto ließ sich nicht anlegen." = "无法创建账户。";
 "Das Modell hat die Antwort verweigert ({})." = "模型拒绝了回答（{}）。";
 "Das Modell hat die Antwort verweigert." = "模型拒绝了回答。";
 "Das Modell hat keine Nachricht geschrieben." = "模型没有写出任何信息。";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "显示该页面的进程已崩溃。";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "远程仓库拒绝了推送。请先拉取它的新提交。";
 "Der Remote ist nicht erreichbar." = "无法连接到远程仓库。";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "来自 Claude Console 的密钥会保留在这台 Mac 的钥匙串中。";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "该密钥无权使用此模型或功能";
 "Der Schlüssel fehlt" = "缺少密钥";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "来自 platform.openai.com 的密钥会保留在这台 Mac 的钥匙串中，Codex 会在此账户的文件夹中获得一份副本。";
 "Der Schlüsselbund lehnt ab: {}" = "钥匙串拒绝：{}";
 "Der Server antwortet nicht." = "服务器没有响应。";
 "Der Server braucht einen Namen." = "服务器需要一个名称。";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "你的消息";
 "Eigene Schrift" = "自定字体";
 "Eigener Agent" = "内置智能体";
+"Eigenes Claude-Konto" = "我的 Claude 账户";
+"Eigenes Codex-Konto" = "我的 Codex 账户";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "智能体从登录 Shell 的 PATH 启动，绝不从工作区启动；否则从 App 应你的要求安装的版本启动。每个智能体使用自己的登录。";
 "Ein Commit" = "一个提交";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "钩子会以智能体的权限运行其命令。";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "智能体在多轮中持续推进的目标";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "自有服务器适用于这些智能体的每个会话；其环境和标头保存在钥匙串中。";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "新窗口从工作区的文件夹开始，新窗格从活跃会话的文件夹开始。新标签页始终从其工作区的文件夹开始。";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "登录信息会移到废纸篓，API 密钥会从钥匙串中删除。";
 "Eine Binärdatei hat keine Abschnitte." = "二进制文件没有变更块。";
 "Eine Datei dieses Namens gibt es schon." = "已存在同名文件。";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "无法读取或写入某个文件。";
@@ -919,9 +930,11 @@
 "Konflikte" = "冲突";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "{} 个文件中有冲突。请在编辑器中解决它们，然后将这些文件标记为已解决。";
 "Konnte keinen Thread starten: {}" = "无法启动线程：{}";
+"Konten" = "账户";
 "Kontext" = "上下文";
 "Kontext aufschlüsseln" = "查看上下文构成";
 "Konto" = "账户";
+"Konto „{}“ entfernen?" = "要移除账户“{}”吗？";
 "Kopieren" = "拷贝";
 "Kopiermodus" = "拷贝模式";
 "Kopiermodus: Block" = "拷贝模式：块";
@@ -1001,6 +1014,7 @@
 "Maximal" = "最高";
 "Mehr als {} Treffer — Suche eingrenzen" = "超过 {} 个结果——请缩小搜索范围";
 "Mehrere Einträge durch Leerzeichen trennen." = "多个条目用空格分隔。";
+"Mehrere Konten verwenden" = "使用多个账户";
 "Mehrzeiliges Einsetzen vorher zeigen" = "先显示多行粘贴";
 "Meine behalten" = "保留我的版本";
 "Meiste Tokens an einem Tag" = "单日最多 Token";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "消息";
 "Nachrichten nach Art" = "按类型划分的消息";
 "Name" = "名称";
+"Name des ChatGPT-Abos" = "ChatGPT 订阅名称";
+"Name des Claude-Abos" = "Claude 订阅名称";
 "Name:" = "名称：";
 "Navigation" = "导航";
 "Nein" = "否";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "连接到 {} 失败";
 "Verbindung zu {} getrennt" = "与 {} 的连接已断开";
 "Verbrauch" = "用量";
+"Verbrauch wird gelesen …" = "正在读取用量…";
 "Verbunden" = "已连接";
 "Verdichte …" = "正在压缩…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "压缩失败，对话将在未压缩的情况下继续：{}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "显示子智能体和后台进程";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "通过你的 iCloud 账户向 iPhone App 显示这台 Mac 的工作区并接收它的命令。关闭后，这台 Mac 不再向 iCloud 写入任何内容。";
 "Zeigt die Änderungen im Git-Panel" = "在 Git 面板中显示更改";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "在工具栏中显示账户菜单，你可以用它为 Claude 和 Codex 在自己的登录、其他订阅和 API 密钥之间切换。新对话使用所选账户运行。";
 "Zeigt, womit die Sitzung läuft" = "显示会话的运行配置";
 "Zeile des Cursors hervorheben" = "高亮显示光标所在行";
 "Zeile {} der Anfrage" = "请求的第 {} 行";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "无法将“{}”移到废纸篓：{}";
 "„{}“ lässt sich nicht öffnen." = "无法打开“{}”。";
 "„{}“ nennt keinen Host." = "“{}”未指明主机。";
+"„{}“ umbenennen" = "重新命名“{}”";
 "„{}“ wurde auf der Platte gelöscht." = "“{}”已在磁盘上被删除。";
 "„{}“ wurde außerhalb geändert." = "“{}”已在外部被更改。";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}”已被删除。要放弃其内容吗？";

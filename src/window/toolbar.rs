@@ -19,8 +19,10 @@ use objc2_foundation::{NSArray, NSObject, NSObjectProtocol, NSString};
 use splat_i18n::t;
 use term_ui_panes::Side;
 
+mod accounts;
 mod activity;
 
+pub(crate) use accounts::{refresh_items as refresh_accounts, sync_toolbars as sync_accounts};
 pub(crate) use activity::install as install_activity;
 
 const NEW_WORKSPACE: &str = "term.new-workspace";
@@ -65,12 +67,12 @@ define_class!(
 
         #[unsafe(method_id(toolbarDefaultItemIdentifiers:))]
         fn defaults(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            self.identifiers()
+            self.identifiers(crate::agent::accounts::enabled())
         }
 
         #[unsafe(method_id(toolbarAllowedItemIdentifiers:))]
         fn allowed(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            self.identifiers()
+            self.identifiers(true)
         }
 
     }
@@ -266,7 +268,8 @@ impl Toolbar {
         }
     }
 
-    fn identifiers(&self) -> Retained<NSArray<NSString>> {
+    /// With the account menu when `accounts`.
+    fn identifiers(&self, accounts: bool) -> Retained<NSArray<NSString>> {
         // SAFETY: AppKit's constant identifiers, which live as long as the process.
         let (sidebar, tracking, flexible, space) = unsafe {
             (
@@ -288,6 +291,7 @@ impl Toolbar {
             SPLIT_RIGHT,
             SPLIT_DOWN,
             FIELD,
+            accounts::ACCOUNT,
         ]
         .into_iter()
         .map(ns)
@@ -304,12 +308,13 @@ impl Toolbar {
             right,
             down,
             field,
+            account,
         ] = own.as_slice()
         else {
             return NSArray::new();
         };
         // A space between two groups of buttons keeps them apart, each in a capsule of its own.
-        let ids: Vec<&NSString> = vec![
+        let mut ids: Vec<&NSString> = vec![
             sidebar,
             flexible,
             new_workspace,
@@ -329,6 +334,9 @@ impl Toolbar {
             agent,
             browser,
         ];
+        if accounts && let Some(at) = ids.iter().position(|id| std::ptr::eq(*id, &**activity)) {
+            ids.insert(at + 1, account);
+        }
         NSArray::from_slice(&ids)
     }
 
@@ -374,6 +382,7 @@ impl Toolbar {
                 *self.ivars().agent_menu.borrow_mut() = Some(menu);
                 item
             }
+            accounts::ACCOUNT => return Some(accounts::toolbar_item(mtm, identifier)),
             NEW_BROWSER => button(t("Neue Browser-Sitzung"), "globe", Some(sel!(termNewBrowser:))),
             SPLIT_RIGHT => button(t("Rechts teilen"), "rectangle.split.2x1", Some(sel!(termSplitRight:))),
             SPLIT_DOWN => button(t("Unten teilen"), "rectangle.split.1x2", Some(sel!(termSplitDown:))),

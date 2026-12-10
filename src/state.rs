@@ -183,6 +183,9 @@ fn load(always: bool) {
     if now.files != before.files {
         ide_ui_files::show_ignored_changed(&crate::files::state());
     }
+    if now.agent.accounts != before.agent.accounts {
+        crate::window::toolbar::sync_accounts();
+    }
 }
 
 impl App {

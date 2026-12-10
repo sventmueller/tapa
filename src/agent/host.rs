@@ -23,9 +23,14 @@ thread_local! {
     static STATE: OnceCell<Rc<ide_ui_agent::State>> = const { OnceCell::new() };
 }
 
+/// The agent tabs' state, which also keeps the accounts' usage reports.
+pub(crate) fn state() -> Rc<ide_ui_agent::State> {
+    STATE.with(|state| state.get_or_init(Rc::default).clone())
+}
+
 impl ide_ui_agent::StateHost for AgentHost {
     fn state(&self) -> Rc<ide_ui_agent::State> {
-        STATE.with(|state| state.get_or_init(Rc::default).clone())
+        state()
     }
 }
 
@@ -85,6 +90,14 @@ impl ide_ui_agent::ChoicesHost for AgentHost {
 
     fn remember_claude_rules(&self, cwd: &Path) {
         super::stored::remember_rule_folder(cwd.to_path_buf());
+    }
+
+    fn agent_account(&self, harness: ide_session::accounts::Harness) -> Option<ide_session::accounts::Chosen> {
+        super::accounts::chosen(harness)
+    }
+
+    fn account_usage_changed(&self) {
+        crate::window::toolbar::refresh_accounts();
     }
 }
 

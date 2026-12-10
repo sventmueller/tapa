@@ -22,6 +22,9 @@
 "ACP-Register" = "ACP 레지스트리";
 "API-Schlüssel" = "API 키";
 "API-Schlüssel für {}" = "{}의 API 키";
+"API-Schlüssel hinzufügen" = "API 키 추가";
+"API-Schlüssel hinzufügen …" = "API 키 추가…";
+"API-Schlüssel, Abrechnung nach Tokens" = "API 키, 토큰당 과금";
 "API-Schlüssel:" = "API 키:";
 "Abbrechen" = "취소";
 "Abbrechen …" = "취소…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "캐시 읽기: {}";
 "Cache geschrieben: {}" = "캐시 쓰기: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "ChatGPT 구독으로 로그인…";
 "Cherry-Pick abbrechen?" = "체리픽을 중단하겠습니까?";
 "Cherry-Pick läuft" = "체리픽 진행 중";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code가 되감기를 거부했습니다: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code를 시작할 수 없습니다: {}";
 "Claude Code nicht gefunden" = "Claude Code를 찾을 수 없음";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code가 Anthropic에 다음을 보냅니다: 사용자의 설명, 이 세션의 전체 대화와 그 안의 경로, 민감한 정보를 지운 오류 로그. Anthropic 계정이 없으면 대신 보고서를 이 Mac에 ZIP으로 저장합니다.";
+"Claude-Abo anmelden …" = "Claude 구독으로 로그인…";
 "Claude:" = "Claude:";
 "Code" = "코드";
 "Code an {} senden?" = "코드를 {}에 전송하겠습니까?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "받아쓰기 필드가 더 이상 열려 있지 않습니다. 텍스트는 클립보드에 있습니다.";
 "Das Gedächtnis wird noch aufgebaut." = "메모리를 아직 구축하는 중입니다.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "계정에 크레딧이나 적합한 요금제가 없습니다";
+"Das Konto ließ sich nicht anlegen." = "계정을 만들 수 없습니다.";
 "Das Modell hat die Antwort verweigert ({})." = "모델이 응답을 거부했습니다({}).";
 "Das Modell hat die Antwort verweigert." = "모델이 응답을 거부했습니다.";
 "Das Modell hat keine Nachricht geschrieben." = "모델이 메시지를 작성하지 않았습니다.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "페이지를 표시하던 프로세스가 충돌했습니다.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "원격이 푸시를 거부했습니다. 먼저 원격의 새로운 커밋을 풀하십시오.";
 "Der Remote ist nicht erreichbar." = "원격에 연결할 수 없습니다.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Console의 키는 이 Mac의 키체인에 그대로 남습니다.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "이 키로는 이 모델이나 기능을 사용할 수 없습니다";
 "Der Schlüssel fehlt" = "키가 없습니다";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "platform.openai.com의 키는 이 Mac의 키체인에 그대로 남고, Codex는 이 계정의 폴더에 사본을 받습니다.";
 "Der Schlüsselbund lehnt ab: {}" = "키체인이 거부했습니다: {}";
 "Der Server antwortet nicht." = "서버가 응답하지 않습니다.";
 "Der Server braucht einen Namen." = "서버에 이름이 필요합니다.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "내 메시지";
 "Eigene Schrift" = "사용자 설정 서체";
 "Eigener Agent" = "내장 에이전트";
+"Eigenes Claude-Konto" = "내 Claude 계정";
+"Eigenes Codex-Konto" = "내 Codex 계정";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "에이전트는 로그인 셸의 PATH에서 시작하며 작업 공간에서는 절대 시작하지 않고, 그렇지 않으면 앱이 요청에 따라 설치한 버전에서 시작합니다. 각 에이전트는 자체 로그인을 사용합니다.";
 "Ein Commit" = "커밋 하나";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "훅은 에이전트의 권한으로 명령을 실행합니다.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "에이전트가 여러 턴에 걸쳐 작업하는 목표";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "사용자 서버는 이 에이전트들의 모든 세션에 적용되며, 환경과 헤더는 키체인에 보관됩니다.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "새로운 윈도우는 작업 공간의 폴더에서, 새로운 패널은 활성 세션의 폴더에서 시작합니다. 새로운 탭은 항상 해당 작업 공간의 폴더에서 시작합니다.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "로그인 정보는 휴지통으로 이동하고, API 키는 키체인에서 삭제됩니다.";
 "Eine Binärdatei hat keine Abschnitte." = "바이너리 파일에는 헝크가 없습니다.";
 "Eine Datei dieses Namens gibt es schon." = "이 이름의 파일이 이미 있습니다.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "파일을 읽거나 쓸 수 없습니다.";
@@ -919,9 +930,11 @@
 "Konflikte" = "충돌";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "파일 {}개에 충돌이 있습니다. 편집기에서 해결한 다음 파일을 해결됨으로 표시하십시오.";
 "Konnte keinen Thread starten: {}" = "스레드를 시작할 수 없습니다: {}";
+"Konten" = "계정";
 "Kontext" = "컨텍스트";
 "Kontext aufschlüsseln" = "컨텍스트 분석";
 "Konto" = "계정";
+"Konto „{}“ entfernen?" = "‘{}’ 계정을 제거하겠습니까?";
 "Kopieren" = "복사하기";
 "Kopiermodus" = "복사 모드";
 "Kopiermodus: Block" = "복사 모드: 블록";
@@ -1001,6 +1014,7 @@
 "Maximal" = "최대";
 "Mehr als {} Treffer — Suche eingrenzen" = "결과가 {}개를 초과함 — 검색 범위를 좁히십시오";
 "Mehrere Einträge durch Leerzeichen trennen." = "여러 항목은 공백으로 구분합니다.";
+"Mehrere Konten verwenden" = "여러 계정 사용";
 "Mehrzeiliges Einsetzen vorher zeigen" = "여러 줄 붙여넣기를 먼저 표시";
 "Meine behalten" = "내 것 유지";
 "Meiste Tokens an einem Tag" = "하루 최다 토큰";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "메시지";
 "Nachrichten nach Art" = "종류별 메시지";
 "Name" = "이름";
+"Name des ChatGPT-Abos" = "ChatGPT 구독 이름";
+"Name des Claude-Abos" = "Claude 구독 이름";
 "Name:" = "이름:";
 "Navigation" = "탐색";
 "Nein" = "아니요";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "{}에 연결하지 못함";
 "Verbindung zu {} getrennt" = "{}와의 연결이 끊김";
 "Verbrauch" = "사용량";
+"Verbrauch wird gelesen …" = "사용량 읽는 중…";
 "Verbunden" = "연결됨";
 "Verdichte …" = "압축 중…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "압축에 실패하여 스레드가 압축되지 않은 채 계속됩니다: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "하위 에이전트 및 백그라운드 프로세스 표시";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "iCloud 계정을 통해 이 Mac의 작업 공간을 iPhone 앱에 보여 주고 앱의 명령을 받습니다. 끄면 이 Mac은 iCloud에 더 이상 아무것도 쓰지 않습니다.";
 "Zeigt die Änderungen im Git-Panel" = "Git 패널에서 변경 사항 표시";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "도구 막대에 계정 메뉴를 표시하여 Claude와 Codex에서 내 로그인, 추가 구독 및 API 키 간에 전환할 수 있습니다. 새 스레드는 선택한 계정으로 실행됩니다.";
 "Zeigt, womit die Sitzung läuft" = "세션의 실행 환경 표시";
 "Zeile des Cursors hervorheben" = "커서가 있는 줄 강조";
 "Zeile {} der Anfrage" = "요청의 {}번째 줄";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "‘{}’을(를) 휴지통으로 이동할 수 없습니다: {}";
 "„{}“ lässt sich nicht öffnen." = "‘{}’을(를) 열 수 없습니다.";
 "„{}“ nennt keinen Host." = "‘{}’에 호스트가 없습니다.";
+"„{}“ umbenennen" = "‘{}’ 이름 변경";
 "„{}“ wurde auf der Platte gelöscht." = "‘{}’이(가) 디스크에서 삭제되었습니다.";
 "„{}“ wurde außerhalb geändert." = "‘{}’이(가) 다른 곳에서 변경되었습니다.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "‘{}’이(가) 삭제되었습니다. 내용을 폐기하겠습니까?";

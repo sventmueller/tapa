@@ -22,6 +22,9 @@
 "ACP-Register" = "ACP Kayıt Defteri";
 "API-Schlüssel" = "API Anahtarı";
 "API-Schlüssel für {}" = "{} İçin API Anahtarı";
+"API-Schlüssel hinzufügen" = "API Anahtarı Ekle";
+"API-Schlüssel hinzufügen …" = "API Anahtarı Ekle…";
+"API-Schlüssel, Abrechnung nach Tokens" = "API anahtarı, token başına faturalandırma";
 "API-Schlüssel:" = "API anahtarları:";
 "Abbrechen" = "Vazgeç";
 "Abbrechen …" = "Vazgeç…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Önbellekten okunan: {}";
 "Cache geschrieben: {}" = "Önbelleğe yazılan: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "ChatGPT Aboneliğiyle Giriş Yap…";
 "Cherry-Pick abbrechen?" = "Cherry-pick durdurulsun mu?";
 "Cherry-Pick läuft" = "Cherry-pick sürüyor";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code geri sarmayı reddetti: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code başlatılamadı: {}";
 "Claude Code nicht gefunden" = "Claude Code Bulunamadı";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code, Anthropic’e şunları gönderir: açıklamanız, bu oturumun içindeki yollarla birlikte tüm konuşması ve temizlenmiş hata günlüğü. Anthropic hesabı yoksa raporu bunun yerine bu Mac’e ZIP olarak kaydeder.";
+"Claude-Abo anmelden …" = "Claude Aboneliğiyle Giriş Yap…";
 "Claude:" = "Claude:";
 "Code" = "Kod";
 "Code an {} senden?" = "Kod şuraya gönderilsin mi: {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Dikte alanı artık açık değil. Metin panoda.";
 "Das Gedächtnis wird noch aufgebaut." = "Bellek hâlâ oluşturuluyor.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Hesapta kredi ya da buna uygun bir tarife yok";
+"Das Konto ließ sich nicht anlegen." = "Hesap oluşturulamadı.";
 "Das Modell hat die Antwort verweigert ({})." = "Model yanıt vermeyi reddetti ({}).";
 "Das Modell hat die Antwort verweigert." = "Model yanıt vermeyi reddetti.";
 "Das Modell hat keine Nachricht geschrieben." = "Model bir ileti yazmadı.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Sayfayı gösteren işlem çöktü.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Uzak depo push’u reddetti. Önce yeni commit’lerini alın (pull).";
 "Der Remote ist nicht erreichbar." = "Uzak depoya ulaşılamıyor.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Console’daki anahtar bu Mac’in Anahtar Zinciri’nde kalır.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Anahtar bu modeli veya bu özelliği kullanamaz";
 "Der Schlüssel fehlt" = "Anahtar eksik";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "platform.openai.com’daki anahtar bu Mac’in Anahtar Zinciri’nde kalır ve Codex bu hesabın klasöründe bir kopyasını alır.";
 "Der Schlüsselbund lehnt ab: {}" = "Anahtar Zinciri reddediyor: {}";
 "Der Server antwortet nicht." = "Sunucu yanıt vermiyor.";
 "Der Server braucht einen Namen." = "Sunucunun bir ada ihtiyacı var.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "İletileriniz";
 "Eigene Schrift" = "Özel yazı tipi";
 "Eigener Agent" = "Yerleşik Ajan";
+"Eigenes Claude-Konto" = "Kendi Claude Hesabım";
+"Eigenes Codex-Konto" = "Kendi Codex Hesabım";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Bir ajan oturum açma kabuğunun PATH’inden başlar, asla çalışma alanından değil; aksi halde uygulamanın isteğin üzerine kurduğu sürümden başlar. Her biri kendi oturum açmasını kullanır.";
 "Ein Commit" = "Bir Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook, komutunu ajanın izinleriyle çalıştırır.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Ajanın birden çok tur boyunca üzerinde çalıştığı bir hedef";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Kendi sunucunuz bu ajanların her oturumu için geçerlidir; ortamı ve üstbilgileri Anahtar Zinciri’nde saklanır.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Yeni pencere çalışma alanının klasöründe, yeni bölme etkin oturumun klasöründe başlar. Yeni sekmeler her zaman çalışma alanlarının klasöründe başlar.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Bir giriş Çöp Sepeti’ne taşınır, bir API anahtarı Anahtar Zinciri’nden silinir.";
 "Eine Binärdatei hat keine Abschnitte." = "İkili dosyanın parçası olmaz.";
 "Eine Datei dieses Namens gibt es schon." = "Bu adda bir dosya zaten var.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Bir dosya okunamadı veya yazılamadı.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Çakışmalar";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "{} dosyada çakışma var. Düzenleyicide çözün, ardından dosyaları çözüldü olarak işaretleyin.";
 "Konnte keinen Thread starten: {}" = "İş parçacığı başlatılamadı: {}";
+"Konten" = "Hesaplar";
 "Kontext" = "Bağlam";
 "Kontext aufschlüsseln" = "Bağlamı Ayrıntılı Göster";
 "Konto" = "Hesap";
+"Konto „{}“ entfernen?" = "“{}” adlı hesap kaldırılsın mı?";
 "Kopieren" = "Kopyala";
 "Kopiermodus" = "Kopyalama Modu";
 "Kopiermodus: Block" = "Kopyalama Modu: Blok";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maksimum";
 "Mehr als {} Treffer — Suche eingrenzen" = "{} sonuçtan fazla — aramayı daraltın";
 "Mehrere Einträge durch Leerzeichen trennen." = "Birden çok girişi boşlukla ayırın.";
+"Mehrere Konten verwenden" = "Birden Fazla Hesap Kullan";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Çok satırlı yapıştırmaları önce göster";
 "Meine behalten" = "Benimkini Koru";
 "Meiste Tokens an einem Tag" = "Bir Günde En Çok Token";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "İletiler";
 "Nachrichten nach Art" = "Türe göre iletiler";
 "Name" = "Ad";
+"Name des ChatGPT-Abos" = "ChatGPT Aboneliğinin Adı";
+"Name des Claude-Abos" = "Claude Aboneliğinin Adı";
 "Name:" = "Ad:";
 "Navigation" = "Gezinme";
 "Nein" = "Hayır";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "{} bağlantısı başarısız";
 "Verbindung zu {} getrennt" = "{} bağlantısı kesildi";
 "Verbrauch" = "Kullanım";
+"Verbrauch wird gelesen …" = "Kullanım okunuyor…";
 "Verbunden" = "Bağlı";
 "Verdichte …" = "Sıkıştırılıyor…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Sıkıştırma başarısız oldu, sohbet sıkıştırılmadan devam ediyor: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Alt ajanları ve arka plan işlemlerini gösterir";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Bu Mac'in çalışma alanlarını iCloud hesabınız üzerinden iPhone uygulamasına gösterir ve komutlarını alır. Kapalıyken bu Mac iCloud'a artık hiçbir şey yazmaz.";
 "Zeigt die Änderungen im Git-Panel" = "Değişiklikleri Git panelinde gösterir";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Araç çubuğunda, Claude ve Codex için kendi girişiniz, diğer abonelikler ve API anahtarları arasında geçiş yapmanızı sağlayan bir hesap menüsü gösterir. Yeni sohbetler seçilen hesapla çalışır.";
 "Zeigt, womit die Sitzung läuft" = "Oturumun neyle çalıştığını gösterir";
 "Zeile des Cursors hervorheben" = "İmlecin bulunduğu satırı vurgula";
 "Zeile {} der Anfrage" = "isteğin {}. satırı";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” Çöp Sepeti’ne taşınamadı: {}";
 "„{}“ lässt sich nicht öffnen." = "“{}” açılamıyor.";
 "„{}“ nennt keinen Host." = "“{}” bir sunucu belirtmiyor.";
+"„{}“ umbenennen" = "Adını Değiştir: “{}”";
 "„{}“ wurde auf der Platte gelöscht." = "“{}” diskte silindi.";
 "„{}“ wurde außerhalb geändert." = "“{}” başka bir yerde değiştirildi.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}” silindi. İçeriği atılsın mı?";

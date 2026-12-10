@@ -22,6 +22,9 @@
 "ACP-Register" = "Registre d’ACP";
 "API-Schlüssel" = "Clau d’API";
 "API-Schlüssel für {}" = "Clau d’API per a {}";
+"API-Schlüssel hinzufügen" = "Afegeix una clau d’API";
+"API-Schlüssel hinzufügen …" = "Afegeix una clau d’API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Clau d’API, facturació per tokens";
 "API-Schlüssel:" = "Claus d’API:";
 "Abbrechen" = "Cancel·la";
 "Abbrechen …" = "Cancel·la…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Memòria cau llegida: {}";
 "Cache geschrieben: {}" = "Memòria cau escrita: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Inicia la sessió amb una subscripció a ChatGPT…";
 "Cherry-Pick abbrechen?" = "Vols anul·lar el cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick en curs";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code ha rebutjat el retrocés: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "No s’ha pogut iniciar Claude Code: {}";
 "Claude Code nicht gefunden" = "No s’ha trobat Claude Code";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code envia a Anthropic: la teva descripció, tota la conversa d’aquesta sessió amb els camins que conté i el seu log d’errors netejat. Sense un compte d’Anthropic, en lloc d’això desa l’informe com a ZIP en aquest Mac.";
+"Claude-Abo anmelden …" = "Inicia la sessió amb una subscripció a Claude…";
 "Claude:" = "Claude:";
 "Code" = "Codi";
 "Code an {} senden?" = "Vols enviar codi a {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "El camp del dictat ja no és obert. El text és al porta-retalls.";
 "Das Gedächtnis wird noch aufgebaut." = "La memòria encara s’està creant.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "El compte no té saldo o no té cap pla adequat";
+"Das Konto ließ sich nicht anlegen." = "No s’ha pogut crear el compte.";
 "Das Modell hat die Antwort verweigert ({})." = "El model s’ha negat a respondre ({}).";
 "Das Modell hat die Antwort verweigert." = "El model s’ha negat a respondre.";
 "Das Modell hat keine Nachricht geschrieben." = "El model no ha escrit cap missatge.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "El procés que mostrava la pàgina s’ha tancat inesperadament.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "El remot ha rebutjat el push. Primer fes pull dels seus commits nous.";
 "Der Remote ist nicht erreichbar." = "No es pot accedir al remot.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "La clau de la Claude Console es queda al clauer d’aquest Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "La clau no pot utilitzar aquest model o aquesta funció";
 "Der Schlüssel fehlt" = "Falta la clau";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "La clau de platform.openai.com es queda al clauer d’aquest Mac, i Codex en rep una còpia a la carpeta d’aquest compte.";
 "Der Schlüsselbund lehnt ab: {}" = "El clauer ho rebutja: {}";
 "Der Server antwortet nicht." = "El servidor no respon.";
 "Der Server braucht einen Namen." = "El servidor necessita un nom.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Els teus missatges";
 "Eigene Schrift" = "Tipus de lletra propi";
 "Eigener Agent" = "Agent propi";
+"Eigenes Claude-Konto" = "El meu compte de Claude";
+"Eigenes Codex-Konto" = "El meu compte de Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Un agent s’inicia des del PATH de l’intèrpret d’inici de sessió, mai des de l’espai de treball, o si no des de la versió que l’app ha instal·lat a petició teva. Cadascun fa servir el seu propi inici de sessió.";
 "Ein Commit" = "Un commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Un hook executa la seva ordre amb els permisos de l’agent.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Un objectiu en què l’agent treballa durant diversos torns";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Un servidor propi s’aplica a totes les sessions d’aquests agents; l’entorn i les capçaleres es desen al clauer.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Una finestra nova comença a la carpeta de l’espai de treball, un panell nou a la de la sessió activa. Les pestanyes noves sempre comencen a la carpeta del seu espai de treball.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Un inici de sessió es trasllada a la paperera; una clau d’API s’elimina del clauer.";
 "Eine Binärdatei hat keine Abschnitte." = "Un fitxer binari no té fragments.";
 "Eine Datei dieses Namens gibt es schon." = "Ja existeix un fitxer amb aquest nom.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "No s’ha pogut llegir o escriure un fitxer.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Conflictes";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Conflictes en {} fitxers. Resol‑los a l’editor i després marca els fitxers com a resolts.";
 "Konnte keinen Thread starten: {}" = "No s’ha pogut iniciar un fil: {}";
+"Konten" = "Comptes";
 "Kontext" = "Context";
 "Kontext aufschlüsseln" = "Desglossa el context";
 "Konto" = "Compte";
+"Konto „{}“ entfernen?" = "Vols eliminar el compte “{}”?";
 "Kopieren" = "Copia";
 "Kopiermodus" = "Mode de còpia";
 "Kopiermodus: Block" = "Mode de còpia: bloc";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Màxim";
 "Mehr als {} Treffer — Suche eingrenzen" = "Més de {} resultats — restringeix la cerca";
 "Mehrere Einträge durch Leerzeichen trennen." = "Separa diverses entrades amb espais.";
+"Mehrere Konten verwenden" = "Utilitza diversos comptes";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Mostrar primer els enganxaments de diverses línies";
 "Meine behalten" = "Conserva la meva";
 "Meiste Tokens an einem Tag" = "Més tokens en un dia";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Missatges";
 "Nachrichten nach Art" = "Missatges per tipus";
 "Name" = "Nom";
+"Name des ChatGPT-Abos" = "Nom de la subscripció a ChatGPT";
+"Name des Claude-Abos" = "Nom de la subscripció a Claude";
 "Name:" = "Nom:";
 "Navigation" = "Navegació";
 "Nein" = "No";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Ha fallat la connexió amb {}";
 "Verbindung zu {} getrennt" = "S’ha perdut la connexió amb {}";
 "Verbrauch" = "Consum";
+"Verbrauch wird gelesen …" = "Llegint el consum…";
 "Verbunden" = "Connectat";
 "Verdichte …" = "Compactant…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "No s’ha pogut compactar; el fil continua sense compactar: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Mostra els subagents i els processos en segon pla";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Mostra els espais de treball d'aquest Mac a l'app de l'iPhone a través del teu compte d'iCloud i n'accepta les ordres. Desactivat, aquest Mac ja no escriu res a iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Mostra els canvis al tauler de Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Mostra a la barra d’eines un menú de comptes amb què canvies, per a Claude i Codex, entre el teu propi inici de sessió, altres subscripcions i claus d’API. Els fils nous s’executen amb el compte triat.";
 "Zeigt, womit die Sitzung läuft" = "Mostra amb què funciona la sessió";
 "Zeile des Cursors hervorheben" = "Ressaltar la línia del cursor";
 "Zeile {} der Anfrage" = "línia {} de la sol·licitud";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "No s’ha pogut traslladar “{}” a la paperera: {}";
 "„{}“ lässt sich nicht öffnen." = "No s’ha pogut obrir “{}”.";
 "„{}“ nennt keinen Host." = "“{}” no indica cap host.";
+"„{}“ umbenennen" = "Canvia el nom de “{}”";
 "„{}“ wurde auf der Platte gelöscht." = "“{}” s’ha eliminat del disc.";
 "„{}“ wurde außerhalb geändert." = "“{}” s’ha modificat en un altre lloc.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}” s’ha eliminat. Vols descartar‑ne el contingut?";

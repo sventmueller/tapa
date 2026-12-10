@@ -142,6 +142,9 @@ impl Frames {
     }
 
     pub(super) fn forget(&self, tab: u64, close: bool) {
+        if close && let Some(frame) = self.of(tab) {
+            self.loosen(frame.workspace);
+        }
         let frame = self.book.borrow_mut().forget(tab);
         if let Some(frame) = frame
             && close
@@ -151,12 +154,23 @@ impl Frames {
     }
 
     pub(super) fn release(&self, frame: &TabWindow) {
+        self.loosen(frame.workspace);
         let recipe = RestoredFrame::of(frame);
         self.book.borrow_mut().release(frame.tab, recipe);
         frame.release();
     }
 
     pub(super) fn close_all(&self) {
+        let mut away: Vec<u64> = self
+            .all()
+            .iter()
+            .filter(|frame| !frame.is_shown())
+            .map(|frame| frame.workspace)
+            .collect();
+        away.dedup();
+        for workspace in away {
+            self.loosen(workspace);
+        }
         let frames = self.book.borrow_mut().take_all();
         for frame in frames {
             frame.ns().close();
@@ -224,6 +238,33 @@ impl Frames {
         let frames = self.all();
         let mut gone = Vec::new();
         let mut windows = frame.group();
+        let workspaces = |windows: &[Retained<NSWindow>], gone: &mut Vec<u64>| {
+            for window in windows {
+                if let Some(own) = frames.iter().find(|own| std::ptr::eq(&*own.ns(), &**window))
+                    && !gone.contains(&own.workspace)
+                {
+                    gone.push(own.workspace);
+                }
+            }
+        };
+        // Kept whole, the group comes back without being built anew tab by tab.
+        // Asking a window without a group for its group makes one, which lays the whole window out anew.
+        let selected = match frame.ns().tabbedWindows() {
+            Some(_) => frame.ns().tabGroup().and_then(|group| group.selectedWindow()),
+            None => Some(frame.ns()),
+        };
+        let kept = selected.is_some_and(|selected| swap::set_aside(&selected))
+            && windows
+                .iter()
+                .filter(|window| window.isVisible())
+                .all(|window| swap::set_aside(window));
+        if kept {
+            for window in &windows {
+                window.setExcludedFromWindowsMenu(true);
+            }
+            workspaces(&windows, &mut gone);
+            return gone;
+        }
         // Taking the selected tab out of its group has AppKit move the tab bar to the next one and order it in.
         let selected = (windows.len() > 1)
             .then(|| frame.ns().tabGroup().and_then(|group| group.selectedWindow()))
@@ -242,6 +283,29 @@ impl Frames {
             }
         }
         gone
+    }
+
+    /// Breaks up the tab group `workspace` kept whole off screen, before one of its windows closes or moves, as AppKit
+    /// would show a group whose member closes.
+    pub(super) fn loosen(&self, workspace: u64) {
+        let away: Vec<Rc<TabWindow>> = self.away_of(workspace);
+        let Some(tabbed) = away.iter().find_map(|frame| {
+            let tabbed = frame.ns().tabbedWindows()?;
+            (tabbed.len() > 1).then_some(tabbed)
+        }) else {
+            return;
+        };
+        let Some(selected) = tabbed
+            .firstObject()
+            .and_then(|member| member.tabGroup()?.selectedWindow())
+        else {
+            return;
+        };
+        swap::still(|| {
+            for member in tabbed.iter().filter(|member| !std::ptr::eq(&**member, &*selected)) {
+                swap::hide(&member);
+            }
+        });
     }
 
     pub(super) fn merge(&self, target: &TabWindow, frames: &[Rc<TabWindow>]) {

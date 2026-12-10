@@ -29,19 +29,6 @@ pub(crate) struct Ivars {
     stale_loop: Cell<bool>,
 }
 
-thread_local! {
-    static BUILDING: Cell<bool> = const { Cell::new(false) };
-}
-
-/// Puts off the windows' key view loops until each is key, as AppKit lays out a joining window's whole view tree
-/// for it, also for tabs out of sight.
-pub(super) fn building<T>(build: impl FnOnce() -> T) -> T {
-    BUILDING.with(|building| {
-        let _building = ide_ui_common::util::FlagGuard::raise(building);
-        build()
-    })
-}
-
 define_class!(
     // SAFETY: NSWindow has no subclassing requirements and `TabNsWindow` does not implement Drop.
     #[unsafe(super(NSWindow))]
@@ -65,24 +52,39 @@ define_class!(
             guarded((), || self.on_window(|window, _| window.close_window()));
         }
 
+        /// AppKit lays out the window's whole view tree for the loop, on every switch of tabs, as the tab bar moves
+        /// into the window that comes; only keyboard navigation between controls needs the loop.
         #[unsafe(method(recalculateKeyViewLoop))]
         fn recalculate_key_view_loop(&self) {
-            if BUILDING.get() {
-                self.ivars().stale_loop.set(true);
-                return;
-            }
-            // SAFETY: The overridden method, which takes and returns nothing.
-            let () = unsafe { msg_send![super(self), recalculateKeyViewLoop] };
+            self.ivars().stale_loop.set(true);
         }
 
-        #[unsafe(method(becomeKeyWindow))]
-        fn become_key_window(&self) {
-            // SAFETY: The overridden method, which takes and returns nothing.
-            let () = unsafe { msg_send![super(self), becomeKeyWindow] };
-            if self.ivars().stale_loop.replace(false) {
-                // SAFETY: As above.
-                let () = unsafe { msg_send![super(self), recalculateKeyViewLoop] };
-            }
+        #[unsafe(method(selectNextKeyView:))]
+        fn select_next_key_view(&self, sender: Option<&AnyObject>) {
+            self.fresh_loop();
+            // SAFETY: The overridden method, which takes the sender and returns nothing.
+            let () = unsafe { msg_send![super(self), selectNextKeyView: sender] };
+        }
+
+        #[unsafe(method(selectPreviousKeyView:))]
+        fn select_previous_key_view(&self, sender: Option<&AnyObject>) {
+            self.fresh_loop();
+            // SAFETY: As above.
+            let () = unsafe { msg_send![super(self), selectPreviousKeyView: sender] };
+        }
+
+        #[unsafe(method(selectKeyViewFollowingView:))]
+        fn select_key_view_following(&self, view: Option<&NSView>) {
+            self.fresh_loop();
+            // SAFETY: The overridden method, which takes a view and returns nothing.
+            let () = unsafe { msg_send![super(self), selectKeyViewFollowingView: view] };
+        }
+
+        #[unsafe(method(selectKeyViewPrecedingView:))]
+        fn select_key_view_preceding(&self, view: Option<&NSView>) {
+            self.fresh_loop();
+            // SAFETY: As above.
+            let () = unsafe { msg_send![super(self), selectKeyViewPrecedingView: view] };
         }
 
         /// Only the windows of this tab's workspace share its tab group.
@@ -94,6 +96,13 @@ define_class!(
 );
 
 impl TabNsWindow {
+    fn fresh_loop(&self) {
+        if self.ivars().stale_loop.replace(false) {
+            // SAFETY: NSWindow's method, which takes and returns nothing.
+            let () = unsafe { msg_send![super(self), recalculateKeyViewLoop] };
+        }
+    }
+
     fn on_window(&self, act: impl FnOnce(&Rc<Window>, u64)) {
         if let Some(window) = crate::window::by_id(self.ivars().window) {
             act(&window, self.ivars().tab.get());
@@ -121,7 +130,7 @@ pub(crate) struct TabWindow {
     pub(crate) sidebar_view: Retained<NSView>,
     /// Stays with the tab when the window goes.
     content: Retained<NSView>,
-    body: Retained<NSView>,
+    pub(in crate::window) body: Retained<NSView>,
     sidebar_item: Retained<NSSplitViewItem>,
     split: Retained<NSSplitViewController>,
     width: Cell<f64>,
@@ -399,7 +408,7 @@ fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NS
     let this = TabNsWindow::alloc(mtm).set_ivars(Ivars {
         window,
         tab: Cell::new(tab),
-        stale_loop: Cell::new(false),
+        stale_loop: Cell::new(true),
     });
     // SAFETY: NSWindow's designated initializer, called once on the newly allocated window of the main thread.
     let this: Retained<TabNsWindow> = unsafe {

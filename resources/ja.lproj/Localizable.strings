@@ -22,6 +22,9 @@
 "ACP-Register" = "ACPレジストリ";
 "API-Schlüssel" = "APIキー";
 "API-Schlüssel für {}" = "{}のAPIキー";
+"API-Schlüssel hinzufügen" = "APIキーを追加";
+"API-Schlüssel hinzufügen …" = "APIキーを追加…";
+"API-Schlüssel, Abrechnung nach Tokens" = "APIキー、トークン単位の課金";
 "API-Schlüssel:" = "APIキー:";
 "Abbrechen" = "キャンセル";
 "Abbrechen …" = "キャンセル…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "キャッシュ読み込み: {}";
 "Cache geschrieben: {}" = "キャッシュ書き込み: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "ChatGPTのサブスクリプションでサインイン…";
 "Cherry-Pick abbrechen?" = "チェリーピックを中止しますか?";
 "Cherry-Pick läuft" = "チェリーピックを実行中";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Codeが巻き戻しを拒否しました: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Codeを起動できませんでした: {}";
 "Claude Code nicht gefunden" = "Claude Codeが見つかりません";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude CodeはAnthropicに次の内容を送信します: 入力した説明、このセッションの会話全体とそこに含まれるパス、秘匿化されたエラーログ。Anthropicアカウントがない場合は、代わりにレポートをZIPとしてこのMacに保存します。";
+"Claude-Abo anmelden …" = "Claudeのサブスクリプションでサインイン…";
 "Claude:" = "Claude:";
 "Code" = "コード";
 "Code an {} senden?" = "コードを{}に送信しますか?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "音声入力のフィールドはもう開いていません。テキストはクリップボードにあります。";
 "Das Gedächtnis wird noch aufgebaut." = "メモリはまだ作成中です。";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "アカウントにクレジットまたは適切なプランがありません";
+"Das Konto ließ sich nicht anlegen." = "アカウントを作成できませんでした。";
 "Das Modell hat die Antwort verweigert ({})." = "モデルが応答を拒否しました（{}）。";
 "Das Modell hat die Antwort verweigert." = "モデルが応答を拒否しました。";
 "Das Modell hat keine Nachricht geschrieben." = "モデルはメッセージを書きませんでした。";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "ページを表示していたプロセスがクラッシュしました。";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "リモートがプッシュを拒否しました。まずリモートの新しいコミットをプルしてください。";
 "Der Remote ist nicht erreichbar." = "リモートに接続できません。";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude ConsoleのキーはこのMacのキーチェーンに残ります。";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "このキーではこのモデルまたは機能を使用できません";
 "Der Schlüssel fehlt" = "キーがありません";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "platform.openai.comのキーはこのMacのキーチェーンに残り、Codexにはこのアカウントのフォルダにそのコピーが渡されます。";
 "Der Schlüsselbund lehnt ab: {}" = "キーチェーンが拒否しました: {}";
 "Der Server antwortet nicht." = "サーバが応答しません。";
 "Der Server braucht einen Namen." = "サーバには名前が必要です。";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "自分のメッセージ";
 "Eigene Schrift" = "カスタムフォント";
 "Eigener Agent" = "内蔵エージェント";
+"Eigenes Claude-Konto" = "自分のClaudeアカウント";
+"Eigenes Codex-Konto" = "自分のCodexアカウント";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "エージェントはログインシェルの PATH から起動し、ワークスペースからは決して起動しません。見つからない場合は、App がリクエストに応じてインストールしたバージョンから起動します。各エージェントは自身のサインインを使います。";
 "Ein Commit" = "コミット";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "フックはエージェントの権限でコマンドを実行します。";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "エージェントが複数のターンにわたって取り組む目標";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "独自のサーバはこれらのエージェントのすべてのセッションに適用されます。環境とヘッダはキーチェーンに保管されます。";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "新規ウインドウはワークスペースのフォルダで、新規ペインはアクティブなセッションのフォルダで開始します。新規タブは常にそのワークスペースのフォルダで開始します。";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "サインイン情報はゴミ箱に入れられ、APIキーはキーチェーンから削除されます。";
 "Eine Binärdatei hat keine Abschnitte." = "バイナリファイルにはハンクがありません。";
 "Eine Datei dieses Namens gibt es schon." = "この名前のファイルはすでにあります。";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "ファイルを読み書きできませんでした。";
@@ -919,9 +930,11 @@
 "Konflikte" = "競合";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "{}個のファイルに競合があります。エディタで解決してから、ファイルを解決済みとしてマークしてください。";
 "Konnte keinen Thread starten: {}" = "スレッドを開始できませんでした: {}";
+"Konten" = "アカウント";
 "Kontext" = "コンテキスト";
 "Kontext aufschlüsseln" = "コンテキストの内訳";
 "Konto" = "アカウント";
+"Konto „{}“ entfernen?" = "アカウント“{}”を削除しますか?";
 "Kopieren" = "コピー";
 "Kopiermodus" = "コピーモード";
 "Kopiermodus: Block" = "コピーモード：ブロック";
@@ -1001,6 +1014,7 @@
 "Maximal" = "最大";
 "Mehr als {} Treffer — Suche eingrenzen" = "結果が{}件を超えています — 検索を絞り込んでください";
 "Mehrere Einträge durch Leerzeichen trennen." = "複数の項目はスペースで区切ります。";
+"Mehrere Konten verwenden" = "複数のアカウントを使用";
 "Mehrzeiliges Einsetzen vorher zeigen" = "複数行のペーストを先に表示";
 "Meine behalten" = "自分の方を残す";
 "Meiste Tokens an einem Tag" = "1日の最多トークン数";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "メッセージ";
 "Nachrichten nach Art" = "種類別のメッセージ";
 "Name" = "名前";
+"Name des ChatGPT-Abos" = "ChatGPTのサブスクリプションの名前";
+"Name des Claude-Abos" = "Claudeのサブスクリプションの名前";
 "Name:" = "名前：";
 "Navigation" = "ナビゲーション";
 "Nein" = "いいえ";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "{} への接続に失敗しました";
 "Verbindung zu {} getrennt" = "{} との接続が切れました";
 "Verbrauch" = "使用量";
+"Verbrauch wird gelesen …" = "使用量を読み込み中…";
 "Verbunden" = "接続済み";
 "Verdichte …" = "圧縮中…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "圧縮に失敗したため、スレッドは圧縮せずに続行します: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "サブエージェントとバックグラウンドプロセスを表示します";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "iCloud アカウントを通じてこの Mac のワークスペースを iPhone アプリに表示し、そのコマンドを受け付けます。オフにすると、この Mac は iCloud に何も書き込みません。";
 "Zeigt die Änderungen im Git-Panel" = "Gitパネルで変更を表示します";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "ツールバーにアカウントメニューを表示し、ClaudeとCodexについて自分のサインイン、ほかのサブスクリプション、APIキーを切り替えられるようにします。新しいスレッドは選択したアカウントで実行されます。";
 "Zeigt, womit die Sitzung läuft" = "セッションの実行環境を表示";
 "Zeile des Cursors hervorheben" = "カーソルのある行をハイライト";
 "Zeile {} der Anfrage" = "リクエストの{}行目";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}”をゴミ箱に入れられませんでした: {}";
 "„{}“ lässt sich nicht öffnen." = "“{}”を開けません。";
 "„{}“ nennt keinen Host." = "“{}”にホストが含まれていません。";
+"„{}“ umbenennen" = "“{}”の名前を変更";
 "„{}“ wurde auf der Platte gelöscht." = "“{}”はディスク上で削除されました。";
 "„{}“ wurde außerhalb geändert." = "“{}”はほかの場所で変更されました。";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}”は削除されました。内容を破棄しますか?";

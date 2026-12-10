@@ -22,6 +22,9 @@
 "ACP-Register" = "מרשם ACP";
 "API-Schlüssel" = "מפתח API";
 "API-Schlüssel für {}" = "מפתח API עבור {}";
+"API-Schlüssel hinzufügen" = "הוספת מפתח API";
+"API-Schlüssel hinzufügen …" = "הוספת מפתח API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "מפתח API, חיוב לפי טוקנים";
 "API-Schlüssel:" = "מפתחות API:";
 "Abbrechen" = "ביטול";
 "Abbrechen …" = "ביטול…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "נקרא מהמטמון: {}";
 "Cache geschrieben: {}" = "נכתב למטמון: {}";
 "ChatGPT ({})" = "‏ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "התחברות עם מינוי ChatGPT…";
 "Cherry-Pick abbrechen?" = "להפסיק את ה-Cherry-Pick?";
 "Cherry-Pick läuft" = "‏Cherry-Pick בתהליך";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "‏Claude Code דחה את החזרה לאחור: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "לא ניתן היה להפעיל את Claude Code: {}";
 "Claude Code nicht gefunden" = "‏Claude Code לא נמצא";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "‏Claude Code שולח ל-Anthropic: את התיאור, את כל השיחה של הסשן הזה עם הנתיבים שבה, ואת יומן השגיאות שלו לאחר ניקוי. ללא חשבון Anthropic הוא שומר במקום זאת את הדיווח כקובץ ZIP ב-Mac הזה.";
+"Claude-Abo anmelden …" = "התחברות עם מינוי Claude…";
 "Claude:" = "Claude:";
 "Code" = "קוד";
 "Code an {} senden?" = "לשלוח קוד אל {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "שדה ההכתבה כבר אינו פתוח. המלל נמצא בלוח העריכה.";
 "Das Gedächtnis wird noch aufgebaut." = "הזיכרון עדיין נבנה.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "בחשבון אין יתרה או תוכנית מתאימה";
+"Das Konto ließ sich nicht anlegen." = "לא ניתן היה ליצור את החשבון.";
 "Das Modell hat die Antwort verweigert ({})." = "המודל סירב לענות ({}).";
 "Das Modell hat die Antwort verweigert." = "המודל סירב לענות.";
 "Das Modell hat keine Nachricht geschrieben." = "המודל לא כתב הודעה.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "התהליך שהציג את העמוד קרס.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "ה-Remote דחה את ה-Push. יש למשוך תחילה את ה-Commits החדשים שלו (Pull).";
 "Der Remote ist nicht erreichbar." = "לא ניתן להגיע ל-Remote.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "המפתח מ-Claude Console נשאר בצרור המפתחות של Mac זה.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "המפתח אינו מורשה להשתמש במודל או בתכונה הזו";
 "Der Schlüssel fehlt" = "המפתח חסר";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "המפתח מ-platform.openai.com נשאר בצרור המפתחות של Mac זה, ו-Codex מקבל עותק שלו בתיקייה של חשבון זה.";
 "Der Schlüsselbund lehnt ab: {}" = "צרור המפתחות מסרב: {}";
 "Der Server antwortet nicht." = "השרת אינו מגיב.";
 "Der Server braucht einen Namen." = "השרת צריך שם.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "ההודעות שלך";
 "Eigene Schrift" = "גופן מותאם";
 "Eigener Agent" = "סוכן מובנה";
+"Eigenes Claude-Konto" = "חשבון Claude שלי";
+"Eigenes Codex-Konto" = "חשבון Codex שלי";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "סוכן מופעל מה-PATH של מעטפת ההתחברות, לעולם לא מסביבת העבודה, ואחרת מהגרסה שהאפליקציה התקינה לבקשתך. כל אחד משתמש בהתחברות משלו.";
 "Ein Commit" = "‏Commit אחד";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "ה-Hook מריץ את הפקודה שלו עם ההרשאות של הסוכן.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "יעד שהסוכן עובד עליו לאורך כמה סבבים";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "שרת משלך חל על כל סשן של הסוכנים האלה; הסביבה והכותרות שלו נשמרות בצרור המפתחות.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "חלון חדש מתחיל בתיקיית סביבת העבודה, חלונית חדשה בתיקייה של ההפעלה הפעילה. כרטיסיות חדשות מתחילות תמיד בתיקיית סביבת העבודה שלהן.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "התחברות מועברת לפח, מפתח API נמחק מצרור המפתחות.";
 "Eine Binärdatei hat keine Abschnitte." = "לקובץ בינארי אין קטעים.";
 "Eine Datei dieses Namens gibt es schon." = "כבר קיים קובץ בשם זה.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "לא ניתן היה לקרוא או לכתוב קובץ.";
@@ -919,9 +930,11 @@
 "Konflikte" = "התנגשויות";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "התנגשויות ב-{} קבצים. יש לפתור אותן בעורך ולאחר מכן לסמן את הקבצים כנפתרו.";
 "Konnte keinen Thread starten: {}" = "לא ניתן להפעיל תהליכון: {}";
+"Konten" = "חשבונות";
 "Kontext" = "הקשר";
 "Kontext aufschlüsseln" = "פירוט ההקשר";
 "Konto" = "חשבון";
+"Konto „{}“ entfernen?" = "להסיר את החשבון ״{}״?";
 "Kopieren" = "העתקה";
 "Kopiermodus" = "מצב העתקה";
 "Kopiermodus: Block" = "מצב העתקה: בלוק";
@@ -1001,6 +1014,7 @@
 "Maximal" = "מרבי";
 "Mehr als {} Treffer — Suche eingrenzen" = "יותר מ-{} תוצאות — יש לצמצם את החיפוש";
 "Mehrere Einträge durch Leerzeichen trennen." = "הפרידו בין כמה רשומות ברווחים.";
+"Mehrere Konten verwenden" = "שימוש בכמה חשבונות";
 "Mehrzeiliges Einsetzen vorher zeigen" = "הצגה מראש של הדבקה מרובת שורות";
 "Meine behalten" = "השארת הגירסה שלי";
 "Meiste Tokens an einem Tag" = "הכי הרבה טוקנים ביום אחד";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "הודעות";
 "Nachrichten nach Art" = "הודעות לפי סוג";
 "Name" = "שם";
+"Name des ChatGPT-Abos" = "שם המינוי ל-ChatGPT";
+"Name des Claude-Abos" = "שם המינוי ל-Claude";
 "Name:" = "שם:";
 "Navigation" = "ניווט";
 "Nein" = "לא";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "החיבור אל {} נכשל";
 "Verbindung zu {} getrennt" = "החיבור אל {} נותק";
 "Verbrauch" = "צריכה";
+"Verbrauch wird gelesen …" = "קורא את הצריכה…";
 "Verbunden" = "מחובר";
 "Verdichte …" = "דוחס…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "הדחיסה נכשלה, והשרשור ממשיך ללא דחיסה: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "מציג סוכני משנה ותהליכים ברקע";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "מציג לאפליקציית ה-iPhone את סביבות העבודה של ה-Mac הזה דרך חשבון ה-iCloud שלך ומקבל את הפקודות שלה. כשכבוי, ה-Mac הזה לא כותב עוד דבר ל-iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "מציג את השינויים בחלונית Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "מציג בסרגל הכלים תפריט חשבונות שבו אתה עובר עבור Claude ו-Codex בין ההתחברות שלך, מינויים נוספים ומפתחות API. שרשורים חדשים פועלים עם החשבון שנבחר.";
 "Zeigt, womit die Sitzung läuft" = "מציג עם מה הסשן פועל";
 "Zeile des Cursors hervorheben" = "הדגש את שורת הסמן";
 "Zeile {} der Anfrage" = "שורה {} בבקשה";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "לא ניתן היה להעביר את ״{}״ לפח: {}";
 "„{}“ lässt sich nicht öffnen." = "לא ניתן לפתוח את ״{}״.";
 "„{}“ nennt keinen Host." = "״{}״ אינו מציין מארח.";
+"„{}“ umbenennen" = "שינוי השם של ״{}״";
 "„{}“ wurde auf der Platte gelöscht." = "״{}״ נמחק מהדיסק.";
 "„{}“ wurde außerhalb geändert." = "״{}״ שונה מחוץ ליישום.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "״{}״ נמחק. לוותר על התוכן שלו?";

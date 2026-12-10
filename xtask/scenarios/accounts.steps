@@ -1,0 +1,9 @@
+# Several agent accounts (E221): the setting puts the account menu into the toolbar after the activity and takes it out.
+toolbar:off
+expectnotout:accounts
+setting:agent.accounts=true
+toolbar:on
+expectout:activity, accounts
+setting:agent.accounts=false
+toolbar:off-again
+expectnotout:accounts

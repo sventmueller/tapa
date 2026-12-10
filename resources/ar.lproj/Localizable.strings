@@ -22,6 +22,9 @@
 "ACP-Register" = "فهرس ACP";
 "API-Schlüssel" = "مفتاح API";
 "API-Schlüssel für {}" = "مفتاح API لـ {}";
+"API-Schlüssel hinzufügen" = "إضافة مفتاح API";
+"API-Schlüssel hinzufügen …" = "إضافة مفتاح API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "مفتاح API، الفوترة حسب الرموز المميزة";
 "API-Schlüssel:" = "مفاتيح API:";
 "Abbrechen" = "إلغاء";
 "Abbrechen …" = "إلغاء…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "قراءة من ذاكرة التخزين المؤقت: {}";
 "Cache geschrieben: {}" = "كتابة إلى ذاكرة التخزين المؤقت: {}";
 "ChatGPT ({})" = "‏ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "تسجيل الدخول باشتراك ChatGPT…";
 "Cherry-Pick abbrechen?" = "هل تريد إلغاء Cherry-Pick؟";
 "Cherry-Pick läuft" = "عملية Cherry-Pick قيد التنفيذ";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "رفض Claude Code الإرجاع: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "تعذّر بدء Claude Code: {}";
 "Claude Code nicht gefunden" = "لم يتم العثور على Claude Code";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "يرسل Claude Code إلى Anthropic: وصفك، والمحادثة الكاملة لهذه الجلسة مع المسارات الواردة فيها، وسجل أخطائه بعد تنقيحه. وبدون حساب Anthropic يحفظ التقرير بدلًا من ذلك كملف ZIP على جهاز Mac هذا.";
+"Claude-Abo anmelden …" = "تسجيل الدخول باشتراك Claude…";
 "Claude:" = "Claude:";
 "Code" = "رمز برمجي";
 "Code an {} senden?" = "هل تريد إرسال الشيفرة إلى {}؟";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "حقل الإملاء لم يعد مفتوحًا. النص موجود في الحافظة.";
 "Das Gedächtnis wird noch aufgebaut." = "لا تزال الذاكرة قيد الإنشاء.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "لا يوجد في الحساب رصيد أو خطة اشتراك مناسبة";
+"Das Konto ließ sich nicht anlegen." = "تعذّر إنشاء الحساب.";
 "Das Modell hat die Antwort verweigert ({})." = "رفض النموذج الإجابة ({}).";
 "Das Modell hat die Antwort verweigert." = "رفض النموذج الإجابة.";
 "Das Modell hat keine Nachricht geschrieben." = "لم يكتب النموذج أي رسالة.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "تعطلت العملية التي كانت تعرض الصفحة.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "رفض المستودع البعيد عملية Push. اجلب عمليات Commit الجديدة منه أولًا (Pull).";
 "Der Remote ist nicht erreichbar." = "يتعذّر الوصول إلى المستودع البعيد.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "يبقى المفتاح من Claude Console في سلسلة المفاتيح على جهاز Mac هذا.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "لا يُسمح للمفتاح باستخدام هذا النموذج أو هذه الميزة";
 "Der Schlüssel fehlt" = "المفتاح مفقود";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "يبقى المفتاح من platform.openai.com في سلسلة المفاتيح على جهاز Mac هذا، ويحصل Codex على نسخة منه في مجلد هذا الحساب.";
 "Der Schlüsselbund lehnt ab: {}" = "ترفض سلسلة المفاتيح: {}";
 "Der Server antwortet nicht." = "الخادم لا يستجيب.";
 "Der Server braucht einen Namen." = "يحتاج الخادم إلى اسم.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "رسائلك";
 "Eigene Schrift" = "خط مخصص";
 "Eigener Agent" = "الوكيل المدمج";
+"Eigenes Claude-Konto" = "حساب Claude الخاص بي";
+"Eigenes Codex-Konto" = "حساب Codex الخاص بي";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "يبدأ الوكيل من PATH الخاص بصدفة تسجيل الدخول، ولا يبدأ أبدًا من مساحة العمل، وإلا فمن الإصدار الذي ثبّته التطبيق بناءً على طلبك. يستخدم كل وكيل تسجيل دخوله الخاص.";
 "Ein Commit" = "‏Commit واحد";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "ينفّذ الخطاف أمره بأذونات الوكيل.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "هدف يعمل عليه الوكيل على مدى عدة أدوار";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "يسري خادمك الخاص على كل جلسة لهؤلاء الوكلاء؛ وتُحفظ بيئته وترويساته في سلسلة المفاتيح.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "تبدأ النافذة الجديدة في مجلد مساحة العمل، والجزء الجديد في مجلد الجلسة النشطة. تبدأ علامات التبويب الجديدة دائمًا في مجلد مساحة عملها.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "يُنقل تسجيل الدخول إلى سلة المهملات، ويُحذف مفتاح API من سلسلة المفاتيح.";
 "Eine Binärdatei hat keine Abschnitte." = "لا يحتوي الملف الثنائي على مقاطع.";
 "Eine Datei dieses Namens gibt es schon." = "يوجد ملف بهذا الاسم بالفعل.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "تعذّرت قراءة ملف أو الكتابة فيه.";
@@ -919,9 +930,11 @@
 "Konflikte" = "التعارضات";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "تعارضات في {} من الملفات. قم بحلها في المحرر، ثم ضع علامة على الملفات كمحلولة.";
 "Konnte keinen Thread starten: {}" = "تعذّر بدء سلسلة تنفيذ: {}";
+"Konten" = "الحسابات";
 "Kontext" = "السياق";
 "Kontext aufschlüsseln" = "تفصيل السياق";
 "Konto" = "الحساب";
+"Konto „{}“ entfernen?" = "هل تريد إزالة الحساب “{}”؟";
 "Kopieren" = "نسخ";
 "Kopiermodus" = "وضع النسخ";
 "Kopiermodus: Block" = "وضع النسخ: كتلة";
@@ -1001,6 +1014,7 @@
 "Maximal" = "أقصى";
 "Mehr als {} Treffer — Suche eingrenzen" = "أكثر من {} نتيجة — ضيّق نطاق البحث";
 "Mehrere Einträge durch Leerzeichen trennen." = "افصل بين عدة إدخالات بمسافات.";
+"Mehrere Konten verwenden" = "استخدام عدة حسابات";
 "Mehrzeiliges Einsetzen vorher zeigen" = "عرض اللصق متعدد الأسطر أولًا";
 "Meine behalten" = "الاحتفاظ بنسختي";
 "Meiste Tokens an einem Tag" = "أكبر عدد من الرموز المميزة في يوم واحد";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "الرسائل";
 "Nachrichten nach Art" = "الرسائل حسب النوع";
 "Name" = "الاسم";
+"Name des ChatGPT-Abos" = "اسم اشتراك ChatGPT";
+"Name des Claude-Abos" = "اسم اشتراك Claude";
 "Name:" = "الاسم:";
 "Navigation" = "التنقل";
 "Nein" = "لا";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "فشل الاتصال بـ {}";
 "Verbindung zu {} getrennt" = "انقطع الاتصال بـ {}";
 "Verbrauch" = "الاستهلاك";
+"Verbrauch wird gelesen …" = "جارٍ قراءة الاستهلاك…";
 "Verbunden" = "متصل";
 "Verdichte …" = "جارٍ الضغط…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "فشل الضغط، وتستمر السلسلة دون ضغط: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "يعرض الوكلاء الفرعيين والعمليات في الخلفية";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "يعرض مساحات العمل على هذا الـMac لتطبيق iPhone عبر حساب iCloud الخاص بك ويستقبل أوامره. عند الإيقاف لا يكتب هذا الـMac شيئًا في iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "يعرض التغييرات في لوحة Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "يعرض قائمة حسابات في شريط الأدوات تتيح لك التبديل في Claude وCodex بين تسجيل دخولك الخاص والاشتراكات الأخرى ومفاتيح API. تعمل السلاسل الجديدة بالحساب المختار.";
 "Zeigt, womit die Sitzung läuft" = "يعرض ما تعمل به الجلسة";
 "Zeile des Cursors hervorheben" = "تمييز سطر المؤشر";
 "Zeile {} der Anfrage" = "السطر {} من الطلب";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "تعذّر نقل “{}” إلى سلة المهملات: {}";
 "„{}“ lässt sich nicht öffnen." = "يتعذّر فتح “{}”.";
 "„{}“ nennt keinen Host." = "لا يذكر “{}” أي مضيف.";
+"„{}“ umbenennen" = "إعادة تسمية “{}”";
 "„{}“ wurde auf der Platte gelöscht." = "تم حذف “{}” من القرص.";
 "„{}“ wurde außerhalb geändert." = "تم تغيير “{}” في مكان آخر.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "تم حذف “{}”. هل تريد تجاهل محتواه؟";

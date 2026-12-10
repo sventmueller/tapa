@@ -28,15 +28,17 @@ impl Window {
     /// workspace off screen.
     pub(super) fn exchange(&self, tabs: &[Rc<Tab>], replacing: &TabWindow, front: &TabWindow) {
         self.sync_group_order(replacing);
-        let coming: Vec<Rc<TabWindow>> = super::frame::building(|| {
-            for tab in tabs {
-                self.frames.build_waiting(tab, self.selected_tab_id());
-            }
-            tabs.iter()
-                .filter_map(|tab| self.frames.of(tab.id))
-                .filter(|frame| !frame.is_shown())
-                .collect()
-        });
+        if let Some(workspace) = tabs.first().and_then(|tab| self.workspaces.of_tab(tab.id)) {
+            self.frames.loosen(workspace.id);
+        }
+        for tab in tabs {
+            self.frames.build_waiting(tab, self.selected_tab_id());
+        }
+        let coming: Vec<Rc<TabWindow>> = tabs
+            .iter()
+            .filter_map(|tab| self.frames.of(tab.id))
+            .filter(|frame| !frame.is_shown())
+            .collect();
         let frames = self.frames.all();
         let leaving: Vec<(Retained<NSWindow>, Rc<TabWindow>)> = replacing
             .group()
@@ -50,36 +52,34 @@ impl Window {
             return;
         };
         let look = replacing.look();
-        super::frame::building(|| {
-            still(|| {
-                let mut last = first.clone();
-                for (index, (shell, own)) in leaving.iter().enumerate() {
-                    if let Some(coming) = coming.get(index) {
-                        trade(own, coming);
-                        last = shell.clone();
-                    } else {
-                        own.move_to(&empty(self.mtm, self.id(), shell.frame()));
-                        own.hide();
-                        discard(shell);
-                    }
+        still(|| {
+            let mut last = first.clone();
+            for (index, (shell, own)) in leaving.iter().enumerate() {
+                if let Some(coming) = coming.get(index) {
+                    trade(own, coming);
+                    last = shell.clone();
+                } else {
+                    own.move_to(&empty(self.mtm, self.id(), shell.frame()));
+                    own.hide();
+                    discard(shell);
                 }
-                for frame in coming.iter().skip(leaving.len()) {
-                    let old = frame.ns();
-                    let fresh = empty(self.mtm, self.id(), first.frame());
-                    frame.move_to(&fresh);
-                    discard(&old);
-                    // A fresh window joins a full-screen tab group, one ordered out before does not.
-                    last.addTabbedWindow_ordered(&fresh, NSWindowOrderingMode::Above);
-                    last = fresh;
-                }
-                for frame in &coming {
-                    frame.apply(look);
-                    frame.ns().setExcludedFromWindowsMenu(false);
-                }
-                if let Some(group) = front.ns().tabGroup() {
-                    group.setSelectedWindow(Some(&front.ns()));
-                }
-            });
+            }
+            for frame in coming.iter().skip(leaving.len()) {
+                let old = frame.ns();
+                let fresh = empty(self.mtm, self.id(), first.frame());
+                frame.move_to(&fresh);
+                discard(&old);
+                // A fresh window joins a full-screen tab group, one ordered out before does not.
+                last.addTabbedWindow_ordered(&fresh, NSWindowOrderingMode::Above);
+                last = fresh;
+            }
+            for frame in &coming {
+                frame.apply(look);
+                frame.ns().setExcludedFromWindowsMenu(false);
+            }
+            if let Some(group) = front.ns().tabGroup() {
+                group.setSelectedWindow(Some(&front.ns()));
+            }
         });
         front.ns().makeKeyAndOrderFront(None);
         self.went_away(replacing.workspace);

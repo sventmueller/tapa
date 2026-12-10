@@ -22,6 +22,9 @@
 "ACP-Register" = "Registre ACP";
 "API-Schlüssel" = "Clé d’API";
 "API-Schlüssel für {}" = "Clé d’API pour {}";
+"API-Schlüssel hinzufügen" = "Ajouter une clé d’API";
+"API-Schlüssel hinzufügen …" = "Ajouter une clé d’API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Clé d’API, facturation au nombre de jetons";
 "API-Schlüssel:" = "Clés d’API :";
 "Abbrechen" = "Annuler";
 "Abbrechen …" = "Annuler…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Cache lu : {}";
 "Cache geschrieben: {}" = "Cache écrit : {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Se connecter avec un abonnement ChatGPT…";
 "Cherry-Pick abbrechen?" = "Interrompre le cherry-pick ?";
 "Cherry-Pick läuft" = "Cherry-pick en cours";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code a refusé le retour en arrière : {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Impossible de démarrer Claude Code : {}";
 "Claude Code nicht gefunden" = "Claude Code introuvable";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code envoie à Anthropic : votre description, toute la conversation de cette session avec les chemins qu’elle contient, et son journal d’erreurs expurgé. Sans compte Anthropic, il enregistre plutôt le rapport sous forme de ZIP sur ce Mac.";
+"Claude-Abo anmelden …" = "Se connecter avec un abonnement Claude…";
 "Claude:" = "Claude :";
 "Code" = "Code";
 "Code an {} senden?" = "Envoyer le code à {} ?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Le champ de la dictée n’est plus ouvert. Le texte se trouve dans le presse-papiers.";
 "Das Gedächtnis wird noch aufgebaut." = "La mémoire est encore en cours de constitution.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Le compte n’a pas de crédit ou pas d’abonnement adapté";
+"Das Konto ließ sich nicht anlegen." = "Impossible de créer le compte.";
 "Das Modell hat die Antwort verweigert ({})." = "Le modèle a refusé de répondre ({}).";
 "Das Modell hat die Antwort verweigert." = "Le modèle a refusé de répondre.";
 "Das Modell hat keine Nachricht geschrieben." = "Le modèle n’a écrit aucun message.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Le processus qui affichait la page s’est arrêté inopinément.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Le dépôt distant a refusé le push. Récupérez d’abord ses nouveaux commits (Pull).";
 "Der Remote ist nicht erreichbar." = "Le dépôt distant est inaccessible.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "La clé de la Claude Console reste dans le trousseau de ce Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "La clé n’est pas autorisée à utiliser ce modèle ou cette fonctionnalité";
 "Der Schlüssel fehlt" = "La clé est manquante";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "La clé de platform.openai.com reste dans le trousseau de ce Mac, et Codex en reçoit une copie dans le dossier de ce compte.";
 "Der Schlüsselbund lehnt ab: {}" = "Le trousseau refuse : {}";
 "Der Server antwortet nicht." = "Le serveur ne répond pas.";
 "Der Server braucht einen Namen." = "Le serveur a besoin d’un nom.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Vos messages";
 "Eigene Schrift" = "Police personnalisée";
 "Eigener Agent" = "Agent intégré";
+"Eigenes Claude-Konto" = "Mon compte Claude";
+"Eigenes Codex-Konto" = "Mon compte Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Un agent démarre depuis le PATH du shell de connexion, jamais depuis l’espace de travail, ou sinon depuis la version que l’app a installée à ta demande. Chacun utilise sa propre connexion.";
 "Ein Commit" = "Un commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Un hook exécute sa commande avec les autorisations de l’agent.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Un objectif sur lequel l’agent travaille pendant plusieurs tours";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Votre propre serveur s’applique à chaque session de ces agents ; son environnement et ses en-têtes sont conservés dans le trousseau.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Une nouvelle fenêtre démarre dans le dossier de l’espace de travail, une nouvelle sous-fenêtre dans celui de la session active. Les nouveaux onglets démarrent toujours dans le dossier de leur espace de travail.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Une connexion est placée dans la corbeille, une clé d’API est supprimée du trousseau.";
 "Eine Binärdatei hat keine Abschnitte." = "Un fichier binaire n’a pas de blocs.";
 "Eine Datei dieses Namens gibt es schon." = "Un fichier portant ce nom existe déjà.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Impossible de lire ou d’écrire un fichier.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Conflits";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Conflits dans {} fichiers. Résolvez-les dans l’éditeur, puis marquez les fichiers comme résolus.";
 "Konnte keinen Thread starten: {}" = "Impossible de démarrer un fil d’exécution : {}";
+"Konten" = "Comptes";
 "Kontext" = "Contexte";
 "Kontext aufschlüsseln" = "Détailler le contexte";
 "Konto" = "Compte";
+"Konto „{}“ entfernen?" = "Supprimer le compte « {} » ?";
 "Kopieren" = "Copier";
 "Kopiermodus" = "Mode copie";
 "Kopiermodus: Block" = "Mode copie : bloc";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maximal";
 "Mehr als {} Treffer — Suche eingrenzen" = "Plus de {} résultats — affinez la recherche";
 "Mehrere Einträge durch Leerzeichen trennen." = "Séparez plusieurs entrées par des espaces.";
+"Mehrere Konten verwenden" = "Utiliser plusieurs comptes";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Afficher d’abord les collages de plusieurs lignes";
 "Meine behalten" = "Conserver la mienne";
 "Meiste Tokens an einem Tag" = "Le plus de jetons en un jour";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Messages";
 "Nachrichten nach Art" = "Messages par type";
 "Name" = "Nom";
+"Name des ChatGPT-Abos" = "Nom de l’abonnement ChatGPT";
+"Name des Claude-Abos" = "Nom de l’abonnement Claude";
 "Name:" = "Nom :";
 "Navigation" = "Navigation";
 "Nein" = "Non";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Échec de la connexion à {}";
 "Verbindung zu {} getrennt" = "Connexion à {} perdue";
 "Verbrauch" = "Consommation";
+"Verbrauch wird gelesen …" = "Lecture de la consommation…";
 "Verbunden" = "Connecté";
 "Verdichte …" = "Compactage…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Échec du compactage ; le fil continue sans être compacté : {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Affiche les sous-agents et les processus en arrière-plan";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Montre les espaces de travail de ce Mac à l'app iPhone via votre compte iCloud et accepte ses commandes. Désactivé, ce Mac n'écrit plus rien dans iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Affiche les modifications dans le panneau Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Affiche dans la barre d’outils un menu des comptes qui vous permet de basculer, pour Claude et Codex, entre votre propre connexion, d’autres abonnements et des clés d’API. Les nouveaux fils utilisent le compte choisi.";
 "Zeigt, womit die Sitzung läuft" = "Indique avec quoi la session s’exécute";
 "Zeile des Cursors hervorheben" = "Mettre en évidence la ligne du curseur";
 "Zeile {} der Anfrage" = "ligne {} de la requête";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Impossible de placer « {} » dans la corbeille : {}";
 "„{}“ lässt sich nicht öffnen." = "Impossible d’ouvrir « {} ».";
 "„{}“ nennt keinen Host." = "« {} » n’indique aucun hôte.";
+"„{}“ umbenennen" = "Renommer « {} »";
 "„{}“ wurde auf der Platte gelöscht." = "« {} » a été supprimé du disque.";
 "„{}“ wurde außerhalb geändert." = "« {} » a été modifié ailleurs.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "« {} » a été supprimé. Abandonner son contenu ?";

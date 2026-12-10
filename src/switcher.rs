@@ -31,7 +31,16 @@ impl Destination {
                     select(&window, id);
                 }
             }
-            Self::File(workspace, path) => crate::editor_tab::open_in(workspace, &path, false),
+            Self::File(workspace, path) => {
+                if let Some((window, _)) = crate::window::with_workspace(workspace.get())
+                    && window
+                        .selected_workspace()
+                        .is_none_or(|front| front.id != workspace.get())
+                {
+                    window.select_workspace(workspace.get());
+                }
+                crate::editor_tab::open_in(workspace, &path, false);
+            }
         }
     }
 }

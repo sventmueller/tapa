@@ -22,6 +22,9 @@
 "ACP-Register" = "ACP Registry";
 "API-Schlüssel" = "API key";
 "API-Schlüssel für {}" = "API Key for {}";
+"API-Schlüssel hinzufügen" = "Add API Key";
+"API-Schlüssel hinzufügen …" = "Add API Key…";
+"API-Schlüssel, Abrechnung nach Tokens" = "API key, billed per token";
 "API-Schlüssel:" = "API keys:";
 "Abbrechen" = "Cancel";
 "Abbrechen …" = "Cancel…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Cache read: {}";
 "Cache geschrieben: {}" = "Cache write: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Sign In to a ChatGPT Subscription…";
 "Cherry-Pick abbrechen?" = "Abort cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick in progress";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code refused the rewind: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code could not start: {}";
 "Claude Code nicht gefunden" = "Claude Code Not Found";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code sends to Anthropic: your description, this session’s whole conversation with the paths in it, and its redacted error log. Without an Anthropic account it saves the report as a ZIP on this Mac instead.";
+"Claude-Abo anmelden …" = "Sign In to a Claude Subscription…";
 "Claude:" = "Claude:";
 "Code" = "Code";
 "Code an {} senden?" = "Send code to {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "The field of the dictation is no longer open. The text is on the clipboard.";
 "Das Gedächtnis wird noch aufgebaut." = "The memory is still being built.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "The account has no credit or no plan for this";
+"Das Konto ließ sich nicht anlegen." = "The account could not be created.";
 "Das Modell hat die Antwort verweigert ({})." = "The model declined to answer ({}).";
 "Das Modell hat die Antwort verweigert." = "The model declined to answer.";
 "Das Modell hat keine Nachricht geschrieben." = "The model wrote no message.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "The process that showed the page crashed.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "The remote rejected the push. Pull its new commits first.";
 "Der Remote ist nicht erreichbar." = "The remote cannot be reached.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "The key from the Claude Console stays in this Mac's keychain.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "The key may not use this model or feature";
 "Der Schlüssel fehlt" = "The key is missing";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "The key from platform.openai.com stays in this Mac's keychain, and Codex gets a copy in this account's folder.";
 "Der Schlüsselbund lehnt ab: {}" = "The keychain refuses: {}";
 "Der Server antwortet nicht." = "The server doesn’t respond.";
 "Der Server braucht einen Namen." = "The server needs a name.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Your messages";
 "Eigene Schrift" = "Own font";
 "Eigener Agent" = "Own Agent";
+"Eigenes Claude-Konto" = "My Claude Account";
+"Eigenes Codex-Konto" = "My Codex Account";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "An agent starts from the login shell’s PATH, never from the workspace, or else from the version the app installed at your request. Each uses its own sign-in.";
 "Ein Commit" = "A Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "A hook runs its command with the agent’s permissions.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "A goal the agent works on over several turns";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Your own server applies to every session of these agents; its environment and headers are kept in the keychain.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "A new window starts in the workspace’s folder, a new pane in that of the active session. New tabs always start in their workspace’s folder.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "A sign-in goes to the Trash; an API key is deleted from the keychain.";
 "Eine Binärdatei hat keine Abschnitte." = "A binary file has no hunks.";
 "Eine Datei dieses Namens gibt es schon." = "A file with this name already exists.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "A file could not be read or written.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Conflicts";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Conflicts in {} files. Resolve them in the editor, then mark the files as resolved.";
 "Konnte keinen Thread starten: {}" = "Could not start a thread: {}";
+"Konten" = "Accounts";
 "Kontext" = "Context";
 "Kontext aufschlüsseln" = "Break Down the Context";
 "Konto" = "Account";
+"Konto „{}“ entfernen?" = "Remove the account “{}”?";
 "Kopieren" = "Copy";
 "Kopiermodus" = "Copy Mode";
 "Kopiermodus: Block" = "Copy Mode: Block";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Max";
 "Mehr als {} Treffer — Suche eingrenzen" = "More than {} matches — narrow the search";
 "Mehrere Einträge durch Leerzeichen trennen." = "Separate several entries with spaces.";
+"Mehrere Konten verwenden" = "Use Several Accounts";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Show multi-line pastes first";
 "Meine behalten" = "Keep Mine";
 "Meiste Tokens an einem Tag" = "Most Tokens in a Day";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Messages";
 "Nachrichten nach Art" = "Messages by kind";
 "Name" = "Name";
+"Name des ChatGPT-Abos" = "Name of the ChatGPT Subscription";
+"Name des Claude-Abos" = "Name of the Claude Subscription";
 "Name:" = "Name:";
 "Navigation" = "Navigation";
 "Nein" = "No";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Connection to {} failed";
 "Verbindung zu {} getrennt" = "Connection to {} lost";
 "Verbrauch" = "Usage";
+"Verbrauch wird gelesen …" = "Reading usage…";
 "Verbunden" = "Connected";
 "Verdichte …" = "Compacting…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Compacting failed; the thread goes on uncompacted: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Shows subagents and background processes";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Shows this Mac's workspaces to the iPhone app through your iCloud account and takes its commands. Off, this Mac writes nothing more to iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Shows the changes in the Git panel";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Shows an account menu in the toolbar that switches Claude and Codex between your own sign-in, further subscriptions and API keys. New threads run with the chosen account.";
 "Zeigt, womit die Sitzung läuft" = "Shows what the session runs with";
 "Zeile des Cursors hervorheben" = "Highlight the cursor’s line";
 "Zeile {} der Anfrage" = "line {} of the request";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” could not be moved to the Trash: {}";
 "„{}“ lässt sich nicht öffnen." = "“{}” can’t be opened.";
 "„{}“ nennt keinen Host." = "“{}” names no host.";
+"„{}“ umbenennen" = "Rename “{}”";
 "„{}“ wurde auf der Platte gelöscht." = "“{}” was deleted on disk.";
 "„{}“ wurde außerhalb geändert." = "“{}” was changed elsewhere.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}” was deleted. Discard its contents?";

@@ -22,6 +22,9 @@
 "ACP-Register" = "Реєстр ACP";
 "API-Schlüssel" = "Ключ API";
 "API-Schlüssel für {}" = "Ключ API для {}";
+"API-Schlüssel hinzufügen" = "Додати ключ API";
+"API-Schlüssel hinzufügen …" = "Додати ключ API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Ключ API, оплата за токенами";
 "API-Schlüssel:" = "Ключі API:";
 "Abbrechen" = "Скасувати";
 "Abbrechen …" = "Скасувати…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Прочитано з кешу: {}";
 "Cache geschrieben: {}" = "Записано в кеш: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Увійти з підпискою ChatGPT…";
 "Cherry-Pick abbrechen?" = "Перервати cherry-pick?";
 "Cherry-Pick läuft" = "Триває cherry-pick";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code відхилив відкат: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Не вдалося запустити Claude Code: {}";
 "Claude Code nicht gefunden" = "Claude Code не знайдено";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code надсилає в Anthropic: ваш опис, увесь діалог цього сеансу зі шляхами в ньому і свій очищений журнал помилок. Без облікового запису Anthropic він натомість зберігає звіт як ZIP на цьому Mac.";
+"Claude-Abo anmelden …" = "Увійти з підпискою Claude…";
 "Claude:" = "Claude:";
 "Code" = "Код";
 "Code an {} senden?" = "Надіслати код до {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Поле диктування вже закрито. Текст у буфері обміну.";
 "Das Gedächtnis wird noch aufgebaut." = "Памʼять ще формується.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Обліковий запис не має коштів або відповідного тарифу";
+"Das Konto ließ sich nicht anlegen." = "Не вдалося створити обліковий запис.";
 "Das Modell hat die Antwort verweigert ({})." = "Модель відмовилася відповідати ({}).";
 "Das Modell hat die Antwort verweigert." = "Модель відмовилася відповідати.";
 "Das Modell hat keine Nachricht geschrieben." = "Модель не написала повідомлення.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Процес, що показував сторінку, аварійно завершився.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Віддалений репозиторій відхилив push. Спершу отримайте його нові коміти (pull).";
 "Der Remote ist nicht erreichbar." = "Віддалений репозиторій недоступний.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Ключ із Claude Console залишається у вʼязці цього Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Ключ не має права використовувати цю модель або функцію";
 "Der Schlüssel fehlt" = "Немає ключа";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Ключ із platform.openai.com залишається у вʼязці цього Mac, а Codex отримує його копію в папці цього облікового запису.";
 "Der Schlüsselbund lehnt ab: {}" = "Вʼязка відмовляє: {}";
 "Der Server antwortet nicht." = "Сервер не відповідає.";
 "Der Server braucht einen Namen." = "Серверу потрібна назва.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Ваші повідомлення";
 "Eigene Schrift" = "Власний шрифт";
 "Eigener Agent" = "Власний агент";
+"Eigenes Claude-Konto" = "Мій обліковий запис Claude";
+"Eigenes Codex-Konto" = "Мій обліковий запис Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Агент запускається з PATH оболонки входу, ніколи з робочої області, а інакше з версії, яку застосунок установив на твоє прохання. Кожен використовує власний вхід.";
 "Ein Commit" = "Коміт";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Хук виконує команду з дозволами агента.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Мета, над якою агент працює протягом кількох ходів";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Власний сервер діє для кожного сеансу цих агентів; середовище і заголовки зберігаються у вʼязці.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Нове вікно відкривається в папці робочого простору, нова панель — у папці активного сеансу. Нові вкладки завжди відкриваються в папці свого робочого простору.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Дані входу буде переміщено в Смітник, ключ API буде видалено з вʼязки.";
 "Eine Binärdatei hat keine Abschnitte." = "Двійковий файл не має фрагментів.";
 "Eine Datei dieses Namens gibt es schon." = "Файл із такою назвою вже існує.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Не вдалося прочитати або записати файл.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Конфлікти";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Файлів із конфліктами: {}. Розвʼяжіть конфлікти в редакторі, а потім позначте файли як розвʼязані.";
 "Konnte keinen Thread starten: {}" = "Не вдалося запустити потік: {}";
+"Konten" = "Облікові записи";
 "Kontext" = "Контекст";
 "Kontext aufschlüsseln" = "Показати склад контексту";
 "Konto" = "Обліковий запис";
+"Konto „{}“ entfernen?" = "Вилучити обліковий запис «{}»?";
 "Kopieren" = "Скопіювати";
 "Kopiermodus" = "Режим копіювання";
 "Kopiermodus: Block" = "Режим копіювання: блок";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Максимальна";
 "Mehr als {} Treffer — Suche eingrenzen" = "Результатів: понад {} — звузьте пошук";
 "Mehrere Einträge durch Leerzeichen trennen." = "Кілька записів розділяйте пробілами.";
+"Mehrere Konten verwenden" = "Використовувати кілька облікових записів";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Спершу показувати багаторядкове вставлення";
 "Meine behalten" = "Залишити мою";
 "Meiste Tokens an einem Tag" = "Найбільше токенів за день";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Повідомлення";
 "Nachrichten nach Art" = "Повідомлення за типом";
 "Name" = "Назва";
+"Name des ChatGPT-Abos" = "Назва підписки ChatGPT";
+"Name des Claude-Abos" = "Назва підписки Claude";
 "Name:" = "Назва:";
 "Navigation" = "Навігація";
 "Nein" = "Ні";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Не вдалося підʼєднатися до {}";
 "Verbindung zu {} getrennt" = "Підключення до {} перервано";
 "Verbrauch" = "Витрати";
+"Verbrauch wird gelesen …" = "Читання витрат…";
 "Verbunden" = "Підключено";
 "Verdichte …" = "Стиснення…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Не вдалося стиснути, чат продовжується без стиснення: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Показує субагентів і фонові процеси";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Показує програмі для iPhone робочі простори цього Mac через ваш обліковий запис iCloud і приймає її команди. Якщо вимкнено, цей Mac більше нічого не записує в iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Показує зміни на панелі Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Показує на панелі інструментів меню облікових записів, у якому ви перемикаєте Claude і Codex між власним входом, іншими підписками та ключами API. Нові чати працюють з вибраним обліковим записом.";
 "Zeigt, womit die Sitzung läuft" = "Показує, з чим працює сеанс";
 "Zeile des Cursors hervorheben" = "Виділяти рядок курсора";
 "Zeile {} der Anfrage" = "рядок {} запиту";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Не вдалося перемістити «{}» у Смітник: {}";
 "„{}“ lässt sich nicht öffnen." = "Не вдається відкрити «{}».";
 "„{}“ nennt keinen Host." = "«{}» не містить хоста.";
+"„{}“ umbenennen" = "Перейменувати «{}»";
 "„{}“ wurde auf der Platte gelöscht." = "«{}» видалено на диску.";
 "„{}“ wurde außerhalb geändert." = "«{}» змінено ззовні.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "«{}» видалено. Відкинути його вміст?";

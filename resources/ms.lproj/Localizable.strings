@@ -22,6 +22,9 @@
 "ACP-Register" = "Daftar ACP";
 "API-Schlüssel" = "Kunci API";
 "API-Schlüssel für {}" = "Kunci API untuk {}";
+"API-Schlüssel hinzufügen" = "Tambah Kunci API";
+"API-Schlüssel hinzufügen …" = "Tambah Kunci API…";
+"API-Schlüssel, Abrechnung nach Tokens" = "Kunci API, dibilkan mengikut token";
 "API-Schlüssel:" = "Kunci API:";
 "Abbrechen" = "Batal";
 "Abbrechen …" = "Batal…";
@@ -254,6 +257,7 @@
 "Cache gelesen: {}" = "Cache dibaca: {}";
 "Cache geschrieben: {}" = "Cache ditulis: {}";
 "ChatGPT ({})" = "ChatGPT ({})";
+"ChatGPT-Abo anmelden …" = "Daftar Masuk dengan Langganan ChatGPT…";
 "Cherry-Pick abbrechen?" = "Batalkan cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick sedang berjalan";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code menolak putar balik: {}";
@@ -265,6 +269,7 @@
 "Claude Code ließ sich nicht starten: {}" = "Claude Code tidak dapat dimulakan: {}";
 "Claude Code nicht gefunden" = "Claude Code Tidak Ditemui";
 "Claude Code sendet an Anthropic: deine Beschreibung, die ganze Unterhaltung dieser Sitzung mit den Pfaden darin und sein bereinigtes Fehlerprotokoll. Ohne Anthropic-Konto legt es den Bericht stattdessen als ZIP auf diesem Mac ab." = "Claude Code menghantar kepada Anthropic: penerangan anda, seluruh perbualan sesi ini dengan laluan di dalamnya, dan log ralatnya yang telah dibersihkan. Tanpa akaun Anthropic, ia menyimpan laporan sebagai ZIP pada Mac ini.";
+"Claude-Abo anmelden …" = "Daftar Masuk dengan Langganan Claude…";
 "Claude:" = "Claude:";
 "Code" = "Kod";
 "Code an {} senden?" = "Hantar kod kepada {}?";
@@ -319,6 +324,7 @@
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Medan perencanaan tidak lagi terbuka. Teks berada dalam papan klip.";
 "Das Gedächtnis wird noch aufgebaut." = "Memori masih sedang dibina.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Akaun tidak mempunyai kredit atau pelan yang sesuai";
+"Das Konto ließ sich nicht anlegen." = "Akaun tidak dapat dicipta.";
 "Das Modell hat die Antwort verweigert ({})." = "Model enggan menjawab ({}).";
 "Das Modell hat die Antwort verweigert." = "Model enggan menjawab.";
 "Das Modell hat keine Nachricht geschrieben." = "Model tidak menulis sebarang mesej.";
@@ -428,8 +434,10 @@
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proses yang menunjukkan halaman telah ranap.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remote menolak push. Buat pull untuk commit baharunya dahulu.";
 "Der Remote ist nicht erreichbar." = "Remote tidak dapat dicapai.";
+"Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Kunci daripada Claude Console kekal dalam Rantai Kunci Mac ini.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Kunci tidak boleh menggunakan model atau ciri ini";
 "Der Schlüssel fehlt" = "Kunci tiada";
+"Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Kunci daripada platform.openai.com kekal dalam Rantai Kunci Mac ini, dan Codex mendapat salinannya dalam folder akaun ini.";
 "Der Schlüsselbund lehnt ab: {}" = "Rantai Kunci menolak: {}";
 "Der Server antwortet nicht." = "Pelayan tidak menjawab.";
 "Der Server braucht einen Namen." = "Pelayan memerlukan nama.";
@@ -604,6 +612,8 @@
 "Eigene Nachrichten" = "Mesej anda";
 "Eigene Schrift" = "Fon sendiri";
 "Eigener Agent" = "Ejen Terbina Dalam";
+"Eigenes Claude-Konto" = "Akaun Claude Saya";
+"Eigenes Codex-Konto" = "Akaun Codex Saya";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Ejen bermula daripada PATH shell log masuk, tidak sekali-kali daripada ruang kerja, atau jika tidak daripada versi yang dipasang oleh app atas permintaan anda. Setiap satu menggunakan log masuknya sendiri.";
 "Ein Commit" = "Satu Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook menjalankan perintahnya dengan keizinan ejen.";
@@ -619,6 +629,7 @@
 "Ein Ziel, an dem der Agent über mehrere Züge arbeitet" = "Matlamat yang diusahakan ejen merentas beberapa giliran";
 "Ein eigener Server gilt für jede Sitzung dieser Agenten; Umgebung und Header liegen im Schlüsselbund." = "Pelayan anda sendiri berkuat kuasa untuk setiap sesi ejen ini; persekitaran dan pengepalanya disimpan dalam Rantai Kunci.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Tetingkap baharu bermula dalam folder ruang kerja, anak tetingkap baharu dalam folder sesi aktif. Tab baharu sentiasa bermula dalam folder ruang kerjanya.";
+"Eine Anmeldung kommt in den Papierkorb, ein API-Schlüssel wird aus dem Schlüsselbund gelöscht." = "Daftar masuk dipindahkan ke Sampah, kunci API dipadamkan daripada Rantai Kunci.";
 "Eine Binärdatei hat keine Abschnitte." = "Fail binari tidak mempunyai hunk.";
 "Eine Datei dieses Namens gibt es schon." = "Fail dengan nama ini sudah wujud.";
 "Eine Datei ließ sich nicht lesen oder schreiben." = "Fail tidak dapat dibaca atau ditulis.";
@@ -919,9 +930,11 @@
 "Konflikte" = "Konflik";
 "Konflikte in {} Dateien. Löse sie im Editor und markiere die Dateien dann als gelöst." = "Konflik dalam {} fail. Selesaikannya dalam editor, kemudian tandakan fail sebagai diselesaikan.";
 "Konnte keinen Thread starten: {}" = "Tidak dapat memulakan bebenang: {}";
+"Konten" = "Akaun";
 "Kontext" = "Konteks";
 "Kontext aufschlüsseln" = "Pecahkan Konteks";
 "Konto" = "Akaun";
+"Konto „{}“ entfernen?" = "Keluarkan akaun “{}”?";
 "Kopieren" = "Salin";
 "Kopiermodus" = "Mod Salin";
 "Kopiermodus: Block" = "Mod Salin: Blok";
@@ -1001,6 +1014,7 @@
 "Maximal" = "Maksimum";
 "Mehr als {} Treffer — Suche eingrenzen" = "Lebih daripada {} hasil — kecilkan carian";
 "Mehrere Einträge durch Leerzeichen trennen." = "Asingkan beberapa entri dengan ruang.";
+"Mehrere Konten verwenden" = "Gunakan Beberapa Akaun";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Tunjukkan tampalan berbilang baris dahulu";
 "Meine behalten" = "Kekalkan Milik Saya";
 "Meiste Tokens an einem Tag" = "Token Terbanyak dalam Sehari";
@@ -1041,6 +1055,8 @@
 "Nachrichten" = "Mesej";
 "Nachrichten nach Art" = "Mesej mengikut jenis";
 "Name" = "Nama";
+"Name des ChatGPT-Abos" = "Nama Langganan ChatGPT";
+"Name des Claude-Abos" = "Nama Langganan Claude";
 "Name:" = "Nama:";
 "Navigation" = "Navigasi";
 "Nein" = "Tidak";
@@ -1484,6 +1500,7 @@
 "Verbindung zu {} fehlgeschlagen" = "Sambungan ke {} gagal";
 "Verbindung zu {} getrennt" = "Sambungan ke {} terputus";
 "Verbrauch" = "Penggunaan";
+"Verbrauch wird gelesen …" = "Membaca penggunaan…";
 "Verbunden" = "Disambungkan";
 "Verdichte …" = "Memadatkan…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Pemadatan gagal; thread diteruskan tanpa dipadatkan: {}";
@@ -1621,6 +1638,7 @@
 "Zeigt Subagenten und Hintergrundprozesse" = "Menunjukkan subejen dan proses latar belakang";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Menunjukkan ruang kerja Mac ini kepada app iPhone melalui akaun iCloud anda dan menerima arahannya. Apabila dimatikan, Mac ini tidak lagi menulis apa-apa ke iCloud.";
 "Zeigt die Änderungen im Git-Panel" = "Menunjukkan perubahan dalam panel Git";
+"Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Menunjukkan menu akaun dalam bar alat untuk anda bertukar antara daftar masuk anda sendiri, langganan lain dan kunci API bagi Claude dan Codex. Thread baharu berjalan dengan akaun yang dipilih.";
 "Zeigt, womit die Sitzung läuft" = "Menunjukkan apa yang digunakan oleh sesi";
 "Zeile des Cursors hervorheben" = "Serlahkan baris kursor";
 "Zeile {} der Anfrage" = "baris {} dalam permintaan";
@@ -1931,6 +1949,7 @@
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” tidak dapat dipindahkan ke Sampah: {}";
 "„{}“ lässt sich nicht öffnen." = "“{}” tidak dapat dibuka.";
 "„{}“ nennt keinen Host." = "“{}” tidak menyatakan hos.";
+"„{}“ umbenennen" = "Namakan Semula “{}”";
 "„{}“ wurde auf der Platte gelöscht." = "“{}” telah dipadam pada cakera.";
 "„{}“ wurde außerhalb geändert." = "“{}” telah diubah di tempat lain.";
 "„{}“ wurde gelöscht. Inhalt verwerfen?" = "“{}” telah dipadam. Buang kandungannya?";

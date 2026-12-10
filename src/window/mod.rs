@@ -28,6 +28,7 @@ mod restore;
 pub(crate) mod session;
 pub(crate) mod spoken_tab;
 mod tabs;
+pub(crate) use tabs::run_in_new_tab;
 mod title;
 pub(crate) mod toolbar;
 mod workspaces;
@@ -507,4 +508,16 @@ pub(crate) fn app_activated() {
             ide_ui_git::changed(&workspace.base);
         }
     }
+}
+
+/// The tab whose window `ns_window` is.
+#[cfg(test)]
+#[allow(
+    dead_code,
+    reason = "only the AppKit tests call it, not the unit tests of the binary"
+)]
+pub(crate) fn tab_of_ns_window(window: &Window, ns_window: &NSWindow) -> Option<u64> {
+    let frames = window.frames.all();
+    let own = frames.iter().find(|frame| std::ptr::eq(&*frame.ns(), ns_window))?;
+    Some(own.tab)
 }
