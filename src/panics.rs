@@ -1,6 +1,8 @@
 //! Panics go, besides the standard error, to the diagnostic reports and as one line to `panics.log` in the app's log
-//! folder.
+//! folder; after one on the main thread, which `guarded` caught, the windows draw again from the model, so that what a
+//! callback left half done does not stay on screen.
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 const FILE: &str = "panics.log";
@@ -20,7 +22,37 @@ pub(crate) fn install() {
         let line = line(SystemTime::now(), current.name(), place.as_deref(), message);
         ide_core::diag::report("a panic", &line);
         let _ = ide_core::log_file::append(&log, &line, MOST_BYTES);
+        if objc2::MainThreadMarker::new().is_some() {
+            redraw_soon();
+        }
     }));
+}
+
+static REDRAW: AtomicBool = AtomicBool::new(false);
+
+fn redraw_soon() {
+    if REDRAW.swap(true, Ordering::AcqRel) {
+        return;
+    }
+    ide_core::main_soon(|| {
+        REDRAW.store(false, Ordering::Release);
+        redraw();
+    });
+}
+
+fn redraw() {
+    let Some(app) = crate::state::try_app() else { return };
+    for window in app.windows() {
+        window.refresh();
+    }
+    let Some(mtm) = objc2::MainThreadMarker::new() else {
+        return;
+    };
+    for window in objc2_app_kit::NSApplication::sharedApplication(mtm).windows().iter() {
+        if let Some(toolbar) = window.toolbar() {
+            toolbar.validateVisibleItems();
+        }
+    }
 }
 
 fn line(at: SystemTime, thread: Option<&str>, place: Option<&str>, message: &str) -> String {

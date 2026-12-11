@@ -76,6 +76,7 @@ pub(crate) fn release_version(sh: &mut dyn Shell, options: Options, version: &st
     let sources = delta::sources(sh, version, dry_run, &root().join("dist"), &deltas_work)?;
     let feed = updates::feed_url(releases);
     let app = bundle::distribution(sh, version, &updates::Feed { url: &feed, key })?;
+    crate::size::check(&app, None)?;
     println!("signing {version} with {name}");
     let sparkle = updates::sparkle(sh)?;
     let (image, signature) = package(

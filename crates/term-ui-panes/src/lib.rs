@@ -102,7 +102,9 @@ impl Panes {
     /// Takes session `id` out with its pane; whether the tab has none left.
     pub fn remove(&self, id: u64) -> bool {
         let removed = self.0.tree.borrow_mut().take(id);
-        if let Some(view) = self.0.views.borrow_mut().remove(&id) {
+        // Taken out first: leaving the window can call back into the panes.
+        let view = self.0.views.borrow_mut().remove(&id);
+        if let Some(view) = view {
             view.removeFromSuperview();
         }
         if removed && !self.is_empty() {

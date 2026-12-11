@@ -39,6 +39,7 @@ define_class!(
             guarded((), || {
                 ide_core::startup::mark("launched");
                 crate::window::spoken_tab::install();
+                crate::window::watch_memory(self.mtm());
                 let restored = crate::restore::reopen();
                 ide_core::startup::mark("restored");
                 if !restored && !self.ivars().opened_at_launch.get() {
@@ -52,8 +53,16 @@ define_class!(
                     guarded((), crate::editor_tab::offer_recovered);
                 });
                 crate::dictation::launched();
-                crate::companion::launched(self.mtm());
-                crate::settings_sync::launched();
+                crate::companion::install();
+                // CloudKit and iCloud Drive's folder answer slowly at times, and neither is needed for the first frame.
+                ide_core::main_after(std::time::Duration::from_millis(300), || {
+                    guarded((), || {
+                        if let Some(mtm) = MainThreadMarker::new() {
+                            crate::companion::launched(mtm);
+                        }
+                        crate::settings_sync::launched();
+                    });
+                });
                 // The start peaks at about twice what the app then holds.
                 ide_core::memory::give_back_soon();
                 #[cfg(feature = "selftest")]

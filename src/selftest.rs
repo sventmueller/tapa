@@ -1,4 +1,9 @@
 //! The self-test (F208); the steps are the table of [`registry`].
+#![allow(
+    clippy::expect_used,
+    clippy::panic,
+    reason = "the self-test runs only in its own build, on the main thread, and a failed step ends it"
+)]
 
 /// Also keeps the line for `expectout:`.
 macro_rules! say {

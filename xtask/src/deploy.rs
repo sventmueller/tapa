@@ -16,6 +16,10 @@ use crate::*;
 pub(crate) const REPOSITORY: &str = github_path(term_product::REPOSITORY);
 
 /// Another address than one on GitHub fails the build.
+#[expect(
+    clippy::panic,
+    reason = "evaluated at compile time, where a panic is the build's error"
+)]
 const fn github_path(address: &'static str) -> &'static str {
     let prefix = b"https://github.com/";
     let bytes = address.as_bytes();
@@ -127,7 +131,7 @@ pub(crate) struct Options {
     pub(crate) major: bool,
     /// Publishes the version in `Cargo.toml` anew from HEAD; only on the owner's word.
     pub(crate) again: bool,
-    /// Notarizes without `make check` and the coverage floors; only on the owner's word.
+    /// Notarizes without `make check`, the coverage floors, the self-test scenarios and the fuzz targets; only on the owner's word.
     pub(crate) skip_checks: bool,
 }
 
@@ -250,7 +254,9 @@ fn deployment(
         (next, "")
     };
     if options.skip_checks {
-        println!("not running make check and the coverage floors, as --skip-checks asks");
+        println!(
+            "not running make check, the coverage floors, the self-test scenarios and the fuzz targets, as --skip-checks asks"
+        );
     } else {
         check(host.sh, host.git.dir())?;
         if source::fingerprint(host.sh, &host.git, source::Content::WorkingTree)? != fp {
@@ -264,18 +270,25 @@ fn deployment(
 
 const CHECK_HINT: &str = "a deploy notarizes only what passes; fix it, or on the owner's word pass --skip-checks";
 
+/// How long each fuzz target of the app's parsers runs before a release.
+const FUZZ_SECONDS: &str = "FUZZ_SECONDS=20";
+
 fn check(sh: &mut dyn Shell, dir: &Path) -> Result<(), Error> {
-    println!("running make check and the coverage floors before notarizing");
+    println!("running make check, the coverage floors, the self-test scenarios and the fuzz targets before notarizing");
     sh.run(Command::new("make").arg("check").current_dir(dir))
         .with_context(|| format!("make check failed; {CHECK_HINT}"))?;
-    sh.run(&mut coverage_check(dir))
-        .with_context(|| format!("the coverage fell below its floors; {CHECK_HINT}"))
+    sh.run(&mut xtask(dir, &["coverage", "--check"]))
+        .with_context(|| format!("the coverage fell below its floors; {CHECK_HINT}"))?;
+    sh.run(&mut xtask(dir, &["selftest-suite"]))
+        .with_context(|| format!("a self-test scenario failed; {CHECK_HINT}"))?;
+    sh.run(Command::new("make").args(["fuzz", FUZZ_SECONDS]).current_dir(dir))
+        .with_context(|| format!("a fuzz target found a crash; {CHECK_HINT}"))
 }
 
-fn coverage_check(dir: &Path) -> Command {
+fn xtask(dir: &Path, args: &[&str]) -> Command {
     let xtask = std::env::current_exe().unwrap_or_else(|_| "xtask".into());
     let mut command = Command::new(xtask);
-    command.current_dir(dir).args(["coverage", "--check"]);
+    command.current_dir(dir).args(args);
     command
 }
 

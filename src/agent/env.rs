@@ -48,3 +48,32 @@ pub(crate) fn environment(wait: Duration) -> Option<Vec<(String, String)>> {
 fn own_environment() -> bool {
     cfg!(feature = "selftest") && std::env::var_os("TAPA_SELFTEST").is_some()
 }
+
+/// The programs of the terminal's suggestions, such as `docker ps`: run in the supervisor with the login shell's
+/// environment, which they wait for no longer than the shell itself does.
+pub(crate) struct Programs;
+
+impl ide_suggest::Programs for Programs {
+    fn path(&self) -> Option<std::ffi::OsString> {
+        let env = environment(Duration::ZERO)?;
+        ide_process::tool::var(&env, "PATH").map(std::ffi::OsString::from)
+    }
+
+    fn output(
+        &self,
+        program: &std::path::Path,
+        args: &[&str],
+        folder: &std::path::Path,
+        deadline: std::time::Instant,
+    ) -> Option<String> {
+        let env = environment(deadline.saturating_duration_since(std::time::Instant::now()))?;
+        let helper = ide_process::tool::Helper {
+            supervisor: ide_process::Supervisor::global(),
+            env: &env,
+            timeout: deadline.saturating_duration_since(std::time::Instant::now()),
+            cancel: None,
+        };
+        let output = helper.run(program, args, folder, &mut |_| {}).ok()?;
+        output.succeeded().then_some(output.stdout)
+    }
+}

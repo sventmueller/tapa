@@ -3,6 +3,11 @@
 
 #![allow(dead_code, reason = "the tests reach only part of the app that `main.rs` starts")]
 #![allow(
+    clippy::expect_used,
+    clippy::panic,
+    reason = "the AppKit tests run without libtest's harness, whose failures are panics"
+)]
+#![allow(
     unused_imports,
     reason = "the unit tests' modules import what only their `#[test]` functions use, which a root without libtest drops"
 )]

@@ -37,6 +37,10 @@ thread_local! {
 }
 
 /// Only on the main thread, after `start`.
+#[expect(
+    clippy::expect_used,
+    reason = "every caller runs on the main thread after the start; `try_app` is for the others"
+)]
 pub(crate) fn app() -> Rc<App> {
     APP.with(|app| app.get().cloned())
         .expect("the app's state is made at start, on the main thread")

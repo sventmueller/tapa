@@ -1,8 +1,9 @@
 //! `cargo run --manifest-path xtask/specs/Cargo.toml -- <withfig/autocomplete checkout>` turns the static part of the
-//! Fig completion specs into `fig.tsv` for `ide-suggest` (E8); only literals are taken over, and nothing of the
+//! Fig completion specs into `fig.specs` for `ide-suggest` (E8); only literals are taken over, and nothing of the
 //! checkout runs (R10).
 
 mod eval;
+mod pack;
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -43,7 +44,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     };
     let output = std::env::args().nth(2).map_or_else(
-        || Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../dango/crates/ide-suggest/specs/fig.tsv"),
+        || Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../dango/crates/ide-suggest/specs/fig.specs"),
         PathBuf::from,
     );
     match convert(&checkout.join("src"), &output) {
@@ -75,18 +76,16 @@ fn convert(src: &Path, output: &Path) -> Result<(usize, usize), String> {
             specs.insert(name, spec);
         }
     }
-    let mut text = String::new();
-    for (name, spec) in &specs {
-        text.push_str(name);
-        text.push('\t');
-        text.push_str(&serde_json::to_string(spec).map_err(|e| e.to_string())?);
-        text.push('\n');
-    }
+    let json = specs
+        .iter()
+        .map(|(name, spec)| Ok((name.clone(), serde_json::to_string(spec).map_err(|e| e.to_string())?)))
+        .collect::<Result<Vec<_>, String>>()?;
+    let file = pack::pack(&json)?;
     if let Some(dir) = output.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
-    std::fs::write(output, &text).map_err(|e| format!("{}: {e}", output.display()))?;
-    Ok((specs.len(), text.len()))
+    std::fs::write(output, &file).map_err(|e| format!("{}: {e}", output.display()))?;
+    Ok((specs.len(), file.len()))
 }
 
 fn collect(dir: &Path, files: &mut Vec<PathBuf>) -> std::io::Result<()> {

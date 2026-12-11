@@ -489,7 +489,8 @@ impl Settings {
     }
 
     fn stop_recording(&self) {
-        if let Some(monitor) = self.recording.borrow_mut().take() {
+        let recording = self.recording.borrow_mut().take();
+        if let Some(monitor) = recording {
             keys::stop(&monitor);
         }
         for field in &self.chord_fields {

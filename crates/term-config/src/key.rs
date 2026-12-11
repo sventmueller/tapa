@@ -106,7 +106,7 @@ keys! {
     CURSOR_STYLE = ["cursor", "style"];
     CURSOR_BLINK = ["cursor", "blink"];
     CURSOR_GUIDE = ["cursor", "guide"];
-    TERMINAL_SCROLLBACK = ["terminal", "scrollback"] in 0.0..=10000000.0 whole;
+    TERMINAL_SCROLLBACK = ["terminal", "scrollback"] in 0.0..=100000.0 whole;
     TERMINAL_OPTION_AS_META = ["terminal", "option_as_meta"];
     TERMINAL_COPY_ON_SELECT = ["terminal", "copy_on_select"];
     TERMINAL_ALLOW_CLIPBOARD_READ = ["terminal", "allow_clipboard_read"];

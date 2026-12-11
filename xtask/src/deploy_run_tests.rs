@@ -138,7 +138,12 @@ fn answer(github: &RefCell<GitHub>, cmd: &Command, call: &Call) -> Answer {
             files::write(cmd.get_current_dir().unwrap().join("formatted.rs"), "fn main() {}\n").unwrap();
         }
         (if github.failing_check { 2 } else { 0 }, String::new())
-    } else if call.args == ["coverage", "--check"] || call.is("brew", &["style"]) || call.is("xcrun", &["notarytool"]) {
+    } else if call.args == ["coverage", "--check"]
+        || call.args == ["selftest-suite"]
+        || call.is("make", &["fuzz"])
+        || call.is("brew", &["style"])
+        || call.is("xcrun", &["notarytool"])
+    {
         (0, String::new())
     } else {
         panic!("a deploy does not run {call}")
@@ -258,6 +263,8 @@ fn a_deploy_tests_notarizes_commits_uploads_pushes_and_only_then_publishes() {
     let steps = [
         at(&|c| c.is("make", &["check"])),
         at(&|c| c.args == ["coverage", "--check"]),
+        at(&|c| c.args == ["selftest-suite"]),
+        at(&|c| c.is("make", &["fuzz"])),
         at(&|c| c.is("xcrun", &["notarytool", "submit"])),
         at(&|c| c.git(&["commit"])),
         at(&|c| c.is("gh", &["release", "create", "v0.1.1"])),

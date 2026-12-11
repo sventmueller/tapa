@@ -31,6 +31,7 @@ pub(crate) fn install() {
     crate::window::toolbar::install_activity();
     ide_ui_agent::install(&HOST);
     env::start();
+    ide_suggest::install_programs(&env::Programs);
     config_changed();
 }
 

@@ -1,5 +1,5 @@
 //! The page of splat's hidden renderer of formulas and diagrams, copied into the bundle's resources without the
-//! libraries of splat's formula field.
+//! libraries of splat's formula field, the large libraries packed as `splat_render::scheme` unpacks them.
 
 use std::path::Path;
 
@@ -25,7 +25,7 @@ pub(crate) fn copy(splat: &Path, resources: &Path) -> Result<(), String> {
         }
         copy_any(&entry.path(), &to.join(&name))?;
     }
-    Ok(())
+    crate::packing::pack_scripts(&to)
 }
 
 fn copy_any(from: &Path, to: &Path) -> Result<(), String> {

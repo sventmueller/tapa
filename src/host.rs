@@ -57,6 +57,10 @@ impl ide_ui_terminal::Host for AppHost {
         app().processes.clone()
     }
 
+    fn image_budget(&self) -> Option<ide_terminal::graphics::ImageBudget> {
+        try_app().map(|app| app.views.image_budget().clone())
+    }
+
     fn config(&self) -> Rc<Config> {
         app().terminal_config()
     }

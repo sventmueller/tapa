@@ -1,6 +1,6 @@
 //! The shape rules of the sources: no Rust file over 1000 lines, no type over the bounds of [`crate::shape`], the
-//! product's name only in `term-product` (E19), no dependency that no code uses, and the gate of the crates shared
-//! with Dango ([`crate::shared`]).
+//! product's name only in `term-product` (E19), no dependency that no code uses, every method the Objective-C runtime
+//! calls guarded ([`crate::callbacks`]), and the gate of the crates shared with Dango ([`crate::shared`]).
 
 use std::path::{Path, PathBuf};
 
@@ -46,6 +46,7 @@ pub(crate) fn check() -> Result<(), String> {
     }
     broken.extend(crate::shape::broken(&root(), &files)?);
     broken.extend(product_names()?);
+    broken.extend(crate::callbacks::broken(&root(), &files)?);
     broken.extend(crate::deps::unused()?);
     broken.extend(crate::shared::broken()?);
     if broken.is_empty() {

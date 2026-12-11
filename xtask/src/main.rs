@@ -1,6 +1,7 @@
 //! The build tool: `cargo xtask <task>`. `make help` lists what the tasks are for.
 
 mod bundle;
+mod callbacks;
 mod cask;
 mod coverage;
 mod delta;
@@ -10,6 +11,7 @@ mod error;
 mod esctest;
 mod icloud;
 mod icon;
+mod packing;
 mod perf;
 mod perf_probe;
 mod perf_suite;
@@ -25,6 +27,7 @@ mod services;
 mod shape;
 mod shared;
 mod shell;
+mod size;
 mod source;
 mod strings;
 mod structure;
@@ -56,6 +59,8 @@ fn main() -> ExitCode {
         Some("run") => bundle::bundle(flag("--release"))
             .map_err(String::from)
             .and_then(|app| Ok(run(Command::new("open").arg("-n").arg(app))?)),
+        Some("size") => size::size(&args[1..]),
+        Some("size-accept") => size::accept(),
         Some("selftest") => selftest::main(&args[1..]),
         Some("selftest-suite") => selftest::suite(&args[1..]),
         Some("selftest-docs") => selftest_docs::main(&args[1..]),
@@ -83,7 +88,7 @@ fn main() -> ExitCode {
         Some("tap") => tap::main().map_err(String::from),
         Some("seed") => seed::seed(&args[1..]),
         Some("sweep") => sweep::sweep(&args[1..]),
-        _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps>|--list | selftest-suite [<name>] | selftest-docs [--check] | esctest … | icon | structure | toolchain | coverage [--check] [--raise] | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major|--again] [--skip-checks] | tap | seed <worktree>|--hook | sweep [--dry-run]".into()),
+        _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps>|--list | selftest-suite [<name>] | selftest-docs [--check] | esctest … | icon | structure | toolchain | coverage [--check] [--raise] | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major|--again] [--skip-checks] | tap | seed <worktree>|--hook | size [--app <bundle>] [--dsyms <folder>] | size-accept | sweep [--dry-run]".into()),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,

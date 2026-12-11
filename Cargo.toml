@@ -52,6 +52,7 @@ splat-i18n = { path = "../splat/crates/splat-i18n" }
 # The owner's dictation library; it builds whisper.cpp with cmake, so only the feature `dictation` links it.
 lowspeak = { path = "../lowspeak" }
 block2 = "0.6.2"
+dispatch2 = "0.3"
 objc2 = "0.6.5"
 objc2-app-kit = "0.3.2"
 objc2-core-foundation = "0.3.2"
@@ -103,6 +104,9 @@ cast_possible_truncation = "warn"
 cast_possible_wrap = "warn"
 cast_sign_loss = "warn"
 unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+unreachable = "warn"
 
 # The workspace-hack is a dependency no code uses by design (E24), and cargo cannot exempt a single dependency;
 # `cargo xtask structure` finds the other unused ones.
@@ -175,6 +179,7 @@ ide-thread = { workspace = true, optional = true }
 splat-i18n.workspace = true
 block2.workspace = true
 objc2 = { workspace = true, features = ["catch-all"] }
+dispatch2.workspace = true
 objc2-app-kit.workspace = true
 objc2-core-foundation.workspace = true
 objc2-core-graphics.workspace = true
@@ -240,3 +245,23 @@ codegen-units = 1
 strip = "symbols"
 debug = "line-tables-only"
 split-debuginfo = "packed"
+
+# Code off the hot paths, built for size as in Dango: under fat LTO each function keeps its crate's level as an
+# attribute, and the generics a crate instantiates take that crate's level.
+[profile.dist.package]
+ide-cloud = { opt-level = "z" }
+ide-companion = { opt-level = "z" }
+ide-restore = { opt-level = "z" }
+ide-ui-activity = { opt-level = "z" }
+ide-ui-browser = { opt-level = "z" }
+ide-ui-companion = { opt-level = "z" }
+ide-ui-remote = { opt-level = "z" }
+krilla = { opt-level = "z" }
+krilla-svg = { opt-level = "z" }
+pdf-writer = { opt-level = "z" }
+splat-import = { opt-level = "z" }
+splat-ooxml = { opt-level = "z" }
+subsetter = { opt-level = "z" }
+toml = { opt-level = "z" }
+toml_edit = { opt-level = "z" }
+write-fonts = { opt-level = "z" }

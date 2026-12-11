@@ -34,6 +34,13 @@ pub(crate) mod toolbar;
 mod workspaces;
 
 pub(crate) use last::store as store_last_window;
+#[cfg(test)]
+#[allow(
+    unused_imports,
+    reason = "only the AppKit tests call it, not the unit tests of the binary"
+)]
+pub(crate) use release::memory_short;
+pub(crate) use release::watch_memory;
 pub(crate) use session::{start_folder, toggle_field};
 
 use ide_ui_common::workspace_host::TabId;

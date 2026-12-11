@@ -1,6 +1,6 @@
 # Entry points only; the build logic lives in xtask/src.
 .DEFAULT_GOAL := help
-.PHONY: help build run check-dictation selftest selftest-suite esctest ghostty-vt icon sweep lint check audit coverage perf fuzz release release-notarized deploy
+.PHONY: help build run check-dictation selftest selftest-suite esctest ghostty-vt icon sweep lint check audit size coverage perf fuzz release release-notarized deploy
 
 help: ## List the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -51,6 +51,9 @@ check: sweep lint ## sweep and lint, then all tests; needs no window and no netw
 audit: ## The RustSec advisories of every dependency with cargo-deny; needs the network
 	cargo deny check --hide-inclusion-graph advisories
 
+size: ## The distribution bundle's parts and each crate's code against perf/size.json (make release builds the bundle); size-accept takes the measurement as the new baseline
+	cargo xtask size
+
 coverage: ## Line coverage of the tests per crate into target/coverage/summary.md, with rustup's pinned toolchain; ARGS=--check fails below xtask/coverage-floors.toml, ARGS=--raise lifts the floors
 	cargo xtask coverage $(ARGS)
 
@@ -77,5 +80,5 @@ release-notarized: check audit ## The current version: Developer ID, notarized b
 deploy: ## Notarize the next version, commit it in Cargo.toml, upload the draft, push main and its tag, then publish the release; ARGS=--minor raises the minor version, ARGS=--major the major version, ARGS=--again publishes the current version anew (owner's word only)
 	cargo xtask deploy $(ARGS)
 
-fuzz: ## The fuzz target of the restore, which lives with its crate in Dango (E204): Dango's make fuzz with it, FUZZ_SECONDS long (60 by default)
-	$(MAKE) -C ../dango fuzz ARGS=restore
+fuzz: ## The fuzz targets of the parsers the app runs, which live with their crates in Dango (E204): Dango's make fuzz with them, FUZZ_SECONDS each (60 by default); make deploy runs it
+	$(MAKE) -C ../dango fuzz ARGS="restore terminal scan graphics procargs git_refs git_files git_output git_config diff claude_stream codex_messages acp_messages opencode_events framing archive listing"

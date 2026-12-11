@@ -67,12 +67,12 @@ define_class!(
 
         #[unsafe(method_id(toolbarDefaultItemIdentifiers:))]
         fn defaults(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            self.identifiers(crate::agent::accounts::enabled())
+            guarded(NSArray::new(), || self.identifiers(crate::agent::accounts::enabled()))
         }
 
         #[unsafe(method_id(toolbarAllowedItemIdentifiers:))]
         fn allowed(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            self.identifiers(true)
+            guarded(NSArray::new(), || self.identifiers(true))
         }
 
     }

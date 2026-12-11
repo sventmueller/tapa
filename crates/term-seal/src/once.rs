@@ -112,6 +112,10 @@ impl<T: Clone + Send + Sync + 'static> Once<T> {
     }
 
     /// Calls `then` right here if the answer came or the lane refused, else on the lane.
+    #[expect(
+        clippy::unreachable,
+        reason = "`ask` leaves the state asking or answered unless it refused"
+    )]
     pub(crate) fn then(self: &Arc<Self>, then: impl FnOnce(Result<T, Refused>) + Send + 'static) {
         let mut state = self.state.lock_ignoring_poison();
         if let Err(refused) = self.ask(&mut state) {

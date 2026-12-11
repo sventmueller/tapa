@@ -405,12 +405,25 @@ fn add_login(mtm: MainThreadMarker, harness: Harness) {
     let Some(folder) = account.folder(&accounts::folder(harness)) else {
         return;
     };
-    let env = ide_ui_common::workspace_host::environment(std::time::Duration::from_secs(15));
-    let base = harness.user_folder(&env);
-    if let Err(why) = ide_session::accounts::share(harness, &folder, &base, &ide_core::home()) {
-        return failed(mtm, &why.to_string());
+    // The login shell's environment may still be on its way, which the main thread must not wait for.
+    ide_core::thread::detach_or_run("sharing an account's folder", move || {
+        let env = ide_ui_common::workspace_host::environment(std::time::Duration::from_secs(15));
+        let base = harness.user_folder(&env);
+        let shared =
+            ide_session::accounts::share(harness, &folder, &base, &ide_core::home()).map_err(|why| why.to_string());
+        ide_core::main_soon(move || {
+            if let Some(mtm) = MainThreadMarker::new() {
+                guarded((), || sign_in(mtm, harness, &account.id, &folder, shared));
+            }
+        });
+    });
+}
+
+fn sign_in(mtm: MainThreadMarker, harness: Harness, id: &str, folder: &std::path::Path, shared: Result<(), String>) {
+    if let Err(why) = shared {
+        return failed(mtm, &why);
     }
-    accounts::activate(harness, &account.id);
+    accounts::activate(harness, id);
     refresh_items();
     let folder = quoted(&folder.to_string_lossy());
     let line = match harness {

@@ -26,9 +26,13 @@ thread_local! {
     static STATE: OnceCell<Rc<ide_ui_companion::State>> = const { OnceCell::new() };
 }
 
-/// Once, as the app launched: starts the link if the settings turned it on.
-pub(crate) fn launched(mtm: MainThreadMarker) {
+/// Once, as the app launched, before anything asks the link.
+pub(crate) fn install() {
     ide_ui_companion::install(&HOST);
+}
+
+/// Once, shortly after the launch: starts the link if the settings turned it on.
+pub(crate) fn launched(mtm: MainThreadMarker) {
     ide_ui_companion::launched(app().config().iphone.enabled, mtm);
 }
 

@@ -43,6 +43,9 @@ use objc2::runtime::ProtocolObject;
 use objc2_app_kit::{NSApplication, NSApplicationActivationPolicy};
 use objc2_foundation::NSBundle;
 
+#[global_allocator]
+static ALLOCATOR: ide_core::memory::Allocator = ide_core::memory::Allocator;
+
 fn main() {
     // A stand-in of a remote workspace's agent program starts the app this way to run the program there (E25).
     let args: Vec<String> = std::env::args().collect();
@@ -82,6 +85,7 @@ fn main() {
     ide_ui_terminal_render::gpu::warm_up();
     migrate::run();
     ide_ui_terminal::install(&host::AppHost);
+    #[expect(clippy::expect_used, reason = "macOS runs main on the main thread")]
     let mtm = MainThreadMarker::new().expect("the app starts on the main thread");
     state::start(mtm);
     ide_core::startup::mark("state");
@@ -100,6 +104,11 @@ fn main() {
     dictation::install();
     menu::install(&app, &delegate, mtm);
     quick::install();
+    ide_process::leftovers::record(
+        ide_process::Supervisor::global(),
+        &ide_core::paths::data_dir().join("processes"),
+    )
+    .keep();
     ide_core::startup::mark("menus");
     app.run();
 }

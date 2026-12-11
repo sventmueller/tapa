@@ -352,9 +352,16 @@ fn sign_for_icloud(sh: &mut dyn Shell, app: &Path, identity: &Identity, release:
 pub(crate) fn distribution(sh: &mut dyn Shell, version: &str, feed: &updates::Feed) -> Result<PathBuf, Error> {
     let programs = universal_programs(sh, &program_names(), &["dictation"])?;
     let identity = Identity::of(true);
-    let app = target_dir().join("distribution").join(format!("{}.app", identity.name));
+    let app = distribution_app();
     lay_out(sh, &app, &programs, &identity, version, Some(feed))?;
     Ok(app)
+}
+
+/// Where `distribution` lays out the universal app.
+pub(crate) fn distribution_app() -> PathBuf {
+    target_dir()
+        .join("distribution")
+        .join(format!("{}.app", Identity::of(true).name))
 }
 
 /// `programs` holds the app's first, then its services' as `SERVICES` lists them.
@@ -491,7 +498,7 @@ pub(crate) const FINDER_STORE: &str = ".DS_Store";
 
 /// The Fig specs, which ide-suggest maps from the app's resources (E8), and their license.
 const SPECS: [&str; 2] = [
-    "../dango/crates/ide-suggest/specs/fig.tsv",
+    "../dango/crates/ide-suggest/specs/fig.specs",
     "../dango/crates/ide-suggest/specs/LICENSE-fig",
 ];
 
@@ -594,8 +601,8 @@ mod tests {
         copy_specs(&root(), &resources).unwrap();
         let specs = root().join("../dango/crates/ide-suggest/specs");
         assert_eq!(
-            std::fs::read(resources.join("fig.tsv")).unwrap(),
-            std::fs::read(specs.join("fig.tsv")).unwrap()
+            std::fs::read(resources.join("fig.specs")).unwrap(),
+            std::fs::read(specs.join("fig.specs")).unwrap()
         );
         assert!(resources.join("LICENSE-fig").is_file());
         std::fs::remove_dir_all(resources).unwrap();

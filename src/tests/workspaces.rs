@@ -18,6 +18,7 @@ pub(super) fn tests() -> Vec<Test> {
         test!(the_terminal_is_never_closed_as_a_workspace),
         test!(a_switch_in_full_screen_trades_the_windows_and_keeps_their_toolbars),
         test!(a_tab_opened_in_a_workspace_off_screen_waits_there_for_it),
+        test!(short_memory_lets_the_windows_off_screen_go_at_once),
     ]
 }
 
@@ -224,4 +225,35 @@ fn a_tab_opened_in_a_workspace_off_screen_waits_there_for_it(mtm: MainThreadMark
     window.select_workspace(away.id);
     settle();
     assert_eq!(window.selected_tab_id(), Some(opened));
+}
+
+fn short_memory_lets_the_windows_off_screen_go_at_once(_mtm: MainThreadMarker) {
+    let window = window();
+    window.open_workspace(folder("pressed-a"));
+    settle();
+    let away = window.selected_workspace().expect("a workspace").id;
+    window.open_workspace(folder("pressed-b"));
+    settle();
+    let shown = window.selected_workspace().expect("a workspace").id;
+    assert!(
+        !window.workspace_ns_windows(away).is_empty(),
+        "kept built for the switch back"
+    );
+    crate::window::memory_short();
+    settle();
+    assert!(
+        window.workspace_ns_windows(away).is_empty(),
+        "released without waiting for its timer"
+    );
+    assert!(
+        !window.workspace_ns_windows(shown).is_empty(),
+        "the workspace on screen keeps its windows"
+    );
+    window.select_workspace(away);
+    settle();
+    assert!(
+        !window.workspace_ns_windows(away).is_empty(),
+        "built again once it shows"
+    );
+    assert_eq!(window.selected_workspace().map(|workspace| workspace.id), Some(away));
 }
