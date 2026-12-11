@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Δεν βρίσκεται στο PATH του κελύφους σύνδεσης ούτε έχει εγκατασταθεί από αυτήν την εφαρμογή.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Δεν βρίσκεται στο PATH του κελύφους σύνδεσης ούτε έχει εγκατασταθεί από αυτήν την εφαρμογή. Μπορεί να εγκατασταθεί η έκδοση {}.";
 "Weiter" = "Συνέχεια";
+"Weitere Anfragen warten auf dich: {}" = "Περισσότερα αιτήματα σας περιμένουν: {}";
 "Weitere Commit-Aktionen" = "Περισσότερες ενέργειες commit";
 "Weitere Elemente" = "Περισσότερα στοιχεία";
 "Weitere Ordner" = "Επιπλέον φάκελοι";

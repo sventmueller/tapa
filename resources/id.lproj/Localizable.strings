@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Tidak ada di PATH shell login dan tidak diinstal oleh aplikasi ini.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Tidak ada di PATH shell login dan tidak diinstal oleh aplikasi ini. Versi {} dapat diinstal.";
 "Weiter" = "Lanjutkan";
+"Weitere Anfragen warten auf dich: {}" = "Permintaan lain menunggu Anda: {}";
 "Weitere Commit-Aktionen" = "Tindakan Commit Lainnya";
 "Weitere Elemente" = "Elemen Lainnya";
 "Weitere Ordner" = "Folder lainnya";

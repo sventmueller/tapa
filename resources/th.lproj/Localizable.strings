@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "ไม่อยู่ใน PATH ของ login shell และไม่ได้ติดตั้งโดยแอปนี้";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "ไม่อยู่ใน PATH ของ login shell และไม่ได้ติดตั้งโดยแอปนี้ สามารถติดตั้งเวอร์ชั่น {} ได้";
 "Weiter" = "ดำเนินการต่อ";
+"Weitere Anfragen warten auf dich: {}" = "มีคำขออื่นรอคุณอยู่: {}";
 "Weitere Commit-Aktionen" = "การทำงานอื่นๆ ของ Commit";
 "Weitere Elemente" = "องค์ประกอบเพิ่มเติม";
 "Weitere Ordner" = "โฟลเดอร์เพิ่มเติม";

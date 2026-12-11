@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Nincs a bejelentkezési shell PATH-jában, és nem is ez az app telepítette.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Nincs a bejelentkezési shell PATH-jában, és nem is ez az app telepítette. A(z) {} verzió telepíthető.";
 "Weiter" = "Folytatás";
+"Weitere Anfragen warten auf dich: {}" = "További kérések várnak rád: {}";
 "Weitere Commit-Aktionen" = "További commitműveletek";
 "Weitere Elemente" = "További elemek";
 "Weitere Ordner" = "További mappák";

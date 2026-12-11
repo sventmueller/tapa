@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Hverken i login-shellens PATH eller installeret af denne app.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Hverken i login-shellens PATH eller installeret af denne app. Version {} kan installeres.";
 "Weiter" = "Fortsæt";
+"Weitere Anfragen warten auf dich: {}" = "Flere anmodninger venter på dig: {}";
 "Weitere Commit-Aktionen" = "Flere commit-handlinger";
 "Weitere Elemente" = "Flere elementer";
 "Weitere Ordner" = "Flere mapper";

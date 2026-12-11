@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Neither on the login shell's PATH nor installed by this app.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Neither on the login shell's PATH nor installed by this app. Version {} can be installed.";
 "Weiter" = "Continue";
+"Weitere Anfragen warten auf dich: {}" = "More requests are waiting for you: {}";
 "Weitere Commit-Aktionen" = "More Commit Actions";
 "Weitere Elemente" = "More Elements";
 "Weitere Ordner" = "Further folders";

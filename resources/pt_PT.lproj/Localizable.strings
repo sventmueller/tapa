@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Não está no PATH da shell de início de sessão nem foi instalado por esta aplicação.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Não está no PATH da shell de início de sessão nem foi instalado por esta aplicação. Pode instalar-se a versão {}.";
 "Weiter" = "Continuar";
+"Weitere Anfragen warten auf dich: {}" = "Mais pedidos aguardam por si: {}";
 "Weitere Commit-Aktionen" = "Mais ações de commit";
 "Weitere Elemente" = "Mais elementos";
 "Weitere Ordner" = "Outras pastas";

@@ -1,15 +1,16 @@
 ## iPhone
-- Dangos iPhone-app viser og styrer nå også Tapa: arbeidsområder, terminaler, agenttråder, Git, filer og differ, via din egen iCloud, uten server og konto. Slå det på under Innstillinger › Generelt › iPhone.
-- På iPhone viser et arbeidsområde lagte til og fjernede linjer med en gang sammen med mappe og gren, og ±0 når ingenting er endret.
+- iPhone holder seg rask uansett hvor mange agenter som kjører: Tapa sender nå en agenttråd bare mens iPhone viser den, samler skrivingene i få forespørsler og slår sammen mer enn seks varsler i minuttet til ett varsel.
+- Det Tapa og iPhone utveksler via iCloud, er nå ende-til-ende-kryptert.
+- Svar på en agents spørsmål på iPhone med ett av alternativene eller dine egne ord, eller avbryt det.
 
-## Innstillinger
-- Innstillingene åpnes i et eget vindu med sidene i et sidepanel.
-- Innstillingene kan synkroniseres mellom Mac-ene dine via iCloud Drive.
+## Terminal
+- En terminal som oversvømmes av utdata, forblir liten: 100 000 linjer historikk tar omtrent 28 i stedet for 165 MB, og historikken holder høyst 100 000 linjer.
+
+## Hastighet og minne
+- Tapa er mindre: 83 i stedet for 106 MB.
+- Tapa viser det første vinduet sitt raskere, siden iCloud starter etter det.
+- Når macOS får lite minne, frigjøres vinduene til arbeidsområder utenfor skjermen med en gang.
+- Et vindu som traff en intern feil, tegner seg selv på nytt i stedet for å forbli tomt.
 
 ## Agenter
-- Flere Claude- og Codex-kontoer: slå på Innstillinger › Agenter › Bruk flere kontoer, og velg konto for nye økter i en meny i verktøylinjen, som også viser forbruket for hvert abonnement.
-
-## Arbeidsområder
-- Bytte av arbeidsområde tar omtrent halvparten så lang tid.
-- En fane som åpnes i et arbeidsområde utenfor skjermen, for eksempel en fil en agent åpner der, henter ikke lenger det arbeidsområdet frem.
-- I fullskjerm flytter terminalen seg ned med verktøylinjen når menylinjen vises, i stedet for å bli dekket.
+- Kontrollert mot Claude Code 2.1.345 og Codex 0.177.1.

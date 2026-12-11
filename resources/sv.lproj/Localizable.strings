@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Varken i inloggningsskalets PATH eller installerad av den här appen.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Varken i inloggningsskalets PATH eller installerad av den här appen. Version {} kan installeras.";
 "Weiter" = "Fortsätt";
+"Weitere Anfragen warten auf dich: {}" = "Fler förfrågningar väntar på dig: {}";
 "Weitere Commit-Aktionen" = "Fler commit-åtgärder";
 "Weitere Elemente" = "Fler element";
 "Weitere Ordner" = "Fler mappar";

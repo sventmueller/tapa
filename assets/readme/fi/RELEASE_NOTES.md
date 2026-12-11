@@ -1,15 +1,16 @@
 ## iPhone
-- Dangon iPhone-sovellus näyttää ja ohjaa nyt myös Tapaa: työtiloja, päätteitä, agenttien ketjuja, Gitiä, tiedostoja ja diffejä oman iCloudisi kautta ilman palvelinta ja tiliä. Ota käyttöön kohdassa Asetukset › Yleiset › iPhone.
-- iPhonessa työtila näyttää lisätyt ja poistetut rivit heti kansion ja haaran kanssa, ja ±0, kun mikään ei ole muuttunut.
+- iPhone pysyy nopeana, vaikka agentteja olisi käynnissä kuinka monta: Tapa lähettää nyt agentin ketjun vain silloin, kun iPhone näyttää sen, kokoaa sen kirjoitukset harvoihin pyyntöihin ja yhdistää yli kuusi hälytystä minuutissa yhdeksi ilmoitukseksi.
+- Se, mitä Tapa ja iPhone vaihtavat iCloudin kautta, on nyt päästä päähän salattua.
+- Vastaa agentin kysymykseen iPhonessa jollakin sen vaihtoehdoista tai omin sanoin, tai peru se.
 
-## Asetukset
-- Asetukset avautuvat omaan ikkunaansa, ja sivut ovat sivupalkissa.
-- Asetukset voi pitää samoina Maciesi välillä iCloud Driven kautta.
+## Pääte
+- Tulosteen tulvima pääte pysyy pienenä: 100 000 rivin historia vie noin 28 Mt 165 Mt:n sijaan, ja historiaan jää enintään 100 000 riviä.
+
+## Nopeus ja muisti
+- Tapa on pienempi: 83 Mt 106 Mt:n sijaan.
+- Tapa näyttää ensimmäisen ikkunansa aiemmin, koska iCloud käynnistyy vasta sen jälkeen.
+- Kun macOS:ltä alkaa loppua muisti, näytön ulkopuolella olevien työtilojen ikkunat vapautetaan heti.
+- Ikkuna, joka kohtasi sisäisen virheen, piirtää itsensä uudelleen eikä jää tyhjäksi.
 
 ## Agentit
-- Useita Claude- ja Codex-tilejä: laita päälle Asetukset › Agentit › Käytä useita tilejä ja valitse uusien istuntojen tili työkalupalkin valikosta, joka näyttää myös kunkin tilauksen käytön.
-
-## Työtilat
-- Työtilan vaihtaminen kestää noin puolet lyhyemmän ajan.
-- Välilehti, joka avautuu näytön ulkopuolella olevaan työtilaan, esimerkiksi agentin sinne avaama tiedosto, ei enää tuo sitä työtilaa eteen.
-- Koko näytön tilassa pääte siirtyy alas työkalupalkin mukana, kun valikkorivi tulee näkyviin, eikä jää sen alle.
+- Tarkistettu versioilla Claude Code 2.1.345 ja Codex 0.177.1.

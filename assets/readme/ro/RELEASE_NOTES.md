@@ -1,15 +1,16 @@
 ## iPhone
-- Aplicația Dango pentru iPhone arată și controlează acum și Tapa: spații de lucru, terminale, fire ale agenților, Git, fișiere și diff-uri, prin propriul iCloud, fără server și fără cont. Activează din Configurări › General › iPhone.
-- Pe iPhone, un spațiu de lucru arată imediat liniile adăugate și eliminate împreună cu dosarul și ramura, și ±0 când nu s-a schimbat nimic.
+- iPhone-ul rămâne rapid oricâți agenți ar rula: Tapa trimite acum conversația unui agent doar cât timp iPhone-ul o afișează, îi adună scrierile în puține solicitări și strânge peste șase alerte pe minut într-o singură notificare.
+- Ce schimbă Tapa și iPhone-ul prin iCloud este acum criptat integral.
+- Răspunde pe iPhone la întrebarea unui agent cu una dintre opțiunile ei sau cu propriile cuvinte, ori anuleaz-o.
 
-## Configurări
-- Configurările se deschid într-o fereastră proprie, cu paginile într-o bară laterală.
-- Configurările pot fi sincronizate între Mac-urile tale prin iCloud Drive.
+## Terminal
+- Un terminal inundat de ieșire rămâne mic: 100.000 de rânduri de istoric ocupă circa 28 în loc de 165 MB, iar istoricul păstrează cel mult 100.000 de rânduri.
+
+## Viteză și memorie
+- Tapa este mai mică: 83 în loc de 106 MB.
+- Tapa își arată prima fereastră mai repede, deoarece iCloud pornește după ea.
+- Când macOS rămâne cu puțină memorie, ferestrele spațiilor de lucru din afara ecranului sunt eliberate imediat.
+- O fereastră care a întâlnit o eroare internă se redesenează în loc să rămână goală.
 
 ## Agenți
-- Mai multe conturi Claude și Codex: activează Configurări › Agenți › Folosiți mai multe conturi și alege contul pentru sesiunile noi dintr-un meniu din bara de instrumente, care arată și consumul fiecărui abonament.
-
-## Spații de lucru
-- Schimbarea spațiului de lucru durează cam jumătate din timp.
-- O filă care se deschide într-un spațiu de lucru din afara ecranului, cum ar fi un fișier pe care un agent îl deschide acolo, nu mai aduce acel spațiu în față.
-- Pe ecran complet, terminalul coboară odată cu bara de instrumente când apare bara de meniu, în loc să fie acoperit.
+- Verificat cu Claude Code 2.1.345 și Codex 0.177.1.

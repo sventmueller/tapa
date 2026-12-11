@@ -1,15 +1,16 @@
 ## iPhone
-- Dangova aplikacija za iPhone sada prikazuje i upravlja i Tapom: radnim prostorima, terminalima, nitima agenata, Gitom, datotekama i diffovima, preko vašeg vlastitog iClouda, bez poslužitelja i računa. Uključite u Postavke › Općenito › iPhone.
-- Na iPhoneu radni prostor odmah prikazuje dodane i uklonjene retke uz mapu i granu, a ±0 kad se ništa nije promijenilo.
+- iPhone ostaje brz koliko god agenata radilo: Tapa sada šalje nit agenta samo dok je iPhone prikazuje, skuplja njezine zapise u malo zahtjeva i spaja više od šest upozorenja u minuti u jednu obavijest.
+- Ono što Tapa i iPhone razmjenjuju preko iClouda sada je šifrirano s kraja na kraj.
+- Odgovorite na pitanje agenta na iPhoneu jednom od njegovih opcija ili vlastitim riječima, ili ga otkažite.
 
-## Postavke
-- Postavke se otvaraju u vlastitom prozoru, sa stranicama u bočnoj traci.
-- Postavke se mogu sinkronizirati između vaših Macova preko iCloud Drivea.
+## Terminal
+- Terminal preplavljen izlazom ostaje malen: 100.000 redaka povijesti zauzima oko 28 umjesto 165 MB, a povijest čuva najviše 100.000 redaka.
+
+## Brzina i memorija
+- Tapa je manja: 83 umjesto 106 MB.
+- Tapa ranije prikazuje svoj prvi prozor jer se iCloud pokreće nakon njega.
+- Kad macOS-u ponestaje memorije, prozori radnih prostora izvan zaslona odmah se oslobađaju.
+- Prozor koji je naišao na internu pogrešku ponovno se iscrtava umjesto da ostane prazan.
 
 ## Agenti
-- Više računa za Claude i Codex: uključite Postavke › Agenti › Koristi više računa i račun za nove sesije birajte u izborniku alatne trake, koji prikazuje i potrošnju svake pretplate.
-
-## Radni prostori
-- Prebacivanje radnih prostora traje otprilike upola kraće.
-- Kartica koja se otvori u radnom prostoru izvan zaslona, primjerice datoteka koju tamo otvori agent, više ne dovodi taj prostor u prvi plan.
-- Na cijelom zaslonu terminal se pomiče prema dolje s alatnom trakom kad se pojavi traka izbornika, umjesto da bude prekriven.
+- Provjereno s Claude Code 2.1.345 i Codex 0.177.1.

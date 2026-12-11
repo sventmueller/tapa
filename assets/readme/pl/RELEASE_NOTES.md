@@ -1,15 +1,16 @@
 ## iPhone
-- Aplikacja Dango na iPhone’a pokazuje i steruje teraz także Tapą: obszary robocze, terminale, wątki agentów, Git, pliki i diffy, przez Twój własny iCloud, bez serwera i konta. Włącz w Ustawienia › Ogólne › iPhone.
-- Na iPhonie obszar roboczy od razu pokazuje dodane i usunięte wiersze razem z folderem i gałęzią, a ±0, gdy nic się nie zmieniło.
+- iPhone pozostaje szybki bez względu na to, ile agentów działa: Tapa wysyła teraz wątek agenta tylko wtedy, gdy iPhone go pokazuje, zbiera jego zapisy w kilka żądań i łączy ponad sześć alertów na minutę w jedno powiadomienie.
+- To, co Tapa i iPhone wymieniają przez iCloud, jest teraz szyfrowane metodą end-to-end.
+- Odpowiadaj na pytanie agenta na iPhonie jedną z jego opcji lub własnymi słowami albo je anuluj.
 
-## Ustawienia
-- Ustawienia otwierają się we własnym oknie, ze stronami na pasku bocznym.
-- Ustawienia można synchronizować między Twoimi Macami przez iCloud Drive.
+## Terminal
+- Terminal zalewany danymi wyjściowymi pozostaje mały: 100 000 wierszy historii zajmuje około 28 zamiast 165 MB, a historia przechowuje najwyżej 100 000 wierszy.
+
+## Szybkość i pamięć
+- Tapa jest mniejsza: 83 zamiast 106 MB.
+- Tapa pokazuje pierwsze okno szybciej, bo iCloud uruchamia się po nim.
+- Gdy w macOS zaczyna brakować pamięci, okna obszarów roboczych poza ekranem są od razu zwalniane.
+- Okno, w którym wystąpił błąd wewnętrzny, rysuje się ponownie, zamiast pozostać puste.
 
 ## Agenci
-- Kilka kont Claude i Codex: włącz Ustawienia › Agenty › Używaj wielu kont i wybieraj konto dla nowych sesji z menu na pasku narzędzi, które pokazuje też zużycie każdej subskrypcji.
-
-## Obszary robocze
-- Przełączanie obszarów roboczych trwa mniej więcej o połowę krócej.
-- Karta otwierana w obszarze roboczym poza ekranem, na przykład plik, który otwiera tam agent, nie wyciąga już tego obszaru na wierzch.
-- Na pełnym ekranie terminal przesuwa się w dół razem z paskiem narzędzi, gdy pojawia się pasek menu, zamiast zostać zasłonięty.
+- Sprawdzono z Claude Code 2.1.345 i Codex 0.177.1.

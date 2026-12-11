@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Ni v poti PATH prijavne lupine in ni nameščen s to aplikacijo.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Ni v poti PATH prijavne lupine in ni nameščen s to aplikacijo. Namestiti je mogoče različico {}.";
 "Weiter" = "Nadaljuj";
+"Weitere Anfragen warten auf dich: {}" = "Čaka vas še več zahtev: {}";
 "Weitere Commit-Aktionen" = "Več dejanj za commit";
 "Weitere Elemente" = "Več elementov";
 "Weitere Ordner" = "Dodatne mape";

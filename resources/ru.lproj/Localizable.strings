@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Не найден в PATH оболочки входа и не установлен этим приложением.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Не найден в PATH оболочки входа и не установлен этим приложением. Можно установить версию {}.";
 "Weiter" = "Продолжить";
+"Weitere Anfragen warten auf dich: {}" = "Вас ждут другие запросы: {}";
 "Weitere Commit-Aktionen" = "Другие действия с коммитом";
 "Weitere Elemente" = "Другие элементы";
 "Weitere Ordner" = "Другие папки";

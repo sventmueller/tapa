@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Absent du PATH du shell de connexion et non installé par cette app.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Absent du PATH du shell de connexion et non installé par cette app. La version {} peut être installée.";
 "Weiter" = "Continuer";
+"Weitere Anfragen warten auf dich: {}" = "D’autres demandes vous attendent : {}";
 "Weitere Commit-Aktionen" = "Autres actions de commit";
 "Weitere Elemente" = "Autres éléments";
 "Weitere Ordner" = "Autres dossiers";

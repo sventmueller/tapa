@@ -1,15 +1,16 @@
 ## iPhone
-- Ứng dụng iPhone của Dango giờ cũng hiển thị và điều khiển Tapa: không gian làm việc, terminal, luồng tác nhân, Git, tệp và diff, qua iCloud của riêng bạn, không cần máy chủ hay tài khoản. Bật trong Cài đặt › Chung › iPhone.
-- Trên iPhone, không gian làm việc hiển thị ngay số dòng thêm và xóa cùng thư mục và nhánh, và ±0 khi không có gì thay đổi.
+- iPhone vẫn nhanh dù có bao nhiêu tác nhân đang chạy: Tapa giờ chỉ gửi luồng của tác nhân khi iPhone đang hiển thị nó, gom các lần ghi của luồng vào ít yêu cầu và gộp hơn sáu cảnh báo mỗi phút thành một thông báo.
+- Những gì Tapa và iPhone trao đổi qua iCloud giờ được mã hóa đầu cuối.
+- Trả lời câu hỏi của tác nhân trên iPhone bằng một trong các tùy chọn của nó hoặc bằng lời của riêng bạn, hoặc hủy nó.
 
-## Cài đặt
-- Cài đặt mở trong cửa sổ riêng, các trang nằm ở thanh bên.
-- Cài đặt có thể được đồng bộ giữa các máy Mac của bạn qua iCloud Drive.
+## Terminal
+- Terminal bị tràn ngập đầu ra vẫn nhỏ gọn: 100.000 dòng lịch sử chiếm khoảng 28 thay vì 165 MB, và lịch sử giữ tối đa 100.000 dòng.
+
+## Tốc độ và bộ nhớ
+- Tapa nhỏ hơn: 83 thay vì 106 MB.
+- Tapa hiển thị cửa sổ đầu tiên sớm hơn, vì iCloud khởi động sau đó.
+- Khi macOS sắp hết bộ nhớ, cửa sổ của các không gian làm việc ngoài màn hình được giải phóng ngay.
+- Cửa sổ gặp lỗi nội bộ sẽ tự vẽ lại thay vì để trống.
 
 ## Tác nhân
-- Nhiều tài khoản Claude và Codex: bật Cài đặt › Tác nhân › Dùng nhiều tài khoản, rồi chọn tài khoản cho phiên mới từ menu trên thanh công cụ, menu này cũng cho thấy mức dùng của từng gói.
-
-## Không gian làm việc
-- Chuyển không gian làm việc nay mất khoảng một nửa thời gian.
-- Một tab mở trong không gian làm việc ngoài màn hình, chẳng hạn tệp mà tác nhân mở ở đó, không còn kéo không gian đó ra trước.
-- Ở chế độ toàn màn hình, terminal dịch xuống cùng thanh công cụ khi thanh menu hiện ra, thay vì bị che.
+- Đã kiểm tra với Claude Code 2.1.345 và Codex 0.177.1.

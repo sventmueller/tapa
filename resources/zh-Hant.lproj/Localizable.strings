@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "不在登入 Shell 的 PATH 中，也未由此 App 安裝。";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "不在登入 Shell 的 PATH 中，也未由此 App 安裝。可安裝版本 {}。";
 "Weiter" = "繼續";
+"Weitere Anfragen warten auf dich: {}" = "還有更多請求在等你：{}";
 "Weitere Commit-Aktionen" = "更多提交動作";
 "Weitere Elemente" = "更多項目";
 "Weitere Ordner" = "其他檔案夾";

@@ -1,15 +1,16 @@
 ## iPhone
-- Dangos iPhone-App zeigt und steuert jetzt auch Tapa: Arbeitsbereiche, Terminals, Agent-Threads, Git, Dateien und Diffs, über dein eigenes iCloud, ohne Server und ohne Konto. Einschalten unter Einstellungen › Allgemein › iPhone.
-- Ein Arbeitsbereich zeigt auf dem iPhone seine hinzugefügten und entfernten Zeilen sofort mit Ordner und Branch, und ±0, wenn nichts geändert ist.
+- Das iPhone bleibt schnell, wie viele Agenten auch laufen: Tapa sendet einen Agent-Thread jetzt nur, solange das iPhone ihn zeigt, bündelt seine Schreibvorgänge zu wenigen Anfragen und fasst mehr als sechs Meldungen pro Minute in einer Mitteilung zusammen.
+- Was Tapa und das iPhone über iCloud austauschen, ist jetzt Ende-zu-Ende-verschlüsselt.
+- Beantworte die Rückfrage eines Agenten auf dem iPhone mit einer seiner Optionen oder eigenen Worten, oder brich sie ab.
 
-## Einstellungen
-- Die Einstellungen öffnen sich in einem eigenen Fenster, die Seiten stehen in einer Seitenleiste.
-- Die Einstellungen lassen sich über iCloud Drive zwischen deinen Macs abgleichen.
+## Terminal
+- Ein Terminal, das mit Ausgabe überflutet wird, bleibt klein: 100.000 Zeilen Verlauf belegen etwa 28 statt 165 MB, und der Verlauf behält höchstens 100.000 Zeilen.
+
+## Geschwindigkeit und Speicher
+- Tapa ist kleiner: 83 statt 106 MB.
+- Tapa zeigt sein erstes Fenster früher, weil iCloud erst danach startet.
+- Wenn macOS der Arbeitsspeicher knapp wird, werden die Fenster von Arbeitsbereichen außerhalb des Bildschirms sofort freigegeben.
+- Ein Fenster, das auf einen internen Fehler gestoßen ist, zeichnet sich neu, statt leer zu bleiben.
 
 ## Agenten
-- Mehrere Claude- und Codex-Konten: Einstellungen › Agenten › „Mehrere Konten verwenden“ einschalten, dann das Konto für neue Sitzungen in einem Menü der Toolbar wählen, das auch den Verbrauch jedes Abos zeigt.
-
-## Arbeitsbereiche
-- Der Wechsel zwischen Arbeitsbereichen dauert etwa halb so lang.
-- Ein Tab, der sich in einem Arbeitsbereich außerhalb des Bildschirms öffnet, etwa eine Datei, die ein Agent dort öffnet, holt diesen Arbeitsbereich nicht mehr nach vorn.
-- Im Vollbild rückt das Terminal mit der Toolbar nach unten, wenn die Menüleiste erscheint, statt verdeckt zu werden.
+- Geprüft mit Claude Code 2.1.345 und Codex 0.177.1.

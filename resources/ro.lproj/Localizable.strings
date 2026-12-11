@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Nu se află în PATH-ul shellului de login și nici nu a fost instalat de această aplicație.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Nu se află în PATH-ul shellului de login și nici nu a fost instalat de această aplicație. Se poate instala versiunea {}.";
 "Weiter" = "Continuați";
+"Weitere Anfragen warten auf dich: {}" = "Alte solicitări vă așteaptă: {}";
 "Weitere Commit-Aktionen" = "Mai multe acțiuni pentru commit";
 "Weitere Elemente" = "Mai multe elemente";
 "Weitere Ordner" = "Alte dosare";

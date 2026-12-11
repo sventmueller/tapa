@@ -1,15 +1,16 @@
 ## iPhone
-- L’app iPhone de Dango affiche et pilote désormais aussi Tapa : espaces de travail, terminaux, fils d’agents, Git, fichiers et diffs, via votre propre iCloud, sans serveur ni compte. À activer dans Réglages › Général › iPhone.
-- Sur l’iPhone, un espace de travail affiche aussitôt ses lignes ajoutées et supprimées avec son dossier et sa branche, et ±0 quand rien n’a changé.
+- L’iPhone reste rapide quel que soit le nombre d’agents en cours : Tapa n’envoie désormais un fil d’agent que tant que l’iPhone l’affiche, regroupe ses écritures en peu de requêtes et réunit plus de six alertes par minute en une seule notification.
+- Ce que Tapa et l’iPhone échangent via iCloud est désormais chiffré de bout en bout.
+- Répondez à la question d’un agent sur l’iPhone avec l’une de ses options ou vos propres mots, ou annulez-la.
 
-## Réglages
-- Les réglages s’ouvrent dans leur propre fenêtre, avec les pages dans une barre latérale.
-- Les réglages peuvent être synchronisés entre vos Mac via iCloud Drive.
+## Terminal
+- Un terminal inondé de sortie reste léger : 100 000 lignes d’historique occupent environ 28 Mo au lieu de 165, et l’historique garde au plus 100 000 lignes.
+
+## Vitesse et mémoire
+- Tapa est plus léger : 83 Mo au lieu de 106.
+- Tapa affiche sa première fenêtre plus tôt, car iCloud démarre après elle.
+- Quand macOS manque de mémoire, les fenêtres des espaces de travail hors de l’écran sont libérées aussitôt.
+- Une fenêtre qui a rencontré une erreur interne se redessine au lieu de rester vide.
 
 ## Agents
-- Plusieurs comptes Claude et Codex : activez Réglages › Agents › Utiliser plusieurs comptes, puis choisissez le compte des nouvelles sessions dans un menu de la barre d’outils, qui montre aussi la consommation de chaque abonnement.
-
-## Espaces de travail
-- Changer d’espace de travail prend environ deux fois moins de temps.
-- Un onglet qui s’ouvre dans un espace de travail hors de l’écran, comme un fichier qu’un agent y ouvre, ne ramène plus cet espace au premier plan.
-- En plein écran, le terminal descend avec la barre d’outils quand la barre des menus apparaît, au lieu d’être masqué.
+- Vérifié avec Claude Code 2.1.345 et Codex 0.177.1.

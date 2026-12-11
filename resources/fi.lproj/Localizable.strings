@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Ei kirjautumiskomentotulkin PATH-muuttujassa eikä tämän apin asentama.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Ei kirjautumiskomentotulkin PATH-muuttujassa eikä tämän apin asentama. Asennettavissa on versio {}.";
 "Weiter" = "Jatka";
+"Weitere Anfragen warten auf dich: {}" = "Lisää pyyntöjä odottaa sinua: {}";
 "Weitere Commit-Aktionen" = "Lisää commit-toimintoja";
 "Weitere Elemente" = "Muut elementit";
 "Weitere Ordner" = "Muut kansiot";

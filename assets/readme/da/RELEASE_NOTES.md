@@ -1,15 +1,16 @@
 ## iPhone
-- Dangos iPhone-app viser og styrer nu også Tapa: arbejdsområder, terminaler, agenttråde, Git, filer og diffs, via din egen iCloud, uden server og konto. Slå det til under Indstillinger › Generelt › iPhone.
-- På iPhonen viser et arbejdsområde sine tilføjede og fjernede linjer med det samme sammen med mappe og branch, og ±0, når intet er ændret.
+- iPhonen forbliver hurtig, uanset hvor mange agenter der kører: Tapa sender nu kun en agenttråd, mens iPhonen viser den, samler dens skrivninger i få forespørgsler og samler mere end seks advarsler i minuttet i én notifikation.
+- Det, Tapa og iPhonen udveksler via iCloud, er nu end-to-end-krypteret.
+- Besvar en agents spørgsmål på iPhonen med en af dets muligheder eller dine egne ord, eller annuller det.
 
-## Indstillinger
-- Indstillingerne åbner i deres eget vindue med siderne i en indholdsoversigt.
-- Indstillingerne kan holdes synkroniseret mellem dine Mac’er via iCloud Drive.
+## Terminal
+- En terminal, der oversvømmes med output, forbliver lille: 100.000 linjers historik fylder omkring 28 i stedet for 165 MB, og historikken gemmer højst 100.000 linjer.
+
+## Hastighed og hukommelse
+- Tapa er mindre: 83 i stedet for 106 MB.
+- Tapa viser sit første vindue hurtigere, fordi iCloud starter efter det.
+- Når macOS mangler hukommelse, frigives vinduerne for arbejdsområder uden for skærmen med det samme.
+- Et vindue, der ramte en intern fejl, tegner sig selv igen i stedet for at forblive tomt.
 
 ## Agenter
-- Flere Claude- og Codex-konti: slå Indstillinger › Agenter › Brug flere konti til, og vælg kontoen til nye sessioner i en menu på værktøjslinjen, som også viser forbruget for hvert abonnement.
-
-## Arbejdsområder
-- Skift mellem arbejdsområder tager omtrent halvt så lang tid.
-- En fane, der åbner i et arbejdsområde uden for skærmen, fx en fil, som en agent åbner der, henter ikke længere det arbejdsområde frem.
-- I fuld skærm rykker terminalen ned med værktøjslinjen, når menulinjen vises, i stedet for at blive dækket.
+- Tjekket med Claude Code 2.1.345 og Codex 0.177.1.

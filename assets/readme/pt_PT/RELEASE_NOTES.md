@@ -1,15 +1,16 @@
 ## iPhone
-- A app de iPhone do Dango passa a mostrar e controlar também o Tapa: espaços de trabalho, terminais, fios de agentes, Git, ficheiros e diffs, através do seu próprio iCloud, sem servidor nem conta. Ative em Definições › Geral › iPhone.
-- No iPhone, um espaço de trabalho mostra de imediato as linhas adicionadas e removidas com a pasta e o ramo, e ±0 quando nada mudou.
+- O iPhone mantém-se rápido independentemente de quantos agentes estejam em execução: o Tapa passa a enviar uma thread de agente apenas enquanto o iPhone a mostra, junta as respetivas escritas em poucos pedidos e reúne mais de seis alertas por minuto numa única notificação.
+- O que o Tapa e o iPhone trocam através do iCloud passa a ter encriptação ponto a ponto.
+- Responda à pergunta de um agente no iPhone com uma das opções ou com as suas próprias palavras, ou cancele-a.
 
-## Definições
-- As definições abrem numa janela própria, com as páginas numa barra lateral.
-- As definições podem ser sincronizadas entre os seus Mac através do iCloud Drive.
+## Terminal
+- Um terminal inundado de saída mantém-se pequeno: 100 000 linhas de histórico ocupam cerca de 28 em vez de 165 MB, e o histórico guarda no máximo 100 000 linhas.
+
+## Velocidade e memória
+- O Tapa está mais pequeno: 83 em vez de 106 MB.
+- O Tapa mostra a primeira janela mais cedo, porque o iCloud arranca depois dela.
+- Quando o macOS fica com pouca memória, as janelas dos espaços de trabalho fora do ecrã são libertadas de imediato.
+- Uma janela que encontrou um erro interno volta a desenhar-se em vez de ficar em branco.
 
 ## Agentes
-- Várias contas do Claude e do Codex: ative Definições › Agentes › Usar várias contas e escolha a conta das novas sessões num menu da barra de ferramentas, que também mostra o consumo de cada subscrição.
-
-## Espaços de trabalho
-- Mudar de espaço de trabalho demora cerca de metade do tempo.
-- Um separador que abre num espaço de trabalho fora do ecrã, como um ficheiro que um agente lá abre, já não traz esse espaço para a frente.
-- Em ecrã completo, o terminal desce com a barra de ferramentas quando a barra de menus aparece, em vez de ficar tapado.
+- Verificado com o Claude Code 2.1.345 e o Codex 0.177.1.

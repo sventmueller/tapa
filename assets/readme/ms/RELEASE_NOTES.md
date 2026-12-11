@@ -1,15 +1,16 @@
 ## iPhone
-- Apl iPhone Dango kini turut memaparkan dan mengawal Tapa: ruang kerja, terminal, bebenang ejen, Git, fail dan diff, melalui iCloud anda sendiri, tanpa pelayan dan akaun. Hidupkan di Seting › Umum › iPhone.
-- Pada iPhone, ruang kerja terus menunjukkan baris yang ditambah dan dibuang bersama folder dan cawangannya, dan ±0 apabila tiada perubahan.
+- iPhone kekal pantas walau berapa banyak ejen berjalan: Tapa kini menghantar thread ejen hanya semasa iPhone memaparkannya, menghimpunkan penulisannya ke dalam sedikit permintaan dan menggabungkan lebih daripada enam amaran seminit menjadi satu pemberitahuan.
+- Apa yang ditukar antara Tapa dan iPhone melalui iCloud kini disulitkan hujung ke hujung.
+- Jawab soalan ejen pada iPhone dengan salah satu pilihannya atau kata-kata anda sendiri, atau batalkannya.
 
-## Seting
-- Seting dibuka dalam tetingkapnya sendiri, dengan halaman dalam bar sisi.
-- Seting boleh diselaraskan antara Mac anda melalui iCloud Drive.
+## Terminal
+- Terminal yang dibanjiri output kekal kecil: 100,000 baris sejarah mengambil kira-kira 28 dan bukannya 165 MB, dan sejarah menyimpan paling banyak 100,000 baris.
+
+## Kelajuan dan memori
+- Tapa lebih kecil: 83 dan bukannya 106 MB.
+- Tapa memaparkan tetingkap pertamanya lebih awal, kerana iCloud bermula selepasnya.
+- Apabila macOS kekurangan memori, tetingkap ruang kerja di luar skrin dilepaskan serta-merta.
+- Tetingkap yang mengalami ralat dalaman melukis dirinya semula dan bukannya kekal kosong.
 
 ## Ejen
-- Beberapa akaun Claude dan Codex: hidupkan Seting › Ejen › Gunakan Beberapa Akaun, kemudian pilih akaun untuk sesi baharu daripada menu di bar alat, yang juga menunjukkan penggunaan setiap langganan.
-
-## Ruang kerja
-- Bertukar ruang kerja kini mengambil kira-kira separuh masa.
-- Tab yang dibuka dalam ruang kerja di luar skrin, seperti fail yang dibuka ejen di situ, tidak lagi membawa ruang kerja itu ke hadapan.
-- Dalam skrin penuh, terminal turun bersama bar alat apabila bar menu muncul, bukannya terlindung.
+- Disemak dengan Claude Code 2.1.345 dan Codex 0.177.1.

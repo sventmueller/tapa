@@ -1,15 +1,16 @@
 ## iPhone
-- Dangova aplikacija za iPhone zdaj prikazuje in upravlja tudi Tapo: delovne prostore, terminale, niti agentov, Git, datoteke in diffe, prek vašega lastnega iCloud, brez strežnika in računa. Vklopite v Nastavitve › Splošno › iPhone.
-- Na iPhonu delovni prostor takoj prikaže dodane in odstranjene vrstice skupaj z mapo in vejo, in ±0, ko se ni nič spremenilo.
+- iPhone ostane hiter ne glede na to, koliko agentov teče: Tapa zdaj pošlje nit agenta le, dokler jo iPhone prikazuje, zbere njene zapise v nekaj zahtev in več kot šest opozoril na minuto združi v eno obvestilo.
+- Kar si Tapa in iPhone izmenjata prek iCloud, je zdaj šifrirano od konca do konca.
+- Na vprašanje agenta na iPhonu odgovorite z eno od njegovih možnosti ali s svojimi besedami ali pa ga prekličite.
 
-## Nastavitve
-- Nastavitve se odprejo v lastnem oknu, strani so v stranski vrstici.
-- Nastavitve lahko sinhronizirate med svojimi Maci prek iCloud Drive.
+## Terminal
+- Terminal, ki ga preplavi izpis, ostane majhen: 100.000 vrstic zgodovine zasede približno 28 namesto 165 MB, zgodovina pa hrani največ 100.000 vrstic.
+
+## Hitrost in pomnilnik
+- Tapa je manjša: 83 namesto 106 MB.
+- Tapa prej prikaže svoje prvo okno, saj se iCloud zažene za njim.
+- Ko macOS zmanjkuje pomnilnika, se okna delovnih prostorov zunaj zaslona takoj sprostijo.
+- Okno, v katerem je prišlo do notranje napake, se znova izriše, namesto da bi ostalo prazno.
 
 ## Agenti
-- Več računov Claude in Codex: vklopite Nastavitve › Agenti › Uporabi več računov in račun za nove seje izberite v meniju orodne vrstice, ki prikazuje tudi porabo vsake naročnine.
-
-## Delovni prostori
-- Preklop med delovnimi prostori traja približno pol manj časa.
-- Zavihek, ki se odpre v delovnem prostoru zunaj zaslona, na primer datoteka, ki jo tam odpre agent, tega prostora ne prinese več v ospredje.
-- V celozaslonskem načinu se terminal pomakne navzdol skupaj z orodno vrstico, ko se prikaže menijska vrstica, namesto da bi bil prekrit.
+- Preverjeno s Claude Code 2.1.345 in Codex 0.177.1.

@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Ne oturum açma kabuğunun PATH’inde ne de bu uygulama tarafından yüklenmiş.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Ne oturum açma kabuğunun PATH’inde ne de bu uygulama tarafından yüklenmiş. Yüklenebilecek sürüm: {}.";
 "Weiter" = "Devam";
+"Weitere Anfragen warten auf dich: {}" = "Sizi bekleyen başka istekler var: {}";
 "Weitere Commit-Aktionen" = "Diğer Commit İşlemleri";
 "Weitere Elemente" = "Diğer Öğeler";
 "Weitere Ordner" = "Diğer Klasörler";

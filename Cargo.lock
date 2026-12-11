@@ -1380,7 +1380,7 @@ dependencies = [
 
 [[package]]
 name = "ide-agent"
-version = "1.0.28"
+version = "1.0.29"
 dependencies = [
  "base64 0.23.1",
  "globset",
@@ -1512,7 +1512,7 @@ dependencies = [
 
 [[package]]
 name = "ide-lsp"
-version = "1.0.28"
+version = "1.0.29"
 dependencies = [
  "flate2",
  "ide-core",
@@ -1577,7 +1577,7 @@ dependencies = [
 
 [[package]]
 name = "ide-predict"
-version = "1.0.28"
+version = "1.0.29"
 dependencies = [
  "ide-core",
  "ide-lsp",
@@ -1600,7 +1600,7 @@ dependencies = [
 
 [[package]]
 name = "ide-product"
-version = "1.0.28"
+version = "1.0.29"
 dependencies = [
  "ide-workspace-hack",
 ]
@@ -1647,7 +1647,7 @@ dependencies = [
 
 [[package]]
 name = "ide-rpc"
-version = "1.0.28"
+version = "1.0.29"
 dependencies = [
  "ide-core",
  "ide-process",
@@ -1657,7 +1657,7 @@ dependencies = [
 
 [[package]]
 name = "ide-secrets"
-version = "1.0.28"
+version = "1.0.29"
 dependencies = [
  "ide-core",
  "ide-workspace-hack",
@@ -1881,7 +1881,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-export"
-version = "1.0.28"
+version = "1.0.29"
 dependencies = [
  "block2",
  "ide-core",
@@ -1951,7 +1951,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-lsp"
-version = "1.0.28"
+version = "1.0.29"
 dependencies = [
  "block2",
  "dispatch2",
@@ -4308,7 +4308,7 @@ checksum = "e8e2fb0f499abb4d162f2bedad68f5ef91a1682b5a03596ddb67efd37768d100"
 
 [[package]]
 name = "splat-decoder"
-version = "1.0.20"
+version = "1.0.21"
 dependencies = [
  "block2",
  "image",
@@ -4323,7 +4323,7 @@ dependencies = [
 
 [[package]]
 name = "splat-editor-state"
-version = "1.0.20"
+version = "1.0.21"
 dependencies = [
  "splat-file-state",
  "splat-git",
@@ -4335,11 +4335,11 @@ dependencies = [
 
 [[package]]
 name = "splat-file-state"
-version = "1.0.20"
+version = "1.0.21"
 
 [[package]]
 name = "splat-git"
-version = "1.0.20"
+version = "1.0.21"
 dependencies = [
  "miniz_oxide 0.9.1",
  "unicode-normalization",
@@ -4347,11 +4347,11 @@ dependencies = [
 
 [[package]]
 name = "splat-i18n"
-version = "1.0.20"
+version = "1.0.21"
 
 [[package]]
 name = "splat-import"
-version = "1.0.20"
+version = "1.0.21"
 dependencies = [
  "emojis",
  "encoding_rs",
@@ -4362,7 +4362,7 @@ dependencies = [
 
 [[package]]
 name = "splat-markdown"
-version = "1.0.20"
+version = "1.0.21"
 dependencies = [
  "caseless",
  "comrak",
@@ -4375,7 +4375,7 @@ dependencies = [
 
 [[package]]
 name = "splat-notes"
-version = "1.0.20"
+version = "1.0.21"
 dependencies = [
  "caseless",
  "splat-git",
@@ -4385,14 +4385,14 @@ dependencies = [
 
 [[package]]
 name = "splat-ooxml"
-version = "1.0.20"
+version = "1.0.21"
 dependencies = [
  "miniz_oxide 0.9.1",
 ]
 
 [[package]]
 name = "splat-preview"
-version = "1.0.20"
+version = "1.0.21"
 dependencies = [
  "splat-i18n",
  "splat-markdown",
@@ -4400,7 +4400,7 @@ dependencies = [
 
 [[package]]
 name = "splat-render"
-version = "1.0.20"
+version = "1.0.21"
 dependencies = [
  "block2",
  "dispatch2",

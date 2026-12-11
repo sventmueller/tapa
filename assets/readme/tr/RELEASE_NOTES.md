@@ -1,15 +1,16 @@
 ## iPhone
-- Dango’nun iPhone uygulaması artık Tapa’yı da gösterip yönetiyor: çalışma alanları, terminaller, ajan dizileri, Git, dosyalar ve diff’ler, sunucu ve hesap olmadan kendi iCloud’unuz üzerinden. Ayarlar › Genel › iPhone’dan açın.
-- iPhone’da bir çalışma alanı, eklenen ve silinen satırlarını klasörü ve dalıyla birlikte hemen gösterir; hiçbir şey değişmediyse ±0 gösterir.
+- Kaç ajan çalışırsa çalışsın iPhone hızlı kalır: Tapa artık bir ajan sohbetini yalnızca iPhone onu gösterirken gönderir, yazmalarını az sayıda istekte toplar ve dakikada altıdan fazla uyarıyı tek bir bildirimde birleştirir.
+- Tapa ile iPhone’un iCloud üzerinden paylaştıkları artık uçtan uca şifreleniyor.
+- Bir ajanın sorusunu iPhone’da seçeneklerinden biriyle ya da kendi sözlerinizle yanıtlayın veya iptal edin.
 
-## Ayarlar
-- Ayarlar, sayfaları kenar çubuğunda olan kendi penceresinde açılır.
-- Ayarlar, Mac’leriniz arasında iCloud Drive üzerinden eşitlenebilir.
+## Terminal
+- Çıktıyla dolan bir terminal küçük kalır: 100.000 satırlık geçmiş 165 MB yerine yaklaşık 28 MB yer kaplar ve geçmiş en fazla 100.000 satır tutar.
+
+## Hız ve bellek
+- Tapa daha küçük: 106 MB yerine 83 MB.
+- iCloud artık ondan sonra başladığı için Tapa ilk penceresini daha erken gösterir.
+- macOS’un belleği azaldığında ekran dışındaki çalışma alanlarının pencereleri hemen serbest bırakılır.
+- Dahili bir hatayla karşılaşan bir pencere boş kalmak yerine kendini yeniden çizer.
 
 ## Ajanlar
-- Birden çok Claude ve Codex hesabı: Ayarlar › Ajanlar › Birden Fazla Hesap Kullan’ı açın ve yeni oturumların hesabını, her aboneliğin kullanımını da gösteren araç çubuğu menüsünden seçin.
-
-## Çalışma alanları
-- Çalışma alanları arasında geçiş yaklaşık yarı sürede olur.
-- Ekran dışındaki bir çalışma alanında açılan bir sekme, örneğin bir ajanın orada açtığı bir dosya, artık o çalışma alanını öne getirmez.
-- Tam ekranda menü çubuğu göründüğünde terminal, örtülmek yerine araç çubuğuyla birlikte aşağı kayar.
+- Claude Code 2.1.345 ve Codex 0.177.1 ile denetlendi.

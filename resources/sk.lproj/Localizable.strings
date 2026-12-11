@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Nie je v PATH prihlasovacieho shellu ani ho nenainštalovala táto aplikácia.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Nie je v PATH prihlasovacieho shellu ani ho nenainštalovala táto aplikácia. Nainštalovať možno verziu {}.";
 "Weiter" = "Pokračovať";
+"Weitere Anfragen warten auf dich: {}" = "Čakajú na vás ďalšie žiadosti: {}";
 "Weitere Commit-Aktionen" = "Ďalšie akcie commitu";
 "Weitere Elemente" = "Ďalšie prvky";
 "Weitere Ordner" = "Ďalšie priečinky";

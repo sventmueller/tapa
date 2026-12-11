@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Не знайдено в PATH оболонки входу й не інстальовано цією програмою.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Не знайдено в PATH оболонки входу й не інстальовано цією програмою. Можна інсталювати версію {}.";
 "Weiter" = "Продовжити";
+"Weitere Anfragen warten auf dich: {}" = "На вас чекають інші запити: {}";
 "Weitere Commit-Aktionen" = "Інші дії з комітом";
 "Weitere Elemente" = "Інші елементи";
 "Weitere Ordner" = "Інші папки";

@@ -1,15 +1,16 @@
 ## iPhone
-- Aplikace Dango pro iPhone nyní zobrazuje a ovládá i Tapu: pracovní prostory, terminály, vlákna agentů, Git, soubory a diffy, přes váš vlastní iCloud, bez serveru a účtu. Zapněte v Nastavení › Obecné › iPhone.
-- Na iPhonu pracovní prostor ukazuje přidané a odebrané řádky hned se složkou a větví, a ±0, když se nic nezměnilo.
+- iPhone zůstává rychlý, ať běží kolik agentů chce: Tapa nyní posílá vlákno agenta jen tehdy, když ho iPhone zobrazuje, slučuje jeho zápisy do několika málo požadavků a více než šest upozornění za minutu spojí do jednoho oznámení.
+- To, co si Tapa a iPhone vyměňují přes iCloud, je nyní koncově šifrované.
+- Na dotaz agenta odpovězte na iPhonu jednou z jeho možností nebo vlastními slovy, nebo ho zrušte.
 
-## Nastavení
-- Nastavení se otevírá ve vlastním okně se stránkami v postranním panelu.
-- Nastavení lze synchronizovat mezi vašimi Macy přes iCloud Drive.
+## Terminál
+- Terminál zaplavený výstupem zůstává malý: 100 000 řádků historie zabírá zhruba 28 místo 165 MB a historie uchovává nejvýše 100 000 řádků.
+
+## Rychlost a paměť
+- Tapa je menší: 83 místo 106 MB.
+- Tapa ukazuje první okno dřív, protože iCloud se spouští až po něm.
+- Když systému macOS dochází paměť, okna pracovních prostorů mimo obrazovku se okamžitě uvolní.
+- Okno, které narazilo na vnitřní chybu, se znovu vykreslí, místo aby zůstalo prázdné.
 
 ## Agenti
-- Více účtů Claude a Codex: zapněte Nastavení › Agenti › Používat více účtů a účet pro nové relace vybírejte v nabídce na panelu nástrojů, která ukazuje i spotřebu každého předplatného.
-
-## Pracovní prostory
-- Přepnutí pracovního prostoru trvá zhruba poloviční dobu.
-- Panel, který se otevře v pracovním prostoru mimo obrazovku, například soubor, který tam otevře agent, už ten prostor nepřenese dopředu.
-- Na celé obrazovce se terminál posune dolů spolu s panelem nástrojů, když se objeví řádek nabídek, místo aby byl zakrytý.
+- Ověřeno s Claude Code 2.1.345 a Codex 0.177.1.

@@ -1,15 +1,16 @@
 ## iPhone
-- L’app d’iPhone del Dango ara també mostra i controla el Tapa: espais de treball, terminals, fils d’agents, Git, fitxers i diffs, a través del teu propi iCloud, sense servidor ni compte. Activa-ho a Configuració › General › iPhone.
-- A l’iPhone, un espai de treball mostra de seguida les línies afegides i eliminades amb la carpeta i la branca, i ±0 quan no ha canviat res.
+- L’iPhone continua sent ràpid per molts agents que s’executin: ara el Tapa només envia un fil d’agent mentre l’iPhone el mostra, agrupa les seves escriptures en poques sol·licituds i reuneix més de sis avisos per minut en una sola notificació.
+- El que el Tapa i l’iPhone intercanvien a través de l’iCloud ara està xifrat d’extrem a extrem.
+- Respon la pregunta d’un agent a l’iPhone amb una de les seves opcions o amb les teves pròpies paraules, o cancel·la-la.
 
-## Configuració
-- La configuració s’obre en una finestra pròpia, amb les pàgines en una barra lateral.
-- La configuració es pot sincronitzar entre els teus Mac a través de l’iCloud Drive.
+## Terminal
+- Un terminal inundat de sortida es manté petit: 100.000 línies d’historial ocupen uns 28 MB en lloc de 165, i l’historial conserva com a màxim 100.000 línies.
+
+## Velocitat i memòria
+- El Tapa és més petit: 83 MB en lloc de 106.
+- El Tapa mostra la primera finestra abans, perquè l’iCloud s’inicia després.
+- Quan el macOS va curt de memòria, les finestres dels espais de treball fora de la pantalla s’alliberen de seguida.
+- Una finestra que ha topat amb un error intern es torna a dibuixar en lloc de quedar en blanc.
 
 ## Agents
-- Diversos comptes de Claude i Codex: activa Configuració › Agents › Utilitza diversos comptes i tria el compte de les sessions noves en un menú de la barra d’eines, que també mostra el consum de cada subscripció.
-
-## Espais de treball
-- Canviar d’espai de treball triga més o menys la meitat.
-- Una pestanya que s’obre en un espai de treball fora de la pantalla, com un fitxer que hi obre un agent, ja no porta aquest espai al davant.
-- A pantalla completa, el terminal baixa amb la barra d’eines quan apareix la barra de menús, en lloc de quedar tapat.
+- Comprovat amb Claude Code 2.1.345 i Codex 0.177.1.

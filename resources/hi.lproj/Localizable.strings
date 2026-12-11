@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "न तो लॉगिन शेल के PATH में है, न ही इस ऐप द्वारा इंस्टॉल किया गया है।";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "न तो लॉगिन शेल के PATH में है, न ही इस ऐप द्वारा इंस्टॉल किया गया है। संस्करण {} इंस्टॉल किया जा सकता है।";
 "Weiter" = "जारी रखें";
+"Weitere Anfragen warten auf dich: {}" = "और अनुरोध आपकी प्रतीक्षा कर रहे हैं: {}";
 "Weitere Commit-Aktionen" = "कमिट की और कार्रवाइयाँ";
 "Weitere Elemente" = "अधिक एलिमेंट";
 "Weitere Ordner" = "अन्य फ़ोल्डर";

@@ -1590,6 +1590,7 @@
 "Weder im PATH der Login-Shell noch von dieser App installiert." = "Verken i PATH for påloggingsskallet eller installert av denne appen.";
 "Weder im PATH der Login-Shell noch von dieser App installiert. Installierbar ist Version {}." = "Verken i PATH for påloggingsskallet eller installert av denne appen. Versjon {} kan installeres.";
 "Weiter" = "Fortsett";
+"Weitere Anfragen warten auf dich: {}" = "Flere forespørsler venter på deg: {}";
 "Weitere Commit-Aktionen" = "Flere commit-handlinger";
 "Weitere Elemente" = "Flere elementer";
 "Weitere Ordner" = "Andre mapper";
