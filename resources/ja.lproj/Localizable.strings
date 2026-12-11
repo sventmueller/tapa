@@ -62,6 +62,7 @@
 "Aktion suchen" = "アクションを検索";
 "Aktive Sitzung oder Benutzerordner" = "アクティブなセッションまたはホームフォルダ";
 "Aktivität" = "アクティビティ";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "リクエストに応答するには、iPhoneのアプリをアップデートしてください。";
 "Aktualisieren" = "更新";
 "Alle Fenster zusammenführen" = "すべてのウインドウを結合";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "すべての競合が解決されました。“完了”をクリックするとスタッシュの適用が完了します。";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "チェリーピックを中止しますか?";
 "Cherry-Pick läuft" = "チェリーピックを実行中";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Codeが巻き戻しを拒否しました: {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "Claude Code が読み取れない権限を求めたため、拒否しました: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "Claude Codeが時間内に応答しませんでした。";
 "Claude Code ist beendet." = "Claude Codeは終了しました。";
 "Claude Code ist nicht gestartet: {}" = "Claude Codeが起動しませんでした: {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "エージェントはまだ作業中です。完了してから戻してください。";
 "Der Agent beantwortet noch die letzte Frage." = "エージェントはまだ前の質問に応答しています。";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "エージェントが{}に時間内に応答しませんでした。";
+"Der Agent hat die Antwort nicht angenommen." = "エージェントが回答を受け付けませんでした。";
 "Der Agent ist fertig." = "エージェントの作業が完了しました。";
 "Der Agent ist nicht gestartet: {}" = "エージェントが起動しませんでした: {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "エージェントは停止せずにリクエストを拒否できません。";
 "Der Agent meldet keine Anmeldung." = "エージェントはサインインを報告していません。";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "エージェントはプロジェクトについて学んだことを自分で記憶します。";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "エージェントはプロトコルバージョン{}を使用していますが、このアプリはバージョン1です";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "応答が最後まで届く前に途切れました";
 "Die Antwort des Anbieters war nicht lesbar" = "プロバイダの応答を読み取れませんでした";
 "Die Antwort hat ihre Längengrenze erreicht." = "応答が長さの上限に達しました。";
+"Die Antwort passt nicht zur Anfrage." = "回答がリクエストに合いません。";
 "Die Anweisungen fehlen." = "指示がありません。";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "現在処理中です。しばらくしてからもう一度お試しください。";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{}の作業が{}に取り込まれます。スレッドがコミットしていないものは、アプリが先にそのブランチでコミットします。競合はその後、通常のマージと同様に解決します。";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "ターミナルで開く";
 "Im Texteditor öffnen" = "テキストエディタで開く";
 "Im Verlauf suchen" = "履歴を検索";
+"Immer ablehnen" = "常に拒否";
 "Immer erlauben …" = "常に許可…";
 "Immer erlauben: {}" = "常に許可: {}";
 "In Arbeit" = "進行中";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "使用量";
 "Verbrauch wird gelesen …" = "使用量を読み込み中…";
 "Verbunden" = "接続済み";
-"Verdichte …" = "圧縮中…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "圧縮に失敗したため、スレッドは圧縮せずに続行します: {}";
+"Verdichtet den Kontext …" = "コンテキストを圧縮中…";
 "Verdichtet sich selbst ab {} Tokens" = "{}トークンから自動的に圧縮";
 "Verdichtet · {} ({})" = "圧縮済み · {}（{}）";
 "Verdichtet · {} Tokens frei" = "圧縮済み · {}トークンを解放";

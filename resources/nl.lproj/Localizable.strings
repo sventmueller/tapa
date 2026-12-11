@@ -62,6 +62,7 @@
 "Aktion suchen" = "Zoek acties";
 "Aktive Sitzung oder Benutzerordner" = "Actieve sessie of thuismap";
 "Aktivität" = "Activiteit";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Werk de app op de iPhone bij om verzoeken te beantwoorden.";
 "Aktualisieren" = "Ververs";
 "Alle Fenster zusammenführen" = "Voeg alle vensters samen";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Alle conflicten opgelost. Klaar rondt het toepassen af.";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "Cherry-pick afbreken?";
 "Cherry-Pick läuft" = "Cherry-pick bezig";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code heeft het terugspoelen geweigerd: {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "Claude Code vroeg om een toestemming die niet te lezen was, dus die is geweigerd: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "Claude Code heeft niet op tijd geantwoord.";
 "Claude Code ist beendet." = "Claude Code is gestopt.";
 "Claude Code ist nicht gestartet: {}" = "Claude Code is niet gestart: {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "De agent is nog bezig. Zet terug zodra hij klaar is.";
 "Der Agent beantwortet noch die letzte Frage." = "De agent beantwoordt de laatste vraag nog.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "De agent heeft niet op tijd op {} geantwoord.";
+"Der Agent hat die Antwort nicht angenommen." = "De agent heeft het antwoord niet aangenomen.";
 "Der Agent ist fertig." = "De agent is klaar.";
 "Der Agent ist nicht gestartet: {}" = "De agent is niet gestart: {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "De agent kan het verzoek niet weigeren zonder te stoppen.";
 "Der Agent meldet keine Anmeldung." = "De agent meldt geen inlog.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "De agent onthoudt zelf wat hij over het project leert.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "De agent spreekt protocolversie {}, deze app versie 1";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "Het antwoord brak af voor het einde";
 "Die Antwort des Anbieters war nicht lesbar" = "Het antwoord van de aanbieder was niet leesbaar";
 "Die Antwort hat ihre Längengrenze erreicht." = "Het antwoord heeft de maximale lengte bereikt.";
+"Die Antwort passt nicht zur Anfrage." = "Het antwoord past niet bij het verzoek.";
 "Die Anweisungen fehlen." = "De instructies ontbreken.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "De app is nu bezet. Probeer het zo meteen opnieuw.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Het werk van {} komt in {}. Wat de thread niet heeft gecommit, commit de app eerst op zijn branch. Conflicten los je daarna op zoals bij elke samenvoeging.";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "Open in terminal";
 "Im Texteditor öffnen" = "Open in teksteditor";
 "Im Verlauf suchen" = "Zoek in geschiedenis";
+"Immer ablehnen" = "Weiger altijd";
 "Immer erlauben …" = "Sta altijd toe…";
 "Immer erlauben: {}" = "Sta altijd toe: {}";
 "In Arbeit" = "Bezig";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "Verbruik";
 "Verbrauch wird gelesen …" = "Verbruik lezen…";
 "Verbunden" = "Verbonden";
-"Verdichte …" = "Compacteren…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Compacteren is mislukt; de thread gaat niet-gecompacteerd verder: {}";
+"Verdichtet den Kontext …" = "Context compacteren…";
 "Verdichtet sich selbst ab {} Tokens" = "Compacteert zichzelf vanaf {} tokens";
 "Verdichtet · {} ({})" = "Gecompacteerd · {} ({})";
 "Verdichtet · {} Tokens frei" = "Gecompacteerd · {} tokens vrijgemaakt";

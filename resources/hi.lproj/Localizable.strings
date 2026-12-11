@@ -62,6 +62,7 @@
 "Aktion suchen" = "क्रियाएँ खोजें";
 "Aktive Sitzung oder Benutzerordner" = "सक्रिय सत्र या होम फ़ोल्डर";
 "Aktivität" = "ऐक्टिविटी";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "अनुरोधों का जवाब देने के लिए iPhone पर ऐप अपडेट करें।";
 "Aktualisieren" = "रिफ़्रेश करें";
 "Alle Fenster zusammenführen" = "सभी विंडो मिलाएँ";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "सभी कॉन्फ़्लिक्ट हल हो गए। “पूरा हुआ” स्टैश को लागू करना पूरा करता है।";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "चेरी-पिक रद्द करें?";
 "Cherry-Pick läuft" = "चेरी-पिक जारी है";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code ने रिवाइंड अस्वीकार किया : {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "Claude Code ने ऐसी अनुमति माँगी जिसे पढ़ा नहीं जा सका, इसलिए उसे अस्वीकार कर दिया गया: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "Claude Code ने समय पर जवाब नहीं दिया।";
 "Claude Code ist beendet." = "Claude Code बंद हो गया है।";
 "Claude Code ist nicht gestartet: {}" = "Claude Code शुरू नहीं हुआ : {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "एजेंट अभी काम कर रहा है। उसके पूरा होने पर लौटें।";
 "Der Agent beantwortet noch die letzte Frage." = "एजेंट अभी पिछले सवाल का जवाब दे रहा है।";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "एजेंट ने {} का समय पर जवाब नहीं दिया।";
+"Der Agent hat die Antwort nicht angenommen." = "एजेंट ने जवाब स्वीकार नहीं किया।";
 "Der Agent ist fertig." = "एजेंट का काम पूरा हो गया।";
 "Der Agent ist nicht gestartet: {}" = "एजेंट शुरू नहीं हुआ : {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "एजेंट रुके बिना अनुरोध अस्वीकार नहीं कर सकता।";
 "Der Agent meldet keine Anmeldung." = "एजेंट कोई साइन इन नहीं बताता।";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "एजेंट प्रोजेक्ट के बारे में जो सीखता है, उसे खुद याद रखता है।";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "एजेंट प्रोटोकॉल संस्करण {} का उपयोग करता है, यह ऐप संस्करण 1 का";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "जवाब पूरा होने से पहले ही रुक गया";
 "Die Antwort des Anbieters war nicht lesbar" = "प्रदाता का जवाब पढ़ा नहीं जा सका";
 "Die Antwort hat ihre Längengrenze erreicht." = "जवाब अपनी लंबाई की सीमा तक पहुँच गया।";
+"Die Antwort passt nicht zur Anfrage." = "जवाब अनुरोध से मेल नहीं खाता।";
 "Die Anweisungen fehlen." = "निर्देश मौजूद नहीं हैं।";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "ऐप अभी व्यस्त है। थोड़ी देर में फिर से कोशिश करें।";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{} का काम {} में आएगा। थ्रेड ने जो कमिट नहीं किया, उसे ऐप पहले उसकी ब्रांच पर कमिट करता है। इसके बाद आप कॉन्फ़्लिक्ट किसी भी मर्ज की तरह हल करते हैं।";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "टर्मिनल में खोलें";
 "Im Texteditor öffnen" = "टेक्स्ट एडिटर में खोलें";
 "Im Verlauf suchen" = "इतिहास में खोजें";
+"Immer ablehnen" = "हमेशा अस्वीकार करें";
 "Immer erlauben …" = "हमेशा अनुमति दें…";
 "Immer erlauben: {}" = "हमेशा अनुमति दें : {}";
 "In Arbeit" = "प्रगति में";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "उपयोग";
 "Verbrauch wird gelesen …" = "उपयोग पढ़ा जा रहा है…";
 "Verbunden" = "कनेक्ट है";
-"Verdichte …" = "कॉम्पैक्ट हो रहा है…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "कॉम्पैक्ट करना विफल रहा; थ्रेड बिना कॉम्पैक्ट किए जारी है : {}";
+"Verdichtet den Kontext …" = "कॉन्टेक्स्ट कॉम्पैक्ट हो रहा है…";
 "Verdichtet sich selbst ab {} Tokens" = "{} टोकन पर अपने आप कॉम्पैक्ट होता है";
 "Verdichtet · {} ({})" = "कॉम्पैक्ट किया गया · {} ({})";
 "Verdichtet · {} Tokens frei" = "कॉम्पैक्ट किया गया · {} टोकन खाली हुए";

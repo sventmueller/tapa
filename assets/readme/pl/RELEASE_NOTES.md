@@ -1,16 +1,10 @@
-## iPhone
-- iPhone pozostaje szybki bez względu na to, ile agentów działa: Tapa wysyła teraz wątek agenta tylko wtedy, gdy iPhone go pokazuje, zbiera jego zapisy w kilka żądań i łączy ponad sześć alertów na minutę w jedno powiadomienie.
-- To, co Tapa i iPhone wymieniają przez iCloud, jest teraz szyfrowane metodą end-to-end.
-- Odpowiadaj na pytanie agenta na iPhonie jedną z jego opcji lub własnymi słowami albo je anuluj.
-
-## Terminal
-- Terminal zalewany danymi wyjściowymi pozostaje mały: 100 000 wierszy historii zajmuje około 28 zamiast 165 MB, a historia przechowuje najwyżej 100 000 wierszy.
-
-## Szybkość i pamięć
-- Tapa jest mniejsza: 83 zamiast 106 MB.
-- Tapa pokazuje pierwsze okno szybciej, bo iCloud uruchamia się po nim.
-- Gdy w macOS zaczyna brakować pamięci, okna obszarów roboczych poza ekranem są od razu zwalniane.
-- Okno, w którym wystąpił błąd wewnętrzny, rysuje się ponownie, zamiast pozostać puste.
-
 ## Agenci
-- Sprawdzono z Claude Code 2.1.345 i Codex 0.177.1.
+- Pytanie lub plan, które Claude Code tylko pokazał, a nigdy nie zadał, nie są już kartą, na którą nie da się odpowiedzieć ani jej zamknąć; zostają wycofane po zakończeniu tury, a zapytanie, na które już odpowiedziałeś, nie wraca jako oczekujące.
+- Przycisk zamykania pytania, zgody lub planu tylko odrzuca to zapytanie i nigdy nie zatrzymuje tury agenta; tam, gdzie agent nie może odrzucić bez zatrzymania, przycisk jest ukryty. Agenci ACP nie kończą już swojego kroku, gdy odrzucasz, a „Nigdy nie pozwalaj” to osobny wybór, który nigdy nie jest wybierany przy jednorazowym odrzuceniu.
+- Gdy agent kompaktuje swój kontekst, liczy się jako pracujący, wysłane wiadomości czekają, aż skończy, a czat pokazuje „Kompaktowanie kontekstu…”.
+- Powiadomienie „gotowe” czeka 20 sekund po subagentach lub pracy w tle, więc nie pojawia się już, gdy Claude odbiera ich wyniki.
+
+## iPhone
+- Każda odpowiedź jest powiązana dokładnie ze swoim zapytaniem, więc stare powiadomienie nie może już odpowiedzieć na nowsze zapytanie; Tapa potwierdza, czy odpowiedź dotarła do agenta, a jeśli nie, dostajesz z powrotem kartę i swój szkic wraz z powodem. Odpowiedzi głosowe także czekają na to potwierdzenie.
+- Powiadomienia o zapytaniach, na które odpowiedziałeś gdzie indziej, znikają, a wpisana wiadomość odpowiada na zapytanie tylko wtedy, gdy czeka dokładnie jedno.
+- „Agent skończył” pojawia się dopiero, gdy agent, jego subagenci i jego praca w tle ucichną, a nie za każdym razem, gdy kończy się subagent.

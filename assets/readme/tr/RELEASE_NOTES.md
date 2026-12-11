@@ -1,16 +1,10 @@
-## iPhone
-- Kaç ajan çalışırsa çalışsın iPhone hızlı kalır: Tapa artık bir ajan sohbetini yalnızca iPhone onu gösterirken gönderir, yazmalarını az sayıda istekte toplar ve dakikada altıdan fazla uyarıyı tek bir bildirimde birleştirir.
-- Tapa ile iPhone’un iCloud üzerinden paylaştıkları artık uçtan uca şifreleniyor.
-- Bir ajanın sorusunu iPhone’da seçeneklerinden biriyle ya da kendi sözlerinizle yanıtlayın veya iptal edin.
-
-## Terminal
-- Çıktıyla dolan bir terminal küçük kalır: 100.000 satırlık geçmiş 165 MB yerine yaklaşık 28 MB yer kaplar ve geçmiş en fazla 100.000 satır tutar.
-
-## Hız ve bellek
-- Tapa daha küçük: 106 MB yerine 83 MB.
-- iCloud artık ondan sonra başladığı için Tapa ilk penceresini daha erken gösterir.
-- macOS’un belleği azaldığında ekran dışındaki çalışma alanlarının pencereleri hemen serbest bırakılır.
-- Dahili bir hatayla karşılaşan bir pencere boş kalmak yerine kendini yeniden çizer.
-
 ## Ajanlar
-- Claude Code 2.1.345 ve Codex 0.177.1 ile denetlendi.
+- Claude Code’un yalnızca gösterdiği ama hiç sormadığı bir soru ya da plan artık yanıtlanamayan veya kapatılamayan bir kart değildir; tur bittiğinde geri çekilir ve önceden yanıtladığınız bir istek artık bekliyor olarak geri gelmez.
+- Bir sorunun, iznin veya planın kapatma düğmesi yalnızca o isteği reddeder ve ajanın turunu asla durdurmaz; bir ajanın durmadan reddedemediği yerlerde düğme gizlenir. ACP ajanları, reddettiğinizde artık adımlarını sonlandırmaz ve “Her Zaman Reddet”, tek seferlik bir ret için asla seçilmeyen ayrı bir seçimdir.
+- Bir ajan bağlamını sıkıştırırken çalışıyor sayılır, gönderdiğiniz mesajlar bitene kadar bekler ve sohbet “Bağlam sıkıştırılıyor…” gösterir.
+- “Bitirdi” bildirimi, alt ajanlardan veya arka plan işlerinden sonra 20 saniye bekler; böylece Claude onların sonuçlarını alırken artık gelmez.
+
+## iPhone
+- Her yanıt tam olarak kendi isteğine bağlıdır, böylece eski bir bildirim artık daha yeni bir isteği yanıtlayamaz; Tapa yanıtın ajana ulaşıp ulaşmadığını onaylar ve ulaşmadıysa kartı ve taslağınızı nedeniyle birlikte geri alırsınız. Sesli yanıtlar da bu onayı bekler.
+- Başka bir yerde yanıtladığınız isteklerin bildirimleri kaybolur ve yazılan bir mesaj, yalnızca tam olarak bir istek beklerken o isteği yanıtlar.
+- “Ajan işini bitirdi” yalnızca ajan, alt ajanları ve arka plan işleri durulduğunda gelir; her alt ajan bittiğinde değil.

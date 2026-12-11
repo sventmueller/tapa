@@ -62,6 +62,7 @@
 "Aktion suchen" = "Search actions";
 "Aktive Sitzung oder Benutzerordner" = "Active session or home folder";
 "Aktivität" = "Activity";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Update the iPhone app to answer requests.";
 "Aktualisieren" = "Refresh";
 "Alle Fenster zusammenführen" = "Merge All Windows";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "All conflicts resolved. Done finishes applying the stash.";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "Abort cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick in progress";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code refused the rewind: {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "Claude Code asked for a permission that could not be read, so it was denied: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "Claude Code did not answer in time.";
 "Claude Code ist beendet." = "Claude Code has ended.";
 "Claude Code ist nicht gestartet: {}" = "Claude Code did not start: {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "The agent is still working. Restore once it is done.";
 "Der Agent beantwortet noch die letzte Frage." = "The agent is still answering the last question.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "The agent did not answer {} in time.";
+"Der Agent hat die Antwort nicht angenommen." = "The agent did not accept the answer.";
 "Der Agent ist fertig." = "The agent is done.";
 "Der Agent ist nicht gestartet: {}" = "The agent did not start: {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "The agent can't decline the request without stopping.";
 "Der Agent meldet keine Anmeldung." = "The agent reports no sign-in.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "The agent remembers on its own what it learns about the project.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "The agent speaks protocol version {}, this app version 1";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "The answer broke off before its end";
 "Die Antwort des Anbieters war nicht lesbar" = "The provider's answer could not be read";
 "Die Antwort hat ihre Längengrenze erreicht." = "The answer reached its length limit.";
+"Die Antwort passt nicht zur Anfrage." = "The answer doesn't fit the request.";
 "Die Anweisungen fehlen." = "The instructions are missing.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "The app is busy right now. Try again in a moment.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "The work of {} comes into {}. What the thread did not commit, the app commits on its branch first. You resolve conflicts afterwards as with any merge.";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "Open in Terminal";
 "Im Texteditor öffnen" = "Open in Text Editor";
 "Im Verlauf suchen" = "Search history";
+"Immer ablehnen" = "Always Deny";
 "Immer erlauben …" = "Always Allow…";
 "Immer erlauben: {}" = "Always Allow: {}";
 "In Arbeit" = "In Progress";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "Usage";
 "Verbrauch wird gelesen …" = "Reading usage…";
 "Verbunden" = "Connected";
-"Verdichte …" = "Compacting…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Compacting failed; the thread goes on uncompacted: {}";
+"Verdichtet den Kontext …" = "Compacting the context…";
 "Verdichtet sich selbst ab {} Tokens" = "Compacts by itself from {} tokens";
 "Verdichtet · {} ({})" = "Compacted · {} ({})";
 "Verdichtet · {} Tokens frei" = "Compacted · {} tokens freed";

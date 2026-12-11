@@ -1,16 +1,10 @@
-## iPhone
-- iPhone pysyy nopeana, vaikka agentteja olisi käynnissä kuinka monta: Tapa lähettää nyt agentin ketjun vain silloin, kun iPhone näyttää sen, kokoaa sen kirjoitukset harvoihin pyyntöihin ja yhdistää yli kuusi hälytystä minuutissa yhdeksi ilmoitukseksi.
-- Se, mitä Tapa ja iPhone vaihtavat iCloudin kautta, on nyt päästä päähän salattua.
-- Vastaa agentin kysymykseen iPhonessa jollakin sen vaihtoehdoista tai omin sanoin, tai peru se.
-
-## Pääte
-- Tulosteen tulvima pääte pysyy pienenä: 100 000 rivin historia vie noin 28 Mt 165 Mt:n sijaan, ja historiaan jää enintään 100 000 riviä.
-
-## Nopeus ja muisti
-- Tapa on pienempi: 83 Mt 106 Mt:n sijaan.
-- Tapa näyttää ensimmäisen ikkunansa aiemmin, koska iCloud käynnistyy vasta sen jälkeen.
-- Kun macOS:ltä alkaa loppua muisti, näytön ulkopuolella olevien työtilojen ikkunat vapautetaan heti.
-- Ikkuna, joka kohtasi sisäisen virheen, piirtää itsensä uudelleen eikä jää tyhjäksi.
-
 ## Agentit
-- Tarkistettu versioilla Claude Code 2.1.345 ja Codex 0.177.1.
+- Kysymys tai suunnitelma, jonka Claude Code vain näytti eikä koskaan esittänyt, ei ole enää kortti, johon ei voi vastata ja jota ei voi sulkea; se perutaan, kun vuoro päättyy, eikä pyyntö, johon olet jo vastannut, palaa enää odottavana.
+- Kysymyksen, luvan tai suunnitelman sulkemispainike hylkää vain kyseisen pyynnön eikä koskaan pysäytä agentin vuoroa; jos agentti ei voi hylätä pysähtymättä, painike on piilotettu. ACP-agentit eivät enää lopeta vaihettaan, kun hylkäät, ja ”Hylkää aina” on oma valintansa, jota ei koskaan valita kertaluonteiseen hylkäykseen.
+- Kun agentti tiivistää kontekstiaan, se lasketaan työskenteleväksi, lähettämäsi viestit odottavat, kunnes se on valmis, ja ketjussa näkyy ”Tiivistetään kontekstia…”.
+- Ilmoitus ”… on valmis” odottaa 20 sekuntia aliagenttien tai taustatyön jälkeen, joten se ei enää tule silloin, kun Claude vasta poimii niiden tulokset.
+
+## iPhone
+- Jokainen vastaus on sidottu juuri omaan pyyntöönsä, joten vanha ilmoitus ei voi enää vastata uudempaan pyyntöön; Tapa vahvistaa, saavuttiko vastaus agentin, ja jos ei, saat kortin ja luonnoksesi takaisin syyn kera. Myös puhutut vastaukset odottavat tätä vahvistusta.
+- Ilmoitukset pyynnöistä, joihin olet vastannut muualla, katoavat, ja kirjoitettu viesti vastaa pyyntöön vain, kun odottamassa on täsmälleen yksi.
+- ”Agentti on valmis” tulee vasta, kun agentti, sen aliagentit ja sen taustatyö ovat rauhoittuneet, eikä joka kerta, kun jokin aliagentti päättyy.

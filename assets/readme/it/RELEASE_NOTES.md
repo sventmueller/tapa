@@ -1,16 +1,10 @@
-## iPhone
-- L’iPhone resta veloce per quanti agenti siano in esecuzione: Tapa ora invia un thread di un agente solo mentre l’iPhone lo mostra, raggruppa le sue scritture in poche richieste e riunisce più di sei avvisi al minuto in un’unica notifica.
-- Ciò che Tapa e l’iPhone si scambiano tramite iCloud è ora crittografato end-to-end.
-- Rispondi alla domanda di un agente sull’iPhone con una delle sue opzioni o con parole tue, oppure annullala.
-
-## Terminale
-- Un terminale inondato di output resta leggero: 100.000 righe di cronologia occupano circa 28 MB invece di 165, e la cronologia conserva al massimo 100.000 righe.
-
-## Velocità e memoria
-- Tapa è più piccolo: 83 MB invece di 106.
-- Tapa mostra la prima finestra più presto, perché iCloud si avvia dopo.
-- Quando macOS è a corto di memoria, le finestre degli spazi di lavoro fuori schermo vengono rilasciate subito.
-- Una finestra che ha incontrato un errore interno si ridisegna invece di restare vuota.
-
 ## Agenti
-- Verificato con Claude Code 2.1.345 e Codex 0.177.1.
+- Una domanda o un piano che Claude Code ha solo mostrato senza mai porlo non è più una scheda a cui non si può rispondere né che si può chiudere; viene ritirato alla fine del turno, e una richiesta a cui hai già risposto non torna più in attesa.
+- Il pulsante di chiusura di una domanda, un permesso o un piano rifiuta solo quella richiesta e non interrompe mai il turno dell’agente; dove un agente non può rifiutare senza fermarsi, il pulsante è nascosto. Gli agenti ACP non terminano più il loro passo quando rifiuti, e “Rifiuta sempre” è una scelta a sé che non viene mai usata per un rifiuto singolo.
+- Mentre un agente compatta il suo contesto, risulta al lavoro, i messaggi che invii attendono che finisca e il thread mostra “Compattazione del contesto…”.
+- La notifica “… ha finito” attende 20 secondi dopo subagenti o lavoro in background, così non arriva più mentre Claude raccoglie i loro risultati.
+
+## iPhone
+- Ogni risposta è legata esattamente alla sua richiesta, quindi una vecchia notifica non può più rispondere a una richiesta più recente; Tapa conferma se la risposta ha raggiunto l’agente e, in caso contrario, ti restituisce la scheda e la tua bozza con il motivo. Anche le risposte vocali attendono questa conferma.
+- Le notifiche delle richieste a cui hai risposto altrove scompaiono, e un messaggio digitato risponde a una richiesta solo quando ne è in attesa esattamente una.
+- “L’agente ha finito” arriva solo quando l’agente, i suoi subagenti e il suo lavoro in background si sono fermati, non ogni volta che un subagente termina.

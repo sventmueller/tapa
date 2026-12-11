@@ -1,16 +1,10 @@
-## iPhone
-- iPhonen forbliver hurtig, uanset hvor mange agenter der kører: Tapa sender nu kun en agenttråd, mens iPhonen viser den, samler dens skrivninger i få forespørgsler og samler mere end seks advarsler i minuttet i én notifikation.
-- Det, Tapa og iPhonen udveksler via iCloud, er nu end-to-end-krypteret.
-- Besvar en agents spørgsmål på iPhonen med en af dets muligheder eller dine egne ord, eller annuller det.
-
-## Terminal
-- En terminal, der oversvømmes med output, forbliver lille: 100.000 linjers historik fylder omkring 28 i stedet for 165 MB, og historikken gemmer højst 100.000 linjer.
-
-## Hastighed og hukommelse
-- Tapa er mindre: 83 i stedet for 106 MB.
-- Tapa viser sit første vindue hurtigere, fordi iCloud starter efter det.
-- Når macOS mangler hukommelse, frigives vinduerne for arbejdsområder uden for skærmen med det samme.
-- Et vindue, der ramte en intern fejl, tegner sig selv igen i stedet for at forblive tomt.
-
 ## Agenter
-- Tjekket med Claude Code 2.1.345 og Codex 0.177.1.
+- Et spørgsmål eller en plan, som Claude Code kun viste og aldrig stillede, er ikke længere et kort, der hverken kan besvares eller lukkes; det trækkes tilbage, når runden slutter, og en anmodning, du allerede har besvaret, kommer ikke længere tilbage som ventende.
+- Lukkeknappen på et spørgsmål, en tilladelse eller en plan afviser kun den anmodning og stopper aldrig agentens runde; hvor en agent ikke kan afvise uden at stoppe, er knappen skjult. ACP-agenter afslutter ikke længere deres trin, når du afviser, og “Afvis altid” er sit eget valg, der aldrig vælges ved en engangsafvisning.
+- Mens en agent komprimerer sin kontekst, tæller den som arbejdende, beskeder, du sender, venter, til den er færdig, og tråden viser “Komprimerer konteksten…”.
+- Meddelelsen “… er færdig” venter 20 sekunder efter subagenter eller arbejde i baggrunden, så den ikke længere kommer, mens Claude henter deres resultater.
+
+## iPhone
+- Hvert svar er bundet til netop sin anmodning, så en gammel meddelelse ikke længere kan besvare en nyere anmodning; Tapa bekræfter, om svaret nåede agenten, og hvis ikke, får du kortet og din kladde tilbage med årsagen. Talte svar venter også på denne bekræftelse.
+- Meddelelser om anmodninger, du har besvaret andetsteds, forsvinder, og en skrevet besked besvarer kun en anmodning, når præcis én venter.
+- “Agenten er færdig” kommer først, når agenten, dens subagenter og dens arbejde i baggrunden er faldet til ro, ikke hver gang en subagent slutter.

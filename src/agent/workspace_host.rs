@@ -124,6 +124,8 @@ impl TabDecorHost for Workspaces {
         {
             tab.set_status(status);
         }
+        // The iPhone's snapshot also carries how often the session finished, which can grow while the status stays.
+        ide_ui_companion::changed();
     }
 
     fn set_tab_tint(&self, workspace: WorkspaceId, tab: TabId, color: &NSColor) {

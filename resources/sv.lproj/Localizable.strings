@@ -62,6 +62,7 @@
 "Aktion suchen" = "Sök åtgärder";
 "Aktive Sitzung oder Benutzerordner" = "Aktiv session eller hemmapp";
 "Aktivität" = "Aktivitet";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Uppdatera appen på iPhone för att svara på förfrågningar.";
 "Aktualisieren" = "Uppdatera";
 "Alle Fenster zusammenführen" = "Slå ihop alla fönster";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Alla konflikter är lösta. ”Klar” slutför tillämpningen av stashen.";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "Vill du avbryta cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick pågår";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code avvisade tillbakaspolningen: {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "Claude Code bad om en behörighet som inte gick att läsa, så den nekades: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "Claude Code svarade inte i tid.";
 "Claude Code ist beendet." = "Claude Code har avslutats.";
 "Claude Code ist nicht gestartet: {}" = "Claude Code har inte startat: {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agenten arbetar fortfarande. Återställ när den är klar.";
 "Der Agent beantwortet noch die letzte Frage." = "Agenten svarar fortfarande på den senaste frågan.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agenten svarade inte på {} i tid.";
+"Der Agent hat die Antwort nicht angenommen." = "Agenten tog inte emot svaret.";
 "Der Agent ist fertig." = "Agenten är klar.";
 "Der Agent ist nicht gestartet: {}" = "Agenten har inte startat: {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Agenten kan inte neka förfrågan utan att stanna.";
 "Der Agent meldet keine Anmeldung." = "Agenten rapporterar ingen inloggning.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Agenten kommer själv ihåg vad den lär sig om projektet.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Agenten talar protokollversion {}, den här appen version 1";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "Svaret avbröts innan det var klart";
 "Die Antwort des Anbieters war nicht lesbar" = "Leverantörens svar gick inte att läsa";
 "Die Antwort hat ihre Längengrenze erreicht." = "Svaret har nått sin längdgräns.";
+"Die Antwort passt nicht zur Anfrage." = "Svaret passar inte förfrågan.";
 "Die Anweisungen fehlen." = "Instruktionerna saknas.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Appen är upptagen just nu. Försök igen om en stund.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Arbetet från {} förs in i {}. Det som tråden inte har committat committar appen först på trådens gren. Konflikter löser du sedan som vid alla sammanslagningar.";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "Öppna i terminalen";
 "Im Texteditor öffnen" = "Öppna i textredigerare";
 "Im Verlauf suchen" = "Sök i historiken";
+"Immer ablehnen" = "Neka alltid";
 "Immer erlauben …" = "Tillåt alltid…";
 "Immer erlauben: {}" = "Tillåt alltid: {}";
 "In Arbeit" = "Pågår";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "Förbrukning";
 "Verbrauch wird gelesen …" = "Läser förbrukning…";
 "Verbunden" = "Ansluten";
-"Verdichte …" = "Komprimerar…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Komprimeringen misslyckades; tråden fortsätter okomprimerad: {}";
+"Verdichtet den Kontext …" = "Komprimerar kontexten…";
 "Verdichtet sich selbst ab {} Tokens" = "Komprimeras automatiskt vid {} tokens";
 "Verdichtet · {} ({})" = "Komprimerad · {} ({})";
 "Verdichtet · {} Tokens frei" = "Komprimerad · {} tokens frigjorda";

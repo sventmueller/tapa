@@ -1,16 +1,10 @@
-## iPhone
-- The iPhone stays fast however many agents run: Tapa now sends an agent thread only while the iPhone shows it, gathers its writes into few requests and folds more than six alerts a minute into one notification.
-- What Tapa and the iPhone exchange through iCloud is now end-to-end encrypted.
-- Answer an agent's question on the iPhone with one of its options or your own words, or cancel it.
-
-## Terminal
-- A terminal flooded with output stays small: 100,000 lines of history take about 28 instead of 165 MB, and the history keeps at most 100,000 lines.
-
-## Speed and memory
-- Tapa is smaller: 83 instead of 106 MB.
-- Tapa shows its first window sooner, since iCloud starts after it.
-- When macOS runs short of memory, the windows of workspaces off screen are released at once.
-- A window that hit an internal error draws itself again instead of staying blank.
-
 ## Agents
-- Checked with Claude Code 2.1.345 and Codex 0.177.1.
+- A question or plan Claude Code only showed and never asked is no longer a card that cannot be answered or closed; it is withdrawn when the turn ends, and a request you already answered no longer comes back as waiting.
+- The close button of a question, permission or plan only declines that request and never stops the agent's turn; where an agent cannot decline without stopping, the button is hidden. ACP agents no longer end their step when you decline, and "Always Deny" is its own choice that is never picked for a one-time denial.
+- While an agent compacts its context it counts as working, messages you send wait until it ends, and the chat shows "Compacting the context…".
+- The "is done" notification waits 20 seconds after subagents or background work, so it no longer fires while Claude picks up their results.
+
+## iPhone
+- Every answer is bound to exactly its request, so an old notification can no longer answer a newer request; Tapa confirms whether the answer reached the agent, and if not you get the card and your draft back with the reason. Voice answers wait for this confirmation too.
+- Notifications of requests you answered elsewhere disappear, and a typed message answers a request only when exactly one is waiting.
+- "The agent is done" comes only when the agent, its subagents and its background work have rested, not each time a subagent ends.

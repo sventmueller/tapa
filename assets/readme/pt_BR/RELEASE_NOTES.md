@@ -1,16 +1,10 @@
-## iPhone
-- O iPhone continua rápido não importa quantos agentes estejam rodando: o Tapa agora envia uma thread de agente só enquanto o iPhone a mostra, junta as gravações dela em poucas solicitações e reúne mais de seis alertas por minuto em uma única notificação.
-- O que o Tapa e o iPhone trocam pelo iCloud agora tem criptografia de ponta a ponta.
-- Responda à pergunta de um agente no iPhone com uma das opções dela ou com suas próprias palavras, ou cancele-a.
-
-## Terminal
-- Um terminal inundado de saída continua pequeno: 100.000 linhas de histórico ocupam cerca de 28 em vez de 165 MB, e o histórico guarda no máximo 100.000 linhas.
-
-## Velocidade e memória
-- O Tapa está menor: 83 em vez de 106 MB.
-- O Tapa mostra a primeira janela mais cedo, pois o iCloud inicia depois dela.
-- Quando o macOS fica com pouca memória, as janelas dos espaços de trabalho fora da tela são liberadas na hora.
-- Uma janela que encontrou um erro interno se desenha de novo em vez de ficar em branco.
-
 ## Agentes
-- Verificado com o Claude Code 2.1.345 e o Codex 0.177.1.
+- Uma pergunta ou um plano que o Claude Code apenas mostrou e nunca fez deixa de ser um cartão que não pode ser respondido nem fechado; ele é retirado quando o turno termina, e uma solicitação que você já respondeu não volta mais como pendente.
+- O botão de fechar de uma pergunta, permissão ou plano apenas recusa essa solicitação e nunca interrompe o turno do agente; onde um agente não consegue recusar sem parar, o botão fica oculto. Agentes ACP não encerram mais a etapa quando você recusa, e “Negar Sempre” é uma escolha própria que nunca é selecionada para uma recusa única.
+- Enquanto um agente compacta seu contexto, ele conta como trabalhando, as mensagens que você envia aguardam até ele terminar, e o chat mostra “Compactando o contexto…”.
+- A notificação de “terminou” aguarda 20 segundos depois de subagentes ou trabalho em segundo plano, então não dispara mais enquanto o Claude recolhe os resultados deles.
+
+## iPhone
+- Cada resposta fica vinculada exatamente à sua solicitação, então uma notificação antiga não pode mais responder a uma solicitação mais nova; o Tapa confirma se a resposta chegou ao agente e, se não chegou, você recebe de volta o cartão e o seu rascunho com o motivo. Respostas por voz também aguardam essa confirmação.
+- Notificações de solicitações que você respondeu em outro lugar desaparecem, e uma mensagem digitada responde a uma solicitação somente quando exatamente uma está pendente.
+- “O agente terminou” só aparece quando o agente, seus subagentes e seu trabalho em segundo plano sossegaram, e não a cada vez que um subagente termina.

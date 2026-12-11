@@ -62,6 +62,7 @@
 "Aktion suchen" = "Műveletek keresése";
 "Aktive Sitzung oder Benutzerordner" = "Aktív munkamenet vagy saját mappa";
 "Aktivität" = "Tevékenység";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Frissítsd az appot az iPhone-on, hogy válaszolhass a kérésekre.";
 "Aktualisieren" = "Frissítés";
 "Alle Fenster zusammenführen" = "Összes ablak egyesítése";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Minden ütközés feloldva. A „Kész” befejezi a stash alkalmazását.";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "Megszakítja a cherry-picket?";
 "Cherry-Pick läuft" = "Cherry-pick folyamatban";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "A Claude Code elutasította a visszatekerést: {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "A Claude Code olyan engedélyt kért, amelyet nem lehetett beolvasni, ezért elutasítva: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "A Claude Code nem válaszolt időben.";
 "Claude Code ist beendet." = "A Claude Code befejeződött.";
 "Claude Code ist nicht gestartet: {}" = "A Claude Code nem indult el: {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Az ügynök még dolgozik. Állítsa vissza, ha végzett.";
 "Der Agent beantwortet noch die letzte Frage." = "Az ügynök még az előző kérdésre válaszol.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Az ügynök nem válaszolt időben erre: {}.";
+"Der Agent hat die Antwort nicht angenommen." = "Az ügynök nem fogadta el a választ.";
 "Der Agent ist fertig." = "Az ügynök végzett.";
 "Der Agent ist nicht gestartet: {}" = "Az ügynök nem indult el: {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Az ügynök nem tudja elutasítani a kérést leállás nélkül.";
 "Der Agent meldet keine Anmeldung." = "Az ügynök nem jelez bejelentkezést.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Az ügynök magától megjegyzi, amit a projektről megtud.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Az ügynök a(z) {} protokollverziót beszéli, ez az app az 1-es verziót";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "A válasz a vége előtt megszakadt";
 "Die Antwort des Anbieters war nicht lesbar" = "A szolgáltató válasza nem volt olvasható";
 "Die Antwort hat ihre Längengrenze erreicht." = "A válasz elérte a hosszkorlátját.";
+"Die Antwort passt nicht zur Anfrage." = "A válasz nem illik a kéréshez.";
 "Die Anweisungen fehlen." = "Az utasítások hiányoznak.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Az app jelenleg foglalt. Próbálja újra egy pillanat múlva.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "A(z) {} munkája ide kerül: {}. Amit a szál nem commitolt, azt az app előbb commitolja az ágán. Az ütközéseket utána úgy oldja fel, mint bármely összefésülésnél.";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "Megnyitás a terminálban";
 "Im Texteditor öffnen" = "Megnyitás szövegszerkesztőben";
 "Im Verlauf suchen" = "Keresés az előzményekben";
+"Immer ablehnen" = "Elutasítás mindig";
 "Immer erlauben …" = "Engedélyezés mindig…";
 "Immer erlauben: {}" = "Engedélyezés mindig: {}";
 "In Arbeit" = "Folyamatban";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "Felhasználás";
 "Verbrauch wird gelesen …" = "Felhasználás beolvasása…";
 "Verbunden" = "Csatlakozva";
-"Verdichte …" = "Tömörítés…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "A tömörítés nem sikerült, a szál tömörítés nélkül folytatódik: {}";
+"Verdichtet den Kontext …" = "Kontextus tömörítése…";
 "Verdichtet sich selbst ab {} Tokens" = "{} tokentől magától tömörít";
 "Verdichtet · {} ({})" = "Tömörítve · {} ({})";
 "Verdichtet · {} Tokens frei" = "Tömörítve · {} token felszabadítva";

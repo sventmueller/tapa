@@ -62,6 +62,7 @@
 "Aktion suchen" = "Eylem ara";
 "Aktive Sitzung oder Benutzerordner" = "Etkin oturum veya ana klasör";
 "Aktivität" = "Etkinlik";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "İsteklere yanıt vermek için iPhone’daki uygulamayı güncelleyin.";
 "Aktualisieren" = "Yenile";
 "Alle Fenster zusammenführen" = "Tüm Pencereleri Birleştir";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Tüm çakışmalar çözüldü. “Bitti” stash’i uygulamayı tamamlar.";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "Cherry-pick durdurulsun mu?";
 "Cherry-Pick läuft" = "Cherry-pick sürüyor";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code geri sarmayı reddetti: {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "Claude Code okunamayan bir izin istedi, bu yüzden reddedildi: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "Claude Code zamanında yanıt vermedi.";
 "Claude Code ist beendet." = "Claude Code sonlandı.";
 "Claude Code ist nicht gestartet: {}" = "Claude Code başlamadı: {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Ajan hâlâ çalışıyor. İşi bitince geri dönün.";
 "Der Agent beantwortet noch die letzte Frage." = "Ajan hâlâ son soruyu yanıtlıyor.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Ajan zamanında yanıt vermedi: {}";
+"Der Agent hat die Antwort nicht angenommen." = "Ajan yanıtı kabul etmedi.";
 "Der Agent ist fertig." = "Ajan işini bitirdi.";
 "Der Agent ist nicht gestartet: {}" = "Ajan başlamadı: {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Ajan durmadan isteği reddedemez.";
 "Der Agent meldet keine Anmeldung." = "Ajan giriş bilgisi bildirmiyor.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Ajan, proje hakkında öğrendiklerini kendisi hatırlar.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Ajan {} protokol sürümünü kullanıyor; bu uygulama ise sürüm 1’i";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "Yanıt bitmeden kesildi";
 "Die Antwort des Anbieters war nicht lesbar" = "Sağlayıcının yanıtı okunamadı";
 "Die Antwort hat ihre Längengrenze erreicht." = "Yanıt uzunluk sınırına ulaştı.";
+"Die Antwort passt nicht zur Anfrage." = "Yanıt istekle uyuşmuyor.";
 "Die Anweisungen fehlen." = "Talimatlar eksik.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Uygulama şu anda meşgul. Birazdan yeniden deneyin.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{} üzerindeki çalışma {} dalına aktarılır. Sohbetin commit etmediği değişiklikleri uygulama önce onun dalında commit eder. Çakışmaları ardından her birleştirmede olduğu gibi çözersiniz.";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "Terminalde Aç";
 "Im Texteditor öffnen" = "Metin Düzenleyicide Aç";
 "Im Verlauf suchen" = "Geri kaydırma geçmişinde ara";
+"Immer ablehnen" = "Her Zaman Reddet";
 "Immer erlauben …" = "Her Zaman İzin Ver…";
 "Immer erlauben: {}" = "Her Zaman İzin Ver: {}";
 "In Arbeit" = "Devam Ediyor";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "Kullanım";
 "Verbrauch wird gelesen …" = "Kullanım okunuyor…";
 "Verbunden" = "Bağlı";
-"Verdichte …" = "Sıkıştırılıyor…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Sıkıştırma başarısız oldu, sohbet sıkıştırılmadan devam ediyor: {}";
+"Verdichtet den Kontext …" = "Bağlam sıkıştırılıyor…";
 "Verdichtet sich selbst ab {} Tokens" = "{} token’dan itibaren kendiliğinden sıkıştırılır";
 "Verdichtet · {} ({})" = "Sıkıştırıldı · {} ({})";
 "Verdichtet · {} Tokens frei" = "Sıkıştırıldı · {} token boşaltıldı";

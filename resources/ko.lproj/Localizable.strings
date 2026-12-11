@@ -62,6 +62,7 @@
 "Aktion suchen" = "동작 검색";
 "Aktive Sitzung oder Benutzerordner" = "활성 세션 또는 홈 폴더";
 "Aktivität" = "활동";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "요청에 답하려면 iPhone의 앱을 업데이트하세요.";
 "Aktualisieren" = "새로 고침";
 "Alle Fenster zusammenführen" = "모든 윈도우 통합";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "모든 충돌이 해결되었습니다. ‘완료’를 누르면 스태시 적용이 끝납니다.";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "체리픽을 중단하겠습니까?";
 "Cherry-Pick läuft" = "체리픽 진행 중";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code가 되감기를 거부했습니다: {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "Claude Code가 읽을 수 없는 권한을 요청해 거부했습니다: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "Claude Code가 제시간에 응답하지 않았습니다.";
 "Claude Code ist beendet." = "Claude Code가 종료되었습니다.";
 "Claude Code ist nicht gestartet: {}" = "Claude Code가 시작되지 않았습니다: {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "에이전트가 아직 작업 중입니다. 완료된 후에 복원하십시오.";
 "Der Agent beantwortet noch die letzte Frage." = "에이전트가 아직 이전 질문에 응답하고 있습니다.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "에이전트가 {}에 제시간에 응답하지 않았습니다.";
+"Der Agent hat die Antwort nicht angenommen." = "에이전트가 답변을 받아들이지 않았습니다.";
 "Der Agent ist fertig." = "에이전트가 완료되었습니다.";
 "Der Agent ist nicht gestartet: {}" = "에이전트가 시작되지 않았습니다: {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "에이전트는 중단하지 않고는 요청을 거부할 수 없습니다.";
 "Der Agent meldet keine Anmeldung." = "에이전트가 로그인을 보고하지 않습니다.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "에이전트가 프로젝트에 대해 알게 된 것을 스스로 기억합니다.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "에이전트는 프로토콜 버전 {}을(를) 사용하지만 이 앱은 버전 1을 사용합니다";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "응답이 끝나기 전에 끊어졌습니다";
 "Die Antwort des Anbieters war nicht lesbar" = "제공자의 응답을 읽을 수 없었습니다";
 "Die Antwort hat ihre Längengrenze erreicht." = "응답이 길이 제한에 도달했습니다.";
+"Die Antwort passt nicht zur Anfrage." = "답변이 요청과 맞지 않습니다.";
 "Die Anweisungen fehlen." = "지침이 없습니다.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "앱이 현재 사용 중입니다. 잠시 후 다시 시도하십시오.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{}의 작업이 {}(으)로 들어옵니다. 스레드가 커밋하지 않은 것은 앱이 먼저 해당 브랜치에 커밋합니다. 충돌은 그 후 다른 병합과 마찬가지로 해결합니다.";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "터미널에서 열기";
 "Im Texteditor öffnen" = "텍스트 편집기에서 열기";
 "Im Verlauf suchen" = "기록 검색";
+"Immer ablehnen" = "항상 거부";
 "Immer erlauben …" = "항상 허용…";
 "Immer erlauben: {}" = "항상 허용: {}";
 "In Arbeit" = "진행 중";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "사용량";
 "Verbrauch wird gelesen …" = "사용량 읽는 중…";
 "Verbunden" = "연결됨";
-"Verdichte …" = "압축 중…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "압축에 실패하여 스레드가 압축되지 않은 채 계속됩니다: {}";
+"Verdichtet den Kontext …" = "컨텍스트 압축 중…";
 "Verdichtet sich selbst ab {} Tokens" = "{} 토큰부터 자동으로 압축";
 "Verdichtet · {} ({})" = "압축됨 · {}({})";
 "Verdichtet · {} Tokens frei" = "압축됨 · {} 토큰 확보";

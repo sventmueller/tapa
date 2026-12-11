@@ -1,16 +1,10 @@
-## iPhone
-- L’iPhone continua sent ràpid per molts agents que s’executin: ara el Tapa només envia un fil d’agent mentre l’iPhone el mostra, agrupa les seves escriptures en poques sol·licituds i reuneix més de sis avisos per minut en una sola notificació.
-- El que el Tapa i l’iPhone intercanvien a través de l’iCloud ara està xifrat d’extrem a extrem.
-- Respon la pregunta d’un agent a l’iPhone amb una de les seves opcions o amb les teves pròpies paraules, o cancel·la-la.
-
-## Terminal
-- Un terminal inundat de sortida es manté petit: 100.000 línies d’historial ocupen uns 28 MB en lloc de 165, i l’historial conserva com a màxim 100.000 línies.
-
-## Velocitat i memòria
-- El Tapa és més petit: 83 MB en lloc de 106.
-- El Tapa mostra la primera finestra abans, perquè l’iCloud s’inicia després.
-- Quan el macOS va curt de memòria, les finestres dels espais de treball fora de la pantalla s’alliberen de seguida.
-- Una finestra que ha topat amb un error intern es torna a dibuixar en lloc de quedar en blanc.
-
 ## Agents
-- Comprovat amb Claude Code 2.1.345 i Codex 0.177.1.
+- Una pregunta o un pla que Claude Code només ha mostrat i mai no ha fet ja no és una targeta que no es pot respondre ni tancar; es retira quan acaba el torn, i una sol·licitud que ja has respost ja no torna com a pendent.
+- El botó de tancar d’una pregunta, un permís o un pla només denega aquella sol·licitud i mai no atura el torn de l’agent; on un agent no pot denegar sense aturar-se, el botó s’amaga. Els agents ACP ja no acaben el seu pas quan denegues, i “Denega sempre” és una opció pròpia que mai no es tria per a una denegació puntual.
+- Mentre un agent compacta el seu context compta com a treballant, els missatges que envies esperen fins que acaba, i el fil mostra “Compactant el context…”.
+- La notificació “… ha acabat” espera 20 segons després dels subagents o la feina en segon pla, així que ja no salta mentre Claude en recull els resultats.
+
+## iPhone
+- Cada resposta està lligada exactament a la seva sol·licitud, de manera que una notificació antiga ja no pot respondre una sol·licitud més nova; Tapa confirma si la resposta ha arribat a l’agent i, si no, recuperes la targeta i el teu esborrany amb el motiu. Les respostes de veu també esperen aquesta confirmació.
+- Les notificacions de sol·licituds que has respost en un altre lloc desapareixen, i un missatge escrit respon una sol·licitud només quan n’hi ha exactament una de pendent.
+- “L’agent ha acabat” arriba només quan l’agent, els seus subagents i la seva feina en segon pla han reposat, no cada vegada que acaba un subagent.

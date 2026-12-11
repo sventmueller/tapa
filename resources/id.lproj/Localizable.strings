@@ -62,6 +62,7 @@
 "Aktion suchen" = "Cari tindakan";
 "Aktive Sitzung oder Benutzerordner" = "Sesi aktif atau folder rumah";
 "Aktivität" = "Aktivitas";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Perbarui app di iPhone untuk menjawab permintaan.";
 "Aktualisieren" = "Segarkan";
 "Alle Fenster zusammenführen" = "Gabungkan Semua Jendela";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Semua konflik telah diselesaikan. “Selesai” akan menuntaskan penerapan stash.";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "Batalkan cherry-pick?";
 "Cherry-Pick läuft" = "Cherry-pick sedang berlangsung";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code menolak putar balik: {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "Claude Code meminta izin yang tidak dapat dibaca, jadi izin itu ditolak: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "Claude Code tidak merespons tepat waktu.";
 "Claude Code ist beendet." = "Claude Code telah berakhir.";
 "Claude Code ist nicht gestartet: {}" = "Claude Code tidak dimulai: {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agen masih bekerja. Pulihkan setelah selesai.";
 "Der Agent beantwortet noch die letzte Frage." = "Agen masih menjawab pertanyaan terakhir.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agen tidak menjawab {} tepat waktu.";
+"Der Agent hat die Antwort nicht angenommen." = "Agen tidak menerima jawaban.";
 "Der Agent ist fertig." = "Agen sudah selesai.";
 "Der Agent ist nicht gestartet: {}" = "Agen tidak dimulai: {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Agen tidak dapat menolak permintaan tanpa berhenti.";
 "Der Agent meldet keine Anmeldung." = "Agen tidak melaporkan proses masuk.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Agen mengingat sendiri apa yang dipelajarinya tentang proyek.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Agen menggunakan versi protokol {}, aplikasi ini versi 1";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "Jawaban terputus sebelum selesai";
 "Die Antwort des Anbieters war nicht lesbar" = "Jawaban penyedia tidak dapat dibaca";
 "Die Antwort hat ihre Längengrenze erreicht." = "Jawaban mencapai batas panjangnya.";
+"Die Antwort passt nicht zur Anfrage." = "Jawaban tidak sesuai dengan permintaan.";
 "Die Anweisungen fehlen." = "Instruksi tidak ada.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "App sedang sibuk. Coba lagi sebentar lagi.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Pekerjaan {} masuk ke {}. Apa yang belum di-commit thread akan di-commit aplikasi terlebih dahulu di branch-nya. Anda menyelesaikan konflik setelahnya seperti pada merge lainnya.";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "Buka di Terminal";
 "Im Texteditor öffnen" = "Buka di Editor Teks";
 "Im Verlauf suchen" = "Cari riwayat";
+"Immer ablehnen" = "Selalu Tolak";
 "Immer erlauben …" = "Selalu Izinkan…";
 "Immer erlauben: {}" = "Selalu Izinkan: {}";
 "In Arbeit" = "Sedang Berjalan";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "Penggunaan";
 "Verbrauch wird gelesen …" = "Membaca penggunaan…";
 "Verbunden" = "Tersambung";
-"Verdichte …" = "Memadatkan…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Pemadatan gagal; thread berlanjut tanpa dipadatkan: {}";
+"Verdichtet den Kontext …" = "Memadatkan konteks…";
 "Verdichtet sich selbst ab {} Tokens" = "Memadatkan sendiri mulai {} token";
 "Verdichtet · {} ({})" = "Dipadatkan · {} ({})";
 "Verdichtet · {} Tokens frei" = "Dipadatkan · {} token dibebaskan";

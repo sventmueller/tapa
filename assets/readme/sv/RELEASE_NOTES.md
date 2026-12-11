@@ -1,16 +1,10 @@
-## iPhone
-- iPhone förblir snabb hur många agenter som än körs: Tapa skickar nu en agenttråd bara medan iPhone visar den, samlar dess skrivningar i få förfrågningar och slår ihop fler än sex aviseringar i minuten till en enda notis.
-- Det som Tapa och iPhone utbyter via iCloud är nu totalsträckskrypterat.
-- Svara på en agents fråga på iPhone med ett av dess alternativ eller med egna ord, eller avbryt den.
-
-## Terminal
-- En terminal som översvämmas av utdata förblir liten: 100 000 rader historik tar ungefär 28 i stället för 165 MB, och historiken sparar högst 100 000 rader.
-
-## Hastighet och minne
-- Tapa är mindre: 83 i stället för 106 MB.
-- Tapa visar sitt första fönster tidigare, eftersom iCloud startar efter det.
-- När macOS får ont om minne frigörs fönstren för arbetsytor utanför skärmen direkt.
-- Ett fönster som råkade ut för ett internt fel ritar upp sig igen i stället för att förbli tomt.
-
 ## Agenter
-- Kontrollerat mot Claude Code 2.1.345 och Codex 0.177.1.
+- En fråga eller plan som Claude Code bara visade och aldrig ställde är inte längre ett kort som inte går att besvara eller stänga; den dras tillbaka när omgången slutar, och en förfrågan du redan har besvarat kommer inte längre tillbaka som väntande.
+- Stängningsknappen på en fråga, ett tillstånd eller en plan nekar bara den förfrågan och stoppar aldrig agentens omgång; där en agent inte kan neka utan att stoppa är knappen dold. ACP-agenter avslutar inte längre sitt steg när du nekar, och ”Neka alltid” är ett eget val som aldrig väljs för ett engångsavslag.
+- Medan en agent komprimerar sin kontext räknas den som arbetande, meddelanden du skickar väntar tills den är klar, och chatten visar ”Komprimerar kontexten…”.
+- Notisen ”är klar” väntar 20 sekunder efter underagenter eller bakgrundsarbete, så den kommer inte längre medan Claude hämtar deras resultat.
+
+## iPhone
+- Varje svar är bundet till exakt sin förfrågan, så en gammal notis kan inte längre besvara en nyare förfrågan; Tapa bekräftar om svaret nådde agenten, och om inte får du tillbaka kortet och ditt utkast med orsaken. Röstsvar väntar också på denna bekräftelse.
+- Notiser om förfrågningar du har besvarat någon annanstans försvinner, och ett skrivet meddelande besvarar en förfrågan bara när exakt en väntar.
+- ”Agenten är klar” kommer först när agenten, dess underagenter och dess bakgrundsarbete har kommit till ro, inte varje gång en underagent avslutas.

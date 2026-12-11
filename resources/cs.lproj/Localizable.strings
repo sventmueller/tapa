@@ -62,6 +62,7 @@
 "Aktion suchen" = "Hledat akce";
 "Aktive Sitzung oder Benutzerordner" = "Aktivní relace nebo domovská složka";
 "Aktivität" = "Aktivita";
+"Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Aktualizujte aplikaci v iPhonu, abyste mohli odpovídat na požadavky.";
 "Aktualisieren" = "Obnovit";
 "Alle Fenster zusammenführen" = "Sloučit všechna okna";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Všechny konflikty jsou vyřešené. Tlačítkem „Hotovo“ dokončíte použití stashe.";
@@ -261,6 +262,7 @@
 "Cherry-Pick abbrechen?" = "Přerušit cherry-pick?";
 "Cherry-Pick läuft" = "Probíhá cherry-pick";
 "Claude Code hat das Zurückspulen abgelehnt: {}" = "Claude Code odmítl přetočení zpět: {}";
+"Claude Code hat eine Freigabe angefragt, die sich nicht lesen ließ, und sie wurde abgelehnt: {}" = "Claude Code požádal o povolení, které nešlo přečíst, a proto bylo zamítnuto: {}";
 "Claude Code hat nicht rechtzeitig geantwortet." = "Claude Code neodpověděl včas.";
 "Claude Code ist beendet." = "Claude Code byl ukončen.";
 "Claude Code ist nicht gestartet: {}" = "Claude Code se nespustil: {}";
@@ -380,8 +382,10 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agent ještě pracuje. Obnovte, až bude hotový.";
 "Der Agent beantwortet noch die letzte Frage." = "Agent ještě odpovídá na poslední otázku.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agent neodpověděl včas na {}.";
+"Der Agent hat die Antwort nicht angenommen." = "Agent odpověď nepřijal.";
 "Der Agent ist fertig." = "Agent je hotový.";
 "Der Agent ist nicht gestartet: {}" = "Agent se nespustil: {}";
+"Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Agent nemůže požadavek zamítnout, aniž by se zastavil.";
 "Der Agent meldet keine Anmeldung." = "Agent nehlásí žádné přihlášení.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Agent si sám pamatuje, co se o projektu naučí.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Agent používá protokol verze {}, tato aplikace verzi 1";
@@ -469,6 +473,7 @@
 "Die Antwort brach vor ihrem Ende ab" = "Odpověď se přerušila před koncem";
 "Die Antwort des Anbieters war nicht lesbar" = "Odpověď poskytovatele nebyla čitelná";
 "Die Antwort hat ihre Längengrenze erreicht." = "Odpověď dosáhla svého limitu délky.";
+"Die Antwort passt nicht zur Anfrage." = "Odpověď neodpovídá požadavku.";
 "Die Anweisungen fehlen." = "Chybí instrukce.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Aplikace je právě vytížená. Zkuste to za chvíli znovu.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Práce z větve {} se přenese do {}. Co vlákno necommitnulo, aplikace předtím commitne na jeho větvi. Konflikty pak vyřešíte jako při každém sloučení.";
@@ -851,6 +856,7 @@
 "Im Terminal öffnen" = "Otevřít v terminálu";
 "Im Texteditor öffnen" = "Otevřít v textovém editoru";
 "Im Verlauf suchen" = "Hledat v historii";
+"Immer ablehnen" = "Vždy zamítnout";
 "Immer erlauben …" = "Vždy povolit…";
 "Immer erlauben: {}" = "Vždy povolit: {}";
 "In Arbeit" = "Probíhá";
@@ -1502,8 +1508,8 @@
 "Verbrauch" = "Spotřeba";
 "Verbrauch wird gelesen …" = "Načítání spotřeby…";
 "Verbunden" = "Připojeno";
-"Verdichte …" = "Zestručňování…";
 "Verdichten ist fehlgeschlagen, der Thread geht unverdichtet weiter: {}" = "Zestručnění se nezdařilo, vlákno pokračuje nezestručněné: {}";
+"Verdichtet den Kontext …" = "Zestručňování kontextu…";
 "Verdichtet sich selbst ab {} Tokens" = "Automaticky se zestruční od {} tokenů";
 "Verdichtet · {} ({})" = "Zestručněno · {} ({})";
 "Verdichtet · {} Tokens frei" = "Zestručněno · uvolněno {} tokenů";
