@@ -13,6 +13,7 @@ pub(super) fn tests() -> Vec<Test> {
     vec![
         test!(the_iphone_sees_each_workspace_with_its_terminals),
         test!(a_terminal_the_iphone_opens_runs_its_command_in_its_workspace),
+        test!(the_iphone_switches_the_accounts_only_while_they_are_on),
     ]
 }
 
@@ -60,4 +61,28 @@ fn a_terminal_the_iphone_opens_runs_its_command_in_its_workspace(_mtm: MainThrea
     );
     assert!(host.terminals(workspace.handle()).iter().any(|shown| shown.tab == tab));
     until("the command ran", || marker.exists());
+}
+
+fn the_iphone_switches_the_accounts_only_while_they_are_on(_mtm: MainThreadMarker) {
+    use ide_session::accounts::{Harness, Kind, OWN};
+
+    use crate::agent::accounts;
+    use crate::state::app;
+
+    let host = CompanionHost;
+    assert!(host.accounts().is_empty(), "off by default");
+    let before = std::fs::read_to_string(&app().config_path).unwrap_or_default();
+    std::fs::write(&app().config_path, "[agent]\naccounts = true\n").expect("the settings file");
+    crate::state::reload();
+    let work = accounts::add(Harness::Claude, "Work", Kind::Login, None).expect("a login account");
+    let claude = host.accounts().into_iter().find(|kept| kept.harness == Harness::Claude);
+    let claude = claude.expect("Claude's accounts are listed");
+    assert_eq!(claude.active, OWN);
+    assert!(claude.all.iter().any(|account| account.id == work.id));
+    host.use_account(Harness::Claude, &work.id);
+    assert_eq!(accounts::active(Harness::Claude).id, work.id);
+    accounts::remove(Harness::Claude, &work.id);
+    std::fs::write(&app().config_path, before).expect("the settings file");
+    crate::state::reload();
+    assert!(host.accounts().is_empty(), "it goes with the setting");
 }

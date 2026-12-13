@@ -201,6 +201,22 @@ impl ide_ui_companion::Host for CompanionHost {
         // Trust here only decides whether an agent loads the project's hooks, MCP servers and settings (E21).
         true
     }
+
+    fn accounts(&self) -> Vec<ide_ui_companion::KeptAccounts> {
+        if !crate::agent::accounts::enabled() {
+            return Vec::new();
+        }
+        crate::window::toolbar::kept_accounts()
+    }
+
+    fn use_account(&self, harness: ide_session::accounts::Harness, id: &str) {
+        crate::agent::accounts::activate(harness, id);
+        crate::window::toolbar::refresh_accounts();
+    }
+
+    fn read_usage(&self, account: &ide_session::accounts::Account) {
+        crate::window::toolbar::read_account_usage(&ide_ui_agent::state(), account);
+    }
 }
 
 fn clamped(n: usize) -> u32 {

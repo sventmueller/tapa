@@ -201,7 +201,7 @@ impl AccountMenu {
 }
 
 /// Asks the agent for `account`'s usage without a prompt when its report is old; the answer redraws the toolbar.
-fn read_usage(agents: &ide_ui_agent::State, account: &Account) {
+pub(crate) fn read_usage(agents: &ide_ui_agent::State, account: &Account) {
     let usage = account.usage_key();
     if !ide_ui_agent::ask_usage(agents, &usage) {
         return;
@@ -224,6 +224,18 @@ fn read_usage(agents: &ide_ui_agent::State, account: &Account) {
     if spawned.is_err() {
         ide_ui_agent::learn_usage(agents, &asked, None);
     }
+}
+
+/// The accounts of every agent the menu lists, as the iPhone switches them.
+pub(crate) fn kept() -> Vec<ide_ui_companion::KeptAccounts> {
+    (shown().into_iter())
+        .map(|harness| ide_ui_companion::KeptAccounts {
+            harness,
+            name: accounts::agent_name(harness).to_owned(),
+            all: accounts::all(harness),
+            active: accounts::active(harness).id,
+        })
+        .collect()
 }
 
 /// Claude, and Codex once it is installed or has accounts of its own.
@@ -341,8 +353,10 @@ fn gauge(share: Option<f64>) -> &'static str {
     }
 }
 
-/// Redraws the account item in the toolbar of every window, after a switch or a new usage report.
+/// Redraws the account item in the toolbar of every window and renews what the iPhone shows, after a switch or a new
+/// usage report.
 pub(crate) fn refresh_items() {
+    ide_ui_companion::changed();
     let Some(mtm) = MainThreadMarker::new() else { return };
     for window in NSApplication::sharedApplication(mtm).windows().iter() {
         if let Some(item) = super::item(&window, ACCOUNT) {

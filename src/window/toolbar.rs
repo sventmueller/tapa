@@ -22,7 +22,10 @@ use term_ui_panes::Side;
 mod accounts;
 mod activity;
 
-pub(crate) use accounts::{refresh_items as refresh_accounts, sync_toolbars as sync_accounts};
+pub(crate) use accounts::{
+    kept as kept_accounts, read_usage as read_account_usage, refresh_items as refresh_accounts,
+    sync_toolbars as sync_accounts,
+};
 pub(crate) use activity::install as install_activity;
 
 const NEW_WORKSPACE: &str = "term.new-workspace";
