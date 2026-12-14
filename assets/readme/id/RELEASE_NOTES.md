@@ -1,10 +1,18 @@
-## Agen
-- Pertanyaan atau rencana yang hanya ditampilkan Claude Code dan tidak pernah diajukan tidak lagi menjadi kartu yang tidak bisa dijawab maupun ditutup; itu ditarik saat giliran berakhir, dan permintaan yang sudah Anda jawab tidak lagi kembali sebagai menunggu.
-- Tombol tutup pada pertanyaan, izin, atau rencana hanya menolak permintaan itu dan tidak pernah menghentikan giliran agen; jika agen tidak bisa menolak tanpa berhenti, tombol disembunyikan. Agen ACP tidak lagi mengakhiri langkahnya saat Anda menolak, dan “Selalu Tolak” adalah pilihan tersendiri yang tidak pernah dipilih untuk penolakan sekali saja.
-- Selama agen memadatkan konteksnya, agen dianggap sedang bekerja, pesan yang Anda kirim menunggu hingga selesai, dan thread menampilkan “Memadatkan konteks…”.
-- Notifikasi “… selesai” menunggu 20 detik setelah subagen atau pekerjaan di latar belakang, sehingga tidak lagi muncul saat Claude mengambil hasilnya.
+## Jendela
+- Beralih dari tab terakhir sebuah jendela dalam layar penuh tidak lagi meninggalkan gambar diam di atas Space; jendela baru ditutup setelah tab depan yang baru dipilih.
+- Jendela pengaturan mengikuti ukuran teks antarmuka, dan item akun di bar alat ditampilkan sebagai sosok orang.
+
+## Terminal dan agen
+- Saat agen melakukan streaming dan terminal mencetak keluaran, ketikan Anda didahulukan: pembaruan terminal yang tidak difokuskan dan tab AI menunggu input Anda dan tetap berjalan.
+- Saat memori menipis, Tapa membebaskan lini waktu agen, tata letak editor, dan halaman browser dari tab yang sudah beberapa saat tidak terlihat, selain jendela ruang kerja di luar layar; riwayat, isi terminal, pilihan, dan teks yang belum disimpan tetap ada.
+- Terminal dan tab AI yang ditutup langsung membebaskan memorinya, dan mode salin terminal tidak lagi menyimpan salinan kedua dari riwayat.
+- Kunci akun dibaca di luar thread utama, dan rekaman lalu lintas agen dihapus setelah 7 hari.
 
 ## iPhone
-- Setiap jawaban terikat tepat pada permintaannya, sehingga notifikasi lama tidak lagi bisa menjawab permintaan yang lebih baru; Tapa mengonfirmasi apakah jawaban sampai ke agen, dan jika tidak, Anda mendapatkan kembali kartu dan draf Anda beserta alasannya. Jawaban suara juga menunggu konfirmasi ini.
-- Notifikasi permintaan yang sudah Anda jawab di tempat lain menghilang, dan pesan yang diketik hanya menjawab permintaan jika tepat satu yang menunggu.
-- “Agen sudah selesai” baru muncul saat agen, subagennya, dan pekerjaannya di latar belakang sudah tenang, bukan setiap kali subagen selesai.
+- iPhone beralih di antara akun agen Anda dan menampilkan penggunaan setiap proses masuk.
+- Permintaan izin dari sesi Claude dapat dijawab dari iPhone dengan setiap opsi yang ditawarkan kartu, seperti mengizinkan perintah untuk seluruh sesi.
+
+## Keandalan
+- Keluaran Git dan saran perintah yang terpotong atau melebihi batasnya dihitung sebagai kesalahan, bukan hasil sebagian.
+- Pengaturan yang diubah berlaku begitu disimpan; jika penyimpanan gagal, nilai sebelumnya tetap berlaku, dan Tapa menunggu saat keluar hingga pengaturan selesai ditulis.
+- Diagnostik ditulis ke app.log.

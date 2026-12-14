@@ -1,10 +1,18 @@
-## Agents
-- Una pregunta o un pla que Claude Code només ha mostrat i mai no ha fet ja no és una targeta que no es pot respondre ni tancar; es retira quan acaba el torn, i una sol·licitud que ja has respost ja no torna com a pendent.
-- El botó de tancar d’una pregunta, un permís o un pla només denega aquella sol·licitud i mai no atura el torn de l’agent; on un agent no pot denegar sense aturar-se, el botó s’amaga. Els agents ACP ja no acaben el seu pas quan denegues, i “Denega sempre” és una opció pròpia que mai no es tria per a una denegació puntual.
-- Mentre un agent compacta el seu context compta com a treballant, els missatges que envies esperen fins que acaba, i el fil mostra “Compactant el context…”.
-- La notificació “… ha acabat” espera 20 segons després dels subagents o la feina en segon pla, així que ja no salta mentre Claude en recull els resultats.
+## Finestres
+- Sortir de l’última pestanya d’una finestra a pantalla completa ja no deixa una imatge fixa sobre l’espai; la finestra només es tanca quan la nova pestanya del davant està seleccionada.
+- La finestra de configuració segueix la mida del text de la interfície, i l’element dels comptes de la barra d’eines es mostra com una persona.
+
+## Terminals i agents
+- Mentre els agents transmeten i els terminals escriuen, el que tecleges va primer: les actualitzacions dels terminals sense focus i de les pestanyes d’IA esperen la teva entrada i continuen avançant.
+- Quan falta memòria, Tapa allibera els historials dels agents, les disposicions de l’editor i les pàgines del navegador de les pestanyes que fa una estona que no es veuen, a més de les finestres dels espais de treball fora de la pantalla; l’historial, el contingut dels terminals, les seleccions i el text sense desar es mantenen.
+- Els terminals i les pestanyes d’IA tancats alliberen la memòria de seguida, i el mode de còpia del terminal ja no guarda una segona còpia de l’historial.
+- La clau del compte es llegeix fora del fil principal, i els enregistraments del trànsit dels agents s’eliminen al cap de 7 dies.
 
 ## iPhone
-- Cada resposta està lligada exactament a la seva sol·licitud, de manera que una notificació antiga ja no pot respondre una sol·licitud més nova; Tapa confirma si la resposta ha arribat a l’agent i, si no, recuperes la targeta i el teu esborrany amb el motiu. Les respostes de veu també esperen aquesta confirmació.
-- Les notificacions de sol·licituds que has respost en un altre lloc desapareixen, i un missatge escrit respon una sol·licitud només quan n’hi ha exactament una de pendent.
-- “L’agent ha acabat” arriba només quan l’agent, els seus subagents i la seva feina en segon pla han reposat, no cada vegada que acaba un subagent.
+- L’iPhone canvia entre els teus comptes d’agents i mostra el consum de cada inici de sessió.
+- Les sol·licituds de permís de les sessions de Claude es poden respondre des de l’iPhone amb totes les opcions de la targeta, com ara permetre una ordre per a tota la sessió.
+
+## Fiabilitat
+- Una sortida de Git i dels suggeriments d’ordres retallada o més gran que el seu límit compta com a error en lloc de resultat parcial.
+- Un ajust canviat té efecte un cop desat; si el desament falla, es manté el valor anterior, i Tapa espera en sortir fins que la configuració està escrita.
+- Els diagnòstics s’escriuen a app.log.

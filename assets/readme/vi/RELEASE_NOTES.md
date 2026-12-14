@@ -1,10 +1,18 @@
-## Tác nhân
-- Một câu hỏi hoặc kế hoạch mà Claude Code chỉ hiển thị chứ chưa từng hỏi không còn là một thẻ không thể trả lời hay đóng; nó được rút lại khi lượt kết thúc, và một yêu cầu bạn đã trả lời không còn quay lại dưới dạng đang chờ.
-- Nút đóng của một câu hỏi, quyền hoặc kế hoạch chỉ từ chối yêu cầu đó và không bao giờ dừng lượt của tác nhân; ở nơi tác nhân không thể từ chối mà không dừng, nút sẽ bị ẩn. Các tác nhân ACP không còn kết thúc bước của mình khi bạn từ chối, và “Luôn từ chối” là một lựa chọn riêng không bao giờ được chọn cho một lần từ chối duy nhất.
-- Trong khi tác nhân thu gọn ngữ cảnh của nó, nó được tính là đang làm việc, tin nhắn bạn gửi sẽ chờ đến khi nó xong, và cuộc trò chuyện hiển thị “Đang thu gọn ngữ cảnh…”.
-- Thông báo “đã xong” chờ 20 giây sau các tác nhân phụ hoặc công việc nền, nên nó không còn hiện ra trong lúc Claude nhận kết quả của chúng.
+## Cửa sổ
+- Khi rời khỏi tab cuối cùng của một cửa sổ ở chế độ toàn màn hình, không còn một hình ảnh đứng yên nằm lại trên màn hình; cửa sổ chỉ đóng sau khi tab phía trước mới đã được chọn.
+- Cửa sổ cài đặt theo cỡ chữ của giao diện, và mục tài khoản trên thanh công cụ hiển thị dưới dạng một người.
+
+## Terminal và tác nhân
+- Trong khi các tác nhân đang truyền phát và các terminal đang in ra, thao tác gõ của bạn được ưu tiên: các cập nhật của terminal không được focus và của tab AI chờ dữ liệu bạn nhập và vẫn tiếp tục tiến lên.
+- Khi bộ nhớ eo hẹp, Tapa giải phóng dòng thời gian của tác nhân, bố cục trình soạn thảo và trang trình duyệt của những tab đã khuất khỏi tầm nhìn một lúc, bên cạnh các cửa sổ của không gian làm việc nằm ngoài màn hình; lịch sử, nội dung terminal, vùng chọn và văn bản chưa lưu vẫn được giữ.
+- Terminal và tab AI đã đóng giải phóng bộ nhớ ngay lập tức, và chế độ sao chép của terminal không còn giữ bản sao thứ hai của lịch sử.
+- Khóa của tài khoản được đọc ngoài luồng chính, và bản ghi lưu lượng của tác nhân được xóa sau 7 ngày.
 
 ## iPhone
-- Mỗi câu trả lời được gắn đúng với yêu cầu của nó, nên một thông báo cũ không còn có thể trả lời một yêu cầu mới hơn; Tapa xác nhận câu trả lời đã đến tác nhân hay chưa, và nếu chưa, bạn nhận lại thẻ và bản nháp của mình kèm lý do. Câu trả lời bằng giọng nói cũng chờ xác nhận này.
-- Thông báo của những yêu cầu bạn đã trả lời ở nơi khác sẽ biến mất, và một tin nhắn đã gõ chỉ trả lời một yêu cầu khi có đúng một yêu cầu đang chờ.
-- “Tác nhân đã xong” chỉ xuất hiện khi tác nhân, các tác nhân phụ và công việc nền của nó đã lắng xuống, không phải mỗi lần một tác nhân phụ kết thúc.
+- iPhone chuyển đổi giữa các tài khoản tác nhân của bạn và hiển thị mức dùng của từng lần đăng nhập.
+- Có thể trả lời yêu cầu quyền của các phiên Claude từ iPhone bằng mọi tùy chọn mà thẻ đưa ra, chẳng hạn cho phép một lệnh trong suốt cả phiên.
+
+## Độ tin cậy
+- Đầu ra của Git và của các gợi ý lệnh bị cắt ngắn hoặc lớn hơn giới hạn của nó được tính là lỗi thay vì kết quả một phần.
+- Một cài đặt đã thay đổi có hiệu lực ngay khi được lưu; nếu lưu không thành công, giá trị trước đó vẫn giữ nguyên, và Tapa chờ khi thoát cho đến khi các cài đặt được ghi xong.
+- Dữ liệu chẩn đoán được ghi vào app.log.

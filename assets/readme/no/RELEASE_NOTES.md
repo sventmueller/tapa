@@ -1,10 +1,18 @@
-## Agenter
-- Et spørsmål eller en plan som Claude Code bare viste og aldri stilte, er ikke lenger et kort som ikke kan besvares eller lukkes; det trekkes tilbake når runden slutter, og en forespørsel du allerede har besvart, kommer ikke lenger tilbake som ventende.
-- Lukkeknappen på et spørsmål, en tillatelse eller en plan avslår bare den forespørselen og stopper aldri agentens runde; der en agent ikke kan avslå uten å stoppe, er knappen skjult. ACP-agenter avslutter ikke lenger steget sitt når du avslår, og «Avslå alltid» er et eget valg som aldri velges for et engangsavslag.
-- Mens en agent komprimerer konteksten sin, regnes den som i arbeid, meldinger du sender, venter til den er ferdig, og chatten viser «Komprimerer konteksten…».
-- «Er ferdig»-varselet venter 20 sekunder etter underagenter eller bakgrunnsarbeid, så det ikke lenger kommer mens Claude henter resultatene deres.
+## Vinduer
+- Når du i fullskjerm bytter bort fra den siste fanen i et vindu, blir det ikke lenger hengende et stillbilde over skjermen; vinduet lukkes først når den nye fremste fanen er valgt.
+- Innstillingsvinduet følger tekststørrelsen i grensesnittet, og kontoelementet i verktøylinjen vises som en person.
+
+## Terminaler og agenter
+- Mens agenter strømmer og terminaler skriver ut, går tastetrykkene dine først: oppdateringer av terminaler uten fokus og av KI-faner venter på det du skriver, og kommer seg fortsatt videre.
+- Når minnet blir knapt, frigjør Tapa agentenes tidslinjer, editoroppsett og nettsider i faner som har vært ute av syne en stund, i tillegg til vinduene i arbeidsområder utenfor skjermen; logg, terminalinnhold, markeringer og ulagret tekst blir værende.
+- Lukkede terminaler og KI-faner frigjør minnet sitt med én gang, og terminalens kopieringsmodus beholder ikke lenger en ekstra kopi av loggen.
+- Kontoens nøkkel leses utenfor hovedtråden, og opptak av agenttrafikken slettes etter 7 dager.
 
 ## iPhone
-- Hvert svar er bundet til nøyaktig sin forespørsel, så et gammelt varsel kan ikke lenger besvare en nyere forespørsel; Tapa bekrefter om svaret nådde agenten, og hvis ikke får du kortet og utkastet ditt tilbake med årsaken. Talesvar venter også på denne bekreftelsen.
-- Varsler om forespørsler du har besvart et annet sted, forsvinner, og en skrevet melding besvarer en forespørsel bare når nøyaktig én venter.
-- «Agenten er ferdig» kommer først når agenten, underagentene og bakgrunnsarbeidet har roet seg, ikke hver gang en underagent avslutter.
+- iPhone bytter mellom agentkontoene dine og viser forbruket for hver pålogging.
+- Tillatelsesforespørsler fra Claude-økter kan besvares på iPhone med alle valgene kortet tilbyr, for eksempel å tillate en kommando for hele økten.
+
+## Pålitelighet
+- Utdata fra Git og fra kommandoforslagene som er kuttet av eller større enn grensen, regnes som en feil i stedet for et delvis resultat.
+- En endret innstilling gjelder så snart den er lagret; mislykkes lagringen, blir den forrige verdien stående, og Tapa venter ved avslutning til innstillingene er skrevet.
+- Diagnostikk skrives til app.log.

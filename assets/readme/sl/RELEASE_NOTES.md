@@ -1,10 +1,18 @@
-## Agenti
-- Vprašanje ali načrt, ki ga je Claude Code le prikazal in ga nikoli ni zastavil, ni več kartica, na katero ni mogoče odgovoriti in je ni mogoče zapreti; ob koncu kroga se umakne, zahteva, na katero ste že odgovorili, pa se ne vrne več kot čakajoča.
-- Gumb za zapiranje vprašanja, dovoljenja ali načrta le zavrne to zahtevo in nikoli ne ustavi agentovega kroga; kjer agent ne more zavrniti, ne da bi se ustavil, je gumb skrit. Agenti ACP ob zavrnitvi ne končajo več svojega koraka, »Vedno zavrni« pa je samostojna izbira, ki se nikoli ne izbere za enkratno zavrnitev.
-- Med zgoščevanjem konteksta agent velja za zaposlenega, sporočila, ki jih pošljete, počakajo, da konča, klepet pa prikazuje »Zgoščevanje konteksta …«.
-- Obvestilo »je končal« počaka 20 sekund po podagentih ali delu v ozadju, zato se ne prikaže več, medtem ko Claude prevzema njihove rezultate.
+## Okna
+- Ko v celozaslonskem načinu zapustite zadnji zavihek okna, nad zaslonom ne ostane več mirujoča slika; okno se zapre šele, ko je izbran novi sprednji zavihek.
+- Okno nastavitev sledi velikosti besedila vmesnika, element računov v orodni vrstici pa je prikazan kot oseba.
+
+## Terminali in agenti
+- Medtem ko agenti pretakajo odgovore in terminali izpisujejo, ima vaše tipkanje prednost: posodobitve terminalov brez fokusa in zavihkov AI počakajo na vaš vnos in še naprej napredujejo.
+- Ob pomanjkanju pomnilnika Tapa sprosti časovnice agentov, postavitve urejevalnika in strani brskalnika v zavihkih, ki že nekaj časa niso bili vidni, poleg oken delovnih prostorov zunaj zaslona; zgodovina, vsebina terminalov, izbire in neshranjeno besedilo ostanejo.
+- Zaprti terminali in zavihki AI takoj sprostijo svoj pomnilnik, način kopiranja terminala pa ne hrani več druge kopije zgodovine.
+- Ključ računa se bere zunaj glavne niti, posnetki prometa agentov pa se izbrišejo po 7 dneh.
 
 ## iPhone
-- Vsak odgovor je vezan natanko na svojo zahtevo, zato staro obvestilo ne more več odgovoriti na novejšo zahtevo; Tapa potrdi, ali je odgovor prispel do agenta, in če ni, dobite nazaj kartico in svoj osnutek z razlogom. Tudi glasovni odgovori počakajo na to potrditev.
-- Obvestila o zahtevah, na katere ste odgovorili drugje, izginejo, natipkano sporočilo pa odgovori na zahtevo le, ko čaka natanko ena.
-- »Agent je končal« pride šele, ko se agent, njegovi podagenti in njegovo delo v ozadju umirijo, ne vsakič, ko se podagent konča.
+- iPhone preklaplja med vašimi računi agentov in prikazuje porabo vsakega vpisa.
+- Na prošnje za dovoljenje iz sej Claude lahko odgovorite z iPhona s katero koli možnostjo, ki jo ponuja kartica, na primer dovolite ukaz za celotno sejo.
+
+## Zanesljivost
+- Izhod Gita in predlogov ukazov, ki je prirezan ali večji od svoje omejitve, šteje kot napaka namesto kot delni rezultat.
+- Spremenjena nastavitev velja, takoj ko je shranjena; če shranjevanje ne uspe, ostane prejšnja vrednost, Tapa pa ob izhodu počaka, da so nastavitve zapisane.
+- Diagnostika se zapisuje v app.log.

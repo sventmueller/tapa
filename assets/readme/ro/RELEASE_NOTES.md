@@ -1,10 +1,18 @@
-## Agenți
-- O întrebare sau un plan pe care Claude Code doar l-a afișat și nu l-a pus niciodată nu mai este un card la care nu se poate răspunde și care nu se poate închide; este retras când runda se încheie, iar o cerere la care ați răspuns deja nu mai revine ca fiind în așteptare.
-- Butonul de închidere al unei întrebări, permisiuni sau al unui plan doar refuză acea cerere și nu oprește niciodată runda agentului; acolo unde un agent nu poate refuza fără să se oprească, butonul este ascuns. Agenții ACP nu își mai încheie pasul când refuzați, iar „Refuzați întotdeauna” este o alegere separată, care nu este aleasă niciodată pentru un refuz unic.
-- Cât timp un agent își compactează contextul, este considerat activ, mesajele pe care le trimiteți așteaptă până termină, iar chatul afișează „Se compactează contextul…”.
-- Notificarea „a terminat” așteaptă 20 de secunde după subagenți sau munca în fundal, astfel încât nu mai apare în timp ce Claude preia rezultatele acestora.
+## Ferestre
+- Când, pe tot ecranul, părăsiți ultima filă a unei ferestre, nu mai rămâne o imagine statică deasupra ecranului; fereastra se închide abia după ce noua filă din față este selectată.
+- Fereastra de configurări urmează mărimea textului interfeței, iar elementul conturilor din bara de instrumente apare ca o persoană.
+
+## Terminale și agenți
+- În timp ce agenții transmit în flux și terminalele afișează ieșire, tastarea dvs. are prioritate: actualizările terminalelor fără focalizare și ale filelor IA așteaptă introducerea dvs. și continuă să avanseze.
+- Când memoria se împuținează, Tapa eliberează istoricul agenților, aranjamentele editorului și paginile browserului din filele care nu au mai fost vizibile de ceva vreme, pe lângă ferestrele spațiilor de lucru din afara ecranului; istoricul, conținutul terminalelor, selecțiile și textul nesalvat rămân.
+- Terminalele și filele IA închise își eliberează memoria imediat, iar modul copiere al terminalului nu mai păstrează o a doua copie a istoricului.
+- Cheia contului este citită în afara firului principal, iar înregistrările traficului agenților sunt șterse după 7 zile.
 
 ## iPhone
-- Fiecare răspuns este legat exact de cererea sa, astfel încât o notificare veche nu mai poate răspunde unei cereri mai noi; Tapa confirmă dacă răspunsul a ajuns la agent, iar dacă nu, primiți înapoi cardul și ciorna dvs., împreună cu motivul. Și răspunsurile vocale așteaptă această confirmare.
-- Notificările cererilor la care ați răspuns în altă parte dispar, iar un mesaj tastat răspunde unei cereri doar când așteaptă exact una.
-- „Agentul a terminat” apare doar când agentul, subagenții săi și munca sa în fundal s-au liniștit, nu de fiecare dată când se încheie un subagent.
+- iPhone-ul comută între conturile dvs. de agenți și afișează consumul fiecărei autentificări.
+- La cererile de permisiune ale sesiunilor Claude puteți răspunde de pe iPhone cu orice opțiune oferită de card, cum ar fi permiterea unei comenzi pentru întreaga sesiune.
+
+## Fiabilitate
+- O ieșire a Git și a sugestiilor de comenzi trunchiată sau mai mare decât limita sa contează ca eroare în loc de rezultat parțial.
+- O configurare modificată are efect de îndată ce este salvată; dacă salvarea eșuează, valoarea anterioară rămâne, iar la ieșire Tapa așteaptă până când configurările sunt scrise.
+- Diagnosticele sunt scrise în app.log.

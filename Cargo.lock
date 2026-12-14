@@ -1380,7 +1380,7 @@ dependencies = [
 
 [[package]]
 name = "ide-agent"
-version = "1.0.40"
+version = "1.0.41"
 dependencies = [
  "base64 0.23.1",
  "globset",
@@ -1527,7 +1527,7 @@ dependencies = [
 
 [[package]]
 name = "ide-lsp"
-version = "1.0.40"
+version = "1.0.41"
 dependencies = [
  "flate2",
  "ide-core",
@@ -1592,7 +1592,7 @@ dependencies = [
 
 [[package]]
 name = "ide-predict"
-version = "1.0.40"
+version = "1.0.41"
 dependencies = [
  "ide-core",
  "ide-lsp",
@@ -1616,7 +1616,7 @@ dependencies = [
 
 [[package]]
 name = "ide-product"
-version = "1.0.40"
+version = "1.0.41"
 dependencies = [
  "ide-workspace-hack",
 ]
@@ -1663,7 +1663,7 @@ dependencies = [
 
 [[package]]
 name = "ide-rpc"
-version = "1.0.40"
+version = "1.0.41"
 dependencies = [
  "ide-core",
  "ide-process",
@@ -1673,7 +1673,7 @@ dependencies = [
 
 [[package]]
 name = "ide-secrets"
-version = "1.0.40"
+version = "1.0.41"
 dependencies = [
  "ide-core",
  "ide-workspace-hack",
@@ -1903,7 +1903,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-export"
-version = "1.0.40"
+version = "1.0.41"
 dependencies = [
  "block2",
  "ide-core",
@@ -1973,7 +1973,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-lsp"
-version = "1.0.40"
+version = "1.0.41"
 dependencies = [
  "block2",
  "dispatch2",

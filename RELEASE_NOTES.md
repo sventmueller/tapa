@@ -1,10 +1,18 @@
-## Agents
-- A question or plan Claude Code only showed and never asked is no longer a card that cannot be answered or closed; it is withdrawn when the turn ends, and a request you already answered no longer comes back as waiting.
-- The close button of a question, permission or plan only declines that request and never stops the agent's turn; where an agent cannot decline without stopping, the button is hidden. ACP agents no longer end their step when you decline, and "Always Deny" is its own choice that is never picked for a one-time denial.
-- While an agent compacts its context it counts as working, messages you send wait until it ends, and the chat shows "Compacting the context…".
-- The "is done" notification waits 20 seconds after subagents or background work, so it no longer fires while Claude picks up their results.
+## Windows
+- Switching away from the last tab of a window in full screen no longer leaves a still picture over the Space; the window closes only once the new front tab is selected.
+- The settings window follows the interface text size, and the accounts item in the toolbar shows as a person.
+
+## Terminals and agents
+- While agents stream and terminals print, your typing goes first: updates of terminals out of focus and of agent tabs wait for your input and keep moving.
+- Under memory pressure Tapa frees agent timelines, editor layouts and browser pages of tabs that have been out of view for a while, besides the windows of workspaces off screen; history, scrollback, selections and unsaved text stay.
+- Closed terminals and agent tabs free their memory at once, and terminal copy mode no longer keeps a second copy of the history.
+- The account's key is read off the main thread, and recordings of agent traffic are deleted after 7 days.
 
 ## iPhone
-- Every answer is bound to exactly its request, so an old notification can no longer answer a newer request; Tapa confirms whether the answer reached the agent, and if not you get the card and your draft back with the reason. Voice answers wait for this confirmation too.
-- Notifications of requests you answered elsewhere disappear, and a typed message answers a request only when exactly one is waiting.
-- "The agent is done" comes only when the agent, its subagents and its background work have rested, not each time a subagent ends.
+- The iPhone switches between your agent accounts and shows the usage of each login.
+- Permission requests of Claude sessions can be answered from the iPhone with every option the card offers, such as allowing a command for the whole session.
+
+## Reliability
+- Output of Git and of the command suggestions that is cut short or larger than its limit counts as an error instead of a partial result.
+- A changed setting takes effect once it is saved; if saving fails, the previous value stays, and Tapa waits at quit until the settings are written.
+- Diagnostics are written to app.log.

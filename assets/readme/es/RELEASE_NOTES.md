@@ -1,10 +1,18 @@
-## Agentes
-- Una pregunta o un plan que Claude Code solo mostró y nunca planteó ya no es una tarjeta que no se puede responder ni cerrar; se retira cuando termina el turno, y una solicitud que ya respondiste ya no vuelve como pendiente.
-- El botón de cerrar de una pregunta, un permiso o un plan solo deniega esa solicitud y nunca detiene el turno del agente; donde un agente no puede denegar sin detenerse, el botón se oculta. Los agentes ACP ya no terminan su paso cuando deniegas, y «Denegar siempre» es una opción propia que nunca se elige para una denegación puntual.
-- Mientras un agente compacta su contexto cuenta como trabajando, los mensajes que envías esperan hasta que termina, y el hilo muestra «Compactando el contexto…».
-- La notificación «… ha terminado» espera 20 segundos tras los subagentes o el trabajo en segundo plano, así que ya no salta mientras Claude recoge sus resultados.
+## Ventanas
+- Al salir de la última pestaña de una ventana a pantalla completa ya no queda una imagen fija sobre el espacio; la ventana solo se cierra cuando la nueva pestaña delantera está seleccionada.
+- La ventana de ajustes sigue el tamaño del texto de la interfaz, y el elemento de cuentas de la barra de herramientas se muestra como una persona.
+
+## Terminales y agentes
+- Mientras los agentes transmiten y los terminales escriben, lo que tecleas va primero: las actualizaciones de los terminales sin foco y de las pestañas de IA esperan a tu entrada y siguen avanzando.
+- Cuando falta memoria, Tapa libera los historiales de los agentes, las disposiciones del editor y las páginas del navegador de las pestañas que llevan un rato fuera de la vista, además de las ventanas de los espacios de trabajo fuera de la pantalla; el historial, el contenido de los terminales, las selecciones y el texto sin guardar se conservan.
+- Los terminales y las pestañas de IA cerrados liberan su memoria al instante, y el modo de copia del terminal ya no guarda una segunda copia del historial.
+- La clave de la cuenta se lee fuera del hilo principal, y las grabaciones del tráfico de los agentes se eliminan a los 7 días.
 
 ## iPhone
-- Cada respuesta está ligada exactamente a su solicitud, así que una notificación antigua ya no puede responder a una solicitud más reciente; Tapa confirma si la respuesta llegó al agente y, si no, recuperas la tarjeta y tu borrador junto con el motivo. Las respuestas por voz también esperan esta confirmación.
-- Las notificaciones de solicitudes que respondiste en otro lugar desaparecen, y un mensaje escrito responde a una solicitud solo cuando hay exactamente una pendiente.
-- «El agente ha terminado» llega solo cuando el agente, sus subagentes y su trabajo en segundo plano han quedado en reposo, no cada vez que termina un subagente.
+- El iPhone cambia entre tus cuentas de agentes y muestra el consumo de cada inicio de sesión.
+- Las solicitudes de permiso de las sesiones de Claude se pueden responder desde el iPhone con todas las opciones de la tarjeta, como permitir un comando para toda la sesión.
+
+## Fiabilidad
+- Una salida de Git y de las sugerencias de comandos que queda cortada o supera su límite cuenta como error en lugar de como resultado parcial.
+- Un ajuste modificado se aplica en cuanto se guarda; si falla el guardado, se mantiene el valor anterior, y Tapa espera al salir hasta que los ajustes estén escritos.
+- Los diagnósticos se escriben en app.log.

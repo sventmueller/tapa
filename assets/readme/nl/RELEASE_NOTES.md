@@ -1,10 +1,18 @@
-## Agents
-- Een vraag of plan dat Claude Code alleen toonde en nooit stelde, is niet langer een kaart die je niet kunt beantwoorden of sluiten; die wordt ingetrokken wanneer de beurt eindigt, en een verzoek dat je al hebt beantwoord, komt niet meer terug als wachtend.
-- De sluitknop van een vraag, toestemming of plan weigert alleen dat verzoek en stopt nooit de beurt van de agent; waar een agent niet kan weigeren zonder te stoppen, is de knop verborgen. ACP-agents beëindigen hun stap niet meer wanneer je weigert, en 'Weiger altijd' is een eigen keuze die nooit wordt gekozen voor een eenmalige weigering.
-- Terwijl een agent zijn context compacteert, telt hij als bezig, wachten berichten die je stuurt tot hij klaar is, en toont de chat 'Context compacteren…'.
-- De melding 'is klaar' wacht 20 seconden na subagents of achtergrondwerk, zodat ze niet meer verschijnt terwijl Claude hun resultaten oppakt.
+## Vensters
+- Wie in de schermvullende weergave het laatste tabblad van een venster verlaat, ziet geen stilstaand beeld meer boven de Space; het venster sluit pas wanneer het nieuwe voorste tabblad is geselecteerd.
+- Het instellingenvenster volgt de tekstgrootte van de interface, en het onderdeel voor accounts in de knoppenbalk toont een persoon.
+
+## Terminals en agents
+- Terwijl agents streamen en terminals uitvoer tonen, gaat je invoer voor: updates van terminals zonder focus en van AI-tabbladen wachten op je invoer en blijven doorlopen.
+- Bij geheugengebrek geeft Tapa de tijdlijnen van agents, de editorindelingen en de browserpagina's vrij van tabbladen die al een tijdje niet in beeld zijn, naast de vensters van werkruimten buiten het scherm; geschiedenis, terminalinhoud, selecties en niet-bewaarde tekst blijven behouden.
+- Gesloten terminals en AI-tabbladen geven hun geheugen meteen vrij, en de kopieermodus van de terminal houdt geen tweede kopie van de geschiedenis meer bij.
+- De sleutel van het account wordt buiten de hoofdthread gelezen, en opnamen van het agentverkeer worden na 7 dagen verwijderd.
 
 ## iPhone
-- Elk antwoord is gebonden aan precies zijn verzoek, zodat een oude melding geen nieuwer verzoek meer kan beantwoorden; Tapa bevestigt of het antwoord de agent heeft bereikt, en zo niet, dan krijg je de kaart en je concept terug met de reden. Gesproken antwoorden wachten ook op deze bevestiging.
-- Meldingen van verzoeken die je elders hebt beantwoord, verdwijnen, en een getypt bericht beantwoordt een verzoek alleen als er precies één wacht.
-- 'De agent is klaar' komt pas wanneer de agent, zijn subagents en zijn achtergrondwerk tot rust zijn gekomen, niet telkens wanneer een subagent eindigt.
+- De iPhone wisselt tussen je agentaccounts en toont het verbruik van elke login.
+- Toestemmingsverzoeken van Claude-sessies kun je op de iPhone beantwoorden met elke optie van de kaart, zoals een opdracht voor de hele sessie toestaan.
+
+## Betrouwbaarheid
+- Uitvoer van Git en van de opdrachtsuggesties die wordt afgekapt of groter is dan de limiet, geldt als fout in plaats van als gedeeltelijk resultaat.
+- Een gewijzigde instelling geldt zodra ze is bewaard; mislukt het bewaren, dan blijft de vorige waarde staan, en Tapa wacht bij het stoppen tot de instellingen zijn weggeschreven.
+- Diagnostische gegevens worden naar app.log geschreven.

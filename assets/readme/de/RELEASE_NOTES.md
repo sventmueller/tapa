@@ -1,10 +1,18 @@
-## Agenten
-- Eine Rückfrage oder ein Plan, den Claude Code nur gezeigt und nie gestellt hat, ist keine Karte mehr, die sich weder beantworten noch schließen lässt; sie wird zurückgezogen, wenn der Zug endet, und eine Anfrage, die du schon beantwortet hast, kommt nicht mehr als wartend zurück.
-- Der Schließen-Knopf einer Rückfrage, einer Freigabe oder eines Plans lehnt nur diese Anfrage ab und stoppt nie den Zug des Agenten; wo ein Agent nicht ablehnen kann, ohne zu stoppen, ist der Knopf ausgeblendet. ACP-Agenten beenden ihren Schritt nicht mehr, wenn du ablehnst, und „Immer ablehnen“ ist eine eigene Wahl, die nie für eine einmalige Ablehnung genommen wird.
-- Während ein Agent seinen Kontext verdichtet, gilt er als arbeitend, Nachrichten, die du schickst, warten, bis er fertig ist, und der Thread zeigt „Verdichtet den Kontext …“.
-- Die Mitteilung „… ist fertig“ wartet nach Subagenten oder Arbeit im Hintergrund 20 Sekunden, sodass sie nicht mehr kommt, während Claude deren Ergebnisse aufnimmt.
+## Fenster
+- Wechselst du im Vollbild vom letzten Tab eines Fensters weg, bleibt kein Standbild mehr über dem Space stehen; das Fenster schließt sich erst, wenn der neue vordere Tab ausgewählt ist.
+- Das Einstellungsfenster folgt der Textgröße der Oberfläche, und das Konten-Symbol in der Symbolleiste zeigt eine Person.
+
+## Terminals und Agenten
+- Während Agenten streamen und Terminals ausgeben, haben deine Eingaben Vorrang: Aktualisierungen von Terminals ohne Fokus und von AI-Tabs warten auf deine Eingabe und kommen weiter voran.
+- Bei Speicherknappheit gibt Tapa die Agenten-Verläufe, Editor-Layouts und Browserseiten von Tabs frei, die eine Weile nicht zu sehen waren, neben den Fenstern von Arbeitsbereichen außerhalb des Bildschirms; Verlauf, Terminalinhalt, Auswahlen und ungesicherter Text bleiben erhalten.
+- Geschlossene Terminals und AI-Tabs geben ihren Speicher sofort frei, und der Kopiermodus des Terminals hält keine zweite Kopie des Verlaufs mehr.
+- Der Schlüssel des Kontos wird abseits des Hauptthreads gelesen, und Mitschnitte des Agentenverkehrs werden nach 7 Tagen gelöscht.
 
 ## iPhone
-- Jede Antwort ist an genau ihre Anfrage gebunden, sodass eine alte Mitteilung keine neuere Anfrage mehr beantworten kann; Tapa bestätigt, ob die Antwort den Agenten erreicht hat, und falls nicht, bekommst du die Karte und deinen Entwurf mit dem Grund zurück. Gesprochene Antworten warten ebenfalls auf diese Bestätigung.
-- Mitteilungen zu Anfragen, die du anderswo beantwortet hast, verschwinden, und eine getippte Nachricht beantwortet eine Anfrage nur, wenn genau eine wartet.
-- „Der Agent ist fertig“ kommt erst, wenn der Agent, seine Subagenten und seine Arbeit im Hintergrund ruhen, nicht jedes Mal, wenn ein Subagent endet.
+- Das iPhone wechselt zwischen deinen Agenten-Konten und zeigt den Verbrauch jeder Anmeldung.
+- Freigabeanfragen von Claude-Sitzungen lassen sich auf dem iPhone mit jeder Option der Karte beantworten, etwa einen Befehl für die ganze Sitzung zu erlauben.
+
+## Zuverlässigkeit
+- Eine abgeschnittene oder zu große Ausgabe von Git und der Befehlsvorschläge gilt als Fehler statt als Teilergebnis.
+- Eine geänderte Einstellung gilt, sobald sie gesichert ist; schlägt das Sichern fehl, bleibt der bisherige Wert, und Tapa wartet beim Beenden, bis die Einstellungen geschrieben sind.
+- Diagnosedaten werden in app.log geschrieben.

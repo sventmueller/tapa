@@ -1,10 +1,18 @@
-## Agentit
-- Kysymys tai suunnitelma, jonka Claude Code vain näytti eikä koskaan esittänyt, ei ole enää kortti, johon ei voi vastata ja jota ei voi sulkea; se perutaan, kun vuoro päättyy, eikä pyyntö, johon olet jo vastannut, palaa enää odottavana.
-- Kysymyksen, luvan tai suunnitelman sulkemispainike hylkää vain kyseisen pyynnön eikä koskaan pysäytä agentin vuoroa; jos agentti ei voi hylätä pysähtymättä, painike on piilotettu. ACP-agentit eivät enää lopeta vaihettaan, kun hylkäät, ja ”Hylkää aina” on oma valintansa, jota ei koskaan valita kertaluonteiseen hylkäykseen.
-- Kun agentti tiivistää kontekstiaan, se lasketaan työskenteleväksi, lähettämäsi viestit odottavat, kunnes se on valmis, ja ketjussa näkyy ”Tiivistetään kontekstia…”.
-- Ilmoitus ”… on valmis” odottaa 20 sekuntia aliagenttien tai taustatyön jälkeen, joten se ei enää tule silloin, kun Claude vasta poimii niiden tulokset.
+## Ikkunat
+- Kun koko näytön tilassa siirryt pois ikkunan viimeiseltä välilehdeltä, näytön päälle ei enää jää pysäytyskuvaa; ikkuna sulkeutuu vasta, kun uusi etummainen välilehti on valittu.
+- Asetusikkuna noudattaa käyttöliittymän tekstikokoa, ja työkalupalkin tilit-kohde näkyy henkilönä.
+
+## Päätteet ja agentit
+- Kun agentit striimaavat ja päätteet tulostavat, kirjoituksesi menee edelle: ilman fokusta olevien päätteiden ja AI-välilehtien päivitykset odottavat syötettäsi ja etenevät silti.
+- Kun muistia on vähän, Tapa vapauttaa agenttien aikajanat, editorin asettelut ja selainsivut välilehdiltä, jotka eivät ole olleet näkyvissä vähään aikaan, sekä näytön ulkopuolella olevien työtilojen ikkunat; historia, päätteiden sisältö, valinnat ja tallentamaton teksti säilyvät.
+- Suljetut päätteet ja AI-välilehdet vapauttavat muistinsa heti, eikä päätteen kopiointitila enää säilytä historiasta toista kopiota.
+- Tilin avain luetaan pääsäikeen ulkopuolella, ja agenttiliikenteen tallenteet poistetaan 7 päivän kuluttua.
 
 ## iPhone
-- Jokainen vastaus on sidottu juuri omaan pyyntöönsä, joten vanha ilmoitus ei voi enää vastata uudempaan pyyntöön; Tapa vahvistaa, saavuttiko vastaus agentin, ja jos ei, saat kortin ja luonnoksesi takaisin syyn kera. Myös puhutut vastaukset odottavat tätä vahvistusta.
-- Ilmoitukset pyynnöistä, joihin olet vastannut muualla, katoavat, ja kirjoitettu viesti vastaa pyyntöön vain, kun odottamassa on täsmälleen yksi.
-- ”Agentti on valmis” tulee vasta, kun agentti, sen aliagentit ja sen taustatyö ovat rauhoittuneet, eikä joka kerta, kun jokin aliagentti päättyy.
+- iPhone vaihtaa agenttitiliesi välillä ja näyttää kunkin kirjautumisen kulutuksen.
+- Claude-istuntojen lupapyyntöihin voi vastata iPhonessa kaikilla kortin tarjoamilla vaihtoehdoilla, kuten sallimalla komennon koko istunnon ajaksi.
+
+## Luotettavuus
+- Gitin ja komentoehdotusten tuloste, joka katkeaa tai on rajaansa suurempi, lasketaan virheeksi eikä osittaiseksi tulokseksi.
+- Muutettu asetus tulee voimaan heti, kun se on tallennettu; jos tallennus epäonnistuu, aiempi arvo säilyy, ja Tapa odottaa lopetettaessa, kunnes asetukset on kirjoitettu.
+- Diagnostiikka kirjoitetaan tiedostoon app.log.

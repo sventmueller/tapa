@@ -1,10 +1,18 @@
-## Agenti
-- Una domanda o un piano che Claude Code ha solo mostrato senza mai porlo non è più una scheda a cui non si può rispondere né che si può chiudere; viene ritirato alla fine del turno, e una richiesta a cui hai già risposto non torna più in attesa.
-- Il pulsante di chiusura di una domanda, un permesso o un piano rifiuta solo quella richiesta e non interrompe mai il turno dell’agente; dove un agente non può rifiutare senza fermarsi, il pulsante è nascosto. Gli agenti ACP non terminano più il loro passo quando rifiuti, e “Rifiuta sempre” è una scelta a sé che non viene mai usata per un rifiuto singolo.
-- Mentre un agente compatta il suo contesto, risulta al lavoro, i messaggi che invii attendono che finisca e il thread mostra “Compattazione del contesto…”.
-- La notifica “… ha finito” attende 20 secondi dopo subagenti o lavoro in background, così non arriva più mentre Claude raccoglie i loro risultati.
+## Finestre
+- Lasciare l’ultimo pannello di una finestra a tutto schermo non lascia più un’immagine ferma sopra lo spazio; la finestra si chiude solo quando il nuovo pannello in primo piano è selezionato.
+- La finestra delle impostazioni segue la dimensione del testo dell’interfaccia, e l’elemento degli account nella barra strumenti appare come una persona.
+
+## Terminali e agenti
+- Mentre gli agenti trasmettono e i terminali scrivono, la tua digitazione ha la precedenza: gli aggiornamenti dei terminali senza focus e dei pannelli AI aspettano il tuo input e continuano ad avanzare.
+- Quando la memoria scarseggia, Tapa libera le cronologie degli agenti, i layout dell’editor e le pagine del browser dei pannelli rimasti fuori vista per un po’, oltre alle finestre degli spazi di lavoro fuori schermo; cronologia, contenuto dei terminali, selezioni e testo non salvato restano.
+- I terminali e i pannelli AI chiusi liberano subito la loro memoria, e la modalità copia del terminale non tiene più una seconda copia della cronologia.
+- La chiave dell’account viene letta fuori dal thread principale, e le registrazioni del traffico degli agenti vengono eliminate dopo 7 giorni.
 
 ## iPhone
-- Ogni risposta è legata esattamente alla sua richiesta, quindi una vecchia notifica non può più rispondere a una richiesta più recente; Tapa conferma se la risposta ha raggiunto l’agente e, in caso contrario, ti restituisce la scheda e la tua bozza con il motivo. Anche le risposte vocali attendono questa conferma.
-- Le notifiche delle richieste a cui hai risposto altrove scompaiono, e un messaggio digitato risponde a una richiesta solo quando ne è in attesa esattamente una.
-- “L’agente ha finito” arriva solo quando l’agente, i suoi subagenti e il suo lavoro in background si sono fermati, non ogni volta che un subagente termina.
+- L’iPhone passa da un account degli agenti all’altro e mostra il consumo di ciascun accesso.
+- Alle richieste di permesso delle sessioni Claude si può rispondere dall’iPhone con tutte le opzioni della scheda, ad esempio consentire un comando per l’intera sessione.
+
+## Affidabilità
+- Un output di Git e dei suggerimenti di comandi troncato o che supera il suo limite conta come errore invece che come risultato parziale.
+- Un’impostazione modificata ha effetto non appena viene salvata; se il salvataggio non riesce, resta il valore precedente, e all’uscita Tapa aspetta che le impostazioni siano scritte.
+- Le diagnostiche vengono scritte in app.log.

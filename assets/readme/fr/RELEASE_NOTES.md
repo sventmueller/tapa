@@ -1,10 +1,18 @@
-## Agents
-- Une question ou un plan que Claude Code a seulement affiché sans jamais le poser n’est plus une carte à laquelle on ne peut ni répondre ni qu’on peut fermer ; il est retiré à la fin du tour, et une demande à laquelle vous avez déjà répondu ne revient plus comme en attente.
-- Le bouton de fermeture d’une question, d’une autorisation ou d’un plan refuse seulement cette demande et n’arrête jamais le tour de l’agent ; lorsqu’un agent ne peut pas refuser sans s’arrêter, le bouton est masqué. Les agents ACP ne terminent plus leur étape quand vous refusez, et « Toujours refuser » est un choix à part entière qui n’est jamais retenu pour un refus ponctuel.
-- Pendant qu’un agent compacte son contexte, il est considéré comme au travail, les messages que vous envoyez attendent qu’il ait fini, et le fil affiche « Compactage du contexte… ».
-- La notification « … a terminé » attend 20 secondes après des sous-agents ou du travail en arrière-plan, afin de ne plus apparaître pendant que Claude récupère leurs résultats.
+## Fenêtres
+- Quitter le dernier onglet d’une fenêtre en plein écran ne laisse plus d’image figée sur l’espace ; la fenêtre ne se ferme qu’une fois le nouvel onglet au premier plan sélectionné.
+- La fenêtre des réglages suit la taille du texte de l’interface, et l’élément des comptes dans la barre d’outils s’affiche sous la forme d’une personne.
+
+## Terminaux et agents
+- Pendant que les agents diffusent leur réponse et que les terminaux affichent leur sortie, votre saisie passe en premier : les mises à jour des terminaux sans le focus et des onglets IA attendent votre saisie et continuent d’avancer.
+- En cas de manque de mémoire, Tapa libère les chronologies des agents, les dispositions de l’éditeur et les pages du navigateur des onglets restés hors de vue depuis un moment, en plus des fenêtres des espaces de travail hors écran ; l’historique, le défilement des terminaux, les sélections et le texte non enregistré sont conservés.
+- Les terminaux et onglets IA fermés libèrent aussitôt leur mémoire, et le mode copie du terminal ne garde plus de seconde copie de l’historique.
+- La clé du compte est lue en dehors du thread principal, et les enregistrements du trafic des agents sont supprimés au bout de 7 jours.
 
 ## iPhone
-- Chaque réponse est liée exactement à sa demande, si bien qu’une ancienne notification ne peut plus répondre à une demande plus récente ; Tapa confirme si la réponse a atteint l’agent et, sinon, vous récupérez la carte et votre brouillon avec la raison. Les réponses vocales attendent aussi cette confirmation.
-- Les notifications des demandes auxquelles vous avez répondu ailleurs disparaissent, et un message saisi ne répond à une demande que lorsqu’une seule exactement est en attente.
-- « L’agent a terminé » n’arrive que lorsque l’agent, ses sous-agents et son travail en arrière-plan se sont arrêtés, et non à chaque fois qu’un sous-agent se termine.
+- L’iPhone passe d’un compte d’agent à l’autre et affiche la consommation de chaque connexion.
+- Les demandes d’autorisation des sessions Claude peuvent recevoir une réponse depuis l’iPhone avec toutes les options de la carte, par exemple autoriser une commande pour toute la session.
+
+## Fiabilité
+- Une sortie de Git et des suggestions de commandes tronquée ou dépassant sa limite compte comme une erreur et non comme un résultat partiel.
+- Un réglage modifié prend effet dès qu’il est enregistré ; si l’enregistrement échoue, l’ancienne valeur reste, et Tapa attend à la fermeture que les réglages soient écrits.
+- Les diagnostics sont écrits dans app.log.
