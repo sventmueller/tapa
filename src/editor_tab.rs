@@ -25,6 +25,10 @@ thread_local! {
     static STATE: Rc<State> = Rc::new(State::default());
 }
 
+pub(crate) fn state() -> Rc<State> {
+    STATE.with(Rc::clone)
+}
+
 /// The key and scheme of the restored state (E17).
 struct Key([u8; term_seal::KEY_LEN]);
 

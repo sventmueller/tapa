@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} ไม่มีการสมัคร Copilot";
 "Cursor" = "เคอร์เซอร์";
 "Dafür fehlt die Berechtigung." = "ไม่มีสิทธิ์สำหรับการดำเนินการนี้";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "หากต้องการให้ทำงานต่อ ให้เรียกใช้ “loginctl enable-linger” บนเครื่องนั้นหนึ่งครั้ง";
 "Daneben öffnen" = "เปิดไว้ด้านข้าง";
 "Darstellung" = "มุมมอง";
 "Darstellung:" = "การแสดงผล:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "เอกสารเป็นแบบอ่านอย่างเดียว";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "ช่องของการป้อนตามคำบอกไม่ได้เปิดอยู่แล้ว ข้อความอยู่ในคลิปบอร์ดแล้ว";
 "Das Gedächtnis wird noch aufgebaut." = "ยังคงสร้างความจำอยู่";
+"Das Konto gibt es auf dem Mac nicht mehr." = "บัญชีนี้ไม่มีอยู่บน Mac แล้ว";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "บัญชีไม่มีเครดิตหรือไม่มีแพ็กเกจที่รองรับ";
 "Das Konto ließ sich nicht anlegen." = "ไม่สามารถสร้างบัญชีได้";
 "Das Modell hat die Antwort verweigert ({})." = "โมเดลปฏิเสธที่จะตอบ ({})";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "รูปแบบการค้นหาไม่ถูกต้อง: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "เทอร์มินัลไม่ได้เปิดอยู่บน Mac แล้ว";
 "Das Terminal konnte nicht starten: {}" = "ไม่สามารถเริ่มเทอร์มินัลได้: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "ติดตั้งอัปเดตแล้ว แต่เซิร์ฟเวอร์ยังทำงานด้วยเวอร์ชันเก่าอยู่";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "ใบรับรองของ {} ไม่ถูกต้องหรือไม่น่าเชื่อถือ หน้าเว็บจึงไม่โหลด";
 "Das ist ein Ordner, keine Datei." = "นี่คือโฟลเดอร์ ไม่ใช่ไฟล์";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "นี่ไม่ใช่คีย์ของ OpenAI (sk-…) หรือ Groq (gsk_…)";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "ไม่มีเอนด์พอยต์ “{}” แล้ว";
 "Den Thread gibt es auf dem Mac nicht mehr." = "ไม่มีเธรดนี้บน Mac แล้ว";
 "Den letzten Zug zurücknehmen?" = "ย้อนรอบล่าสุดหรือไม่";
+"Den {} Server auf {} hat jemand anderes installiert" = "เซิร์ฟเวอร์ {} บน {} ถูกติดตั้งโดยผู้อื่น";
 "Denkaufwand:" = "ระดับความพยายาม:";
 "Denken" = "การคิด";
 "Denkt …" = "กำลังคิด…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "พาธอยู่นอกโปรเจ็กต์";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "แผนจะไม่ถูกดำเนินการ และเอเจนต์จะหยุด";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "กระบวนการที่แสดงหน้าเว็บนี้ขัดข้อง";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "คอมพิวเตอร์ไม่เรียกใช้โปรแกรมจาก ~/.local/state โฟลเดอร์อาจถูกเมานท์ด้วย “noexec”";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remote ปฏิเสธการ Push ให้ Pull Commit ใหม่จาก Remote ก่อน";
 "Der Remote ist nicht erreichbar." = "ไม่สามารถเข้าถึง Remote ได้";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "คีย์จาก Claude Console จะยังคงอยู่ในพวงกุญแจของ Mac เครื่องนี้";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "เธรดที่จัดเก็บไว้มาจากเวอร์ชั่นอื่น (รูปแบบ {})";
 "Der zu ersetzende Text steht nicht in {}." = "ไม่พบข้อความที่จะแทนที่ใน {}";
 "Der zu ersetzende Text steht {}-mal in {}." = "ข้อความที่จะแทนที่ปรากฏ {} ครั้งใน {}";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "เซิร์ฟเวอร์ {} จะสิ้นสุดเมื่อคุณออกจากระบบ {}";
 "Details …" = "รายละเอียด…";
 "Dev-Server" = "เซิร์ฟเวอร์ Dev";
 "Diagnosen am Zeilenende" = "การวินิจฉัยที่ท้ายบรรทัด";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "คำตอบถึงขีดจำกัดความยาวแล้ว";
 "Die Antwort passt nicht zur Anfrage." = "คำตอบไม่ตรงกับคำขอ";
 "Die Anweisungen fehlen." = "ไม่มีคำชี้แจง";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "แอปบน Mac ไม่รู้จักคำสั่งนี้";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "แอปไม่ว่างในขณะนี้ ลองอีกครั้งในอีกสักครู่";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "งานของ {} จะถูกนำเข้าสู่ {} สิ่งที่เธรดยังไม่ได้ Commit แอปจะ Commit บน Branch ของเธรดก่อน จากนั้นคุณจะแก้ไขความขัดแย้งเหมือนการผสานทั่วไป";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "การบันทึกเสียงถึงระยะเวลาสูงสุดแล้ว";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook จะเรียกใช้คำสั่งด้วยสิทธิ์ของเอเจนต์";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "มีความขัดแย้ง 1 รายการ แก้ไขในตัวแก้ไข แล้วทำเครื่องหมายไฟล์ว่าแก้ไขแล้ว";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "พิมพ์ปุ่มลัด เช่น cmd+shift+t หรือคลิก “บันทึก” แล้วกดปุ่มลัด แยกหลายรายการด้วยการเว้นวรรค";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "การเริ่มใหม่จะหยุดสิ่งที่กำลังทำงานอยู่ในเซิร์ฟเวอร์ตอนนี้: {}";
 "Ein Profil braucht einen Namen." = "โปรไฟล์ต้องมีชื่อ";
 "Ein Programm braucht einen Befehl." = "โปรแกรมต้องมีคำสั่ง";
 "Ein Server im Netz braucht eine Adresse." = "เซิร์ฟเวอร์บนเครือข่ายต้องมีที่อยู่";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "สืบทอดจาก “{}”";
 "Geerbt: {}" = "สืบทอด: {}";
 "Gehe zu Zeile" = "ไปที่บรรทัด";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "ขณะนี้ไม่สามารถเข้าถึงไฟล์ได้ การเปลี่ยนแปลงของคุณยังไม่ได้บันทึกและยังคงอยู่ในตัวแก้ไข";
 "Gerade läuft nichts." = "ไม่มีสิ่งใดทำงานอยู่";
 "Gesendet. Nummer des Berichts: {}" = "ส่งแล้ว หมายเลขรายงาน: {}";
 "Gesendeten Inhalt zeigen" = "แสดงเนื้อหาที่ส่งไป";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "ติดตั้งแล้ว: เวอร์ชั่น {}";
 "Ja" = "ใช่";
 "Jede Zeile läuft sofort als eigener Befehl." = "แต่ละบรรทัดจะทำงานทันทีเป็นคำสั่งแยกกัน";
+"Jetzt neu starten" = "เริ่มใหม่ตอนนี้";
 "Kann" = "ทำได้";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "ไม่มีคีย์ API สำหรับ {} ป้อนคีย์ได้ในการตั้งค่า ส่วนการป้อนตามคำบอก";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "ไม่ได้วางภาพ: “{}” ทำงานอยู่บนคอมพิวเตอร์เครื่องอื่นซึ่งไม่รู้จักเส้นทางนี้";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "หยุดโหลด";
 "Lange Zeilen umbrechen" = "ตัดบรรทัดยาว";
 "Laufende Programme beenden?" = "สิ้นสุดโปรแกรมที่กำลังทำงานอยู่หรือไม่";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "เทอร์มินัล เอเจนต์ และใบสั่งงานที่กำลังทำงานจะสิ้นสุดไปพร้อมกัน";
 "Laufzeit" = "เวลาทำงาน";
 "Leer bleibt der Name des Ordners." = "หากเว้นว่างไว้ จะใช้ชื่อของโฟลเดอร์";
 "Leeren" = "ล้าง";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "เยื้องโดยใช้แท็บ";
 "Mit der iPhone-App verbinden" = "เชื่อมต่อกับแอป iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "ป้อนตามคำบอกด้วย fn ขณะที่ Lowspeak ไม่ได้ทำงาน";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "เมื่อมีเซิร์ฟเวอร์ เทอร์มินัลและเอเจนต์จะทำงานต่อบนคอมพิวเตอร์แม้การเชื่อมต่อหรือแอปสิ้นสุดลง และ iPhone จะเข้าถึงได้แม้ไม่มี Mac โปรแกรมจะอยู่ในโฟลเดอร์บ้านของคุณบนเครื่องนั้น (~/.local/state) และเริ่มทำงานเองเมื่อจำเป็น";
 "Mit nicht versionierten Dateien" = "รวมไฟล์ที่ไม่ได้ติดตาม";
 "Mittel" = "ปานกลาง";
 "Modell" = "โมเดล";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "ไม่พบ: ติดตั้ง claude ในเทอร์มินัลและลงชื่อเข้าที่นั่น";
 "Nicht gefunden: {}" = "ไม่พบ: {}";
 "Nicht im geladenen Register" = "ไม่อยู่ในรีจิสทรีที่โหลดไว้";
+"Nicht installieren" = "ไม่ติดตั้ง";
 "Nicht jetzt" = "ไม่ใช่ตอนนี้";
 "Nicht mehr fragen" = "ไม่ต้องถามอีก";
 "Nicht sichern" = "ไม่บันทึก";
@@ -1369,6 +1382,7 @@
 "Sprache" = "ภาษา";
 "Sprache:" = "ภาษา:";
 "Sprachserver" = "เซิร์ฟเวอร์ภาษา";
+"Später" = "ภายหลัง";
 "Stand" = "สถานะ";
 "Stand im letzten Commit" = "สถานะใน Commit ล่าสุด";
 "Standard" = "ค่าเริ่มต้น";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "ล้างเทอร์มินัล";
 "Terminal: {}" = "เทอร์มินัล: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "เทอร์มินัลและเอเจนต์ทำงานบนคอมพิวเตอร์ที่ ssh เข้าถึงด้วยข้อมูลนี้ สำเนาบน Mac เครื่องนี้อ่านไฟล์ Git และโปรแกรมอื่นของโปรเจกต์จะทำงานที่นั่นเมื่อคุณอนุญาต";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "เทอร์มินัลและเอเจนต์ที่ทำงานอยู่ในเซิร์ฟเวอร์บนเครื่องนั้นจะสิ้นสุด ข้อมูลของเซิร์ฟเวอร์บนคอมพิวเตอร์จะถูกลบ รวมถึงการจับคู่กับ iCloud";
 "Test" = "การทดสอบ";
 "Tests" = "การทดสอบ";
 "Text" = "ข้อความธรรมดา";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "ค้นหาถัดไป";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "ไม่ชัดเจนว่าจะลงชื่อออกจากผู้ให้บริการรายใด ลงชื่อออกด้วย “opencode auth logout” ในเทอร์มินัล";
 "Weniger zeigen" = "แสดงน้อยลง";
+"Wenn fertig" = "เมื่อเสร็จ";
 "Wer angemeldet ist, und abmelden" = "ใครลงชื่อเข้าอยู่ และการลงชื่อออก";
 "Werkzeug" = "เครื่องมือ";
 "Werkzeug {}: {}, {}" = "เครื่องมือ {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "ซูม";
 "Zu prüfende Änderungen" = "การเปลี่ยนแปลงที่ต้องตรวจทาน";
 "Zu viele Anfragen, der Anbieter bremst" = "มีคำขอมากเกินไป ผู้ให้บริการกำลังจำกัดความเร็ว";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "ขณะนี้มีการดำเนินการกับไฟล์รออยู่มากเกินไป การเปลี่ยนแปลงของคุณยังไม่ได้บันทึกและยังคงอยู่ในตัวแก้ไข";
 "Zugangs-Token" = "โทเค็นการเข้าถึง";
 "Zuletzt gemeldet: {}" = "รายงานล่าสุด: {}";
 "Zum Anfang" = "เลื่อนไปด้านบนสุด";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "ลบ {} รายการบนเซิร์ฟเวอร์ใช่ไหม";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "กฎ {} รายการ กฎจากเซสชันหรือจากองค์กรเปลี่ยนที่นี่ไม่ได้";
+"{} Server auf {} installieren?" = "ติดตั้งเซิร์ฟเวอร์ {} บน {} หรือไม่";
+"{} Server auf {} neu starten?" = "เริ่มเซิร์ฟเวอร์ {} บน {} ใหม่หรือไม่";
+"{} Server auf {} nicht entfernt" = "ไม่ได้เอาเซิร์ฟเวอร์ {} ออกจาก {}";
+"{} Server auf {} nicht installiert" = "ไม่ได้ติดตั้งเซิร์ฟเวอร์ {} บน {}";
+"{} Server auf {} nicht neu gestartet" = "ไม่ได้เริ่มเซิร์ฟเวอร์ {} บน {} ใหม่";
+"{} Server von {} entfernen?" = "เอาเซิร์ฟเวอร์ {} ออกจาก {} หรือไม่";
+"{} Server …" = "เซิร์ฟเวอร์ {}…";
 "{} Tage" = "{} วัน";
 "{} Tokens" = "{} โทเค็น";
 "{} Tokens Kontext" = "บริบท {} โทเค็น";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "ดูแล้ว {}";
 "{} eingeschaltet" = "{} เปิดอยู่";
 "{} entfernen" = "เอา {} ออก";
+"{} entfernt ihn deshalb nicht." = "ดังนั้น {} จะไม่เอาออก";
 "{} enthält Binärdaten." = "{} มีข้อมูลไบนารี";
 "{} erlaubt" = "อนุญาต {} แล้ว";
 "{} frühere Einträge ausgeblendet" = "ซ่อนรายการก่อนหน้า {} รายการ";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc เพื่อโฟกัสหรือออก";
 "⌥ als Meta:" = "⌥ เป็น Meta:";
 "✗ Exit-Code {}" = "✗ รหัสการออก {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "บัญชีนี้ไม่มีอยู่บน Mac แล้ว";

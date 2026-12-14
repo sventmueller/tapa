@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {}にはCopilotのサブスクリプションがありません";
 "Cursor" = "カーソル";
 "Dafür fehlt die Berechtigung." = "この操作を行うためのアクセス権がありません。";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "実行し続けるには、そのコンピュータで“loginctl enable-linger”を一度実行してください。";
 "Daneben öffnen" = "横に開く";
 "Darstellung" = "表示";
 "Darstellung:" = "表示:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "書類は読み出し専用です。";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "音声入力のフィールドはもう開いていません。テキストはクリップボードにあります。";
 "Das Gedächtnis wird noch aufgebaut." = "メモリはまだ作成中です。";
+"Das Konto gibt es auf dem Mac nicht mehr." = "このアカウントはMacにもうありません。";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "アカウントにクレジットまたは適切なプランがありません";
 "Das Konto ließ sich nicht anlegen." = "アカウントを作成できませんでした。";
 "Das Modell hat die Antwort verweigert ({})." = "モデルが応答を拒否しました（{}）。";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "検索パターンが無効です: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "ターミナルはMacで開かれていません。";
 "Das Terminal konnte nicht starten: {}" = "ターミナルを起動できませんでした：{}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "アップデートはインストールされましたが、サーバはまだ古いバージョンで動作しています。";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{}の証明書が無効か信頼されていないため、ページを読み込めません。";
 "Das ist ein Ordner, keine Datei." = "これはファイルではなくフォルダです。";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "これはOpenAI（sk-…）またはGroq（gsk_…）のキーではありません。";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "エンドポイント“{}”はもう存在しません。";
 "Den Thread gibt es auf dem Mac nicht mehr." = "スレッドはMacにもう存在しません。";
 "Den letzten Zug zurücknehmen?" = "最後のターンを取り消しますか?";
+"Den {} Server auf {} hat jemand anderes installiert" = "{}サーバは{}に別のユーザがインストールしたものです";
 "Denkaufwand:" = "推論の深さ:";
 "Denken" = "思考";
 "Denkt …" = "思考中…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "パスがプロジェクトの外にあります。";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "プランは実行されず、エージェントは停止します";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "ページを表示していたプロセスがクラッシュしました。";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "このコンピュータは~/.local/stateからプログラムを実行しません。フォルダが“noexec”でマウントされている可能性があります。";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "リモートがプッシュを拒否しました。まずリモートの新しいコミットをプルしてください。";
 "Der Remote ist nicht erreichbar." = "リモートに接続できません。";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude ConsoleのキーはこのMacのキーチェーンに残ります。";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "保存されたスレッドは別のバージョンのものです（フォーマット{}）。";
 "Der zu ersetzende Text steht nicht in {}." = "置き換えるテキストが{}にありません。";
 "Der zu ersetzende Text steht {}-mal in {}." = "置き換えるテキストが{}回出現します（{}内）。";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "{}サーバは{}からログアウトすると終了します";
 "Details …" = "詳細…";
 "Dev-Server" = "開発サーバ";
 "Diagnosen am Zeilenende" = "行末に診断を表示";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "応答が長さの上限に達しました。";
 "Die Antwort passt nicht zur Anfrage." = "回答がリクエストに合いません。";
 "Die Anweisungen fehlen." = "指示がありません。";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Mac上のアプリはこのコマンドを認識しません。";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "現在処理中です。しばらくしてからもう一度お試しください。";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{}の作業が{}に取り込まれます。スレッドがコミットしていないものは、アプリが先にそのブランチでコミットします。競合はその後、通常のマージと同様に解決します。";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "録音が最大時間に達しました。";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "フックはエージェントの権限でコマンドを実行します。";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "競合が1件あります。エディタで解決してから、ファイルを解決済みとしてマークしてください。";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "cmd+shift+t のようにショートカットを入力するか、「記録」をクリックして押します。複数ある場合はスペースで区切ります。";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "再起動すると、現在サーバで実行中のものが終了します: {}。";
 "Ein Profil braucht einen Namen." = "プロファイルには名前が必要です。";
 "Ein Programm braucht einen Befehl." = "プログラムにはコマンドが必要です。";
 "Ein Server im Netz braucht eine Adresse." = "ネットワーク上のサーバにはアドレスが必要です。";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "「{}」から継承";
 "Geerbt: {}" = "継承：{}";
 "Gehe zu Zeile" = "行へ移動";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "現在、ファイルにアクセスできません。変更は保存されておらず、エディタに残っています。";
 "Gerade läuft nichts." = "実行中のものはありません。";
 "Gesendet. Nummer des Berichts: {}" = "送信しました。レポート番号: {}";
 "Gesendeten Inhalt zeigen" = "送信内容を表示";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "インストール済み: バージョン{}";
 "Ja" = "はい";
 "Jede Zeile läuft sofort als eigener Befehl." = "各行はすぐにそれぞれ個別のコマンドとして実行されます。";
+"Jetzt neu starten" = "今すぐ再起動";
 "Kann" = "できること";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{}のAPIキーがありません。設定の“音声入力”で入力してください。";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "イメージはペーストされませんでした：「{}」は別のコンピュータで実行されており、そのコンピュータはこのパスを認識できません。";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "読み込みを停止";
 "Lange Zeilen umbrechen" = "長い行を折り返す";
 "Laufende Programme beenden?" = "実行中のプログラムを終了しますか？";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "実行中のターミナル、エージェント、作業指示もサーバと一緒に終了します。";
 "Laufzeit" = "実行時間";
 "Leer bleibt der Name des Ordners." = "空のままにするとフォルダの名前が使われます。";
 "Leeren" = "消去";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "タブでインデント";
 "Mit der iPhone-App verbinden" = "iPhone アプリと接続";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Lowspeakが実行されていないときはfnで音声入力";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "サーバがあれば、接続やアプリが終了してもターミナルとエージェントはそのコンピュータ上で実行し続け、iPhoneはMacがなくてもサーバに接続できます。プログラムはそのコンピュータのホームフォルダ（~/.local/state）に置かれ、必要に応じて自動的に起動します。";
 "Mit nicht versionierten Dateien" = "未追跡のファイルを含める";
 "Mittel" = "中";
 "Modell" = "モデル";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "見つかりません: ターミナルでclaudeをインストールし、そこでサインインしてください";
 "Nicht gefunden: {}" = "見つかりません：{}";
 "Nicht im geladenen Register" = "読み込んだレジストリにありません";
+"Nicht installieren" = "インストールしない";
 "Nicht jetzt" = "今はしない";
 "Nicht mehr fragen" = "今後確認しない";
 "Nicht sichern" = "保存しない";
@@ -1369,6 +1382,7 @@
 "Sprache" = "言語";
 "Sprache:" = "言語:";
 "Sprachserver" = "言語サーバ";
+"Später" = "あとで";
 "Stand" = "状態";
 "Stand im letzten Commit" = "最後のコミットでの状態";
 "Standard" = "デフォルト";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "ターミナルを消去";
 "Terminal: {}" = "ターミナル：{}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "ターミナルとエージェントは、ssh がこの設定で接続するコンピュータで動作します。ファイルはこの Mac 上のコピーが読み込みます。Git とプロジェクトのほかのプログラムは、許可するとそこで動作します。";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "そのサーバで実行中のターミナルとエージェントは終了します。コンピュータ上のサーバのデータは、iCloudとのペアリングも含めて削除されます。";
 "Test" = "テスト";
 "Tests" = "テスト";
 "Text" = "プレーンテキスト";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "次を検索";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "どのプロバイダからサインアウトするかが不明です。ターミナルで“opencode auth logout”を使ってサインアウトしてください。";
 "Weniger zeigen" = "表示を減らす";
+"Wenn fertig" = "完了したら";
 "Wer angemeldet ist, und abmelden" = "サインイン中のユーザとサインアウト";
 "Werkzeug" = "ツール";
 "Werkzeug {}: {}, {}" = "ツール{}: {}、{}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "拡大/縮小";
 "Zu prüfende Änderungen" = "レビュー対象の変更";
 "Zu viele Anfragen, der Anbieter bremst" = "リクエストが多すぎるため、プロバイダが速度を制限しています";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "現在、待機中のファイル操作が多すぎます。変更は保存されておらず、エディタに残っています。";
 "Zugangs-Token" = "アクセストークン";
 "Zuletzt gemeldet: {}" = "前回の報告: {}";
 "Zum Anfang" = "先頭へスクロール";
@@ -1795,6 +1812,13 @@
 "{} M" = "{}M";
 "{} Objekte auf dem Server löschen?" = "サーバ上の{}項目を削除しますか?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{}件のルール。セッションまたは組織からのルールはここでは変更できません。";
+"{} Server auf {} installieren?" = "{}サーバを{}にインストールしますか?";
+"{} Server auf {} neu starten?" = "{}サーバを{}で再起動しますか?";
+"{} Server auf {} nicht entfernt" = "{}サーバを{}から削除できませんでした";
+"{} Server auf {} nicht installiert" = "{}サーバを{}にインストールできませんでした";
+"{} Server auf {} nicht neu gestartet" = "{}サーバを{}で再起動できませんでした";
+"{} Server von {} entfernen?" = "{}サーバを{}から削除しますか?";
+"{} Server …" = "{}サーバ…";
 "{} Tage" = "{}日";
 "{} Tokens" = "{}トークン";
 "{} Tokens Kontext" = "{}トークンのコンテキスト";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{}を確認済み";
 "{} eingeschaltet" = "{}オン";
 "{} entfernen" = "{}を削除";
+"{} entfernt ihn deshalb nicht." = "そのため、{}はこのサーバを削除しません。";
 "{} enthält Binärdaten." = "{}にはバイナリデータが含まれています。";
 "{} erlaubt" = "{}を許可";
 "{} frühere Einträge ausgeblendet" = "以前の{}件の項目を非表示";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Escでフォーカスを移動または離れる";
 "⌥ als Meta:" = "⌥をMetaとして使用：";
 "✗ Exit-Code {}" = "✗ 終了コード {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "このアカウントはMacにもうありません。";

@@ -109,6 +109,19 @@ fn leave() {
     {
         ide_core::diag::report("writing the command history", "not done when the app quit");
     }
+    settle_settings(SETTINGS_LIMIT);
+}
+
+/// The shared crates' settings and state reach the disk on a lane after the change returned.
+fn settle_settings(limit: Duration) {
+    let until = std::time::Instant::now() + limit;
+    while !ide_core::settings::all_written() {
+        if std::time::Instant::now() >= until {
+            ide_core::diag::report("writing the settings", "not done when the app quit");
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+    }
 }
 
 /// Set once the app stored its windows to quit, so that tabs closing as their shells end store nothing over them.
@@ -121,6 +134,8 @@ pub(crate) fn left() -> bool {
 const COPIES_LIMIT: Duration = Duration::from_secs(2);
 
 const HISTORY_LIMIT: Duration = Duration::from_secs(1);
+
+const SETTINGS_LIMIT: Duration = Duration::from_secs(1);
 
 pub(crate) fn end_all() {
     crate::agent::quit();

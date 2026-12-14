@@ -50,6 +50,7 @@ steps! {
         "windowframe" => Run::Probe(mouse::window_frame), "the front window's frame into `window.txt` the same way";
         "rowscreen:<from>.<to>" => Run::Probe(mouse::row_screen), "where a sidebar row is pressed and let go above another into `screen.txt`";
         "settings:<pane>" => Run::Act(basic::settings), "opens the settings window on that pane, by its toolbar id such as `window`, `agents` or `keys`; `shot:` then pictures it";
+        "settingssize:<name>" => Run::Probe(basic::settings_size), "the settings window's content width, its sidebar's row height and the largest text of the page shown, which follow the interface size";
         "settingsend:" => Run::Act(basic::settings_end), "scrolls a pane that scrolls to its end";
         "setting:<path>=<TOML value>" => Run::Act(basic::setting), "writes the settings file as a control of the settings window does and prints its warnings";
         "escape:" => Run::Then(|_, done| { menus::escape(); basic::after(std::time::Duration::from_millis(600), done) }), "posts Escape to the settings window";
@@ -57,6 +58,7 @@ steps! {
         "gear:" => Run::Act(workspace::gear), "clicks the settings button at the foot of the sidebar in front";
         "togglefullscreen" => Run::Act(workspace::toggle_full_screen), "enters or leaves full screen";
         "fullscreen:<name>" => Run::Probe(workspace::full_screen), "how far the sidebar's first row sits below the toolbar's window, its safe area and the toolbar's slide";
+        "onscreen:<name>" => Run::Probe(workspace::on_screen), "how many of the app's windows show in the normal layer and whether at most two do, as in full screen the Space's window and the toolbar's";
         "toolbarslide:<points>" => Run::Act(workspace::toolbar_slide), "slides the toolbar's window down in full screen as the menu bar does";
         "space:<name>" => Run::Probe(workspace::space), "the front window: whether it is in full screen, which of the front windows seen in the run it is (1 the first), whether it shows the selected tab's own views, and the selected workspace";
         "sidebar:<name>" => Run::Probe(workspace::sidebar), "prints the workspaces, the selected one marked `*`, each with its tabs";
@@ -97,6 +99,7 @@ steps! {
         "emphasize:<on|off>" => Run::Act(looks::run), "draws the selected sidebar row as in a key window";
         "switchtime:<tab|workspace>.<n>" => Run::Then(switching::switch_time), "switches n times and prints how long the main thread was held and what the render thread made meanwhile";
         "keytime:<n>" => Run::Then(switching::key_time), "only the app's part of a tab taking the keyboard, n times";
+        "memoryrounds:<n>" => Run::Then(memory_rounds::memory_rounds), "opens a workspace with a printing terminal and an editor, hides it behind the Terminal workspace (every other round relieved as memory pressure does), shows it again and closes it, n times, and prints whether the app's footprint stopped growing after two warm-up rounds";
         "footprint:<name>" => Run::Probe(switching::footprint), "the app's physical footprint, as Activity Monitor shows its memory";
         "processes:<name>" => Run::Probe(agent::processes), "what the supervisor runs";
         "agentsearches:<name>" => Run::Probe(agent::searches), "how often the agents' programs were looked for";

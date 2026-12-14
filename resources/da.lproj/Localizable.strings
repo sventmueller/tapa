@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} har intet Copilot-abonnement";
 "Cursor" = "Markør";
 "Dafür fehlt die Berechtigung." = "Tilladelsen hertil mangler.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Kør “loginctl enable-linger” der én gang, så den bliver ved med at køre.";
 "Daneben öffnen" = "Åbn ved siden af";
 "Darstellung" = "Vis";
 "Darstellung:" = "Visning:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Dokumentet er skrivebeskyttet.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Dikteringsfeltet er ikke længere åbent. Teksten ligger i udklipsholderen.";
 "Das Gedächtnis wird noch aufgebaut." = "Hukommelsen er stadig ved at blive opbygget.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Kontoen findes ikke længere på Mac’en.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Kontoen har ingen kredit eller ikke et passende abonnement";
 "Das Konto ließ sich nicht anlegen." = "Kontoen kunne ikke oprettes.";
 "Das Modell hat die Antwort verweigert ({})." = "Modellen nægtede at svare ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Søgemønstret er ugyldigt: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Terminalen er ikke længere åben på Mac’en.";
 "Das Terminal konnte nicht starten: {}" = "Terminalen kunne ikke starte: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Opdateringen er installeret, men serveren kører stadig den gamle version.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikatet for {} er ugyldigt eller ikke betroet, så siden indlæses ikke.";
 "Das ist ein Ordner, keine Datei." = "Dette er en mappe, ikke en fil.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Det er ikke en nøgle fra OpenAI (sk-…) eller Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Slutpunktet “{}” findes ikke længere.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Tråden findes ikke længere på Mac’en.";
 "Den letzten Zug zurücknehmen?" = "Fortryd den seneste runde?";
+"Den {} Server auf {} hat jemand anderes installiert" = "{}-serveren på {} blev installeret af en anden";
 "Denkaufwand:" = "Indsats:";
 "Denken" = "Tænkning";
 "Denkt …" = "Tænker…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Stien ligger uden for projektet.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Planen udføres ikke, og agenten stopper";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Processen, der viste siden, gik ned.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Computeren kører ikke programmer fra ~/.local/state; mappen er nok monteret med “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remoten afviste pushet. Hent først dens nye commits (pull).";
 "Der Remote ist nicht erreichbar." = "Remoten kan ikke nås.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Nøglen fra Claude Console bliver i denne Macs nøglering.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Den gemte tråd stammer fra en anden version (format {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Teksten, der skal erstattes, findes ikke i {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Teksten, der skal erstattes, forekommer {} gange i {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "{}-serveren slutter, når du logger ud af {}";
 "Details …" = "Detaljer…";
 "Dev-Server" = "Dev-server";
 "Diagnosen am Zeilenende" = "Diagnoser ved linjeslut";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Svaret nåede sin længdegrænse.";
 "Die Antwort passt nicht zur Anfrage." = "Svaret passer ikke til anmodningen.";
 "Die Anweisungen fehlen." = "Instruktionerne mangler.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Appen på Mac’en kender ikke denne kommando.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Appen har travlt lige nu. Prøv igen om et øjeblik.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Arbejdet fra {} føres over i {}. Det, tråden ikke har committet, committer appen først på dens branch. Konflikter løser du bagefter som ved enhver merge.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Optagelsen nåede sin maksimale længde.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Et hook kører sin kommando med agentens tilladelser.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Én konflikt. Løs den i editoren, og marker derefter arkivet som løst.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Skriv en genvej som cmd+shift+t, eller klik på “Optag”, og tryk på den; adskil flere med mellemrum.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "En genstart afslutter det, der kører i den lige nu: {}.";
 "Ein Profil braucht einen Namen." = "En profil skal have et navn.";
 "Ein Programm braucht einen Befehl." = "Et program skal have en kommando.";
 "Ein Server im Netz braucht eine Adresse." = "En server på netværket skal have en adresse.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Arvet fra “{}”";
 "Geerbt: {}" = "Arvet: {}";
 "Gehe zu Zeile" = "Gå til linje";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Der er ingen adgang til arkiver lige nu. Dine ændringer er ikke gemt og bliver i editoren.";
 "Gerade läuft nichts." = "Intet kører lige nu.";
 "Gesendet. Nummer des Berichts: {}" = "Sendt. Rapportens nummer: {}";
 "Gesendeten Inhalt zeigen" = "Vis sendt indhold";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Installeret: version {}";
 "Ja" = "Ja";
 "Jede Zeile läuft sofort als eigener Befehl." = "Hver linje udføres straks som sin egen kommando.";
+"Jetzt neu starten" = "Genstart nu";
 "Kann" = "Kan";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Ingen API-nøgle til {}. Angiv en i Indstillinger under Diktering.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Intet billede indsat: “{}” kører på en anden computer, som ikke kender stien.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Stop indlæsning";
 "Lange Zeilen umbrechen" = "Ombryd lange linjer";
 "Laufende Programme beenden?" = "Afslut kørende programmer?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Kørende terminaler, agenter og arbejdsordrer slutter med den.";
 "Laufzeit" = "Køretid";
 "Leer bleibt der Name des Ordners." = "Er feltet tomt, bruges mappens navn.";
 "Leeren" = "Ryd";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Indryk med tabulatorer";
 "Mit der iPhone-App verbinden" = "Forbind med iPhone-appen";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dikter med fn, når Lowspeak ikke kører";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Med den bliver terminaler og agenter ved med at køre på computeren, når forbindelsen eller appen slutter, og iPhone kan nå den selv uden en Mac. Programmet placeres i din hjemmemappe der (~/.local/state) og starter af sig selv efter behov.";
 "Mit nicht versionierten Dateien" = "Medtag ikke-versionsstyrede arkiver";
 "Mittel" = "Mellem";
 "Modell" = "Model";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Ikke fundet: Installer claude i en terminal, og log ind der";
 "Nicht gefunden: {}" = "Ikke fundet: {}";
 "Nicht im geladenen Register" = "Ikke i det indlæste register";
+"Nicht installieren" = "Installer ikke";
 "Nicht jetzt" = "Ikke nu";
 "Nicht mehr fragen" = "Spørg ikke igen";
 "Nicht sichern" = "Gem ikke";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Sprog";
 "Sprache:" = "Sprog:";
 "Sprachserver" = "Sprogserver";
+"Später" = "Senere";
 "Stand" = "Status";
 "Stand im letzten Commit" = "Som i seneste commit";
 "Standard" = "Standard";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Ryd terminal";
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminaler og agenter kører på den computer, ssh når på denne måde; en kopi på denne Mac læser arkiverne. Git og projektets andre programmer kører dér, så snart du tillader det.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminaler og agenter, der kører i serveren der, slutter. Dens data på computeren slettes, også parringen med iCloud.";
 "Test" = "Test";
 "Tests" = "Tests";
 "Text" = "Ren tekst";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Find næste";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Det er uklart, hvilken udbyder der skal logges ud af. Log ud med “opencode auth logout” i Terminal.";
 "Weniger zeigen" = "Vis mindre";
+"Wenn fertig" = "Når det er færdigt";
 "Wer angemeldet ist, und abmelden" = "Hvem der er logget ind, og log ud";
 "Werkzeug" = "Værktøj";
 "Werkzeug {}: {}, {}" = "Værktøj {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Zoom";
 "Zu prüfende Änderungen" = "Ændringer til review";
 "Zu viele Anfragen, der Anbieter bremst" = "For mange forespørgsler; udbyderen sænker farten";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Der venter for mange arkivhandlinger lige nu. Dine ændringer er ikke gemt og bliver i editoren.";
 "Zugangs-Token" = "Adgangstoken";
 "Zuletzt gemeldet: {}" = "Senest rapporteret: {}";
 "Zum Anfang" = "Rul til start";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Slet {} emner på serveren?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} regler. Regler fra sessionen eller fra organisationen kan ikke ændres her.";
+"{} Server auf {} installieren?" = "Installer {}-server på {}?";
+"{} Server auf {} neu starten?" = "Genstart {}-serveren på {}?";
+"{} Server auf {} nicht entfernt" = "{}-server ikke fjernet fra {}";
+"{} Server auf {} nicht installiert" = "{}-server ikke installeret på {}";
+"{} Server auf {} nicht neu gestartet" = "{}-server ikke genstartet på {}";
+"{} Server von {} entfernen?" = "Fjern {}-server fra {}?";
+"{} Server …" = "{}-server…";
 "{} Tage" = "{} dage";
 "{} Tokens" = "{} tokens";
 "{} Tokens Kontext" = "{} tokens kontekst";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} gennemset";
 "{} eingeschaltet" = "{} slået til";
 "{} entfernen" = "Fjern {}";
+"{} entfernt ihn deshalb nicht." = "Derfor fjerner {} den ikke.";
 "{} enthält Binärdaten." = "{} indeholder binære data.";
 "{} erlaubt" = "{} tilladt";
 "{} frühere Einträge ausgeblendet" = "{} tidligere poster skjult";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc for at fokusere eller forlade";
 "⌥ als Meta:" = "⌥ som Meta:";
 "✗ Exit-Code {}" = "✗ Exitkode {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Kontoen findes ikke længere på Mac’en.";

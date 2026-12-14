@@ -1,0 +1,3 @@
+# A workspace opened, hidden, relieved as memory pressure does, shown again and closed, six times: once two warm-up rounds filled the caches that stay, what the app holds after a round stops growing (after Dango's E315).
+memoryrounds:6
+expectout:settled true

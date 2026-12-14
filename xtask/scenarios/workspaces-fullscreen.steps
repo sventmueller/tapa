@@ -30,6 +30,8 @@ wait:1500
 fullscreen:switched
 expectout:first row below tab bar top by 0.0
 expectout:sidebar background out of sight true
+onscreen:switched
+expectout:at most two true
 next_workspace
 space:back
 expectout:full screen true, window 1, own views true, shows tmp, heading /tmp
@@ -37,11 +39,29 @@ wait:1500
 fullscreen:back
 expectout:first row below tab bar top by 0.0
 expectout:sidebar background out of sight true
+# The workspace with more tabs gives the second a fresh window, which joins the Space's tab group.
+onscreen:more
+expectout:at most two true
+# From the second tab the emptied window is the selected one of the group; leaving the group in front would give it a
+# Space of its own whose tile covers the Space as a still picture.
+next_tab
+rowclick:0
+space:from-second
+expectout:full screen true, window 1, own views true, shows Terminal, heading ~
+wait:1500
+onscreen:from-second
+expectout:at most two true
+tabbar:from-second
+expectout:shown ["~*"]
+next_workspace
+# The second tab was in front, whose window the switch made anew, so the Space's front window is a second one now.
+space:back-again
+expectout:full screen true, window 2, own views true, shows tmp, heading /tmp
 togglefullscreen
 space:left
-expectout:full screen false, window 1, own views true, shows tmp
+expectout:full screen false, window 2, own views true, shows tmp
 wait:1500
 previous_workspace
 space:windowed-switch
-expectout:full screen false, window 2, own views true, shows Terminal
+expectout:full screen false, window 3, own views true, shows Terminal
 row:close.1

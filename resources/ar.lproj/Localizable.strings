@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: لا يملك {} اشتراكًا في Copilot";
 "Cursor" = "المؤشر";
 "Dafür fehlt die Berechtigung." = "ليس لديك إذن لذلك.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "لكي يستمر في العمل، نفّذ هناك مرة واحدة “loginctl enable-linger”.";
 "Daneben öffnen" = "فتح بجانبه";
 "Darstellung" = "عرض";
 "Darstellung:" = "العرض:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "المستند للقراءة فقط.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "حقل الإملاء لم يعد مفتوحًا. النص موجود في الحافظة.";
 "Das Gedächtnis wird noch aufgebaut." = "لا تزال الذاكرة قيد الإنشاء.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "لم يعد الحساب موجودًا على Mac.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "لا يوجد في الحساب رصيد أو خطة اشتراك مناسبة";
 "Das Konto ließ sich nicht anlegen." = "تعذّر إنشاء الحساب.";
 "Das Modell hat die Antwort verweigert ({})." = "رفض النموذج الإجابة ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "نمط البحث غير صالح: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "لم تعد الوحدة الطرفية مفتوحة على Mac.";
 "Das Terminal konnte nicht starten: {}" = "تعذر تشغيل الطرفية: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "تم تثبيت التحديث، لكن الخادم لا يزال يعمل بالإصدار القديم.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "شهادة {} غير صالحة أو غير موثوقة، لذا لا يتم تحميل الصفحة.";
 "Das ist ein Ordner, keine Datei." = "هذا مجلد وليس ملفًا.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "هذا ليس مفتاحًا من OpenAI (sk-…) أو Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "نقطة النهاية “{}” لم تعد موجودة.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "لم تعد السلسلة موجودة على Mac.";
 "Den letzten Zug zurücknehmen?" = "هل تريد التراجع عن الدور الأخير؟";
+"Den {} Server auf {} hat jemand anderes installiert" = "ثبّت شخص آخر خادم {} على {}";
 "Denkaufwand:" = "مستوى التفكير:";
 "Denken" = "التفكير";
 "Denkt …" = "يفكر…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "المسار خارج المشروع.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "لن يتم تنفيذ الخطة، وسيتوقف الوكيل";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "تعطلت العملية التي كانت تعرض الصفحة.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "لا يشغّل الكمبيوتر البرامج من ~/.local/state؛ ربما رُكّب المجلد بخيار “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "رفض المستودع البعيد عملية Push. اجلب عمليات Commit الجديدة منه أولًا (Pull).";
 "Der Remote ist nicht erreichbar." = "يتعذّر الوصول إلى المستودع البعيد.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "يبقى المفتاح من Claude Console في سلسلة المفاتيح على جهاز Mac هذا.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "السلسلة المحفوظة من إصدار آخر (التنسيق {}).";
 "Der zu ersetzende Text steht nicht in {}." = "النص المراد استبداله غير موجود في {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "يتكرر النص المراد استبداله {} مرة في {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "ينتهي خادم {} عند تسجيل خروجك من {}";
 "Details …" = "التفاصيل…";
 "Dev-Server" = "خادم التطوير";
 "Diagnosen am Zeilenende" = "التشخيصات في نهاية السطر";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "بلغ الرد الحد الأقصى لطوله.";
 "Die Antwort passt nicht zur Anfrage." = "الإجابة لا تناسب الطلب.";
 "Die Anweisungen fehlen." = "التعليمات مفقودة.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "لا يعرف التطبيق على Mac هذا الأمر.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "التطبيق مشغول الآن. حاول مرة أخرى بعد قليل.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "ينتقل عمل {} إلى {}. ما لم تُنشئ له السلسلة Commit، يُنشئ له التطبيق Commit على فرعها أولًا. بعد ذلك تحل التعارضات كما في أي دمج.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "بلغ التسجيل مدته القصوى.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "ينفّذ الخطاف أمره بأذونات الوكيل.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "تعارض واحد. قم بحله في المحرر، ثم ضع علامة على الملف كمحلول.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "اكتب اختصارًا مثل cmd+shift+t، أو انقر على «تسجيل» واضغطه؛ افصل بين عدة اختصارات بمسافات.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "تؤدي إعادة التشغيل إلى إنهاء ما يعمل فيه الآن: {}.";
 "Ein Profil braucht einen Namen." = "يحتاج الملف الشخصي إلى اسم.";
 "Ein Programm braucht einen Befehl." = "يحتاج البرنامج إلى أمر.";
 "Ein Server im Netz braucht eine Adresse." = "يحتاج الخادم على الشبكة إلى عنوان.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "موروث من «{}»";
 "Geerbt: {}" = "موروث: {}";
 "Gehe zu Zeile" = "الانتقال إلى سطر";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "لا يمكن الوصول إلى الملفات الآن. لم يتم حفظ تغييراتك وستبقى في المحرر.";
 "Gerade läuft nichts." = "لا يوجد شيء قيد التشغيل حاليًا.";
 "Gesendet. Nummer des Berichts: {}" = "تم الإرسال. رقم التقرير: {}";
 "Gesendeten Inhalt zeigen" = "إظهار المحتوى المُرسَل";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "مثبّت: الإصدار {}";
 "Ja" = "نعم";
 "Jede Zeile läuft sofort als eigener Befehl." = "يتم تنفيذ كل سطر فورًا كأمر مستقل.";
+"Jetzt neu starten" = "إعادة التشغيل الآن";
 "Kann" = "يستطيع";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "لا يوجد مفتاح API لـ {}. أدخله في الإعدادات ضمن الإملاء.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "لم تُلصق أي صورة: «{}» يعمل على كمبيوتر آخر لا يعرف المسار.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "إيقاف التحميل";
 "Lange Zeilen umbrechen" = "التفاف الأسطر الطويلة";
 "Laufende Programme beenden?" = "إنهاء البرامج قيد التشغيل؟";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "تنتهي معه الوحدات الطرفية والوكلاء وأوامر العمل قيد التشغيل.";
 "Laufzeit" = "مدة التشغيل";
 "Leer bleibt der Name des Ordners." = "إذا تركته فارغًا، يُستخدم اسم المجلد.";
 "Leeren" = "مسح";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "مسافة بادئة باستخدام علامات الجدولة";
 "Mit der iPhone-App verbinden" = "الاتصال بتطبيق iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "الإملاء باستخدام fn ما دام Lowspeak لا يعمل";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "بفضله تواصل الوحدات الطرفية والوكلاء العمل على الكمبيوتر عند انتهاء الاتصال أو التطبيق، ويصل إليه iPhone حتى من دون Mac. يوضع البرنامج في مجلد المستخدم الرئيسي الخاص بك هناك (~/.local/state) ويبدأ تلقائيًا عند الحاجة.";
 "Mit nicht versionierten Dateien" = "تضمين الملفات غير المتتبَّعة";
 "Mittel" = "متوسط";
 "Modell" = "النموذج";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "غير موجود: ثبّت claude في الطرفية وسجّل الدخول هناك";
 "Nicht gefunden: {}" = "غير موجود: {}";
 "Nicht im geladenen Register" = "غير موجود في الفهرس المحمَّل";
+"Nicht installieren" = "عدم التثبيت";
 "Nicht jetzt" = "ليس الآن";
 "Nicht mehr fragen" = "عدم السؤال مرة أخرى";
 "Nicht sichern" = "عدم الحفظ";
@@ -1369,6 +1382,7 @@
 "Sprache" = "اللغة";
 "Sprache:" = "اللغة:";
 "Sprachserver" = "خادم اللغة";
+"Später" = "لاحقًا";
 "Stand" = "الحالة";
 "Stand im letzten Commit" = "كما في آخر Commit";
 "Standard" = "افتراضي";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "مسح الطرفية";
 "Terminal: {}" = "الطرفية: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "تعمل الطرفيات والوكلاء على الكمبيوتر الذي يصل إليه ssh بهذه البيانات؛ تقرأ نسخة على هذا الـMac الملفات. يعمل Git وبرامج المشروع الأخرى هناك بمجرد أن تسمح بذلك.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "تنتهي الوحدات الطرفية والوكلاء التي تعمل هناك في الخادم. وتُحذف بياناته على الكمبيوتر، بما فيها الإقران مع iCloud.";
 "Test" = "اختبار";
 "Tests" = "الاختبارات";
 "Text" = "نص عادي";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "بحث عن التالي";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "ليس واضحًا من أي مزوّد يجب تسجيل الخروج. سجّل الخروج باستخدام “opencode auth logout” في الوحدة الطرفية.";
 "Weniger zeigen" = "إظهار أقل";
+"Wenn fertig" = "عند الانتهاء";
 "Wer angemeldet ist, und abmelden" = "من سجّل الدخول، وتسجيل الخروج";
 "Werkzeug" = "أداة";
 "Werkzeug {}: {}, {}" = "الأداة {}: {}، {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "تكبير/تصغير";
 "Zu prüfende Änderungen" = "تغييرات للمراجعة";
 "Zu viele Anfragen, der Anbieter bremst" = "طلبات كثيرة جدًا، والمزوّد يبطئ الاستجابة";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "هناك عمليات ملفات كثيرة جدًا في الانتظار الآن. لم يتم حفظ تغييراتك وستبقى في المحرر.";
 "Zugangs-Token" = "رمز الوصول المميز";
 "Zuletzt gemeldet: {}" = "آخر ما تم الإبلاغ عنه: {}";
 "Zum Anfang" = "التمرير إلى الأعلى";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} مليون";
 "{} Objekte auf dem Server löschen?" = "هل تريد حذف {} عناصر على الخادم؟";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "القواعد: {}. لا يمكن تغيير القواعد الواردة من الجلسة أو من المؤسسة هنا.";
+"{} Server auf {} installieren?" = "هل تريد تثبيت خادم {} على {}؟";
+"{} Server auf {} neu starten?" = "هل تريد إعادة تشغيل خادم {} على {}؟";
+"{} Server auf {} nicht entfernt" = "لم تتم إزالة خادم {} من {}";
+"{} Server auf {} nicht installiert" = "لم يتم تثبيت خادم {} على {}";
+"{} Server auf {} nicht neu gestartet" = "لم تتم إعادة تشغيل خادم {} على {}";
+"{} Server von {} entfernen?" = "هل تريد إزالة خادم {} من {}؟";
+"{} Server …" = "خادم {}…";
 "{} Tage" = "‏{} أيام";
 "{} Tokens" = "{} رمز مميز";
 "{} Tokens Kontext" = "{} رمز مميز من السياق";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "تمت معاينة {}";
 "{} eingeschaltet" = "تفعيل {}";
 "{} entfernen" = "إزالة {}";
+"{} entfernt ihn deshalb nicht." = "لذلك لا يزيله {}.";
 "{} enthält Binärdaten." = "يحتوي {} على بيانات ثنائية.";
 "{} erlaubt" = "تم السماح بـ {}";
 "{} frühere Einträge ausgeblendet" = "إدخالات سابقة مخفية: {}";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "اضغط ⌘Esc للتركيز أو المغادرة";
 "⌥ als Meta:" = "⌥ كمفتاح Meta:";
 "✗ Exit-Code {}" = "✗ رمز الخروج {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "لم يعد الحساب موجودًا على Mac.";

@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} không có gói Copilot";
 "Cursor" = "Con trỏ";
 "Dafür fehlt die Berechtigung." = "Không có quyền để thực hiện việc này.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Để máy chủ tiếp tục chạy, hãy chạy “loginctl enable-linger” một lần trên máy đó.";
 "Daneben öffnen" = "Mở ở Bên cạnh";
 "Darstellung" = "Xem";
 "Darstellung:" = "Hiển thị:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Tài liệu chỉ đọc.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Trường đọc chính tả không còn mở. Văn bản đang ở trong bảng nhớ tạm.";
 "Das Gedächtnis wird noch aufgebaut." = "Bộ nhớ vẫn đang được xây dựng.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Tài khoản này không còn trên máy Mac.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Tài khoản không có số dư hoặc không có gói phù hợp";
 "Das Konto ließ sich nicht anlegen." = "Không thể tạo tài khoản.";
 "Das Modell hat die Antwort verweigert ({})." = "Mô hình đã từ chối trả lời ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Mẫu tìm kiếm không hợp lệ: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Terminal không còn mở trên Mac.";
 "Das Terminal konnte nicht starten: {}" = "Không thể khởi động terminal: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Bản cập nhật đã được cài đặt, nhưng máy chủ vẫn chạy phiên bản cũ.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Chứng chỉ của {} không hợp lệ hoặc không đáng tin cậy, vì vậy trang không tải được.";
 "Das ist ein Ordner, keine Datei." = "Đây là thư mục, không phải tệp.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Đây không phải là khóa của OpenAI (sk-…) hoặc Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Điểm cuối “{}” không còn tồn tại.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Luồng không còn trên Mac.";
 "Den letzten Zug zurücknehmen?" = "Hoàn tác lượt gần nhất?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Máy chủ {} trên {} do người khác cài đặt";
 "Denkaufwand:" = "Mức nỗ lực:";
 "Denken" = "Suy nghĩ";
 "Denkt …" = "Đang suy nghĩ…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Đường dẫn nằm ngoài dự án.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Kế hoạch không được thực hiện và tác nhân dừng lại";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Tiến trình hiển thị trang đã gặp sự cố.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Máy tính không chạy chương trình từ ~/.local/state; có lẽ thư mục được gắn với “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remote đã từ chối push. Hãy pull các commit mới của remote trước.";
 "Der Remote ist nicht erreichbar." = "Không thể kết nối với remote.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Khóa từ Claude Console vẫn nằm trong Chuỗi khóa của máy Mac này.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Luồng đã lưu đến từ một phiên bản khác (định dạng {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Văn bản cần thay thế không có trong {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Văn bản cần thay thế xuất hiện {} lần trong {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "Máy chủ {} kết thúc khi bạn đăng xuất khỏi {}";
 "Details …" = "Chi tiết…";
 "Dev-Server" = "Máy chủ dev";
 "Diagnosen am Zeilenende" = "Chẩn đoán ở cuối dòng";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Câu trả lời đã đạt giới hạn độ dài.";
 "Die Antwort passt nicht zur Anfrage." = "Câu trả lời không khớp với yêu cầu.";
 "Die Anweisungen fehlen." = "Thiếu hướng dẫn.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Ứng dụng trên Mac không biết lệnh này.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Ứng dụng hiện đang bận. Hãy thử lại sau giây lát.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Công việc của {} được đưa vào {}. Những gì luồng chưa commit, ứng dụng sẽ commit trước trên nhánh của luồng. Sau đó bạn giải quyết xung đột như với mọi lần hợp nhất.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Bản ghi âm đã đạt thời lượng tối đa.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook chạy lệnh với quyền của tác nhân.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Một xung đột. Hãy giải quyết xung đột trong trình soạn thảo, rồi đánh dấu tệp là đã giải quyết.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Nhập phím tắt như cmd+shift+t, hoặc bấm Ghi rồi nhấn phím tắt; phân tách nhiều phím tắt bằng dấu cách.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Khởi động lại sẽ kết thúc những gì đang chạy trong đó: {}.";
 "Ein Profil braucht einen Namen." = "Hồ sơ cần có tên.";
 "Ein Programm braucht einen Befehl." = "Chương trình cần một lệnh.";
 "Ein Server im Netz braucht eine Adresse." = "Máy chủ trên mạng cần có địa chỉ.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Kế thừa từ “{}”";
 "Geerbt: {}" = "Kế thừa: {}";
 "Gehe zu Zeile" = "Đi tới dòng";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Hiện không thể truy cập tệp. Các thay đổi của bạn chưa được lưu và vẫn nằm trong trình soạn thảo.";
 "Gerade läuft nichts." = "Hiện không có gì đang chạy.";
 "Gesendet. Nummer des Berichts: {}" = "Đã gửi. Số báo cáo: {}";
 "Gesendeten Inhalt zeigen" = "Hiển thị nội dung đã gửi";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Đã cài đặt: phiên bản {}";
 "Ja" = "Có";
 "Jede Zeile läuft sofort als eigener Befehl." = "Mỗi dòng sẽ chạy ngay như một lệnh riêng.";
+"Jetzt neu starten" = "Khởi động lại ngay";
 "Kann" = "Có thể";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Không có khóa API cho {}. Hãy nhập khóa trong Cài đặt, mục Đọc chính tả.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Chưa dán hình ảnh: “{}” đang chạy trên một máy tính khác, máy đó không biết đường dẫn này.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Dừng tải";
 "Lange Zeilen umbrechen" = "Ngắt dòng dài";
 "Laufende Programme beenden?" = "Kết thúc các chương trình đang chạy?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Các terminal, tác nhân và phiếu công việc đang chạy sẽ kết thúc cùng với nó.";
 "Laufzeit" = "Thời gian chạy";
 "Leer bleibt der Name des Ordners." = "Nếu để trống, tên thư mục sẽ được dùng.";
 "Leeren" = "Xóa sạch";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Thụt lề bằng tab";
 "Mit der iPhone-App verbinden" = "Kết nối với ứng dụng iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Đọc chính tả bằng fn khi Lowspeak không chạy";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Với máy chủ này, các terminal và tác nhân tiếp tục chạy trên máy tính khi kết nối hoặc ứng dụng kết thúc, và iPhone vẫn kết nối được với nó ngay cả khi không có máy Mac. Chương trình được đặt trong thư mục người dùng của bạn trên máy đó (~/.local/state) và tự khởi động khi cần.";
 "Mit nicht versionierten Dateien" = "Bao gồm tệp chưa theo dõi";
 "Mittel" = "Trung bình";
 "Modell" = "Mô hình";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Không tìm thấy: hãy cài đặt claude trong terminal và đăng nhập ở đó";
 "Nicht gefunden: {}" = "Không tìm thấy: {}";
 "Nicht im geladenen Register" = "Không có trong sổ đăng ký đã tải";
+"Nicht installieren" = "Không cài đặt";
 "Nicht jetzt" = "Không phải bây giờ";
 "Nicht mehr fragen" = "Không hỏi lại";
 "Nicht sichern" = "Không lưu";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Ngôn ngữ";
 "Sprache:" = "Ngôn ngữ:";
 "Sprachserver" = "Máy chủ ngôn ngữ";
+"Später" = "Để sau";
 "Stand" = "Trạng thái";
 "Stand im letzten Commit" = "Như trong commit gần nhất";
 "Standard" = "Mặc định";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Xóa sạch terminal";
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminal và tác tử chạy trên máy tính mà ssh kết nối theo cách này; một bản sao trên máy Mac này đọc các tệp. Git và các chương trình khác của dự án chạy ở đó khi bạn cho phép.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Các terminal và tác nhân đang chạy trong máy chủ ở đó sẽ kết thúc. Dữ liệu của nó trên máy tính sẽ bị xóa, kể cả ghép đôi với iCloud.";
 "Test" = "Kiểm thử";
 "Tests" = "Kiểm thử";
 "Text" = "Văn bản thuần";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Tìm tiếp";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Không rõ cần đăng xuất khỏi nhà cung cấp nào. Hãy đăng xuất bằng “opencode auth logout” trong Terminal.";
 "Weniger zeigen" = "Hiển thị ít hơn";
+"Wenn fertig" = "Khi xong";
 "Wer angemeldet ist, und abmelden" = "Ai đang đăng nhập và đăng xuất";
 "Werkzeug" = "Công cụ";
 "Werkzeug {}: {}, {}" = "Công cụ {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Thu/phóng";
 "Zu prüfende Änderungen" = "Thay đổi cần xem xét";
 "Zu viele Anfragen, der Anbieter bremst" = "Quá nhiều yêu cầu, nhà cung cấp đang giới hạn tốc độ";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Hiện có quá nhiều thao tác tệp đang chờ. Các thay đổi của bạn chưa được lưu và vẫn nằm trong trình soạn thảo.";
 "Zugangs-Token" = "Token truy cập";
 "Zuletzt gemeldet: {}" = "Báo cáo gần nhất: {}";
 "Zum Anfang" = "Cuộn lên đầu";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Xóa {} mục trên máy chủ?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} quy tắc. Không thể thay đổi quy tắc từ phiên hoặc từ tổ chức ở đây.";
+"{} Server auf {} installieren?" = "Cài đặt máy chủ {} trên {}?";
+"{} Server auf {} neu starten?" = "Khởi động lại máy chủ {} trên {}?";
+"{} Server auf {} nicht entfernt" = "Chưa xóa máy chủ {} khỏi {}";
+"{} Server auf {} nicht installiert" = "Chưa cài đặt máy chủ {} trên {}";
+"{} Server auf {} nicht neu gestartet" = "Chưa khởi động lại máy chủ {} trên {}";
+"{} Server von {} entfernen?" = "Xóa máy chủ {} khỏi {}?";
+"{} Server …" = "Máy chủ {}…";
 "{} Tage" = "{} ngày";
 "{} Tokens" = "{} token";
 "{} Tokens Kontext" = "{} token ngữ cảnh";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "Đã xem {}";
 "{} eingeschaltet" = "{} đang bật";
 "{} entfernen" = "Xóa {}";
+"{} entfernt ihn deshalb nicht." = "Vì vậy {} không xóa nó.";
 "{} enthält Binärdaten." = "{} chứa dữ liệu nhị phân.";
 "{} erlaubt" = "Đã cho phép {}";
 "{} frühere Einträge ausgeblendet" = "Đã ẩn {} mục trước đó";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc để đặt tiêu điểm hoặc rời khỏi";
 "⌥ als Meta:" = "⌥ làm Meta:";
 "✗ Exit-Code {}" = "✗ Mã thoát {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Tài khoản này không còn trên máy Mac.";

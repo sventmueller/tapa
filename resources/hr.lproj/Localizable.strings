@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} nema pretplatu na Copilot";
 "Cursor" = "Kursor";
 "Dafür fehlt die Berechtigung." = "Za to nedostaje dopuštenje.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Da bi nastavio raditi, ondje jednom izvršite “loginctl enable-linger”.";
 "Daneben öffnen" = "Otvori sa strane";
 "Darstellung" = "Prikaz";
 "Darstellung:" = "Prikaz:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Dokument je samo za čitanje.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Polje diktata više nije otvoreno. Tekst se nalazi u memorijskom pretincu.";
 "Das Gedächtnis wird noch aufgebaut." = "Memorija se još izgrađuje.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Račun više ne postoji na Macu.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Račun nema kredita ili odgovarajući paket";
 "Das Konto ließ sich nicht anlegen." = "Račun nije moguće izraditi.";
 "Das Modell hat die Antwort verweigert ({})." = "Model je odbio odgovoriti ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Uzorak pretrage nije valjan: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Terminal više nije otvoren na Macu.";
 "Das Terminal konnte nicht starten: {}" = "Terminal se nije mogao pokrenuti: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Ažuriranje je instalirano, ali poslužitelj i dalje radi sa starom verzijom.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikat za {} nije valjan ili nije pouzdan pa se stranica ne učitava.";
 "Das ist ein Ordner, keine Datei." = "Ovo je mapa, a ne datoteka.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "To nije ključ za OpenAI (sk-…) ili Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Krajnja točka “{}” više ne postoji.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Nit više ne postoji na Macu.";
 "Den letzten Zug zurücknehmen?" = "Poništiti zadnji krug?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Poslužitelj {} na {} instalirao je netko drugi";
 "Denkaufwand:" = "Trud:";
 "Denken" = "Razmišljanje";
 "Denkt …" = "Razmišlja…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Putanja je izvan projekta.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Plan se neće provesti i agent se zaustavlja";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proces koji je prikazivao stranicu se srušio.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Računalo ne pokreće programe iz ~/.local/state; mapa je vjerojatno montirana s “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Udaljeni repozitorij odbio je push. Najprije preuzmite njegove nove commitove (pull).";
 "Der Remote ist nicht erreichbar." = "Udaljeni repozitorij nije dostupan.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Ključ iz Claude Consolea ostaje u privjesku ključeva ovog Maca.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Spremljena nit potječe iz druge verzije (format {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Tekst za zamjenu ne nalazi se u {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Tekst za zamjenu pojavljuje se {} puta u {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "Poslužitelj {} završava kad se odjavite s {}";
 "Details …" = "Detalji…";
 "Dev-Server" = "Razvojni poslužitelj";
 "Diagnosen am Zeilenende" = "Dijagnostika na kraju retka";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Odgovor je dosegnuo ograničenje duljine.";
 "Die Antwort passt nicht zur Anfrage." = "Odgovor ne odgovara zahtjevu.";
 "Die Anweisungen fehlen." = "Nedostaju upute.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Aplikacija na Macu ne poznaje ovu naredbu.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Aplikacija je trenutačno zauzeta. Pokušajte ponovno za trenutak.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Rad s grane {} prelazi u granu {}. Za promjene bez commita aplikacija najprije izrađuje commit na grani niti. Konflikte zatim rješavate kao kod svakog spajanja.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Snimka je dosegnula najveće trajanje.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook izvodi svoju naredbu s dozvolama agenta.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Jedan konflikt. Riješite ga u uredniku, a zatim označite datoteku kao riješenu.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Upišite prečac poput cmd+shift+t ili kliknite „Snimi” i pritisnite ga; više njih odvojite razmacima.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Ponovno pokretanje prekida ono što se u njemu trenutačno izvodi: {}.";
 "Ein Profil braucht einen Namen." = "Profil treba naziv.";
 "Ein Programm braucht einen Befehl." = "Programu je potrebna naredba.";
 "Ein Server im Netz braucht eine Adresse." = "Poslužitelju na mreži potrebna je adresa.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Naslijeđeno od profila „{}“";
 "Geerbt: {}" = "Naslijeđeno: {}";
 "Gehe zu Zeile" = "Idi na redak";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Trenutačno pristup datotekama nije moguć. Vaše promjene nisu spremljene i ostaju u uredniku.";
 "Gerade läuft nichts." = "Trenutačno ništa ne radi.";
 "Gesendet. Nummer des Berichts: {}" = "Poslano. Broj izvješća: {}";
 "Gesendeten Inhalt zeigen" = "Prikaži poslani sadržaj";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Instalirano: verzija {}";
 "Ja" = "Da";
 "Jede Zeile läuft sofort als eigener Befehl." = "Svaki se redak odmah izvršava kao zasebna naredba.";
+"Jetzt neu starten" = "Ponovno pokreni sada";
 "Kann" = "Može";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Nema API ključa za {}. Unesite ga u postavkama pod Diktat.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Slika nije zalijepljena: „{}“ radi na drugom računalu koje ne poznaje putanju.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Zaustavi učitavanje";
 "Lange Zeilen umbrechen" = "Prelomi duge retke";
 "Laufende Programme beenden?" = "Prekinuti pokrenute programe?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Pokrenuti terminali, agenti i radni nalozi završavaju s njim.";
 "Laufzeit" = "Trajanje";
 "Leer bleibt der Name des Ordners." = "Ako ostane prazno, koristi se naziv mape.";
 "Leeren" = "Očisti";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Uvlači tabulatorima";
 "Mit der iPhone-App verbinden" = "Poveži s aplikacijom za iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Diktiraj tipkom fn dok Lowspeak nije pokrenut";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "S njim terminali i agenti nastavljaju raditi na računalu kad veza ili aplikacija završi, a iPhone ga doseže i bez Maca. Program se sprema u vašu početnu mapu ondje (~/.local/state) i po potrebi se sam pokreće.";
 "Mit nicht versionierten Dateien" = "Uključi nepraćene datoteke";
 "Mittel" = "Srednja";
 "Modell" = "Model";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Nije pronađeno: instalirajte claude u terminalu i ondje se prijavite";
 "Nicht gefunden: {}" = "Nije pronađeno: {}";
 "Nicht im geladenen Register" = "Nije u učitanom registru";
+"Nicht installieren" = "Nemoj instalirati";
 "Nicht jetzt" = "Ne sad";
 "Nicht mehr fragen" = "Ne pitaj ponovno";
 "Nicht sichern" = "Nemoj spremiti";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Jezik";
 "Sprache:" = "Jezik:";
 "Sprachserver" = "Jezični poslužitelj";
+"Später" = "Kasnije";
 "Stand" = "Stanje";
 "Stand im letzten Commit" = "Stanje u zadnjem commitu";
 "Standard" = "Standardno";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Očisti terminal";
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminali i agenti rade na računalu do kojeg ssh tako dolazi; datoteke čita kopija na ovom Macu. Git i ostali programi projekta ondje rade čim to dopustite.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminali i agenti koji ondje rade u poslužitelju završavaju. Njegovi podaci na računalu brišu se, uključujući uparivanje s iCloudom.";
 "Test" = "Test";
 "Tests" = "Testovi";
 "Text" = "Običan tekst";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Traži sljedeće";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nije jasno od kojeg se pružatelja treba odjaviti. Odjavite se naredbom “opencode auth logout” u Terminalu.";
 "Weniger zeigen" = "Prikaži manje";
+"Wenn fertig" = "Kad završi";
 "Wer angemeldet ist, und abmelden" = "Tko je prijavljen i odjava";
 "Werkzeug" = "Alat";
 "Werkzeug {}: {}, {}" = "Alat {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Zumiraj";
 "Zu prüfende Änderungen" = "Promjene za pregled";
 "Zu viele Anfragen, der Anbieter bremst" = "Previše zahtjeva; pružatelj usporava";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Trenutačno čeka previše operacija s datotekama. Vaše promjene nisu spremljene i ostaju u uredniku.";
 "Zugangs-Token" = "Pristupni token";
 "Zuletzt gemeldet: {}" = "Posljednje prijavljeno: {}";
 "Zum Anfang" = "Na početak";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Obrisati stavke na poslužitelju ({})?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "Pravila: {}. Pravila iz sesije ili od organizacije ne mogu se ovdje promijeniti.";
+"{} Server auf {} installieren?" = "Instalirati poslužitelj {} na {}?";
+"{} Server auf {} neu starten?" = "Ponovno pokrenuti poslužitelj {} na {}?";
+"{} Server auf {} nicht entfernt" = "Poslužitelj {} nije uklonjen s {}";
+"{} Server auf {} nicht installiert" = "Poslužitelj {} nije instaliran na {}";
+"{} Server auf {} nicht neu gestartet" = "Poslužitelj {} nije ponovno pokrenut na {}";
+"{} Server von {} entfernen?" = "Ukloniti poslužitelj {} s {}?";
+"{} Server …" = "Poslužitelj {}…";
 "{} Tage" = "Dana: {}";
 "{} Tokens" = "{} tokena";
 "{} Tokens Kontext" = "{} tokena konteksta";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "Pregledano: {}";
 "{} eingeschaltet" = "{} uključeno";
 "{} entfernen" = "Ukloni {}";
+"{} entfernt ihn deshalb nicht." = "Zato ga {} ne uklanja.";
 "{} enthält Binärdaten." = "{} sadrži binarne podatke.";
 "{} erlaubt" = "Dozvoljeno: {}";
 "{} frühere Einträge ausgeblendet" = "Skriveni raniji unosi: {}";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc: fokusiraj ili napusti";
 "⌥ als Meta:" = "⌥ kao Meta:";
 "✗ Exit-Code {}" = "✗ Izlazni kod {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Račun više ne postoji na Macu.";

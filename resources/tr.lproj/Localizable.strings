@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} kullanıcısının Copilot aboneliği yok";
 "Cursor" = "İmleç";
 "Dafür fehlt die Berechtigung." = "Bunun için izin yok.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Çalışmaya devam etmesi için orada bir kez “loginctl enable-linger” komutunu çalıştırın.";
 "Daneben öffnen" = "Yanda Aç";
 "Darstellung" = "Görüntü";
 "Darstellung:" = "Görünüm:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Belge salt okunur.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Dikte alanı artık açık değil. Metin panoda.";
 "Das Gedächtnis wird noch aufgebaut." = "Bellek hâlâ oluşturuluyor.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Hesap artık Mac’te yok.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Hesapta kredi ya da buna uygun bir tarife yok";
 "Das Konto ließ sich nicht anlegen." = "Hesap oluşturulamadı.";
 "Das Modell hat die Antwort verweigert ({})." = "Model yanıt vermeyi reddetti ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Arama örüntüsü geçersiz: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Terminal artık Mac’te açık değil.";
 "Das Terminal konnte nicht starten: {}" = "Terminal başlatılamadı: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Güncelleme yüklendi ancak sunucu hâlâ eski sürümle çalışıyor.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} sertifikası geçersiz veya güvenilir değil, bu yüzden sayfa yüklenmiyor.";
 "Das ist ein Ordner, keine Datei." = "Bu bir dosya değil, klasör.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Bu bir OpenAI (sk-…) veya Groq (gsk_…) anahtarı değil.";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "“{}” uç noktası artık yok.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Sohbet artık Mac’te yok.";
 "Den letzten Zug zurücknehmen?" = "Son tur geri alınsın mı?";
+"Den {} Server auf {} hat jemand anderes installiert" = "{} Sunucusu Başkası Tarafından Yüklendi: {}";
 "Denkaufwand:" = "Çaba:";
 "Denken" = "Düşünme";
 "Denkt …" = "Düşünüyor…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Yol projenin dışında.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Plan uygulanmaz, ajan durur";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Sayfayı gösteren işlem çöktü.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Bilgisayar ~/.local/state içinden program çalıştırmıyor; klasör büyük olasılıkla “noexec” ile bağlanmış.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Uzak depo push’u reddetti. Önce yeni commit’lerini alın (pull).";
 "Der Remote ist nicht erreichbar." = "Uzak depoya ulaşılamıyor.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Console’daki anahtar bu Mac’in Anahtar Zinciri’nde kalır.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Kaydedilmiş sohbet başka bir sürümden geliyor (biçim {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Değiştirilecek metin {} içinde yok.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Değiştirilecek metin {} kez geçiyor: {}";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "{} Sunucusu, Şu Hesaptan Çıkış Yaptığınızda Sona Erer: {}";
 "Details …" = "Ayrıntılar…";
 "Dev-Server" = "Geliştirme Sunucusu";
 "Diagnosen am Zeilenende" = "Satır Sonunda Tanılamalar";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Yanıt uzunluk sınırına ulaştı.";
 "Die Antwort passt nicht zur Anfrage." = "Yanıt istekle uyuşmuyor.";
 "Die Anweisungen fehlen." = "Talimatlar eksik.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Mac’teki uygulama bu komutu tanımıyor.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Uygulama şu anda meşgul. Birazdan yeniden deneyin.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{} üzerindeki çalışma {} dalına aktarılır. Sohbetin commit etmediği değişiklikleri uygulama önce onun dalında commit eder. Çakışmaları ardından her birleştirmede olduğu gibi çözersiniz.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Kayıt en uzun süresine ulaştı.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook, komutunu ajanın izinleriyle çalıştırır.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Bir çakışma var. Düzenleyicide çözün, ardından dosyayı çözüldü olarak işaretleyin.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "cmd+shift+t gibi bir kestirme yazın ya da “Kaydet”i tıklayıp kestirmeye basın; birden çoğunu boşlukla ayırın.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Yeniden başlatma, şu anda içinde çalışanları sonlandırır: {}.";
 "Ein Profil braucht einen Namen." = "Bir profilin adı olmalıdır.";
 "Ein Programm braucht einen Befehl." = "Programın bir komuta ihtiyacı var.";
 "Ein Server im Netz braucht eine Adresse." = "Ağdaki bir sunucunun bir adrese ihtiyacı var.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "“{}” profilinden devralındı";
 "Geerbt: {}" = "Devralındı: {}";
 "Gehe zu Zeile" = "Satıra Git";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Şu anda dosyalara erişilemiyor. Değişiklikleriniz kaydedilmedi ve düzenleyicide kalıyor.";
 "Gerade läuft nichts." = "Şu anda çalışan bir şey yok.";
 "Gesendet. Nummer des Berichts: {}" = "Gönderildi. Rapor numarası: {}";
 "Gesendeten Inhalt zeigen" = "Gönderilen İçeriği Göster";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Yüklü: sürüm {}";
 "Ja" = "Evet";
 "Jede Zeile läuft sofort als eigener Befehl." = "Her satır hemen ayrı bir komut olarak çalışır.";
+"Jetzt neu starten" = "Şimdi Yeniden Başlat";
 "Kann" = "Yapabilir";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{} için API anahtarı yok. Ayarlar’da “Dikte” altında girin.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Görüntü yapıştırılmadı: “{}” başka bir bilgisayarda çalışıyor ve o bilgisayar bu yolu bilmiyor.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Yüklemeyi Durdur";
 "Lange Zeilen umbrechen" = "Uzun satırları kaydır";
 "Laufende Programme beenden?" = "Çalışan programlar sonlandırılsın mı?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Çalışan terminaller, ajanlar ve iş emirleri onunla birlikte sona erer.";
 "Laufzeit" = "Süre";
 "Leer bleibt der Name des Ordners." = "Boş bırakılırsa klasörün adı kullanılır.";
 "Leeren" = "Temizle";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Sekmelerle Girintile";
 "Mit der iPhone-App verbinden" = "iPhone Uygulamasına Bağlan";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Lowspeak çalışmıyorken fn ile dikte et";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Bu sayede bağlantı veya uygulama sona erdiğinde terminaller ve ajanlar bilgisayarda çalışmaya devam eder ve iPhone, Mac olmadan da ona ulaşır. Program oradaki kullanıcı klasörünüze (~/.local/state) yerleştirilir ve gerektiğinde kendiliğinden başlar.";
 "Mit nicht versionierten Dateien" = "İzlenmeyen Dosyalarla Birlikte";
 "Mittel" = "Orta";
 "Modell" = "Model";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Bulunamadı: claude’u bir terminalde yükleyin ve orada oturum açın";
 "Nicht gefunden: {}" = "Bulunamadı: {}";
 "Nicht im geladenen Register" = "Yüklenen kayıt defterinde yok";
+"Nicht installieren" = "Yükleme";
 "Nicht jetzt" = "Şimdi Değil";
 "Nicht mehr fragen" = "Bir daha sorma";
 "Nicht sichern" = "Kaydetme";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Dil";
 "Sprache:" = "Dil:";
 "Sprachserver" = "Dil sunucusu";
+"Später" = "Daha Sonra";
 "Stand" = "Durum";
 "Stand im letzten Commit" = "Son commit’teki hali";
 "Standard" = "Saptanmış";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Terminali Temizle";
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminaller ve aracılar ssh’nin bu şekilde ulaştığı bilgisayarda çalışır; dosyaları bu Mac’teki bir kopya okur. Git ve projenin diğer programları, izin verdiğinizde orada çalışır.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Oradaki sunucuda çalışan terminaller ve ajanlar sona erer. Sunucunun bilgisayardaki verileri, iCloud ile eşleme dahil silinir.";
 "Test" = "Test";
 "Tests" = "Testler";
 "Text" = "Düz Metin";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Sonrakini Bul";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Hangi sağlayıcıdan çıkış yapılacağı belli değil. Terminal’de “opencode auth logout” ile çıkış yapın.";
 "Weniger zeigen" = "Daha Az Göster";
+"Wenn fertig" = "Bitince";
 "Wer angemeldet ist, und abmelden" = "Kimin giriş yaptığı ve çıkış";
 "Werkzeug" = "Araç";
 "Werkzeug {}: {}, {}" = "Araç {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Yakınlaştır/Uzaklaştır";
 "Zu prüfende Änderungen" = "İncelenecek Değişiklikler";
 "Zu viele Anfragen, der Anbieter bremst" = "Çok fazla istek, sağlayıcı yavaşlatıyor";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Şu anda bekleyen çok fazla dosya işlemi var. Değişiklikleriniz kaydedilmedi ve düzenleyicide kalıyor.";
 "Zugangs-Token" = "Erişim Token’ı";
 "Zuletzt gemeldet: {}" = "Son bildirilen: {}";
 "Zum Anfang" = "En Üste Kaydır";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Sunucudaki {} öğe silinsin mi?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} kural. Oturumdan veya kuruluştan gelen kurallar burada değiştirilemez.";
+"{} Server auf {} installieren?" = "{} Sunucusu Şuraya Yüklensin mi: {}?";
+"{} Server auf {} neu starten?" = "{} Sunucusu {} Üzerinde Yeniden Başlatılsın mı?";
+"{} Server auf {} nicht entfernt" = "{} Sunucusu Şuradan Kaldırılamadı: {}";
+"{} Server auf {} nicht installiert" = "{} Sunucusu Şuraya Yüklenemedi: {}";
+"{} Server auf {} nicht neu gestartet" = "{} Sunucusu Şurada Yeniden Başlatılamadı: {}";
+"{} Server von {} entfernen?" = "{} Sunucusu Şuradan Kaldırılsın mı: {}?";
+"{} Server …" = "{} Sunucusu…";
 "{} Tage" = "{} gün";
 "{} Tokens" = "{} token";
 "{} Tokens Kontext" = "{} token bağlam";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} görüldü";
 "{} eingeschaltet" = "{} açık";
 "{} entfernen" = "Kaldır: {}";
+"{} entfernt ihn deshalb nicht." = "Bu nedenle {} onu kaldırmaz.";
 "{} enthält Binärdaten." = "{} ikili veri içeriyor.";
 "{} erlaubt" = "İzin verildi: {}";
 "{} frühere Einträge ausgeblendet" = "{} önceki girdi gizlendi";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "Odaklanmak veya ayrılmak için ⌘Esc";
 "⌥ als Meta:" = "Meta olarak ⌥:";
 "✗ Exit-Code {}" = "✗ Çıkış kodu {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Hesap artık Mac’te yok.";

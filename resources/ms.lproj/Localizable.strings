@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} tiada langganan Copilot";
 "Cursor" = "Kursor";
 "Dafür fehlt die Berechtigung." = "Kebenaran untuk ini tiada.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Untuk memastikan ia terus berjalan, jalankan “loginctl enable-linger” di sana sekali.";
 "Daneben öffnen" = "Buka di Sebelah";
 "Darstellung" = "Paparan";
 "Darstellung:" = "Paparan:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Dokumen ini baca sahaja.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Medan perencanaan tidak lagi terbuka. Teks berada dalam papan klip.";
 "Das Gedächtnis wird noch aufgebaut." = "Memori masih sedang dibina.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Akaun itu tidak lagi wujud pada Mac.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Akaun tidak mempunyai kredit atau pelan yang sesuai";
 "Das Konto ließ sich nicht anlegen." = "Akaun tidak dapat dicipta.";
 "Das Modell hat die Antwort verweigert ({})." = "Model enggan menjawab ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Corak carian tidak sah: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Terminal tidak lagi dibuka pada Mac.";
 "Das Terminal konnte nicht starten: {}" = "Terminal tidak dapat dimulakan: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Kemas kini telah dipasang, tetapi pelayan masih menjalankan versi lama.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Sijil {} tidak sah atau tidak dipercayai, jadi halaman tidak dimuatkan.";
 "Das ist ein Ordner, keine Datei." = "Ini ialah folder, bukan fail.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Itu bukan kunci daripada OpenAI (sk-…) atau Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Endpoint “{}” tidak wujud lagi.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Thread itu tidak lagi wujud pada Mac.";
 "Den letzten Zug zurücknehmen?" = "Buat asal giliran terakhir?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Pelayan {} pada {} Dipasang oleh Orang Lain";
 "Denkaufwand:" = "Usaha:";
 "Denken" = "Berfikir";
 "Denkt …" = "Sedang berfikir…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Laluan berada di luar projek.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Pelan tidak dilaksanakan, ejen berhenti";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proses yang menunjukkan halaman telah ranap.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Komputer tidak menjalankan program daripada ~/.local/state; folder itu mungkin dilekapkan dengan “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remote menolak push. Buat pull untuk commit baharunya dahulu.";
 "Der Remote ist nicht erreichbar." = "Remote tidak dapat dicapai.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Kunci daripada Claude Console kekal dalam Rantai Kunci Mac ini.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Thread yang disimpan datang daripada versi lain (format {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Teks yang hendak diganti tiada dalam {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Teks yang hendak diganti muncul {} kali dalam {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "Pelayan {} berakhir apabila anda log keluar daripada {}";
 "Details …" = "Butiran…";
 "Dev-Server" = "Pelayan Pembangunan";
 "Diagnosen am Zeilenende" = "Diagnostik di Hujung Baris";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Jawapan mencapai had panjangnya.";
 "Die Antwort passt nicht zur Anfrage." = "Jawapan tidak sepadan dengan permintaan.";
 "Die Anweisungen fehlen." = "Arahan tiada.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "App pada Mac tidak mengenali perintah ini.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "App sedang sibuk. Cuba lagi sebentar lagi.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Kerja {} masuk ke dalam {}. Perkara yang belum di-commit oleh thread akan di-commit oleh app pada branch-nya dahulu. Anda menyelesaikan konflik selepas itu seperti dalam sebarang penggabungan.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Rakaman mencapai tempoh maksimumnya.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook menjalankan perintahnya dengan keizinan ejen.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Satu konflik. Selesaikannya dalam editor, kemudian tandakan fail sebagai diselesaikan.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Taip pintasan seperti cmd+shift+t, atau klik Rakam dan tekan pintasan itu; asingkan beberapa dengan ruang.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Mula semula menamatkan apa yang sedang berjalan di dalamnya sekarang: {}.";
 "Ein Profil braucht einen Namen." = "Profil memerlukan nama.";
 "Ein Programm braucht einen Befehl." = "Program memerlukan perintah.";
 "Ein Server im Netz braucht eine Adresse." = "Pelayan dalam rangkaian memerlukan alamat.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Diwarisi daripada “{}”";
 "Geerbt: {}" = "Diwarisi: {}";
 "Gehe zu Zeile" = "Pergi ke Baris";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Akses fail tidak dapat dilakukan sekarang. Perubahan anda belum disimpan dan kekal dalam editor.";
 "Gerade läuft nichts." = "Tiada apa-apa yang sedang berjalan.";
 "Gesendet. Nummer des Berichts: {}" = "Dihantar. Nombor laporan: {}";
 "Gesendeten Inhalt zeigen" = "Tunjukkan Kandungan Dihantar";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Dipasang: versi {}";
 "Ja" = "Ya";
 "Jede Zeile läuft sofort als eigener Befehl." = "Setiap baris dijalankan serta-merta sebagai arahan tersendiri.";
+"Jetzt neu starten" = "Mula Semula Sekarang";
 "Kann" = "Keupayaan";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Tiada kunci API untuk {}. Masukkannya dalam Seting di bawah Perencanaan.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Tiada imej ditampal: “{}” berjalan pada komputer lain, yang tidak mengenali laluan itu.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Henti Memuatkan";
 "Lange Zeilen umbrechen" = "Balut baris panjang";
 "Laufende Programme beenden?" = "Tamatkan program yang sedang berjalan?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Terminal, ejen dan pesanan kerja yang berjalan berakhir bersamanya.";
 "Laufzeit" = "Masa Jalan";
 "Leer bleibt der Name des Ordners." = "Jika dibiarkan kosong, nama folder digunakan.";
 "Leeren" = "Kosongkan";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Inden Menggunakan Tab";
 "Mit der iPhone-App verbinden" = "Sambung ke App iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Rencana dengan fn semasa Lowspeak tidak berjalan";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Dengannya, terminal dan ejen terus berjalan pada komputer apabila sambungan atau app berakhir, dan iPhone dapat mencapainya walaupun tanpa Mac. Program diletakkan dalam folder pengguna anda di sana (~/.local/state) dan bermula sendiri apabila perlu.";
 "Mit nicht versionierten Dateien" = "Sertakan Fail Tidak Dijejak";
 "Mittel" = "Sederhana";
 "Modell" = "Model";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Tidak ditemui: pasang claude dalam terminal dan log masuk di sana";
 "Nicht gefunden: {}" = "Tidak ditemui: {}";
 "Nicht im geladenen Register" = "Tiada dalam daftar yang dimuatkan";
+"Nicht installieren" = "Jangan Pasang";
 "Nicht jetzt" = "Bukan Sekarang";
 "Nicht mehr fragen" = "Jangan tanya lagi";
 "Nicht sichern" = "Jangan Simpan";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Bahasa";
 "Sprache:" = "Bahasa:";
 "Sprachserver" = "Pelayan bahasa";
+"Später" = "Kemudian";
 "Stand" = "Status";
 "Stand im letzten Commit" = "Seperti dalam commit terakhir";
 "Standard" = "Lalai";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Kosongkan Terminal";
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminal dan ejen berjalan pada komputer yang dicapai ssh dengan cara ini; salinan pada Mac ini membaca fail. Git dan program projek yang lain berjalan di sana sebaik sahaja anda membenarkannya.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminal dan ejen yang berjalan dalam pelayan di sana akan berakhir. Datanya pada komputer dipadam, termasuk pemasangan dengan iCloud.";
 "Test" = "Ujian";
 "Tests" = "Ujian";
 "Text" = "Teks Biasa";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Cari Seterusnya";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Tidak jelas penyedia mana yang perlu didaftar keluar. Daftar keluar dengan “opencode auth logout” dalam Terminal.";
 "Weniger zeigen" = "Tunjukkan Kurang";
+"Wenn fertig" = "Apabila Selesai";
 "Wer angemeldet ist, und abmelden" = "Siapa yang daftar masuk, dan daftar keluar";
 "Werkzeug" = "Alat";
 "Werkzeug {}: {}, {}" = "Alat {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Zum";
 "Zu prüfende Änderungen" = "Perubahan untuk Disemak";
 "Zu viele Anfragen, der Anbieter bremst" = "Terlalu banyak permintaan; penyedia memperlahankan";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Terlalu banyak operasi fail sedang menunggu sekarang. Perubahan anda belum disimpan dan kekal dalam editor.";
 "Zugangs-Token" = "Token akses";
 "Zuletzt gemeldet: {}" = "Terakhir dilaporkan: {}";
 "Zum Anfang" = "Tatal ke Atas";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Padam {} item pada pelayan?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} peraturan. Peraturan daripada sesi atau daripada organisasi tidak dapat diubah di sini.";
+"{} Server auf {} installieren?" = "Pasang Pelayan {} pada {}?";
+"{} Server auf {} neu starten?" = "Mula Semula Pelayan {} pada {}?";
+"{} Server auf {} nicht entfernt" = "Pelayan {} Tidak Dikeluarkan daripada {}";
+"{} Server auf {} nicht installiert" = "Pelayan {} Tidak Dipasang pada {}";
+"{} Server auf {} nicht neu gestartet" = "Pelayan {} Tidak Dimulakan Semula pada {}";
+"{} Server von {} entfernen?" = "Keluarkan Pelayan {} daripada {}?";
+"{} Server …" = "Pelayan {}…";
 "{} Tage" = "{} hari";
 "{} Tokens" = "{} token";
 "{} Tokens Kontext" = "{} token konteks";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} dilihat";
 "{} eingeschaltet" = "{} hidup";
 "{} entfernen" = "Keluarkan {}";
+"{} entfernt ihn deshalb nicht." = "Oleh itu {} tidak mengeluarkannya.";
 "{} enthält Binärdaten." = "{} mengandungi data binari.";
 "{} erlaubt" = "{} dibenarkan";
 "{} frühere Einträge ausgeblendet" = "{} entri terdahulu disembunyikan";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc untuk memfokuskan atau meninggalkan";
 "⌥ als Meta:" = "⌥ sebagai Meta:";
 "✗ Exit-Code {}" = "✗ Kod keluar {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Akaun itu tidak lagi wujud pada Mac.";

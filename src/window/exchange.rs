@@ -54,6 +54,7 @@ impl Window {
         let look = replacing.look();
         still(|| {
             let mut last = first.clone();
+            let mut emptied = Vec::new();
             for (index, (shell, own)) in leaving.iter().enumerate() {
                 if let Some(coming) = coming.get(index) {
                     trade(own, coming);
@@ -61,7 +62,7 @@ impl Window {
                 } else {
                     own.move_to(&empty(self.mtm, self.id(), shell.frame()));
                     own.hide();
-                    discard(shell);
+                    emptied.push(shell.clone());
                 }
             }
             for frame in coming.iter().skip(leaving.len()) {
@@ -79,6 +80,10 @@ impl Window {
             }
             if let Some(group) = front.ns().tabGroup() {
                 group.setSelectedWindow(Some(&front.ns()));
+            }
+            // Only once another tab is selected does an emptied window close as a tab, not as a Space of its own.
+            for shell in &emptied {
+                discard(shell);
             }
         });
         front.ns().makeKeyAndOrderFront(None);

@@ -8,3 +8,13 @@ agentrows:pane
 expectout:agentrows pane
 setting:font.size=15
 expectout:warnings []
+# The window, its sidebar and its pages follow the interface size, also for a window already open.
+settings:window
+settingssize:default
+expectout:row 28.0, text 13.0
+setting:window.interface_font_size=16
+settingssize:larger
+expectout:row 34.5, text 16.0
+setting:window.interface_font_size=13
+settingssize:back
+expectout:row 28.0, text 13.0

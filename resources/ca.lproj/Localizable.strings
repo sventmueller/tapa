@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} no té subscripció a Copilot";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Falta el permís necessari.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Perquè continuï funcionant, executa-hi una vegada “loginctl enable-linger”.";
 "Daneben öffnen" = "Obre al costat";
 "Darstellung" = "Visualització";
 "Darstellung:" = "Visualització:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "El document és només de lectura.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "El camp del dictat ja no és obert. El text és al porta-retalls.";
 "Das Gedächtnis wird noch aufgebaut." = "La memòria encara s’està creant.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "El compte ja no existeix al Mac.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "El compte no té saldo o no té cap pla adequat";
 "Das Konto ließ sich nicht anlegen." = "No s’ha pogut crear el compte.";
 "Das Modell hat die Antwort verweigert ({})." = "El model s’ha negat a respondre ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "El patró de cerca no és vàlid: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "El terminal ja no és obert al Mac.";
 "Das Terminal konnte nicht starten: {}" = "No s’ha pogut iniciar el terminal: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "L’actualització està instal·lada, però el servidor encara executa la versió antiga.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "El certificat del servidor {} no és vàlid o no és de confiança; per això la pàgina no es carrega.";
 "Das ist ein Ordner, keine Datei." = "Això és una carpeta, no un fitxer.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Això no és una clau d’OpenAI (sk-…) ni de Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "El punt de connexió “{}” ja no existeix.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "El fil ja no existeix al Mac.";
 "Den letzten Zug zurücknehmen?" = "Vols desfer l’últim torn?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Algú altre ha instal·lat el servidor del {} a {}";
 "Denkaufwand:" = "Esforç:";
 "Denken" = "Pensament";
 "Denkt …" = "Pensant…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "El camí és fora del projecte.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "El pla no s’executa i l’agent s’atura";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "El procés que mostrava la pàgina s’ha tancat inesperadament.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "L’ordinador no executa programes des de ~/.local/state; probablement la carpeta està muntada amb “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "El remot ha rebutjat el push. Primer fes pull dels seus commits nous.";
 "Der Remote ist nicht erreichbar." = "No es pot accedir al remot.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "La clau de la Claude Console es queda al clauer d’aquest Mac.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "El fil desat és d’una altra versió (format {}).";
 "Der zu ersetzende Text steht nicht in {}." = "El text que s’ha de substituir no és a {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "El text que s’ha de substituir apareix {} vegades a {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "El servidor del {} s’acaba quan tanques la sessió a {}";
 "Details …" = "Detalls…";
 "Dev-Server" = "Servidor de desenvolupament";
 "Diagnosen am Zeilenende" = "Diagnòstics al final de la línia";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "La resposta ha arribat al límit de longitud.";
 "Die Antwort passt nicht zur Anfrage." = "La resposta no correspon a la sol·licitud.";
 "Die Anweisungen fehlen." = "Falten les instruccions.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "L’app del Mac no coneix aquesta ordre.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "L’app està ocupada ara mateix. Torna‑ho a provar d’aquí a un moment.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "La feina de la branca {} s’incorpora a {}. Abans, l’app fa commit a la branca del fil de tot el que el fil no hi hagi inclòs en cap commit. Després, resols els conflictes com en qualsevol fusió.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "La gravació ha arribat a la durada màxima.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Un hook executa la seva ordre amb els permisos de l’agent.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Un conflicte. Resol‑lo a l’editor i després marca el fitxer com a resolt.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Escriu una drecera com cmd+shift+t o fes clic a «Enregistrar» i prem-la; separa’n diverses amb espais.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Un reinici acaba el que s’hi executa ara mateix: {}.";
 "Ein Profil braucht einen Namen." = "Un perfil necessita un nom.";
 "Ein Programm braucht einen Befehl." = "Un programa necessita una ordre.";
 "Ein Server im Netz braucht eine Adresse." = "Un servidor a la xarxa necessita una adreça.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Heretat de «{}»";
 "Geerbt: {}" = "Heretat: {}";
 "Gehe zu Zeile" = "Ves a la línia";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Ara mateix no es pot accedir als fitxers. Els teus canvis no s’han desat i es queden a l’editor.";
 "Gerade läuft nichts." = "Ara no s’executa res.";
 "Gesendet. Nummer des Berichts: {}" = "Enviat. Número de l’informe: {}";
 "Gesendeten Inhalt zeigen" = "Mostra el contingut enviat";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Instal·lat: versió {}";
 "Ja" = "Sí";
 "Jede Zeile läuft sofort als eigener Befehl." = "Cada línia s’executa immediatament com a ordre pròpia.";
+"Jetzt neu starten" = "Reinicia ara";
 "Kann" = "Pot";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "No hi ha cap clau d’API per a {}. Introdueix‑la a la configuració, a Dictat.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "No s’ha enganxat cap imatge: «{}» s’executa en un altre ordinador, que no coneix el camí.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Atura la càrrega";
 "Lange Zeilen umbrechen" = "Ajusta les línies llargues";
 "Laufende Programme beenden?" = "Vols acabar els programes en execució?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Els terminals, agents i ordres de treball en execució acaben amb ell.";
 "Laufzeit" = "Durada";
 "Leer bleibt der Name des Ordners." = "Si el deixes buit, s’utilitza el nom de la carpeta.";
 "Leeren" = "Esborrar";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Sagna amb tabulacions";
 "Mit der iPhone-App verbinden" = "Connecta amb l'app de l'iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dicta amb fn mentre Lowspeak no estigui obert";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Amb ell, els terminals i els agents continuen executant-se a l’ordinador quan s’acaba la connexió o l’app, i l’iPhone hi arriba fins i tot sense Mac. El programa es desa a la teva carpeta d’inici d’allà (~/.local/state) i s’inicia sol quan cal.";
 "Mit nicht versionierten Dateien" = "Inclou els fitxers sense seguiment";
 "Mittel" = "Mitjà";
 "Modell" = "Model";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "No trobat: instal·la claude en un terminal i inicia‑hi la sessió";
 "Nicht gefunden: {}" = "No s’ha trobat: {}";
 "Nicht im geladenen Register" = "No és al registre carregat";
+"Nicht installieren" = "No instal·lis";
 "Nicht jetzt" = "Ara no";
 "Nicht mehr fragen" = "No tornis a preguntar-ho";
 "Nicht sichern" = "No desis";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Llenguatge";
 "Sprache:" = "Idioma:";
 "Sprachserver" = "Servidor de llenguatge";
+"Später" = "Més tard";
 "Stand" = "Estat";
 "Stand im letzten Commit" = "Estat a l’últim commit";
 "Standard" = "Per omissió";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Esborrar el terminal";
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Els terminals i els agents s’executen a l’ordinador que ssh hi arriba així; una còpia en aquest Mac llegeix els fitxers. El Git i els altres programes del projecte s’hi executen quan ho permetis.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Els terminals i agents que s’executen allà al servidor acaben. Les seves dades a l’ordinador s’eliminen, inclosa la vinculació amb iCloud.";
 "Test" = "Prova";
 "Tests" = "Proves";
 "Text" = "Text sense format";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Buscar el següent";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "No queda clar de quin proveïdor s’ha de tancar la sessió. Tanca la sessió amb “opencode auth logout” al Terminal.";
 "Weniger zeigen" = "Mostra’n menys";
+"Wenn fertig" = "Quan acabi";
 "Wer angemeldet ist, und abmelden" = "Qui té la sessió iniciada, i tancar la sessió";
 "Werkzeug" = "Eina";
 "Werkzeug {}: {}, {}" = "Eina {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Zoom";
 "Zu prüfende Änderungen" = "Canvis per revisar";
 "Zu viele Anfragen, der Anbieter bremst" = "Massa sol·licituds; el proveïdor en limita el ritme";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Ara mateix hi ha massa operacions de fitxer en espera. Els teus canvis no s’han desat i es queden a l’editor.";
 "Zugangs-Token" = "Token d’accés";
 "Zuletzt gemeldet: {}" = "Últim informe: {}";
 "Zum Anfang" = "Anar al principi";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Vols eliminar {} elements al servidor?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} regles. Les regles de la sessió o de l’organització no es poden canviar aquí.";
+"{} Server auf {} installieren?" = "Vols instal·lar el servidor del {} a {}?";
+"{} Server auf {} neu starten?" = "Vols reiniciar el servidor del {} a {}?";
+"{} Server auf {} nicht entfernt" = "No s’ha eliminat el servidor del {} de {}";
+"{} Server auf {} nicht installiert" = "No s’ha instal·lat el servidor del {} a {}";
+"{} Server auf {} nicht neu gestartet" = "No s’ha reiniciat el servidor del {} a {}";
+"{} Server von {} entfernen?" = "Vols eliminar el servidor del {} de {}?";
+"{} Server …" = "Servidor del {}…";
 "{} Tage" = "{} dies";
 "{} Tokens" = "{} tokens";
 "{} Tokens Kontext" = "{} tokens de context";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} vistos";
 "{} eingeschaltet" = "{} activat";
 "{} entfernen" = "Elimina {}";
+"{} entfernt ihn deshalb nicht." = "Per això el {} no l’elimina.";
 "{} enthält Binärdaten." = "{} conté dades binàries.";
 "{} erlaubt" = "{} permès";
 "{} frühere Einträge ausgeblendet" = "{} entrades anteriors ocultes";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc per anar-hi o sortir‑ne";
 "⌥ als Meta:" = "⌥ com a Meta:";
 "✗ Exit-Code {}" = "✗ Codi de sortida {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "El compte ja no existeix al Mac.";

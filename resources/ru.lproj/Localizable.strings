@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: у {} нет подписки на Copilot";
 "Cursor" = "Курсор";
 "Dafür fehlt die Berechtigung." = "Для этого нет разрешения.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Чтобы он продолжал работать, выполните там один раз «loginctl enable-linger».";
 "Daneben öffnen" = "Открыть сбоку";
 "Darstellung" = "Вид";
 "Darstellung:" = "Отображение:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Документ доступен только для чтения.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Поле, в которое шла диктовка, больше не открыто. Текст находится в буфере обмена.";
 "Das Gedächtnis wird noch aufgebaut." = "Память еще формируется.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Этой учетной записи на Mac больше нет.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "У учетной записи нет средств или подходящего тарифа";
 "Das Konto ließ sich nicht anlegen." = "Не удалось создать учетную запись.";
 "Das Modell hat die Antwort verweigert ({})." = "Модель отказалась отвечать ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Недопустимый шаблон поиска: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Терминал на Mac больше не открыт.";
 "Das Terminal konnte nicht starten: {}" = "Не удалось запустить терминал: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Обновление установлено, но сервер всё ещё работает на старой версии.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Сертификат {} недействителен или не является доверенным, поэтому страница не загружается.";
 "Das ist ein Ordner, keine Datei." = "Это папка, а не файл.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Это не ключ OpenAI (sk-…) или Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Конечная точка «{}» больше не существует.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Этого чата больше нет на Mac.";
 "Den letzten Zug zurücknehmen?" = "Отменить последний запрос?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Сервер {} на {} установил кто-то другой";
 "Denkaufwand:" = "Усилие:";
 "Denken" = "Рассуждения";
 "Denkt …" = "Думает…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Путь находится за пределами проекта.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "План не будет выполнен, агент остановится";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Процесс, отображавший страницу, аварийно завершился.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Компьютер не запускает программы из ~/.local/state; вероятно, папка подключена с параметром «noexec».";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Удаленный репозиторий отклонил push. Сначала получите его новые коммиты (pull).";
 "Der Remote ist nicht erreichbar." = "Удаленный репозиторий недоступен.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Ключ из Claude Console остается в связке ключей этого Mac.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Сохраненный чат создан в другой версии (формат {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Заменяемого текста нет в {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Заменяемый текст встречается несколько раз ({}) в {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "Сервер {} завершается при выходе из системы на {}";
 "Details …" = "Подробнее…";
 "Dev-Server" = "Dev-сервер";
 "Diagnosen am Zeilenende" = "Диагностика в конце строки";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Ответ достиг ограничения длины.";
 "Die Antwort passt nicht zur Anfrage." = "Ответ не подходит к запросу.";
 "Die Anweisungen fehlen." = "Инструкции отсутствуют.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Приложение на Mac не знает эту команду.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Приложение сейчас занято. Повторите попытку через мгновение.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Работа из {} переносится в {}. То, что чат не закоммитил, приложение сначала закоммитит в его ветке. Конфликты Вы затем разрешаете, как при любом слиянии.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Запись достигла максимальной длительности.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Хук выполняет команду с разрешениями агента.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Один конфликт. Разрешите его в редакторе, затем отметьте файл как разрешенный.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Введите сочетание, например cmd+shift+t, или нажмите «Записать» и нажмите его; несколько разделяйте пробелами.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Перезапуск завершит то, что сейчас в нём выполняется: {}.";
 "Ein Profil braucht einen Namen." = "У профиля должно быть имя.";
 "Ein Programm braucht einen Befehl." = "Программе нужна команда.";
 "Ein Server im Netz braucht eine Adresse." = "Серверу в сети нужен адрес.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Унаследовано от профиля «{}»";
 "Geerbt: {}" = "Унаследовано: {}";
 "Gehe zu Zeile" = "Перейти к строке";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Сейчас доступ к файлам невозможен. Ваши изменения не сохранены и остаются в редакторе.";
 "Gerade läuft nichts." = "Сейчас ничего не выполняется.";
 "Gesendet. Nummer des Berichts: {}" = "Отправлено. Номер отчета: {}";
 "Gesendeten Inhalt zeigen" = "Показать отправленное";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Установлено: версия {}";
 "Ja" = "Да";
 "Jede Zeile läuft sofort als eigener Befehl." = "Каждая строка сразу выполняется как отдельная команда.";
+"Jetzt neu starten" = "Перезапустить сейчас";
 "Kann" = "Умеет";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Не задан ключ API для {}. Введите его в настройках в разделе «Диктовка».";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Изображение не вставлено: «{}» работает на другом компьютере, которому этот путь неизвестен.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Остановить загрузку";
 "Lange Zeilen umbrechen" = "Переносить длинные строки";
 "Laufende Programme beenden?" = "Завершить запущенные программы?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Работающие терминалы, агенты и заказы завершатся вместе с ним.";
 "Laufzeit" = "Время выполнения";
 "Leer bleibt der Name des Ordners." = "Если поле пустое, используется имя папки.";
 "Leeren" = "Очистить";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Отступы табуляцией";
 "Mit der iPhone-App verbinden" = "Подключить к приложению для iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Диктовать с помощью fn, когда Lowspeak не запущен";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "С ним терминалы и агенты продолжают работать на компьютере, когда соединение или приложение завершается, а iPhone подключается к нему даже без Mac. Программа помещается в папку пользователя на этом компьютере (~/.local/state) и при необходимости запускается сама.";
 "Mit nicht versionierten Dateien" = "Включить неотслеживаемые файлы";
 "Mittel" = "Средняя";
 "Modell" = "Модель";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Не найден: установите claude в Терминале и войдите там";
 "Nicht gefunden: {}" = "Не найдено: {}";
 "Nicht im geladenen Register" = "Нет в загруженном реестре";
+"Nicht installieren" = "Не устанавливать";
 "Nicht jetzt" = "Не сейчас";
 "Nicht mehr fragen" = "Больше не спрашивать";
 "Nicht sichern" = "Не сохранять";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Язык";
 "Sprache:" = "Язык:";
 "Sprachserver" = "Языковой сервер";
+"Später" = "Позже";
 "Stand" = "Статус";
 "Stand im letzten Commit" = "Состояние в последнем коммите";
 "Standard" = "По умолчанию";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Очистить терминал";
 "Terminal: {}" = "Терминал: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Терминалы и агенты работают на компьютере, к которому так подключается ssh; файлы читает копия на этом Mac. Git и другие программы проекта работают там, как только вы это разрешите.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Терминалы и агенты, работающие там на сервере, завершатся. Его данные на компьютере будут удалены, включая пару с iCloud.";
 "Test" = "Тест";
 "Tests" = "Тесты";
 "Text" = "Простой текст";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Найти далее";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Неясно, из учетной записи какого провайдера выйти. Выйдите командой «opencode auth logout» в Терминале.";
 "Weniger zeigen" = "Показать меньше";
+"Wenn fertig" = "Когда закончится";
 "Wer angemeldet ist, und abmelden" = "Кто вошел, и выход";
 "Werkzeug" = "Инструмент";
 "Werkzeug {}: {}, {}" = "Инструмент {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Изменить масштаб";
 "Zu prüfende Änderungen" = "Изменения для проверки";
 "Zu viele Anfragen, der Anbieter bremst" = "Слишком много запросов, провайдер ограничивает скорость";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Сейчас в очереди слишком много операций с файлами. Ваши изменения не сохранены и остаются в редакторе.";
 "Zugangs-Token" = "Токен доступа";
 "Zuletzt gemeldet: {}" = "Последний отчет: {}";
 "Zum Anfang" = "Прокрутить в начало";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} млн";
 "{} Objekte auf dem Server löschen?" = "Удалить объекты на сервере ({})?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "Правил: {}. Правила из сеанса или от организации нельзя изменить здесь.";
+"{} Server auf {} installieren?" = "Установить сервер {} на {}?";
+"{} Server auf {} neu starten?" = "Перезапустить сервер {} на {}?";
+"{} Server auf {} nicht entfernt" = "Сервер {} не удален с {}";
+"{} Server auf {} nicht installiert" = "Сервер {} не установлен на {}";
+"{} Server auf {} nicht neu gestartet" = "Сервер {} не перезапущен на {}";
+"{} Server von {} entfernen?" = "Удалить сервер {} с {}?";
+"{} Server …" = "Сервер {}…";
 "{} Tage" = "Дней: {}";
 "{} Tokens" = "токенов: {}";
 "{} Tokens Kontext" = "Токенов в контексте: {}";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "Просмотрено: {}";
 "{} eingeschaltet" = "{}: включено";
 "{} entfernen" = "Удалить {}";
+"{} entfernt ihn deshalb nicht." = "Поэтому {} его не удаляет.";
 "{} enthält Binärdaten." = "{} содержит двоичные данные.";
 "{} erlaubt" = "{}: разрешено";
 "{} frühere Einträge ausgeblendet" = "Скрыто предыдущих записей: {}";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc — перейти сюда или выйти";
 "⌥ als Meta:" = "⌥ как Meta:";
 "✗ Exit-Code {}" = "✗ Код выхода {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Этой учетной записи на Mac больше нет.";

@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: ο {} δεν έχει συνδρομή Copilot";
 "Cursor" = "Δρομέας";
 "Dafür fehlt die Berechtigung." = "Λείπει η άδεια για αυτό.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Για να συνεχίσει να εκτελείται, εκτελέστε εκεί μία φορά «loginctl enable-linger».";
 "Daneben öffnen" = "Άνοιγμα δίπλα";
 "Darstellung" = "Προβολή";
 "Darstellung:" = "Εμφάνιση:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Το έγγραφο είναι μόνο για ανάγνωση.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Το πεδίο της υπαγόρευσης δεν είναι πλέον ανοιχτό. Το κείμενο βρίσκεται στο πρόχειρο.";
 "Das Gedächtnis wird noch aufgebaut." = "Η μνήμη δημιουργείται ακόμη.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Ο λογαριασμός δεν υπάρχει πλέον στο Mac.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Ο λογαριασμός δεν έχει υπόλοιπο ή κατάλληλο πρόγραμμα";
 "Das Konto ließ sich nicht anlegen." = "Δεν ήταν δυνατή η δημιουργία του λογαριασμού.";
 "Das Modell hat die Antwort verweigert ({})." = "Το μοντέλο αρνήθηκε να απαντήσει ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Το μοτίβο αναζήτησης δεν είναι έγκυρο: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Το τερματικό δεν είναι πια ανοιχτό στο Mac.";
 "Das Terminal konnte nicht starten: {}" = "Δεν ήταν δυνατή η εκκίνηση του τερματικού: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Η ενημέρωση εγκαταστάθηκε, αλλά ο διακομιστής εκτελεί ακόμη την παλιά έκδοση.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Το πιστοποιητικό του {} δεν είναι έγκυρο ή αξιόπιστο, γι’ αυτό η σελίδα δεν φορτώνει.";
 "Das ist ein Ordner, keine Datei." = "Αυτό είναι φάκελος, όχι αρχείο.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Αυτό δεν είναι κλειδί του OpenAI (sk-…) ή του Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Το τελικό σημείο «{}» δεν υπάρχει πλέον.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Το νήμα δεν υπάρχει πια στο Mac.";
 "Den letzten Zug zurücknehmen?" = "Αναίρεση του τελευταίου γύρου;";
+"Den {} Server auf {} hat jemand anderes installiert" = "Τον διακομιστή {} στο {} τον εγκατέστησε κάποιος άλλος";
 "Denkaufwand:" = "Προσπάθεια:";
 "Denken" = "Σκέψη";
 "Denkt …" = "Σκέφτεται…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Η διαδρομή βρίσκεται εκτός του έργου.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Το σχέδιο δεν θα εκτελεστεί και ο πράκτορας σταματά";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Η διεργασία που εμφάνιζε τη σελίδα κατέρρευσε.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Ο υπολογιστής δεν εκτελεί προγράμματα από το ~/.local/state· ο φάκελος είναι μάλλον προσαρτημένος με «noexec».";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Το remote απέρριψε το push. Φέρτε πρώτα τα νέα commit του (pull).";
 "Der Remote ist nicht erreichbar." = "Το remote δεν είναι προσβάσιμο.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Το κλειδί από το Claude Console παραμένει στην κλειδοθήκη αυτού του Mac.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Το αποθηκευμένο νήμα προέρχεται από άλλη έκδοση (μορφή {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Το κείμενο προς αντικατάσταση δεν υπάρχει στο {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Το κείμενο προς αντικατάσταση εμφανίζεται {} φορές στο {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "Ο διακομιστής {} τερματίζεται όταν αποσυνδέεστε από το {}";
 "Details …" = "Λεπτομέρειες…";
 "Dev-Server" = "Διακομιστής ανάπτυξης";
 "Diagnosen am Zeilenende" = "Διαγνωστικά στο τέλος γραμμής";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Η απάντηση έφτασε στο όριο μήκους της.";
 "Die Antwort passt nicht zur Anfrage." = "Η απάντηση δεν ταιριάζει στο αίτημα.";
 "Die Anweisungen fehlen." = "Λείπουν οι οδηγίες.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Η εφαρμογή στο Mac δεν γνωρίζει αυτή την εντολή.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Η εφαρμογή είναι απασχολημένη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Η εργασία του {} θα ενσωματωθεί στο {}. Ό,τι δεν έχει κάνει commit το νήμα, η εφαρμογή θα το κάνει πρώτα commit στο branch του. Τις διενέξεις θα τις επιλύσετε μετά, όπως σε κάθε συγχώνευση.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Η ηχογράφηση έφτασε στη μέγιστη διάρκειά της.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Ένα hook εκτελεί την εντολή του με τις άδειες του πράκτορα.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Μία διένεξη. Επιλύστε την στον επεξεργαστή και, στη συνέχεια, σημειώστε το αρχείο ως επιλυμένο.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Πληκτρολογήστε μια συντόμευση όπως cmd+shift+t ή κάντε κλικ στην «Εγγραφή» και πατήστε την· χωρίστε πολλές με κενά.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Η επανεκκίνηση τερματίζει ό,τι εκτελείται σε αυτόν τώρα: {}.";
 "Ein Profil braucht einen Namen." = "Ένα προφίλ χρειάζεται όνομα.";
 "Ein Programm braucht einen Befehl." = "Ένα πρόγραμμα χρειάζεται μια εντολή.";
 "Ein Server im Netz braucht eine Adresse." = "Ένας διακομιστής στο δίκτυο χρειάζεται μια διεύθυνση.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Κληρονομείται από το προφίλ «{}»";
 "Geerbt: {}" = "Κληρονομείται: {}";
 "Gehe zu Zeile" = "Μετάβαση σε γραμμή";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Δεν είναι δυνατή η πρόσβαση σε αρχεία αυτή τη στιγμή. Οι αλλαγές σας δεν έχουν αποθηκευτεί και παραμένουν στον επεξεργαστή.";
 "Gerade läuft nichts." = "Δεν εκτελείται τίποτα αυτήν τη στιγμή.";
 "Gesendet. Nummer des Berichts: {}" = "Στάλθηκε. Αριθμός αναφοράς: {}";
 "Gesendeten Inhalt zeigen" = "Εμφάνιση απεσταλμένου περιεχομένου";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Εγκατεστημένη: έκδοση {}";
 "Ja" = "Ναι";
 "Jede Zeile läuft sofort als eigener Befehl." = "Κάθε γραμμή εκτελείται αμέσως ως ξεχωριστή εντολή.";
+"Jetzt neu starten" = "Επανεκκίνηση τώρα";
 "Kann" = "Μπορεί";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Δεν υπάρχει κλειδί API για {}. Καταχωρίστε ένα στις Ρυθμίσεις, στην ενότητα «Υπαγόρευση».";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Δεν επικολλήθηκε εικόνα: το «{}» εκτελείται σε άλλον υπολογιστή, ο οποίος δεν γνωρίζει τη διαδρομή.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Διακοπή φόρτωσης";
 "Lange Zeilen umbrechen" = "Αναδίπλωση μεγάλων γραμμών";
 "Laufende Programme beenden?" = "Τερματισμός των προγραμμάτων που εκτελούνται;";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Τα τερματικά, οι πράκτορες και τα δελτία εργασίας που εκτελούνται τερματίζονται μαζί του.";
 "Laufzeit" = "Διάρκεια";
 "Leer bleibt der Name des Ordners." = "Αν μείνει κενό, χρησιμοποιείται το όνομα του φακέλου.";
 "Leeren" = "Εκκαθάριση";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Εσοχή με στηλοθέτες";
 "Mit der iPhone-App verbinden" = "Σύνδεση με την εφαρμογή iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Υπαγόρευση με το fn όταν το Lowspeak δεν εκτελείται";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Με αυτόν, τα τερματικά και οι πράκτορες συνεχίζουν να εκτελούνται στον υπολογιστή όταν τερματιστεί η σύνδεση ή η εφαρμογή, και το iPhone τον φτάνει ακόμη και χωρίς Mac. Το πρόγραμμα τοποθετείται στον φάκελο αφετηρίας σας εκεί (~/.local/state) και ξεκινά μόνο του όταν χρειάζεται.";
 "Mit nicht versionierten Dateien" = "Μαζί με μη παρακολουθούμενα αρχεία";
 "Mittel" = "Μεσαίο";
 "Modell" = "Μοντέλο";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Δεν βρέθηκε: εγκαταστήστε το claude σε ένα τερματικό και συνδεθείτε εκεί";
 "Nicht gefunden: {}" = "Δεν βρέθηκε: {}";
 "Nicht im geladenen Register" = "Δεν υπάρχει στο φορτωμένο μητρώο";
+"Nicht installieren" = "Να μην εγκατασταθεί";
 "Nicht jetzt" = "Όχι τώρα";
 "Nicht mehr fragen" = "Να μην ερωτηθώ ξανά";
 "Nicht sichern" = "Χωρίς αποθήκευση";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Γλώσσα";
 "Sprache:" = "Γλώσσα:";
 "Sprachserver" = "Διακομιστής γλώσσας";
+"Später" = "Αργότερα";
 "Stand" = "Κατάσταση";
 "Stand im letzten Commit" = "Όπως στο τελευταίο commit";
 "Standard" = "Προεπιλογή";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Εκκαθάριση τερματικού";
 "Terminal: {}" = "Τερματικό: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Τα τερματικά και οι πράκτορες εκτελούνται στον υπολογιστή που φτάνει έτσι το ssh· τα αρχεία τα διαβάζει ένα αντίγραφο σε αυτό το Mac. Το Git και τα άλλα προγράμματα του έργου εκτελούνται εκεί μόλις το επιτρέψετε.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Τα τερματικά και οι πράκτορες που εκτελούνται εκεί στον διακομιστή τερματίζονται. Τα δεδομένα του στον υπολογιστή διαγράφονται, μαζί και η σύζευξη με το iCloud.";
 "Test" = "Δοκιμή";
 "Tests" = "Δοκιμές";
 "Text" = "Απλό κείμενο";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Εύρεση επόμενου";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Δεν είναι σαφές από ποιον πάροχο πρέπει να γίνει αποσύνδεση. Αποσυνδεθείτε με «opencode auth logout» στο Τερματικό.";
 "Weniger zeigen" = "Εμφάνιση λιγότερων";
+"Wenn fertig" = "Όταν τελειώσει";
 "Wer angemeldet ist, und abmelden" = "Ποιος είναι συνδεδεμένος, και αποσύνδεση";
 "Werkzeug" = "Εργαλείο";
 "Werkzeug {}: {}, {}" = "Εργαλείο {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Ζουμ";
 "Zu prüfende Änderungen" = "Αλλαγές προς αξιολόγηση";
 "Zu viele Anfragen, der Anbieter bremst" = "Πάρα πολλά αιτήματα, ο πάροχος περιορίζει τον ρυθμό";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Υπάρχουν πάρα πολλές λειτουργίες αρχείων σε αναμονή αυτή τη στιγμή. Οι αλλαγές σας δεν έχουν αποθηκευτεί και παραμένουν στον επεξεργαστή.";
 "Zugangs-Token" = "Token πρόσβασης";
 "Zuletzt gemeldet: {}" = "Τελευταία αναφορά: {}";
 "Zum Anfang" = "Κύλιση στην αρχή";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} εκ.";
 "{} Objekte auf dem Server löschen?" = "Διαγραφή {} στοιχείων στον διακομιστή;";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} κανόνες. Οι κανόνες από τη συνεδρία ή από τον οργανισμό δεν μπορούν να αλλάξουν εδώ.";
+"{} Server auf {} installieren?" = "Εγκατάσταση του διακομιστή {} στο {};";
+"{} Server auf {} neu starten?" = "Επανεκκίνηση του διακομιστή {} στο {};";
+"{} Server auf {} nicht entfernt" = "Ο διακομιστής {} δεν αφαιρέθηκε από το {}";
+"{} Server auf {} nicht installiert" = "Ο διακομιστής {} δεν εγκαταστάθηκε στο {}";
+"{} Server auf {} nicht neu gestartet" = "Ο διακομιστής {} δεν επανεκκινήθηκε στο {}";
+"{} Server von {} entfernen?" = "Αφαίρεση του διακομιστή {} από το {};";
+"{} Server …" = "Διακομιστής {}…";
 "{} Tage" = "{} ημέρες";
 "{} Tokens" = "{} token";
 "{} Tokens Kontext" = "{} token συμφραζομένων";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} προβλήθηκαν";
 "{} eingeschaltet" = "{} ενεργό";
 "{} entfernen" = "Αφαίρεση {}";
+"{} entfernt ihn deshalb nicht." = "Γι’ αυτό το {} δεν τον αφαιρεί.";
 "{} enthält Binärdaten." = "Το {} περιέχει δυαδικά δεδομένα.";
 "{} erlaubt" = "Επιτράπηκε: {}";
 "{} frühere Einträge ausgeblendet" = "Αποκρύφτηκαν {} προηγούμενες καταχωρίσεις";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc για εστίαση ή έξοδο";
 "⌥ als Meta:" = "⌥ ως Meta:";
 "✗ Exit-Code {}" = "✗ Κωδικός εξόδου {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Ο λογαριασμός δεν υπάρχει πλέον στο Mac.";

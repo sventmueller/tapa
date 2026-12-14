@@ -1,6 +1,6 @@
-//! The toolbar's agent accounts (E221, after Dango's E238), shown once the agents settings turn them on: a gauge of the
-//! five-hour window of the accounts new sessions run with, and a menu that lists every account per agent with its
-//! usage, switches between them and adds, renames and removes them.
+//! The toolbar's agent accounts (E221, after Dango's E238), shown once the agents settings turn them on: a person whose
+//! tooltip names the accounts new sessions run with, and a menu that lists every account per agent with its usage,
+//! switches between them and adds, renames and removes them.
 
 use ide_core::guarded;
 use ide_session::accounts::{Account, Harness, Kind};
@@ -206,9 +206,10 @@ pub(crate) fn read_usage(agents: &ide_ui_agent::State, account: &Account) {
     if !ide_ui_agent::ask_usage(agents, &usage) {
         return;
     }
-    let chosen = accounts::chosen_for(account);
-    let (harness, asked) = (account.harness, usage.clone());
+    let (harness, asked, account) = (account.harness, usage.clone(), account.clone());
     let spawned = ide_ui_common::util::spawn("account-usage", move || {
+        // The keychain can wait for the user to allow the read, which must not hold up the main thread.
+        let chosen = accounts::chosen_for(&account);
         let mut env = ide_ui_common::workspace_host::environment(std::time::Duration::from_secs(15));
         if let Some(chosen) = &chosen {
             let _ = chosen.prepare(&mut env);
@@ -316,19 +317,12 @@ pub(super) fn toolbar_item(mtm: MainThreadMarker, identifier: &NSString) -> Reta
     item
 }
 
-/// The gauge of the fullest five-hour window among the active accounts, and a tooltip naming each.
+/// The person symbol, and a tooltip naming each agent's active account with its usage.
 fn show(item: &NSToolbarItem) {
     let agents = crate::agent::state();
-    let mut five: Option<f64> = None;
     let mut lines = Vec::new();
     for harness in shown() {
         let account = accounts::active(harness);
-        if account.kind == Kind::Login
-            && let Some((_, windows)) = ide_ui_agent::account_usage(&agents, &account.usage_key())
-            && let Some(used) = windows.iter().find(|w| w.name == "five_hour").map(|w| w.used)
-        {
-            five = Some(five.map_or(used, |known| known.max(used)));
-        }
         lines.push(format!(
             "{}: {} – {}",
             accounts::agent_name(harness),
@@ -337,20 +331,8 @@ fn show(item: &NSToolbarItem) {
         ));
     }
     let tip = lines.join("\n");
-    item.setImage(ide_ui_common::util::symbol(gauge(five), &tip).as_deref());
+    item.setImage(ide_ui_common::util::symbol("person.crop.circle", &tip).as_deref());
     item.setToolTip(Some(&ns(&tip)));
-}
-
-/// The nearest of the gauge's steps for a five-hour window used to `share` from 0 to 1; a person without a known share.
-fn gauge(share: Option<f64>) -> &'static str {
-    match share {
-        None => "person.crop.circle",
-        Some(used) if used < 0.17 => "gauge.with.dots.needle.0percent",
-        Some(used) if used < 0.42 => "gauge.with.dots.needle.33percent",
-        Some(used) if used < 0.59 => "gauge.with.dots.needle.50percent",
-        Some(used) if used < 0.84 => "gauge.with.dots.needle.67percent",
-        Some(_) => "gauge.with.dots.needle.100percent",
-    }
 }
 
 /// Redraws the account item in the toolbar of every window and renews what the iPhone shows, after a switch or a new
@@ -514,17 +496,6 @@ mod tests {
             kind,
             harness,
         }
-    }
-
-    #[test]
-    fn the_gauge_takes_the_nearest_step_and_a_person_without_a_share() {
-        assert_eq!(gauge(None), "person.crop.circle");
-        assert_eq!(gauge(Some(0.0)), "gauge.with.dots.needle.0percent");
-        assert_eq!(gauge(Some(0.3)), "gauge.with.dots.needle.33percent");
-        assert_eq!(gauge(Some(0.5)), "gauge.with.dots.needle.50percent");
-        assert_eq!(gauge(Some(0.7)), "gauge.with.dots.needle.67percent");
-        assert_eq!(gauge(Some(0.95)), "gauge.with.dots.needle.100percent");
-        assert_eq!(gauge(Some(1.2)), "gauge.with.dots.needle.100percent");
     }
 
     #[test]

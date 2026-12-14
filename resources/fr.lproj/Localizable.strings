@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot : {} n’a pas d’abonnement Copilot";
 "Cursor" = "Curseur";
 "Dafür fehlt die Berechtigung." = "Vous ne disposez pas de l’autorisation nécessaire.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Pour qu’il continue de fonctionner, exécutez une fois « loginctl enable-linger » sur cet ordinateur.";
 "Daneben öffnen" = "Ouvrir à côté";
 "Darstellung" = "Présentation";
 "Darstellung:" = "Affichage :";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Le document est en lecture seule.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Le champ de la dictée n’est plus ouvert. Le texte se trouve dans le presse-papiers.";
 "Das Gedächtnis wird noch aufgebaut." = "La mémoire est encore en cours de constitution.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Le compte n’existe plus sur le Mac.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Le compte n’a pas de crédit ou pas d’abonnement adapté";
 "Das Konto ließ sich nicht anlegen." = "Impossible de créer le compte.";
 "Das Modell hat die Antwort verweigert ({})." = "Le modèle a refusé de répondre ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Le motif de recherche n’est pas valide : {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Le terminal n’est plus ouvert sur le Mac.";
 "Das Terminal konnte nicht starten: {}" = "Le terminal n’a pas pu démarrer : {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "La mise à jour est installée, mais le serveur exécute encore l’ancienne version.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Le certificat de {} n’est pas valide ou n’est pas fiable ; la page ne se charge donc pas.";
 "Das ist ein Ordner, keine Datei." = "C’est un dossier, pas un fichier.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Ce n’est pas une clé d’OpenAI (sk-…) ni de Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Le point de terminaison « {} » n’existe plus.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Le fil n’existe plus sur le Mac.";
 "Den letzten Zug zurücknehmen?" = "Annuler le dernier tour ?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Le serveur {} sur {} a été installé par quelqu’un d’autre";
 "Denkaufwand:" = "Effort :";
 "Denken" = "Réflexion";
 "Denkt …" = "Réflexion…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Le chemin se trouve en dehors du projet.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Le plan n’est pas exécuté et l’agent s’arrête";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Le processus qui affichait la page s’est arrêté inopinément.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "L’ordinateur n’exécute aucun programme depuis ~/.local/state ; le dossier est sans doute monté avec « noexec ».";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Le dépôt distant a refusé le push. Récupérez d’abord ses nouveaux commits (Pull).";
 "Der Remote ist nicht erreichbar." = "Le dépôt distant est inaccessible.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "La clé de la Claude Console reste dans le trousseau de ce Mac.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Le fil enregistré provient d’une autre version (format {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Le texte à remplacer ne figure pas dans {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Le texte à remplacer figure {} fois dans {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "Le serveur {} s’arrête lorsque vous fermez votre session sur {}";
 "Details …" = "Détails…";
 "Dev-Server" = "Serveur de dev";
 "Diagnosen am Zeilenende" = "Diagnostics en fin de ligne";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "La réponse a atteint sa longueur maximale.";
 "Die Antwort passt nicht zur Anfrage." = "La réponse ne correspond pas à la demande.";
 "Die Anweisungen fehlen." = "Les instructions sont manquantes.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "L’app sur le Mac ne connaît pas cette commande.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "L’app est occupée pour le moment. Réessayez dans un instant.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Le travail de {} est intégré à {}. Ce que le fil n’a pas commité, l’app le commite d’abord sur sa branche. Vous résolvez ensuite les conflits comme pour toute fusion.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "L’enregistrement a atteint sa durée maximale.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Un hook exécute sa commande avec les autorisations de l’agent.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Un conflit. Résolvez-le dans l’éditeur, puis marquez le fichier comme résolu.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Saisissez un raccourci comme cmd+shift+t, ou cliquez sur « Enregistrer » et appuyez dessus ; séparez-en plusieurs par des espaces.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Un redémarrage met fin à ce qui s’y exécute en ce moment : {}.";
 "Ein Profil braucht einen Namen." = "Un profil doit avoir un nom.";
 "Ein Programm braucht einen Befehl." = "Un programme a besoin d’une commande.";
 "Ein Server im Netz braucht eine Adresse." = "Un serveur sur le réseau a besoin d’une adresse.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Hérité de « {} »";
 "Geerbt: {}" = "Hérité : {}";
 "Gehe zu Zeile" = "Aller à la ligne";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Aucun accès aux fichiers n’est possible pour le moment. Vos modifications ne sont pas enregistrées et restent dans l’éditeur.";
 "Gerade läuft nichts." = "Rien n’est en cours.";
 "Gesendet. Nummer des Berichts: {}" = "Envoyé. Numéro du rapport : {}";
 "Gesendeten Inhalt zeigen" = "Afficher le contenu envoyé";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Installé : version {}";
 "Ja" = "Oui";
 "Jede Zeile läuft sofort als eigener Befehl." = "Chaque ligne s’exécute immédiatement comme une commande distincte.";
+"Jetzt neu starten" = "Redémarrer maintenant";
 "Kann" = "Peut";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Aucune clé d’API pour {}. Saisissez-en une dans les réglages, sous Dictée.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Aucune image collée : « {} » s’exécute sur un autre ordinateur, qui ne connaît pas le chemin.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Arrêter le chargement";
 "Lange Zeilen umbrechen" = "Renvoyer les longues lignes à la ligne";
 "Laufende Programme beenden?" = "Mettre fin aux programmes en cours ?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Les terminaux, agents et ordres de travail en cours s’arrêtent avec lui.";
 "Laufzeit" = "Durée d’exécution";
 "Leer bleibt der Name des Ordners." = "Si le champ reste vide, le nom du dossier est utilisé.";
 "Leeren" = "Effacer";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Indenter avec des tabulations";
 "Mit der iPhone-App verbinden" = "Se connecter à l'app iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dicter avec fn quand Lowspeak n’est pas ouvert";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Avec lui, les terminaux et les agents continuent de s’exécuter sur l’ordinateur lorsque la connexion ou l’app s’arrête, et l’iPhone l’atteint même sans Mac. Le programme est placé dans votre dossier de départ sur cet ordinateur (~/.local/state) et démarre tout seul si nécessaire.";
 "Mit nicht versionierten Dateien" = "Inclure les fichiers non suivis";
 "Mittel" = "Moyen";
 "Modell" = "Modèle";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Introuvable : installez claude dans un terminal et connectez-vous-y";
 "Nicht gefunden: {}" = "Introuvable : {}";
 "Nicht im geladenen Register" = "Absent du registre chargé";
+"Nicht installieren" = "Ne pas installer";
 "Nicht jetzt" = "Pas maintenant";
 "Nicht mehr fragen" = "Ne plus demander";
 "Nicht sichern" = "Ne pas enregistrer";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Langage";
 "Sprache:" = "Langue :";
 "Sprachserver" = "Serveur de langage";
+"Später" = "Plus tard";
 "Stand" = "État";
 "Stand im letzten Commit" = "État au dernier commit";
 "Standard" = "Par défaut";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Effacer le terminal";
 "Terminal: {}" = "Terminal : {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Les terminaux et les agents tournent sur l’ordinateur que ssh atteint ainsi ; une copie sur ce Mac lit les fichiers. Git et les autres programmes du projet y tournent dès que vous l’autorisez.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Les terminaux et agents qui s’exécutent dans le serveur sur cet ordinateur s’arrêtent. Ses données sur l’ordinateur sont supprimées, y compris le jumelage avec iCloud.";
 "Test" = "Test";
 "Tests" = "Tests";
 "Text" = "Texte brut";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Rechercher le suivant";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Le fournisseur à déconnecter n’est pas clair. Déconnectez-vous avec « opencode auth logout » dans Terminal.";
 "Weniger zeigen" = "Afficher moins";
+"Wenn fertig" = "Une fois terminé";
 "Wer angemeldet ist, und abmelden" = "Qui est connecté, et déconnexion";
 "Werkzeug" = "Outil";
 "Werkzeug {}: {}, {}" = "Outil {} : {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Réduire/agrandir";
 "Zu prüfende Änderungen" = "Modifications à relire";
 "Zu viele Anfragen, der Anbieter bremst" = "Trop de demandes ; le fournisseur ralentit";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Trop d’opérations sur les fichiers sont en attente pour le moment. Vos modifications ne sont pas enregistrées et restent dans l’éditeur.";
 "Zugangs-Token" = "Jeton d’accès";
 "Zuletzt gemeldet: {}" = "Dernier relevé : {}";
 "Zum Anfang" = "Aller au début";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Supprimer {} éléments sur le serveur ?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} règles. Les règles de la session ou de l’organisation ne peuvent pas être modifiées ici.";
+"{} Server auf {} installieren?" = "Installer le serveur {} sur {} ?";
+"{} Server auf {} neu starten?" = "Redémarrer le serveur {} sur {} ?";
+"{} Server auf {} nicht entfernt" = "Serveur {} non supprimé de {}";
+"{} Server auf {} nicht installiert" = "Serveur {} non installé sur {}";
+"{} Server auf {} nicht neu gestartet" = "Serveur {} non redémarré sur {}";
+"{} Server von {} entfernen?" = "Supprimer le serveur {} de {} ?";
+"{} Server …" = "Serveur {}…";
 "{} Tage" = "{} jours";
 "{} Tokens" = "{} jetons";
 "{} Tokens Kontext" = "{} jetons de contexte";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} vus";
 "{} eingeschaltet" = "{} activé";
 "{} entfernen" = "Retirer {}";
+"{} entfernt ihn deshalb nicht." = "{} ne le supprime donc pas.";
 "{} enthält Binärdaten." = "{} contient des données binaires.";
 "{} erlaubt" = "{} autorisé";
 "{} frühere Einträge ausgeblendet" = "{} entrées précédentes masquées";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc pour y passer ou en revenir";
 "⌥ als Meta:" = "⌥ comme Meta :";
 "✗ Exit-Code {}" = "✗ Code de sortie {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Le compte n’existe plus sur le Mac.";

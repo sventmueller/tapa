@@ -31,6 +31,7 @@ mod checks;
 mod dictation;
 mod files;
 mod looks;
+mod memory_rounds;
 pub(crate) mod menus;
 mod modal;
 mod mouse;

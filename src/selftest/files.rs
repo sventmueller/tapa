@@ -177,7 +177,7 @@ fn path_in(window: &Window, argument: &str) -> PathBuf {
         .map_or(path.clone(), |workspace| workspace.base.join(&path))
 }
 
-fn open(window: &Window, argument: &str) {
+pub(super) fn open(window: &Window, argument: &str) {
     let path = path_in(window, argument);
     crate::editor_tab::open(window, &path);
     say!("open {}", path.display());

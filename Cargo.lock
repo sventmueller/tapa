@@ -1380,7 +1380,7 @@ dependencies = [
 
 [[package]]
 name = "ide-agent"
-version = "1.0.31"
+version = "1.0.40"
 dependencies = [
  "base64 0.23.1",
  "globset",
@@ -1398,6 +1398,7 @@ dependencies = [
  "serde_json",
  "similar",
  "splat-i18n",
+ "zeroize",
 ]
 
 [[package]]
@@ -1411,6 +1412,20 @@ dependencies = [
  "ide-workspace-hack",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "ide-agent-host"
+version = "1.0.0"
+dependencies = [
+ "ide-companion",
+ "ide-core",
+ "ide-git",
+ "ide-project",
+ "ide-session",
+ "ide-thread",
+ "ide-workspace-hack",
+ "splat-i18n",
 ]
 
 [[package]]
@@ -1512,7 +1527,7 @@ dependencies = [
 
 [[package]]
 name = "ide-lsp"
-version = "1.0.31"
+version = "1.0.40"
 dependencies = [
  "flate2",
  "ide-core",
@@ -1577,7 +1592,7 @@ dependencies = [
 
 [[package]]
 name = "ide-predict"
-version = "1.0.31"
+version = "1.0.40"
 dependencies = [
  "ide-core",
  "ide-lsp",
@@ -1586,6 +1601,7 @@ dependencies = [
  "ide-product",
  "ide-workspace-hack",
  "serde_json",
+ "sha2",
  "splat-i18n",
 ]
 
@@ -1600,7 +1616,7 @@ dependencies = [
 
 [[package]]
 name = "ide-product"
-version = "1.0.31"
+version = "1.0.40"
 dependencies = [
  "ide-workspace-hack",
 ]
@@ -1647,7 +1663,7 @@ dependencies = [
 
 [[package]]
 name = "ide-rpc"
-version = "1.0.31"
+version = "1.0.40"
 dependencies = [
  "ide-core",
  "ide-process",
@@ -1657,12 +1673,13 @@ dependencies = [
 
 [[package]]
 name = "ide-secrets"
-version = "1.0.31"
+version = "1.0.40"
 dependencies = [
  "ide-core",
  "ide-workspace-hack",
  "security-framework",
  "splat-i18n",
+ "zeroize",
 ]
 
 [[package]]
@@ -1680,8 +1697,10 @@ dependencies = [
  "ide-remote",
  "ide-thread",
  "ide-workspace-hack",
+ "serde",
  "serde_json",
  "splat-i18n",
+ "zeroize",
 ]
 
 [[package]]
@@ -1748,6 +1767,7 @@ dependencies = [
  "block2",
  "dispatch2",
  "ide-agent",
+ "ide-agent-host",
  "ide-core",
  "ide-process",
  "ide-remote",
@@ -1811,11 +1831,13 @@ dependencies = [
 name = "ide-ui-companion"
 version = "1.0.0"
 dependencies = [
+ "base64 0.23.1",
+ "ide-agent-host",
  "ide-cloud",
  "ide-companion",
  "ide-core",
  "ide-git",
- "ide-project",
+ "ide-session",
  "ide-thread",
  "ide-ui-agent",
  "ide-ui-common",
@@ -1881,7 +1903,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-export"
-version = "1.0.31"
+version = "1.0.40"
 dependencies = [
  "block2",
  "ide-core",
@@ -1951,7 +1973,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-lsp"
-version = "1.0.31"
+version = "1.0.40"
 dependencies = [
  "block2",
  "dispatch2",
@@ -2144,6 +2166,7 @@ dependencies = [
  "regex-automata",
  "regex-syntax",
  "rustix",
+ "rustls",
  "security-framework-sys",
  "serde",
  "serde_core",
@@ -2157,6 +2180,7 @@ dependencies = [
  "toml_datetime",
  "toml_parser",
  "toml_writer",
+ "typenum",
  "ureq",
  "winnow",
  "yoke",

@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {}에게 Copilot 구독이 없음";
 "Cursor" = "커서";
 "Dafür fehlt die Berechtigung." = "이 작업을 수행할 권한이 없습니다.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "계속 실행되게 하려면 해당 컴퓨터에서 ‘loginctl enable-linger’를 한 번 실행하십시오.";
 "Daneben öffnen" = "옆에 열기";
 "Darstellung" = "보기";
 "Darstellung:" = "표시:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "문서가 읽기 전용입니다.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "받아쓰기 필드가 더 이상 열려 있지 않습니다. 텍스트는 클립보드에 있습니다.";
 "Das Gedächtnis wird noch aufgebaut." = "메모리를 아직 구축하는 중입니다.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "이 계정은 더 이상 Mac에 없습니다.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "계정에 크레딧이나 적합한 요금제가 없습니다";
 "Das Konto ließ sich nicht anlegen." = "계정을 만들 수 없습니다.";
 "Das Modell hat die Antwort verweigert ({})." = "모델이 응답을 거부했습니다({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "검색 패턴이 유효하지 않습니다: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "터미널이 더 이상 Mac에서 열려 있지 않습니다.";
 "Das Terminal konnte nicht starten: {}" = "터미널을 시작할 수 없습니다: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "업데이트가 설치되었지만 서버는 아직 이전 버전으로 실행 중입니다.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{}의 인증서가 유효하지 않거나 신뢰할 수 없으므로 페이지를 불러오지 않습니다.";
 "Das ist ein Ordner, keine Datei." = "파일이 아니라 폴더입니다.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "OpenAI(sk-…) 또는 Groq(gsk_…)의 키가 아닙니다.";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "‘{}’ 엔드포인트가 더 이상 없습니다.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "스레드가 더 이상 Mac에 없습니다.";
 "Den letzten Zug zurücknehmen?" = "마지막 턴을 되돌리겠습니까?";
+"Den {} Server auf {} hat jemand anderes installiert" = "{} 서버는 다른 사람이 {}에 설치했습니다";
 "Denkaufwand:" = "추론 강도:";
 "Denken" = "생각";
 "Denkt …" = "생각 중…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "경로가 프로젝트 밖에 있습니다.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "계획이 실행되지 않고 에이전트가 멈춥니다";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "페이지를 표시하던 프로세스가 충돌했습니다.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "컴퓨터가 ~/.local/state에서 프로그램을 실행하지 않습니다. 폴더가 ‘noexec’로 마운트된 것으로 보입니다.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "원격이 푸시를 거부했습니다. 먼저 원격의 새로운 커밋을 풀하십시오.";
 "Der Remote ist nicht erreichbar." = "원격에 연결할 수 없습니다.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Console의 키는 이 Mac의 키체인에 그대로 남습니다.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "저장된 스레드가 다른 버전에서 왔습니다(포맷 {}).";
 "Der zu ersetzende Text steht nicht in {}." = "대체할 텍스트가 {}에 없습니다.";
 "Der zu ersetzende Text steht {}-mal in {}." = "대체할 텍스트가 {}번 나옵니다({}에서).";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "{} 서버는 {}에서 로그아웃하면 종료됩니다";
 "Details …" = "세부사항…";
 "Dev-Server" = "개발 서버";
 "Diagnosen am Zeilenende" = "줄 끝에 진단 표시";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "응답이 길이 제한에 도달했습니다.";
 "Die Antwort passt nicht zur Anfrage." = "답변이 요청과 맞지 않습니다.";
 "Die Anweisungen fehlen." = "지침이 없습니다.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Mac의 앱이 이 명령을 알지 못합니다.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "앱이 현재 사용 중입니다. 잠시 후 다시 시도하십시오.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{}의 작업이 {}(으)로 들어옵니다. 스레드가 커밋하지 않은 것은 앱이 먼저 해당 브랜치에 커밋합니다. 충돌은 그 후 다른 병합과 마찬가지로 해결합니다.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "녹음이 최대 길이에 도달했습니다.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "훅은 에이전트의 권한으로 명령을 실행합니다.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "충돌 1개. 편집기에서 해결한 다음 파일을 해결됨으로 표시하십시오.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "cmd+shift+t 같은 단축키를 입력하거나 ‘녹화’를 클릭하고 누르십시오. 여러 개는 공백으로 구분합니다.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "재시작하면 지금 서버에서 실행 중인 항목이 종료됩니다: {}.";
 "Ein Profil braucht einen Namen." = "프로파일에는 이름이 필요합니다.";
 "Ein Programm braucht einen Befehl." = "프로그램에 명령이 필요합니다.";
 "Ein Server im Netz braucht eine Adresse." = "네트워크 서버에 주소가 필요합니다.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "“{}”에서 상속됨";
 "Geerbt: {}" = "상속됨: {}";
 "Gehe zu Zeile" = "행으로 이동";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "현재 파일에 접근할 수 없습니다. 변경 사항은 저장되지 않았으며 편집기에 남아 있습니다.";
 "Gerade läuft nichts." = "실행 중인 항목이 없습니다.";
 "Gesendet. Nummer des Berichts: {}" = "보냈습니다. 보고서 번호: {}";
 "Gesendeten Inhalt zeigen" = "전송된 내용 보기";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "설치됨: 버전 {}";
 "Ja" = "예";
 "Jede Zeile läuft sofort als eigener Befehl." = "각 줄이 즉시 별도의 명령어로 실행됩니다.";
+"Jetzt neu starten" = "지금 재시작";
 "Kann" = "지원 기능";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{}의 API 키가 없습니다. 설정의 받아쓰기에서 입력하십시오.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "이미지를 붙여넣지 않음: “{}”이(가) 다른 컴퓨터에서 실행 중이며, 해당 컴퓨터는 이 경로를 알 수 없습니다.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "불러오기 중단";
 "Lange Zeilen umbrechen" = "긴 줄 줄바꿈";
 "Laufende Programme beenden?" = "실행 중인 프로그램을 종료하시겠습니까?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "실행 중인 터미널, 에이전트 및 작업 주문도 함께 종료됩니다.";
 "Laufzeit" = "실행 시간";
 "Leer bleibt der Name des Ordners." = "비워 두면 폴더 이름이 사용됩니다.";
 "Leeren" = "지우기";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "탭으로 들여쓰기";
 "Mit der iPhone-App verbinden" = "iPhone 앱과 연결";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Lowspeak가 실행 중이 아닐 때 fn으로 받아쓰기";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "서버가 있으면 연결이나 앱이 종료되어도 터미널과 에이전트가 해당 컴퓨터에서 계속 실행되며, iPhone은 Mac 없이도 서버에 연결할 수 있습니다. 프로그램은 해당 컴퓨터의 홈 폴더(~/.local/state)에 설치되며 필요할 때 자동으로 시작됩니다.";
 "Mit nicht versionierten Dateien" = "추적되지 않는 파일 포함";
 "Mittel" = "보통";
 "Modell" = "모델";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "찾을 수 없음: 터미널에서 claude를 설치하고 그곳에서 로그인하십시오";
 "Nicht gefunden: {}" = "찾을 수 없음: {}";
 "Nicht im geladenen Register" = "불러온 레지스트리에 없음";
+"Nicht installieren" = "설치 안 함";
 "Nicht jetzt" = "나중에";
 "Nicht mehr fragen" = "다시 묻지 않음";
 "Nicht sichern" = "저장 안 함";
@@ -1369,6 +1382,7 @@
 "Sprache" = "언어";
 "Sprache:" = "언어:";
 "Sprachserver" = "언어 서버";
+"Später" = "나중에";
 "Stand" = "상태";
 "Stand im letzten Commit" = "마지막 커밋의 상태";
 "Standard" = "기본값";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "터미널 지우기";
 "Terminal: {}" = "터미널: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "터미널과 에이전트는 ssh가 이렇게 연결하는 컴퓨터에서 실행됩니다. 파일은 이 Mac의 사본이 읽습니다. Git과 프로젝트의 다른 프로그램은 허용하면 그곳에서 실행됩니다.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "해당 서버에서 실행 중인 터미널과 에이전트가 종료됩니다. 컴퓨터에 있는 서버의 데이터는 iCloud와의 페어링을 포함하여 삭제됩니다.";
 "Test" = "테스트";
 "Tests" = "테스트";
 "Text" = "일반 텍스트";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "다음 찾기";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "어느 제공자에서 로그아웃해야 할지 불분명합니다. 터미널에서 ‘opencode auth logout’으로 로그아웃하십시오.";
 "Weniger zeigen" = "간단히 보기";
+"Wenn fertig" = "완료되면";
 "Wer angemeldet ist, und abmelden" = "로그인한 사용자 및 로그아웃";
 "Werkzeug" = "도구";
 "Werkzeug {}: {}, {}" = "도구 {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "확대/축소";
 "Zu prüfende Änderungen" = "검토할 변경 사항";
 "Zu viele Anfragen, der Anbieter bremst" = "요청이 너무 많아 제공자가 속도를 늦추고 있습니다";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "현재 대기 중인 파일 작업이 너무 많습니다. 변경 사항은 저장되지 않았으며 편집기에 남아 있습니다.";
 "Zugangs-Token" = "액세스 토큰";
 "Zuletzt gemeldet: {}" = "마지막 보고: {}";
 "Zum Anfang" = "맨 위로 스크롤";
@@ -1795,6 +1812,13 @@
 "{} M" = "{}M";
 "{} Objekte auf dem Server löschen?" = "서버에서 {}개 항목을 삭제하겠습니까?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "규칙 {}개. 세션 또는 조직의 규칙은 여기에서 변경할 수 없습니다.";
+"{} Server auf {} installieren?" = "{} 서버를 {}에 설치하겠습니까?";
+"{} Server auf {} neu starten?" = "{} 서버를 {}에서 재시작하겠습니까?";
+"{} Server auf {} nicht entfernt" = "{} 서버를 {}에서 제거하지 못함";
+"{} Server auf {} nicht installiert" = "{} 서버를 {}에 설치하지 못함";
+"{} Server auf {} nicht neu gestartet" = "{} 서버를 {}에서 재시작하지 못함";
+"{} Server von {} entfernen?" = "{} 서버를 {}에서 제거하겠습니까?";
+"{} Server …" = "{} 서버…";
 "{} Tage" = "{}일";
 "{} Tokens" = "{} 토큰";
 "{} Tokens Kontext" = "컨텍스트 {} 토큰";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} 확인함";
 "{} eingeschaltet" = "{} 켬";
 "{} entfernen" = "{} 제거";
+"{} entfernt ihn deshalb nicht." = "따라서 {}은(는) 서버를 제거하지 않습니다.";
 "{} enthält Binärdaten." = "{}에 바이너리 데이터가 있습니다.";
 "{} erlaubt" = "{} 허용됨";
 "{} frühere Einträge ausgeblendet" = "이전 항목 {}개 가려짐";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc로 초점을 맞추거나 벗어나기";
 "⌥ als Meta:" = "⌥를 Meta로 사용:";
 "✗ Exit-Code {}" = "✗ 종료 코드 {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "이 계정은 더 이상 Mac에 없습니다.";

@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: käyttäjällä {} ei ole Copilot-tilausta";
 "Cursor" = "Kohdistin";
 "Dafür fehlt die Berechtigung." = "Tähän puuttuu käyttöoikeus.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Jotta se jatkaa toimintaansa, suorita siellä kerran ”loginctl enable-linger”.";
 "Daneben öffnen" = "Avaa viereen";
 "Darstellung" = "Näytä";
 "Darstellung:" = "Näyttö:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Dokumentti on vain luettavissa.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Sanelun kenttä ei ole enää auki. Teksti on leikepöydällä.";
 "Das Gedächtnis wird noch aufgebaut." = "Muistia rakennetaan vielä.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Tiliä ei ole enää Macissa.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Tilillä ei ole saldoa tai tähän sopivaa tilausta";
 "Das Konto ließ sich nicht anlegen." = "Tiliä ei voitu luoda.";
 "Das Modell hat die Antwort verweigert ({})." = "Malli kieltäytyi vastaamasta ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Hakukuvio on virheellinen: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Pääte ei ole enää auki Macissa.";
 "Das Terminal konnte nicht starten: {}" = "Päätettä ei voitu käynnistää: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Päivitys on asennettu, mutta palvelin käyttää yhä vanhaa versiota.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Palvelimen {} varmenne on virheellinen tai siihen ei luoteta, joten sivua ei ladata.";
 "Das ist ein Ordner, keine Datei." = "Tämä on kansio, ei tiedosto.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Tämä ei ole OpenAI:n (sk-…) tai Groqin (gsk_…) avain.";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Päätepistettä ”{}” ei ole enää olemassa.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Ketjua ei ole enää Macissa.";
 "Den letzten Zug zurücknehmen?" = "Perutaanko viimeisin vuoro?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Joku muu on asentanut {}-palvelimen kohteeseen {}";
 "Denkaufwand:" = "Panostus:";
 "Denken" = "Ajattelu";
 "Denkt …" = "Ajattelee…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Polku on projektin ulkopuolella.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Suunnitelmaa ei toteuteta, ja agentti pysähtyy";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Sivua näyttänyt prosessi kaatui.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Tietokone ei suorita ohjelmia sijainnista ~/.local/state; kansio on luultavasti liitetty ”noexec”-asetuksella.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Etärepositorio hylkäsi pushin. Hae ensin sen uudet commitit (Pull).";
 "Der Remote ist nicht erreichbar." = "Etärepositorioon ei saada yhteyttä.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Consolen avain pysyy tämän Macin avainnipussa.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Tallennettu ketju on peräisin toisesta versiosta (muoto {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Korvattavaa tekstiä ei löydy tiedostosta {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Korvattava teksti esiintyy {} kertaa tiedostossa {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "{}-palvelin päättyy, kun kirjaudut ulos kohteesta {}";
 "Details …" = "Lisätiedot…";
 "Dev-Server" = "Kehityspalvelin";
 "Diagnosen am Zeilenende" = "Diagnostiikka rivin lopussa";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Vastaus saavutti pituusrajansa.";
 "Die Antwort passt nicht zur Anfrage." = "Vastaus ei sovi pyyntöön.";
 "Die Anweisungen fehlen." = "Ohjeet puuttuvat.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Macin appi ei tunne tätä komentoa.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Sovellus on juuri nyt varattu. Yritä hetken kuluttua uudelleen.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Haaran {} työ yhdistetään haaraan {}. Mitä ketju ei ole commitoinut, appi commitoi ensin sen haaraan. Ristiriidat ratkaiset sen jälkeen kuten minkä tahansa yhdistämisen yhteydessä.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Äänitys saavutti enimmäiskestonsa.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook suorittaa komentonsa agentin luvilla.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Yksi ristiriita. Ratkaise se editorissa ja merkitse tiedosto sitten ratkaistuksi.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Kirjoita oikotie, kuten cmd+shift+t, tai osoita ”Tallenna” ja paina sitä; erota useat välilyönneillä.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Uudelleenkäynnistys lopettaa sen, mitä siinä juuri nyt on käynnissä: {}.";
 "Ein Profil braucht einen Namen." = "Profiili tarvitsee nimen.";
 "Ein Programm braucht einen Befehl." = "Ohjelma tarvitsee komennon.";
 "Ein Server im Netz braucht eine Adresse." = "Verkossa oleva palvelin tarvitsee osoitteen.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Peritty profiilista ”{}”";
 "Geerbt: {}" = "Peritty: {}";
 "Gehe zu Zeile" = "Siirry riville";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Tiedostoja ei voi käyttää juuri nyt. Muutoksiasi ei ole tallennettu, ja ne pysyvät editorissa.";
 "Gerade läuft nichts." = "Mitään ei ole käynnissä.";
 "Gesendet. Nummer des Berichts: {}" = "Lähetetty. Raportin numero: {}";
 "Gesendeten Inhalt zeigen" = "Näytä lähetetty sisältö";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Asennettu: versio {}";
 "Ja" = "Kyllä";
 "Jede Zeile läuft sofort als eigener Befehl." = "Jokainen rivi suoritetaan heti omana komentonaan.";
+"Jetzt neu starten" = "Käynnistä uudelleen nyt";
 "Kann" = "Osaa";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Palvelulle {} ei ole API-avainta. Syötä se asetusten kohdassa Sanelu.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Kuvaa ei sijoitettu: ”{}” toimii toisella tietokoneella, joka ei tunne polkua.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Lopeta lataaminen";
 "Lange Zeilen umbrechen" = "Rivitä pitkät rivit";
 "Laufende Programme beenden?" = "Lopetetaanko käynnissä olevat ohjelmat?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Käynnissä olevat päätteet, agentit ja työtilaukset päättyvät sen mukana.";
 "Laufzeit" = "Kesto";
 "Leer bleibt der Name des Ordners." = "Jos kenttä on tyhjä, käytetään kansion nimeä.";
 "Leeren" = "Tyhjennä";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Sisennä sarkaimilla";
 "Mit der iPhone-App verbinden" = "Yhdistä iPhone-appiin";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Sanele fn-näppäimellä, kun Lowspeak ei ole käynnissä";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Sen ansiosta päätteet ja agentit jatkavat toimintaansa tietokoneella, kun yhteys tai appi päättyy, ja iPhone tavoittaa sen myös ilman Macia. Ohjelma tallennetaan siellä kotikansioosi (~/.local/state) ja käynnistyy tarvittaessa itsestään.";
 "Mit nicht versionierten Dateien" = "Sisällytä seuraamattomat tiedostot";
 "Mittel" = "Keskitaso";
 "Modell" = "Malli";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Ei löytynyt: asenna claude päätteessä ja kirjaudu siellä sisään";
 "Nicht gefunden: {}" = "Ei löytynyt: {}";
 "Nicht im geladenen Register" = "Ei ladatussa rekisterissä";
+"Nicht installieren" = "Älä asenna";
 "Nicht jetzt" = "Ei nyt";
 "Nicht mehr fragen" = "Älä kysy uudelleen";
 "Nicht sichern" = "Älä tallenna";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Kieli";
 "Sprache:" = "Kieli:";
 "Sprachserver" = "Kielipalvelin";
+"Später" = "Myöhemmin";
 "Stand" = "Tila";
 "Stand im letzten Commit" = "Tila viimeisimmässä commitissa";
 "Standard" = "Oletus";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Tyhjennä pääte";
 "Terminal: {}" = "Pääte: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Päätteet ja agentit toimivat tietokoneessa, johon ssh näin yhdistää; tämän Macin kopio lukee tiedostot. Git ja projektin muut ohjelmat toimivat siellä, kun sallit sen.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Siellä palvelimessa toimivat päätteet ja agentit päättyvät. Sen tiedot tietokoneella poistetaan, myös pari iCloudin kanssa.";
 "Test" = "Testi";
 "Tests" = "Testit";
 "Text" = "Pelkkä teksti";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Etsi seuraava";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "On epäselvää, mistä palveluntarjoajasta kirjaudutaan ulos. Kirjaudu ulos komennolla ”opencode auth logout” Päätteessä.";
 "Weniger zeigen" = "Näytä vähemmän";
+"Wenn fertig" = "Kun valmis";
 "Wer angemeldet ist, und abmelden" = "Kuka on kirjautunut, ja uloskirjautuminen";
 "Werkzeug" = "Työkalu";
 "Werkzeug {}: {}, {}" = "Työkalu {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Zoomaa";
 "Zu prüfende Änderungen" = "Katselmoitavat muutokset";
 "Zu viele Anfragen, der Anbieter bremst" = "Liian monta pyyntöä; palveluntarjoaja hidastaa";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Liian moni tiedostotoiminto odottaa juuri nyt. Muutoksiasi ei ole tallennettu, ja ne pysyvät editorissa.";
 "Zugangs-Token" = "Käyttötoken";
 "Zuletzt gemeldet: {}" = "Viimeksi ilmoitettu: {}";
 "Zum Anfang" = "Vieritä alkuun";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Poistetaanko {} kohdetta palvelimelta?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} sääntöä. Istunnosta tai organisaatiolta tulevia sääntöjä ei voi muuttaa tässä.";
+"{} Server auf {} installieren?" = "Asennetaanko {}-palvelin kohteeseen {}?";
+"{} Server auf {} neu starten?" = "Käynnistetäänkö {}-palvelin uudelleen kohteessa {}?";
+"{} Server auf {} nicht entfernt" = "{}-palvelinta ei poistettu kohteesta {}";
+"{} Server auf {} nicht installiert" = "{}-palvelinta ei asennettu kohteeseen {}";
+"{} Server auf {} nicht neu gestartet" = "{}-palvelinta ei käynnistetty uudelleen kohteessa {}";
+"{} Server von {} entfernen?" = "Poistetaanko {}-palvelin kohteesta {}?";
+"{} Server …" = "{}-palvelin…";
 "{} Tage" = "{} päivää";
 "{} Tokens" = "{} tokenia";
 "{} Tokens Kontext" = "{} tokenia kontekstia";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} katsottu";
 "{} eingeschaltet" = "{} päällä";
 "{} entfernen" = "Poista {}";
+"{} entfernt ihn deshalb nicht." = "Siksi {} ei poista sitä.";
 "{} enthält Binärdaten." = "{} sisältää binääridataa.";
 "{} erlaubt" = "{} sallittu";
 "{} frühere Einträge ausgeblendet" = "{} aiempaa merkintää kätketty";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc: siirry tähän tai pois";
 "⌥ als Meta:" = "⌥ Meta-näppäimenä:";
 "✗ Exit-Code {}" = "✗ Paluukoodi {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Tiliä ei ole enää Macissa.";

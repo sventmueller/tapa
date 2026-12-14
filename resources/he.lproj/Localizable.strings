@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: ל-{} אין מינוי ל-Copilot";
 "Cursor" = "סמן";
 "Dafür fehlt die Berechtigung." = "חסרה הרשאה לכך.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "כדי שימשיך לפעול, יש להריץ שם פעם אחת את ״loginctl enable-linger״.";
 "Daneben öffnen" = "פתיחה לצד";
 "Darstellung" = "תצוגה";
 "Darstellung:" = "תצוגה:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "המסמך מיועד לקריאה בלבד.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "שדה ההכתבה כבר אינו פתוח. המלל נמצא בלוח העריכה.";
 "Das Gedächtnis wird noch aufgebaut." = "הזיכרון עדיין נבנה.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "החשבון כבר לא קיים ב-Mac.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "בחשבון אין יתרה או תוכנית מתאימה";
 "Das Konto ließ sich nicht anlegen." = "לא ניתן היה ליצור את החשבון.";
 "Das Modell hat die Antwort verweigert ({})." = "המודל סירב לענות ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "תבנית החיפוש אינה חוקית: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "המסוף כבר אינו פתוח ב-Mac.";
 "Das Terminal konnte nicht starten: {}" = "לא ניתן היה להפעיל את המסוף: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "העדכון הותקן, אבל השרת עדיין פועל בגרסה הישנה.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "האישור של {} אינו תקף או אינו מהימן, ולכן העמוד לא נטען.";
 "Das ist ein Ordner, keine Datei." = "זוהי תיקייה, לא קובץ.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "זה אינו מפתח של OpenAI (sk-…)‎ או של Groq (gsk_…)‎.";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "נקודת הקצה ״{}״ כבר אינה קיימת.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "השרשור כבר אינו קיים ב-Mac.";
 "Den letzten Zug zurücknehmen?" = "לבטל את הסבב האחרון?";
+"Den {} Server auf {} hat jemand anderes installiert" = "את שרת {} ב-{} התקין מישהו אחר";
 "Denkaufwand:" = "מאמץ:";
 "Denken" = "חשיבה";
 "Denkt …" = "חושב…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "הנתיב נמצא מחוץ לפרויקט.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "התוכנית לא תבוצע, והסוכן ייעצר";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "התהליך שהציג את העמוד קרס.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "המחשב לא מריץ תוכנות מתוך ~/.local/state; כנראה שהתיקייה מחוברת עם ״noexec״.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "ה-Remote דחה את ה-Push. יש למשוך תחילה את ה-Commits החדשים שלו (Pull).";
 "Der Remote ist nicht erreichbar." = "לא ניתן להגיע ל-Remote.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "המפתח מ-Claude Console נשאר בצרור המפתחות של Mac זה.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "השרשור השמור נוצר בגירסה אחרת (פורמט {}).";
 "Der zu ersetzende Text steht nicht in {}." = "המלל להחלפה אינו נמצא ב-{}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "המלל להחלפה מופיע {} פעמים ב-{}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "שרת {} מסתיים כשמתנתקים מ-{}";
 "Details …" = "פרטים…";
 "Dev-Server" = "שרת פיתוח";
 "Diagnosen am Zeilenende" = "אבחונים בסוף השורה";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "התשובה הגיעה למגבלת האורך שלה.";
 "Die Antwort passt nicht zur Anfrage." = "התשובה אינה מתאימה לבקשה.";
 "Die Anweisungen fehlen." = "ההוראות חסרות.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "היישום ב-Mac אינו מכיר פקודה זו.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "היישום עסוק כרגע. יש לנסות שוב בעוד רגע.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "העבודה של {} תשולב ב-{}. את מה שהשרשור לא ביצע לו Commit, היישום יבצע לו Commit קודם ב-Branch שלו. התנגשויות נפתרות לאחר מכן כמו בכל מיזוג.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "ההקלטה הגיעה לאורך המרבי שלה.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "ה-Hook מריץ את הפקודה שלו עם ההרשאות של הסוכן.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "התנגשות אחת. יש לפתור אותה בעורך ולאחר מכן לסמן את הקובץ כנפתר.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "הקלידו קיצור כמו cmd+shift+t, או לחצו על ״הקלטה״ והקישו עליו; הפרידו בין כמה קיצורים ברווחים.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "הפעלה מחדש מסיימת את מה שרץ בו כרגע: {}.";
 "Ein Profil braucht einen Namen." = "לפרופיל נדרש שם.";
 "Ein Programm braucht einen Befehl." = "תוכנית צריכה פקודה.";
 "Ein Server im Netz braucht eine Adresse." = "שרת ברשת צריך כתובת.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "עובר בירושה מ־“{}”";
 "Geerbt: {}" = "בירושה: {}";
 "Gehe zu Zeile" = "מעבר לשורה";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "אין גישה לקבצים כרגע. השינויים שלך לא נשמרו ונשארים בעורך.";
 "Gerade läuft nichts." = "שום דבר לא פועל כרגע.";
 "Gesendet. Nummer des Berichts: {}" = "נשלח. מספר הדיווח: {}";
 "Gesendeten Inhalt zeigen" = "הצגת התוכן שנשלח";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "מותקן: גירסה {}";
 "Ja" = "כן";
 "Jede Zeile läuft sofort als eigener Befehl." = "כל שורה מופעלת מיד כפקודה נפרדת.";
+"Jetzt neu starten" = "הפעלה מחדש עכשיו";
 "Kann" = "יכול";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "אין מפתח API עבור {}. יש להזין אותו בהגדרות, תחת ״הכתבה״.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "לא הודבקה תמונה: “{}” פועל במחשב אחר, שאינו מכיר את הנתיב.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "עצירת הטעינה";
 "Lange Zeilen umbrechen" = "גלישת שורות ארוכות";
 "Laufende Programme beenden?" = "לסיים תוכניות פעילות?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "מסופים, סוכנים והזמנות עבודה שפועלים יסתיימו יחד איתו.";
 "Laufzeit" = "זמן ריצה";
 "Leer bleibt der Name des Ordners." = "אם השדה ריק, נעשה שימוש בשם התיקיה.";
 "Leeren" = "נקה";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "הזחה באמצעות טאבים";
 "Mit der iPhone-App verbinden" = "חיבור לאפליקציית ה-iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "הכתבה עם fn כל עוד Lowspeak אינו פועל";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "בזכותו מסופים וסוכנים ממשיכים לפעול במחשב כשהחיבור או האפליקציה מסתיימים, וה-iPhone מגיע אליו גם בלי Mac. התוכנה נשמרת שם בתיקיית הבית שלך (~/.local/state) ומופעלת מעצמה לפי הצורך.";
 "Mit nicht versionierten Dateien" = "כולל קבצים שאינם במעקב";
 "Mittel" = "בינוני";
 "Modell" = "מודל";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "לא נמצא: יש להתקין את claude במסוף ולהתחבר שם";
 "Nicht gefunden: {}" = "לא נמצא: {}";
 "Nicht im geladenen Register" = "לא נמצא במרשם שנטען";
+"Nicht installieren" = "לא להתקין";
 "Nicht jetzt" = "לא כעת";
 "Nicht mehr fragen" = "אל תשאל שוב";
 "Nicht sichern" = "לא לשמור";
@@ -1369,6 +1382,7 @@
 "Sprache" = "שפה";
 "Sprache:" = "שפה:";
 "Sprachserver" = "שרת שפה";
+"Später" = "מאוחר יותר";
 "Stand" = "מצב";
 "Stand im letzten Commit" = "המצב ב-Commit האחרון";
 "Standard" = "ברירת המחדל";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "נקה מסוף";
 "Terminal: {}" = "מסוף: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "מסופים וסוכנים פועלים במחשב שאליו ssh מגיע כך; עותק ב‑Mac הזה קורא את הקבצים. Git ושאר התוכניות של הפרויקט פועלים שם ברגע שתאפשר/י זאת.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "מסופים וסוכנים שפועלים שם בשרת יסתיימו. הנתונים שלו במחשב יימחקו, כולל הצימוד עם iCloud.";
 "Test" = "בדיקה";
 "Tests" = "בדיקות";
 "Text" = "טקסט פשוט";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "חפש את הבא";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "לא ברור מאיזה ספק יש להתנתק. יש להתנתק עם ״opencode auth logout״ במסוף.";
 "Weniger zeigen" = "הצגת פחות";
+"Wenn fertig" = "בסיום";
 "Wer angemeldet ist, und abmelden" = "מי מחובר, והתנתקות";
 "Werkzeug" = "כלי";
 "Werkzeug {}: {}, {}" = "כלי {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "הגדל/הקטן";
 "Zu prüfende Änderungen" = "שינויים לסקירה";
 "Zu viele Anfragen, der Anbieter bremst" = "יותר מדי בקשות; הספק מאט את הקצב";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "יותר מדי פעולות קבצים ממתינות כרגע. השינויים שלך לא נשמרו ונשארים בעורך.";
 "Zugangs-Token" = "טוקן גישה";
 "Zuletzt gemeldet: {}" = "דיווח אחרון: {}";
 "Zum Anfang" = "גלול להתחלה";
@@ -1795,6 +1812,13 @@
 "{} M" = "{}M";
 "{} Objekte auf dem Server löschen?" = "למחוק {} פריטים בשרת?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "כללים: {}. לא ניתן לשנות כאן כללים מהסשן או מהארגון.";
+"{} Server auf {} installieren?" = "להתקין את שרת {} ב-{}?";
+"{} Server auf {} neu starten?" = "להפעיל מחדש את שרת {} ב-{}?";
+"{} Server auf {} nicht entfernt" = "שרת {} לא הוסר מ-{}";
+"{} Server auf {} nicht installiert" = "שרת {} לא הותקן ב-{}";
+"{} Server auf {} nicht neu gestartet" = "שרת {} לא הופעל מחדש ב-{}";
+"{} Server von {} entfernen?" = "להסיר את שרת {} מ-{}?";
+"{} Server …" = "שרת {}…";
 "{} Tage" = "‏{} ימים";
 "{} Tokens" = "{} טוקנים";
 "{} Tokens Kontext" = "{} טוקנים בהקשר";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "נצפו {}";
 "{} eingeschaltet" = "הפעלת {}";
 "{} entfernen" = "הסרת {}";
+"{} entfernt ihn deshalb nicht." = "לכן {} לא מסיר אותו.";
 "{} enthält Binärdaten." = "הקובץ {} מכיל נתונים בינאריים.";
 "{} erlaubt" = "השימוש ב-{} אושר";
 "{} frühere Einträge ausgeblendet" = "{} רשומות קודמות הוסתרו";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "‏‎⌘Esc למיקוד או ליציאה";
 "⌥ als Meta:" = "⌥ כ־Meta:";
 "✗ Exit-Code {}" = "✗ קוד יציאה {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "החשבון כבר לא קיים ב-Mac.";

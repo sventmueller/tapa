@@ -8,9 +8,9 @@ use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
     NSAccessibility, NSColor, NSFont, NSFontAttributeName, NSImageScaling, NSImageView, NSLayoutAttribute,
     NSScrollView, NSSplitViewController, NSSplitViewItem, NSStackView, NSStringDrawing, NSTabViewController,
-    NSTabViewControllerTabStyle, NSTabViewItem, NSTableCellView, NSTableColumn, NSTableView, NSTableViewRowSizeStyle,
-    NSTableViewStyle, NSTextField, NSUserInterfaceLayoutOrientation, NSView, NSViewController,
-    NSViewControllerTransitionOptions, NSWindow, NSWindowStyleMask, NSWindowTitleVisibility,
+    NSTabViewControllerTabStyle, NSTabViewItem, NSTableCellView, NSTableColumn, NSTableView, NSTableViewStyle,
+    NSTextField, NSUserInterfaceLayoutOrientation, NSView, NSViewController, NSViewControllerTransitionOptions,
+    NSWindow, NSWindowStyleMask, NSWindowTitleVisibility,
 };
 use objc2_foundation::{NSDictionary, NSEdgeInsets, NSIndexSet, NSPoint, NSSize, NSString};
 use splat_i18n::t;
@@ -18,7 +18,8 @@ use splat_i18n::t;
 use super::Pane;
 use super::layout::{self, MARGIN, WIDTH};
 use super::target::Target;
-use ide_ui_common::util::{activate, fixed_size, label, ns};
+use ide_ui_common::ui_size::{self, Aspect};
+use ide_ui_common::util::{Observation, activate, fixed_size, label, ns};
 
 /// The width of a page with its margins and the room of a scroller beside it.
 const PAGE_WIDTH: f64 = WIDTH + 2.0 * MARGIN + 16.0;
@@ -42,6 +43,8 @@ pub(super) struct Parts {
     pub(super) table: Retained<NSTableView>,
     pub(super) list: Retained<NSScrollView>,
     pub(super) _split: Retained<NSSplitViewController>,
+    /// Keep what the pages build later at the interface size.
+    _watches: Vec<Observation>,
 }
 
 /// The window with a page for each of `views`, in the order of [`Pane::ALL`], and `notice` above the pages.
@@ -49,24 +52,30 @@ pub(super) fn build(mtm: MainThreadMarker, target: &Target, views: &[Retained<NS
     let tabs = NSTabViewController::new(mtm);
     tabs.setTabStyle(NSTabViewControllerTabStyle::Unspecified);
     tabs.setTransitionOptions(NSViewControllerTransitionOptions::None);
-    for (pane, view) in Pane::ALL.iter().zip(views) {
-        add_page(&tabs, *pane, view);
-    }
+    let watches = Pane::ALL
+        .iter()
+        .zip(views)
+        .map(|(pane, view)| add_page(&tabs, *pane, view))
+        .collect();
     let (table, list) = sidebar(mtm, target);
     let split = NSSplitViewController::new(mtm);
     let side_controller = NSViewController::new(mtm);
     side_controller.setView(&holding(mtm, &list));
-    let width = sidebar_width();
     let side = NSSplitViewItem::sidebarWithViewController(&side_controller);
     side.setCanCollapse(false);
-    side.setMinimumThickness(width);
-    side.setMaximumThickness(width);
+    ui_size::keep(&*side, Aspect::Length, |side| {
+        let width = sidebar_width();
+        side.setMinimumThickness(width);
+        side.setMaximumThickness(width);
+    });
     split.addSplitViewItem(&side);
     let pages = NSViewController::new(mtm);
     pages.addChildViewController(&tabs);
     pages.setView(&with_notice(mtm, notice, &tabs.view()));
     let content = NSSplitViewItem::splitViewItemWithViewController(&pages);
-    content.setMinimumThickness(PAGE_WIDTH);
+    ui_size::keep(&*content, Aspect::Length, |content| {
+        content.setMinimumThickness(ui_size::scaled(PAGE_WIDTH))
+    });
     split.addSplitViewItem(&content);
     let window = NSWindow::windowWithContentViewController(&split);
     window.setStyleMask(
@@ -77,8 +86,8 @@ pub(super) fn build(mtm: MainThreadMarker, target: &Target, views: &[Retained<NS
     );
     window.setTitleVisibility(NSWindowTitleVisibility::Hidden);
     window.setTitlebarAppearsTransparent(true);
-    window.setContentMinSize(NSSize::new(width + PAGE_WIDTH, MIN_HEIGHT));
-    window.setContentSize(NSSize::new(width + PAGE_WIDTH, HEIGHT));
+    window.setContentSize(NSSize::new(natural_width(), HEIGHT));
+    follow_width(&window);
     // SAFETY: The settings keep their own reference, so closing must not release the window under them.
     unsafe { window.setReleasedWhenClosed(false) };
     window.setDelegate(Some(ProtocolObject::from_ref(target)));
@@ -88,7 +97,29 @@ pub(super) fn build(mtm: MainThreadMarker, target: &Target, views: &[Retained<NS
         table,
         list,
         _split: split,
+        _watches: watches,
     }
+}
+
+/// The window's width with the sidebar showing every pane's title whole and a page beside it, at the interface size.
+fn natural_width() -> f64 {
+    sidebar_width() + ui_size::scaled(PAGE_WIDTH)
+}
+
+/// Keeps `window` no narrower than its sidebar and a page at the interface size, and as wide as they are while the user
+/// did not widen it; the list then lines up with the page's first heading again.
+fn follow_width(window: &NSWindow) {
+    let shown = std::cell::Cell::new(natural_width());
+    ui_size::keep(window, Aspect::Layout, move |window| {
+        let width = natural_width();
+        window.setContentMinSize(NSSize::new(width, MIN_HEIGHT));
+        let size = window.contentRectForFrameRect(window.frame()).size;
+        if size.width < width || (size.width - shown.get()).abs() < 1.0 {
+            window.setContentSize(NSSize::new(width, size.height));
+        }
+        shown.set(width);
+        super::align_open();
+    });
 }
 
 /// `notice` over the pages, taking no room while it is hidden.
@@ -120,6 +151,7 @@ pub(super) fn notice(mtm: MainThreadMarker) -> Retained<NSTextField> {
     notice.setTextColor(Some(&NSColor::systemOrangeColor()));
     notice.setFont(Some(&NSFont::systemFontOfSize(NSFont::smallSystemFontSize())));
     notice.setPreferredMaxLayoutWidth(WIDTH);
+    ide_ui_common::scale::follow(&notice);
     notice
 }
 
@@ -136,9 +168,9 @@ fn holding(mtm: MainThreadMarker, list: &NSScrollView) -> Retained<NSView> {
     view
 }
 
-/// The sidebar's width at which every pane's title shows whole.
+/// The sidebar's width at which every pane's title shows whole, at the interface size.
 fn sidebar_width() -> f64 {
-    let font = NSFont::systemFontOfSize(NSFont::systemFontSize());
+    let font = ui_size::system(NSFont::systemFontSize());
     let attributes = NSDictionary::<NSString, AnyObject>::from_retained_objects(
         &[ide_ui_common::constant!(NSFontAttributeName)],
         &[font.into()],
@@ -148,13 +180,14 @@ fn sidebar_width() -> f64 {
         // SAFETY: The attributes hold a font, as the method expects.
         .map(|pane| unsafe { ns(pane.title()).sizeWithAttributes(Some(&attributes)) }.width)
         .fold(0.0, f64::max);
-    (widest + ICON + ICON_GAP + 2.0 * ROW_PADDING + SIDEBAR_MARGIN)
+    (widest + ui_size::scaled(ICON + ICON_GAP + 2.0 * ROW_PADDING + SIDEBAR_MARGIN))
         .ceil()
-        .max(SIDEBAR_MIN)
+        .max(ui_size::scaled(SIDEBAR_MIN))
 }
 
-/// Adds the page of `pane` as a tab, with the page's margins, in a scroll view that shows it from its top.
-fn add_page(tabs: &NSTabViewController, pane: Pane, content: &NSView) {
+/// Adds the page of `pane` as a tab, with the page's margins, in a scroll view that shows it from its top, at the
+/// interface size and following it in what the page builds later.
+fn add_page(tabs: &NSTabViewController, pane: Pane, content: &NSView) -> Observation {
     let mtm = tabs.mtm();
     let view = layout::page(mtm, content);
     let document = ide_ui_common::util::flipped(mtm);
@@ -185,13 +218,14 @@ fn add_page(tabs: &NSTabViewController, pane: Pane, content: &NSView) {
     let item = NSTabViewItem::tabViewItemWithViewController(&controller);
     item.setLabel(&ns(pane.title()));
     tabs.addTabViewItem(&item);
+    ide_ui_common::scale::follow(&view);
+    ide_ui_common::scale::watch(&view)
 }
 
 fn sidebar(mtm: MainThreadMarker, target: &Target) -> (Retained<NSTableView>, Retained<NSScrollView>) {
     let table = NSTableView::new(mtm);
     table.setStyle(NSTableViewStyle::SourceList);
-    table.setRowSizeStyle(NSTableViewRowSizeStyle::Custom);
-    table.setRowHeight(SIDEBAR_ROW);
+    ui_size::follow_rows(&table, SIDEBAR_ROW);
     table.setHeaderView(None);
     table.addTableColumn(&NSTableColumn::initWithIdentifier(
         NSTableColumn::alloc(mtm),
@@ -236,7 +270,9 @@ pub(super) fn sidebar_cell(mtm: MainThreadMarker, pane: Pane) -> Retained<NSView
             .constraintLessThanOrEqualToAnchor(&cell.trailingAnchor()),
         text.centerYAnchor().constraintEqualToAnchor(&cell.centerYAnchor()),
     ]);
-    cell.into_super()
+    let cell = cell.into_super();
+    ide_ui_common::scale::follow(&cell);
+    cell
 }
 
 impl Parts {
@@ -249,6 +285,9 @@ impl Parts {
         }
         if self.tabs.selectedTabViewItemIndex() != row {
             self.tabs.setSelectedTabViewItemIndex(row);
+            if let Some(page) = self.page(pane) {
+                ide_ui_common::scale::follow(&page);
+            }
         }
         self.window.setTitle(&ns(pane.title()));
     }
@@ -284,8 +323,8 @@ impl Parts {
             rect.origin.y + rect.size.height
         };
         let clip = page.contentView();
-        let room_above_page = clip.contentInsets().top + layout::TOP;
-        let font = NSFont::boldSystemFontOfSize(NSFont::systemFontSize());
+        let room_above_page = clip.contentInsets().top + ui_size::scaled(layout::TOP);
+        let font = NSFont::boldSystemFontOfSize(ui_size::scaled(NSFont::systemFontSize()));
         let first_row = self.table.rectOfRow(0).origin.y;
         let inset = room_above_page + font.ascender() - font.capHeight() - first_row + top(&self.list) - top(&page);
         self.list.setContentInsets(NSEdgeInsets {

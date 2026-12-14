@@ -17,9 +17,13 @@ thread_local! {
     static STATE: OnceCell<Rc<ide_ui_browser::State>> = const { OnceCell::new() };
 }
 
+pub(crate) fn state() -> Rc<ide_ui_browser::State> {
+    STATE.with(|state| state.get_or_init(Rc::default).clone())
+}
+
 impl ide_ui_browser::Host for BrowserHost {
     fn state(&self) -> Rc<ide_ui_browser::State> {
-        STATE.with(|state| state.get_or_init(Rc::default).clone())
+        state()
     }
 
     fn search_engine(&self) -> term_config::SearchEngine {

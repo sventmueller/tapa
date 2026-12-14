@@ -4,7 +4,7 @@
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message};
-use objc2_app_kit::{NSResponder, NSView, NSWindow, NSWindowTitleVisibility, NSWindowToolbarStyle};
+use objc2_app_kit::{NSResponder, NSView, NSWindow, NSWindowStyleMask, NSWindowTitleVisibility, NSWindowToolbarStyle};
 use objc2_foundation::{NSAttributedString, NSRect, NSString};
 
 use super::{TabNsWindow, TabWindow, make_ns_window, tabbing_identifier};
@@ -45,8 +45,28 @@ pub(in crate::window) fn trade(a: &TabWindow, b: &TabWindow) {
 /// Closes `window`, emptied by a tab that moved out, without telling a delegate.
 pub(in crate::window) fn discard(window: &NSWindow) {
     window.setDelegate(None);
-    // A window closed within a full-screen tab group can stay in it as the selected tab, empty and taking no input.
-    ide_ui_workspaces::swap::hide(window);
+    let full_screen_group = window.tabbedWindows().filter(|tabbed| {
+        tabbed.len() > 1
+            && tabbed
+                .iter()
+                .any(|member| member.styleMask().contains(NSWindowStyleMask::FullScreen))
+    });
+    let Some(tabbed) = full_screen_group else {
+        // A window closed within a tab group can stay in it as the selected tab, empty and taking no input.
+        ide_ui_workspaces::swap::hide(window);
+        window.close();
+        return;
+    };
+    // Taken out of a full-screen tab group, a window gets a full-screen Space of its own from macOS, whose tile stays in
+    // front of the Space as a still picture; closed as a tab other than the selected one, it just leaves the tab bar.
+    if let Some(group) = window.tabGroup()
+        && group
+            .selectedWindow()
+            .is_some_and(|selected| std::ptr::eq(&*selected, window))
+        && let Some(other) = tabbed.iter().find(|member| !std::ptr::eq(&**member, window))
+    {
+        group.setSelectedWindow(Some(&other));
+    }
     window.close();
 }
 
@@ -146,7 +166,13 @@ impl TabWindow {
         let separator_follows = window.toolbar().is_some_and(|toolbar| {
             toolbar.items().iter().any(|item| {
                 item.downcast::<objc2_app_kit::NSTrackingSeparatorToolbarItem>()
-                    .is_ok_and(|separator| separator.splitView() == self.split.splitView())
+                    .is_ok_and(|separator| {
+                        // SAFETY: `splitView` is a weak property that is nil once its split view is gone, which the
+                        // generated getter would panic on.
+                        let followed: Option<Retained<objc2_app_kit::NSSplitView>> =
+                            unsafe { objc2::msg_send![&*separator, splitView] };
+                        followed.is_some_and(|followed| followed == self.split.splitView())
+                    })
             })
         });
         separator_follows

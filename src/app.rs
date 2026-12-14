@@ -39,7 +39,7 @@ define_class!(
             guarded((), || {
                 ide_core::startup::mark("launched");
                 crate::window::spoken_tab::install();
-                crate::window::watch_memory(self.mtm());
+                crate::memory::start();
                 let restored = crate::restore::reopen();
                 ide_core::startup::mark("restored");
                 if !restored && !self.ivars().opened_at_launch.get() {
@@ -63,6 +63,8 @@ define_class!(
                         crate::settings_sync::launched();
                     });
                 });
+                let traffic = ide_core::logs_dir().join(ide_claude::record::FOLDER);
+                let _ = ide_core::lane::DISK.try_run(move || ide_claude::record::prune(&traffic));
                 // The start peaks at about twice what the app then holds.
                 ide_core::memory::give_back_soon();
                 #[cfg(feature = "selftest")]

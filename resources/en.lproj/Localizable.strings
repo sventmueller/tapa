@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} has no Copilot subscription";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Permission is missing for this.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "To keep it running, run “loginctl enable-linger” there once.";
 "Daneben öffnen" = "Open to the Side";
 "Darstellung" = "View";
 "Darstellung:" = "Display:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "The document is read-only.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "The field of the dictation is no longer open. The text is on the clipboard.";
 "Das Gedächtnis wird noch aufgebaut." = "The memory is still being built.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "The account no longer exists on the Mac.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "The account has no credit or no plan for this";
 "Das Konto ließ sich nicht anlegen." = "The account could not be created.";
 "Das Modell hat die Antwort verweigert ({})." = "The model declined to answer ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "The search pattern is invalid: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "The terminal is no longer open on the Mac.";
 "Das Terminal konnte nicht starten: {}" = "The terminal could not start: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "The update is installed, but the server still runs the old version.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "The certificate of {} is invalid or not trusted, so the page doesn’t load.";
 "Das ist ein Ordner, keine Datei." = "This is a folder, not a file.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "That is not a key from OpenAI (sk-…) or Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "The endpoint “{}” no longer exists.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "The thread no longer exists on the Mac.";
 "Den letzten Zug zurücknehmen?" = "Undo the last turn?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Someone else installed the {} Server on {}";
 "Denkaufwand:" = "Effort:";
 "Denken" = "Thinking";
 "Denkt …" = "Thinking…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "The path lies outside the project.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "The plan is not carried out and the agent stops";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "The process that showed the page crashed.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "The machine doesn’t run programs from ~/.local/state; the folder is probably mounted “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "The remote rejected the push. Pull its new commits first.";
 "Der Remote ist nicht erreichbar." = "The remote cannot be reached.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "The key from the Claude Console stays in this Mac's keychain.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "The stored thread comes from another version (format {}).";
 "Der zu ersetzende Text steht nicht in {}." = "The text to replace is not in {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "The text to replace occurs {} times in {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "The {} Server ends when you log out of {}";
 "Details …" = "Details…";
 "Dev-Server" = "Dev Server";
 "Diagnosen am Zeilenende" = "Diagnostics at Line End";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "The answer reached its length limit.";
 "Die Antwort passt nicht zur Anfrage." = "The answer doesn't fit the request.";
 "Die Anweisungen fehlen." = "The instructions are missing.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "The app on the Mac does not know this command.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "The app is busy right now. Try again in a moment.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "The work of {} comes into {}. What the thread did not commit, the app commits on its branch first. You resolve conflicts afterwards as with any merge.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "The recording reached its maximum length.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "A hook runs its command with the agent’s permissions.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "One conflict. Resolve it in the editor, then mark the file as resolved.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Type a shortcut such as cmd+shift+t, or click Record and press it; separate several with spaces.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "A restart ends what runs in it right now: {}.";
 "Ein Profil braucht einen Namen." = "A profile needs a name.";
 "Ein Programm braucht einen Befehl." = "A program needs a command.";
 "Ein Server im Netz braucht eine Adresse." = "A server on the network needs an address.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Inherited from “{}”";
 "Geerbt: {}" = "Inherited: {}";
 "Gehe zu Zeile" = "Go to Line";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "No file access is possible right now. Your changes are not saved and stay in the editor.";
 "Gerade läuft nichts." = "Nothing is running.";
 "Gesendet. Nummer des Berichts: {}" = "Sent. Report number: {}";
 "Gesendeten Inhalt zeigen" = "Show Sent Content";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Installed: version {}";
 "Ja" = "Yes";
 "Jede Zeile läuft sofort als eigener Befehl." = "Each line runs at once as its own command.";
+"Jetzt neu starten" = "Restart Now";
 "Kann" = "Can";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "No API key for {}. Enter one in Settings under Dictation.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "No image pasted: “{}” runs on another computer, which does not know the path.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Stop Loading";
 "Lange Zeilen umbrechen" = "Wrap long lines";
 "Laufende Programme beenden?" = "End running programs?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Running terminals, agents and orders end with it.";
 "Laufzeit" = "Runtime";
 "Leer bleibt der Name des Ordners." = "If left empty, the folder’s name is used.";
 "Leeren" = "Clear";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Indent Using Tabs";
 "Mit der iPhone-App verbinden" = "Connect to the iPhone App";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dictate with fn while Lowspeak is not running";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "With it, terminals and agents keep running on the machine when the connection or the app ends, and the iPhone reaches it even without a Mac. The program goes into your home folder there (~/.local/state) and starts by itself when needed.";
 "Mit nicht versionierten Dateien" = "Include Untracked Files";
 "Mittel" = "Medium";
 "Modell" = "Model";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Not found: install claude in a terminal and sign in there";
 "Nicht gefunden: {}" = "Not found: {}";
 "Nicht im geladenen Register" = "Not in the loaded registry";
+"Nicht installieren" = "Don’t Install";
 "Nicht jetzt" = "Not Now";
 "Nicht mehr fragen" = "Don’t ask again";
 "Nicht sichern" = "Don’t Save";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Language";
 "Sprache:" = "Language:";
 "Sprachserver" = "Language server";
+"Später" = "Later";
 "Stand" = "State";
 "Stand im letzten Commit" = "As in the last commit";
 "Standard" = "Default";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Clear Terminal";
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminals and agents run on the computer ssh reaches this way; a copy on this Mac reads the files. Git and the project’s other programs run there once you allow it.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminals and agents running in the server there end. Its data on the machine is deleted, including the pairing with iCloud.";
 "Test" = "Test";
 "Tests" = "Tests";
 "Text" = "Plain Text";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Find Next";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "It's unclear which provider to sign out of. Sign out with “opencode auth logout” in Terminal.";
 "Weniger zeigen" = "Show Less";
+"Wenn fertig" = "When Done";
 "Wer angemeldet ist, und abmelden" = "Who is signed in, and signing out";
 "Werkzeug" = "Tool";
 "Werkzeug {}: {}, {}" = "Tool {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Zoom";
 "Zu prüfende Änderungen" = "Changes to Review";
 "Zu viele Anfragen, der Anbieter bremst" = "Too many requests; the provider is slowing down";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Too many file operations are waiting right now. Your changes are not saved and stay in the editor.";
 "Zugangs-Token" = "Access token";
 "Zuletzt gemeldet: {}" = "Last reported: {}";
 "Zum Anfang" = "Scroll to Top";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Delete {} items on the server?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} rules. Rules from the session or from the organisation can’t be changed here.";
+"{} Server auf {} installieren?" = "Install {} Server on {}?";
+"{} Server auf {} neu starten?" = "Restart {} Server on {}?";
+"{} Server auf {} nicht entfernt" = "{} Server Not Removed from {}";
+"{} Server auf {} nicht installiert" = "{} Server Not Installed on {}";
+"{} Server auf {} nicht neu gestartet" = "{} Server Not Restarted on {}";
+"{} Server von {} entfernen?" = "Remove {} Server from {}?";
+"{} Server …" = "{} Server…";
 "{} Tage" = "{} days";
 "{} Tokens" = "{} tokens";
 "{} Tokens Kontext" = "{} tokens of context";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} viewed";
 "{} eingeschaltet" = "{} on";
 "{} entfernen" = "Remove {}";
+"{} entfernt ihn deshalb nicht." = "So {} does not remove it.";
 "{} enthält Binärdaten." = "{} holds binary data.";
 "{} erlaubt" = "{} allowed";
 "{} frühere Einträge ausgeblendet" = "{} earlier entries hidden";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc to focus or leave";
 "⌥ als Meta:" = "⌥ as Meta:";
 "✗ Exit-Code {}" = "✗ Exit code {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "The account no longer exists on the Mac.";

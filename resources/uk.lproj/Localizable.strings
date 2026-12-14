@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: у {} немає підписки на Copilot";
 "Cursor" = "Курсор";
 "Dafür fehlt die Berechtigung." = "Для цього немає дозволу.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Щоб він працював далі, виконайте там один раз «loginctl enable-linger».";
 "Daneben öffnen" = "Відкрити поруч";
 "Darstellung" = "Перегляд";
 "Darstellung:" = "Відображення:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Документ доступний лише для читання.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Поле диктування вже закрито. Текст у буфері обміну.";
 "Das Gedächtnis wird noch aufgebaut." = "Памʼять ще формується.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Цього облікового запису на Mac більше немає.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Обліковий запис не має коштів або відповідного тарифу";
 "Das Konto ließ sich nicht anlegen." = "Не вдалося створити обліковий запис.";
 "Das Modell hat die Antwort verweigert ({})." = "Модель відмовилася відповідати ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Недійсний шаблон пошуку: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Термінал на Mac більше не відкритий.";
 "Das Terminal konnte nicht starten: {}" = "Не вдалося запустити термінал: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Оновлення встановлено, але сервер досі працює на старій версії.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Сертифікат {} недійсний або ненадійний, тому сторінка не завантажується.";
 "Das ist ein Ordner, keine Datei." = "Це папка, а не файл.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Це не ключ OpenAI (sk-…) і не ключ Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Кінцевої точки «{}» більше не існує.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Чату на Mac більше не існує.";
 "Den letzten Zug zurücknehmen?" = "Скасувати останній хід?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Сервер {} на {} інсталював хтось інший";
 "Denkaufwand:" = "Зусилля:";
 "Denken" = "Міркування";
 "Denkt …" = "Міркує…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Шлях лежить поза проєктом.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "План не буде виконано, агент зупиниться";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Процес, що показував сторінку, аварійно завершився.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Компʼютер не запускає програми з ~/.local/state; імовірно, папку підключено з параметром «noexec».";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Віддалений репозиторій відхилив push. Спершу отримайте його нові коміти (pull).";
 "Der Remote ist nicht erreichbar." = "Віддалений репозиторій недоступний.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Ключ із Claude Console залишається у вʼязці цього Mac.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Збережений чат походить з іншої версії (формат {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Текст для заміни не знайдено в {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Текст для заміни трапляється кілька разів ({}) у {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "Сервер {} завершується, коли ви виходите з системи на {}";
 "Details …" = "Деталі…";
 "Dev-Server" = "Сервер розробки";
 "Diagnosen am Zeilenende" = "Діагностика в кінці рядка";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Відповідь досягла обмеження довжини.";
 "Die Antwort passt nicht zur Anfrage." = "Відповідь не підходить до запиту.";
 "Die Anweisungen fehlen." = "Інструкції відсутні.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Програма на Mac не знає цієї команди.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Програма зараз зайнята. Повторіть спробу за мить.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Робота з {} переходить у {}. Те, що чат не закомітив, програма спершу закомітить у його гілці. Конфлікти ви потім розвʼязуєте, як і під час будь-якого злиття.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Запис досяг максимальної тривалості.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Хук виконує команду з дозволами агента.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Один конфлікт. Розвʼяжіть його в редакторі, а потім позначте файл як розвʼязаний.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Введіть скорочення, наприклад cmd+shift+t, або натисніть «Записати» й натисніть його; кілька розділяйте пробілами.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Перезапуск завершить те, що зараз у ньому виконується: {}.";
 "Ein Profil braucht einen Namen." = "Профіль повинен мати назву.";
 "Ein Programm braucht einen Befehl." = "Програмі потрібна команда.";
 "Ein Server im Netz braucht eine Adresse." = "Серверу в мережі потрібна адреса.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Успадковано від профілю «{}»";
 "Geerbt: {}" = "Успадковано: {}";
 "Gehe zu Zeile" = "Перейти до рядка";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Зараз доступ до файлів неможливий. Ваші зміни не збережено, вони залишаються в редакторі.";
 "Gerade läuft nichts." = "Зараз нічого не виконується.";
 "Gesendet. Nummer des Berichts: {}" = "Надіслано. Номер звіту: {}";
 "Gesendeten Inhalt zeigen" = "Показати надісланий вміст";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Інстальовано: версія {}";
 "Ja" = "Так";
 "Jede Zeile läuft sofort als eigener Befehl." = "Кожен рядок одразу виконується як окрема команда.";
+"Jetzt neu starten" = "Перезапустити зараз";
 "Kann" = "Уміє";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Немає ключа API для {}. Введіть його в параметрах, у розділі «Диктування».";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Зображення не вставлено: «{}» працює на іншому комп’ютері, якому цей шлях невідомий.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Зупинити завантаження";
 "Lange Zeilen umbrechen" = "Переносити довгі рядки";
 "Laufende Programme beenden?" = "Завершити запущені програми?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Запущені термінали, агенти й замовлення завершаться разом із ним.";
 "Laufzeit" = "Час виконання";
 "Leer bleibt der Name des Ordners." = "Якщо поле порожнє, використовується назва папки.";
 "Leeren" = "Очистити";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Відступ табуляцією";
 "Mit der iPhone-App verbinden" = "Під'єднати до програми для iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Диктувати з fn, коли Lowspeak не запущено";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "З ним термінали й агенти продовжують працювати на компʼютері, коли зʼєднання або програма завершується, а iPhone досягає його навіть без Mac. Програма розміщується у вашій домашній папці на тому компʼютері (~/.local/state) і за потреби запускається сама.";
 "Mit nicht versionierten Dateien" = "Разом із невідстежуваними файлами";
 "Mittel" = "Середня";
 "Modell" = "Модель";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Не знайдено: інсталюйте claude у Терміналі й увійдіть там";
 "Nicht gefunden: {}" = "Не знайдено: {}";
 "Nicht im geladenen Register" = "Немає в завантаженому реєстрі";
+"Nicht installieren" = "Не інсталювати";
 "Nicht jetzt" = "Не зараз";
 "Nicht mehr fragen" = "Більше не питати";
 "Nicht sichern" = "Не зберігати";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Мова";
 "Sprache:" = "Мова:";
 "Sprachserver" = "Мовний сервер";
+"Später" = "Пізніше";
 "Stand" = "Стан";
 "Stand im letzten Commit" = "Стан в останньому коміті";
 "Standard" = "Типове";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Очистити термінал";
 "Terminal: {}" = "Термінал: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Термінали й агенти працюють на компʼютері, до якого так підʼєднується ssh; файли читає копія на цьому Mac. Git та інші програми проєкту працюють там, щойно ви це дозволите.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Термінали й агенти, що працюють там на сервері, завершаться. Його дані на компʼютері буде видалено, зокрема пару з iCloud.";
 "Test" = "Тест";
 "Tests" = "Тести";
 "Text" = "Простий текст";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Знайти наступне";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Незрозуміло, з якого провайдера вийти. Вийдіть командою «opencode auth logout» у Терміналі.";
 "Weniger zeigen" = "Показати менше";
+"Wenn fertig" = "Коли завершиться";
 "Wer angemeldet ist, und abmelden" = "Хто ввійшов, і вихід";
 "Werkzeug" = "Інструмент";
 "Werkzeug {}: {}, {}" = "Інструмент {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Масштабувати";
 "Zu prüfende Änderungen" = "Зміни для перевірки";
 "Zu viele Anfragen, der Anbieter bremst" = "Забагато запитів, провайдер обмежує швидкість";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Зараз у черзі забагато операцій із файлами. Ваші зміни не збережено, вони залишаються в редакторі.";
 "Zugangs-Token" = "Токен доступу";
 "Zuletzt gemeldet: {}" = "Останній звіт: {}";
 "Zum Anfang" = "Прокрутити на початок";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} млн";
 "{} Objekte auf dem Server löschen?" = "Видалити обʼєкти на сервері ({})?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "Правил: {}. Правила із сеансу або від організації не можна змінити тут.";
+"{} Server auf {} installieren?" = "Інсталювати сервер {} на {}?";
+"{} Server auf {} neu starten?" = "Перезапустити сервер {} на {}?";
+"{} Server auf {} nicht entfernt" = "Сервер {} не вилучено з {}";
+"{} Server auf {} nicht installiert" = "Сервер {} не інстальовано на {}";
+"{} Server auf {} nicht neu gestartet" = "Сервер {} не перезапущено на {}";
+"{} Server von {} entfernen?" = "Вилучити сервер {} з {}?";
+"{} Server …" = "Сервер {}…";
 "{} Tage" = "Днів: {}";
 "{} Tokens" = "Токенів: {}";
 "{} Tokens Kontext" = "Токенів у контексті: {}";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "Переглянуто: {}";
 "{} eingeschaltet" = "{}: увімкнено";
 "{} entfernen" = "Вилучити {}";
+"{} entfernt ihn deshalb nicht." = "Тому {} його не вилучає.";
 "{} enthält Binärdaten." = "{} містить двійкові дані.";
 "{} erlaubt" = "{}: дозволено";
 "{} frühere Einträge ausgeblendet" = "Сховано попередніх записів: {}";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc — фокус сюди або вихід";
 "⌥ als Meta:" = "⌥ як Meta:";
 "✗ Exit-Code {}" = "✗ Код виходу {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Цього облікового запису на Mac більше немає.";

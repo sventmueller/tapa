@@ -130,6 +130,13 @@ pub(super) fn settings_end(_: &str) {
     crate::settings::scroll_to_end();
 }
 
+pub(super) fn settings_size(name: &str) {
+    match crate::settings::size_state() {
+        Some(state) => say!("settingssize {name}: {state}"),
+        None => fail("settingssize needs the settings window open".to_string()),
+    }
+}
+
 pub(super) fn setting(assignment: &str) {
     let Some((path, value)) = assignment.split_once('=') else {
         return fail(format!("setting needs path=value, not {assignment}"));

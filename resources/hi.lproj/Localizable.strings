@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot : {} के पास Copilot सदस्यता नहीं है";
 "Cursor" = "कर्सर";
 "Dafür fehlt die Berechtigung." = "इसके लिए अनुमति नहीं है।";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "इसे चलता रखने के लिए वहाँ एक बार “loginctl enable-linger” चलाएँ।";
 "Daneben öffnen" = "बगल में खोलें";
 "Darstellung" = "देखें";
 "Darstellung:" = "प्रदर्शन:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "दस्तावेज़ केवल पढ़ने के लिए है।";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "डिक्टेशन वाला फ़ील्ड अब खुला नहीं है। टेक्स्ट क्लिपबोर्ड पर है।";
 "Das Gedächtnis wird noch aufgebaut." = "मेमोरी अभी बन रही है।";
+"Das Konto gibt es auf dem Mac nicht mehr." = "यह खाता अब Mac पर मौजूद नहीं है।";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "खाते में बैलेंस नहीं है या इसके लिए उपयुक्त प्लान नहीं है";
 "Das Konto ließ sich nicht anlegen." = "खाता नहीं बनाया जा सका।";
 "Das Modell hat die Antwort verweigert ({})." = "मॉडल ने जवाब देने से मना कर दिया ({})।";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "खोज पैटर्न अमान्य है : {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "टर्मिनल अब Mac पर खुला नहीं है।";
 "Das Terminal konnte nicht starten: {}" = "टर्मिनल शुरू नहीं हो सका: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "अपडेट इंस्टॉल हो गया है, लेकिन सर्वर अभी भी पुराने संस्करण पर चल रहा है।";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} का प्रमाणपत्र अमान्य है या भरोसेमंद नहीं है, इसलिए पेज लोड नहीं हो रहा।";
 "Das ist ein Ordner, keine Datei." = "यह एक फ़ोल्डर है, फ़ाइल नहीं।";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "यह OpenAI (sk-…) या Groq (gsk_…) की कुंजी नहीं है।";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "एंडपॉइंट “{}” अब मौजूद नहीं है।";
 "Den Thread gibt es auf dem Mac nicht mehr." = "थ्रेड अब Mac पर मौजूद नहीं है।";
 "Den letzten Zug zurücknehmen?" = "पिछला टर्न वापस लें?";
+"Den {} Server auf {} hat jemand anderes installiert" = "{} सर्वर को {} पर किसी और ने इंस्टॉल किया है";
 "Denkaufwand:" = "प्रयास:";
 "Denken" = "सोच";
 "Denkt …" = "सोच रहा है…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "पाथ प्रोजेक्ट के बाहर है।";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "योजना लागू नहीं होगी और एजेंट रुक जाएगा";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "पेज दिखाने वाली प्रक्रिया क्रैश हो गई।";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "कंप्यूटर ~/.local/state से प्रोग्राम नहीं चलाता; फ़ोल्डर शायद “noexec” के साथ माउंट है।";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "रिमोट ने पुश अस्वीकार कर दिया। पहले उसके नए कमिट लाएँ (पुल)।";
 "Der Remote ist nicht erreichbar." = "रिमोट तक नहीं पहुँचा जा सका।";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Console की कुंजी इस Mac के कीचेन में ही रहती है।";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "सहेजा गया थ्रेड किसी दूसरे संस्करण का है (फ़ॉर्मैट {})।";
 "Der zu ersetzende Text steht nicht in {}." = "बदला जाने वाला टेक्स्ट {} में नहीं है।";
 "Der zu ersetzende Text steht {}-mal in {}." = "बदला जाने वाला टेक्स्ट {} बार मिला ({} में)।";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "{} सर्वर तब ख़त्म हो जाता है जब आप {} से लॉग आउट करते हैं";
 "Details …" = "विवरण…";
 "Dev-Server" = "डेव सर्वर";
 "Diagnosen am Zeilenende" = "पंक्ति के अंत में डायग्नॉस्टिक्स";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "जवाब अपनी लंबाई की सीमा तक पहुँच गया।";
 "Die Antwort passt nicht zur Anfrage." = "जवाब अनुरोध से मेल नहीं खाता।";
 "Die Anweisungen fehlen." = "निर्देश मौजूद नहीं हैं।";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Mac पर ऐप इस कमांड को नहीं जानता।";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "ऐप अभी व्यस्त है। थोड़ी देर में फिर से कोशिश करें।";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{} का काम {} में आएगा। थ्रेड ने जो कमिट नहीं किया, उसे ऐप पहले उसकी ब्रांच पर कमिट करता है। इसके बाद आप कॉन्फ़्लिक्ट किसी भी मर्ज की तरह हल करते हैं।";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "रिकॉर्डिंग अपनी अधिकतम अवधि तक पहुँच गई।";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "हुक अपनी कमांड एजेंट की अनुमतियों के साथ चलाता है।";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "1 कॉन्फ़्लिक्ट। इसे एडिटर में हल करें, फिर फ़ाइल को हल के रूप में चिह्नित करें।";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "cmd+shift+t जैसा शॉर्टकट टाइप करें, या “रिकॉर्ड करें” क्लिक करके उसे दबाएँ; कई शॉर्टकट रिक्त स्थान से अलग करें।";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "रीस्टार्ट करने से वह सब बंद हो जाएगा जो अभी उसमें चल रहा है: {}।";
 "Ein Profil braucht einen Namen." = "प्रोफ़ाइल को एक नाम चाहिए।";
 "Ein Programm braucht einen Befehl." = "प्रोग्राम को एक कमांड चाहिए।";
 "Ein Server im Netz braucht eine Adresse." = "नेटवर्क पर मौजूद सर्वर को एक पता चाहिए।";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "“{}” से इनहेरिट किया गया";
 "Geerbt: {}" = "इनहेरिट किया गया: {}";
 "Gehe zu Zeile" = "पंक्ति पर जाएँ";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "अभी फ़ाइलों तक पहुँच संभव नहीं है। आपके बदलाव सहेजे नहीं गए हैं और एडिटर में बने रहेंगे।";
 "Gerade läuft nichts." = "अभी कुछ नहीं चल रहा।";
 "Gesendet. Nummer des Berichts: {}" = "भेज दिया गया। रिपोर्ट नंबर : {}";
 "Gesendeten Inhalt zeigen" = "भेजा गया कॉन्टेंट दिखाएँ";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "इंस्टॉल है : संस्करण {}";
 "Ja" = "हाँ";
 "Jede Zeile läuft sofort als eigener Befehl." = "हर पंक्ति तुरंत अपनी अलग कमांड के रूप में चलती है।";
+"Jetzt neu starten" = "अभी रीस्टार्ट करें";
 "Kann" = "कर सकता है";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{} के लिए कोई API कुंजी नहीं है। इसे सेटिंग्ज़ में डिक्टेशन के अंतर्गत दर्ज करें।";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "कोई छवि पेस्ट नहीं की गई: “{}” किसी दूसरे कंप्यूटर पर चल रहा है, जो इस पथ को नहीं जानता।";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "लोड करना रोकें";
 "Lange Zeilen umbrechen" = "लंबी पंक्तियाँ लपेटें";
 "Laufende Programme beenden?" = "चल रहे प्रोग्राम समाप्त करें?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "चल रहे टर्मिनल, एजेंट और वर्क ऑर्डर उसके साथ ख़त्म हो जाते हैं।";
 "Laufzeit" = "रनटाइम";
 "Leer bleibt der Name des Ordners." = "खाली छोड़ने पर फ़ोल्डर का नाम इस्तेमाल होता है।";
 "Leeren" = "साफ़ करें";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "टैब से इंडेंट करें";
 "Mit der iPhone-App verbinden" = "iPhone ऐप से जोड़ें";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "जब तक Lowspeak नहीं चल रहा, fn से डिक्टेट करें";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "इसके साथ कनेक्शन या ऐप ख़त्म होने पर भी टर्मिनल और एजेंट कंप्यूटर पर चलते रहते हैं, और iPhone बिना Mac के भी इस तक पहुँच जाता है। प्रोग्राम वहाँ आपके होम फ़ोल्डर (~/.local/state) में रखा जाता है और ज़रूरत पड़ने पर अपने आप शुरू हो जाता है।";
 "Mit nicht versionierten Dateien" = "अनट्रैक्ड फ़ाइलें शामिल करें";
 "Mittel" = "मध्यम";
 "Modell" = "मॉडल";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "नहीं मिला : टर्मिनल में claude इंस्टॉल करें और वहीं साइन इन करें";
 "Nicht gefunden: {}" = "नहीं मिला: {}";
 "Nicht im geladenen Register" = "लोड की गई रजिस्ट्री में नहीं";
+"Nicht installieren" = "इंस्टॉल न करें";
 "Nicht jetzt" = "अभी नहीं";
 "Nicht mehr fragen" = "फिर से न पूछें";
 "Nicht sichern" = "सहेजें नहीं";
@@ -1369,6 +1382,7 @@
 "Sprache" = "भाषा";
 "Sprache:" = "भाषा :";
 "Sprachserver" = "लैंग्वेज सर्वर";
+"Später" = "बाद में";
 "Stand" = "स्थिति";
 "Stand im letzten Commit" = "पिछले कमिट के अनुसार";
 "Standard" = "डिफ़ॉल्ट";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "टर्मिनल साफ़ करें";
 "Terminal: {}" = "टर्मिनल: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "टर्मिनल और एजेंट उस कंप्यूटर पर चलते हैं जिस तक ssh इस तरह पहुँचता है; फ़ाइलें इस Mac पर एक कॉपी पढ़ती है। Git और प्रोजेक्ट के दूसरे प्रोग्राम वहाँ तभी चलते हैं जब आप इसकी अनुमति देते हैं।";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "वहाँ सर्वर में चल रहे टर्मिनल और एजेंट ख़त्म हो जाते हैं। कंप्यूटर पर इसका डेटा डिलीट हो जाता है, iCloud के साथ पेयरिंग भी।";
 "Test" = "टेस्ट";
 "Tests" = "टेस्ट";
 "Text" = "सादा टेक्स्ट";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "अगला ढूँढें";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "यह साफ़ नहीं है कि किस प्रदाता से साइन आउट करना है। टर्मिनल में “opencode auth logout” से साइन आउट करें।";
 "Weniger zeigen" = "कम दिखाएँ";
+"Wenn fertig" = "पूरा होने पर";
 "Wer angemeldet ist, und abmelden" = "कौन साइन इन है, और साइन आउट";
 "Werkzeug" = "टूल";
 "Werkzeug {}: {}, {}" = "टूल {} : {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "ज़ूम करें";
 "Zu prüfende Änderungen" = "समीक्षा के लिए परिवर्तन";
 "Zu viele Anfragen, der Anbieter bremst" = "बहुत ज़्यादा अनुरोध; प्रदाता गति धीमी कर रहा है";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "अभी बहुत सारे फ़ाइल ऑपरेशन प्रतीक्षा में हैं। आपके बदलाव सहेजे नहीं गए हैं और एडिटर में बने रहेंगे।";
 "Zugangs-Token" = "एक्सेस टोकन";
 "Zuletzt gemeldet: {}" = "पिछली रिपोर्ट : {}";
 "Zum Anfang" = "शुरुआत तक स्क्रॉल करें";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "सर्वर पर {} आइटम डिलीट करें?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} नियम। सेशन या संगठन से आए नियम यहाँ बदले नहीं जा सकते।";
+"{} Server auf {} installieren?" = "{} सर्वर को {} पर इंस्टॉल करें?";
+"{} Server auf {} neu starten?" = "{} सर्वर को {} पर रीस्टार्ट करें?";
+"{} Server auf {} nicht entfernt" = "{} सर्वर {} से नहीं हटाया गया";
+"{} Server auf {} nicht installiert" = "{} सर्वर {} पर इंस्टॉल नहीं हुआ";
+"{} Server auf {} nicht neu gestartet" = "{} सर्वर {} पर रीस्टार्ट नहीं हुआ";
+"{} Server von {} entfernen?" = "{} सर्वर को {} से हटाएँ?";
+"{} Server …" = "{} सर्वर…";
 "{} Tage" = "{} दिन";
 "{} Tokens" = "{} टोकन";
 "{} Tokens Kontext" = "{} टोकन कॉन्टेक्स्ट";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} देखी गईं";
 "{} eingeschaltet" = "{} चालू";
 "{} entfernen" = "{} हटाएँ";
+"{} entfernt ihn deshalb nicht." = "इसलिए {} इसे नहीं हटाता।";
 "{} enthält Binärdaten." = "{} में बाइनरी डेटा है।";
 "{} erlaubt" = "{} की अनुमति दी गई";
 "{} frühere Einträge ausgeblendet" = "{} पिछली एंट्री छिपी हुई हैं";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "फ़ोकस करने या बाहर आने के लिए ⌘Esc";
 "⌥ als Meta:" = "⌥ को Meta के रूप में:";
 "✗ Exit-Code {}" = "✗ एग्ज़िट कोड {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "यह खाता अब Mac पर मौजूद नहीं है।";

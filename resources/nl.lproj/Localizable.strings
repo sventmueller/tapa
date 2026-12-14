@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} heeft geen Copilot-abonnement";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Hiervoor ontbreekt de toestemming.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Voer daar eenmaal 'loginctl enable-linger' uit om hem actief te houden.";
 "Daneben öffnen" = "Open ernaast";
 "Darstellung" = "Weergave";
 "Darstellung:" = "Weergave:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Het document is alleen-lezen.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Het veld van de dicteerfunctie is niet meer open. De tekst staat op het klembord.";
 "Das Gedächtnis wird noch aufgebaut." = "Het geheugen wordt nog opgebouwd.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Het account bestaat niet meer op de Mac.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Het account heeft geen tegoed of geen passend abonnement";
 "Das Konto ließ sich nicht anlegen." = "Het account kon niet worden aangemaakt.";
 "Das Modell hat die Antwort verweigert ({})." = "Het model weigerde te antwoorden ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Het zoekpatroon is ongeldig: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "De terminal is op de Mac niet meer geopend.";
 "Das Terminal konnte nicht starten: {}" = "De terminal kon niet starten: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "De update is geïnstalleerd, maar de server draait nog de oude versie.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Het certificaat van {} is ongeldig of niet vertrouwd, daarom laadt de pagina niet.";
 "Das ist ein Ordner, keine Datei." = "Dit is een map, geen bestand.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Dit is geen sleutel van OpenAI (sk-…) of Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Het endpoint '{}' bestaat niet meer.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "De thread bestaat op de Mac niet meer.";
 "Den letzten Zug zurücknehmen?" = "Laatste beurt terugdraaien?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Iemand anders heeft de {}-server op {} geïnstalleerd";
 "Denkaufwand:" = "Inspanning:";
 "Denken" = "Denken";
 "Denkt …" = "Denkt na…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Het pad ligt buiten het project.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Het plan wordt niet uitgevoerd, de agent stopt";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Het proces dat de pagina toonde, is gecrasht.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "De computer voert geen programma's uit vanuit ~/.local/state; de map is waarschijnlijk met 'noexec' aangekoppeld.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "De remote heeft de push geweigerd. Haal eerst zijn nieuwe commits op (pull).";
 "Der Remote ist nicht erreichbar." = "De remote is niet bereikbaar.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "De sleutel uit de Claude Console blijft in de sleutelhanger van deze Mac.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "De bewaarde thread komt uit een andere versie (formaat {}).";
 "Der zu ersetzende Text steht nicht in {}." = "De te vervangen tekst staat niet in {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "De te vervangen tekst staat {} keer in {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "De {}-server stopt als je uitlogt van {}";
 "Details …" = "Details…";
 "Dev-Server" = "Ontwikkelserver";
 "Diagnosen am Zeilenende" = "Diagnoses aan regeleinde";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Het antwoord heeft de maximale lengte bereikt.";
 "Die Antwort passt nicht zur Anfrage." = "Het antwoord past niet bij het verzoek.";
 "Die Anweisungen fehlen." = "De instructies ontbreken.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "De app op de Mac kent dit commando niet.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "De app is nu bezet. Probeer het zo meteen opnieuw.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Het werk van {} komt in {}. Wat de thread niet heeft gecommit, commit de app eerst op zijn branch. Conflicten los je daarna op zoals bij elke samenvoeging.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "De opname heeft de maximale duur bereikt.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Een hook voert zijn commando uit met de toestemmingen van de agent.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Eén conflict. Los het op in de editor en markeer het bestand daarna als opgelost.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Typ een toetscombinatie zoals cmd+shift+t of klik op ‘Neem op’ en druk erop; scheid er meerdere met spaties.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Een herstart beëindigt wat er nu in draait: {}.";
 "Ein Profil braucht einen Namen." = "Een profiel heeft een naam nodig.";
 "Ein Programm braucht einen Befehl." = "Een programma heeft een commando nodig.";
 "Ein Server im Netz braucht eine Adresse." = "Een server op het netwerk heeft een adres nodig.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Geërfd van “{}”";
 "Geerbt: {}" = "Geërfd: {}";
 "Gehe zu Zeile" = "Ga naar regel";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Op dit moment is geen toegang tot bestanden mogelijk. Je wijzigingen zijn niet bewaard en blijven in de editor.";
 "Gerade läuft nichts." = "Er draait nu niets.";
 "Gesendet. Nummer des Berichts: {}" = "Verstuurd. Rapportnummer: {}";
 "Gesendeten Inhalt zeigen" = "Toon verzonden inhoud";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Geïnstalleerd: versie {}";
 "Ja" = "Ja";
 "Jede Zeile läuft sofort als eigener Befehl." = "Elke regel wordt meteen als eigen opdracht uitgevoerd.";
+"Jetzt neu starten" = "Herstart nu";
 "Kann" = "Kan";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Geen API-sleutel voor {}. Voer er een in bij Instellingen onder Dicteerfunctie.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Geen afbeelding geplakt: “{}” draait op een andere computer, die het pad niet kent.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Stop met laden";
 "Lange Zeilen umbrechen" = "Lange regels afbreken";
 "Laufende Programme beenden?" = "Actieve programma’s beëindigen?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Actieve terminals, agents en werkorders stoppen met hem.";
 "Laufzeit" = "Looptijd";
 "Leer bleibt der Name des Ordners." = "Laat je het leeg, dan wordt de naam van de map gebruikt.";
 "Leeren" = "Wis";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Spring in met tabs";
 "Mit der iPhone-App verbinden" = "Verbinden met de iPhone-app";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dicteer met fn zolang Lowspeak niet draait";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Hiermee blijven terminals en agents op de computer draaien als de verbinding of de app stopt, en bereikt de iPhone hem ook zonder Mac. Het programma komt daar in je thuismap (~/.local/state) en start vanzelf wanneer nodig.";
 "Mit nicht versionierten Dateien" = "Inclusief niet-gevolgde bestanden";
 "Mittel" = "Gemiddeld";
 "Modell" = "Model";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Niet gevonden: installeer claude in een terminal en log daar in";
 "Nicht gefunden: {}" = "Niet gevonden: {}";
 "Nicht im geladenen Register" = "Niet in het geladen register";
+"Nicht installieren" = "Installeer niet";
 "Nicht jetzt" = "Niet nu";
 "Nicht mehr fragen" = "Vraag dit niet opnieuw";
 "Nicht sichern" = "Bewaar niet";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Taal";
 "Sprache:" = "Taal:";
 "Sprachserver" = "Taalserver";
+"Später" = "Later";
 "Stand" = "Status";
 "Stand im letzten Commit" = "Zoals in de laatste commit";
 "Standard" = "Standaard";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Wis terminal";
 "Terminal: {}" = "Terminal: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminals en agenten draaien op de computer die ssh zo bereikt; een kopie op deze Mac leest de bestanden. Git en de andere programma’s van het project draaien daar zodra je het toestaat.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminals en agents die daar in de server draaien, stoppen. De gegevens ervan op de computer worden verwijderd, ook de koppeling met iCloud.";
 "Test" = "Test";
 "Tests" = "Tests";
 "Text" = "Platte tekst";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Zoek volgende";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Het is niet duidelijk bij welke aanbieder je moet uitloggen. Log uit met 'opencode auth logout' in Terminal.";
 "Weniger zeigen" = "Toon minder";
+"Wenn fertig" = "Als het klaar is";
 "Wer angemeldet ist, und abmelden" = "Wie is ingelogd, en uitloggen";
 "Werkzeug" = "Tool";
 "Werkzeug {}: {}, {}" = "Tool {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Zoom";
 "Zu prüfende Änderungen" = "Te reviewen wijzigingen";
 "Zu viele Anfragen, der Anbieter bremst" = "Te veel verzoeken; de aanbieder remt af";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Er wachten op dit moment te veel bestandsbewerkingen. Je wijzigingen zijn niet bewaard en blijven in de editor.";
 "Zugangs-Token" = "Toegangstoken";
 "Zuletzt gemeldet: {}" = "Laatst gemeld: {}";
 "Zum Anfang" = "Scrol naar begin";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "{} onderdelen op de server verwijderen?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} regels. Regels uit de sessie of van de organisatie kunnen hier niet worden gewijzigd.";
+"{} Server auf {} installieren?" = "{}-server op {} installeren?";
+"{} Server auf {} neu starten?" = "{}-server op {} herstarten?";
+"{} Server auf {} nicht entfernt" = "{}-server niet verwijderd van {}";
+"{} Server auf {} nicht installiert" = "{}-server niet geïnstalleerd op {}";
+"{} Server auf {} nicht neu gestartet" = "{}-server niet herstart op {}";
+"{} Server von {} entfernen?" = "{}-server van {} verwijderen?";
+"{} Server …" = "{}-server…";
 "{} Tage" = "{} dagen";
 "{} Tokens" = "{} tokens";
 "{} Tokens Kontext" = "{} tokens context";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} bekeken";
 "{} eingeschaltet" = "{} aan";
 "{} entfernen" = "Verwijder {}";
+"{} entfernt ihn deshalb nicht." = "Daarom verwijdert {} hem niet.";
 "{} enthält Binärdaten." = "{} bevat binaire gegevens.";
 "{} erlaubt" = "{} toegestaan";
 "{} frühere Einträge ausgeblendet" = "{} eerdere items verborgen";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc om te focussen of te verlaten";
 "⌥ als Meta:" = "⌥ als Meta:";
 "✗ Exit-Code {}" = "✗ Exitcode {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Het account bestaat niet meer op de Mac.";

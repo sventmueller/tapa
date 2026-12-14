@@ -9,6 +9,7 @@ mod deploy;
 mod deps;
 mod error;
 mod esctest;
+mod host_duties;
 mod icloud;
 mod icon;
 mod packing;

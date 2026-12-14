@@ -94,6 +94,54 @@ pub(super) fn space(name: &str) {
     );
 }
 
+/// Prints how many of the app's windows show in the normal layer, as the window server has them: in full screen the
+/// Space's window and the toolbar's, a third one a window that left the Space's tab group for a Space of its own.
+pub(super) fn on_screen(name: &str) {
+    let sizes = sizes_on_screen();
+    say!(
+        "onscreen {name}: {} windows, at most two {}",
+        sizes.len(),
+        sizes.len() <= 2
+    );
+}
+
+fn sizes_on_screen() -> Vec<(f64, f64)> {
+    use objc2::rc::Retained;
+    use objc2::runtime::AnyObject;
+    use objc2_core_foundation::CFRetained;
+    use objc2_core_graphics::{CGWindowListCopyWindowInfo, CGWindowListOption};
+    use objc2_foundation::{NSArray, NSDictionary, NSNumber, NSString};
+    let Some(list) = CGWindowListCopyWindowInfo(CGWindowListOption::OptionOnScreenOnly, 0) else {
+        return Vec::new();
+    };
+    // SAFETY: The list is a CFArray of CFDictionaries with CFString keys, toll-free bridged; it outlives the borrow.
+    let list: &NSArray<NSDictionary<NSString, AnyObject>> = unsafe {
+        CFRetained::as_ptr(&list)
+            .cast::<NSArray<NSDictionary<NSString, AnyObject>>>()
+            .as_ref()
+    };
+    let number = |info: &NSDictionary<NSString, AnyObject>, key: &str| {
+        info.objectForKey(&NSString::from_str(key))
+            .and_then(|value| value.downcast::<NSNumber>().ok())
+    };
+    let pid = std::process::id();
+    list.iter()
+        .filter(|info| number(info, "kCGWindowOwnerPID").is_some_and(|n| n.unsignedIntValue() == pid))
+        .filter(|info| number(info, "kCGWindowLayer").is_some_and(|n| n.intValue() == 0))
+        .filter_map(|info| {
+            let bounds = info
+                .objectForKey(&NSString::from_str("kCGWindowBounds"))?
+                .downcast::<NSDictionary>()
+                .ok()?;
+            // SAFETY: The window server's bounds are a dictionary of CFString keys and CFNumber values.
+            let bounds = unsafe { Retained::cast_unchecked::<NSDictionary<NSString, AnyObject>>(bounds) };
+            let value = |key| number(&bounds, key).map(|n| n.doubleValue());
+            Some((value("Width")?, value("Height")?))
+        })
+        .filter(|(width, height)| *width > 1.0 && *height > 1.0)
+        .collect()
+}
+
 pub(super) fn toolbar_slide(by: &str) {
     if let (Some(by), Some(window)) = (number("toolbarslide", by), front("toolbarslide")) {
         window.probe().slide_toolbar(by);

@@ -23,6 +23,10 @@ impl ide_ui_terminal::Host for AppHost {
         try_app().map(|app| app.views.clone())
     }
 
+    fn defer(&self, key: ide_core::defer::Key, job: Box<dyn FnOnce()>) {
+        crate::defer::hand_in(key, job);
+    }
+
     fn opened(&self, window: WindowId, what: Opened) {
         match what {
             Opened::Url(url) => crate::open::url(&url),

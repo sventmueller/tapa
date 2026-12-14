@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} nem rendelkezik Copilot-előfizetéssel";
 "Cursor" = "Kurzor";
 "Dafür fehlt die Berechtigung." = "Ehhez nincs jogosultság.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Hogy tovább fusson, futtassa ott egyszer a „loginctl enable-linger” parancsot.";
 "Daneben öffnen" = "Megnyitás mellette";
 "Darstellung" = "Nézet";
 "Darstellung:" = "Megjelenítés:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "A dokumentum csak olvasható.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "A diktálás mezője már nincs nyitva. A szöveg a vágólapon van.";
 "Das Gedächtnis wird noch aufgebaut." = "A memória még épül.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "A fiók már nem létezik a Macen.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "A fióknak nincs egyenlege vagy megfelelő előfizetése";
 "Das Konto ließ sich nicht anlegen." = "A fiók nem hozható létre.";
 "Das Modell hat die Antwort verweigert ({})." = "A modell megtagadta a választ ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "A keresési minta érvénytelen: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "A terminál már nincs megnyitva a Mac gépen.";
 "Das Terminal konnte nicht starten: {}" = "A terminál nem tudott elindulni: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "A frissítés telepítve van, de a szerver még a régi verziót futtatja.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "A(z) {} tanúsítványa érvénytelen vagy nem megbízható, ezért az oldal nem töltődik be.";
 "Das ist ein Ordner, keine Datei." = "Ez egy mappa, nem fájl.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Ez nem OpenAI-kulcs (sk-…) és nem Groq-kulcs (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "A(z) „{}” végpont már nem létezik.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "A szál már nem létezik a Mac gépen.";
 "Den letzten Zug zurücknehmen?" = "Visszavonja az utolsó kört?";
+"Den {} Server auf {} hat jemand anderes installiert" = "A(z) {} szervert a(z) {} gépen valaki más telepítette";
 "Denkaufwand:" = "Ráfordítás:";
 "Denken" = "Gondolkodás";
 "Denkt …" = "Gondolkodik…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Az elérési út a projekten kívül esik.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "A terv nem valósul meg, az ügynök leáll";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Az oldalt megjelenítő folyamat összeomlott.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "A gép nem futtat programokat a ~/.local/state mappából; a mappa valószínűleg „noexec” beállítással van csatolva.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "A távoli tároló elutasította a pusht. Előbb töltse le az új commitjait (pull).";
 "Der Remote ist nicht erreichbar." = "A távoli tároló nem érhető el.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "A Claude Console-ból származó kulcs ennek a Macnek a kulcskarikájában marad.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "A mentett szál egy másik verzióból származik ({} formátum).";
 "Der zu ersetzende Text steht nicht in {}." = "A cserélendő szöveg nem szerepel itt: {}.";
 "Der zu ersetzende Text steht {}-mal in {}." = "A cserélendő szöveg {} alkalommal szerepel itt: {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "A(z) {} szerver leáll, amikor kijelentkezik innen: {}";
 "Details …" = "Részletek…";
 "Dev-Server" = "Fejlesztői szerver";
 "Diagnosen am Zeilenende" = "Diagnosztika a sor végén";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "A válasz elérte a hosszkorlátját.";
 "Die Antwort passt nicht zur Anfrage." = "A válasz nem illik a kéréshez.";
 "Die Anweisungen fehlen." = "Az utasítások hiányoznak.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "A Macen futó app nem ismeri ezt a parancsot.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Az app jelenleg foglalt. Próbálja újra egy pillanat múlva.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "A(z) {} munkája ide kerül: {}. Amit a szál nem commitolt, azt az app előbb commitolja az ágán. Az ütközéseket utána úgy oldja fel, mint bármely összefésülésnél.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "A felvétel elérte a maximális hosszát.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "A hook az ügynök engedélyeivel futtatja a parancsát.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Egy ütközés. Oldja fel a szerkesztőben, majd jelölje meg a fájlt feloldottként.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Írjon be egy billentyűparancsot, például cmd+shift+t, vagy kattintson a „Rögzítés” gombra, és nyomja le; többet szóközzel válasszon el.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Az újraindítás leállítja, ami most fut benne: {}.";
 "Ein Profil braucht einen Namen." = "A profilnak nevet kell adni.";
 "Ein Programm braucht einen Befehl." = "A programnak parancs kell.";
 "Ein Server im Netz braucht eine Adresse." = "A hálózati szervernek cím kell.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Örökölve a(z) „{}” profilból";
 "Geerbt: {}" = "Örökölt: {}";
 "Gehe zu Zeile" = "Ugrás sorra";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Jelenleg nem lehet hozzáférni a fájlokhoz. A módosításai nincsenek mentve, és a szerkesztőben maradnak.";
 "Gerade läuft nichts." = "Jelenleg semmi sem fut.";
 "Gesendet. Nummer des Berichts: {}" = "Elküldve. A jelentés száma: {}";
 "Gesendeten Inhalt zeigen" = "Elküldött tartalom megjelenítése";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Telepítve: {} verzió";
 "Ja" = "Igen";
 "Jede Zeile läuft sofort als eigener Befehl." = "Minden sor azonnal külön parancsként fut le.";
+"Jetzt neu starten" = "Újraindítás most";
 "Kann" = "Képességek";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Nincs API-kulcs ehhez: {}. Adja meg a Beállítások Diktálás részében.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Nincs beillesztett kép: „{}” egy másik számítógépen fut, amely nem ismeri az útvonalat.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Betöltés leállítása";
 "Lange Zeilen umbrechen" = "Hosszú sorok tördelése";
 "Laufende Programme beenden?" = "Leállítja a futó programokat?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "A futó terminálok, ügynökök és munkarendelések vele együtt leállnak.";
 "Laufzeit" = "Futásidő";
 "Leer bleibt der Name des Ordners." = "Üresen hagyva a mappa neve lesz a név.";
 "Leeren" = "Kiürítés";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Behúzás tabulátorokkal";
 "Mit der iPhone-App verbinden" = "Kapcsolódás az iPhone-apphoz";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Diktálás az fn billentyűvel, amíg a Lowspeak nem fut";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Vele a terminálok és az ügynökök tovább futnak a gépen, ha a kapcsolat vagy az app véget ér, és az iPhone Mac nélkül is eléri. A program az ottani saját mappájába kerül (~/.local/state), és szükség esetén magától elindul.";
 "Mit nicht versionierten Dateien" = "Nem követett fájlokkal együtt";
 "Mittel" = "Közepes";
 "Modell" = "Modell";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Nem található: telepítse a claude-ot egy terminálban, és ott jelentkezzen be";
 "Nicht gefunden: {}" = "Nem található: {}";
 "Nicht im geladenen Register" = "Nincs a betöltött jegyzékben";
+"Nicht installieren" = "Ne telepítse";
 "Nicht jetzt" = "Most nem";
 "Nicht mehr fragen" = "Ne kérdezze újra";
 "Nicht sichern" = "Ne mentse";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Nyelv";
 "Sprache:" = "Nyelv:";
 "Sprachserver" = "Nyelvi szerver";
+"Später" = "Később";
 "Stand" = "Állapot";
 "Stand im letzten Commit" = "Az utolsó commit szerinti állapot";
 "Standard" = "Alapértelmezett";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Terminál kiürítése";
 "Terminal: {}" = "Terminál: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "A terminálok és az ügynökök azon a számítógépen futnak, amelyet az ssh így ér el; a fájlokat egy másolat olvassa ezen a Macen. A Git és a projekt többi programja ott fut, amint engedélyezi.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Az ott a szerverben futó terminálok és ügynökök leállnak. Az adatai törlődnek a gépről, az iCloud-párosítással együtt.";
 "Test" = "Teszt";
 "Tests" = "Tesztek";
 "Text" = "Egyszerű szöveg";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Következő keresése";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nem egyértelmű, melyik szolgáltatótól kell kijelentkezni. Jelentkezzen ki az „opencode auth logout” paranccsal a Terminal alkalmazásban.";
 "Weniger zeigen" = "Kevesebb";
+"Wenn fertig" = "Ha kész";
 "Wer angemeldet ist, und abmelden" = "Ki van bejelentkezve, és kijelentkezés";
 "Werkzeug" = "Eszköz";
 "Werkzeug {}: {}, {}" = "{} eszköz: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Nagy méret";
 "Zu prüfende Änderungen" = "Átnézendő módosítások";
 "Zu viele Anfragen, der Anbieter bremst" = "Túl sok kérés, a szolgáltató lassít";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Jelenleg túl sok fájlművelet vár. A módosításai nincsenek mentve, és a szerkesztőben maradnak.";
 "Zugangs-Token" = "Hozzáférési token";
 "Zuletzt gemeldet: {}" = "Legutóbb jelentve: {}";
 "Zum Anfang" = "Ugrás az elejére";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Törli a(z) {} elemet a szerveren?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} szabály. A munkamenetből vagy a szervezettől származó szabályok itt nem módosíthatók.";
+"{} Server auf {} installieren?" = "Telepíti a(z) {} szervert ide: {}?";
+"{} Server auf {} neu starten?" = "Újraindítja a(z) {} szervert itt: {}?";
+"{} Server auf {} nicht entfernt" = "A(z) {} szerver nem lett eltávolítva innen: {}";
+"{} Server auf {} nicht installiert" = "A(z) {} szerver nincs telepítve ide: {}";
+"{} Server auf {} nicht neu gestartet" = "A(z) {} szerver nem indult újra itt: {}";
+"{} Server von {} entfernen?" = "Eltávolítja a(z) {} szervert innen: {}?";
+"{} Server …" = "{} szerver…";
 "{} Tage" = "{} nap";
 "{} Tokens" = "{} token";
 "{} Tokens Kontext" = "{} token kontextus";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} átnézve";
 "{} eingeschaltet" = "{} bekapcsolva";
 "{} entfernen" = "{} eltávolítása";
+"{} entfernt ihn deshalb nicht." = "Ezért a(z) {} nem távolítja el.";
 "{} enthält Binärdaten." = "A(z) {} bináris adatokat tartalmaz.";
 "{} erlaubt" = "{} engedélyezve";
 "{} frühere Einträge ausgeblendet" = "{} korábbi bejegyzés elrejtve";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc: fókusz ide vagy a fókusz elhagyása";
 "⌥ als Meta:" = "⌥ mint Meta:";
 "✗ Exit-Code {}" = "✗ Kilépési kód {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "A fiók már nem létezik a Macen.";

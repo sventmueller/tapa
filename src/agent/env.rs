@@ -67,13 +67,74 @@ impl ide_suggest::Programs for Programs {
         deadline: std::time::Instant,
     ) -> Option<String> {
         let env = environment(deadline.saturating_duration_since(std::time::Instant::now()))?;
-        let helper = ide_process::tool::Helper {
-            supervisor: ide_process::Supervisor::global(),
-            env: &env,
-            timeout: deadline.saturating_duration_since(std::time::Instant::now()),
-            cancel: None,
-        };
-        let output = helper.run(program, args, folder, &mut |_| {}).ok()?;
-        output.succeeded().then_some(output.stdout)
+        output_in(&env, program, args, folder, deadline)
+    }
+}
+
+/// The most a program may print for the suggestions; a longer list is no list of them.
+const OUTPUT: usize = 1024 * 1024;
+
+/// What `program args` prints in `folder` with the environment `env`, if it succeeds by `deadline` within [`OUTPUT`].
+fn output_in(
+    env: &[(String, String)],
+    program: &std::path::Path,
+    args: &[&str],
+    folder: &std::path::Path,
+    deadline: std::time::Instant,
+) -> Option<String> {
+    let mut command = std::process::Command::new(program);
+    command
+        .args(args)
+        .current_dir(folder)
+        .env_clear()
+        .envs(env.iter().map(|(k, v)| (k, v)));
+    let run = ide_process::complete::Run {
+        supervisor: ide_process::Supervisor::global(),
+        limits: ide_process::complete::Limits {
+            stdout: OUTPUT,
+            ..ide_process::complete::Limits::new(deadline.saturating_duration_since(std::time::Instant::now()))
+        },
+        cancel: None,
+    };
+    let label = program
+        .file_name()
+        .map_or_else(|| program.display().to_string(), |n| n.to_string_lossy().into_owned());
+    let finished = run.command(command, ide_process::Kind::Tool, label, None).ok()?;
+    finished
+        .succeeded()
+        .then(|| String::from_utf8_lossy(&finished.stdout).into_owned())
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::Path;
+    use std::time::{Duration, Instant};
+
+    use super::output_in;
+
+    fn env() -> Vec<(String, String)> {
+        vec![("PATH".into(), "/usr/bin:/bin".into())]
+    }
+
+    #[test]
+    fn a_program_that_succeeds_answers_what_it_printed() {
+        let later = Instant::now() + Duration::from_secs(20);
+        let printed = output_in(&env(), Path::new("/bin/echo"), &["name"], &std::env::temp_dir(), later);
+        assert_eq!(printed.as_deref(), Some("name\n"));
+    }
+
+    #[test]
+    fn a_list_longer_than_the_limit_answers_nothing_rather_than_a_part() {
+        let later = Instant::now() + Duration::from_secs(20);
+        assert_eq!(
+            output_in(
+                &env(),
+                Path::new("/usr/bin/yes"),
+                &["name"],
+                &std::env::temp_dir(),
+                later
+            ),
+            None
+        );
     }
 }

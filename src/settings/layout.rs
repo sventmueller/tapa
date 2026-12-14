@@ -377,7 +377,7 @@ fn space(stack: &NSStackView) {
         } else {
             GAP
         };
-        stack.setCustomSpacing_afterView(room, before);
+        ide_ui_common::scale::set_room_after(stack, room, before);
     }
 }
 

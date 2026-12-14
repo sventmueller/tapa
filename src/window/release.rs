@@ -1,11 +1,7 @@
 //! The windows of a workspace that stayed off screen go (E20), at once while memory is short; the tabs' views stay
 //! with the tabs, so what runs in them keeps running.
 
-use std::cell::Cell;
 use std::time::Duration;
-
-use dispatch2::{DispatchObject, DispatchQueue, DispatchRetained, DispatchSource};
-use objc2::MainThreadMarker;
 
 use super::Window;
 
@@ -63,31 +59,7 @@ fn release_all_away(window: &Window) {
     }
 }
 
-thread_local! {
-    static PRESSURE: Cell<Option<DispatchRetained<DispatchSource>>> = const { Cell::new(None) };
-}
-
-/// Follows the system's reports of memory pressure for the life of the app.
-pub(crate) fn watch_memory(_mtm: MainThreadMarker) {
-    const WARN: usize = 2;
-    const CRITICAL: usize = 4;
-    extern "C" fn changed(_: *mut std::ffi::c_void) {
-        ide_core::guarded((), memory_short);
-    }
-    // SAFETY: The type is the system's constant, which takes no handle and these mask bits.
-    let source = unsafe {
-        DispatchSource::new(
-            &raw const dispatch2::_dispatch_source_type_memorypressure as *mut _,
-            0,
-            WARN | CRITICAL,
-            Some(DispatchQueue::main()),
-        )
-    };
-    source.set_event_handler_f(changed);
-    source.activate();
-    PRESSURE.with(|watch| watch.set(Some(source)));
-}
-
+/// Lets go of the windows of every workspace off screen now, as memory is short.
 pub(crate) fn memory_short() {
     let Some(app) = crate::state::try_app() else { return };
     for window in app.windows() {

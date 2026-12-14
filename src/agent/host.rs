@@ -32,6 +32,10 @@ impl ide_ui_agent::StateHost for AgentHost {
     fn state(&self) -> Rc<ide_ui_agent::State> {
         state()
     }
+
+    fn defer(&self, key: ide_core::defer::Key, job: Box<dyn FnOnce()>) {
+        crate::defer::hand_in(key, job);
+    }
 }
 
 impl ide_ui_agent::ContextHost for AgentHost {

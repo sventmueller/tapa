@@ -162,6 +162,12 @@ fn with_open<R>(f: impl FnOnce(&Settings) -> R) -> Option<R> {
     Some(f(&open))
 }
 
+/// Lines the open window's list up with its page again, after a change of the interface size.
+fn align_open() {
+    // The window follows the size while it is built, before it is open.
+    let _ = with_open(|settings| settings.parts.align());
+}
+
 pub(crate) fn show() {
     if with_open(|settings| settings.window.makeKeyAndOrderFront(None)).is_some() {
         return;
@@ -200,6 +206,34 @@ pub(crate) fn scroll_to_end() {
             document.scrollPoint(objc2_foundation::NSPoint::new(0.0, document.frame().size.height));
         }
     });
+}
+
+/// The open window's size as the interface size makes it: the content's width, the sidebar's row height and the
+/// largest text of the page shown.
+#[cfg(feature = "selftest")]
+pub(crate) fn size_state() -> Option<String> {
+    fn largest(view: &objc2_app_kit::NSView) -> f64 {
+        let own = view
+            .downcast_ref::<objc2_app_kit::NSTextField>()
+            .and_then(|field| field.font())
+            .map_or(0.0, |font| font.pointSize());
+        view.subviews().iter().map(|child| largest(&child)).fold(own, f64::max)
+    }
+    with_open(|settings| {
+        let width = settings
+            .window
+            .contentRectForFrameRect(settings.window.frame())
+            .size
+            .width;
+        let page = settings.shown.get().and_then(|pane| settings.parts.page(pane));
+        let text = page
+            .and_then(|scroll| scroll.documentView())
+            .map_or(0.0, |view| largest(&view));
+        format!(
+            "width {width:.0}, row {:.1}, text {text:.1}",
+            settings.parts.table.rowHeight()
+        )
+    })
 }
 
 #[cfg(feature = "selftest")]

@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot：{} 没有 Copilot 订阅";
 "Cursor" = "光标";
 "Dafür fehlt die Berechtigung." = "缺少执行此操作的权限。";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "要让它继续运行，请在那里运行一次“loginctl enable-linger”。";
 "Daneben öffnen" = "在旁边打开";
 "Darstellung" = "显示";
 "Darstellung:" = "显示：";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "该文稿为只读。";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "接收听写的输入栏已关闭。文本已在剪贴板中。";
 "Das Gedächtnis wird noch aufgebaut." = "记忆仍在建立中。";
+"Das Konto gibt es auf dem Mac nicht mehr." = "该账户在 Mac 上已不存在。";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "该账户没有余额或没有适用的套餐";
 "Das Konto ließ sich nicht anlegen." = "无法创建账户。";
 "Das Modell hat die Antwort verweigert ({})." = "模型拒绝了回答（{}）。";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "搜索模式无效：{}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "终端在 Mac 上已不再打开。";
 "Das Terminal konnte nicht starten: {}" = "终端无法启动：{}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "更新已安装，但服务器仍在运行旧版本。";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} 的证书无效或不受信任，因此无法载入页面。";
 "Das ist ein Ordner, keine Datei." = "这是文件夹，不是文件。";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "这不是 OpenAI（sk-…）或 Groq（gsk_…）的密钥。";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "端点“{}”已不存在。";
 "Den Thread gibt es auf dem Mac nicht mehr." = "该对话在 Mac 上已不存在。";
 "Den letzten Zug zurücknehmen?" = "要撤销最后一轮吗？";
+"Den {} Server auf {} hat jemand anderes installiert" = "{} 服务器是其他人在 {} 上安装的";
 "Denkaufwand:" = "推理强度：";
 "Denken" = "思考";
 "Denkt …" = "正在思考…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "路径位于项目之外。";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "计划不会执行，智能体将停止";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "显示该页面的进程已崩溃。";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "这台电脑不运行 ~/.local/state 中的程序；该文件夹可能以“noexec”方式挂载。";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "远程仓库拒绝了推送。请先拉取它的新提交。";
 "Der Remote ist nicht erreichbar." = "无法连接到远程仓库。";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "来自 Claude Console 的密钥会保留在这台 Mac 的钥匙串中。";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "已存储的对话来自另一个版本（格式 {}）。";
 "Der zu ersetzende Text steht nicht in {}." = "要替换的文本不在 {} 中。";
 "Der zu ersetzende Text steht {}-mal in {}." = "要替换的文本出现了 {} 次，位于 {} 中。";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "{} 服务器会在你从 {} 退出登录时结束";
 "Details …" = "详细信息…";
 "Dev-Server" = "开发服务器";
 "Diagnosen am Zeilenende" = "在行尾显示诊断";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "回答已达到长度上限。";
 "Die Antwort passt nicht zur Anfrage." = "回答与请求不符。";
 "Die Anweisungen fehlen." = "缺少指令。";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Mac 上的 App 不认识此命令。";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "应用程序当前繁忙。请稍后再试。";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{} 的工作将并入 {}。对话尚未提交的内容，此 App 会先在其分支上提交。之后像处理任何合并一样解决冲突。";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "录音已达到最长时长。";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "钩子会以智能体的权限运行其命令。";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "1 个冲突。请在编辑器中解决它，然后将该文件标记为已解决。";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "输入快捷键（如 cmd+shift+t），或点按“录制”后按下快捷键；多个快捷键用空格分隔。";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "重新启动会结束其中正在运行的内容：{}。";
 "Ein Profil braucht einen Namen." = "描述文件需要一个名称。";
 "Ein Programm braucht einen Befehl." = "程序需要一个命令。";
 "Ein Server im Netz braucht eine Adresse." = "网络上的服务器需要一个地址。";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "继承自“{}”";
 "Geerbt: {}" = "继承：{}";
 "Gehe zu Zeile" = "前往行";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "当前无法访问文件。你的更改尚未保存，仍保留在编辑器中。";
 "Gerade läuft nichts." = "当前没有正在运行的内容。";
 "Gesendet. Nummer des Berichts: {}" = "已发送。报告编号：{}";
 "Gesendeten Inhalt zeigen" = "显示已发送的内容";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "已安装：版本 {}";
 "Ja" = "是";
 "Jede Zeile läuft sofort als eigener Befehl." = "每一行都会立即作为单独的命令运行。";
+"Jetzt neu starten" = "立即重新启动";
 "Kann" = "支持";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "没有 {} 的 API 密钥。请在“设置”的“听写”中填入。";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "未粘贴图像：“{}”运行在另一台电脑上，该电脑无法识别此路径。";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "停止载入";
 "Lange Zeilen umbrechen" = "长行自动换行";
 "Laufende Programme beenden?" = "要结束正在运行的程序吗？";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "正在运行的终端、智能体和工单会随之结束。";
 "Laufzeit" = "运行时间";
 "Leer bleibt der Name des Ordners." = "留空则使用文件夹的名称。";
 "Leeren" = "清除";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "使用制表符缩进";
 "Mit der iPhone-App verbinden" = "连接 iPhone App";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Lowspeak 未运行时，用 fn 进行听写";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "有了它，即使连接或 App 结束，终端和智能体也会在那台电脑上继续运行，而且 iPhone 无需 Mac 也能连接到它。程序会放在那台电脑上你的个人文件夹中（~/.local/state），并在需要时自动启动。";
 "Mit nicht versionierten Dateien" = "包括未跟踪的文件";
 "Mittel" = "中";
 "Modell" = "模型";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "未找到：请在终端中安装 claude 并在那里登录";
 "Nicht gefunden: {}" = "未找到：{}";
 "Nicht im geladenen Register" = "不在已载入的注册表中";
+"Nicht installieren" = "不安装";
 "Nicht jetzt" = "以后";
 "Nicht mehr fragen" = "不再询问";
 "Nicht sichern" = "不保存";
@@ -1369,6 +1382,7 @@
 "Sprache" = "语言";
 "Sprache:" = "语言：";
 "Sprachserver" = "语言服务器";
+"Später" = "稍后";
 "Stand" = "状态";
 "Stand im letzten Commit" = "上次提交时的状态";
 "Standard" = "默认";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "清除终端";
 "Terminal: {}" = "终端：{}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "终端和代理在 ssh 以此方式连接的电脑上运行;文件由这台 Mac 上的副本读取。Git 和项目的其他程序在你允许后在那里运行。";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "在那里的服务器中运行的终端和智能体会结束。它在那台电脑上的数据会被删除，包括与 iCloud 的配对。";
 "Test" = "测试";
 "Tests" = "测试";
 "Text" = "纯文本";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "查找下一个";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "不清楚要退出哪个提供商的登录。请在“终端”中使用“opencode auth logout”退出登录。";
 "Weniger zeigen" = "显示更少";
+"Wenn fertig" = "完成后";
 "Wer angemeldet ist, und abmelden" = "当前登录者及退出登录";
 "Werkzeug" = "工具";
 "Werkzeug {}: {}, {}" = "工具 {}：{}，{}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "缩放";
 "Zu prüfende Änderungen" = "待审查的更改";
 "Zu viele Anfragen, der Anbieter bremst" = "请求过多，提供商正在限速";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "当前等待中的文件操作过多。你的更改尚未保存，仍保留在编辑器中。";
 "Zugangs-Token" = "访问 Token";
 "Zuletzt gemeldet: {}" = "上次报告：{}";
 "Zum Anfang" = "滚动到顶部";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "要删除服务器上的 {} 个项目吗？";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "{} 条规则。来自会话或组织的规则无法在这里更改。";
+"{} Server auf {} installieren?" = "要将 {} 服务器安装到 {} 上吗？";
+"{} Server auf {} neu starten?" = "要重新启动 {} 服务器（位于 {}）吗？";
+"{} Server auf {} nicht entfernt" = "{} 服务器未能从 {} 移除";
+"{} Server auf {} nicht installiert" = "{} 服务器未能安装到 {} 上";
+"{} Server auf {} nicht neu gestartet" = "{} 服务器未能在 {} 上重新启动";
+"{} Server von {} entfernen?" = "要将 {} 服务器从 {} 移除吗？";
+"{} Server …" = "{} 服务器…";
 "{} Tage" = "{} 天";
 "{} Tokens" = "{} Token";
 "{} Tokens Kontext" = "上下文 {} Token";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "{} 已查看";
 "{} eingeschaltet" = "{} 已开启";
 "{} entfernen" = "移除 {}";
+"{} entfernt ihn deshalb nicht." = "因此 {} 不会移除它。";
 "{} enthält Binärdaten." = "{} 包含二进制数据。";
 "{} erlaubt" = "已允许 {}";
 "{} frühere Einträge ausgeblendet" = "已隐藏 {} 个较早的条目";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "按 ⌘Esc 聚焦或离开";
 "⌥ als Meta:" = "将 ⌥ 用作 Meta：";
 "✗ Exit-Code {}" = "✗ 退出码 {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "该账户在 Mac 上已不存在。";

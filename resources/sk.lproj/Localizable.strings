@@ -314,6 +314,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} nemá predplatné Copilot";
 "Cursor" = "Kurzor";
 "Dafür fehlt die Berechtigung." = "Na to chýba oprávnenie.";
+"Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Aby bežal ďalej, spustite tam raz „loginctl enable-linger“.";
 "Daneben öffnen" = "Otvoriť vedľa";
 "Darstellung" = "Zobraziť";
 "Darstellung:" = "Zobrazenie:";
@@ -325,6 +326,7 @@
 "Das Dokument ist schreibgeschützt." = "Dokument je len na čítanie.";
 "Das Feld des Diktats ist nicht mehr offen. Der Text liegt in der Zwischenablage." = "Pole diktovania už nie je otvorené. Text je v schránke.";
 "Das Gedächtnis wird noch aufgebaut." = "Pamäť sa ešte vytvára.";
+"Das Konto gibt es auf dem Mac nicht mehr." = "Účet už na Macu neexistuje.";
 "Das Konto hat kein Guthaben oder keinen passenden Tarif" = "Účet nemá kredit alebo vhodný tarif";
 "Das Konto ließ sich nicht anlegen." = "Účet sa nepodarilo vytvoriť.";
 "Das Modell hat die Antwort verweigert ({})." = "Model odmietol odpovedať ({}).";
@@ -343,6 +345,7 @@
 "Das Suchmuster ist ungültig: {}" = "Vzor vyhľadávania je neplatný: {}";
 "Das Terminal ist auf dem Mac nicht mehr offen." = "Terminál už nie je na Macu otvorený.";
 "Das Terminal konnte nicht starten: {}" = "Terminál sa nepodarilo spustiť: {}";
+"Das Update ist installiert, der Server läuft aber noch mit der alten Version." = "Aktualizácia je nainštalovaná, ale server stále beží v starej verzii.";
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikát pre {} je neplatný alebo nedôveryhodný, preto sa stránka nenačíta.";
 "Das ist ein Ordner, keine Datei." = "Toto je priečinok, nie súbor.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Toto nie je kľúč od OpenAI (sk-…) ani Groq (gsk_…).";
@@ -375,6 +378,7 @@
 "Den Endpunkt „{}“ gibt es nicht mehr." = "Koncový bod „{}“ už neexistuje.";
 "Den Thread gibt es auf dem Mac nicht mehr." = "Vlákno už na Macu neexistuje.";
 "Den letzten Zug zurücknehmen?" = "Vrátiť posledné kolo?";
+"Den {} Server auf {} hat jemand anderes installiert" = "Server {} na {} nainštaloval niekto iný";
 "Denkaufwand:" = "Úsilie:";
 "Denken" = "Uvažovanie";
 "Denkt …" = "Uvažuje…";
@@ -436,6 +440,7 @@
 "Der Pfad liegt außerhalb des Projekts." = "Cesta leží mimo projektu.";
 "Der Plan wird nicht umgesetzt, der Agent hält an" = "Plán sa nevykoná a agent sa zastaví";
 "Der Prozess, der die Seite anzeigte, ist abgestürzt." = "Proces, ktorý zobrazoval stránku, neočakávane zlyhal.";
+"Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Počítač nespúšťa programy z ~/.local/state; priečinok je zrejme pripojený s voľbou „noexec“.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Vzdialený repozitár odmietol push. Najprv stiahnite jeho nové commity (pull).";
 "Der Remote ist nicht erreichbar." = "Vzdialený repozitár je nedostupný.";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Kľúč z Claude Console zostane v kľúčenke tohto Macu.";
@@ -460,6 +465,7 @@
 "Der gespeicherte Thread stammt aus einer anderen Version (Format {})." = "Uložené vlákno pochádza z inej verzie (formát {}).";
 "Der zu ersetzende Text steht nicht in {}." = "Nahrádzaný text sa v {} nenachádza.";
 "Der zu ersetzende Text steht {}-mal in {}." = "Nahrádzaný text sa vyskytuje {}-krát v {}.";
+"Der {} Server endet, wenn du dich von {} abmeldest" = "Server {} skončí, keď sa odhlásite z {}";
 "Details …" = "Podrobnosti…";
 "Dev-Server" = "Vývojový server";
 "Diagnosen am Zeilenende" = "Diagnostika na konci riadka";
@@ -475,6 +481,7 @@
 "Die Antwort hat ihre Längengrenze erreicht." = "Odpoveď dosiahla limit dĺžky.";
 "Die Antwort passt nicht zur Anfrage." = "Odpoveď nezodpovedá žiadosti.";
 "Die Anweisungen fehlen." = "Chýbajú pokyny.";
+"Die App auf dem Mac kennt diesen Befehl nicht." = "Aplikácia na Macu tento príkaz nepozná.";
 "Die App ist gerade ausgelastet. Versuch es gleich noch einmal." = "Aplikácia je práve zaneprázdnená. Skúste to o chvíľu znova.";
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Práca z {} prejde do {}. Čo vlákno necommitlo, aplikácia najprv commitne na jeho vetve. Konflikty potom vyriešite ako pri každom zlúčení.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Nahrávanie dosiahlo maximálnu dĺžku.";
@@ -624,6 +631,7 @@
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook spúšťa príkaz s povoleniami agenta.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Jeden konflikt. Vyriešte ho v editore a potom označte súbor ako vyriešený.";
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Zadajte skratku ako cmd+shift+t alebo kliknite na „Nahrať“ a stlačte ju; viac skratiek oddeľte medzerami.";
+"Ein Neustart beendet, was gerade in ihm läuft: {}." = "Reštart ukončí, čo v ňom práve beží: {}.";
 "Ein Profil braucht einen Namen." = "Profil potrebuje názov.";
 "Ein Programm braucht einen Befehl." = "Program potrebuje príkaz.";
 "Ein Server im Netz braucht eine Adresse." = "Server v sieti potrebuje adresu.";
@@ -765,6 +773,7 @@
 "Geerbt von „{}“" = "Zdedené z profilu „{}“";
 "Geerbt: {}" = "Zdedené: {}";
 "Gehe zu Zeile" = "Prejsť na riadok";
+"Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Práve teraz nie je možný prístup k súborom. Vaše zmeny nie sú uložené a zostávajú v editore.";
 "Gerade läuft nichts." = "Momentálne nič nebeží.";
 "Gesendet. Nummer des Berichts: {}" = "Odoslané. Číslo hlásenia: {}";
 "Gesendeten Inhalt zeigen" = "Zobraziť odoslaný obsah";
@@ -884,6 +893,7 @@
 "Installiert: Version {}" = "Nainštalované: verzia {}";
 "Ja" = "Áno";
 "Jede Zeile läuft sofort als eigener Befehl." = "Každý riadok sa okamžite spustí ako samostatný príkaz.";
+"Jetzt neu starten" = "Reštartovať teraz";
 "Kann" = "Dokáže";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Chýba kľúč API pre {}. Zadajte ho v Nastaveniach v časti Diktovanie.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Obrázok nebol vložený: „{}“ beží na inom počítači, ktorý cestu nepozná.";
@@ -956,6 +966,7 @@
 "Laden stoppen" = "Zastaviť načítavanie";
 "Lange Zeilen umbrechen" = "Zalamovať dlhé riadky";
 "Laufende Programme beenden?" = "Ukončiť bežiace programy?";
+"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Bežiace terminály, agenti a zákazky skončia s ním.";
 "Laufzeit" = "Čas behu";
 "Leer bleibt der Name des Ordners." = "Ak pole necháte prázdne, použije sa názov priečinka.";
 "Leeren" = "Vyčistiť";
@@ -1040,6 +1051,7 @@
 "Mit Tabs einrücken" = "Odsadzovať tabulátormi";
 "Mit der iPhone-App verbinden" = "Pripojiť k aplikácii pre iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Diktovať pomocou fn, keď Lowspeak nebeží";
+"Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Vďaka nemu terminály a agenti na počítači bežia ďalej, aj keď sa skončí pripojenie alebo aplikácia, a iPhone sa k nemu dostane aj bez Macu. Program sa uloží do vášho domovského priečinka na tom počítači (~/.local/state) a v prípade potreby sa spustí sám.";
 "Mit nicht versionierten Dateien" = "Vrátane nesledovaných súborov";
 "Mittel" = "Stredná";
 "Modell" = "Model";
@@ -1108,6 +1120,7 @@
 "Nicht gefunden: claude im Terminal installieren und dort anmelden" = "Nenájdené: nainštalujte claude v termináli a prihláste sa tam";
 "Nicht gefunden: {}" = "Nenájdené: {}";
 "Nicht im geladenen Register" = "Nie je v načítanom registri";
+"Nicht installieren" = "Neinštalovať";
 "Nicht jetzt" = "Teraz nie";
 "Nicht mehr fragen" = "Viac sa nepýtať";
 "Nicht sichern" = "Neukladať";
@@ -1369,6 +1382,7 @@
 "Sprache" = "Jazyk";
 "Sprache:" = "Jazyk:";
 "Sprachserver" = "Jazykový server";
+"Später" = "Neskôr";
 "Stand" = "Stav";
 "Stand im letzten Commit" = "Stav v poslednom commite";
 "Standard" = "Predvolené";
@@ -1427,6 +1441,7 @@
 "Terminal leeren" = "Vyčistiť terminál";
 "Terminal: {}" = "Terminál: {}";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminály a agenti bežia na počítači, ku ktorému sa ssh takto pripojí; súbory číta kópia na tomto Macu. Git a ďalšie programy projektu tam pobežia, hneď ako to povolíte.";
+"Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminály a agenti, ktorí tam bežia na serveri, skončia. Jeho dáta na počítači sa vymažú vrátane spárovania s iCloud.";
 "Test" = "Test";
 "Tests" = "Testy";
 "Text" = "Obyčajný text";
@@ -1604,6 +1619,7 @@
 "Weitersuchen" = "Hľadať ďalšie";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nie je jasné, od ktorého poskytovateľa sa odhlásiť. Odhláste sa príkazom „opencode auth logout“ v Termináli.";
 "Weniger zeigen" = "Zobraziť menej";
+"Wenn fertig" = "Keď to skončí";
 "Wer angemeldet ist, und abmelden" = "Kto je prihlásený a odhlásenie";
 "Werkzeug" = "Nástroj";
 "Werkzeug {}: {}, {}" = "Nástroj {}: {}, {}";
@@ -1665,6 +1681,7 @@
 "Zoomen" = "Zväčšiť";
 "Zu prüfende Änderungen" = "Zmeny na kontrolu";
 "Zu viele Anfragen, der Anbieter bremst" = "Príliš veľa požiadaviek, poskytovateľ spomaľuje";
+"Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Práve čaká príliš veľa operácií so súbormi. Vaše zmeny nie sú uložené a zostávajú v editore.";
 "Zugangs-Token" = "Prístupový token";
 "Zuletzt gemeldet: {}" = "Naposledy nahlásené: {}";
 "Zum Anfang" = "Na začiatok";
@@ -1795,6 +1812,13 @@
 "{} M" = "{} M";
 "{} Objekte auf dem Server löschen?" = "Vymazať položky na serveri (počet: {})?";
 "{} Regeln. Regeln aus der Sitzung oder von der Organisation lassen sich hier nicht ändern." = "Pravidlá: {}. Pravidlá z relácie alebo od organizácie sa tu nedajú zmeniť.";
+"{} Server auf {} installieren?" = "Inštalovať server {} na {}?";
+"{} Server auf {} neu starten?" = "Reštartovať server {} na {}?";
+"{} Server auf {} nicht entfernt" = "Server {} nebol z {} odstránený";
+"{} Server auf {} nicht installiert" = "Server {} na {} nebol nainštalovaný";
+"{} Server auf {} nicht neu gestartet" = "Server {} na {} nebol reštartovaný";
+"{} Server von {} entfernen?" = "Odstrániť server {} z {}?";
+"{} Server …" = "Server {}…";
 "{} Tage" = "{} dní";
 "{} Tokens" = "tokeny: {}";
 "{} Tokens Kontext" = "tokeny kontextu: {}";
@@ -1821,6 +1845,7 @@
 "{} durchgesehen" = "Prezreté: {}";
 "{} eingeschaltet" = "{}: zapnuté";
 "{} entfernen" = "Odstrániť {}";
+"{} entfernt ihn deshalb nicht." = "{} ho preto neodstráni.";
 "{} enthält Binärdaten." = "{} obsahuje binárne dáta.";
 "{} erlaubt" = "Povolené: {}";
 "{} frühere Einträge ausgeblendet" = "Skryté staršie záznamy: {}";
@@ -1977,4 +2002,3 @@
 "⌘Esc zum Fokussieren oder Verlassen" = "⌘Esc presunie fokus sem alebo späť";
 "⌥ als Meta:" = "⌥ ako Meta:";
 "✗ Exit-Code {}" = "✗ Návratový kód {}";
-"Das Konto gibt es auf dem Mac nicht mehr." = "Účet už na Macu neexistuje.";
