@@ -262,6 +262,7 @@
 "Darstellung:" = "Visualització:";
 "Leerzeichen und Tabulatoren zeigen" = "Mostra espais i tabulacions";
 "Lange Zeilen umbrechen" = "Ajusta les línies llargues";
+"Klammerpaare einfärben" = "Acoloreix els parells de parèntesis";
 "Dateiliste:" = "Llista de fitxers:";
 "Ignorierte und versteckte Dateien zeigen" = "Mostra els fitxers ignorats i ocults";
 "Dateien: {}" = "Fitxers: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Accepta els canvis";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sincronitza amb els meus altres Mac a través de l’iCloud Drive";
 "„{}“ umbenennen" = "Canvia el nom de “{}”";
+"Lokaler Verlauf …" = "Historial local…";

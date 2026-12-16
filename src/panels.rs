@@ -189,6 +189,31 @@ impl ide_ui_git::Host for GitHost {
         ide_ui_editor::git_changed(root);
     }
 
+    fn resolve_conflicts(&self, workspace: WorkspaceId, path: &Path) {
+        crate::editor_tab::open_in(workspace, path, false);
+        ide_ui_editor::with_opened(&Handle::new(workspace), path, ide_ui_editor::resolve_git_conflicts);
+    }
+
+    fn askpass_program(&self) -> Option<PathBuf> {
+        std::env::current_exe().ok()
+    }
+
+    fn kept_password(&self, account: &str, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        crate::git_passwords::read(account, then);
+    }
+
+    fn keep_password(&self, account: &str, password: Option<String>) {
+        crate::git_passwords::write(account, password);
+    }
+
+    fn web_link(&self, url: &str, commit: &str, lines: Option<(&str, usize, usize)>) -> Option<String> {
+        let repo = ide_git::permalink::WebRepo::of(url, &[])?;
+        Some(match lines {
+            Some((path, first, last)) => repo.lines(commit, path, first, last),
+            None => repo.commit(commit),
+        })
+    }
+
     fn show_panel(&self, workspace: WorkspaceId) {
         if let Some(window) = window_of(workspace) {
             window.set_panel_open(workspace.get(), Panel::Git, true);
@@ -240,5 +265,19 @@ mod tests {
         assert!(!panels.is_open(Panel::Git));
         panels.set_open(Panel::Files, false);
         assert_eq!(panels.shown(), None);
+    }
+
+    #[test]
+    fn links_lead_to_the_remotes_pages_and_none_to_an_unknown_host() {
+        use ide_ui_git::Host as _;
+        assert_eq!(
+            GIT.web_link("git@github.com:acme/widget.git", "abc123", Some(("src/a b.rs", 3, 5))),
+            Some("https://github.com/acme/widget/blob/abc123/src/a%20b.rs#L3-L5".into())
+        );
+        assert_eq!(
+            GIT.web_link("https://gitlab.example.com/team/app.git", "abc123", None),
+            Some("https://gitlab.example.com/team/app/-/commit/abc123".into())
+        );
+        assert_eq!(GIT.web_link("ssh://git@example.invalid/repo.git", "abc123", None), None);
     }
 }

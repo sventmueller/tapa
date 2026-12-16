@@ -262,6 +262,7 @@
 "Darstellung:" = "การแสดงผล:";
 "Leerzeichen und Tabulatoren zeigen" = "แสดงช่องว่างและแท็บ";
 "Lange Zeilen umbrechen" = "ตัดบรรทัดยาว";
+"Klammerpaare einfärben" = "ระบายสีคู่วงเล็บ";
 "Dateiliste:" = "รายการไฟล์:";
 "Ignorierte und versteckte Dateien zeigen" = "แสดงไฟล์ที่ถูกละเว้นและไฟล์ที่ซ่อน";
 "Dateien: {}" = "ไฟล์: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "ยอมรับการแก้ไข";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "เชื่อมข้อมูลกับ Mac เครื่องอื่นของฉันผ่าน iCloud Drive";
 "„{}“ umbenennen" = "เปลี่ยนชื่อ “{}”";
+"Lokaler Verlauf …" = "ประวัติภายในเครื่อง…";

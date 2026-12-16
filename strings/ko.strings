@@ -262,6 +262,7 @@
 "Darstellung:" = "표시:";
 "Leerzeichen und Tabulatoren zeigen" = "공백과 탭 보기";
 "Lange Zeilen umbrechen" = "긴 줄 줄바꿈";
+"Klammerpaare einfärben" = "괄호 쌍 색상 지정";
 "Dateiliste:" = "파일 목록:";
 "Ignorierte und versteckte Dateien zeigen" = "무시된 파일과 숨겨진 파일 보기";
 "Dateien: {}" = "파일: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "변경 사항 수락";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "iCloud Drive를 통해 내 다른 Mac과 동기화";
 "„{}“ umbenennen" = "‘{}’ 이름 변경";
+"Lokaler Verlauf …" = "로컬 기록…";

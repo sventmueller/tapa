@@ -60,6 +60,16 @@ pub(crate) fn min_content(sidebar: bool) -> NSSize {
     NSSize::new(320.0 + extra, 200.0)
 }
 
+/// Gives a tab window its smallest content size, also in full screen.
+pub(crate) fn set_min_content(window: &NSWindow) {
+    let min = min_content(true);
+    window.setContentMinSize(min);
+    // Unset, AppKit works both full screen sizes out from the window's constraints after every layout pass that
+    // changed them, about a tenth of a key's main thread time.
+    window.setMinFullScreenContentSize(min);
+    window.setMaxFullScreenContentSize(NSSize::new(f64::from(u16::MAX), f64::from(u16::MAX)));
+}
+
 pub(crate) fn fit_toolbar(window: &NSWindow, size: NSSize) {
     let Some(content) = window.contentView() else { return };
     let covered = content.frame().size.height - window.contentLayoutRect().size.height;

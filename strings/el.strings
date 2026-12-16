@@ -262,6 +262,7 @@
 "Darstellung:" = "Εμφάνιση:";
 "Leerzeichen und Tabulatoren zeigen" = "Εμφάνιση κενών και στηλοθετών";
 "Lange Zeilen umbrechen" = "Αναδίπλωση μεγάλων γραμμών";
+"Klammerpaare einfärben" = "Χρωματισμός ζευγών αγκυλών";
 "Dateiliste:" = "Λίστα αρχείων:";
 "Ignorierte und versteckte Dateien zeigen" = "Εμφάνιση αγνοημένων και κρυφών αρχείων";
 "Dateien: {}" = "Αρχεία: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Αποδοχή αλλαγών";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Συγχρονισμός με τα άλλα Mac μου μέσω iCloud Drive";
 "„{}“ umbenennen" = "Μετονομασία «{}»";
+"Lokaler Verlauf …" = "Τοπικό ιστορικό…";

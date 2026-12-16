@@ -262,6 +262,7 @@
 "Darstellung:" = "Görünüm:";
 "Leerzeichen und Tabulatoren zeigen" = "Boşlukları ve sekmeleri göster";
 "Lange Zeilen umbrechen" = "Uzun satırları kaydır";
+"Klammerpaare einfärben" = "Ayraç çiftlerini renklendir";
 "Dateiliste:" = "Dosya listesi:";
 "Ignorierte und versteckte Dateien zeigen" = "Yok sayılan ve gizli dosyaları göster";
 "Dateien: {}" = "Dosyalar: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Düzenlemeleri Kabul Et";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "iCloud Drive Üzerinden Diğer Mac’lerimle Eşzamanla";
 "„{}“ umbenennen" = "Adını Değiştir: “{}”";
+"Lokaler Verlauf …" = "Yerel Geçmiş…";

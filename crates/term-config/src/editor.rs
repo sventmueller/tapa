@@ -16,6 +16,8 @@ pub struct Editor {
     pub show_whitespace: bool,
     /// Whether long lines wrap at the editor's width; Markdown wraps always.
     pub wrap: bool,
+    /// Whether brackets take colours by their depth, and red without a partner.
+    pub bracket_colors: bool,
 }
 
 impl Default for Editor {
@@ -26,6 +28,7 @@ impl Default for Editor {
             vim_clipboard: false,
             show_whitespace: false,
             wrap: false,
+            bracket_colors: true,
         }
     }
 }
@@ -46,7 +49,7 @@ mod tests {
             crate::Config::parse("version = 1\n[editor]\nfont_size = 15\nvim = true\n[files]\nshow_ignored = true\n");
         assert!(warnings.is_empty(), "{warnings:?}");
         assert_eq!(config.editor.font_size, 15.0);
-        assert!(config.editor.vim && !config.editor.wrap);
+        assert!(config.editor.vim && !config.editor.wrap && config.editor.bracket_colors);
         assert!(config.files.show_ignored);
         let (plain, _) = crate::Config::parse("version = 1\n");
         assert_eq!(plain.editor, super::Editor::default());

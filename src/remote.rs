@@ -123,7 +123,7 @@ fn explained(error: SecretError) -> Explained {
     Explained(error.to_string())
 }
 
-fn secrets() -> &'static dyn SecretStore {
+pub(crate) fn secrets() -> &'static dyn SecretStore {
     #[cfg(feature = "selftest")]
     {
         static MEMORY: std::sync::OnceLock<term_seal::secrets::Memory> = std::sync::OnceLock::new();

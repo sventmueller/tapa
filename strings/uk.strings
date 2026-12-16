@@ -262,6 +262,7 @@
 "Darstellung:" = "Відображення:";
 "Leerzeichen und Tabulatoren zeigen" = "Показувати пробіли й табуляції";
 "Lange Zeilen umbrechen" = "Переносити довгі рядки";
+"Klammerpaare einfärben" = "Розфарбовувати пари дужок";
 "Dateiliste:" = "Список файлів:";
 "Ignorierte und versteckte Dateien zeigen" = "Показувати ігноровані й приховані файли";
 "Dateien: {}" = "Файли: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Приймати зміни";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Синхронізувати з іншими моїми Mac через iCloud Drive";
 "„{}“ umbenennen" = "Перейменувати «{}»";
+"Lokaler Verlauf …" = "Локальна історія…";

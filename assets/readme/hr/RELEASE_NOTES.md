@@ -1,18 +1,20 @@
-## Prozori
-- Kad preko cijelog zaslona prijeđeš s posljednje kartice prozora, nad zaslonom više ne ostaje nepomična slika; prozor se zatvara tek kad je odabrana nova prednja kartica.
-- Prozor postavki prati veličinu teksta sučelja, a stavka računa na alatnoj traci prikazuje se kao osoba.
+## Uređivač
+- Konflikti Gita rješavaju se u uređivaču: diff datoteke s konfliktima nudi “Riješi konflikte”, traka kod svakog konflikta nudi našu, njihovu ili obje verzije ili prikaz osnove, svaki se izbor može poništiti, a “Označi kao riješeno” sprema datoteku i označava je za sljedeći commit.
+- Lokalna povijest čuva ranije verzije svake datoteke koju spremiš, šifrirane na tvom Macu kao i kopije nespremljenog teksta; “Lokalna povijest…” u izborniku Ljuska prikazuje ih s njihovim diffom i vraća jednu od njih u jednom koraku koji se može poništiti.
+- Datoteka koja nije ni UTF-8 ni UTF-16 može se otvoriti u kodiranju Windows-1252, ISO-8859, MacRoman, Shift-JIS, GBK, Big5, EUC-KR, KOI8-R i drugima, a sprema se u istom kodiranju; izbor ostaje uz datoteku.
+- Zagrade dobivaju boju prema dubini, a zagrada bez para postaje crvena; to se isključuje u Postavke › Uređivač.
+- Kopiraj poveznicu na trenutačni redak ili na commit za GitHub, GitLab, Bitbucket, Gitea, Forgejo, Codeberg, Azure DevOps i sourcehut.
 
-## Terminali i agenti
-- Dok agenti streamaju, a terminali ispisuju, tvoje tipkanje ima prednost: ažuriranja terminala bez fokusa i AI kartica čekaju tvoj unos i i dalje napreduju.
-- Kad ponestaje memorije, Tapa oslobađa tijekove agenata, rasporede urednika i stranice preglednika u karticama koje neko vrijeme nisu bile vidljive, uz prozore radnih prostora izvan zaslona; povijest, sadržaj terminala, odabiri i nespremljeni tekst ostaju.
-- Zatvoreni terminali i AI kartice odmah oslobađaju svoju memoriju, a način kopiranja terminala više ne drži drugu kopiju povijesti.
-- Ključ računa čita se izvan glavne niti, a snimke prometa agenata brišu se nakon 7 dana.
+## Git
+- Push, pull i fetch traže lozinku ili zaporku u listu kad je Gitu potrebna, a HTTPS lozinku mogu čuvati u privjesku ključeva.
+- Nakon promjene datoteke Git čita stanje samo promijenjenih datoteka, što velike repozitorije održava brzima.
 
-## iPhone
-- iPhone se prebacuje između tvojih računa agenata i prikazuje potrošnju svake prijave.
-- Na zahtjeve za dozvolu iz Claude sesija može se odgovoriti s iPhonea svakom opcijom koju kartica nudi, primjerice dozvoliti naredbu za cijelu sesiju.
+## Terminali
+- Kad naredba ne uspije jer je port zauzet, Tapa predlaže odgovarajuću naredbu i navodi program koji drži port; prijedlog samo dospijeva u unos i nikad se ne pokreće sam.
+
+## Radni prostori
+- U bočnoj traci udaljeni radni prostor umjesto globusa prikazuje svoju adresu kao `ssh://account:folder`, narančasto dok je odspojen i crveno kad veza nije uspjela; Ponovno poveži, Prekini vezu i Uredi vezu nalaze se u njegovom kontekstualnom izborniku, a VoiceOver čita stanje.
 
 ## Pouzdanost
-- Izlaz Gita i prijedloga naredbi koji je skraćen ili veći od svojeg ograničenja smatra se pogreškom umjesto djelomičnim rezultatom.
-- Promijenjena postavka vrijedi čim je spremljena; ako spremanje ne uspije, ostaje dosadašnja vrijednost, a Tapa pri zatvaranju čeka dok se postavke ne zapišu.
-- Dijagnostika se zapisuje u app.log.
+- Nakon što dvostruki klik u popisu datoteka otvori datoteku, sljedeći se klik više ne gubi: kartice se ponovno zatvaraju prvim klikom na gumb za zatvaranje.
+- Tipkanje u prozoru preko cijelog zaslona više ne preračunava veličine prozora za cijeli zaslon pri svakom pritisku tipke.

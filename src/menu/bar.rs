@@ -60,7 +60,7 @@ fn app(name: &str) -> Vec<Entry> {
 }
 
 fn shell() -> Vec<Entry> {
-    use Entry::{Action as A, Bound, Item, Separator};
+    use Entry::{Action as A, Bound, Item, Separator, Standard};
     vec![
         A(Action::NewWindow),
         A(Action::NewWorkspace),
@@ -76,6 +76,7 @@ fn shell() -> Vec<Entry> {
         Bound(t("Sichern").into(), sel!(ideSave:), Action::Save),
         Bound(t("Sichern unter …").into(), sel!(ideSaveAs:), Action::SaveAs),
         A(Action::SaveAll),
+        Standard(t("Lokaler Verlauf …").into(), sel!(ideLocalHistory:), ""),
         Item(|mtm, _| ide_ui_editor::open_in_splat_menu_item(mtm)),
         Separator,
         A(Action::RenameWorkspace),

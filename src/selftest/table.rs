@@ -65,6 +65,7 @@ steps! {
         "iphone:<name>" => Run::Probe(workspace::iphone), "what this Mac would publish to the iPhone companion: each workspace with its path, trust and branch, and its sessions with kind, title, detail and status";
         "iphonedo:<terminal|agent|type>.<row>[=<text>]" => Run::Act(workspace::iphone_do), "carries out a command of the iPhone for the workspace in that sidebar row as if it came through iCloud and prints the answers: a new terminal running the text, a new thread of the agent so named, or the text typed as a line into its first terminal";
         "tabbar:<name>" => Run::Probe(workspace::tab_bar), "whether the front window's native tab bar shows, and its tabs";
+        "stalepress:<name>" => Run::Probe(workspace::stale_press), "where a press goes that the window server addressed to a tab behind the one in front, as the second click of a double click whose first opened a tab, and whether a press on the tab in front stays there";
         "tabs:<name>" => Run::Probe(workspace::tabs), "every tab group of the window, on screen or off it: workspace, frame, sidebar, tabs";
         "tabout:" => Run::Act(workspace::tab_out), "Move Tab to New Window";
         "mergeall" => Run::Act(workspace::merge_all), "Merge All Windows";
@@ -160,6 +161,16 @@ steps! {
         "gitrefresh:" => Run::Act(files::git_refresh), "reads git again";
         "branchmenu:<name>" => Run::Probe(files::branch_menu), "the toolbar's branch pull-down";
         "worktree:<branch>" => Run::Then(files::worktree_step), "\"Neuer Worktree …\" from that pull-down, its sheet answered, waits for the new workspace";
+        "gitconflict:<path>" => Run::Act(editor_git::git_conflict), "makes a repository there anew whose merge stopped at two conflicting places of `conflict.txt` (E345)";
+        "conflictdiff:<file>" => Run::Act(editor_git::conflict_diff), "opens the diff tab of a file with conflicts as a double click on its row does";
+        "resolveoffered:<file>" => Run::Probe(editor_git::resolve_offered), "whether that diff tab offers \"Konflikte lösen\"";
+        "resolve:<file>" => Run::Act(editor_git::resolve), "presses it";
+        "conflictbar:<name>" => Run::Probe(editor_git::conflict_bar), "the conflict bar of the editor in front and how many of its places are open";
+        "conflictpress:<title>" => Run::Act(editor_git::conflict_press), "presses that button of the bar";
+        "history:<name>" => Run::Probe(editor_git::history), "how many versions the local history keeps of the editor's file and whether its text lies in plain text below the history's folder (E347)";
+        "encoding:<name|show>" => Run::Act(editor_git::encoding), "opens the editor's file in that encoding as \"Mit Kodierung öffnen …\" does, `show` only prints the encoding it was read in, the one kept for the file, whether it is read-only and its text (E346)";
+        "gitasks:" => Run::Act(editor_git::git_asks), "points origin of the repository in front at a server of the self-test that wants a password and fetches (E362)";
+        "sheettext:<name>" => Run::Probe(editor_git::sheet_text), "the texts and buttons of the sheet on the front window";
     }
     "remote workspaces (E25), paths relative to the folder there, `TAPA_REMOTE_SSH_OPTIONS` giving ssh a test's own configuration" {
         "remotesheet:" => Run::Act(remote::sheet), "opens the sheet of a new one";

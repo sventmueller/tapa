@@ -262,6 +262,7 @@
 "Darstellung:" = "Tampilan:";
 "Leerzeichen und Tabulatoren zeigen" = "Tampilkan spasi dan tab";
 "Lange Zeilen umbrechen" = "Bungkus baris panjang";
+"Klammerpaare einfärben" = "Warnai pasangan kurung";
 "Dateiliste:" = "Daftar file:";
 "Ignorierte und versteckte Dateien zeigen" = "Tampilkan file yang diabaikan dan tersembunyi";
 "Dateien: {}" = "File: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Terima Perubahan";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sinkronkan dengan Mac saya yang lain melalui iCloud Drive";
 "„{}“ umbenennen" = "Ubah Nama “{}”";
+"Lokaler Verlauf …" = "Riwayat Lokal…";

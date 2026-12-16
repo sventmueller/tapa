@@ -262,6 +262,7 @@
 "Darstellung:" = "Visualizzazione:";
 "Leerzeichen und Tabulatoren zeigen" = "Mostra spazi e tabulazioni";
 "Lange Zeilen umbrechen" = "A capo per le righe lunghe";
+"Klammerpaare einfärben" = "Colora le coppie di parentesi";
 "Dateiliste:" = "Elenco file:";
 "Ignorierte und versteckte Dateien zeigen" = "Mostra file ignorati e nascosti";
 "Dateien: {}" = "File: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Accetta modifiche";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sincronizza con gli altri miei Mac tramite iCloud Drive";
 "„{}“ umbenennen" = "Rinomina “{}”";
+"Lokaler Verlauf …" = "Cronologia locale…";

@@ -262,6 +262,7 @@
 "Darstellung:" = "Näyttö:";
 "Leerzeichen und Tabulatoren zeigen" = "Näytä välilyönnit ja sarkaimet";
 "Lange Zeilen umbrechen" = "Rivitä pitkät rivit";
+"Klammerpaare einfärben" = "Väritä sulkuparit";
 "Dateiliste:" = "Tiedostoluettelo:";
 "Ignorierte und versteckte Dateien zeigen" = "Näytä ohitetut ja piilotetut tiedostot";
 "Dateien: {}" = "Tiedostot: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Hyväksy muutokset";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synkronoi muiden Macieni kanssa iCloud Driven kautta";
 "„{}“ umbenennen" = "Nimeä ”{}” uudelleen";
+"Lokaler Verlauf …" = "Paikallinen historia…";

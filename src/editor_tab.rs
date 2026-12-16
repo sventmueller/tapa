@@ -7,6 +7,7 @@ use std::sync::Arc;
 
 use block2::RcBlock;
 use ide_core::guarded;
+use ide_document::history::History;
 use ide_document::recovery::{Recovery, RecoveryId, Sealer};
 use ide_ui_common::text_view::EditorSerial;
 use ide_ui_common::util::ns;
@@ -29,17 +30,41 @@ pub(crate) fn state() -> Rc<State> {
     STATE.with(Rc::clone)
 }
 
-/// The key and scheme of the restored state (E17).
-struct Key([u8; term_seal::KEY_LEN]);
+/// The key and scheme of the restored state (E17), for one purpose.
+struct Key([u8; term_seal::KEY_LEN], term_seal::Purpose);
 
 impl Sealer for Key {
     fn seal(&self, plain: &[u8]) -> io::Result<Vec<u8>> {
-        term_seal::seal(&self.0, term_seal::Purpose::Recovery, plain).map_err(io::Error::other)
+        term_seal::seal(&self.0, self.1, plain).map_err(io::Error::other)
     }
 
     fn open(&self, sealed: &[u8]) -> io::Result<Vec<u8>> {
-        term_seal::open(&self.0, term_seal::Purpose::Recovery, sealed).map_err(io::Error::other)
+        term_seal::open(&self.0, self.1, sealed).map_err(io::Error::other)
     }
+}
+
+thread_local! {
+    static HISTORY: std::cell::OnceCell<History> = const { std::cell::OnceCell::new() };
+}
+
+/// The local history (E347), sealed like the copies of unsaved text; none until the keychain gave the key.
+fn local_history() -> Option<History> {
+    if let Some(history) = HISTORY.with(|kept| kept.get().cloned()) {
+        return Some(history);
+    }
+    let key = crate::restore::seal_key().ok()?;
+    let history = state().local_history(|| {
+        let history = History::sealed(
+            ide_core::data_dir().join("history"),
+            Arc::new(Key(key, term_seal::Purpose::History)),
+        );
+        history.sweep();
+        history
+    });
+    HISTORY.with(|kept| {
+        let _ = kept.set(history.clone());
+    });
+    Some(history)
 }
 
 struct EditorHost;
@@ -74,6 +99,28 @@ impl ide_ui_editor::Host for EditorHost {
         }
     }
 
+    fn bracket_colors(&self) -> bool {
+        app().config().editor.bracket_colors
+    }
+
+    fn charset(&self, path: &Path) -> Option<ide_document::Charset> {
+        crate::encodings::chosen(path)
+    }
+
+    fn set_charset(&self, path: &Path, charset: Option<ide_document::Charset>) {
+        crate::encodings::choose(path, charset);
+    }
+
+    fn history(&self) -> Option<History> {
+        local_history()
+    }
+
+    fn stage_resolved(&self, workspace: WorkspaceId, path: &Path, content: Option<Vec<u8>>) {
+        if find(workspace).is_some() {
+            ide_ui_git::stage_resolved(&crate::panels::git_state(), &Handle::new(workspace), path, content);
+        }
+    }
+
     fn set_vim_mode(&self, on: bool) {
         write(term_config::key::EDITOR_VIM, on);
     }
@@ -86,7 +133,7 @@ impl ide_ui_editor::Host for EditorHost {
         match crate::restore::seal_key() {
             Ok(key) => Ok(Recovery::sealed(
                 ide_core::data_dir().join("recovery"),
-                Arc::new(Key(key)),
+                Arc::new(Key(key, term_seal::Purpose::Recovery)),
             )),
             Err(SealError::Waiting | SealError::LaneRefused) => Err(NoCopies::Waiting),
             Err(error) => Err(NoCopies::Never(error.to_string())),
@@ -284,7 +331,7 @@ mod tests {
     use ide_core::testing::Scratch;
 
     fn key(byte: u8) -> Arc<Key> {
-        Arc::new(Key([byte; term_seal::KEY_LEN]))
+        Arc::new(Key([byte; term_seal::KEY_LEN], term_seal::Purpose::Recovery))
     }
 
     #[test]

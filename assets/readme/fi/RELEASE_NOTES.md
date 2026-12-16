@@ -1,18 +1,20 @@
-## Ikkunat
-- Kun koko näytön tilassa siirryt pois ikkunan viimeiseltä välilehdeltä, näytön päälle ei enää jää pysäytyskuvaa; ikkuna sulkeutuu vasta, kun uusi etummainen välilehti on valittu.
-- Asetusikkuna noudattaa käyttöliittymän tekstikokoa, ja työkalupalkin tilit-kohde näkyy henkilönä.
+## Editori
+- Git-ristiriidat ratkaistaan editorissa: ristiriitoja sisältävän tiedoston diff tarjoaa toiminnon ”Ratkaise ristiriidat”, jokaisen ristiriidan kohdalla oleva palkki tarjoaa meidän, heidän tai molemmat versiot tai pohjan näyttämisen, jokaisen valinnan voi kumota, ja ”Merkitse ratkaistuksi” tallentaa tiedoston ja merkitsee sen seuraavaan commitiin.
+- Paikallinen historia säilyttää aiemmat versiot jokaisesta tallentamastasi tiedostosta salattuina Macillasi samoin kuin tallentamattoman tekstin kopiot; Shell-valikon ”Paikallinen historia…” näyttää ne diffeineen ja palauttaa yhden niistä yhdellä kumottavalla askeleella.
+- Tiedoston, joka ei ole UTF-8- eikä UTF-16-muodossa, voi avata merkistökoodauksella Windows-1252, ISO-8859, MacRoman, Shift-JIS, GBK, Big5, EUC-KR, KOI8-R ja muilla, ja se tallennetaan samalla koodauksella; valinta säilyy tiedoston mukana.
+- Sulkeet saavat värinsä syvyytensä mukaan, ja pariton sulje muuttuu punaiseksi; sen voi laittaa pois päältä kohdassa Asetukset › Editori.
+- Kopioi linkki nykyiselle riville tai commitiin palveluissa GitHub, GitLab, Bitbucket, Gitea, Forgejo, Codeberg, Azure DevOps ja sourcehut.
 
-## Päätteet ja agentit
-- Kun agentit striimaavat ja päätteet tulostavat, kirjoituksesi menee edelle: ilman fokusta olevien päätteiden ja AI-välilehtien päivitykset odottavat syötettäsi ja etenevät silti.
-- Kun muistia on vähän, Tapa vapauttaa agenttien aikajanat, editorin asettelut ja selainsivut välilehdiltä, jotka eivät ole olleet näkyvissä vähään aikaan, sekä näytön ulkopuolella olevien työtilojen ikkunat; historia, päätteiden sisältö, valinnat ja tallentamaton teksti säilyvät.
-- Suljetut päätteet ja AI-välilehdet vapauttavat muistinsa heti, eikä päätteen kopiointitila enää säilytä historiasta toista kopiota.
-- Tilin avain luetaan pääsäikeen ulkopuolella, ja agenttiliikenteen tallenteet poistetaan 7 päivän kuluttua.
+## Git
+- Push, pull ja fetch kysyvät salasanaa tai tunnuslausetta arkissa, kun Git tarvitsee sellaisen, ja voivat säilyttää HTTPS-salasanan Avainnipussa.
+- Kun tiedosto muuttuu, Git lukee vain muuttuneiden tiedostojen tilan, mikä pitää suuret repositoriot nopeina.
 
-## iPhone
-- iPhone vaihtaa agenttitiliesi välillä ja näyttää kunkin kirjautumisen kulutuksen.
-- Claude-istuntojen lupapyyntöihin voi vastata iPhonessa kaikilla kortin tarjoamilla vaihtoehdoilla, kuten sallimalla komennon koko istunnon ajaksi.
+## Päätteet
+- Kun komento epäonnistuu, koska portti on käytössä, Tapa ehdottaa sopivaa komentoa ja nimeää ohjelman, joka varaa portin; ehdotus päätyy vain syötteeseen eikä koskaan suoritu itsestään.
+
+## Työtilat
+- Sivupalkissa etätyötila näyttää osoitteensa muodossa `ssh://account:folder` maapallon sijaan, oranssina yhteyden ollessa katki ja punaisena yhteyden epäonnistuttua; Yhdistä uudelleen, Katkaise yhteys ja Muokkaa yhteyttä ovat sen pikavalikossa, ja VoiceOver lukee tilan.
 
 ## Luotettavuus
-- Gitin ja komentoehdotusten tuloste, joka katkeaa tai on rajaansa suurempi, lasketaan virheeksi eikä osittaiseksi tulokseksi.
-- Muutettu asetus tulee voimaan heti, kun se on tallennettu; jos tallennus epäonnistuu, aiempi arvo säilyy, ja Tapa odottaa lopetettaessa, kunnes asetukset on kirjoitettu.
-- Diagnostiikka kirjoitetaan tiedostoon app.log.
+- Kun kaksoisosoitus tiedostoluettelossa on avannut tiedoston, seuraava osoitus ei enää katoa: välilehdet sulkeutuvat taas ensimmäisellä osoituksella sulkemispainikkeeseen.
+- Kirjoittaminen koko näytön ikkunassa ei enää laske ikkunan koko näytön kokoja uudelleen jokaisella näppäilyllä.

@@ -262,6 +262,7 @@
 "Darstellung:" = "תצוגה:";
 "Leerzeichen und Tabulatoren zeigen" = "הצג רווחים וטאבים";
 "Lange Zeilen umbrechen" = "גלישת שורות ארוכות";
+"Klammerpaare einfärben" = "צביעת זוגות סוגריים";
 "Dateiliste:" = "רשימת קבצים:";
 "Ignorierte und versteckte Dateien zeigen" = "הצג קבצים מוחרגים ומוסתרים";
 "Dateien: {}" = "קבצים: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "קבלת שינויים";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "סנכרון עם מחשבי ה-Mac האחרים שלי דרך iCloud Drive";
 "„{}“ umbenennen" = "שינוי השם של ״{}״";
+"Lokaler Verlauf …" = "היסטוריה מקומית…";

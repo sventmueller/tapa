@@ -262,6 +262,7 @@
 "Darstellung:" = "العرض:";
 "Leerzeichen und Tabulatoren zeigen" = "إظهار المسافات وعلامات الجدولة";
 "Lange Zeilen umbrechen" = "التفاف الأسطر الطويلة";
+"Klammerpaare einfärben" = "تلوين أزواج الأقواس";
 "Dateiliste:" = "قائمة الملفات:";
 "Ignorierte und versteckte Dateien zeigen" = "إظهار الملفات المتجاهلة والمخفية";
 "Dateien: {}" = "الملفات: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "قبول التعديلات";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "المزامنة مع أجهزة Mac الأخرى لدي عبر iCloud Drive";
 "„{}“ umbenennen" = "إعادة تسمية “{}”";
+"Lokaler Verlauf …" = "السجل المحلي…";

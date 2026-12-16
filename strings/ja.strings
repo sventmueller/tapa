@@ -262,6 +262,7 @@
 "Darstellung:" = "表示:";
 "Leerzeichen und Tabulatoren zeigen" = "スペースとタブを表示";
 "Lange Zeilen umbrechen" = "長い行を折り返す";
+"Klammerpaare einfärben" = "括弧のペアを色分け";
 "Dateiliste:" = "ファイルリスト:";
 "Ignorierte und versteckte Dateien zeigen" = "無視されたファイルと非表示ファイルを表示";
 "Dateien: {}" = "ファイル: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "変更を受け入れる";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "iCloud Driveを使ってほかのMacと同期";
 "„{}“ umbenennen" = "“{}”の名前を変更";
+"Lokaler Verlauf …" = "ローカル履歴…";

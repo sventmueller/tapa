@@ -5,8 +5,8 @@ use std::cell::RefCell;
 use term_config::Action;
 
 use super::{
-    accessibility, agent, agent_install, basic, browser, checks, dictation, files, looks, memory_rounds, menus, modal,
-    mouse, preview, remote, steps, switching, wheel, workspace,
+    accessibility, agent, agent_install, basic, browser, checks, dictation, editor_git, files, looks, memory_rounds,
+    menus, modal, mouse, preview, remote, steps, switching, wheel, workspace,
 };
 
 /// Hands the run to the next step.

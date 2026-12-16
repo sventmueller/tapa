@@ -40,6 +40,13 @@ pub(super) fn pane(fields: &Fields) -> Retained<NSView> {
         flag(|c| c.editor.wrap, key::EDITOR_WRAP),
     );
     form.hint(t("Markdown bricht immer um."));
+    check_row(
+        fields,
+        &mut form,
+        "",
+        t("Klammerpaare einfärben"),
+        flag(|c| c.editor.bracket_colors, key::EDITOR_BRACKET_COLORS),
+    );
     form.gap();
     check_row(
         fields,

@@ -132,7 +132,7 @@ fn on_workspace(window: &Window, act: impl FnOnce(&Workspace)) {
     }
 }
 
-fn git(folder: &Path, arguments: &[&str]) -> Result<(), String> {
+pub(super) fn git(folder: &Path, arguments: &[&str]) -> Result<(), String> {
     let output = Command::new("git")
         .current_dir(folder)
         .env("GIT_CONFIG_GLOBAL", "/dev/null")
@@ -239,7 +239,7 @@ pub(super) fn front_editor_scroll() -> Option<Retained<objc2_app_kit::NSScrollVi
     editor_in_front(&workspace)?.enclosingScrollView()
 }
 
-fn editor_in_front(workspace: &Workspace) -> Option<Retained<ide_ui_editor::EditorTextView>> {
+pub(super) fn editor_in_front(workspace: &Workspace) -> Option<Retained<ide_ui_editor::EditorTextView>> {
     let tab = workspace.selected_tab()?;
     tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::File)?;
     ide_ui_editor::editor_of_tab(&workspace.handle(), TabId::new(tab.id))

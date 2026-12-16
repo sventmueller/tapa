@@ -1,7 +1,7 @@
 //! The agent tabs in the app (E21), drawn by Dango's `ide-ui-agent` (E28), which the app serves through `ide_ui_common::workspace_host` and `ide_ui_agent::Host`.
 
 pub(crate) mod accounts;
-mod env;
+pub(crate) mod env;
 mod files;
 mod host;
 mod menu;

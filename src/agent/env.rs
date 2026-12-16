@@ -75,7 +75,7 @@ impl ide_suggest::Programs for Programs {
 const OUTPUT: usize = 1024 * 1024;
 
 /// What `program args` prints in `folder` with the environment `env`, if it succeeds by `deadline` within [`OUTPUT`].
-fn output_in(
+pub(crate) fn output_in(
     env: &[(String, String)],
     program: &std::path::Path,
     args: &[&str],

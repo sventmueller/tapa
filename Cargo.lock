@@ -1380,7 +1380,7 @@ dependencies = [
 
 [[package]]
 name = "ide-agent"
-version = "1.0.41"
+version = "1.0.44"
 dependencies = [
  "base64 0.23.1",
  "globset",
@@ -1493,6 +1493,7 @@ dependencies = [
  "rustix",
  "serde",
  "serde_json",
+ "similar",
  "splat-i18n",
 ]
 
@@ -1500,6 +1501,7 @@ dependencies = [
 name = "ide-document"
 version = "1.0.0"
 dependencies = [
+ "encoding_rs",
  "ide-core",
  "ide-workspace-hack",
  "ropey",
@@ -1526,8 +1528,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "ide-keymap"
+version = "1.0.0"
+dependencies = [
+ "ide-core",
+ "ide-workspace-hack",
+ "serde_json",
+]
+
+[[package]]
 name = "ide-lsp"
-version = "1.0.41"
+version = "1.0.44"
 dependencies = [
  "flate2",
  "ide-core",
@@ -1566,6 +1577,7 @@ dependencies = [
 name = "ide-net"
 version = "1.0.0"
 dependencies = [
+ "flate2",
  "ide-core",
  "ide-process",
  "ide-workspace-hack",
@@ -1592,7 +1604,7 @@ dependencies = [
 
 [[package]]
 name = "ide-predict"
-version = "1.0.41"
+version = "1.0.44"
 dependencies = [
  "ide-core",
  "ide-lsp",
@@ -1612,11 +1624,12 @@ dependencies = [
  "ide-core",
  "ide-workspace-hack",
  "libc",
+ "serde_json",
 ]
 
 [[package]]
 name = "ide-product"
-version = "1.0.41"
+version = "1.0.44"
 dependencies = [
  "ide-workspace-hack",
 ]
@@ -1663,7 +1676,7 @@ dependencies = [
 
 [[package]]
 name = "ide-rpc"
-version = "1.0.41"
+version = "1.0.44"
 dependencies = [
  "ide-core",
  "ide-process",
@@ -1673,7 +1686,7 @@ dependencies = [
 
 [[package]]
 name = "ide-secrets"
-version = "1.0.41"
+version = "1.0.44"
 dependencies = [
  "ide-core",
  "ide-workspace-hack",
@@ -1817,6 +1830,7 @@ dependencies = [
  "block2",
  "dispatch2",
  "ide-core",
+ "ide-keymap",
  "ide-workspace-hack",
  "objc2",
  "objc2-app-kit",
@@ -1881,6 +1895,7 @@ dependencies = [
  "ide-core",
  "ide-document",
  "ide-git",
+ "ide-keymap",
  "ide-predict",
  "ide-project",
  "ide-ui-common",
@@ -1903,7 +1918,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-export"
-version = "1.0.41"
+version = "1.0.44"
 dependencies = [
  "block2",
  "ide-core",
@@ -1944,6 +1959,7 @@ name = "ide-ui-git"
 version = "1.0.0"
 dependencies = [
  "block2",
+ "dispatch2",
  "ide-core",
  "ide-git",
  "ide-process",
@@ -1973,7 +1989,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-lsp"
-version = "1.0.41"
+version = "1.0.44"
 dependencies = [
  "block2",
  "dispatch2",

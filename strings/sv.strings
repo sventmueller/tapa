@@ -262,6 +262,7 @@
 "Darstellung:" = "Visning:";
 "Leerzeichen und Tabulatoren zeigen" = "Visa mellanslag och tabbar";
 "Lange Zeilen umbrechen" = "Radbryt långa rader";
+"Klammerpaare einfärben" = "Färglägg parentespar";
 "Dateiliste:" = "Fillista:";
 "Ignorierte und versteckte Dateien zeigen" = "Visa ignorerade och dolda filer";
 "Dateien: {}" = "Filer: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Godkänn ändringar";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synkronisera med mina andra Mac-datorer via iCloud Drive";
 "„{}“ umbenennen" = "Byt namn på ”{}”";
+"Lokaler Verlauf …" = "Lokal historik…";

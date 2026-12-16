@@ -21,6 +21,9 @@ previous_tab
 expectnot:first-tab
 tabbar:previous
 expectout:["~", "~*"]
+stalepress:two-tabs
+expectout:went to Some(
+expectout:a press in front stays true
 close_tab
 tabbar:closed
 expectnotout:"~", "~"

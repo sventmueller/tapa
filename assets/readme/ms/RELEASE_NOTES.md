@@ -1,18 +1,20 @@
-## Tetingkap
-- Beralih daripada tab terakhir sesuatu tetingkap dalam skrin penuh tidak lagi meninggalkan gambar pegun di atas skrin; tetingkap hanya ditutup selepas tab hadapan yang baharu dipilih.
-- Tetingkap seting mengikut saiz teks antara muka, dan item akaun dalam bar alat ditunjukkan sebagai seorang individu.
+## Penyunting
+- Konflik Git diselesaikan dalam penyunting: diff bagi fail yang berkonflik menawarkan “Selesaikan Konflik”, bar pada setiap konflik menawarkan milik kita, milik mereka, kedua-duanya atau menunjukkan asas, setiap pilihan boleh dibuat asal, dan “Tandakan sebagai Diselesaikan” menyimpan fail dan menandakannya untuk commit seterusnya.
+- Sejarah setempat menyimpan versi terdahulu setiap fail yang anda simpan, disulitkan pada Mac anda seperti salinan teks yang belum disimpan; “Sejarah Setempat…” dalam menu Shell menunjukkannya bersama diff masing-masing dan memulihkan salah satunya dalam satu langkah yang boleh dibuat asal.
+- Fail yang bukan UTF-8 mahupun UTF-16 boleh dibuka dalam Windows-1252, ISO-8859, MacRoman, Shift-JIS, GBK, Big5, EUC-KR, KOI8-R dan pengekodan lain, dan disimpan dalam pengekodan yang sama; pilihan itu kekal bersama fail.
+- Kurungan mendapat warna mengikut kedalamannya, dan kurungan tanpa pasangan bertukar merah; Seting › Penyunting boleh mematikannya.
+- Salin pautan ke baris semasa atau ke commit untuk GitHub, GitLab, Bitbucket, Gitea, Forgejo, Codeberg, Azure DevOps dan sourcehut.
 
-## Terminal dan ejen
-- Semasa ejen menstrim dan terminal mencetak output, taipan anda didahulukan: kemas kini terminal yang tidak difokuskan dan tab AI menunggu input anda dan terus bergerak.
-- Apabila memori berkurangan, Tapa membebaskan garis masa ejen, susun atur editor dan halaman pelayar bagi tab yang sudah agak lama tidak kelihatan, selain tetingkap ruang kerja di luar skrin; sejarah, kandungan terminal, pilihan dan teks yang belum disimpan kekal.
-- Terminal dan tab AI yang ditutup membebaskan memorinya serta-merta, dan mod salin terminal tidak lagi menyimpan salinan kedua sejarah.
-- Kunci akaun dibaca di luar thread utama, dan rakaman trafik ejen dipadamkan selepas 7 hari.
+## Git
+- Push, pull dan fetch meminta kata laluan atau frasa laluan dalam helaian apabila Git memerlukannya, dan boleh menyimpan kata laluan HTTPS dalam Rantai Kunci.
+- Selepas fail berubah, Git hanya membaca status fail yang berubah, jadi repositori besar kekal responsif.
 
-## iPhone
-- iPhone bertukar antara akaun ejen anda dan menunjukkan penggunaan setiap daftar masuk.
-- Permintaan keizinan daripada sesi Claude boleh dijawab dari iPhone dengan setiap pilihan yang ditawarkan oleh kad, seperti membenarkan arahan untuk seluruh sesi.
+## Terminal
+- Apabila arahan gagal kerana port sedang digunakan, Tapa mencadangkan arahan yang sesuai dan menamakan program yang memegang port itu; cadangan hanya masuk ke input dan tidak pernah berjalan dengan sendirinya.
+
+## Ruang kerja
+- Dalam bar sisi, ruang kerja jauh menunjukkan alamatnya sebagai `ssh://account:folder` menggantikan glob, berwarna jingga semasa terputus dan merah apabila sambungan gagal; Sambung Semula, Putuskan Sambungan dan Edit Sambungan berada dalam menu konteksnya, dan VoiceOver membacakan keadaannya.
 
 ## Kebolehpercayaan
-- Output Git dan cadangan arahan yang terpotong atau melebihi hadnya dikira sebagai ralat dan bukan hasil separa.
-- Seting yang diubah berkuat kuasa sebaik sahaja disimpan; jika penyimpanan gagal, nilai sebelumnya kekal, dan Tapa menunggu semasa keluar sehingga seting selesai ditulis.
-- Diagnostik ditulis ke app.log.
+- Selepas dwiklik dalam senarai fail membuka fail, klik seterusnya tidak lagi hilang: tab ditutup semula dengan klik pertama pada butang tutupnya.
+- Menaip dalam tetingkap skrin penuh tidak lagi mengira semula saiz skrin penuh tetingkap pada setiap ketukan kekunci.

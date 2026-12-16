@@ -1,18 +1,20 @@
-## Janelas
-- Sair da última aba de uma janela em tela cheia não deixa mais uma imagem parada sobre o espaço; a janela só se fecha depois que a nova aba da frente é selecionada.
-- A janela de ajustes acompanha o tamanho do texto da interface, e o item de contas na barra de ferramentas aparece como uma pessoa.
+## Editor
+- Os conflitos do Git são resolvidos no editor: o diff de um arquivo com conflitos oferece “Resolver Conflitos”, uma barra em cada conflito oferece a versão nossa, a deles, ambas ou mostrar a base, cada escolha pode ser desfeita, e “Marcar como Resolvido” salva o arquivo e o marca para o próximo commit.
+- Um histórico local guarda versões anteriores de cada arquivo que você salva, criptografadas no seu Mac como as cópias de texto não salvo; “Histórico Local…” no menu Shell as mostra com o diff e restaura uma delas em um único passo que pode ser desfeito.
+- Um arquivo que não é UTF-8 nem UTF-16 pode ser aberto em Windows-1252, ISO-8859, MacRoman, Shift-JIS, GBK, Big5, EUC-KR, KOI8-R e outras codificações, e é salvo na mesma codificação; a escolha fica com o arquivo.
+- Os colchetes ganham cor conforme a profundidade, e um colchete sem par fica vermelho; Ajustes › Editor desativa isso.
+- Copie um link para a linha atual ou para um commit no GitHub, GitLab, Bitbucket, Gitea, Forgejo, Codeberg, Azure DevOps e sourcehut.
 
-## Terminais e agentes
-- Enquanto os agentes transmitem e os terminais imprimem, sua digitação vem primeiro: as atualizações dos terminais fora de foco e das abas de IA esperam sua entrada e continuam avançando.
-- Com pouca memória, o Tapa libera as linhas do tempo dos agentes, os layouts do editor e as páginas do navegador das abas que estão fora de vista há algum tempo, além das janelas dos espaços de trabalho fora da tela; o histórico, o conteúdo dos terminais, as seleções e o texto não salvo permanecem.
-- Terminais e abas de IA fechados liberam a memória na hora, e o modo de cópia do terminal não guarda mais uma segunda cópia do histórico.
-- A chave da conta é lida fora do thread principal, e as gravações do tráfego dos agentes são apagadas após 7 dias.
+## Git
+- Push, pull e fetch pedem uma senha ou frase secreta em uma folha quando o Git precisa de uma, e podem guardar uma senha HTTPS nas Chaves.
+- Depois que um arquivo muda, o Git lê o status apenas dos arquivos alterados, o que mantém repositórios grandes responsivos.
 
-## iPhone
-- O iPhone alterna entre suas contas de agentes e mostra o consumo de cada início de sessão.
-- As solicitações de permissão das sessões do Claude podem ser respondidas no iPhone com todas as opções do cartão, como permitir um comando para a sessão inteira.
+## Terminais
+- Quando um comando falha porque uma porta está em uso, o Tapa sugere o comando adequado e informa o programa que ocupa a porta; a sugestão só vai para a entrada e nunca é executada sozinha.
+
+## Espaços de trabalho
+- Na barra lateral, um espaço de trabalho remoto mostra seu endereço como `ssh://account:folder` no lugar do globo, em laranja enquanto está desconectado e em vermelho quando a conexão falhou; Reconectar, Desconectar e Editar Conexão ficam no menu de contexto, e o VoiceOver lê o estado.
 
 ## Confiabilidade
-- Uma saída do Git e das sugestões de comandos que fica cortada ou é maior que seu limite conta como erro em vez de resultado parcial.
-- Um ajuste alterado passa a valer assim que é salvo; se salvar falhar, o valor anterior continua, e o Tapa espera ao encerrar até que os ajustes sejam gravados.
-- Os diagnósticos são gravados em app.log.
+- Depois que um clique duplo na lista de arquivos abre um arquivo, o clique seguinte não se perde mais: as abas voltam a fechar no primeiro clique no botão de fechar.
+- Digitar em uma janela em tela cheia não recalcula mais os tamanhos de tela cheia da janela a cada tecla.

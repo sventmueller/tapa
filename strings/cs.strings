@@ -262,6 +262,7 @@
 "Darstellung:" = "Zobrazení:";
 "Leerzeichen und Tabulatoren zeigen" = "Zobrazit mezery a tabulátory";
 "Lange Zeilen umbrechen" = "Zalamovat dlouhé řádky";
+"Klammerpaare einfärben" = "Obarvit páry závorek";
 "Dateiliste:" = "Seznam souborů:";
 "Ignorierte und versteckte Dateien zeigen" = "Zobrazit ignorované a skryté soubory";
 "Dateien: {}" = "Soubory: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Přijímat úpravy";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synchronizovat s mými ostatními Macy přes iCloud Drive";
 "„{}“ umbenennen" = "Přejmenovat „{}“";
+"Lokaler Verlauf …" = "Místní historie…";

@@ -66,6 +66,10 @@ impl ide_ui_files::Host for FilesHost {
         ide_ui_git::changed(root);
     }
 
+    fn paths_changed(&self, root: &Path, paths: &[PathBuf]) {
+        ide_ui_git::files_changed(&crate::panels::git_state(), root, paths);
+    }
+
     fn show_ignored(&self) -> bool {
         crate::state::app().config().files.show_ignored
     }

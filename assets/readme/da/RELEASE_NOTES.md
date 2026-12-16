@@ -1,18 +1,20 @@
-## Vinduer
-- Når du i fuld skærm skifter væk fra et vindues sidste fane, bliver der ikke længere et stillbillede hængende over skærmen; vinduet lukkes først, når den nye forreste fane er valgt.
-- Indstillingsvinduet følger brugerfladens tekststørrelse, og kontoemnet i værktøjslinjen vises som en person.
+## Editor
+- Git-konflikter løses i editoren: diffen for et arkiv med konflikter tilbyder “Løs konflikter”, en bjælke ved hver konflikt tilbyder vores, deres, begge eller at vise basis, hvert valg kan fortrydes, og “Marker som løst” gemmer arkivet og markerer det til næste commit.
+- En lokal historik gemmer tidligere versioner af hvert arkiv, du gemmer, krypteret på din Mac ligesom kopierne af ikke-gemt tekst; “Lokal historik…” i menuen Shell viser dem med deres diff og gendanner en af dem i et enkelt trin, der kan fortrydes.
+- Et arkiv, der hverken er UTF-8 eller UTF-16, kan åbnes i Windows-1252, ISO-8859, MacRoman, Shift-JIS, GBK, Big5, EUC-KR, KOI8-R og flere tegnkodninger og gemmes i samme tegnkodning; valget følger arkivet.
+- Parenteser får deres farve efter dybde, og en parentes uden modpart bliver rød; det slås fra i Indstillinger › Editor.
+- Kopiér et link til den aktuelle linje eller til et commit til GitHub, GitLab, Bitbucket, Gitea, Forgejo, Codeberg, Azure DevOps og sourcehut.
 
-## Terminaler og agenter
-- Mens agenter streamer og terminaler skriver output, går dine tastetryk først: opdateringer af terminaler uden fokus og af AI-faner venter på dit input og kommer stadig videre.
-- Ved hukommelsesmangel frigiver Tapa agenters tidslinjer, editorlayouts og browsersider i faner, der har været ude af syne et stykke tid, ud over vinduerne i arbejdsområder uden for skærmen; historik, terminalindhold, markeringer og ikke-gemt tekst bliver.
-- Lukkede terminaler og AI-faner frigiver straks deres hukommelse, og terminalens kopitilstand gemmer ikke længere en ekstra kopi af historikken.
-- Kontoens nøgle læses uden for hovedtråden, og optagelser af agenttrafikken slettes efter 7 dage.
+## Git
+- Push, pull og fetch beder om en adgangskode eller adgangsfrase i et ark, når Git har brug for en, og kan gemme en HTTPS-adgangskode i nøgleringen.
+- Når et arkiv er ændret, læser Git kun status for de ændrede arkiver, hvilket holder store repositories hurtige.
 
-## iPhone
-- iPhone skifter mellem dine agentkonti og viser forbruget for hvert login.
-- Tilladelsesanmodninger fra Claude-sessioner kan besvares på iPhone med alle kortets muligheder, f.eks. at tillade en kommando for hele sessionen.
+## Terminaler
+- Når en kommando mislykkes, fordi en port er i brug, foreslår Tapa den passende kommando og nævner det program, der optager porten; forslaget havner kun i inputfeltet og kører aldrig af sig selv.
+
+## Arbejdsområder
+- I indholdsoversigten viser et fjernarbejdsområde sin adresse som `ssh://account:folder` i stedet for globussen, orange mens det er afbrudt og rød, når forbindelsen mislykkedes; Forbind igen, Afbryd forbindelse og Rediger forbindelse findes i dets genvejsmenu, og VoiceOver læser tilstanden op.
 
 ## Pålidelighed
-- Output fra Git og fra kommandoforslagene, der er afkortet eller større end sin grænse, tæller som en fejl i stedet for et delvist resultat.
-- En ændret indstilling træder i kraft, så snart den er gemt; mislykkes det at gemme, bliver den hidtidige værdi, og Tapa venter ved afslutning, indtil indstillingerne er skrevet.
-- Diagnosticeringsdata skrives til app.log.
+- Når et dobbeltklik i arkivlisten har åbnet et arkiv, går det næste klik ikke længere tabt: faner lukkes igen med det første klik på lukkeknappen.
+- Skrivning i et vindue i fuld skærm beregner ikke længere vinduets fuldskærmsstørrelser ved hvert tastetryk.

@@ -262,6 +262,7 @@
 "Darstellung:" = "Hiển thị:";
 "Leerzeichen und Tabulatoren zeigen" = "Hiện khoảng trắng và tab";
 "Lange Zeilen umbrechen" = "Ngắt dòng dài";
+"Klammerpaare einfärben" = "Tô màu cặp dấu ngoặc";
 "Dateiliste:" = "Danh sách tệp:";
 "Ignorierte und versteckte Dateien zeigen" = "Hiện tệp bị bỏ qua và tệp ẩn";
 "Dateien: {}" = "Tệp: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Chấp nhận chỉnh sửa";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Đồng bộ hóa với các máy Mac khác của tôi qua iCloud Drive";
 "„{}“ umbenennen" = "Đổi tên “{}”";
+"Lokaler Verlauf …" = "Lịch sử cục bộ…";

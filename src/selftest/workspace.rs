@@ -185,6 +185,16 @@ pub(super) fn sheet_shot(name: &str) {
     }
 }
 
+pub(super) fn stale_press(name: &str) {
+    let Some(window) = ns_window("stalepress") else { return };
+    match crate::window::press_behind_front(&window) {
+        Some((behind, front, moved, stays)) => say!(
+            "stalepress {name}: addressed to {behind}, front {front}, went to {moved:?} with its release, a press in front stays {stays}"
+        ),
+        None => say!("stalepress {name}: no tab behind the one in front"),
+    }
+}
+
 pub(super) fn sheet_close(_: &str) {
     let Some(window) = ns_window("sheetclose") else { return };
     match window.attachedSheet() {

@@ -113,7 +113,7 @@ impl TabWindow {
         let size = window.contentRectForFrameRect(window.frame()).size;
         self.split.view().setFrameSize(size);
         window.setContentViewController(Some(&self.split));
-        window.setContentMinSize(super::geometry::min_content(true));
+        super::geometry::set_min_content(window);
         window.setToolbarStyle(NSWindowToolbarStyle::Unified);
         window.setTitleVisibility(NSWindowTitleVisibility::Hidden);
         *self.shell.borrow_mut() = window.retain();

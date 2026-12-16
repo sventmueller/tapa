@@ -262,6 +262,7 @@
 "Darstellung:" = "Weergave:";
 "Leerzeichen und Tabulatoren zeigen" = "Toon spaties en tabs";
 "Lange Zeilen umbrechen" = "Lange regels afbreken";
+"Klammerpaare einfärben" = "Kleur haakjesparen";
 "Dateiliste:" = "Bestandslijst:";
 "Ignorierte und versteckte Dateien zeigen" = "Toon genegeerde en verborgen bestanden";
 "Dateien: {}" = "Bestanden: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Accepteer wijzigingen";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synchroniseer met mijn andere Macs via iCloud Drive";
 "„{}“ umbenennen" = "Wijzig naam van '{}'";
+"Lokaler Verlauf …" = "Lokale geschiedenis…";

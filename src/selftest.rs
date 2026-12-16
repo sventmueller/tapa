@@ -29,6 +29,7 @@ mod basic;
 mod browser;
 mod checks;
 mod dictation;
+mod editor_git;
 mod files;
 mod looks;
 mod memory_rounds;

@@ -1,18 +1,20 @@
-## Pencereler
-- Tam ekranda bir pencerenin son sekmesinden ayrıldığınızda ekranın üzerinde artık donmuş bir görüntü kalmaz; pencere ancak yeni öndeki sekme seçildikten sonra kapanır.
-- Ayarlar penceresi arayüzün metin boyutunu izler ve araç çubuğundaki hesaplar öğesi bir kişi olarak görünür.
+## Düzenleyici
+- Git çakışmaları düzenleyicide çözülür: çakışma içeren bir dosyanın diff’i “Çakışmaları Çöz” seçeneğini sunar, her çakışmadaki bir çubuk bizimkini, onlarınkini, her ikisini ya da temeli göstermeyi sunar, her seçim geri alınabilir ve “Çözüldü Olarak İşaretle” dosyayı kaydedip bir sonraki commit için işaretler.
+- Yerel geçmiş, kaydettiğiniz her dosyanın önceki sürümlerini, kaydedilmemiş metnin kopyaları gibi Mac’inizde şifreli olarak saklar; Kabuk menüsündeki “Yerel Geçmiş…” bunları diff’leriyle birlikte gösterir ve birini geri alınabilir tek bir adımda geri yükler.
+- Ne UTF-8 ne de UTF-16 olan bir dosya Windows-1252, ISO-8859, MacRoman, Shift-JIS, GBK, Big5, EUC-KR, KOI8-R ve diğer kodlamalarla açılabilir ve aynı kodlamayla kaydedilir; seçim dosyayla birlikte kalır.
+- Ayraçlar derinliklerine göre renk alır ve eşi olmayan bir ayraç kırmızıya döner; bu, Ayarlar › Düzenleyici bölümünden kapatılabilir.
+- GitHub, GitLab, Bitbucket, Gitea, Forgejo, Codeberg, Azure DevOps ve sourcehut için geçerli satıra veya bir commit’e bağlantı kopyalayın.
 
-## Terminaller ve ajanlar
-- Ajanlar akış yaparken ve terminaller çıktı yazarken yazdıklarınız önce gelir: odakta olmayan terminallerin ve AI sekmelerinin güncellemeleri girdinizi bekler ve ilerlemeyi sürdürür.
-- Bellek daraldığında Tapa, bir süredir görünmeyen sekmelerin ajan zaman çizelgelerini, düzenleyici yerleşimlerini ve tarayıcı sayfalarını, ekran dışındaki çalışma alanlarının pencerelerine ek olarak serbest bırakır; geçmiş, terminal içeriği, seçimler ve kaydedilmemiş metin korunur.
-- Kapatılan terminaller ve AI sekmeleri belleklerini hemen serbest bırakır ve terminalin kopyalama modu artık geçmişin ikinci bir kopyasını tutmaz.
-- Hesabın anahtarı ana iş parçacığının dışında okunur ve ajan trafiğinin kayıtları 7 gün sonra silinir.
+## Git
+- Push, pull ve fetch, Git ihtiyaç duyduğunda bir sayfada parola veya parola ifadesi ister ve bir HTTPS parolasını Anahtar Zinciri’nde saklayabilir.
+- Bir dosya değiştikten sonra Git yalnızca değişen dosyaların durumunu okur; bu da büyük depoların hızlı yanıt vermesini sağlar.
 
-## iPhone
-- iPhone, ajan hesaplarınız arasında geçiş yapar ve her girişin kullanımını gösterir.
-- Claude oturumlarının izin isteklerine iPhone’dan kartın sunduğu her seçenekle yanıt verilebilir; örneğin bir komuta tüm oturum boyunca izin verilebilir.
+## Terminaller
+- Bir port kullanımda olduğu için bir komut başarısız olduğunda Tapa uygun komutu önerir ve portu tutan programın adını verir; öneri yalnızca girdiye yerleşir ve asla kendiliğinden çalışmaz.
+
+## Çalışma alanları
+- Kenar çubuğunda uzak bir çalışma alanı, küre yerine adresini `ssh://account:folder` olarak gösterir; bağlantı kesikken turuncu, bağlantı başarısız olduğunda kırmızıdır. Yeniden Bağlan, Bağlantıyı Kes ve Bağlantıyı Düzenle bağlam menüsündedir ve VoiceOver durumu okur.
 
 ## Güvenilirlik
-- Git’in ve komut önerilerinin kesilmiş ya da sınırından büyük çıktısı kısmi sonuç yerine hata sayılır.
-- Değiştirilen bir ayar kaydedilir kaydedilmez geçerli olur; kaydetme başarısız olursa önceki değer kalır ve Tapa çıkışta ayarlar yazılana kadar bekler.
-- Tanılama verileri app.log dosyasına yazılır.
+- Dosya listesinde bir çift tıklama bir dosyayı açtıktan sonra bir sonraki tıklama artık kaybolmuyor: sekmeler kapatma düğmesine ilk tıklamada yeniden kapanıyor.
+- Tam ekran bir pencerede yazmak artık her tuş vuruşunda pencerenin tam ekran boyutlarını yeniden hesaplamıyor.

@@ -1,18 +1,20 @@
-## Okna
-- Ko v celozaslonskem načinu zapustite zadnji zavihek okna, nad zaslonom ne ostane več mirujoča slika; okno se zapre šele, ko je izbran novi sprednji zavihek.
-- Okno nastavitev sledi velikosti besedila vmesnika, element računov v orodni vrstici pa je prikazan kot oseba.
+## Urejevalnik
+- Konflikti Git se razrešujejo v urejevalniku: diff datoteke s konflikti ponuja »Razreši konflikte«, vrstica pri vsakem konfliktu ponuja našo različico, njihovo, obe ali prikaz osnove, vsako izbiro je mogoče razveljaviti, »Označi kot razrešeno« pa datoteko shrani in jo označi za naslednji commit.
+- Lokalna zgodovina hrani prejšnje različice vsake datoteke, ki jo shranite, šifrirane na vašem Macu tako kot kopije neshranjenega besedila; »Lokalna zgodovina …« v meniju Lupina jih prikaže z njihovim diffom in eno od njih obnovi v enem samem koraku, ki ga je mogoče razveljaviti.
+- Datoteko, ki ni niti UTF-8 niti UTF-16, lahko odprete v Windows-1252, ISO-8859, MacRoman, Shift-JIS, GBK, Big5, EUC-KR, KOI8-R in drugih kodiranjih, shrani pa se v istem kodiranju; izbira ostane pri datoteki.
+- Oklepaji dobijo barvo glede na globino, oklepaj brez para pa postane rdeč; to izklopite v Nastavitve › Urejevalnik.
+- Kopirajte povezavo do trenutne vrstice ali do commita za GitHub, GitLab, Bitbucket, Gitea, Forgejo, Codeberg, Azure DevOps in sourcehut.
 
-## Terminali in agenti
-- Medtem ko agenti pretakajo odgovore in terminali izpisujejo, ima vaše tipkanje prednost: posodobitve terminalov brez fokusa in zavihkov AI počakajo na vaš vnos in še naprej napredujejo.
-- Ob pomanjkanju pomnilnika Tapa sprosti časovnice agentov, postavitve urejevalnika in strani brskalnika v zavihkih, ki že nekaj časa niso bili vidni, poleg oken delovnih prostorov zunaj zaslona; zgodovina, vsebina terminalov, izbire in neshranjeno besedilo ostanejo.
-- Zaprti terminali in zavihki AI takoj sprostijo svoj pomnilnik, način kopiranja terminala pa ne hrani več druge kopije zgodovine.
-- Ključ računa se bere zunaj glavne niti, posnetki prometa agentov pa se izbrišejo po 7 dneh.
+## Git
+- Push, pull in fetch zahtevajo geslo ali geslo s frazo v listu, ko ga Git potrebuje, in lahko geslo HTTPS hranijo v verigi ključev.
+- Ko se datoteka spremeni, Git prebere stanje le spremenjenih datotek, zaradi česar se veliki repozitoriji še naprej hitro odzivajo.
 
-## iPhone
-- iPhone preklaplja med vašimi računi agentov in prikazuje porabo vsakega vpisa.
-- Na prošnje za dovoljenje iz sej Claude lahko odgovorite z iPhona s katero koli možnostjo, ki jo ponuja kartica, na primer dovolite ukaz za celotno sejo.
+## Terminali
+- Ko ukaz ne uspe, ker so vrata zasedena, Tapa predlaga ustrezen ukaz in navede program, ki zaseda vrata; predlog pristane le v vnosu in se nikoli ne zažene sam.
+
+## Delovni prostori
+- V stranski vrstici oddaljeni delovni prostor namesto globusa prikaže svoj naslov kot `ssh://account:folder`, oranžno, ko ni povezan, in rdeče, ko povezava ni uspela; Znova poveži, Prekini povezavo in Uredi povezavo so v njegovem kontekstnem meniju, VoiceOver pa prebere stanje.
 
 ## Zanesljivost
-- Izhod Gita in predlogov ukazov, ki je prirezan ali večji od svoje omejitve, šteje kot napaka namesto kot delni rezultat.
-- Spremenjena nastavitev velja, takoj ko je shranjena; če shranjevanje ne uspe, ostane prejšnja vrednost, Tapa pa ob izhodu počaka, da so nastavitve zapisane.
-- Diagnostika se zapisuje v app.log.
+- Ko dvoklik na seznamu datotek odpre datoteko, se naslednji klik ne izgubi več: zavihki se znova zaprejo ob prvem kliku na gumb za zapiranje.
+- Tipkanje v celozaslonskem oknu ne preračunava več celozaslonskih velikosti okna ob vsakem pritisku tipke.

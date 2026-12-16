@@ -262,6 +262,7 @@
 "Darstellung:" = "Megjelenítés:";
 "Leerzeichen und Tabulatoren zeigen" = "Szóközök és tabulátorok megjelenítése";
 "Lange Zeilen umbrechen" = "Hosszú sorok tördelése";
+"Klammerpaare einfärben" = "Zárójelpárok színezése";
 "Dateiliste:" = "Fájllista:";
 "Ignorierte und versteckte Dateien zeigen" = "Mellőzött és rejtett fájlok megjelenítése";
 "Dateien: {}" = "Fájlok: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Módosítások elfogadása";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Szinkronizálás a többi Mac gépemmel az iCloud Drive-on keresztül";
 "„{}“ umbenennen" = "A(z) „{}” átnevezése";
+"Lokaler Verlauf …" = "Helyi előzmények…";

@@ -106,12 +106,14 @@ fn defaults(agent: &str, config: &term_config::Agent) -> AgentChoice {
             mode: Some(config.claude.permission_mode.id().to_string()),
             model: given(&config.claude.model),
             effort: given(&config.claude.effort),
+            ..AgentChoice::default()
         }
     } else if agent == Agent::Codex.id() {
         AgentChoice {
             mode: Some(config.codex.approval.id().to_string()),
             model: given(&config.codex.model),
             effort: given(&config.codex.effort),
+            ..AgentChoice::default()
         }
     } else if agent == Agent::OpenCode.id() {
         AgentChoice {

@@ -262,6 +262,7 @@
 "Darstellung:" = "Prikaz:";
 "Leerzeichen und Tabulatoren zeigen" = "Prikaži razmake i tabulatore";
 "Lange Zeilen umbrechen" = "Prelomi duge retke";
+"Klammerpaare einfärben" = "Oboji parove zagrada";
 "Dateiliste:" = "Popis datoteka:";
 "Ignorierte und versteckte Dateien zeigen" = "Prikaži zanemarene i skrivene datoteke";
 "Dateien: {}" = "Datoteke: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Prihvaćanje izmjena";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sinkroniziraj s mojim drugim Mac računalima putem iCloud Drivea";
 "„{}“ umbenennen" = "Preimenuj “{}”";
+"Lokaler Verlauf …" = "Lokalna povijest…";

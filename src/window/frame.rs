@@ -185,7 +185,7 @@ impl TabWindow {
             split.view().setFrameSize(view.frame().size);
         }
         ns_window.setContentViewController(Some(&split));
-        ns_window.setContentMinSize(geometry::min_content(true));
+        geometry::set_min_content(&ns_window);
         match frame {
             Some(frame) if ns_window.frame() == frame => {}
             Some(frame) => ns_window.setFrame_display(frame, false),

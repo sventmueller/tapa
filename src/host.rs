@@ -27,6 +27,10 @@ impl ide_ui_terminal::Host for AppHost {
         crate::defer::hand_in(key, job);
     }
 
+    fn port_holder(&self, port: u16, answer: Box<dyn FnOnce(Option<ide_ui_terminal::PortHolder>)>) {
+        crate::port_holder::find(port, answer);
+    }
+
     fn opened(&self, window: WindowId, what: Opened) {
         match what {
             Opened::Url(url) => crate::open::url(&url),

@@ -262,6 +262,7 @@
 "Darstellung:" = "Afișare:";
 "Leerzeichen und Tabulatoren zeigen" = "Afișați spațiile și tabulatorii";
 "Lange Zeilen umbrechen" = "Încadrați rândurile lungi";
+"Klammerpaare einfärben" = "Colorați perechile de paranteze";
 "Dateiliste:" = "Lista de fișiere:";
 "Ignorierte und versteckte Dateien zeigen" = "Afișați fișierele ignorate și ascunse";
 "Dateien: {}" = "Fișiere: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "Acceptați modificările";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sincronizați cu celelalte Mac-uri ale mele prin iCloud Drive";
 "„{}“ umbenennen" = "Redenumiți „{}”";
+"Lokaler Verlauf …" = "Istoric local…";

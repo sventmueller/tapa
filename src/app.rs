@@ -39,6 +39,7 @@ define_class!(
             guarded((), || {
                 ide_core::startup::mark("launched");
                 crate::window::spoken_tab::install();
+                crate::window::watch_presses();
                 crate::memory::start();
                 let restored = crate::restore::reopen();
                 ide_core::startup::mark("restored");

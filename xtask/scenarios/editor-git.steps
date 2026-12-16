@@ -1,0 +1,42 @@
+# What the editor and the Git panel ask of the app since Dango's E345–E362: git conflicts resolved in the editor, the local history, the encoding kept for a file and git's password sheet.
+gitconflict:/tmp/tapa-selftest-conflict
+workspace:/tmp/tapa-selftest-conflict
+row:trust.1
+panel:git
+gitpanel:conflicted
+expectout:Ready on Some("main")
+conflictdiff:conflict.txt
+resolveoffered:conflict.txt
+expectout:resolveoffered conflict.txt: true
+resolve:conflict.txt
+conflictbar:opened
+expectout:open places Some(2)
+expectout:Als gelöst markieren
+conflictpress:Ihre
+conflictbar:one
+expectout:open places Some(1)
+conflictpress:Beide
+conflictbar:none
+expectout:open places Some(0)
+conflictpress:Als gelöst markieren
+gitpanel:resolved
+expectout:staged ["conflict.txt"]
+history:resolved
+expectnotout:history resolved: 0 versions
+expectout:plain text on disk false
+open:latin1.txt
+encoding:show
+expectout:read-only Some(
+encoding:iso-8859-1
+encoding:show
+expectout:Grüße
+expectout:kept Some("ISO-8859-1")
+close_tab
+open:latin1.txt
+encoding:show
+expectout:Some("ISO-8859-1")
+expectout:Grüße
+gitasks:
+sheettext:asked
+expectout:127.0.0.1
+sheetclose:

@@ -136,6 +136,7 @@ keys! {
     EDITOR_VIM_CLIPBOARD = ["editor", "vim_clipboard"];
     EDITOR_SHOW_WHITESPACE = ["editor", "show_whitespace"];
     EDITOR_WRAP = ["editor", "wrap"];
+    EDITOR_BRACKET_COLORS = ["editor", "bracket_colors"];
     FILES_SHOW_IGNORED = ["files", "show_ignored"];
     DICTATION_MODE = ["dictation", "mode"];
     DICTATION_LOCAL_MODEL = ["dictation", "local_model"];

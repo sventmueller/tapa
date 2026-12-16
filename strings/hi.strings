@@ -262,6 +262,7 @@
 "Darstellung:" = "प्रदर्शन:";
 "Leerzeichen und Tabulatoren zeigen" = "स्पेस और टैब दिखाएँ";
 "Lange Zeilen umbrechen" = "लंबी पंक्तियाँ लपेटें";
+"Klammerpaare einfärben" = "ब्रैकेट जोड़ियों को रंगें";
 "Dateiliste:" = "फ़ाइल सूची:";
 "Ignorierte und versteckte Dateien zeigen" = "अनदेखी और छिपी फ़ाइलें दिखाएँ";
 "Dateien: {}" = "फ़ाइलें: {}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "बदलाव स्वीकार करें";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "iCloud Drive के ज़रिए मेरे दूसरे Mac के साथ सिंक करें";
 "„{}“ umbenennen" = "“{}” का नाम बदलें";
+"Lokaler Verlauf …" = "स्थानीय इतिहास…";

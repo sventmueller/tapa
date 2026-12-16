@@ -73,6 +73,8 @@ pub enum Purpose {
     Restore,
     /// The editors' copies of unsaved text.
     Recovery,
+    /// The versions of the editors' files kept on saving.
+    History,
 }
 
 impl Purpose {
@@ -80,6 +82,7 @@ impl Purpose {
         match self {
             Purpose::Restore => b"restore",
             Purpose::Recovery => b"recovery",
+            Purpose::History => b"history",
         }
     }
 }

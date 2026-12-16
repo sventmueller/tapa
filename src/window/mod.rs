@@ -27,6 +27,8 @@ mod release;
 mod restore;
 pub(crate) mod session;
 pub(crate) mod spoken_tab;
+mod stale_press;
+pub(crate) use stale_press::install as watch_presses;
 mod tabs;
 pub(crate) use tabs::run_in_new_tab;
 mod title;
@@ -36,6 +38,8 @@ mod workspaces;
 pub(crate) use last::store as store_last_window;
 pub(crate) use release::memory_short;
 pub(crate) use session::{start_folder, toggle_field};
+#[cfg(feature = "selftest")]
+pub(crate) use stale_press::press_behind_front;
 
 use ide_ui_common::workspace_host::TabId;
 use std::cell::{Cell, OnceCell, RefCell};

@@ -262,6 +262,7 @@
 "Darstellung:" = "顯示：";
 "Leerzeichen und Tabulatoren zeigen" = "顯示空格和定位字元";
 "Lange Zeilen umbrechen" = "長行自動換行";
+"Klammerpaare einfärben" = "為括號配對著色";
 "Dateiliste:" = "檔案列表：";
 "Ignorierte und versteckte Dateien zeigen" = "顯示被忽略和隱藏的檔案";
 "Dateien: {}" = "檔案：{}";
@@ -406,3 +407,4 @@
 "Änderungen annehmen" = "接受編輯";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "透過 iCloud 雲碟與我的其他 Mac 同步";
 "„{}“ umbenennen" = "重新命名「{}」";
+"Lokaler Verlauf …" = "本機歷史記錄…";

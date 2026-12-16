@@ -1,18 +1,20 @@
-## Cửa sổ
-- Khi rời khỏi tab cuối cùng của một cửa sổ ở chế độ toàn màn hình, không còn một hình ảnh đứng yên nằm lại trên màn hình; cửa sổ chỉ đóng sau khi tab phía trước mới đã được chọn.
-- Cửa sổ cài đặt theo cỡ chữ của giao diện, và mục tài khoản trên thanh công cụ hiển thị dưới dạng một người.
+## Trình soạn thảo
+- Xung đột Git được giải quyết ngay trong trình soạn thảo: diff của tệp có xung đột cung cấp “Giải quyết xung đột”, một thanh tại mỗi xung đột cho chọn phiên bản của ta, của họ, cả hai hoặc hiển thị cơ sở, mọi lựa chọn đều có thể hoàn tác, và “Đánh dấu là đã giải quyết” lưu tệp và đánh dấu tệp cho commit tiếp theo.
+- Lịch sử cục bộ giữ các phiên bản trước của mọi tệp bạn lưu, được mã hóa trên máy Mac của bạn giống như các bản sao của văn bản chưa lưu; “Lịch sử cục bộ…” trong menu Shell hiển thị chúng cùng diff và khôi phục một phiên bản trong một bước duy nhất có thể hoàn tác.
+- Tệp không phải UTF-8 cũng không phải UTF-16 có thể được mở bằng Windows-1252, ISO-8859, MacRoman, Shift-JIS, GBK, Big5, EUC-KR, KOI8-R và nhiều bảng mã khác, và được lưu bằng cùng bảng mã đó; lựa chọn được giữ cùng tệp.
+- Dấu ngoặc được tô màu theo độ sâu, và dấu ngoặc không có cặp sẽ chuyển sang màu đỏ; có thể tắt trong Cài đặt › Trình soạn thảo.
+- Sao chép liên kết đến dòng hiện tại hoặc đến một commit cho GitHub, GitLab, Bitbucket, Gitea, Forgejo, Codeberg, Azure DevOps và sourcehut.
 
-## Terminal và tác nhân
-- Trong khi các tác nhân đang truyền phát và các terminal đang in ra, thao tác gõ của bạn được ưu tiên: các cập nhật của terminal không được focus và của tab AI chờ dữ liệu bạn nhập và vẫn tiếp tục tiến lên.
-- Khi bộ nhớ eo hẹp, Tapa giải phóng dòng thời gian của tác nhân, bố cục trình soạn thảo và trang trình duyệt của những tab đã khuất khỏi tầm nhìn một lúc, bên cạnh các cửa sổ của không gian làm việc nằm ngoài màn hình; lịch sử, nội dung terminal, vùng chọn và văn bản chưa lưu vẫn được giữ.
-- Terminal và tab AI đã đóng giải phóng bộ nhớ ngay lập tức, và chế độ sao chép của terminal không còn giữ bản sao thứ hai của lịch sử.
-- Khóa của tài khoản được đọc ngoài luồng chính, và bản ghi lưu lượng của tác nhân được xóa sau 7 ngày.
+## Git
+- Push, pull và fetch hỏi mật khẩu hoặc cụm mật khẩu trong một trang khi Git cần, và có thể lưu mật khẩu HTTPS trong Chuỗi khóa.
+- Sau khi một tệp thay đổi, Git chỉ đọc trạng thái của các tệp đã thay đổi, giúp các kho lưu trữ lớn vẫn phản hồi nhanh.
 
-## iPhone
-- iPhone chuyển đổi giữa các tài khoản tác nhân của bạn và hiển thị mức dùng của từng lần đăng nhập.
-- Có thể trả lời yêu cầu quyền của các phiên Claude từ iPhone bằng mọi tùy chọn mà thẻ đưa ra, chẳng hạn cho phép một lệnh trong suốt cả phiên.
+## Terminal
+- Khi một lệnh thất bại vì một cổng đang được sử dụng, Tapa gợi ý lệnh phù hợp và nêu tên chương trình đang giữ cổng đó; gợi ý chỉ được đưa vào ô nhập và không bao giờ tự chạy.
+
+## Không gian làm việc
+- Trong thanh bên, một không gian làm việc từ xa hiển thị địa chỉ dưới dạng `ssh://account:folder` thay cho quả địa cầu, màu cam khi đã ngắt kết nối và màu đỏ khi kết nối thất bại; Kết nối lại, Ngắt kết nối và Sửa kết nối nằm trong menu ngữ cảnh của nó, và VoiceOver đọc trạng thái.
 
 ## Độ tin cậy
-- Đầu ra của Git và của các gợi ý lệnh bị cắt ngắn hoặc lớn hơn giới hạn của nó được tính là lỗi thay vì kết quả một phần.
-- Một cài đặt đã thay đổi có hiệu lực ngay khi được lưu; nếu lưu không thành công, giá trị trước đó vẫn giữ nguyên, và Tapa chờ khi thoát cho đến khi các cài đặt được ghi xong.
-- Dữ liệu chẩn đoán được ghi vào app.log.
+- Sau khi bấm đúp trong danh sách tệp mở một tệp, lần bấm tiếp theo không còn bị mất: các tab lại đóng ngay ở lần bấm đầu tiên vào nút đóng.
+- Gõ phím trong cửa sổ toàn màn hình không còn tính lại kích thước toàn màn hình của cửa sổ ở mỗi lần nhấn phím.
