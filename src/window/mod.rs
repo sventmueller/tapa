@@ -27,7 +27,7 @@ mod release;
 mod restore;
 pub(crate) mod session;
 pub(crate) mod spoken_tab;
-mod stale_press;
+pub(crate) mod stale_press;
 pub(crate) use stale_press::install as watch_presses;
 mod tabs;
 pub(crate) use tabs::run_in_new_tab;

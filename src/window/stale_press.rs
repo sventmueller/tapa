@@ -54,7 +54,7 @@ pub(crate) fn install() {
 }
 
 /// `event` addressed to the tab in front of its window's group; none for a press on the window that shows.
-fn retargeted(event: &NSEvent) -> Option<Retained<NSEvent>> {
+pub(crate) fn retargeted(event: &NSEvent) -> Option<Retained<NSEvent>> {
     let window = event.window(MainThreadMarker::new()?)?;
     let front = window.tabGroup()?.selectedWindow()?;
     if std::ptr::eq(&*front, &*window) {
@@ -75,7 +75,7 @@ fn retargeted(event: &NSEvent) -> Option<Retained<NSEvent>> {
 }
 
 /// The release that ends `press`, a press `retargeted` moved to the tab in front, where it was pressed.
-fn release_of(press: &NSEvent) -> Option<Retained<NSEvent>> {
+pub(crate) fn release_of(press: &NSEvent) -> Option<Retained<NSEvent>> {
     NSEvent::mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure(
         NSEventType::LeftMouseUp,
         press.locationInWindow(),

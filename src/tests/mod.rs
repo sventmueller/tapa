@@ -3,6 +3,7 @@
 mod accounts;
 mod companion;
 mod editor;
+mod host_parts;
 mod menus;
 pub(crate) mod offscreen;
 mod overlays;
@@ -48,6 +49,7 @@ fn all() -> Vec<Test> {
         editor::tests(),
         companion::tests(),
         accounts::tests(),
+        host_parts::tests(),
     ]
     .into_iter()
     .flatten()
