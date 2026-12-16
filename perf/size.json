@@ -1,17 +1,17 @@
 {
-  "version": "1.0.28",
+  "version": "1.0.32",
   "parts": [
     {
       "name": "bundle",
-      "bytes": 83236377
+      "bytes": 86577847
     },
     {
       "name": "program x86_64",
-      "bytes": 32280376
+      "bytes": 33816144
     },
     {
       "name": "program arm64",
-      "bytes": 28686160
+      "bytes": 30049776
     },
     {
       "name": "service Decoder",
@@ -19,7 +19,7 @@
     },
     {
       "name": "resources",
-      "bytes": 11155692
+      "bytes": 11597778
     },
     {
       "name": "resources/js",
@@ -33,7 +33,7 @@
   "crates": [
     {
       "name": "tapa: core",
-      "bytes": 2708808
+      "bytes": 2857668
     },
     {
       "name": "tapa: sqlite3 (C)",
@@ -41,51 +41,55 @@
     },
     {
       "name": "tapa: tapa",
-      "bytes": 1082256
+      "bytes": 1128752
     },
     {
       "name": "tapa: ide_ui_agent",
-      "bytes": 980116
+      "bytes": 1006516
     },
     {
       "name": "tapa: std",
-      "bytes": 966396
+      "bytes": 979316
     },
     {
       "name": "tapa: ide_session",
-      "bytes": 655104
+      "bytes": 714632
     },
     {
       "name": "tapa: serde_core",
-      "bytes": 645576
-    },
-    {
-      "name": "tapa: alloc",
-      "bytes": 578744
-    },
-    {
-      "name": "tapa: ide_codex",
-      "bytes": 508920
+      "bytes": 651356
     },
     {
       "name": "tapa: ide_core",
-      "bytes": 488980
+      "bytes": 610492
+    },
+    {
+      "name": "tapa: alloc",
+      "bytes": 596360
+    },
+    {
+      "name": "tapa: ide_codex",
+      "bytes": 525200
     },
     {
       "name": "tapa: ide_claude",
-      "bytes": 473280
-    },
-    {
-      "name": "tapa: ide_ui_terminal",
-      "bytes": 422712
+      "bytes": 494620
     },
     {
       "name": "tapa: ide_ui_editor",
-      "bytes": 412860
+      "bytes": 482648
     },
     {
       "name": "tapa: serde_json",
-      "bytes": 411952
+      "bytes": 443224
+    },
+    {
+      "name": "tapa: ide_ui_terminal",
+      "bytes": 441792
+    },
+    {
+      "name": "tapa: hashbrown",
+      "bytes": 355856
     },
     {
       "name": "tapa: rustls",
@@ -93,19 +97,23 @@
     },
     {
       "name": "term-decoder: core",
-      "bytes": 340312
+      "bytes": 340392
     },
     {
       "name": "tapa: regex_automata",
-      "bytes": 339908
+      "bytes": 339912
     },
     {
       "name": "tapa: modalkit",
-      "bytes": 336760
+      "bytes": 338292
     },
     {
-      "name": "tapa: hashbrown",
-      "bytes": 330356
+      "name": "tapa: ide_ui_git",
+      "bytes": 333588
+    },
+    {
+      "name": "tapa: dispatch2",
+      "bytes": 330872
     },
     {
       "name": "tapa: rustfft",
@@ -117,19 +125,11 @@
     },
     {
       "name": "tapa: lowspeak",
-      "bytes": 316548
+      "bytes": 316496
     },
     {
       "name": "tapa: ide_vt",
-      "bytes": 311068
-    },
-    {
-      "name": "tapa: ide_ui_git",
-      "bytes": 304688
-    },
-    {
-      "name": "tapa: dispatch2",
-      "bytes": 295780
+      "bytes": 311324
     },
     {
       "name": "tapa: agent_client_protocol",
@@ -149,39 +149,51 @@
     },
     {
       "name": "tapa: ide_acp",
-      "bytes": 222484
-    },
-    {
-      "name": "tapa: comrak",
-      "bytes": 221564
-    },
-    {
-      "name": "tapa: splat_markdown",
-      "bytes": 216596
-    },
-    {
-      "name": "term-decoder: image_webp",
-      "bytes": 196032
+      "bytes": 225080
     },
     {
       "name": "tapa: ide_opencode",
-      "bytes": 193624
+      "bytes": 222208
+    },
+    {
+      "name": "tapa: comrak",
+      "bytes": 221644
+    },
+    {
+      "name": "tapa: ide_thread",
+      "bytes": 219936
+    },
+    {
+      "name": "tapa: splat_markdown",
+      "bytes": 216652
     },
     {
       "name": "tapa: ide_git",
-      "bytes": 183812
+      "bytes": 201468
+    },
+    {
+      "name": "term-decoder: image_webp",
+      "bytes": 196012
     },
     {
       "name": "tapa: agent_client_protocol_schema",
       "bytes": 167740
     },
     {
-      "name": "tapa: ide_thread",
-      "bytes": 164168
+      "name": "tapa: ide_terminal",
+      "bytes": 164804
     },
     {
       "name": "term-decoder: tiny_skia",
       "bytes": 161712
+    },
+    {
+      "name": "tapa: ide_document",
+      "bytes": 158808
+    },
+    {
+      "name": "tapa: similar",
+      "bytes": 155888
     },
     {
       "name": "term-decoder: read_fonts",
@@ -189,27 +201,27 @@
     },
     {
       "name": "tapa: ide_suggest",
-      "bytes": 147988
+      "bytes": 148772
     },
     {
       "name": "tapa: regex_syntax",
-      "bytes": 146512
+      "bytes": 146524
     },
     {
       "name": "tapa: term_config",
-      "bytes": 145036
+      "bytes": 145552
+    },
+    {
+      "name": "tapa: block2",
+      "bytes": 141108
     },
     {
       "name": "tapa: ide_mirror",
-      "bytes": 137224
-    },
-    {
-      "name": "tapa: ide_terminal",
-      "bytes": 132468
+      "bytes": 138704
     },
     {
       "name": "tapa: ide_ui_terminal_render",
-      "bytes": 132300
+      "bytes": 133152
     },
     {
       "name": "term-decoder: krilla",
@@ -221,11 +233,7 @@
     },
     {
       "name": "tapa: splat_render",
-      "bytes": 123464
-    },
-    {
-      "name": "tapa: block2",
-      "bytes": 122580
+      "bytes": 123456
     },
     {
       "name": "term-decoder: ttf_parser",
@@ -236,6 +244,10 @@
       "bytes": 106492
     },
     {
+      "name": "tapa: ropey",
+      "bytes": 104404
+    },
+    {
       "name": "term-decoder: alloc",
       "bytes": 99436
     },
@@ -244,116 +256,120 @@
       "bytes": 98804
     },
     {
-      "name": "tapa: ropey",
-      "bytes": 98588
+      "name": "term-decoder: resvg",
+      "bytes": 95496
     },
     {
       "name": "tapa: ide_ui_files",
-      "bytes": 97488
-    },
-    {
-      "name": "term-decoder: resvg",
-      "bytes": 95516
-    },
-    {
-      "name": "tapa: ide_document",
-      "bytes": 95512
+      "bytes": 93560
     },
     {
       "name": "tapa: aho_corasick",
-      "bytes": 93508
+      "bytes": 93480
     },
     {
       "name": "tapa: objc2_app_kit",
-      "bytes": 93088
+      "bytes": 92916
     },
     {
       "name": "term-decoder: image",
-      "bytes": 88108
+      "bytes": 88072
     },
     {
       "name": "tapa: splat_import",
-      "bytes": 87720
+      "bytes": 87540
     },
     {
       "name": "tapa: toml",
-      "bytes": 84764
+      "bytes": 84800
     },
     {
       "name": "tapa: indexmap",
-      "bytes": 82060
+      "bytes": 82604
+    },
+    {
+      "name": "tapa: ide_ui_companion",
+      "bytes": 81392
+    },
+    {
+      "name": "tapa: ide_ui_common",
+      "bytes": 79312
+    },
+    {
+      "name": "tapa: ide_agent_core",
+      "bytes": 78568
     },
     {
       "name": "term-decoder: std",
       "bytes": 78564
     },
     {
-      "name": "tapa: ide_agent_core",
-      "bytes": 77764
-    },
-    {
       "name": "tapa: ide_project",
-      "bytes": 76228
+      "bytes": 76308
     },
     {
       "name": "tapa: ide_ui_preview",
-      "bytes": 75184
+      "bytes": 75628
     },
     {
       "name": "tapa: splat_preview",
-      "bytes": 74736
+      "bytes": 74768
     },
     {
-      "name": "tapa: ide_ui_common",
-      "bytes": 72120
-    },
-    {
-      "name": "tapa: ide_ui_workspaces",
-      "bytes": 71680
+      "name": "tapa: encoding_rs",
+      "bytes": 74528
     },
     {
       "name": "tapa: ide_process",
-      "bytes": 69808
+      "bytes": 70628
+    },
+    {
+      "name": "tapa: ide_ui_workspaces",
+      "bytes": 70512
     },
     {
       "name": "tapa: ring",
       "bytes": 65952
     },
     {
+      "name": "tapa: ide_vim",
+      "bytes": 63424
+    },
+    {
       "name": "tapa: ignore",
-      "bytes": 63340
+      "bytes": 63312
     },
     {
       "name": "tapa: objc2",
-      "bytes": 60000
-    },
-    {
-      "name": "tapa: similar",
-      "bytes": 59600
-    },
-    {
-      "name": "tapa: ide_vim",
-      "bytes": 59336
+      "bytes": 61288
     },
     {
       "name": "tapa: serde",
-      "bytes": 58816
+      "bytes": 58768
     },
     {
       "name": "tapa: ide_ui_dictation",
-      "bytes": 57152
+      "bytes": 57224
     },
     {
-      "name": "tapa: ide_ui_companion",
-      "bytes": 56240
+      "name": "tapa: ide_companion",
+      "bytes": 55740
+    },
+    {
+      "name": "tapa: [outlined]",
+      "bytes": 55504
+    },
+    {
+      "name": "tapa: ide_ui_remote",
+      "bytes": 50876
+    },
+    {
+      "name": "tapa: futures_util",
+      "bytes": 50692
     },
     {
       "name": "term-decoder: [outlined]",
       "bytes": 50096
-    },
-    {
-      "name": "tapa: [outlined]",
-      "bytes": 49860
     },
     {
       "name": "tapa: memchr_n",
@@ -361,31 +377,15 @@
     },
     {
       "name": "tapa: ide_ui_browser",
-      "bytes": 49036
-    },
-    {
-      "name": "tapa: splat_git",
-      "bytes": 46644
-    },
-    {
-      "name": "tapa: ide_remote",
-      "bytes": 46520
+      "bytes": 49164
     },
     {
       "name": "tapa: ide_terminal_config",
-      "bytes": 45296
+      "bytes": 45332
     },
     {
-      "name": "tapa: futures_util",
-      "bytes": 44836
-    },
-    {
-      "name": "tapa: ide_companion",
-      "bytes": 43908
-    },
-    {
-      "name": "tapa: ide_ui_remote",
-      "bytes": 43444
+      "name": "tapa: ide_remote",
+      "bytes": 44188
     },
     {
       "name": "term-decoder: png",
@@ -405,7 +405,7 @@
     },
     {
       "name": "tapa: http",
-      "bytes": 39372
+      "bytes": 40276
     },
     {
       "name": "term-decoder: subsetter",
@@ -414,6 +414,10 @@
     {
       "name": "tapa: webpki",
       "bytes": 38068
+    },
+    {
+      "name": "tapa: splat_git",
+      "bytes": 37244
     },
     {
       "name": "term-decoder: tiny_skia_path",
@@ -425,7 +429,7 @@
     },
     {
       "name": "tapa: roxmltree",
-      "bytes": 33560
+      "bytes": 33568
     },
     {
       "name": "tapa: globset",
@@ -433,7 +437,7 @@
     },
     {
       "name": "term-decoder: splat_decoder",
-      "bytes": 32068
+      "bytes": 32044
     },
     {
       "name": "tapa: gimli",
@@ -452,24 +456,20 @@
       "bytes": 29572
     },
     {
-      "name": "tapa: toml_edit",
-      "bytes": 29056
+      "name": "tapa: objc2_foundation",
+      "bytes": 29180
     },
     {
-      "name": "tapa: objc2_foundation",
-      "bytes": 28548
+      "name": "tapa: toml_edit",
+      "bytes": 29008
     },
     {
       "name": "tapa: notify",
       "bytes": 27496
     },
     {
-      "name": "tapa: encoding_rs",
-      "bytes": 25980
-    },
-    {
       "name": "tapa: ureq_proto",
-      "bytes": 25592
+      "bytes": 25588
     },
     {
       "name": "term-decoder: krilla_svg",
@@ -485,7 +485,7 @@
     },
     {
       "name": "tapa: term_seal",
-      "bytes": 22792
+      "bytes": 23048
     },
     {
       "name": "tapa: splat_editor_state",
@@ -496,12 +496,12 @@
       "bytes": 21584
     },
     {
-      "name": "tapa: anyhow",
-      "bytes": 20020
+      "name": "tapa: [C]",
+      "bytes": 20344
     },
     {
-      "name": "tapa: [C]",
-      "bytes": 19496
+      "name": "tapa: anyhow",
+      "bytes": 20020
     },
     {
       "name": "tapa: rusqlite",
@@ -525,7 +525,11 @@
     },
     {
       "name": "tapa: term_ui_panes",
-      "bytes": 14000
+      "bytes": 14004
+    },
+    {
+      "name": "tapa: ide_agent_host",
+      "bytes": 13504
     },
     {
       "name": "tapa: memchr",
@@ -536,8 +540,12 @@
       "bytes": 13448
     },
     {
+      "name": "tapa: ide_cloud",
+      "bytes": 13276
+    },
+    {
       "name": "term-decoder: imagesize",
-      "bytes": 13188
+      "bytes": 13168
     },
     {
       "name": "tapa: splat_decoder",
@@ -557,11 +565,11 @@
     },
     {
       "name": "tapa: editor_types",
-      "bytes": 11288
+      "bytes": 11256
     },
     {
       "name": "tapa: ide_ui_activity",
-      "bytes": 10920
+      "bytes": 10892
     },
     {
       "name": "term-decoder: gif",
@@ -582,6 +590,10 @@
     {
       "name": "term-decoder: addr2line",
       "bytes": 9632
+    },
+    {
+      "name": "tapa: objc2_encode",
+      "bytes": 8224
     }
   ]
 }
