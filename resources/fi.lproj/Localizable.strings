@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agentti työskentelee vielä. Palauta, kun se on valmis.";
 "Der Agent beantwortet noch die letzte Frage." = "Agentti vastaa vielä edelliseen kysymykseen.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agentti ei vastannut ajoissa pyyntöön: {}";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "Agentti ei ole vielä vahvistanut muutosta";
 "Der Agent hat die Antwort nicht angenommen." = "Agentti ei hyväksynyt vastausta.";
 "Der Agent ist fertig." = "Agentti on valmis.";
 "Der Agent ist nicht gestartet: {}" = "Agentti ei käynnistynyt: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Avainnippu hylkää: {}";
 "Der Server antwortet nicht." = "Palvelin ei vastaa.";
 "Der Server braucht einen Namen." = "Palvelin tarvitsee nimen.";
+"Der Server führt diese Sitzung nicht mehr." = "Palvelin ei enää suorita tätä istuntoa.";
 "Der Server hat zu lange nicht geantwortet." = "Palvelimen vastaaminen kesti liian kauan.";
+"Der Server ist nicht erreichbar." = "Palvelinta ei tavoiteta.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Palvelin on appia vanhempi: viestiä, jonka toimitus jäi epäselväksi, ei lähetetä uudelleen.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Palvelin käyttää eri protokollaversiota kuin tämä app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Tila on muuttunut Macissa. Lataa uudelleen.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash säilytetään, koska sen käytössä tuli ristiriitoja.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash on muuttunut sillä välin. Käy luettelo uudelleen läpi ja yritä uudelleen.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash näkee vain sen, mikä on levyllä. Tallenna ensin, jotta muutoksesi tulevat mukaan.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Teksti on liian pitkä tiedostoksi iPhonesta.";
+"Der Thread bietet diesen Modus nicht an." = "Ketju ei tarjoa tätä tilaa.";
 "Der Thread hat keinen Speicherort." = "Ketjulla ei ole tallennuspaikkaa.";
 "Der Thread hat noch keine Checkpoints." = "Ketjussa ei ole vielä tarkistuspisteitä.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Ketju ”{}” on vielä auki. Sulje sen välilehti, ennen kuin sen worktree poistetaan.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "Sivu ”{}” kysyy:";
 "Die Seite „{}“ meldet:" = "Sivu ”{}” ilmoittaa:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "Sivupalkki luettelee työtilat; sen painike työkalupalkissa kätkee sen ikkunakohtaisesti.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "Istunto ei vastannut ajoissa.";
 "Die Sitzung ist beendet." = "Istunto on päättynyt.";
+"Die Sitzung ist nicht gestartet: {}" = "Istunto ei käynnistynyt: {}";
 "Die Sitzung läuft nicht." = "Istunto ei ole käynnissä.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "Istunto ei ole käynnissä. Käynnistä se nähdäksesi tämän.";
 "Die Sprachserver melden keine Probleme." = "Kielipalvelimet eivät ilmoita ongelmista.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Keskustelua ei voitu tallentaa.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "Keskustelu ei enää mahdu mallin konteksti-ikkunaan";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "Yhteys ei ole salattu, joten salasana lähetetään luettavassa muodossa.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "Yhteys palvelimeen on katkennut; appi palauttaa sen.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Lohkon valmistelua ei voitu perua.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Peru tämän lohkon valmistelu";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "Jono on täynnä; viestiä ei lähetetty";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "Rivi ei saa sisältää rivinvaihtoja eikä ohjausmerkkejä.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Rivit ovat uusia tai muuttuneita viimeisimmän commitin jälkeen; linkki näyttäisi eri tekstin.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "Valittu Optio-näppäin lähettää ohjausjaksoja erikoismerkkien sijaan.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Oma Claude-tili";
 "Eigenes Codex-Konto" = "Oma Codex-tili";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agentti käynnistyy kirjautumiskuoren PATH-polusta, ei koskaan työtilasta, tai muuten versiosta, jonka sovellus asensi pyynnöstäsi. Kukin käyttää omaa kirjautumistaan.";
+"Ein Bild des Prompts kam nicht an." = "Yksi kehotteen kuvista ei saapunut.";
 "Ein Commit" = "Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook suorittaa komentonsa agentin luvilla.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Yksi ristiriita. Ratkaise se editorissa ja merkitse tiedosto sitten ratkaistuksi.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Mallia ei ole valittu – Asetuksissa kohdassa ”Ennustus”";
 "Kein Plugin gefunden." = "Lisäosaa ei löytynyt.";
 "Kein Profil" = "Ei profiilia";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Mikään palvelin ei ottanut istuntoa: se toimii apissa ja päättyy sen mukana.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Mikään kielipalvelin ei ilmoita mitään tästä projektista.";
 "Kein Ziel gesetzt." = "Tavoitetta ei ole asetettu.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Ei aiempaa kehotetta (vain päätteen oma ydin tuntee kehotteet).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Seuraava osuma";
 "Nächstes Lesezeichen" = "Seuraava kirjanmerkki";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "On epäselvää, suoritettiinko komento.";
+"Ob die Nachricht ankam, bleibt unklar." = "Jää epäselväksi, saapuiko viesti.";
 "Oben" = "Ylhäällä";
 "Oberfläche" = "Käyttöliittymä";
 "Ohne Grenze" = "Ei rajaa";
 "Ohne Kommentare freigeben" = "Hyväksy ilman kommentteja";
+"Ohne Server" = "Ilman palvelinta";
 "Ohne Sichern gehen deine Änderungen verloren." = "Muutoksesi menetetään, jos et tallenna niitä.";
 "Ohne Sprache" = "Ei kieltä";
 "Ohne Titel" = "Nimetön";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Poista palvelin";
 "Server hinzufügen …" = "Lisää palvelin…";
 "Server nicht gefunden" = "Palvelinta ei löytynyt";
+"Server passt nicht zur App" = "Palvelin ei sovi appiin";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Jatkaa keskustelua haarana uudessa välilehdessä";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Jatkaa tämän kansion aiempaa istuntoa";
 "Shell" = "Komentotulkki";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Arkistoidaanko istunto? Se katoaa myös puhelimesta.";
 "Sitzung endgültig löschen?" = "Poistetaanko istunto pysyvästi?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Poistetaanko istunto pysyvästi? Se katoaa myös puhelimesta.";
+"Sitzung fehlt auf dem Server" = "Istunto puuttuu palvelimelta";
 "Sitzung fortsetzen" = "Jatka istuntoa";
 "Sitzung neu starten" = "Käynnistä istunto uudelleen";
 "Sitzung starten" = "Käynnistä istunto";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · ennen taaksepäin kelausta";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 tiedosto";
 "{}, 1 Eintrag" = "{}, 1 kohde";
 "{}, Zeile {}" = "{}, rivi {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} commitissa {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Tiivistä vanhemmat vuorot yhteenvedoksi";
+"Älterer Server" = "Vanhempi palvelin";
 "Ändern …" = "Muuta…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Muuttaa projektin tiedostoja ja kysyy ennen kirjoittamista sen ulkopuolelle tai verkkoyhteyttä.";
 "Änderungen" = "Muutokset";

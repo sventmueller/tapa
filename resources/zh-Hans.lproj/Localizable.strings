@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "智能体仍在工作。请在它完成后再还原。";
 "Der Agent beantwortet noch die letzte Frage." = "智能体仍在回答上一个问题。";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "智能体未及时响应 {}。";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "智能体尚未确认此更改";
 "Der Agent hat die Antwort nicht angenommen." = "智能体没有接受回答。";
 "Der Agent ist fertig." = "智能体已完成。";
 "Der Agent ist nicht gestartet: {}" = "智能体未能启动：{}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "钥匙串拒绝：{}";
 "Der Server antwortet nicht." = "服务器没有响应。";
 "Der Server braucht einen Namen." = "服务器需要一个名称。";
+"Der Server führt diese Sitzung nicht mehr." = "服务器已不再运行此会话。";
 "Der Server hat zu lange nicht geantwortet." = "服务器响应时间过长。";
+"Der Server ist nicht erreichbar." = "无法访问服务器。";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "服务器比 App 旧：送达情况不明的消息不会重新发送。";
+"Der Server spricht eine andere Protokollversion als diese App." = "服务器使用的协议版本与此 App 不同。";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Mac 上的状态已更改。请重新加载。";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "储藏会保留，因为应用它时出现了冲突。";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "储藏在此期间已更改。请重新查看列表并再试一次。";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "储藏只能看到磁盘上的内容。请先保存，以便包含你的更改。";
 "Der Text ist zu lang für eine Datei vom iPhone." = "文本太长，无法作为来自 iPhone 的文件。";
+"Der Thread bietet diesen Modus nicht an." = "该对话不提供此模式。";
 "Der Thread hat keinen Speicherort." = "该对话没有存储位置。";
 "Der Thread hat noch keine Checkpoints." = "该对话还没有检查点。";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "对话“{}”仍处于打开状态。请在其工作树被移除之前关闭它的标签页。";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "页面“{}”询问：";
 "Die Seite „{}“ meldet:" = "页面“{}”提示：";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "边栏列出各个工作区；工具栏中的边栏按钮可在每个窗口中单独隐藏它。";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "会话未及时响应。";
 "Die Sitzung ist beendet." = "会话已结束。";
+"Die Sitzung ist nicht gestartet: {}" = "会话未启动：{}";
 "Die Sitzung läuft nicht." = "会话未在运行。";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "会话未在运行。启动会话以查看此内容。";
 "Die Sprachserver melden keine Probleme." = "语言服务器未报告任何问题。";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "无法保存对话内容。";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "对话内容已超出模型的上下文窗口";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "此连接未加密，密码将以明文发送。";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "与服务器的连接已中断；App 正在恢复连接。";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "无法取消暂存变更块。";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "取消暂存此变更块";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "队列已满；消息未发送";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "该行不能包含换行符或控制字符。";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "这些行自上次提交以来是新增或已更改的；链接会显示不同的文本。";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "所选的 Option 键发送转义序列，而非特殊字符。";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "我的 Claude 账户";
 "Eigenes Codex-Konto" = "我的 Codex 账户";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "智能体从登录 Shell 的 PATH 启动，绝不从工作区启动；否则从 App 应你的要求安装的版本启动。每个智能体使用自己的登录。";
+"Ein Bild des Prompts kam nicht an." = "提示中的一张图像没有送达。";
 "Ein Commit" = "一个提交";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "钩子会以智能体的权限运行其命令。";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "1 个冲突。请在编辑器中解决它，然后将该文件标记为已解决。";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "未选择模型 – 请在设置的“预测”中选择";
 "Kein Plugin gefunden." = "未找到插件。";
 "Kein Profil" = "无描述文件";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "没有服务器接管此会话：它在 App 中运行，并随 App 结束。";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "没有语言服务器报告此项目的任何信息。";
 "Kein Ziel gesetzt." = "未设置目标。";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "没有更早的提示符（只有自有终端内核能识别提示符）。";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "下一个匹配项";
 "Nächstes Lesezeichen" = "下一个书签";
 "OK" = "好";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "不清楚该命令是否已执行。";
+"Ob die Nachricht ankam, bleibt unklar." = "不清楚该消息是否已送达。";
 "Oben" = "顶部";
 "Oberfläche" = "界面";
 "Ohne Grenze" = "不限制";
 "Ohne Kommentare freigeben" = "不带评论批准";
+"Ohne Server" = "无服务器";
 "Ohne Sichern gehen deine Änderungen verloren." = "如果不保存，你的更改将会丢失。";
 "Ohne Sprache" = "无语言";
 "Ohne Titel" = "未命名";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "移除服务器";
 "Server hinzufügen …" = "添加服务器…";
 "Server nicht gefunden" = "找不到服务器";
+"Server passt nicht zur App" = "服务器与 App 不匹配";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "在新标签页中以分叉形式继续对话";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "恢复此文件夹以前的会话";
 "Shell" = "Shell";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "要归档会话吗？它也会从手机上消失。";
 "Sitzung endgültig löschen?" = "要永久删除会话吗？";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "要永久删除会话吗？它也会从手机上消失。";
+"Sitzung fehlt auf dem Server" = "服务器上缺少会话";
 "Sitzung fortsetzen" = "恢复会话";
 "Sitzung neu starten" = "重新启动会话";
 "Sitzung starten" = "启动会话";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · 回退之前";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}，1 个文件";
 "{}, 1 Eintrag" = "{}，1 个条目";
 "{}, Zeile {}" = "{}，第 {} 行";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}：{}，{}";
 "{}:{} in {}" = "{}:{}，位于 {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "将较早的轮次压缩为摘要";
+"Älterer Server" = "较旧的服务器";
 "Ändern …" = "更改…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "更改项目中的文件，在写入项目外部或访问网络前询问。";
 "Änderungen" = "更改";

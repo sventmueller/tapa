@@ -19,6 +19,8 @@ third-party = [
     { name = "splat-editor-state", path = "../splat/crates/splat-editor-state" },
     { name = "splat-markdown", path = "../splat/crates/splat-markdown" },
     { name = "splat-render", path = "../splat/crates/splat-render" },
+    { name = "objc2-application-services", path = "../dango/vendor/objc2-application-services" },
+    { name = "objc2-cloud-kit", path = "../dango/vendor/objc2-cloud-kit" },
     { name = "ide-acp", path = "../dango/crates/ide-acp" },
     { name = "ide-agent-core", path = "../dango/crates/ide-agent-core" },
     { name = "ide-claude", path = "../dango/crates/ide-claude" },

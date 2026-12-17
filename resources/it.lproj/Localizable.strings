@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "L’agente sta ancora lavorando. Ripristina quando ha finito.";
 "Der Agent beantwortet noch die letzte Frage." = "L’agente sta ancora rispondendo all’ultima domanda.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "L’agente non ha risposto in tempo a {}.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "L’agente non ha ancora confermato la modifica";
 "Der Agent hat die Antwort nicht angenommen." = "L’agente non ha accettato la risposta.";
 "Der Agent ist fertig." = "L’agente ha finito.";
 "Der Agent ist nicht gestartet: {}" = "L’agente non si è avviato: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Il Portachiavi rifiuta: {}";
 "Der Server antwortet nicht." = "Il server non risponde.";
 "Der Server braucht einen Namen." = "Il server ha bisogno di un nome.";
+"Der Server führt diese Sitzung nicht mehr." = "Il server non esegue più questa sessione.";
 "Der Server hat zu lange nicht geantwortet." = "Il server ha impiegato troppo tempo a rispondere.";
+"Der Server ist nicht erreichbar." = "Il server non è raggiungibile.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Il server è meno recente dell’app: un messaggio la cui consegna è rimasta incerta non viene inviato di nuovo.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Il server usa una versione del protocollo diversa da quella di questa app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Lo stato è cambiato sul Mac. Ricarica.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Lo stash viene mantenuto perché la sua applicazione ha avuto conflitti.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Nel frattempo lo stash è cambiato. Ricontrolla l’elenco e riprova.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Lo stash vede solo ciò che è su disco. Salva prima, così le tue modifiche sono incluse.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Il testo è troppo lungo per un file da iPhone.";
+"Der Thread bietet diesen Modus nicht an." = "Il thread non offre questa modalità.";
 "Der Thread hat keinen Speicherort." = "Il thread non ha un luogo in cui essere salvato.";
 "Der Thread hat noch keine Checkpoints." = "Il thread non ha ancora punti di ripristino.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Il thread “{}” è ancora aperto. Chiudi il suo pannello prima che il suo worktree scompaia.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "La pagina “{}” chiede:";
 "Die Seite „{}“ meldet:" = "La pagina “{}” dice:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "La barra laterale elenca gli spazi di lavoro; il suo pulsante nella barra strumenti la nasconde per ogni finestra.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "La sessione non ha risposto in tempo.";
 "Die Sitzung ist beendet." = "La sessione è terminata.";
+"Die Sitzung ist nicht gestartet: {}" = "La sessione non si è avviata: {}";
 "Die Sitzung läuft nicht." = "La sessione non è in esecuzione.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "La sessione non è in esecuzione. Avviala per vedere questo contenuto.";
 "Die Sprachserver melden keine Probleme." = "I server di linguaggio non segnalano problemi.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Impossibile salvare la conversazione.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "La conversazione non entra più nella finestra di contesto del modello";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "La connessione non è crittografata, quindi la password viene inviata in forma leggibile.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "La connessione al server si è interrotta; l’app la sta ripristinando.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Impossibile togliere il blocco dallo stage.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Togli questo blocco dallo stage";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "La coda è piena; il messaggio non è stato inviato";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "La riga non può contenere a capo o caratteri di controllo.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Le righe sono nuove o modificate dall’ultimo commit; un link mostrerebbe un testo diverso.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "Il tasto Opzione scelto invia sequenze di escape invece di caratteri speciali.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Il mio account Claude";
 "Eigenes Codex-Konto" = "Il mio account Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Un agente si avvia dal PATH della shell di login, mai dallo spazio di lavoro, altrimenti dalla versione che l’app ha installato su tua richiesta. Ognuno usa il proprio accesso.";
+"Ein Bild des Prompts kam nicht an." = "Un’immagine del prompt non è arrivata.";
 "Ein Commit" = "Un commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Un hook esegue il suo comando con i permessi dell’agente.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Un conflitto. Risolvilo nell’editor, poi segna il file come risolto.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Nessun modello scelto – in Impostazioni, sotto “Previsione”";
 "Kein Plugin gefunden." = "Nessun plug-in trovato.";
 "Kein Profil" = "Nessun profilo";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Nessun server ha preso in carico la sessione: viene eseguita nell’app e termina con essa.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Nessun server di linguaggio segnala nulla su questo progetto.";
 "Kein Ziel gesetzt." = "Nessun obiettivo impostato.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Nessun prompt precedente (solo il nucleo proprio del terminale conosce i prompt).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Corrispondenza successiva";
 "Nächstes Lesezeichen" = "Segnalibro successivo";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "Non è chiaro se il comando sia stato eseguito.";
+"Ob die Nachricht ankam, bleibt unklar." = "Non è chiaro se il messaggio sia arrivato.";
 "Oben" = "In alto";
 "Oberfläche" = "Interfaccia";
 "Ohne Grenze" = "Senza limite";
 "Ohne Kommentare freigeben" = "Approva senza commenti";
+"Ohne Server" = "Senza server";
 "Ohne Sichern gehen deine Änderungen verloren." = "Se non salvi, le modifiche andranno perse.";
 "Ohne Sprache" = "Nessun linguaggio";
 "Ohne Titel" = "Senza titolo";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Rimuovi server";
 "Server hinzufügen …" = "Aggiungi server…";
 "Server nicht gefunden" = "Server non trovato";
+"Server passt nicht zur App" = "Il server non corrisponde all’app";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Continua la conversazione come diramazione in un nuovo pannello";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Riprende una sessione precedente di questa cartella";
 "Shell" = "Shell";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Archiviare la sessione? Scompare anche dal telefono.";
 "Sitzung endgültig löschen?" = "Eliminare definitivamente la sessione?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Eliminare definitivamente la sessione? Scompare anche dal telefono.";
+"Sitzung fehlt auf dem Server" = "Sessione mancante sul server";
 "Sitzung fortsetzen" = "Riprendi sessione";
 "Sitzung neu starten" = "Riavvia sessione";
 "Sitzung starten" = "Avvia sessione";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · prima del riavvolgimento";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 file";
 "{}, 1 Eintrag" = "{}, 1 voce";
 "{}, Zeile {}" = "{}, riga {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} in {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Compatta i turni più vecchi in un riepilogo";
+"Älterer Server" = "Server meno recente";
 "Ändern …" = "Modifica…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Modifica i file del progetto e chiede prima di scrivere altrove o di accedere alla rete.";
 "Änderungen" = "Modifiche";

@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Az ügynök még dolgozik. Állítsa vissza, ha végzett.";
 "Der Agent beantwortet noch die letzte Frage." = "Az ügynök még az előző kérdésre válaszol.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Az ügynök nem válaszolt időben erre: {}.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "Az ügynök még nem erősítette meg a változtatást";
 "Der Agent hat die Antwort nicht angenommen." = "Az ügynök nem fogadta el a választ.";
 "Der Agent ist fertig." = "Az ügynök végzett.";
 "Der Agent ist nicht gestartet: {}" = "Az ügynök nem indult el: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "A kulcskarika elutasítja: {}";
 "Der Server antwortet nicht." = "A szerver nem válaszol.";
 "Der Server braucht einen Namen." = "A szervernek név kell.";
+"Der Server führt diese Sitzung nicht mehr." = "A szerver már nem futtatja ezt a munkamenetet.";
 "Der Server hat zu lange nicht geantwortet." = "A szerver túl sokáig nem válaszolt.";
+"Der Server ist nicht erreichbar." = "A szerver nem érhető el.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "A szerver régebbi az appnál: az az üzenet, amelynek kézbesítése bizonytalan maradt, nem kerül újra elküldésre.";
+"Der Server spricht eine andere Protokollversion als diese App." = "A szerver más protokollverziót használ, mint ez az app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Az állapot megváltozott a Mac gépen. Kérjük, töltse újra.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "A stash megmarad, mert az alkalmazása ütközésekkel járt.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "A stash időközben megváltozott. Nézze át újra a listát, és próbálja meg újra.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "A stash csak azt látja, ami a lemezen van. Előbb mentsen, hogy a módosításai is bekerüljenek.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "A szöveg túl hosszú egy iPhone-ról létrehozott fájlhoz.";
+"Der Thread bietet diesen Modus nicht an." = "A szál nem kínálja ezt a módot.";
 "Der Thread hat keinen Speicherort." = "A szálnak nincs tárolási helye.";
 "Der Thread hat noch keine Checkpoints." = "A szálnak még nincs visszaállítási pontja.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "A(z) „{}” szál még nyitva van. Zárja be a lapját, mielőtt a worktree-je megszűnik.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "A(z) „{}” oldal kérdése:";
 "Die Seite „{}“ meldet:" = "A(z) „{}” oldal üzenete:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "Az oldalsáv a munkaterületeket listázza; az eszközsoron lévő gombja ablakonként elrejti.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "A munkamenet nem válaszolt időben.";
 "Die Sitzung ist beendet." = "A munkamenet véget ért.";
+"Die Sitzung ist nicht gestartet: {}" = "A munkamenet nem indult el: {}";
 "Die Sitzung läuft nicht." = "A munkamenet nem fut.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "A munkamenet nem fut. Indítsa el, hogy ezt lássa.";
 "Die Sprachserver melden keine Probleme." = "A nyelvi szerverek nem jeleznek problémát.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "A beszélgetést nem sikerült menteni.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "A beszélgetés már nem fér el a modell kontextusablakában";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "A kapcsolat nincs titkosítva, ezért a jelszó olvasható formában kerül továbbításra.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "A kapcsolat a szerverrel megszakadt; az app helyreállítja.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "A blokk előkészítését nem sikerült visszavonni.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "A blokk előkészítésének visszavonása";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "A várólista megtelt; az üzenet nem lett elküldve";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "A sor nem tartalmazhat sortörést vagy vezérlőkaraktert.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "A sorok az utolsó commit óta újak vagy módosultak; egy hivatkozás más szöveget mutatna.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "A választott Option billentyű vezérlősorozatokat küld különleges karakterek helyett.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Saját Claude-fiók";
 "Eigenes Codex-Konto" = "Saját Codex-fiók";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Egy ügynök a bejelentkezési shell PATH-jából indul, sosem a munkaterületről, különben abból a verzióból, amelyet az app a kérésedre telepített. Mindegyik a saját bejelentkezését használja.";
+"Ein Bild des Prompts kam nicht an." = "A prompt egyik képe nem érkezett meg.";
 "Ein Commit" = "Egy commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "A hook az ügynök engedélyeivel futtatja a parancsát.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Egy ütközés. Oldja fel a szerkesztőben, majd jelölje meg a fájlt feloldottként.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Nincs kiválasztott modell – a Beállítások „Előrejelzés” lapján";
 "Kein Plugin gefunden." = "Nem található plug-in.";
 "Kein Profil" = "Nincs profil";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Egyik szerver sem vette át a munkamenetet: az appban fut, és vele együtt ér véget.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Egyetlen nyelvi szerver sem jelez semmit erről a projektről.";
 "Kein Ziel gesetzt." = "Nincs cél beállítva.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Nincs korábbi prompt (a promptokat csak a terminál saját magja ismeri).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Következő találat";
 "Nächstes Lesezeichen" = "Következő könyvjelző";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "Nem egyértelmű, hogy a parancs végrehajtódott-e.";
+"Ob die Nachricht ankam, bleibt unklar." = "Nem egyértelmű, hogy az üzenet megérkezett-e.";
 "Oben" = "Fent";
 "Oberfläche" = "Felület";
 "Ohne Grenze" = "Korlát nélkül";
 "Ohne Kommentare freigeben" = "Jóváhagyás megjegyzések nélkül";
+"Ohne Server" = "Szerver nélkül";
 "Ohne Sichern gehen deine Änderungen verloren." = "Ha nem menti, a módosítások elvesznek.";
 "Ohne Sprache" = "Nyelv nélkül";
 "Ohne Titel" = "Névtelen";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Szerver eltávolítása";
 "Server hinzufügen …" = "Szerver hozzáadása…";
 "Server nicht gefunden" = "A szerver nem található";
+"Server passt nicht zur App" = "A szerver nem illik az apphoz";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Elágazásként folytatja a beszélgetést egy új lapon";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Folytatja a mappa egy korábbi munkamenetét";
 "Shell" = "Shell";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Archiválja a munkamenetet? A telefonról is eltűnik.";
 "Sitzung endgültig löschen?" = "Véglegesen törli a munkamenetet?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Véglegesen törli a munkamenetet? A telefonról is eltűnik.";
+"Sitzung fehlt auf dem Server" = "A munkamenet hiányzik a szerverről";
 "Sitzung fortsetzen" = "Munkamenet folytatása";
 "Sitzung neu starten" = "Munkamenet újraindítása";
 "Sitzung starten" = "Munkamenet indítása";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · visszatekerés előtt";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 fájl";
 "{}, 1 Eintrag" = "{}, 1 bejegyzés";
 "{}, Zeile {}" = "{}, {}. sor";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{}, itt: {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Régebbi körök tömörítése összefoglalóvá";
+"Älterer Server" = "Régebbi szerver";
 "Ändern …" = "Módosítás…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Módosítja a projekt fájljait, és rákérdez, mielőtt azon kívül írna vagy a hálózathoz férne.";
 "Änderungen" = "Módosítások";

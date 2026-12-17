@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "L’agent travaille encore. Restaurez quand il aura terminé.";
 "Der Agent beantwortet noch die letzte Frage." = "L’agent répond encore à la dernière question.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "L’agent n’a pas répondu à temps à {}.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "L’agent n’a pas encore confirmé le changement";
 "Der Agent hat die Antwort nicht angenommen." = "L’agent n’a pas accepté la réponse.";
 "Der Agent ist fertig." = "L’agent a terminé.";
 "Der Agent ist nicht gestartet: {}" = "L’agent n’a pas démarré : {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Le trousseau refuse : {}";
 "Der Server antwortet nicht." = "Le serveur ne répond pas.";
 "Der Server braucht einen Namen." = "Le serveur a besoin d’un nom.";
+"Der Server führt diese Sitzung nicht mehr." = "Le serveur n’exécute plus cette session.";
 "Der Server hat zu lange nicht geantwortet." = "Le serveur a mis trop de temps à répondre.";
+"Der Server ist nicht erreichbar." = "Le serveur est injoignable.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Le serveur est plus ancien que l’app : un message dont la remise est restée incertaine n’est pas renvoyé.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Le serveur utilise une autre version du protocole que cette app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "L’état a changé sur le Mac. Rechargez.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Le stash est conservé, car son application a provoqué des conflits.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Le stash a changé entre-temps. Parcourez à nouveau la liste et réessayez.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Le stash ne voit que ce qui se trouve sur le disque. Enregistrez d’abord pour que vos modifications y soient incluses.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Le texte est trop long pour un fichier créé depuis l’iPhone.";
+"Der Thread bietet diesen Modus nicht an." = "Le fil ne propose pas ce mode.";
 "Der Thread hat keinen Speicherort." = "Le fil n’a pas d’emplacement de stockage.";
 "Der Thread hat noch keine Checkpoints." = "Le fil n’a pas encore de points de contrôle.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Le fil « {} » est encore ouvert. Fermez son onglet avant que son worktree ne disparaisse.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "La page « {} » demande :";
 "Die Seite „{}“ meldet:" = "La page « {} » indique :";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "La barre latérale liste les espaces de travail ; son bouton dans la barre d’outils la masque pour chaque fenêtre.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "La session n’a pas répondu à temps.";
 "Die Sitzung ist beendet." = "La session est terminée.";
+"Die Sitzung ist nicht gestartet: {}" = "La session n’a pas démarré : {}";
 "Die Sitzung läuft nicht." = "La session n’est pas en cours.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "La session n’est pas en cours. Démarrez-la pour voir ceci.";
 "Die Sprachserver melden keine Probleme." = "Les serveurs de langage ne signalent aucun problème.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Impossible d’enregistrer la conversation.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "La conversation ne tient plus dans la fenêtre de contexte du modèle";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "La connexion n’est pas chiffrée ; le mot de passe est transmis en clair.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "La connexion au serveur est interrompue ; l’app la rétablit.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Le bloc n’a pas pu être désindexé.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Désindexer ce bloc";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "La file d’attente est pleine ; le message n’a pas été envoyé";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "La ligne ne doit contenir ni retour à la ligne ni caractère de contrôle.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Les lignes sont nouvelles ou modifiées depuis le dernier commit ; un lien montrerait un autre texte.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "La touche Option choisie envoie des séquences d’échappement au lieu de caractères spéciaux.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Mon compte Claude";
 "Eigenes Codex-Konto" = "Mon compte Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Un agent démarre depuis le PATH du shell de connexion, jamais depuis l’espace de travail, ou sinon depuis la version que l’app a installée à ta demande. Chacun utilise sa propre connexion.";
+"Ein Bild des Prompts kam nicht an." = "Une image du prompt n’est pas arrivée.";
 "Ein Commit" = "Un commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Un hook exécute sa commande avec les autorisations de l’agent.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Un conflit. Résolvez-le dans l’éditeur, puis marquez le fichier comme résolu.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Aucun modèle choisi – dans les Réglages, sous « Prédiction »";
 "Kein Plugin gefunden." = "Aucun plug-in trouvé.";
 "Kein Profil" = "Aucun profil";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Aucun serveur n’a repris la session : elle s’exécute dans l’app et se termine avec elle.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Aucun serveur de langage ne signale quoi que ce soit pour ce projet.";
 "Kein Ziel gesetzt." = "Aucun objectif défini.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Aucune invite précédente (seul le cœur propre du terminal connaît les invites).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Résultat suivant";
 "Nächstes Lesezeichen" = "Signet suivant";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "On ne sait pas si la commande a été exécutée.";
+"Ob die Nachricht ankam, bleibt unklar." = "On ne sait pas si le message est arrivé.";
 "Oben" = "En haut";
 "Oberfläche" = "Interface";
 "Ohne Grenze" = "Sans limite";
 "Ohne Kommentare freigeben" = "Approuver sans les commentaires";
+"Ohne Server" = "Sans serveur";
 "Ohne Sichern gehen deine Änderungen verloren." = "Vos modifications seront perdues si vous ne les enregistrez pas.";
 "Ohne Sprache" = "Aucun langage";
 "Ohne Titel" = "Sans titre";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Supprimer le serveur";
 "Server hinzufügen …" = "Ajouter un serveur…";
 "Server nicht gefunden" = "Serveur introuvable";
+"Server passt nicht zur App" = "Le serveur ne correspond pas à l’app";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Poursuit la conversation sous forme de bifurcation dans un nouvel onglet";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Reprend une session précédente de ce dossier";
 "Shell" = "Shell";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Archiver la session ? Elle disparaît aussi sur le téléphone.";
 "Sitzung endgültig löschen?" = "Supprimer définitivement la session ?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Supprimer définitivement la session ? Elle disparaît aussi sur le téléphone.";
+"Sitzung fehlt auf dem Server" = "Session absente du serveur";
 "Sitzung fortsetzen" = "Reprendre une session";
 "Sitzung neu starten" = "Redémarrer la session";
 "Sitzung starten" = "Démarrer la session";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · avant le retour en arrière";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 fichier";
 "{}, 1 Eintrag" = "{}, 1 entrée";
 "{}, Zeile {}" = "{}, ligne {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{} : {}, {}";
 "{}:{} in {}" = "{}:{} dans {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Compacter les tours précédents en un résumé";
+"Älterer Server" = "Serveur plus ancien";
 "Ändern …" = "Modifier…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Modifie les fichiers du projet et demande avant d’écrire ailleurs ou d’accéder au réseau.";
 "Änderungen" = "Modifications";

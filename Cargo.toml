@@ -7,6 +7,9 @@ default-members = [".", "crates/*"]
 # modalkit with the patches in Dango's vendor/modalkit/PATCHES.md; the terminal crates that use it live there (E28).
 [patch.crates-io]
 modalkit = { path = "../dango/vendor/modalkit" }
+# Dango's reviewed CloudKit and Accessibility bindings, which the shared ide-cloud relies on (Dango E444).
+objc2-application-services = { path = "../dango/vendor/objc2-application-services" }
+objc2-cloud-kit = { path = "../dango/vendor/objc2-cloud-kit" }
 
 [workspace.dependencies]
 ide-acp = { path = "../dango/crates/ide-acp" }

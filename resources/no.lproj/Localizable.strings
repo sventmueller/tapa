@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agenten jobber fortsatt. Tilbakestill når den er ferdig.";
 "Der Agent beantwortet noch die letzte Frage." = "Agenten svarer fortsatt på det forrige spørsmålet.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agenten svarte ikke på {} i tide.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "Agenten har ikke bekreftet endringen ennå";
 "Der Agent hat die Antwort nicht angenommen." = "Agenten tok ikke imot svaret.";
 "Der Agent ist fertig." = "Agenten er ferdig.";
 "Der Agent ist nicht gestartet: {}" = "Agenten har ikke startet: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Nøkkelringen avslår: {}";
 "Der Server antwortet nicht." = "Tjeneren svarer ikke.";
 "Der Server braucht einen Namen." = "Tjeneren trenger et navn.";
+"Der Server führt diese Sitzung nicht mehr." = "Tjeneren kjører ikke lenger denne økten.";
 "Der Server hat zu lange nicht geantwortet." = "Tjeneren brukte for lang tid på å svare.";
+"Der Server ist nicht erreichbar." = "Tjeneren kan ikke nås.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Tjeneren er eldre enn appen: en melding der leveringen forble uklar, sendes ikke på nytt.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Serveren bruker en annen protokollversjon enn denne appen.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Tilstanden har endret seg på Macen. Last inn på nytt.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stashen beholdes fordi bruken av den ga konflikter.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stashen har endret seg i mellomtiden. Se gjennom listen igjen og prøv på nytt.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stashen ser bare det som ligger på disken. Lagre først, slik at endringene dine blir med.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Teksten er for lang for en fil fra iPhone.";
+"Der Thread bietet diesen Modus nicht an." = "Tråden tilbyr ikke denne modusen.";
 "Der Thread hat keinen Speicherort." = "Tråden har ikke noe lagringssted.";
 "Der Thread hat noch keine Checkpoints." = "Tråden har ingen sjekkpunkter ennå.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Tråden «{}» er fortsatt åpen. Lukk fanen før worktreen forsvinner.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "Siden «{}» spør:";
 "Die Seite „{}“ meldet:" = "Siden «{}» sier:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "Sidepanelet viser arbeidsområdene; knappen i verktøylinjen skjuler det for hvert vindu.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "Økten svarte ikke i tide.";
 "Die Sitzung ist beendet." = "Økten er avsluttet.";
+"Die Sitzung ist nicht gestartet: {}" = "Økten startet ikke: {}";
 "Die Sitzung läuft nicht." = "Økten kjører ikke.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "Økten kjører ikke. Start den for å se dette.";
 "Die Sprachserver melden keine Probleme." = "Språktjenerne melder ingen problemer.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Kunne ikke lagre samtalen.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "Samtalen passer ikke lenger i modellens kontekstvindu";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "Forbindelsen er ikke kryptert, så passordet sendes i lesbar form.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "Forbindelsen til tjeneren er brutt; appen gjenoppretter den.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Kunne ikke unstage blokken.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Unstage denne blokken";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "Køen er full; meldingen ble ikke sendt";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "Linjen kan ikke inneholde linjeskift eller kontrolltegn.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Linjene er nye eller endret siden siste commit; en lenke ville vist annen tekst.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "Den valgte Valg-tasten sender escape-sekvenser i stedet for spesialtegn.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Min Claude-konto";
 "Eigenes Codex-Konto" = "Min Codex-konto";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "En agent starter fra PATH i påloggingsskallet, aldri fra arbeidsområdet, ellers fra versjonen appen installerte etter ønske fra deg. Hver bruker sin egen pålogging.";
+"Ein Bild des Prompts kam nicht an." = "Et bilde i prompten kom ikke frem.";
 "Ein Commit" = "En commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "En hook kjører kommandoen sin med agentens tillatelser.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Én konflikt. Løs den i editoren, og merk deretter filen som løst.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Ingen modell valgt – i Innstillinger under «Forutsigelse»";
 "Kein Plugin gefunden." = "Fant ingen plugin.";
 "Kein Profil" = "Ingen profil";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Ingen tjener tok over økten: den kjører i appen og avsluttes med den.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Ingen språktjener melder noe om dette prosjektet.";
 "Kein Ziel gesetzt." = "Ingen mål angitt.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Ingen tidligere ledetekst (bare terminalens egen kjerne kjenner ledetekster).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Neste treff";
 "Nächstes Lesezeichen" = "Neste bokmerke";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "Det er uklart om kommandoen ble utført.";
+"Ob die Nachricht ankam, bleibt unklar." = "Det er fortsatt uklart om meldingen kom frem.";
 "Oben" = "Øverst";
 "Oberfläche" = "Grensesnitt";
 "Ohne Grenze" = "Ingen grense";
 "Ohne Kommentare freigeben" = "Godkjenn uten kommentarer";
+"Ohne Server" = "Uten tjener";
 "Ohne Sichern gehen deine Änderungen verloren." = "Endringene dine går tapt hvis du ikke lagrer dem.";
 "Ohne Sprache" = "Uten språk";
 "Ohne Titel" = "Uten navn";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Fjern tjener";
 "Server hinzufügen …" = "Legg til tjener…";
 "Server nicht gefunden" = "Fant ikke tjener";
+"Server passt nicht zur App" = "Tjeneren passer ikke til appen";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Fortsetter samtalen som en forgrening i en ny fane";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Fortsetter en tidligere økt i denne mappen";
 "Shell" = "Skall";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Vil du arkivere økten? Den forsvinner også på telefonen.";
 "Sitzung endgültig löschen?" = "Vil du slette økten for godt?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Vil du slette økten for godt? Den forsvinner også på telefonen.";
+"Sitzung fehlt auf dem Server" = "Økten mangler på tjeneren";
 "Sitzung fortsetzen" = "Fortsett økt";
 "Sitzung neu starten" = "Start økten på nytt";
 "Sitzung starten" = "Start økt";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · før tilbakespoling";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 fil";
 "{}, 1 Eintrag" = "{}, 1 oppføring";
 "{}, Zeile {}" = "{}, linje {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} i {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Komprimer eldre runder til et sammendrag";
+"Älterer Server" = "Eldre tjener";
 "Ändern …" = "Endre…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Endrer filer i prosjektet og spør før skriving utenfor det eller nettverkstilgang.";
 "Änderungen" = "Endringer";

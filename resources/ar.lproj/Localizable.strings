@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "الوكيل لا يزال يعمل. ارجع إلى الحالة السابقة بعد أن ينتهي.";
 "Der Agent beantwortet noch die letzte Frage." = "لا يزال الوكيل يجيب عن السؤال الأخير.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "لم يستجب الوكيل لـ {} في الوقت المحدد.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "لم يؤكد الوكيل التغيير بعد";
 "Der Agent hat die Antwort nicht angenommen." = "لم يقبل الوكيل الإجابة.";
 "Der Agent ist fertig." = "انتهى الوكيل.";
 "Der Agent ist nicht gestartet: {}" = "لم يبدأ الوكيل: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "ترفض سلسلة المفاتيح: {}";
 "Der Server antwortet nicht." = "الخادم لا يستجيب.";
 "Der Server braucht einen Namen." = "يحتاج الخادم إلى اسم.";
+"Der Server führt diese Sitzung nicht mehr." = "لم يعد الخادم يشغّل هذه الجلسة.";
 "Der Server hat zu lange nicht geantwortet." = "استغرق الخادم وقتًا طويلًا للاستجابة.";
+"Der Server ist nicht erreichbar." = "يتعذّر الوصول إلى الخادم.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "الخادم أقدم من التطبيق: لا تُرسَل مجددًا رسالة بقي تسليمها غير واضح.";
+"Der Server spricht eine andere Protokollversion als diese App." = "يستخدم الخادم إصدارًا مختلفًا من البروتوكول عن هذا التطبيق.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "تغيّرت الحالة على Mac. أعد التحميل.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "سيبقى Stash محفوظًا لأن تطبيقه أدى إلى تعارضات.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "تغيّر Stash في هذه الأثناء. راجع القائمة مرة أخرى ثم حاول مجددًا.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "لا يرى Stash إلا ما هو محفوظ على القرص. احفظ أولًا لتُضمَّن تغييراتك.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "النص طويل جدًا لملف من الـ iPhone.";
+"Der Thread bietet diesen Modus nicht an." = "لا تتيح السلسلة هذا الوضع.";
 "Der Thread hat keinen Speicherort." = "لا يوجد مكان لحفظ السلسلة.";
 "Der Thread hat noch keine Checkpoints." = "ليس للسلسلة نقاط استعادة بعد.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "السلسلة “{}” لا تزال مفتوحة. أغلق علامة تبويبها قبل أن يختفي Worktree الخاص بها.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "تسأل الصفحة “{}”:";
 "Die Seite „{}“ meldet:" = "تقول الصفحة “{}”:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "يعرض الشريط الجانبي مساحات العمل؛ ويخفيه زره في شريط الأدوات لكل نافذة على حدة.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "لم تستجب الجلسة في الوقت المناسب.";
 "Die Sitzung ist beendet." = "انتهت الجلسة.";
+"Die Sitzung ist nicht gestartet: {}" = "لم تبدأ الجلسة: {}";
 "Die Sitzung läuft nicht." = "الجلسة لا تعمل.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "الجلسة لا تعمل. ابدأها لترى هذا.";
 "Die Sprachserver melden keine Probleme." = "لا تبلغ خوادم اللغة عن أي مشكلات.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "تعذّر حفظ المحادثة.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "لم تعد المحادثة تتسع في نافذة سياق النموذج";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "الاتصال غير مشفر، لذا تُرسل كلمة السر بشكل مقروء.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "انقطع الاتصال بالخادم؛ يعيد التطبيق إنشاءه.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "تعذّر إلغاء تجهيز المقطع.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "إلغاء تجهيز هذا المقطع";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "قائمة الانتظار ممتلئة؛ لم تُرسل الرسالة";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "يجب ألا يحتوي السطر على فواصل أسطر أو أحرف تحكم.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "الأسطر جديدة أو تغيّرت منذ آخر Commit؛ سيُظهر الرابط نصًا مختلفًا.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "يرسل مفتاح الخيار المحدد تسلسلات هروب بدلًا من الأحرف الخاصة.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "حساب Claude الخاص بي";
 "Eigenes Codex-Konto" = "حساب Codex الخاص بي";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "يبدأ الوكيل من PATH الخاص بصدفة تسجيل الدخول، ولا يبدأ أبدًا من مساحة العمل، وإلا فمن الإصدار الذي ثبّته التطبيق بناءً على طلبك. يستخدم كل وكيل تسجيل دخوله الخاص.";
+"Ein Bild des Prompts kam nicht an." = "لم تصل إحدى صور الموجّه.";
 "Ein Commit" = "‏Commit واحد";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "ينفّذ الخطاف أمره بأذونات الوكيل.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "تعارض واحد. قم بحله في المحرر، ثم ضع علامة على الملف كمحلول.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "لم يتم اختيار نموذج – في الإعدادات ضمن «التنبؤ»";
 "Kein Plugin gefunden." = "لم يُعثر على أي إضافة.";
 "Kein Profil" = "لا ملف تعريف";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "لم يتولَّ أي خادم الجلسة: إنها تعمل في التطبيق وتنتهي معه.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "لا يبلغ أي خادم لغة عن شيء في هذا المشروع.";
 "Kein Ziel gesetzt." = "لم يتم تعيين هدف.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "لا يوجد موجّه سابق (لا تعرف الموجّهات سوى نواة الطرفية الخاصة).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "النتيجة التالية";
 "Nächstes Lesezeichen" = "الإشارة المرجعية التالية";
 "OK" = "موافق";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "ليس واضحًا ما إذا كان الأمر قد نُفِّذ.";
+"Ob die Nachricht ankam, bleibt unklar." = "يبقى غير واضح ما إذا كانت الرسالة قد وصلت.";
 "Oben" = "أعلى";
 "Oberfläche" = "الواجهة";
 "Ohne Grenze" = "بلا حد";
 "Ohne Kommentare freigeben" = "اعتماد دون التعليقات";
+"Ohne Server" = "بدون خادم";
 "Ohne Sichern gehen deine Änderungen verloren." = "ستُفقد تغييراتك إذا لم تحفظها.";
 "Ohne Sprache" = "بدون لغة";
 "Ohne Titel" = "بلا عنوان";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "إزالة الخادم";
 "Server hinzufügen …" = "إضافة خادم…";
 "Server nicht gefunden" = "لم يتم العثور على الخادم";
+"Server passt nicht zur App" = "الخادم لا يتوافق مع التطبيق";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "يتابع المحادثة كتفرّع في علامة تبويب جديدة";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "يتابع جلسة سابقة في هذا المجلد";
 "Shell" = "Shell";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "هل تريد أرشفة الجلسة؟ ستختفي من الهاتف أيضًا.";
 "Sitzung endgültig löschen?" = "هل تريد حذف الجلسة نهائيًا؟";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "هل تريد حذف الجلسة نهائيًا؟ ستختفي من الهاتف أيضًا.";
+"Sitzung fehlt auf dem Server" = "الجلسة غير موجودة على الخادم";
 "Sitzung fortsetzen" = "متابعة جلسة";
 "Sitzung neu starten" = "إعادة تشغيل الجلسة";
 "Sitzung starten" = "بدء الجلسة";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "‏{} · قبل الإرجاع";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "‏{}، ملف واحد";
 "{}, 1 Eintrag" = "‏{}، إدخال واحد";
 "{}, Zeile {}" = "{}، السطر {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}، {}";
 "{}:{} in {}" = "‏{}:{} في {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "ضغط الأدوار الأقدم في ملخص";
+"Älterer Server" = "خادم أقدم";
 "Ändern …" = "تغيير…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "يغيّر ملفات المشروع ويسأل قبل الكتابة خارجه أو الوصول إلى الشبكة.";
 "Änderungen" = "التغييرات";

@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "에이전트가 아직 작업 중입니다. 완료된 후에 복원하십시오.";
 "Der Agent beantwortet noch die letzte Frage." = "에이전트가 아직 이전 질문에 응답하고 있습니다.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "에이전트가 {}에 제시간에 응답하지 않았습니다.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "에이전트가 아직 변경을 확인하지 않았습니다";
 "Der Agent hat die Antwort nicht angenommen." = "에이전트가 답변을 받아들이지 않았습니다.";
 "Der Agent ist fertig." = "에이전트가 완료되었습니다.";
 "Der Agent ist nicht gestartet: {}" = "에이전트가 시작되지 않았습니다: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "키체인이 거부했습니다: {}";
 "Der Server antwortet nicht." = "서버가 응답하지 않습니다.";
 "Der Server braucht einen Namen." = "서버에 이름이 필요합니다.";
+"Der Server führt diese Sitzung nicht mehr." = "서버가 더 이상 이 세션을 실행하지 않습니다.";
 "Der Server hat zu lange nicht geantwortet." = "서버의 응답 시간이 너무 오래 걸렸습니다.";
+"Der Server ist nicht erreichbar." = "서버에 연결할 수 없습니다.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "서버가 앱보다 오래되었습니다. 전달 여부가 불분명한 메시지는 다시 보내지 않습니다.";
+"Der Server spricht eine andere Protokollversion als diese App." = "서버가 이 앱과 다른 프로토콜 버전을 사용합니다.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Mac에서 상태가 변경되었습니다. 다시 불러오십시오.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "스태시를 적용하는 중 충돌이 발생했으므로 스태시가 유지됩니다.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "그사이 스태시가 변경되었습니다. 목록을 다시 확인한 후 다시 시도하십시오.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "스태시는 디스크에 있는 내용만 봅니다. 변경 사항이 포함되도록 먼저 저장하십시오.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "iPhone에서 만드는 파일로는 텍스트가 너무 깁니다.";
+"Der Thread bietet diesen Modus nicht an." = "스레드에서 이 모드를 제공하지 않습니다.";
 "Der Thread hat keinen Speicherort." = "스레드를 저장할 위치가 없습니다.";
 "Der Thread hat noch keine Checkpoints." = "스레드에 아직 체크포인트가 없습니다.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "‘{}’ 스레드가 아직 열려 있습니다. 워크트리가 사라지기 전에 탭을 닫으십시오.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "‘{}’ 페이지 질문:";
 "Die Seite „{}“ meldet:" = "‘{}’ 페이지 메시지:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "사이드바에는 작업 공간이 나열됩니다. 도구 막대의 버튼으로 윈도우마다 가릴 수 있습니다.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "세션이 제시간에 응답하지 않았습니다.";
 "Die Sitzung ist beendet." = "세션이 종료되었습니다.";
+"Die Sitzung ist nicht gestartet: {}" = "세션이 시작되지 않았습니다: {}";
 "Die Sitzung läuft nicht." = "세션이 실행 중이 아닙니다.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "세션이 실행 중이 아닙니다. 이 내용을 보려면 세션을 시작하십시오.";
 "Die Sprachserver melden keine Probleme." = "언어 서버가 보고한 문제가 없습니다.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "대화를 저장할 수 없습니다.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "대화가 더 이상 모델의 컨텍스트 윈도우에 맞지 않습니다";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "연결이 암호화되지 않았으므로 암호가 읽을 수 있는 형태로 전송됩니다.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "서버와의 연결이 끊어졌습니다. 앱이 다시 연결하고 있습니다.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "헝크의 스테이징을 취소할 수 없습니다.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "이 헝크 스테이징 취소";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "대기열이 가득 찼습니다. 메시지를 보내지 않았습니다";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "줄에 줄바꿈이나 제어 문자를 포함할 수 없습니다.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "이 행들은 마지막 커밋 이후 새로 추가되었거나 변경되었습니다. 링크는 다른 텍스트를 표시합니다.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "선택한 Option 키가 특수 문자 대신 이스케이프 시퀀스를 보냅니다.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "내 Claude 계정";
 "Eigenes Codex-Konto" = "내 Codex 계정";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "에이전트는 로그인 셸의 PATH에서 시작하며 작업 공간에서는 절대 시작하지 않고, 그렇지 않으면 앱이 요청에 따라 설치한 버전에서 시작합니다. 각 에이전트는 자체 로그인을 사용합니다.";
+"Ein Bild des Prompts kam nicht an." = "프롬프트의 이미지 하나가 도착하지 않았습니다.";
 "Ein Commit" = "커밋 하나";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "훅은 에이전트의 권한으로 명령을 실행합니다.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "충돌 1개. 편집기에서 해결한 다음 파일을 해결됨으로 표시하십시오.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "선택한 모델 없음 – 설정의 ‘예측’에서 선택";
 "Kein Plugin gefunden." = "플러그인을 찾을 수 없습니다.";
 "Kein Profil" = "프로필 없음";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "세션을 넘겨받은 서버가 없습니다. 세션은 앱에서 실행되며 앱과 함께 종료됩니다.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "이 프로젝트에 대해 보고하는 언어 서버가 없습니다.";
 "Kein Ziel gesetzt." = "설정된 목표가 없습니다.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "이전 프롬프트가 없습니다(프롬프트는 자체 터미널 코어만 인식합니다).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "다음 일치 항목";
 "Nächstes Lesezeichen" = "다음 책갈피";
 "OK" = "확인";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "명령이 실행되었는지 불분명합니다.";
+"Ob die Nachricht ankam, bleibt unklar." = "메시지가 도착했는지 불분명합니다.";
 "Oben" = "위";
 "Oberfläche" = "인터페이스";
 "Ohne Grenze" = "한도 없음";
 "Ohne Kommentare freigeben" = "댓글 없이 승인";
+"Ohne Server" = "서버 없음";
 "Ohne Sichern gehen deine Änderungen verloren." = "저장하지 않으면 변경 사항을 잃게 됩니다.";
 "Ohne Sprache" = "언어 없음";
 "Ohne Titel" = "제목 없음";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "서버 제거";
 "Server hinzufügen …" = "서버 추가…";
 "Server nicht gefunden" = "서버를 찾을 수 없음";
+"Server passt nicht zur App" = "서버가 앱과 맞지 않음";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "대화를 새로운 탭에서 분기로 이어 갑니다";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "이 폴더의 이전 세션을 이어서 진행합니다";
 "Shell" = "셸";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "세션을 아카이브하겠습니까? 휴대폰에서도 사라집니다.";
 "Sitzung endgültig löschen?" = "세션을 영구적으로 삭제하겠습니까?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "세션을 영구적으로 삭제하겠습니까? 휴대폰에서도 사라집니다.";
+"Sitzung fehlt auf dem Server" = "서버에 세션이 없음";
 "Sitzung fortsetzen" = "세션 재개";
 "Sitzung neu starten" = "세션 재시작";
 "Sitzung starten" = "세션 시작";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · 되감기 전";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 파일 1개";
 "{}, 1 Eintrag" = "{}, 항목 1개";
 "{}, Zeile {}" = "{}, {}행";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{}, {}에서";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "이전 턴을 요약으로 압축";
+"Älterer Server" = "이전 서버";
 "Ändern …" = "변경…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "프로젝트의 파일을 변경하고, 프로젝트 밖에 쓰거나 네트워크에 접근하기 전에 묻습니다.";
 "Änderungen" = "변경 사항";

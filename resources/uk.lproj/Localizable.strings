@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Агент ще працює. Відновіть, коли він завершить.";
 "Der Agent beantwortet noch die letzte Frage." = "Агент ще відповідає на останнє запитання.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Агент не відповів вчасно на {}.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "Агент ще не підтвердив зміну";
 "Der Agent hat die Antwort nicht angenommen." = "Агент не прийняв відповідь.";
 "Der Agent ist fertig." = "Агент завершив роботу.";
 "Der Agent ist nicht gestartet: {}" = "Агент не запустився: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Вʼязка відмовляє: {}";
 "Der Server antwortet nicht." = "Сервер не відповідає.";
 "Der Server braucht einen Namen." = "Серверу потрібна назва.";
+"Der Server führt diese Sitzung nicht mehr." = "Сервер більше не виконує цей сеанс.";
 "Der Server hat zu lange nicht geantwortet." = "Сервер надто довго не відповідав.";
+"Der Server ist nicht erreichbar." = "Сервер недоступний.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Сервер старіший за програму: повідомлення, доставка якого лишилася неясною, повторно не надсилається.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Сервер використовує іншу версію протоколу, ніж цей застосунок.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Стан на Mac змінився. Завантажте знову.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash збережено, бо під час його застосування виникли конфлікти.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash тим часом змінився. Перегляньте список ще раз і спробуйте знову.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash бачить лише те, що є на диску. Спершу збережіть, щоб ваші зміни теж потрапили до нього.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Текст задовгий для файлу з iPhone.";
+"Der Thread bietet diesen Modus nicht an." = "Цей чат не пропонує такого режиму.";
 "Der Thread hat keinen Speicherort." = "Для чату немає місця збереження.";
 "Der Thread hat noch keine Checkpoints." = "У чаті ще немає контрольних точок.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Чат «{}» ще відкритий. Закрийте його вкладку, перш ніж його worktree зникне.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "Запитання сторінки «{}»:";
 "Die Seite „{}“ meldet:" = "Повідомлення сторінки «{}»:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "Бічна панель показує робочі простори; її кнопка на панелі інструментів ховає її для кожного вікна окремо.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "Сеанс не відповів вчасно.";
 "Die Sitzung ist beendet." = "Сеанс завершено.";
+"Die Sitzung ist nicht gestartet: {}" = "Сеанс не запустився: {}";
 "Die Sitzung läuft nicht." = "Сеанс не запущено.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "Сеанс не запущено. Запустіть його, щоб побачити це.";
 "Die Sprachserver melden keine Probleme." = "Мовні сервери не повідомляють про проблеми.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Не вдалося зберегти діалог.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "Діалог більше не вміщується в контекстне вікно моделі";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "Підключення не зашифроване, тому пароль буде передано у відкритому вигляді.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "З’єднання із сервером перервано; програма відновлює його.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Не вдалося вилучити фрагмент з індексу.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Вилучити цей фрагмент з індексу";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "Черга заповнена; повідомлення не надіслано";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "Рядок не може містити розриви рядків або керівні символи.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Рядки нові або змінені після останнього коміту; посилання показало б інший текст.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "Вибрана клавіша Option надсилає escape-послідовності замість спеціальних символів.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Мій обліковий запис Claude";
 "Eigenes Codex-Konto" = "Мій обліковий запис Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Агент запускається з PATH оболонки входу, ніколи з робочої області, а інакше з версії, яку застосунок установив на твоє прохання. Кожен використовує власний вхід.";
+"Ein Bild des Prompts kam nicht an." = "Одне із зображень промпту не надійшло.";
 "Ein Commit" = "Коміт";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Хук виконує команду з дозволами агента.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Один конфлікт. Розвʼяжіть його в редакторі, а потім позначте файл як розвʼязаний.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Модель не вибрано – у Параметрах у розділі «Передбачення»";
 "Kein Plugin gefunden." = "Плагін не знайдено.";
 "Kein Profil" = "Без профілю";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Жоден сервер не перебрав сеанс: він працює в програмі й завершиться разом із нею.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Жоден мовний сервер нічого не повідомляє про цей проєкт.";
 "Kein Ziel gesetzt." = "Мету не задано.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Немає попереднього запрошення (запрошення розпізнає лише власне ядро термінала).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Наступний збіг";
 "Nächstes Lesezeichen" = "Наступна закладка";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "Незрозуміло, чи було виконано команду.";
+"Ob die Nachricht ankam, bleibt unklar." = "Незрозуміло, чи дійшло повідомлення.";
 "Oben" = "Згори";
 "Oberfläche" = "Інтерфейс";
 "Ohne Grenze" = "Без ліміту";
 "Ohne Kommentare freigeben" = "Затвердити без коментарів";
+"Ohne Server" = "Без сервера";
 "Ohne Sichern gehen deine Änderungen verloren." = "Якщо не зберегти, ваші зміни буде втрачено.";
 "Ohne Sprache" = "Без мови";
 "Ohne Titel" = "Без назви";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Вилучити сервер";
 "Server hinzufügen …" = "Додати сервер…";
 "Server nicht gefunden" = "Сервер не знайдено";
+"Server passt nicht zur App" = "Сервер не відповідає програмі";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Продовжує діалог як відгалуження в новій вкладці";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Продовжує попередній сеанс цієї папки";
 "Shell" = "Оболонка";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Архівувати сеанс? Він зникне і з телефона.";
 "Sitzung endgültig löschen?" = "Видалити сеанс назавжди?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Видалити сеанс назавжди? Він зникне і з телефона.";
+"Sitzung fehlt auf dem Server" = "Сеансу немає на сервері";
 "Sitzung fortsetzen" = "Продовжити сеанс";
 "Sitzung neu starten" = "Перезапустити сеанс";
 "Sitzung starten" = "Запустити сеанс";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · перед відкатом";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 файл";
 "{}, 1 Eintrag" = "{}, 1 запис";
 "{}, Zeile {}" = "{}, рядок {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} у {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Стиснути старіші ходи в підсумок";
+"Älterer Server" = "Старіший сервер";
 "Ändern …" = "Змінити…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Змінює файли проєкту й питає перед записом поза ним або доступом до мережі.";
 "Änderungen" = "Зміни";

@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agent še dela. Povrnite, ko bo končal.";
 "Der Agent beantwortet noch die letzte Frage." = "Agent še odgovarja na zadnje vprašanje.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agent ni pravočasno odgovoril na {}.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "Agent spremembe še ni potrdil";
 "Der Agent hat die Antwort nicht angenommen." = "Agent ni sprejel odgovora.";
 "Der Agent ist fertig." = "Agent je končal.";
 "Der Agent ist nicht gestartet: {}" = "Agent se ni zagnal: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Veriga ključev zavrača: {}";
 "Der Server antwortet nicht." = "Strežnik se ne odziva.";
 "Der Server braucht einen Namen." = "Strežnik potrebuje ime.";
+"Der Server führt diese Sitzung nicht mehr." = "Strežnik te seje ne izvaja več.";
 "Der Server hat zu lange nicht geantwortet." = "Strežnik se predolgo ni odzval.";
+"Der Server ist nicht erreichbar." = "Strežnik ni dosegljiv.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Strežnik je starejši od aplikacije: sporočilo, katerega dostava je ostala nejasna, se ne pošlje znova.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Strežnik uporablja drugo različico protokola kot ta aplikacija.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Stanje se je na Macu spremenilo. Ponovno naložite.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash ostane, ker je pri njegovi uporabi prišlo do konfliktov.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash se je medtem spremenil. Še enkrat preglejte seznam in poskusite znova.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash vidi le, kar je na disku. Najprej shranite, da bodo vključene tudi vaše spremembe.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Besedilo je predolgo za datoteko iz iPhona.";
+"Der Thread bietet diesen Modus nicht an." = "Nit tega načina ne ponuja.";
 "Der Thread hat keinen Speicherort." = "Nit nima mesta za shranjevanje.";
 "Der Thread hat noch keine Checkpoints." = "Nit še nima kontrolnih točk.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Nit »{}« je še odprta. Zaprite njen zavihek, preden njen worktree izgine.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "Stran »{}« sprašuje:";
 "Die Seite „{}“ meldet:" = "Stran »{}« sporoča:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "Stranska vrstica prikazuje delovne prostore; njen gumb v orodni vrstici jo skrije za vsako okno posebej.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "Seja se ni odzvala pravočasno.";
 "Die Sitzung ist beendet." = "Seja se je končala.";
+"Die Sitzung ist nicht gestartet: {}" = "Seja se ni zagnala: {}";
 "Die Sitzung läuft nicht." = "Seja ne teče.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "Seja ne teče. Zaženite jo, da boste to videli.";
 "Die Sprachserver melden keine Probleme." = "Jezikovni strežniki ne sporočajo težav.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Pogovora ni bilo mogoče shraniti.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "Pogovor ne gre več v kontekstno okno modela";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "Povezava ni šifrirana, zato bo geslo poslano v berljivi obliki.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "Povezava s strežnikom je prekinjena; aplikacija jo obnavlja.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Priprave odseka ni bilo mogoče preklicati.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Prekliči pripravo tega odseka";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "Čakalna vrsta je polna; sporočilo ni bilo poslano";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "Vrstica ne sme vsebovati prelomov vrstic ali kontrolnih znakov.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Vrstice so od zadnjega commita nove ali spremenjene; povezava bi pokazala drugo besedilo.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "Izbrana tipka Option pošilja ubežna zaporedja namesto posebnih znakov.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Moj račun Claude";
 "Eigenes Codex-Konto" = "Moj račun Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agent se zažene iz PATH prijavne lupine, nikoli iz delovnega prostora, sicer iz različice, ki jo je aplikacija namestila na tvojo željo. Vsak uporablja svojo prijavo.";
+"Ein Bild des Prompts kam nicht an." = "Ena od slik poziva ni prispela.";
 "Ein Commit" = "En commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook zažene ukaz z dovoljenji agenta.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "En konflikt. Razrešite ga v urejevalniku in nato datoteko označite kot razrešeno.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Izbran ni noben model – v Nastavitvah pod »Napovedovanje«";
 "Kein Plugin gefunden." = "Ni najdenih vtičnikov.";
 "Kein Profil" = "Ni profila";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Noben strežnik ni prevzel seje: teče v aplikaciji in se konča z njo.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Noben jezikovni strežnik ne sporoča ničesar o tem projektu.";
 "Kein Ziel gesetzt." = "Cilj ni nastavljen.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Ni prejšnjega poziva (pozive pozna samo lastno jedro terminala).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Naslednji zadetek";
 "Nächstes Lesezeichen" = "Naslednji zaznamek";
 "OK" = "V redu";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "Ni jasno, ali je bil ukaz izveden.";
+"Ob die Nachricht ankam, bleibt unklar." = "Ni jasno, ali je sporočilo prispelo.";
 "Oben" = "Zgoraj";
 "Oberfläche" = "Vmesnik";
 "Ohne Grenze" = "Brez omejitve";
 "Ohne Kommentare freigeben" = "Odobri brez komentarjev";
+"Ohne Server" = "Brez strežnika";
 "Ohne Sichern gehen deine Änderungen verloren." = "Če ne shranite, bodo vaše spremembe izgubljene.";
 "Ohne Sprache" = "Brez jezika";
 "Ohne Titel" = "Brez naslova";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Odstrani strežnik";
 "Server hinzufügen …" = "Dodaj strežnik …";
 "Server nicht gefunden" = "Strežnika ni mogoče najti";
+"Server passt nicht zur App" = "Strežnik se ne ujema z aplikacijo";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Nadaljuje pogovor kot odcep v novem zavihku";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Nadaljuje prejšnjo sejo te mape";
 "Shell" = "Lupina";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Želite arhivirati sejo? Izgine tudi iz telefona.";
 "Sitzung endgültig löschen?" = "Želite sejo trajno izbrisati?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Želite sejo trajno izbrisati? Izgine tudi iz telefona.";
+"Sitzung fehlt auf dem Server" = "Seje ni na strežniku";
 "Sitzung fortsetzen" = "Nadaljuj sejo";
 "Sitzung neu starten" = "Znova zaženi sejo";
 "Sitzung starten" = "Zaženi sejo";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · pred previjanjem nazaj";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{} …";
 "{}, 1 Datei" = "{}, 1 datoteka";
 "{}, 1 Eintrag" = "{}, 1 vnos";
 "{}, Zeile {}" = "{}, vrstica {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} v {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Zgosti starejše kroge v povzetek";
+"Älterer Server" = "Starejši strežnik";
 "Ändern …" = "Spremeni …";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Spreminja datoteke v projektu in vpraša pred pisanjem zunaj njega ali dostopom do omrežja.";
 "Änderungen" = "Spremembe";

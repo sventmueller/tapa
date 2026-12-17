@@ -1380,7 +1380,7 @@ dependencies = [
 
 [[package]]
 name = "ide-agent"
-version = "1.0.44"
+version = "1.0.46"
 dependencies = [
  "base64 0.23.1",
  "globset",
@@ -1538,7 +1538,7 @@ dependencies = [
 
 [[package]]
 name = "ide-lsp"
-version = "1.0.44"
+version = "1.0.46"
 dependencies = [
  "flate2",
  "ide-core",
@@ -1604,7 +1604,7 @@ dependencies = [
 
 [[package]]
 name = "ide-predict"
-version = "1.0.44"
+version = "1.0.46"
 dependencies = [
  "ide-core",
  "ide-lsp",
@@ -1624,12 +1624,13 @@ dependencies = [
  "ide-core",
  "ide-workspace-hack",
  "libc",
+ "rustix",
  "serde_json",
 ]
 
 [[package]]
 name = "ide-product"
-version = "1.0.44"
+version = "1.0.46"
 dependencies = [
  "ide-workspace-hack",
 ]
@@ -1676,7 +1677,7 @@ dependencies = [
 
 [[package]]
 name = "ide-rpc"
-version = "1.0.44"
+version = "1.0.46"
 dependencies = [
  "ide-core",
  "ide-process",
@@ -1686,7 +1687,7 @@ dependencies = [
 
 [[package]]
 name = "ide-secrets"
-version = "1.0.44"
+version = "1.0.46"
 dependencies = [
  "ide-core",
  "ide-workspace-hack",
@@ -1739,6 +1740,7 @@ dependencies = [
  "ide-workspace-hack",
  "libc",
  "polling",
+ "rustix",
 ]
 
 [[package]]
@@ -1862,6 +1864,7 @@ dependencies = [
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
+ "serde",
  "serde_json",
  "splat-i18n",
 ]
@@ -1918,7 +1921,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-export"
-version = "1.0.44"
+version = "1.0.46"
 dependencies = [
  "block2",
  "ide-core",
@@ -1989,7 +1992,7 @@ dependencies = [
 
 [[package]]
 name = "ide-ui-lsp"
-version = "1.0.44"
+version = "1.0.46"
 dependencies = [
  "block2",
  "dispatch2",
@@ -2161,7 +2164,6 @@ dependencies = [
  "miniz_oxide 0.9.1",
  "num-traits",
  "objc2",
- "objc2-cloud-kit",
  "objc2-core-foundation",
  "objc2-core-graphics",
  "objc2-core-image",
@@ -3012,8 +3014,6 @@ dependencies = [
 [[package]]
 name = "objc2-application-services"
 version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69282c2b5bc58fba07cb9de2113619532eb551e98efe3d8d695509ef45fbd53b"
 dependencies = [
  "bitflags 2.13.2",
  "libc",
@@ -3077,8 +3077,6 @@ dependencies = [
 [[package]]
 name = "objc2-cloud-kit"
 version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "73ad74d880bb43877038da939b7427bba67e9dd42004a18b809ba7d87cee241c"
 dependencies = [
  "bitflags 2.13.2",
  "block2",

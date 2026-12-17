@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Ο πράκτορας εργάζεται ακόμη. Κάντε επαναφορά όταν τελειώσει.";
 "Der Agent beantwortet noch die letzte Frage." = "Ο πράκτορας απαντά ακόμα στην τελευταία ερώτηση.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Ο πράκτορας δεν απάντησε εγκαίρως στο {}.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "Ο πράκτορας δεν έχει επιβεβαιώσει ακόμη την αλλαγή";
 "Der Agent hat die Antwort nicht angenommen." = "Ο πράκτορας δεν δέχτηκε την απάντηση.";
 "Der Agent ist fertig." = "Ο πράκτορας τελείωσε.";
 "Der Agent ist nicht gestartet: {}" = "Ο πράκτορας δεν ξεκίνησε: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Η κλειδοθήκη αρνείται: {}";
 "Der Server antwortet nicht." = "Ο διακομιστής δεν αποκρίνεται.";
 "Der Server braucht einen Namen." = "Ο διακομιστής χρειάζεται ένα όνομα.";
+"Der Server führt diese Sitzung nicht mehr." = "Ο διακομιστής δεν εκτελεί πλέον αυτήν τη συνεδρία.";
 "Der Server hat zu lange nicht geantwortet." = "Ο διακομιστής άργησε πολύ να αποκριθεί.";
+"Der Server ist nicht erreichbar." = "Ο διακομιστής δεν είναι προσβάσιμος.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Ο διακομιστής είναι παλαιότερος από την εφαρμογή: ένα μήνυμα του οποίου η παράδοση παρέμεινε ασαφής δεν αποστέλλεται ξανά.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Ο διακομιστής χρησιμοποιεί διαφορετική έκδοση πρωτοκόλλου από αυτή την εφαρμογή.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Η κατάσταση άλλαξε στο Mac. Φορτώστε ξανά.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Το stash διατηρείται, επειδή η εφαρμογή του προκάλεσε διενέξεις.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Το stash άλλαξε στο μεταξύ. Ελέγξτε ξανά τη λίστα και δοκιμάστε πάλι.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Το stash βλέπει μόνο ό,τι υπάρχει στον δίσκο. Αποθηκεύστε πρώτα, ώστε να συμπεριληφθούν οι αλλαγές σας.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Το κείμενο είναι πολύ μεγάλο για αρχείο από το iPhone.";
+"Der Thread bietet diesen Modus nicht an." = "Το νήμα δεν προσφέρει αυτή τη λειτουργία.";
 "Der Thread hat keinen Speicherort." = "Το νήμα δεν έχει θέση αποθήκευσης.";
 "Der Thread hat noch keine Checkpoints." = "Το νήμα δεν έχει ακόμη σημεία ελέγχου.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Το νήμα «{}» είναι ακόμη ανοιχτό. Κλείστε την καρτέλα του πριν αφαιρεθεί το worktree του.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "Η σελίδα «{}» ρωτά:";
 "Die Seite „{}“ meldet:" = "Η σελίδα «{}» αναφέρει:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "Η πλαϊνή στήλη δείχνει τους χώρους εργασίας· το κουμπί της στη γραμμή εργαλείων την αποκρύπτει ανά παράθυρο.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "Η συνεδρία δεν απάντησε εγκαίρως.";
 "Die Sitzung ist beendet." = "Η συνεδρία τερματίστηκε.";
+"Die Sitzung ist nicht gestartet: {}" = "Η συνεδρία δεν ξεκίνησε: {}";
 "Die Sitzung läuft nicht." = "Η συνεδρία δεν εκτελείται.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "Η συνεδρία δεν εκτελείται. Ξεκινήστε τη για να το δείτε αυτό.";
 "Die Sprachserver melden keine Probleme." = "Οι διακομιστές γλώσσας δεν αναφέρουν προβλήματα.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Δεν ήταν δυνατή η αποθήκευση της συνομιλίας.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "Η συνομιλία δεν χωρά πλέον στο παράθυρο συμφραζομένων του μοντέλου";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "Η σύνδεση δεν είναι κρυπτογραφημένη, οπότε το συνθηματικό αποστέλλεται σε αναγνώσιμη μορφή.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "Η σύνδεση με τον διακομιστή διακόπηκε· η εφαρμογή την αποκαθιστά.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Δεν ήταν δυνατό το unstage του τμήματος.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Unstage αυτού του τμήματος";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "Η ουρά είναι πλήρης· το μήνυμα δεν στάλθηκε";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "Η γραμμή δεν πρέπει να περιέχει αλλαγές γραμμής ή χαρακτήρες ελέγχου.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Οι γραμμές είναι νέες ή άλλαξαν από το τελευταίο commit· ένας σύνδεσμος θα έδειχνε άλλο κείμενο.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "Το επιλεγμένο πλήκτρο Option στέλνει ακολουθίες διαφυγής αντί για ειδικούς χαρακτήρες.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Ο δικός μου λογαριασμός Claude";
 "Eigenes Codex-Konto" = "Ο δικός μου λογαριασμός Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Ένας πράκτορας ξεκινά από το PATH του κελύφους σύνδεσης, ποτέ από τον χώρο εργασίας, αλλιώς από την έκδοση που εγκατέστησε η εφαρμογή κατόπιν αιτήματός σου. Ο καθένας χρησιμοποιεί τη δική του σύνδεση.";
+"Ein Bild des Prompts kam nicht an." = "Μια εικόνα του prompt δεν έφτασε.";
 "Ein Commit" = "Ένα commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Ένα hook εκτελεί την εντολή του με τις άδειες του πράκτορα.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Μία διένεξη. Επιλύστε την στον επεξεργαστή και, στη συνέχεια, σημειώστε το αρχείο ως επιλυμένο.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Δεν επιλέχθηκε μοντέλο – στις Ρυθμίσεις, στην ενότητα «Πρόβλεψη»";
 "Kein Plugin gefunden." = "Δεν βρέθηκε πρόσθετο.";
 "Kein Profil" = "Κανένα προφίλ";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Κανένας διακομιστής δεν ανέλαβε τη συνεδρία: εκτελείται στην εφαρμογή και τελειώνει μαζί της.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Κανένας διακομιστής γλώσσας δεν αναφέρει κάτι για αυτό το έργο.";
 "Kein Ziel gesetzt." = "Δεν έχει οριστεί στόχος.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Δεν υπάρχει προηγούμενη προτροπή (τις προτροπές τις αναγνωρίζει μόνο ο εγγενής πυρήνας του τερματικού).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Επόμενο αποτέλεσμα";
 "Nächstes Lesezeichen" = "Επόμενος σελιδοδείκτης";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "Δεν είναι σαφές αν εκτελέστηκε η εντολή.";
+"Ob die Nachricht ankam, bleibt unklar." = "Παραμένει ασαφές αν το μήνυμα έφτασε.";
 "Oben" = "Πάνω";
 "Oberfläche" = "Περιβάλλον";
 "Ohne Grenze" = "Χωρίς όριο";
 "Ohne Kommentare freigeben" = "Έγκριση χωρίς τα σχόλια";
+"Ohne Server" = "Χωρίς διακομιστή";
 "Ohne Sichern gehen deine Änderungen verloren." = "Οι αλλαγές σας θα χαθούν αν δεν τις αποθηκεύσετε.";
 "Ohne Sprache" = "Χωρίς γλώσσα";
 "Ohne Titel" = "Χωρίς τίτλο";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Αφαίρεση διακομιστή";
 "Server hinzufügen …" = "Προσθήκη διακομιστή…";
 "Server nicht gefunden" = "Δεν βρέθηκε ο διακομιστής";
+"Server passt nicht zur App" = "Ο διακομιστής δεν ταιριάζει με την εφαρμογή";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Συνεχίζει τη συνομιλία ως διακλάδωση σε νέα καρτέλα";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Συνεχίζει μια προηγούμενη συνεδρία αυτού του φακέλου";
 "Shell" = "Κέλυφος";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Αρχειοθέτηση της συνεδρίας; Εξαφανίζεται και από το τηλέφωνο.";
 "Sitzung endgültig löschen?" = "Οριστική διαγραφή της συνεδρίας;";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Οριστική διαγραφή της συνεδρίας; Εξαφανίζεται και από το τηλέφωνο.";
+"Sitzung fehlt auf dem Server" = "Η συνεδρία λείπει από τον διακομιστή";
 "Sitzung fortsetzen" = "Συνέχεια συνεδρίας";
 "Sitzung neu starten" = "Επανεκκίνηση συνεδρίας";
 "Sitzung starten" = "Έναρξη συνεδρίας";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · πριν από την επιστροφή";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 αρχείο";
 "{}, 1 Eintrag" = "{}, 1 καταχώριση";
 "{}, Zeile {}" = "{}, γραμμή {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} στο {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Συμπύκνωση παλαιότερων γύρων σε σύνοψη";
+"Älterer Server" = "Παλαιότερος διακομιστής";
 "Ändern …" = "Αλλαγή…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Αλλάζει αρχεία στο έργο και ρωτά πριν γράψει εκτός αυτού ή αποκτήσει πρόσβαση στο δίκτυο.";
 "Änderungen" = "Αλλαγές";

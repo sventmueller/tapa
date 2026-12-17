@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "एजेंट अभी काम कर रहा है। उसके पूरा होने पर लौटें।";
 "Der Agent beantwortet noch die letzte Frage." = "एजेंट अभी पिछले सवाल का जवाब दे रहा है।";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "एजेंट ने {} का समय पर जवाब नहीं दिया।";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "एजेंट ने अभी तक बदलाव की पुष्टि नहीं की है";
 "Der Agent hat die Antwort nicht angenommen." = "एजेंट ने जवाब स्वीकार नहीं किया।";
 "Der Agent ist fertig." = "एजेंट का काम पूरा हो गया।";
 "Der Agent ist nicht gestartet: {}" = "एजेंट शुरू नहीं हुआ : {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "कीचेन अस्वीकार करता है : {}";
 "Der Server antwortet nicht." = "सर्वर जवाब नहीं दे रहा।";
 "Der Server braucht einen Namen." = "सर्वर को एक नाम चाहिए।";
+"Der Server führt diese Sitzung nicht mehr." = "सर्वर अब यह सेशन नहीं चला रहा।";
 "Der Server hat zu lange nicht geantwortet." = "सर्वर ने जवाब देने में बहुत देर लगाई।";
+"Der Server ist nicht erreichbar." = "सर्वर तक नहीं पहुँचा जा सका।";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "सर्वर ऐप से पुराना है: जिस संदेश की डिलीवरी अस्पष्ट रही, उसे फिर से नहीं भेजा जाता।";
+"Der Server spricht eine andere Protokollversion als diese App." = "सर्वर इस ऐप से अलग प्रोटोकॉल संस्करण का उपयोग करता है।";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Mac पर स्थिति बदल गई है। कृपया फिर से लोड करें।";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "स्टैश बना रहता है, क्योंकि उसे लागू करने में कॉन्फ़्लिक्ट हुए।";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "इस बीच स्टैश बदल गया है। सूची फिर से देखें और दोबारा कोशिश करें।";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "स्टैश सिर्फ़ वही देखता है जो डिस्क पर है। पहले सहेजें, ताकि आपके बदलाव शामिल हों।";
 "Der Text ist zu lang für eine Datei vom iPhone." = "iPhone से बनी फ़ाइल के लिए टेक्स्ट बहुत लंबा है।";
+"Der Thread bietet diesen Modus nicht an." = "थ्रेड यह मोड नहीं देता।";
 "Der Thread hat keinen Speicherort." = "थ्रेड को सहेजने की कोई जगह नहीं है।";
 "Der Thread hat noch keine Checkpoints." = "थ्रेड में अभी कोई चेकपॉइंट नहीं है।";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "थ्रेड “{}” अभी खुला है। उसका वर्कट्री हटने से पहले उसका टैब बंद करें।";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "पेज “{}” पूछ रहा है :";
 "Die Seite „{}“ meldet:" = "पेज “{}” का संदेश :";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "साइडबार वर्कस्पेस दिखाता है; टूलबार में उसका बटन उसे हर विंडो में अलग से छिपाता है।";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "सेशन ने समय पर जवाब नहीं दिया।";
 "Die Sitzung ist beendet." = "सेशन समाप्त हो गया है।";
+"Die Sitzung ist nicht gestartet: {}" = "सेशन शुरू नहीं हुआ : {}";
 "Die Sitzung läuft nicht." = "सेशन नहीं चल रहा है।";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "सेशन नहीं चल रहा है। इसे देखने के लिए सेशन शुरू करें।";
 "Die Sprachserver melden keine Probleme." = "लैंग्वेज सर्वर कोई समस्या नहीं बताते।";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "बातचीत सहेजी नहीं जा सकी।";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "बातचीत अब मॉडल की कॉन्टेक्स्ट विंडो में नहीं समाती";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "कनेक्शन एन्क्रिप्टेड नहीं है, इसलिए पासवर्ड पढ़ने योग्य रूप में भेजा जाएगा।";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "सर्वर से कनेक्शन टूट गया है; ऐप इसे फिर से बना रहा है।";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "हंक अनस्टेज नहीं किया जा सका।";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "इस हंक को अनस्टेज करें";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "कतार भरी हुई है; संदेश नहीं भेजा गया";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "पंक्ति में लाइन ब्रेक या नियंत्रण वर्ण नहीं हो सकते।";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "पिछले कमिट के बाद से ये पंक्तियाँ नई हैं या बदली गई हैं; लिंक कोई दूसरा टेक्स्ट दिखाएगा।";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "चुनी गई Option कुंजी विशेष वर्णों के बजाय एस्केप अनुक्रम भेजती है।";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "मेरा Claude खाता";
 "Eigenes Codex-Konto" = "मेरा Codex खाता";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "एजेंट लॉगिन शेल के PATH से शुरू होता है, कभी वर्कस्पेस से नहीं, वरना उस संस्करण से जिसे ऐप ने आपके कहने पर इंस्टॉल किया। हर एजेंट अपने साइन-इन का उपयोग करता है।";
+"Ein Bild des Prompts kam nicht an." = "प्रॉम्प्ट की एक छवि नहीं पहुँची।";
 "Ein Commit" = "एक कमिट";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "हुक अपनी कमांड एजेंट की अनुमतियों के साथ चलाता है।";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "1 कॉन्फ़्लिक्ट। इसे एडिटर में हल करें, फिर फ़ाइल को हल के रूप में चिह्नित करें।";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "कोई मॉडल नहीं चुना – सेटिंग में “पूर्वानुमान” के अंतर्गत";
 "Kein Plugin gefunden." = "कोई प्लगइन नहीं मिला।";
 "Kein Profil" = "कोई प्रोफ़ाइल नहीं";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "किसी सर्वर ने सेशन नहीं लिया: यह ऐप में चलता है और उसी के साथ खत्म होता है।";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "कोई भी लैंग्वेज सर्वर इस प्रोजेक्ट के बारे में कुछ नहीं बताता।";
 "Kein Ziel gesetzt." = "कोई लक्ष्य सेट नहीं है।";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "कोई पिछला प्रॉम्प्ट नहीं (प्रॉम्प्ट केवल टर्मिनल का अपना कोर जानता है)।";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "अगला मिलान";
 "Nächstes Lesezeichen" = "अगला बुकमार्क";
 "OK" = "ठीक";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "यह साफ़ नहीं है कि कमांड चलाई गई या नहीं।";
+"Ob die Nachricht ankam, bleibt unklar." = "यह साफ़ नहीं है कि संदेश पहुँचा या नहीं।";
 "Oben" = "ऊपर";
 "Oberfläche" = "इंटरफ़ेस";
 "Ohne Grenze" = "कोई सीमा नहीं";
 "Ohne Kommentare freigeben" = "टिप्पणियों के बिना मंज़ूर करें";
+"Ohne Server" = "बिना सर्वर";
 "Ohne Sichern gehen deine Änderungen verloren." = "सहेजे बिना आपके बदलाव खो जाएँगे।";
 "Ohne Sprache" = "कोई भाषा नहीं";
 "Ohne Titel" = "शीर्षकहीन";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "सर्वर हटाएँ";
 "Server hinzufügen …" = "सर्वर जोड़ें…";
 "Server nicht gefunden" = "सर्वर नहीं मिला";
+"Server passt nicht zur App" = "सर्वर ऐप से मेल नहीं खाता";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "बातचीत को नए टैब में एक शाखा के रूप में जारी रखता है";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "इस फ़ोल्डर का कोई पिछला सेशन जारी रखता है";
 "Shell" = "शेल";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "सेशन आर्काइव करें? यह फ़ोन से भी गायब हो जाएगा।";
 "Sitzung endgültig löschen?" = "सेशन हमेशा के लिए डिलीट करें?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "सेशन हमेशा के लिए डिलीट करें? यह फ़ोन से भी गायब हो जाएगा।";
+"Sitzung fehlt auf dem Server" = "सर्वर पर सेशन नहीं है";
 "Sitzung fortsetzen" = "सेशन जारी रखें";
 "Sitzung neu starten" = "सेशन रीस्टार्ट करें";
 "Sitzung starten" = "सेशन शुरू करें";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · रिवाइंड से पहले";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 फ़ाइल";
 "{}, 1 Eintrag" = "{}, 1 एंट्री";
 "{}, Zeile {}" = "{}, पंक्ति {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{} : {}, {}";
 "{}:{} in {}" = "{}:{}, कमिट {} में";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "पुराने टर्न को सारांश में कॉम्पैक्ट करें";
+"Älterer Server" = "पुराना सर्वर";
 "Ändern …" = "बदलें…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "प्रोजेक्ट की फ़ाइलें बदलता है और उसके बाहर लिखने या नेटवर्क एक्सेस से पहले पूछता है।";
 "Änderungen" = "बदलाव";

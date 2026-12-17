@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agentul încă lucrează. Restabiliți când termină.";
 "Der Agent beantwortet noch die letzte Frage." = "Agentul încă răspunde la ultima întrebare.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agentul nu a răspuns la timp la {}.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "Agentul nu a confirmat încă modificarea";
 "Der Agent hat die Antwort nicht angenommen." = "Agentul nu a acceptat răspunsul.";
 "Der Agent ist fertig." = "Agentul a terminat.";
 "Der Agent ist nicht gestartet: {}" = "Agentul nu a pornit: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Portcheiul refuză: {}";
 "Der Server antwortet nicht." = "Serverul nu răspunde.";
 "Der Server braucht einen Namen." = "Serverul are nevoie de un nume.";
+"Der Server führt diese Sitzung nicht mehr." = "Serverul nu mai rulează această sesiune.";
 "Der Server hat zu lange nicht geantwortet." = "Serverul a întârziat prea mult să răspundă.";
+"Der Server ist nicht erreichbar." = "Serverul nu poate fi accesat.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Serverul este mai vechi decât aplicația: un mesaj a cărui livrare a rămas neclară nu se trimite din nou.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Serverul folosește altă versiune de protocol decât această aplicație.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Starea s-a schimbat pe Mac. Reîncărcați.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stashul este păstrat, deoarece aplicarea lui a avut conflicte.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stashul s-a modificat între timp. Parcurgeți din nou lista și încercați încă o dată.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stashul vede doar ce este pe disc. Salvați mai întâi, ca modificările dvs. să fie incluse.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Textul este prea lung pentru un fișier de pe iPhone.";
+"Der Thread bietet diesen Modus nicht an." = "Conversația nu oferă acest mod.";
 "Der Thread hat keinen Speicherort." = "Conversația nu are o locație de stocare.";
 "Der Thread hat noch keine Checkpoints." = "Conversația nu are încă puncte de control.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Conversația „{}” este încă deschisă. Închideți-i fila înainte ca worktree-ul să dispară.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "Pagina „{}” întreabă:";
 "Die Seite „{}“ meldet:" = "Pagina „{}” transmite:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "Bara laterală afișează spațiile de lucru; butonul ei din bara de instrumente o ascunde pentru fiecare fereastră.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "Sesiunea nu a răspuns la timp.";
 "Die Sitzung ist beendet." = "Sesiunea s-a încheiat.";
+"Die Sitzung ist nicht gestartet: {}" = "Sesiunea nu a pornit: {}";
 "Die Sitzung läuft nicht." = "Sesiunea nu rulează.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "Sesiunea nu rulează. Porniți-o pentru a vedea acest lucru.";
 "Die Sprachserver melden keine Probleme." = "Serverele de limbaj nu raportează nicio problemă.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Discuția nu a putut fi salvată.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "Discuția nu mai încape în fereastra de context a modelului";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "Conexiunea nu este criptată, așa că parola este transmisă în formă lizibilă.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "Conexiunea cu serverul s-a întrerupt; aplicația o restabilește.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Pregătirea fragmentului nu a putut fi anulată.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Anulați pregătirea acestui fragment";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "Coada este plină; mesajul nu a fost trimis";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "Linia nu poate conține sfârșituri de linie sau caractere de control.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Liniile sunt noi sau modificate de la ultimul commit; un link ar arăta alt text.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "Tasta Opțiune aleasă trimite secvențe escape în loc de caractere speciale.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Contul meu Claude";
 "Eigenes Codex-Konto" = "Contul meu Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Un agent pornește din PATH-ul shellului de autentificare, niciodată din spațiul de lucru, altfel din versiunea pe care aplicația a instalat-o la cererea dvs. Fiecare folosește propria autentificare.";
+"Ein Bild des Prompts kam nicht an." = "O imagine a promptului nu a ajuns.";
 "Ein Commit" = "Un commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Un hook execută comanda cu permisiunile agentului.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Un conflict. Rezolvați-l în editor, apoi marcați fișierul ca rezolvat.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Niciun model ales – în Configurări, la „Predicție”";
 "Kein Plugin gefunden." = "Niciun plugin găsit.";
 "Kein Profil" = "Niciun profil";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Niciun server nu a preluat sesiunea: rulează în aplicație și se încheie odată cu ea.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Niciun server de limbaj nu raportează nimic despre acest proiect.";
 "Kein Ziel gesetzt." = "Niciun obiectiv setat.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Niciun prompt anterior (prompturile le cunoaște doar nucleul propriu al terminalului).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Potrivirea următoare";
 "Nächstes Lesezeichen" = "Marcajul următor";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "Nu este clar dacă comanda a fost executată.";
+"Ob die Nachricht ankam, bleibt unklar." = "Nu este clar dacă mesajul a ajuns.";
 "Oben" = "Sus";
 "Oberfläche" = "Interfață";
 "Ohne Grenze" = "Fără limită";
 "Ohne Kommentare freigeben" = "Aprobați fără comentarii";
+"Ohne Server" = "Fără server";
 "Ohne Sichern gehen deine Änderungen verloren." = "Modificările vor fi pierdute dacă nu le salvați.";
 "Ohne Sprache" = "Fără limbaj";
 "Ohne Titel" = "Fără titlu";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Eliminați serverul";
 "Server hinzufügen …" = "Adăugați un server…";
 "Server nicht gefunden" = "Serverul nu a fost găsit";
+"Server passt nicht zur App" = "Serverul nu se potrivește cu aplicația";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Continuă conversația ca ramificație într-o filă nouă";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Reia o sesiune anterioară a acestui dosar";
 "Shell" = "Shell";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Arhivați sesiunea? Dispare și de pe telefon.";
 "Sitzung endgültig löschen?" = "Ștergeți definitiv sesiunea?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Ștergeți definitiv sesiunea? Dispare și de pe telefon.";
+"Sitzung fehlt auf dem Server" = "Sesiunea lipsește de pe server";
 "Sitzung fortsetzen" = "Reluați sesiunea";
 "Sitzung neu starten" = "Reporniți sesiunea";
 "Sitzung starten" = "Porniți sesiunea";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · înainte de derularea înapoi";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 fișier";
 "{}, 1 Eintrag" = "{}, 1 intrare";
 "{}, Zeile {}" = "{}, linia {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} în {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Compactați rundele mai vechi într-un rezumat";
+"Älterer Server" = "Server mai vechi";
 "Ändern …" = "Modificați…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Modifică fișierele proiectului și întreabă înainte de a scrie în afara lui sau de a accesa rețeaua.";
 "Änderungen" = "Modificări";

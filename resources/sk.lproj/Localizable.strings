@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agent ešte pracuje. Obnovte, keď skončí.";
 "Der Agent beantwortet noch die letzte Frage." = "Agent ešte odpovedá na poslednú otázku.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agent neodpovedal včas na {}.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "Agent zmenu zatiaľ nepotvrdil";
 "Der Agent hat die Antwort nicht angenommen." = "Agent odpoveď neprijal.";
 "Der Agent ist fertig." = "Agent je hotový.";
 "Der Agent ist nicht gestartet: {}" = "Agent sa nespustil: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Kľúčenka odmieta: {}";
 "Der Server antwortet nicht." = "Server neodpovedá.";
 "Der Server braucht einen Namen." = "Server potrebuje názov.";
+"Der Server führt diese Sitzung nicht mehr." = "Server už túto reláciu nespúšťa.";
 "Der Server hat zu lange nicht geantwortet." = "Odpoveď servera trvala príliš dlho.";
+"Der Server ist nicht erreichbar." = "Server je nedostupný.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Server je starší ako aplikácia: správa, ktorej doručenie zostalo nejasné, sa znova neodošle.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Server používa inú verziu protokolu ako táto aplikácia.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Stav sa na Macu zmenil. Načítajte ho znova.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash zostane zachovaný, pretože pri jeho použití vznikli konflikty.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash sa medzitým zmenil. Prezrite si zoznam znova a skúste to ešte raz.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash vidí len to, čo je na disku. Najprv uložte, aby boli zahrnuté aj vaše zmeny.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Text je príliš dlhý na súbor z iPhonu.";
+"Der Thread bietet diesen Modus nicht an." = "Vlákno tento režim neponúka.";
 "Der Thread hat keinen Speicherort." = "Vlákno nemá miesto na uloženie.";
 "Der Thread hat noch keine Checkpoints." = "Vlákno ešte nemá žiadne kontrolné body.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Vlákno „{}“ je ešte otvorené. Zatvorte jeho tab skôr, než jeho worktree zmizne.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "Stránka „{}“ sa pýta:";
 "Die Seite „{}“ meldet:" = "Stránka „{}“ hlási:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "Bočný panel zobrazuje pracovné priestory; jeho tlačidlo na paneli nástrojov ho skryje pre každé okno zvlášť.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "Relácia neodpovedala včas.";
 "Die Sitzung ist beendet." = "Relácia je ukončená.";
+"Die Sitzung ist nicht gestartet: {}" = "Relácia sa nespustila: {}";
 "Die Sitzung läuft nicht." = "Relácia nebeží.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "Relácia nebeží. Spustite ju, aby ste to tu videli.";
 "Die Sprachserver melden keine Probleme." = "Jazykové servery nehlásia žiadne problémy.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Konverzáciu sa nepodarilo uložiť.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "Konverzácia sa už nezmestí do kontextového okna modelu";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "Pripojenie nie je šifrované, heslo sa odošle v čitateľnej podobe.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "Spojenie so serverom je prerušené; aplikácia ho obnovuje.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Úsek sa nepodarilo odobrať z prípravy.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Odobrať tento úsek z prípravy";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "Front je plný; správa nebola odoslaná";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "Riadok nesmie obsahovať zalomenia riadkov ani riadiace znaky.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Riadky sú od posledného commitu nové alebo zmenené; odkaz by ukázal iný text.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "Zvolený kláves Option posiela escape sekvencie namiesto špeciálnych znakov.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Môj účet Claude";
 "Eigenes Codex-Konto" = "Môj účet Codex";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agent sa spúšťa z PATH prihlasovacieho shellu, nikdy z pracovného priestoru, inak z verzie, ktorú aplikácia nainštalovala na tvoje želanie. Každý používa vlastné prihlásenie.";
+"Ein Bild des Prompts kam nicht an." = "Jeden obrázok promptu nedorazil.";
 "Ein Commit" = "Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook spúšťa príkaz s povoleniami agenta.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Jeden konflikt. Vyriešte ho v editore a potom označte súbor ako vyriešený.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Nie je vybraný model – v Nastaveniach v časti „Predpoveď“";
 "Kein Plugin gefunden." = "Nenašiel sa žiadny plugin.";
 "Kein Profil" = "Žiadny profil";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Reláciu neprevzal žiadny server: beží v aplikácii a skončí s ňou.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Žiadny jazykový server nehlási k tomuto projektu nič.";
 "Kein Ziel gesetzt." = "Nie je nastavený žiadny cieľ.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Žiadna skoršia výzva (výzvy pozná iba vlastné jadro terminálu).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Ďalšia zhoda";
 "Nächstes Lesezeichen" = "Ďalšia záložka";
 "OK" = "Potvrdiť";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "Nie je jasné, či bol príkaz vykonaný.";
+"Ob die Nachricht ankam, bleibt unklar." = "Nie je jasné, či správa dorazila.";
 "Oben" = "Hore";
 "Oberfläche" = "Rozhranie";
 "Ohne Grenze" = "Bez limitu";
 "Ohne Kommentare freigeben" = "Schváliť bez komentárov";
+"Ohne Server" = "Bez servera";
 "Ohne Sichern gehen deine Änderungen verloren." = "Ak zmeny neuložíte, stratia sa.";
 "Ohne Sprache" = "Bez jazyka";
 "Ohne Titel" = "Bez názvu";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Odstrániť server";
 "Server hinzufügen …" = "Pridať server…";
 "Server nicht gefunden" = "Server sa nenašiel";
+"Server passt nicht zur App" = "Server nezodpovedá aplikácii";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Pokračuje v konverzácii ako odbočka v novom tabe";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Pokračuje v predchádzajúcej relácii tohto priečinka";
 "Shell" = "Shell";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Archivovať reláciu? Zmizne aj z telefónu.";
 "Sitzung endgültig löschen?" = "Natrvalo vymazať reláciu?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Natrvalo vymazať reláciu? Zmizne aj z telefónu.";
+"Sitzung fehlt auf dem Server" = "Relácia na serveri chýba";
 "Sitzung fortsetzen" = "Pokračovať v relácii";
 "Sitzung neu starten" = "Reštartovať reláciu";
 "Sitzung starten" = "Spustiť reláciu";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · pred pretočením späť";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 súbor";
 "{}, 1 Eintrag" = "{}, 1 záznam";
 "{}, Zeile {}" = "{}, riadok {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} v {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Zhustiť staršie kolá do zhrnutia";
+"Älterer Server" = "Starší server";
 "Ändern …" = "Zmeniť…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Mení súbory v projekte a pýta sa pred zápisom mimo neho alebo prístupom k sieti.";
 "Änderungen" = "Zmeny";

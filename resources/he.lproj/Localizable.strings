@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "הסוכן עדיין עובד. ניתן לחזור לנקודת שחזור כשיסיים.";
 "Der Agent beantwortet noch die letzte Frage." = "הסוכן עדיין עונה על השאלה האחרונה.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "הסוכן לא הגיב בזמן ל-{}.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "הסוכן עדיין לא אישר את השינוי";
 "Der Agent hat die Antwort nicht angenommen." = "הסוכן לא קיבל את התשובה.";
 "Der Agent ist fertig." = "הסוכן סיים.";
 "Der Agent ist nicht gestartet: {}" = "הסוכן לא הופעל: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "צרור המפתחות מסרב: {}";
 "Der Server antwortet nicht." = "השרת אינו מגיב.";
 "Der Server braucht einen Namen." = "השרת צריך שם.";
+"Der Server führt diese Sitzung nicht mehr." = "השרת כבר לא מריץ את הסשן הזה.";
 "Der Server hat zu lange nicht geantwortet." = "השרת לא הגיב זמן רב מדי.";
+"Der Server ist nicht erreichbar." = "לא ניתן להגיע לשרת.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "השרת ישן יותר מהאפליקציה: הודעה שמסירתה נותרה לא ברורה לא תישלח שוב.";
+"Der Server spricht eine andere Protokollversion als diese App." = "השרת משתמש בגרסת פרוטוקול שונה מזו של האפליקציה הזו.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "המצב השתנה ב-Mac. יש לטעון מחדש.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "ה-Stash נשמר, כי בהחלתו היו התנגשויות.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "ה-Stash השתנה בינתיים. יש לעבור שוב על הרשימה ולנסות שוב.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "ה-Stash רואה רק את מה שנמצא בדיסק. יש לשמור קודם, כדי שהשינויים ייכללו בו.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "הטקסט ארוך מדי לקובץ מה‑iPhone.";
+"Der Thread bietet diesen Modus nicht an." = "השרשור לא מציע את המצב הזה.";
 "Der Thread hat keinen Speicherort." = "לשרשור אין מיקום שמירה.";
 "Der Thread hat noch keine Checkpoints." = "לשרשור עדיין אין נקודות שחזור.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "השרשור ״{}״ עדיין פתוח. יש לסגור את הכרטיסיה שלו לפני הסרת ה-Worktree שלו.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "העמוד ״{}״ שואל:";
 "Die Seite „{}“ meldet:" = "העמוד ״{}״ מודיע:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "סרגל הצד מציג את סביבות העבודה; הכפתור שלו בסרגל הכלים מסתיר אותו בכל חלון בנפרד.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "הסשן לא הגיב בזמן.";
 "Die Sitzung ist beendet." = "הסשן הסתיים.";
+"Die Sitzung ist nicht gestartet: {}" = "הסשן לא התחיל: {}";
 "Die Sitzung läuft nicht." = "הסשן לא פועל.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "הסשן לא פועל. יש להפעיל אותו כדי לראות את זה.";
 "Die Sprachserver melden keine Probleme." = "שרתי השפה אינם מדווחים על בעיות.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "לא ניתן היה לשמור את השיחה.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "השיחה כבר אינה נכנסת בחלון ההקשר של המודל";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "החיבור אינו מוצפן, ולכן הסיסמה תישלח בצורה קריאה.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "החיבור לשרת נקטע; האפליקציה משחזרת אותו.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "לא ניתן היה לבטל את סימון הקטע.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "ביטול סימון הקטע";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "התור מלא; ההודעה לא נשלחה";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "השורה אינה יכולה להכיל מעברי שורה או תווי בקרה.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "השורות חדשות או השתנו מאז ה-Commit האחרון; קישור היה מציג מלל אחר.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "מקש Option שנבחר שולח רצפי Escape במקום תווים מיוחדים.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "חשבון Claude שלי";
 "Eigenes Codex-Konto" = "חשבון Codex שלי";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "סוכן מופעל מה-PATH של מעטפת ההתחברות, לעולם לא מסביבת העבודה, ואחרת מהגרסה שהאפליקציה התקינה לבקשתך. כל אחד משתמש בהתחברות משלו.";
+"Ein Bild des Prompts kam nicht an." = "אחת מתמונות ההנחיה לא הגיעה.";
 "Ein Commit" = "‏Commit אחד";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "ה-Hook מריץ את הפקודה שלו עם ההרשאות של הסוכן.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "התנגשות אחת. יש לפתור אותה בעורך ולאחר מכן לסמן את הקובץ כנפתר.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "לא נבחר מודל – בהגדרות תחת ״חיזוי״";
 "Kein Plugin gefunden." = "לא נמצא תוסף.";
 "Kein Profil" = "אין פרופיל";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "אף שרת לא קיבל את הסשן: הוא רץ באפליקציה ומסתיים איתה.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "אף שרת שפה אינו מדווח על פרויקט זה.";
 "Kein Ziel gesetzt." = "לא הוגדר יעד.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "אין פרומפט קודם (רק הליבה העצמית של המסוף מכירה פרומפטים).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "ההתאמה הבאה";
 "Nächstes Lesezeichen" = "הסימנייה הבאה";
 "OK" = "אישור";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "לא ברור אם הפקודה בוצעה.";
+"Ob die Nachricht ankam, bleibt unklar." = "לא ברור אם ההודעה הגיעה.";
 "Oben" = "למעלה";
 "Oberfläche" = "ממשק";
 "Ohne Grenze" = "ללא מגבלה";
 "Ohne Kommentare freigeben" = "אישור ללא ההערות";
+"Ohne Server" = "ללא שרת";
 "Ohne Sichern gehen deine Änderungen verloren." = "ללא שמירה, השינויים שביצעת יאבדו.";
 "Ohne Sprache" = "ללא שפה";
 "Ohne Titel" = "ללא שם";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "הסרת השרת";
 "Server hinzufügen …" = "הוספת שרת…";
 "Server nicht gefunden" = "השרת לא נמצא";
+"Server passt nicht zur App" = "השרת אינו תואם לאפליקציה";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "ממשיך את השיחה כהסתעפות בכרטיסיה חדשה";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "ממשיך סשן קודם של התיקיה הזו";
 "Shell" = "מעטפת";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "להעביר את הסשן לארכיון? הוא ייעלם גם מהטלפון.";
 "Sitzung endgültig löschen?" = "למחוק את הסשן לצמיתות?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "למחוק את הסשן לצמיתות? הוא ייעלם גם מהטלפון.";
+"Sitzung fehlt auf dem Server" = "הסשן חסר בשרת";
 "Sitzung fortsetzen" = "המשך סשן";
 "Sitzung neu starten" = "הפעלה מחדש של הסשן";
 "Sitzung starten" = "הפעלת הסשן";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "‏{} · לפני החזרה לאחור";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "‏{}, קובץ אחד";
 "{}, 1 Eintrag" = "‏{}, רשומה אחת";
 "{}, Zeile {}" = "{}, שורה {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "‏{}:{} ב-{}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "דחיסת סבבים ישנים לסיכום";
+"Älterer Server" = "שרת ישן יותר";
 "Ändern …" = "שינוי…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "משנה קבצים בפרויקט ושואל לפני כתיבה מחוצה לו או גישה לרשת.";
 "Änderungen" = "שינויים";

@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "エージェントはまだ作業中です。完了してから戻してください。";
 "Der Agent beantwortet noch die letzte Frage." = "エージェントはまだ前の質問に応答しています。";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "エージェントが{}に時間内に応答しませんでした。";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "エージェントはまだ変更を確認していません";
 "Der Agent hat die Antwort nicht angenommen." = "エージェントが回答を受け付けませんでした。";
 "Der Agent ist fertig." = "エージェントの作業が完了しました。";
 "Der Agent ist nicht gestartet: {}" = "エージェントが起動しませんでした: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "キーチェーンが拒否しました: {}";
 "Der Server antwortet nicht." = "サーバが応答しません。";
 "Der Server braucht einen Namen." = "サーバには名前が必要です。";
+"Der Server führt diese Sitzung nicht mehr." = "サーバはこのセッションを実行していません。";
 "Der Server hat zu lange nicht geantwortet." = "サーバの応答に時間がかかりすぎました。";
+"Der Server ist nicht erreichbar." = "サーバに接続できません。";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "サーバがアプリより古いため、配信が不明なままのメッセージは再送されません。";
+"Der Server spricht eine andere Protokollversion als diese App." = "サーバはこのアプリと異なるプロトコルバージョンを使用しています。";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Macで状態が変わりました。再読み込みしてください。";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "スタッシュの適用で競合が発生したため、スタッシュは保持されます。";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "その間にスタッシュが変更されました。リストをもう一度確認してから、やり直してください。";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "スタッシュにはディスク上の内容しか含まれません。変更が含まれるように、先に保存してください。";
 "Der Text ist zu lang für eine Datei vom iPhone." = "iPhoneから作成するファイルとしてはテキストが長すぎます。";
+"Der Thread bietet diesen Modus nicht an." = "このスレッドではこのモードを選べません。";
 "Der Thread hat keinen Speicherort." = "スレッドの保存場所がありません。";
 "Der Thread hat noch keine Checkpoints." = "スレッドにはまだチェックポイントがありません。";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "スレッド“{}”はまだ開いています。ワークツリーがなくなる前に、そのタブを閉じてください。";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "ページ“{}”からの質問:";
 "Die Seite „{}“ meldet:" = "ページ“{}”からのメッセージ:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "サイドバーにはワークスペースが一覧表示されます。ツールバーのボタンでウインドウごとに隠せます。";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "セッションが時間内に応答しませんでした。";
 "Die Sitzung ist beendet." = "セッションは終了しました。";
+"Die Sitzung ist nicht gestartet: {}" = "セッションが開始しませんでした: {}";
 "Die Sitzung läuft nicht." = "セッションが実行されていません。";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "セッションが実行されていません。表示するにはセッションを開始してください。";
 "Die Sprachserver melden keine Probleme." = "言語サーバから問題は報告されていません。";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "会話を保存できませんでした。";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "会話がモデルのコンテキストウインドウに収まらなくなりました";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "接続が暗号化されていないため、パスワードは読み取れる形式で送信されます。";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "サーバとの接続が切れました。アプリが再接続しています。";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "ハンクのステージを解除できませんでした。";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "このハンクのステージを解除";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "キューがいっぱいです。メッセージは送信されませんでした";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "行に改行や制御文字を含めることはできません。";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "これらの行は最後のコミット以降に追加または変更されています。リンクは別のテキストを表示します。";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "選択したOptionキーは特殊文字の代わりにエスケープシーケンスを送信します。";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "自分のClaudeアカウント";
 "Eigenes Codex-Konto" = "自分のCodexアカウント";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "エージェントはログインシェルの PATH から起動し、ワークスペースからは決して起動しません。見つからない場合は、App がリクエストに応じてインストールしたバージョンから起動します。各エージェントは自身のサインインを使います。";
+"Ein Bild des Prompts kam nicht an." = "プロンプトの画像が 1 枚届きませんでした。";
 "Ein Commit" = "コミット";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "フックはエージェントの権限でコマンドを実行します。";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "競合が1件あります。エディタで解決してから、ファイルを解決済みとしてマークしてください。";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "モデルが選択されていません – 設定の“予測”で選択";
 "Kein Plugin gefunden." = "プラグインが見つかりません。";
 "Kein Profil" = "プロファイルなし";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "どのサーバもセッションを引き継ぎませんでした。セッションはアプリ内で動作し、アプリとともに終了します。";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "このプロジェクトについて報告している言語サーバはありません。";
 "Kein Ziel gesetzt." = "目標が設定されていません。";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "前のプロンプトはありません（プロンプトを認識できるのは独自のターミナルコアのみです）。";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "次の一致";
 "Nächstes Lesezeichen" = "次のブックマーク";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "コマンドが実行されたかどうかは不明です。";
+"Ob die Nachricht ankam, bleibt unklar." = "メッセージが届いたかどうかは不明です。";
 "Oben" = "上";
 "Oberfläche" = "インターフェイス";
 "Ohne Grenze" = "上限なし";
 "Ohne Kommentare freigeben" = "コメントなしで承認";
+"Ohne Server" = "サーバなし";
 "Ohne Sichern gehen deine Änderungen verloren." = "保存しないと、変更内容は失われます。";
 "Ohne Sprache" = "言語なし";
 "Ohne Titel" = "名称未設定";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "サーバを削除";
 "Server hinzufügen …" = "サーバを追加…";
 "Server nicht gefunden" = "サーバが見つかりません";
+"Server passt nicht zur App" = "サーバがアプリと合いません";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "新しいタブで会話を分岐して続けます";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "このフォルダの以前のセッションを再開します";
 "Shell" = "シェル";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "セッションをアーカイブしますか? 電話からも消えます。";
 "Sitzung endgültig löschen?" = "セッションを完全に削除しますか?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "セッションを完全に削除しますか? 電話からも消えます。";
+"Sitzung fehlt auf dem Server" = "サーバにセッションがありません";
 "Sitzung fortsetzen" = "セッションを再開";
 "Sitzung neu starten" = "セッションを再起動";
 "Sitzung starten" = "セッションを開始";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · 巻き戻し前";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}、1個のファイル";
 "{}, 1 Eintrag" = "{}、1件";
 "{}, Zeile {}" = "{}、{}行";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}、{}";
 "{}:{} in {}" = "{}:{}（{}内）";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "古いターンを圧縮して要約にする";
+"Älterer Server" = "古いサーバ";
 "Ändern …" = "変更…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "プロジェクト内のファイルを変更し、プロジェクト外への書き込みやネットワークアクセスの前に確認します。";
 "Änderungen" = "変更";

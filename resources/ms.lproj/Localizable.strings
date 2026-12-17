@@ -396,6 +396,7 @@
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Ejen masih bekerja. Pulihkan setelah ia selesai.";
 "Der Agent beantwortet noch die letzte Frage." = "Ejen masih menjawab soalan terakhir.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Ejen tidak menjawab {} tepat pada masanya.";
+"Der Agent hat den Wechsel noch nicht bestätigt" = "Ejen belum mengesahkan perubahan";
 "Der Agent hat die Antwort nicht angenommen." = "Ejen tidak menerima jawapan.";
 "Der Agent ist fertig." = "Ejen telah selesai.";
 "Der Agent ist nicht gestartet: {}" = "Ejen tidak dimulakan: {}";
@@ -464,12 +465,17 @@
 "Der Schlüsselbund lehnt ab: {}" = "Rantai Kunci menolak: {}";
 "Der Server antwortet nicht." = "Pelayan tidak menjawab.";
 "Der Server braucht einen Namen." = "Pelayan memerlukan nama.";
+"Der Server führt diese Sitzung nicht mehr." = "Pelayan tidak lagi menjalankan sesi ini.";
 "Der Server hat zu lange nicht geantwortet." = "Pelayan mengambil masa terlalu lama untuk menjawab.";
+"Der Server ist nicht erreichbar." = "Pelayan tidak dapat dicapai.";
+"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Pelayan lebih lama daripada apl: mesej yang penghantarannya kekal tidak jelas tidak dihantar semula.";
+"Der Server spricht eine andere Protokollversion als diese App." = "Pelayan menggunakan versi protokol yang berbeza daripada app ini.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Keadaan telah berubah pada Mac. Sila muat semula.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash dikekalkan kerana penggunaannya menghadapi konflik.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash telah berubah sementara itu. Semak senarai sekali lagi dan cuba semula.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash hanya melihat apa yang ada pada cakera. Simpan dahulu supaya perubahan anda disertakan.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Teks terlalu panjang untuk fail daripada iPhone.";
+"Der Thread bietet diesen Modus nicht an." = "Thread itu tidak menawarkan mod ini.";
 "Der Thread hat keinen Speicherort." = "Thread tidak mempunyai tempat simpanan.";
 "Der Thread hat noch keine Checkpoints." = "Thread belum mempunyai titik semak.";
 "Der Thread „{}“ ist noch offen. Schließ seinen Tab, bevor sein Worktree verschwindet." = "Thread “{}” masih terbuka. Tutup tabnya sebelum worktree-nya hilang.";
@@ -564,7 +570,9 @@
 "Die Seite „{}“ fragt:" = "Halaman “{}” bertanya:";
 "Die Seite „{}“ meldet:" = "Halaman “{}” berkata:";
 "Die Seitenleiste listet die Arbeitsbereiche; ihre Taste in der Werkzeugleiste blendet sie je Fenster aus." = "Bar sisi menyenaraikan ruang kerja; butangnya dalam bar alat menyembunyikannya bagi setiap tetingkap.";
+"Die Sitzung hat nicht rechtzeitig geantwortet." = "Sesi tidak menjawab tepat pada masanya.";
 "Die Sitzung ist beendet." = "Sesi telah tamat.";
+"Die Sitzung ist nicht gestartet: {}" = "Sesi tidak bermula: {}";
 "Die Sitzung läuft nicht." = "Sesi tidak berjalan.";
 "Die Sitzung läuft nicht. Starte sie, um das hier zu sehen." = "Sesi tidak berjalan. Mulakan sesi untuk melihat ini.";
 "Die Sprachserver melden keine Probleme." = "Pelayan bahasa tidak melaporkan sebarang masalah.";
@@ -575,8 +583,10 @@
 "Die Unterhaltung ließ sich nicht sichern." = "Perbualan tidak dapat disimpan.";
 "Die Unterhaltung passt nicht mehr in das Kontextfenster des Modells" = "Perbualan tidak lagi muat dalam tetingkap konteks model";
 "Die Verbindung ist nicht verschlüsselt, das Passwort wird lesbar übertragen." = "Sambungan tidak disulitkan, jadi kata laluan dihantar dalam bentuk yang boleh dibaca.";
+"Die Verbindung zum Server ist unterbrochen; die App stellt sie wieder her." = "Sambungan ke pelayan terputus; apl sedang memulihkannya.";
 "Die Vormerkung des Abschnitts ließ sich nicht zurücknehmen." = "Hunk tidak dapat dinyahstage.";
 "Die Vormerkung dieses Abschnitts zurücknehmen" = "Nyahstage hunk ini";
+"Die Warteschlange ist voll; die Nachricht wurde nicht gesendet" = "Baris gilir penuh; mesej tidak dihantar";
 "Die Zeile darf keine Zeilenumbrüche oder Steuerzeichen enthalten." = "Baris tidak boleh mengandungi pemisah baris atau aksara kawalan.";
 "Die Zeilen sind seit dem letzten Commit neu oder geändert; ein Link zeigte anderen Text." = "Baris-baris ini baharu atau berubah sejak commit terakhir; pautan akan menunjukkan teks yang berbeza.";
 "Die gewählte Wahltaste sendet Escape-Folgen statt Sonderzeichen." = "Kekunci Option yang dipilih menghantar jujukan escape, bukan aksara khas.";
@@ -657,6 +667,7 @@
 "Eigenes Claude-Konto" = "Akaun Claude Saya";
 "Eigenes Codex-Konto" = "Akaun Codex Saya";
 "Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Ejen bermula daripada PATH shell log masuk, tidak sekali-kali daripada ruang kerja, atau jika tidak daripada versi yang dipasang oleh app atas permintaan anda. Setiap satu menggunakan log masuknya sendiri.";
+"Ein Bild des Prompts kam nicht an." = "Satu imej prompt tidak tiba.";
 "Ein Commit" = "Satu Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook menjalankan perintahnya dengan keizinan ejen.";
 "Ein Konflikt. Löse ihn im Editor und markiere die Datei dann als gelöst." = "Satu konflik. Selesaikannya dalam editor, kemudian tandakan fail sebagai diselesaikan.";
@@ -949,6 +960,7 @@
 "Kein Modell gewählt – in den Einstellungen unter „Vorhersage“" = "Tiada model dipilih – dalam Seting, di bawah “Ramalan”";
 "Kein Plugin gefunden." = "Tiada plugin ditemui.";
 "Kein Profil" = "Tiada profil";
+"Kein Server hat die Sitzung übernommen: sie läuft in der App und endet mit ihr." = "Tiada pelayan mengambil alih sesi: ia berjalan dalam apl dan tamat bersamanya.";
 "Kein Sprachserver meldet etwas zu diesem Projekt." = "Tiada pelayan bahasa yang melaporkan apa-apa tentang projek ini.";
 "Kein Ziel gesetzt." = "Tiada matlamat ditetapkan.";
 "Kein früherer Prompt (Prompts kennt nur der eigene Terminal-Kern)." = "Tiada prompt sebelumnya (hanya teras terminal sendiri yang mengenali prompt).";
@@ -1224,10 +1236,13 @@
 "Nächster Treffer" = "Padanan Seterusnya";
 "Nächstes Lesezeichen" = "Penanda Buku Seterusnya";
 "OK" = "OK";
+"Ob der Befehl ausgeführt wurde, ist unklar." = "Tidak jelas sama ada perintah itu telah dijalankan.";
+"Ob die Nachricht ankam, bleibt unklar." = "Tidak jelas sama ada mesej itu telah sampai.";
 "Oben" = "Atas";
 "Oberfläche" = "Antara muka";
 "Ohne Grenze" = "Tanpa had";
 "Ohne Kommentare freigeben" = "Luluskan Tanpa Ulasan";
+"Ohne Server" = "Tanpa Pelayan";
 "Ohne Sichern gehen deine Änderungen verloren." = "Perubahan anda akan hilang jika anda tidak menyimpannya.";
 "Ohne Sprache" = "Tiada Bahasa";
 "Ohne Titel" = "Tanpa Tajuk";
@@ -1401,6 +1416,7 @@
 "Server entfernen" = "Keluarkan Pelayan";
 "Server hinzufügen …" = "Tambah Pelayan…";
 "Server nicht gefunden" = "Pelayan Tidak Ditemui";
+"Server passt nicht zur App" = "Pelayan tidak sepadan dengan apl";
 "Setzt die Unterhaltung als Abzweig in einem neuen Tab fort" = "Meneruskan perbualan sebagai cabang dalam tab baharu";
 "Setzt eine frühere Sitzung dieses Ordners fort" = "Menyambung sesi terdahulu dalam folder ini";
 "Shell" = "Shell";
@@ -1421,6 +1437,7 @@
 "Sitzung archivieren? Sie verschwindet auch auf dem Handy." = "Arkibkan sesi? Sesi juga hilang daripada telefon.";
 "Sitzung endgültig löschen?" = "Padam sesi secara kekal?";
 "Sitzung endgültig löschen? Sie verschwindet auch auf dem Handy." = "Padam sesi secara kekal? Sesi juga hilang daripada telefon.";
+"Sitzung fehlt auf dem Server" = "Sesi tiada pada pelayan";
 "Sitzung fortsetzen" = "Sambung Sesi";
 "Sitzung neu starten" = "Mula Semula Sesi";
 "Sitzung starten" = "Mulakan Sesi";
@@ -1991,6 +2008,7 @@
 "{} · vor dem Zurückspulen" = "{} · sebelum putar balik";
 "{} · {}" = "{} · {}";
 "{} · {} · PID {}" = "{} · {} · PID {}";
+"{} …" = "{}…";
 "{}, 1 Datei" = "{}, 1 fail";
 "{}, 1 Eintrag" = "{}, 1 entri";
 "{}, Zeile {}" = "{}, baris {}";
@@ -2015,6 +2033,7 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} dalam {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Padatkan Giliran Lama menjadi Ringkasan";
+"Älterer Server" = "Pelayan Lebih Lama";
 "Ändern …" = "Tukar…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Mengubah fail dalam projek dan bertanya sebelum menulis di luarnya atau mengakses rangkaian.";
 "Änderungen" = "Perubahan";
