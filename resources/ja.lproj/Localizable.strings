@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "再生成";
 "Neu kopieren" = "コピーし直す";
 "Neu laden" = "再読み込み";
+"Neu starten" = "再起動";
 "Neu verbinden" = "再接続";
 "Neue Agent-Sitzung" = "新規エージェントセッション";
 "Neue Browser-Sitzung" = "新規ブラウザセッション";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "サーバにセッションがありません";
 "Sitzung fortsetzen" = "セッションを再開";
 "Sitzung neu starten" = "セッションを再起動";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "セッションを再起動しますか？バックグラウンドで実行中のコマンドとエージェントは終了します。";
 "Sitzung starten" = "セッションを開始";
 "Sitzung umbenennen" = "セッション名を変更";
 "Sitzung {} · Zug {}" = "セッション{} · ターン{}";

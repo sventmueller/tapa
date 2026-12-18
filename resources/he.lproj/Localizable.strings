@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "יצירה מחדש";
 "Neu kopieren" = "העתקה מחדש";
 "Neu laden" = "טעינה מחדש";
+"Neu starten" = "הפעלה מחדש";
 "Neu verbinden" = "חיבור מחדש";
 "Neue Agent-Sitzung" = "הפעלת סוכן חדשה";
 "Neue Browser-Sitzung" = "הפעלת דפדפן חדשה";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "הסשן חסר בשרת";
 "Sitzung fortsetzen" = "המשך סשן";
 "Sitzung neu starten" = "הפעלה מחדש של הסשן";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "להפעיל מחדש את הסשן? פקודות וסוכנים שעדיין פועלים ברקע יסתיימו.";
 "Sitzung starten" = "הפעלת הסשן";
 "Sitzung umbenennen" = "שינוי שם הסשן";
 "Sitzung {} · Zug {}" = "סשן {} · סבב {}";

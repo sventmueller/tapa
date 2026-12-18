@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Regenerate";
 "Neu kopieren" = "Copy Anew";
 "Neu laden" = "Reload";
+"Neu starten" = "Restart";
 "Neu verbinden" = "Reconnect";
 "Neue Agent-Sitzung" = "New Agent Session";
 "Neue Browser-Sitzung" = "New Browser Session";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Session missing on the server";
 "Sitzung fortsetzen" = "Resume Session";
 "Sitzung neu starten" = "Restart Session";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Restart the session? Commands and agents still running in the background end with it.";
 "Sitzung starten" = "Start Session";
 "Sitzung umbenennen" = "Rename Session";
 "Sitzung {} · Zug {}" = "Session {} · turn {}";

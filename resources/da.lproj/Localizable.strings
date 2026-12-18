@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Generer igen";
 "Neu kopieren" = "Kopiér på ny";
 "Neu laden" = "Genindlæs";
+"Neu starten" = "Genstart";
 "Neu verbinden" = "Forbind igen";
 "Neue Agent-Sitzung" = "Ny agentsession";
 "Neue Browser-Sitzung" = "Ny browsersession";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Sessionen mangler på serveren";
 "Sitzung fortsetzen" = "Fortsæt session";
 "Sitzung neu starten" = "Genstart session";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Vil du genstarte sessionen? Kommandoer og agenter, der stadig kører i baggrunden, afsluttes.";
 "Sitzung starten" = "Start session";
 "Sitzung umbenennen" = "Omdøb session";
 "Sitzung {} · Zug {}" = "Session {} · runde {}";

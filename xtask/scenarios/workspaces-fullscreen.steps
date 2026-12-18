@@ -1,4 +1,5 @@
-# A switch of workspaces in full screen keeps the window in its Space and shows the other workspace's own views in it; after full screen a switch swaps windows as before. Needs the unlocked screen, as full screen moves to a Space of its own.
+# A switch of workspaces in full screen keeps the window in its Space and shows the other workspace's own views in it; after full screen a switch swaps windows as before. Full screen moves to a Space of its own.
+# needs: unlocked screen
 workspace:/tmp
 new_tab
 previous_tab

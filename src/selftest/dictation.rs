@@ -20,6 +20,7 @@ mod on {
         };
         match name {
             "dictate" => dictate(mtm, Ok(argument.to_string())),
+            "dictatesend" => dictate_and_send(mtm, argument),
             "dictatefail" => fail(mtm, argument),
             "dictatecancel" => cancel(mtm),
             "dictation" => print(mtm, argument),
@@ -53,6 +54,30 @@ mod on {
         }]);
         ide_ui_dictation::toggle(mtm);
         stop_later();
+    }
+
+    fn dictate_and_send(mtm: MainThreadMarker, text: &str) {
+        let Some(tab) = super::super::agent::front_agent() else {
+            return crate::selftest::fail("dictatesend: no agent tab in front");
+        };
+        keys();
+        probe::answer([Answer {
+            after: Duration::from_millis(300),
+            result: Ok(text.to_string()),
+        }]);
+        tab.focus_composer();
+        let before = tab.probe().send_enabled();
+        ide_ui_dictation::toggle(mtm);
+        ide_core::main_after(RECORDING, move || {
+            let Some(tab) = super::super::agent::front_agent() else {
+                return crate::selftest::fail("dictatesend: the agent tab closed");
+            };
+            say!(
+                "dictatesend: send enabled before {before}, recording {}",
+                tab.probe().send_enabled()
+            );
+            tab.send_or_stop();
+        });
     }
 
     fn stop_later() {

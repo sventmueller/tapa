@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Generiraj ponovno";
 "Neu kopieren" = "Kopiraj iznova";
 "Neu laden" = "Ponovno učitaj";
+"Neu starten" = "Ponovno pokreni";
 "Neu verbinden" = "Ponovno poveži";
 "Neue Agent-Sitzung" = "Nova sesija agenta";
 "Neue Browser-Sitzung" = "Nova sesija preglednika";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Sesija nedostaje na poslužitelju";
 "Sitzung fortsetzen" = "Nastavi sesiju";
 "Sitzung neu starten" = "Ponovno pokreni sesiju";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Ponovno pokrenuti sesiju? Naredbe i agenti koji se još izvode u pozadini time završavaju.";
 "Sitzung starten" = "Pokreni sesiju";
 "Sitzung umbenennen" = "Preimenuj sesiju";
 "Sitzung {} · Zug {}" = "Sesija {} · krug {}";

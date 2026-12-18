@@ -23,9 +23,6 @@ pub(crate) struct Options {
     pub(crate) layout: bool,
 }
 
-/// Created once with `xcrun notarytool store-credentials notary --apple-id <Apple ID> --team-id <team ID>`.
-pub(crate) const NOTARY_PROFILE: &str = "notary";
-
 const NOTES: &str = "RELEASE_NOTES.md";
 
 const TRANSLATED_NOTES: &str = "assets/readme";
@@ -68,8 +65,9 @@ pub(crate) fn release_version(sh: &mut dyn Shell, options: Options, version: &st
         developer_id(sh)?
     };
     let key = updates::update_key(sh, dry_run)?;
+    let login = notary::Login::of_this_mac();
     if !dry_run {
-        check_notary_profile(sh)?;
+        notary::check_login(sh, &login)?;
     }
     check_translations(sh)?;
     let deltas_work = target_dir().join("release-deltas");
@@ -86,6 +84,7 @@ pub(crate) fn release_version(sh: &mut dyn Shell, options: Options, version: &st
             identity: &identity,
             notarize: options.notarize,
             layout: options.layout,
+            login: &login,
             sparkle: &sparkle,
             mount: &target_dir().join("release-dry-run-mount"),
         },
@@ -133,6 +132,7 @@ struct Signing<'a> {
     identity: &'a str,
     notarize: bool,
     layout: bool,
+    login: &'a notary::Login,
     sparkle: &'a Path,
     mount: &'a Path,
 }
@@ -141,7 +141,7 @@ fn package(sh: &mut dyn Shell, app: &Path, signing: &Signing) -> Result<(PathBuf
     check_universal(sh, app)?;
     bundle::sign(sh, app, signing.identity, signing.notarize)?;
     if signing.notarize {
-        notarize_app(sh, app)?;
+        notary::notarize_app(sh, signing.login, app)?;
     }
     let image = disk_image(sh, app, signing.layout)?;
     sh.run(
@@ -160,7 +160,7 @@ fn package(sh: &mut dyn Shell, app: &Path, signing: &Signing) -> Result<(PathBuf
         let signature = updates::unsigned(&image)?;
         return Ok((image, signature));
     }
-    notarize(sh, &image)?;
+    notary::notarize(sh, signing.login, &image)?;
     sh.run(Command::new("xcrun").args(["stapler", "staple"]).arg(&image))?;
     assess(sh, &image)?;
     let signature = updates::sign_update(sh, signing.sparkle, &image)?;
@@ -179,7 +179,7 @@ fn preflight(sh: &mut dyn Shell) -> String {
             mark(developer.is_ok()),
             developer.map(|(_, name)| format!(": {name}")).unwrap_or_default()
         ),
-        format!("  ?       notarytool profile \"{NOTARY_PROFILE}\" (checked by a notarized run, which asks Apple)"),
+        "  ?       notarization login (checked by a notarized run, which asks Apple)".to_string(),
         format!(
             "  ?       gh reading the releases of {} for the delta updates (checked by a notarized run)",
             crate::deploy::REPOSITORY
@@ -301,82 +301,6 @@ fn checked_notes(file: &str, written: &str, previous: &[String]) -> Result<Strin
         return Err(format!("{file} still holds the notes of the previous release").into());
     }
     Ok(format!("{written}\n"))
-}
-
-/// Checked before the universal build, which takes many minutes.
-fn check_notary_profile(sh: &mut dyn Shell) -> Result<(), Error> {
-    sh.run(
-        Command::new("xcrun")
-            .args(["notarytool", "history", "--keychain-profile", NOTARY_PROFILE])
-            .stdout(Stdio::null()),
-    )
-    .with_context(|| {
-        format!(
-            "no usable notarization login in the keychain profile \"{NOTARY_PROFILE}\"; create it with `xcrun \
-             notarytool store-credentials {NOTARY_PROFILE} --apple-id <Apple ID> --team-id <team ID>`"
-        )
-    })
-}
-
-/// The image's own ticket reaches Gatekeeper only when the image is opened in the Finder, and Homebrew copies the app
-/// out of it.
-fn notarize_app(sh: &mut dyn Shell, app: &Path) -> Result<(), Error> {
-    let archive = app.with_extension("zip");
-    sh.run(
-        Command::new("ditto")
-            .args(["-c", "-k", "--keepParent"])
-            .arg(app)
-            .arg(&archive),
-    )?;
-    notarize(sh, &archive)?;
-    files::remove_file(&archive)?;
-    sh.run(Command::new("xcrun").args(["stapler", "staple"]).arg(app))
-}
-
-fn notarize(sh: &mut dyn Shell, file: &Path) -> Result<(), Error> {
-    println!("waiting for Apple's notary service, usually a few minutes");
-    let mut submit = Command::new("xcrun");
-    submit
-        .args([
-            "notarytool",
-            "submit",
-            "--keychain-profile",
-            NOTARY_PROFILE,
-            "--wait",
-            "--output-format",
-            "json",
-        ])
-        .arg(file)
-        .stderr(Stdio::inherit());
-    let out = sh
-        .output(&mut submit)
-        .map_err(|source| crate::shell::spawn(&submit, source))?;
-    let verdict = serde_json::from_slice::<Verdict>(&out.stdout);
-    let status = verdict.as_ref().ok().and_then(|verdict| verdict.status.as_deref());
-    if status == Some("Accepted") && out.status.success() {
-        return Ok(());
-    }
-    if let Some(id) = verdict.as_ref().ok().and_then(|verdict| verdict.id.as_deref()) {
-        report_cleanup(
-            "fetching the notary service's log",
-            sh.run(Command::new("xcrun").args(["notarytool", "log", id, "--keychain-profile", NOTARY_PROFILE])),
-        );
-    }
-    let failed = format!(
-        "notarization failed: status {}, notarytool {}",
-        status.unwrap_or("unknown"),
-        out.status
-    );
-    match verdict {
-        Ok(_) => Err(failed.into()),
-        Err(unread) => Err(Error::parse("notarytool's answer", unread)).context(failed),
-    }
-}
-
-#[derive(serde::Deserialize)]
-struct Verdict {
-    id: Option<String>,
-    status: Option<String>,
 }
 
 fn assess(sh: &mut dyn Shell, image: &Path) -> Result<(), Error> {
@@ -757,25 +681,6 @@ mod tests {
         assert_eq!(args, ["strings"]);
         assert_eq!(command.get_program(), std::env::current_exe().unwrap().as_os_str());
         assert_eq!(command.get_current_dir(), Some(root().as_path()));
-    }
-
-    #[test]
-    fn the_notary_verdict_is_read_from_its_json() {
-        let json = r#"{"id":"2b1c-77","message":"Processing \"complete\"","status":"Invalid"}"#;
-        let verdict: Verdict = serde_json::from_str(json).unwrap();
-        assert_eq!(verdict.status.as_deref(), Some("Invalid"));
-        assert_eq!(verdict.id.as_deref(), Some("2b1c-77"));
-        let bare: Verdict = serde_json::from_str("{}").unwrap();
-        assert!(bare.id.is_none() && bare.status.is_none());
-
-        let mut garbled = crate::shell::fake::Fake::new(|_: &Command, _: &Call| (1, "Error: no network".into()));
-        let failed = notarize(&mut garbled, Path::new("/x/T.dmg")).unwrap_err();
-        assert!(matches!(failed, Error::Context { .. }), "{failed}");
-        assert!(
-            failed.contains("status unknown") && failed.contains("notarytool's answer"),
-            "{failed}"
-        );
-        assert_eq!(garbled.commands.len(), 1, "no id, no log to fetch");
     }
 
     fn placed(name: &str, (x, y): (u32, u32)) -> Vec<u8> {

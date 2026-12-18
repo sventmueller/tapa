@@ -1,6 +1,9 @@
 use std::cell::RefCell;
 use std::path::Path;
 use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
 
 use ide_document::Charset;
 use objc2::MainThreadMarker;
@@ -19,6 +22,7 @@ pub(super) fn tests() -> Vec<Test> {
         test!(a_press_on_a_tab_behind_goes_to_the_tab_in_front_with_its_release),
         test!(the_program_that_holds_a_port_is_named_on_the_main_thread),
         test!(the_encoding_chosen_for_a_file_stays_until_it_is_forgotten),
+        test!(quitting_waits_until_unsent_prompts_are_kept),
     ]
 }
 
@@ -93,4 +97,16 @@ fn the_encoding_chosen_for_a_file_stays_until_it_is_forgotten(_mtm: MainThreadMa
     until("the choice gone from disk", || {
         std::fs::read_to_string(&file).is_ok_and(|text| !text.contains("latin.txt"))
     });
+}
+
+fn quitting_waits_until_unsent_prompts_are_kept(_mtm: MainThreadMarker) {
+    let kept = Arc::new(AtomicBool::new(false));
+    let writer = kept.clone();
+    let queued = ide_core::lane::UPKEEP.try_run(move || {
+        std::thread::sleep(Duration::from_millis(100));
+        writer.store(true, Ordering::SeqCst);
+    });
+    assert!(queued.is_ok(), "the lane took the write");
+    crate::agent::wait_for_outboxes();
+    assert!(kept.load(Ordering::SeqCst), "the write was over before the app quits");
 }

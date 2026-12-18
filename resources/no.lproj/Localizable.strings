@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Generer på nytt";
 "Neu kopieren" = "Kopier på nytt";
 "Neu laden" = "Last inn på nytt";
+"Neu starten" = "Start på nytt";
 "Neu verbinden" = "Koble til på nytt";
 "Neue Agent-Sitzung" = "Ny agentøkt";
 "Neue Browser-Sitzung" = "Ny nettleserøkt";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Økten mangler på tjeneren";
 "Sitzung fortsetzen" = "Fortsett økt";
 "Sitzung neu starten" = "Start økten på nytt";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Vil du starte økten på nytt? Kommandoer og agenter som fortsatt kjører i bakgrunnen, avsluttes.";
 "Sitzung starten" = "Start økt";
 "Sitzung umbenennen" = "Gi økten nytt navn";
 "Sitzung {} · Zug {}" = "Økt {} · runde {}";

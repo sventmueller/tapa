@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Νέα δημιουργία";
 "Neu kopieren" = "Νέα αντιγραφή";
 "Neu laden" = "Επαναφόρτωση";
+"Neu starten" = "Επανεκκίνηση";
 "Neu verbinden" = "Επανασύνδεση";
 "Neue Agent-Sitzung" = "Νέα συνεδρία πράκτορα";
 "Neue Browser-Sitzung" = "Νέα συνεδρία προγράμματος περιήγησης";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Η συνεδρία λείπει από τον διακομιστή";
 "Sitzung fortsetzen" = "Συνέχεια συνεδρίας";
 "Sitzung neu starten" = "Επανεκκίνηση συνεδρίας";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Επανεκκίνηση της συνεδρίας; Οι εντολές και οι πράκτορες που εκτελούνται ακόμη στο παρασκήνιο θα τερματιστούν.";
 "Sitzung starten" = "Έναρξη συνεδρίας";
 "Sitzung umbenennen" = "Μετονομασία συνεδρίας";
 "Sitzung {} · Zug {}" = "Συνεδρία {} · γύρος {}";

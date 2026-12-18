@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Tạo lại";
 "Neu kopieren" = "Sao chép lại";
 "Neu laden" = "Tải lại";
+"Neu starten" = "Khởi động lại";
 "Neu verbinden" = "Kết nối lại";
 "Neue Agent-Sitzung" = "Phiên tác nhân mới";
 "Neue Browser-Sitzung" = "Phiên trình duyệt mới";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Phiên không có trên máy chủ";
 "Sitzung fortsetzen" = "Tiếp tục phiên";
 "Sitzung neu starten" = "Khởi động lại phiên";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Khởi động lại phiên? Các lệnh và tác nhân còn chạy nền sẽ kết thúc.";
 "Sitzung starten" = "Khởi động phiên";
 "Sitzung umbenennen" = "Đổi tên phiên";
 "Sitzung {} · Zug {}" = "Phiên {} · lượt {}";

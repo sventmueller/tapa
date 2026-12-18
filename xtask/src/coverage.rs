@@ -36,10 +36,11 @@ impl Lines {
 pub(crate) fn main(args: &[String]) -> Result<(), String> {
     let [check, raise] = crate::flags(args, ["--check", "--raise"])?;
     let root = root();
+    let build = crate::job_build::BuildDirectory::new(target_dir().join("coverage-build"))?;
     let out = target_dir().join("coverage");
     std::fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
     let export = out.join("llvm-cov.json");
-    measure(&root, &export)?;
+    measure(&root, &export, build.path())?;
     let text = std::fs::read_to_string(&export).map_err(|e| format!("{}: {e}", export.display()))?;
     let by_crate = by_crate(
         &root,
@@ -62,11 +63,10 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
         }
         println!("coverage at or above every floor of {FLOORS}");
     }
-    let _ = std::fs::write(target_dir().join("llvm-cov-target/.measurement-complete"), []);
     Ok(())
 }
 
-fn measure(root: &Path, export: &Path) -> Result<(), String> {
+fn measure(root: &Path, export: &Path, build: &Path) -> Result<(), String> {
     let toolchain = crate::toolchain::channel(
         &std::fs::read_to_string(root.join("rust-toolchain.toml")).map_err(|e| format!("rust-toolchain.toml: {e}"))?,
     )?;
@@ -88,8 +88,8 @@ fn measure(root: &Path, export: &Path) -> Result<(), String> {
         .current_dir(root)
         .env("PATH", path)
         .env("RUSTUP_TOOLCHAIN", &toolchain)
-        .env("CARGO_TARGET_DIR", target_dir().join("llvm-cov-target"))
-        .env("CARGO_BUILD_BUILD_DIR", target_dir().join("llvm-cov-target"))
+        .env("CARGO_TARGET_DIR", build)
+        .env("CARGO_BUILD_BUILD_DIR", build.join("intermediate"))
         .env("CARGO_INCREMENTAL", "0")
         .env_remove("CARGO")
         .env_remove("RUSTC")

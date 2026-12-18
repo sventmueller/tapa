@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "फिर से बनाएँ";
 "Neu kopieren" = "फिर से कॉपी करें";
 "Neu laden" = "फिर से लोड करें";
+"Neu starten" = "रीस्टार्ट करें";
 "Neu verbinden" = "फिर से कनेक्ट करें";
 "Neue Agent-Sitzung" = "नया एजेंट सत्र";
 "Neue Browser-Sitzung" = "नया ब्राउज़र सत्र";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "सर्वर पर सेशन नहीं है";
 "Sitzung fortsetzen" = "सेशन जारी रखें";
 "Sitzung neu starten" = "सेशन रीस्टार्ट करें";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "सेशन रीस्टार्ट करें? बैकग्राउंड में अभी चल रहे कमांड और एजेंट बंद हो जाएँगे।";
 "Sitzung starten" = "सेशन शुरू करें";
 "Sitzung umbenennen" = "सेशन का नाम बदलें";
 "Sitzung {} · Zug {}" = "सेशन {} · टर्न {}";

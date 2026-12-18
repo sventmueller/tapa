@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Újragenerálás";
 "Neu kopieren" = "Újramásolás";
 "Neu laden" = "Újratöltés";
+"Neu starten" = "Újraindítás";
 "Neu verbinden" = "Újracsatlakozás";
 "Neue Agent-Sitzung" = "Új ügynökmunkamenet";
 "Neue Browser-Sitzung" = "Új böngészőmunkamenet";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "A munkamenet hiányzik a szerverről";
 "Sitzung fortsetzen" = "Munkamenet folytatása";
 "Sitzung neu starten" = "Munkamenet újraindítása";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Újraindítja a munkamenetet? A háttérben még futó parancsok és ágensek ezzel leállnak.";
 "Sitzung starten" = "Munkamenet indítása";
 "Sitzung umbenennen" = "Munkamenet átnevezése";
 "Sitzung {} · Zug {}" = "Munkamenet: {} · kör: {}";

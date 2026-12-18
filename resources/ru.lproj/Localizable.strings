@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Создать заново";
 "Neu kopieren" = "Скопировать заново";
 "Neu laden" = "Перезагрузить";
+"Neu starten" = "Перезапустить";
 "Neu verbinden" = "Переподключить";
 "Neue Agent-Sitzung" = "Новый сеанс агента";
 "Neue Browser-Sitzung" = "Новый сеанс браузера";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Сеанса нет на сервере";
 "Sitzung fortsetzen" = "Продолжить сеанс";
 "Sitzung neu starten" = "Перезапустить сеанс";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Перезапустить сеанс? Команды и агенты, которые ещё работают в фоне, завершатся.";
 "Sitzung starten" = "Запустить сеанс";
 "Sitzung umbenennen" = "Переименовать сеанс";
 "Sitzung {} · Zug {}" = "Сеанс {} · запрос {}";

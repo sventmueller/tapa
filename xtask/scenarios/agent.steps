@@ -19,3 +19,10 @@ toolbar:agents
 expectout:opened ["", "Claude"
 agentbutton:Claude
 expectout:chose Claude (enabled true)
+# Closing both tabs ends their sessions, which no process outlives.
+processes:open
+expectout:claude
+close_tab
+close_tab
+processes:closed
+expectnotout:claude

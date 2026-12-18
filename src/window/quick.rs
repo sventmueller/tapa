@@ -10,8 +10,8 @@ use objc2::runtime::ProtocolObject;
 use objc2::{MainThreadMarker, MainThreadOnly, Message, define_class, msg_send};
 use objc2_app_kit::{
     NSAnimatablePropertyContainer, NSAnimationContext, NSApplication, NSBackingStoreType, NSEvent,
-    NSFloatingWindowLevel, NSPanel, NSScreen, NSView, NSWindow, NSWindowCollectionBehavior, NSWindowStyleMask,
-    NSWorkspace,
+    NSFloatingWindowLevel, NSPanel, NSScreen, NSView, NSWindow, NSWindowCollectionBehavior, NSWindowOcclusionState,
+    NSWindowStyleMask, NSWorkspace,
 };
 use objc2_foundation::{NSRect, NSSize};
 
@@ -129,6 +129,11 @@ impl Quick {
         }
         let (_, hidden) = place_on(mtm, self.panel.screen());
         let slide = crate::quick::next_slide();
+        // macOS finishes no window animation while the screen is locked, so its completion would not come.
+        if !self.panel.occlusionState().contains(NSWindowOcclusionState::Visible) {
+            self.panel.orderOut(None);
+            return;
+        }
         let done = RcBlock::new(move || {
             ide_core::guarded((), || {
                 if crate::quick::slide() == slide

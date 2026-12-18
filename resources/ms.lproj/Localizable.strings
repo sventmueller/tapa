@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Jana Semula";
 "Neu kopieren" = "Salin Semula";
 "Neu laden" = "Muat Semula";
+"Neu starten" = "Mula Semula";
 "Neu verbinden" = "Sambung Semula";
 "Neue Agent-Sitzung" = "Sesi Ejen Baharu";
 "Neue Browser-Sitzung" = "Sesi Pelayar Baharu";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Sesi tiada pada pelayan";
 "Sitzung fortsetzen" = "Sambung Sesi";
 "Sitzung neu starten" = "Mula Semula Sesi";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Mulakan semula sesi? Perintah dan ejen yang masih berjalan di latar belakang akan tamat.";
 "Sitzung starten" = "Mulakan Sesi";
 "Sitzung umbenennen" = "Namakan Semula Sesi";
 "Sitzung {} · Zug {}" = "Sesi {} · giliran {}";

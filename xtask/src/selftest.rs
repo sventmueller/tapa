@@ -8,6 +8,15 @@ use crate::{bundle, root, target_dir};
 
 const SCENARIO_LIMIT: Duration = Duration::from_secs(180);
 
+/// The line of a scenario that macOS lets pass only while the screen is unlocked.
+const NEEDS_UNLOCKED: &str = "# needs: unlocked screen";
+
+struct Scenario {
+    name: String,
+    steps: String,
+    needs_unlocked: bool,
+}
+
 pub(crate) fn main(args: &[String]) -> Result<(), String> {
     if args.iter().any(|arg| arg == "--list") {
         print!("{}", crate::selftest_docs::list());
@@ -114,7 +123,7 @@ fn scenarios_dir() -> PathBuf {
     root().join("xtask/scenarios")
 }
 
-fn scenarios(only: Option<&str>) -> Result<Vec<(String, String)>, String> {
+fn scenarios(only: Option<&str>) -> Result<Vec<Scenario>, String> {
     let dir = scenarios_dir();
     let mut found = Vec::new();
     for entry in std::fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))? {
@@ -127,9 +136,13 @@ fn scenarios(only: Option<&str>) -> Result<Vec<(String, String)>, String> {
             continue;
         }
         let text = std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
-        found.push((name, steps_of(&text)));
+        found.push(Scenario {
+            name,
+            steps: steps_of(&text),
+            needs_unlocked: text.lines().any(|line| line.trim() == NEEDS_UNLOCKED),
+        });
     }
-    found.sort();
+    found.sort_by(|a, b| a.name.cmp(&b.name));
     Ok(found)
 }
 
@@ -150,14 +163,24 @@ pub(crate) fn suite(args: &[String]) -> Result<(), String> {
     }
     let app = bundle::bundle(args.iter().any(|arg| arg == "--release")).map_err(|error| error.to_string())?;
     let started = Instant::now();
-    let mut failed = Vec::new();
-    for (name, steps) in &scenarios {
+    let (mut failed, mut skipped) = (Vec::new(), Vec::new());
+    for scenario in &scenarios {
+        let Scenario { name, steps, .. } = scenario;
+        if scenario.needs_unlocked && crate::screen::locked() {
+            println!("selftest-suite: {name} SKIPPED: the screen is locked");
+            skipped.push(name.clone());
+            continue;
+        }
         let dir = target_dir().join("selftest-suite").join(name);
         let begun = Instant::now();
         let result = run_app(&app, steps, &dir, None, SCENARIO_LIMIT, true);
         let took = begun.elapsed().as_secs_f64();
         match result {
             Ok(()) => println!("selftest-suite: {name} passed in {took:.1} s"),
+            Err(_) if scenario.needs_unlocked && crate::screen::locked() => {
+                println!("selftest-suite: {name} SKIPPED after {took:.1} s: the screen was locked meanwhile");
+                skipped.push(name.clone());
+            }
             Err(error) => {
                 println!(
                     "selftest-suite: {name} FAILED in {took:.1} s: {error}; {}",
@@ -169,10 +192,16 @@ pub(crate) fn suite(args: &[String]) -> Result<(), String> {
     }
     println!(
         "selftest-suite: {} of {} scenarios passed in {:.1} s",
-        scenarios.len() - failed.len(),
+        scenarios.len() - failed.len() - skipped.len(),
         scenarios.len(),
         started.elapsed().as_secs_f64()
     );
+    if !skipped.is_empty() {
+        println!(
+            "selftest-suite: NOT checked, as the screen is locked: {}",
+            skipped.join(", ")
+        );
+    }
     if failed.is_empty() {
         Ok(())
     } else {
@@ -195,7 +224,7 @@ mod tests {
     #[test]
     fn every_scenario_uses_known_steps() {
         let known = crate::selftest_docs::stems();
-        for (name, steps) in scenarios(None).expect("the scenarios") {
+        for Scenario { name, steps, .. } in scenarios(None).expect("the scenarios") {
             for step in steps.lines() {
                 let stem = step.split_once(':').map_or(step, |(stem, _)| stem);
                 assert!(

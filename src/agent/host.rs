@@ -33,6 +33,10 @@ impl ide_ui_agent::StateHost for AgentHost {
         state()
     }
 
+    fn is_quitting(&self) -> bool {
+        crate::quit::left()
+    }
+
     fn defer(&self, key: ide_core::defer::Key, job: Box<dyn FnOnce()>) {
         crate::defer::hand_in(key, job);
     }
@@ -163,11 +167,21 @@ impl ide_ui_agent::DictationHost for AgentHost {
         &self,
         dictation: &ide_ui_agent::Dictation,
         text: &objc2_app_kit::NSTextView,
-        notice: Rc<dyn Fn(&str) -> bool>,
+        field: Rc<dyn ide_ui_agent::DictatedField>,
     ) {
         if let Some(mic) = dictation.kept.downcast_ref::<ide_ui_dictation::Mic>() {
-            ide_ui_dictation::register(Rc::new(Composer(notice)), text, mic, &dictation.line);
+            ide_ui_dictation::register(Rc::new(Composer(field)), text, mic, &dictation.line);
         }
+    }
+
+    #[cfg(feature = "dictation")]
+    fn is_dictating(&self, text: &objc2_app_kit::NSTextView) -> bool {
+        ide_ui_dictation::is_dictating_in(&crate::dictation::on::state(), text)
+    }
+
+    #[cfg(feature = "dictation")]
+    fn send_dictation(&self, text: &objc2_app_kit::NSTextView) -> bool {
+        ide_ui_dictation::send_in(&crate::dictation::on::state(), text)
     }
 
     #[cfg(feature = "dictation")]
@@ -178,11 +192,23 @@ impl ide_ui_agent::DictationHost for AgentHost {
 
 /// An agent tab's composer as a field that dictation goes into, which shows a notice in its workspace once it closed.
 #[cfg(feature = "dictation")]
-struct Composer(Rc<dyn Fn(&str) -> bool>);
+struct Composer(Rc<dyn ide_ui_agent::DictatedField>);
 
 #[cfg(feature = "dictation")]
 impl ide_ui_dictation::DictationField for Composer {
     fn notice(&self, text: &str) -> bool {
-        (self.0)(text)
+        self.0.notice(text)
+    }
+
+    fn is_open(&self) -> bool {
+        self.0.is_open()
+    }
+
+    fn changed(&self) {
+        self.0.changed();
+    }
+
+    fn send(&self) {
+        self.0.send();
     }
 }

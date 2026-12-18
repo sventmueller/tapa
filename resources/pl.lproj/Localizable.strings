@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Wygeneruj ponownie";
 "Neu kopieren" = "Skopiuj od nowa";
 "Neu laden" = "Wczytaj ponownie";
+"Neu starten" = "Uruchom ponownie";
 "Neu verbinden" = "Połącz ponownie";
 "Neue Agent-Sitzung" = "Nowa sesja agenta";
 "Neue Browser-Sitzung" = "Nowa sesja przeglądarki";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Brak sesji na serwerze";
 "Sitzung fortsetzen" = "Wznów sesję";
 "Sitzung neu starten" = "Uruchom ponownie sesję";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Uruchomić ponownie sesję? Polecenia i agenci nadal działający w tle zostaną zakończeni.";
 "Sitzung starten" = "Uruchom sesję";
 "Sitzung umbenennen" = "Zmień nazwę sesji";
 "Sitzung {} · Zug {}" = "Sesja {} · tura {}";

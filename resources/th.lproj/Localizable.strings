@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "สร้างใหม่";
 "Neu kopieren" = "คัดลอกใหม่";
 "Neu laden" = "โหลดซ้ำ";
+"Neu starten" = "เริ่มใหม่";
 "Neu verbinden" = "เชื่อมต่อใหม่";
 "Neue Agent-Sitzung" = "เซสชันเอเจนต์ใหม่";
 "Neue Browser-Sitzung" = "เซสชันเบราว์เซอร์ใหม่";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "ไม่มีเซสชันบนเซิร์ฟเวอร์";
 "Sitzung fortsetzen" = "ดำเนินเซสชันต่อ";
 "Sitzung neu starten" = "เริ่มเซสชันใหม่";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "เริ่มเซสชันใหม่หรือไม่ คำสั่งและเอเจนต์ที่ยังทำงานอยู่เบื้องหลังจะสิ้นสุดลง";
 "Sitzung starten" = "เริ่มเซสชัน";
 "Sitzung umbenennen" = "เปลี่ยนชื่อเซสชัน";
 "Sitzung {} · Zug {}" = "เซสชัน {} · รอบ {}";

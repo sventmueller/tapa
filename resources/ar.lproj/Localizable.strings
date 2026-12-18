@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "إعادة الإنشاء";
 "Neu kopieren" = "نسخ من جديد";
 "Neu laden" = "إعادة التحميل";
+"Neu starten" = "إعادة التشغيل";
 "Neu verbinden" = "إعادة الاتصال";
 "Neue Agent-Sitzung" = "جلسة وكيل جديدة";
 "Neue Browser-Sitzung" = "جلسة متصفح جديدة";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "الجلسة غير موجودة على الخادم";
 "Sitzung fortsetzen" = "متابعة جلسة";
 "Sitzung neu starten" = "إعادة تشغيل الجلسة";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "هل تريد إعادة تشغيل الجلسة؟ سينتهي معها ما لا يزال يعمل في الخلفية من أوامر ووكلاء.";
 "Sitzung starten" = "بدء الجلسة";
 "Sitzung umbenennen" = "إعادة تسمية الجلسة";
 "Sitzung {} · Zug {}" = "الجلسة {} · الدور {}";

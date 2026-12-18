@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Skapa igen";
 "Neu kopieren" = "Kopiera på nytt";
 "Neu laden" = "Läs in igen";
+"Neu starten" = "Starta om";
 "Neu verbinden" = "Anslut igen";
 "Neue Agent-Sitzung" = "Ny agentsession";
 "Neue Browser-Sitzung" = "Ny webbläsarsession";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Sessionen saknas på servern";
 "Sitzung fortsetzen" = "Återuppta session";
 "Sitzung neu starten" = "Starta om session";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Vill du starta om sessionen? Kommandon och agenter som fortfarande körs i bakgrunden avslutas.";
 "Sitzung starten" = "Starta session";
 "Sitzung umbenennen" = "Byt namn på session";
 "Sitzung {} · Zug {}" = "Session {} · omgång {}";

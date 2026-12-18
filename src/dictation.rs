@@ -29,11 +29,16 @@ pub(crate) mod on {
 
     const ASKED: &str = "DictationAccessibilityAsked";
 
+    /// The dictations of the app.
+    pub(crate) fn state() -> Rc<ide_ui_dictation::State> {
+        STATE.with(Rc::clone)
+    }
+
     pub(super) struct DictationHost;
 
     impl ide_ui_dictation::Host for DictationHost {
         fn state(&self) -> Rc<ide_ui_dictation::State> {
-            STATE.with(Rc::clone)
+            state()
         }
 
         fn choices(&self) -> Choices {

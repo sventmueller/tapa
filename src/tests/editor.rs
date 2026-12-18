@@ -1,6 +1,6 @@
 //! Editor tabs in a workspace's folder, and the file list and Git panel of a workspace.
 
-use ide_ui_common::workspace_host::{TabId, TabKind};
+use ide_ui_common::workspace_host::{TabId, TabKind, Tabs, Trust, Workspace};
 use ide_ui_workspaces::Panel;
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSTextInputClient, NSTextView};
@@ -15,6 +15,8 @@ pub(super) fn tests() -> Vec<Test> {
     vec![
         test!(a_file_opens_in_an_editor_tab_and_saves_what_was_typed),
         test!(a_new_file_opens_untitled_and_closes_without_asking),
+        test!(unsaved_text_out_of_view_survives_the_relief_of_memory),
+        test!(the_shared_crates_reach_a_workspaces_tabs_by_key),
         test!(an_editor_tab_comes_back_with_its_file),
         test!(the_file_list_shows_in_place_of_the_workspaces_and_goes),
         test!(the_git_panel_counts_the_changes_of_a_repository),
@@ -177,4 +179,71 @@ fn the_git_panel_counts_the_changes_of_a_repository(_mtm: MainThreadMarker) {
     until("the Git panel to count the changes", || workspace.entry().changes == 2);
     perform(Action::ToggleGit);
     settle();
+}
+
+fn unsaved_text_out_of_view_survives_the_relief_of_memory(_mtm: MainThreadMarker) {
+    let window = window();
+    let project = folder("editor-memory");
+    let file = project.join("long.txt");
+    std::fs::write(&file, "line\n".repeat(2000)).expect("a file");
+    window.open_workspace(project);
+    settle();
+    let workspace = window.selected_workspace().expect("the workspace");
+    crate::editor_tab::open_in(workspace.handle().id(), &file, false);
+    settle();
+    let tab = workspace.selected_tab().expect("the editor in front");
+    let editor = ide_ui_editor::editor_of_tab(&workspace.handle(), TabId::new(tab.id)).expect("the editor's text");
+    let text: &NSTextView = &editor;
+    // SAFETY: A string is what `insertText:replacementRange:` takes, and the range lies inside the text.
+    unsafe {
+        text.insertText_replacementRange(&ide_ui_common::util::ns("typed "), objc2_foundation::NSRange::new(0, 0))
+    };
+    settle();
+    perform(Action::NewTab);
+    settle();
+    assert_ne!(workspace.selected_tab().map(|front| front.id), Some(tab.id));
+    crate::memory::relieve(std::time::Duration::ZERO);
+    settle();
+    window.select(tab.id);
+    settle();
+    let hosted = tab.as_hosted().expect("an editor tab");
+    assert!(hosted.is_dirty(), "the text is still unsaved");
+    let kept = text.string().to_string();
+    assert!(kept.starts_with("typed line\n"), "{:?}", kept.get(..20));
+    assert_eq!(kept.lines().count(), 2000);
+    perform(Action::SaveAll);
+    until("the file to be written", || !hosted.is_dirty());
+}
+
+fn the_shared_crates_reach_a_workspaces_tabs_by_key(_mtm: MainThreadMarker) {
+    let window = window();
+    let project = folder("editor-host");
+    let file = project.join("notes.txt");
+    std::fs::write(&file, "text\n").expect("a file");
+    window.open_workspace(project.clone());
+    settle();
+    let handle = window.selected_workspace().expect("the workspace").handle();
+    assert!(handle.is_open());
+    assert_eq!(Workspace::frontmost().map(Workspace::id), Some(handle.id()));
+    assert_eq!(handle.project_root(), Some(project));
+    assert!(!handle.is_trusted(), "a new folder is not trusted");
+    crate::editor_tab::open_in(handle.id(), &file, false);
+    settle();
+    let tab = handle.selected_tab().expect("the editor in front");
+    let key = ide_ui_editor::tab_key(&file);
+    assert_eq!(handle.tab_with_key(&key), Some(tab));
+    perform(Action::NewTab);
+    settle();
+    assert_ne!(handle.selected_tab(), Some(tab));
+    assert!(handle.select_tab(&key) && !handle.select_tab("nobody"));
+    settle();
+    assert_eq!(handle.selected_tab(), Some(tab));
+    handle.rekey_tab(tab, Some("renamed".into()));
+    assert_eq!(
+        (handle.tab_with_key(&key), handle.tab_with_key("renamed")),
+        (None, Some(tab))
+    );
+    handle.close_tab(tab);
+    settle();
+    assert!(!handle.holds_tab(tab));
 }

@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Régénérer";
 "Neu kopieren" = "Recopier";
 "Neu laden" = "Recharger";
+"Neu starten" = "Redémarrer";
 "Neu verbinden" = "Reconnecter";
 "Neue Agent-Sitzung" = "Nouvelle session d’agent";
 "Neue Browser-Sitzung" = "Nouvelle session de navigateur";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Session absente du serveur";
 "Sitzung fortsetzen" = "Reprendre une session";
 "Sitzung neu starten" = "Redémarrer la session";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Redémarrer la session ? Les commandes et agents encore en cours en arrière-plan prendront fin.";
 "Sitzung starten" = "Démarrer la session";
 "Sitzung umbenennen" = "Renommer la session";
 "Sitzung {} · Zug {}" = "Session {} · tour {}";

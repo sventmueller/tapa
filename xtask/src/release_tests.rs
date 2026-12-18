@@ -63,11 +63,12 @@ fn assembled(test: &str) -> (PathBuf, PathBuf) {
     (dir, app)
 }
 
-fn signing<'a>(dir: &'a Path, notarize: bool, mount: &'a Path) -> Signing<'a> {
+fn signing<'a>(dir: &'a Path, notarize: bool, mount: &'a Path, login: &'a notary::Login) -> Signing<'a> {
     Signing {
         identity: "HASH",
         notarize,
         layout: false,
+        login,
         sparkle: dir,
         mount,
     }
@@ -86,7 +87,7 @@ fn a_dry_run_packs_the_signed_app_into_a_checked_image_without_asking_apple() {
     let (dir, app) = assembled("release-dry-run");
     let mount = dir.join("mount");
     let mut sh = Fake::new(stand_in);
-    let (image, signature) = package(&mut sh, &app, &signing(&dir, false, &mount)).unwrap();
+    let (image, signature) = package(&mut sh, &app, &signing(&dir, false, &mount, &notary::Login::profile())).unwrap();
 
     assert_eq!(image, dir.join(format!("{NAME}.dmg")));
     assert_eq!(signature, "sparkle:edSignature=\"DRY-RUN-NOT-SIGNED\" length=\"11\"");
@@ -130,7 +131,7 @@ fn a_notarized_release_staples_the_app_and_the_image_and_signs_the_image_for_spa
     let (dir, app) = assembled("release-notarized");
     let mount = dir.join("mount");
     let mut sh = Fake::new(stand_in);
-    let (image, signature) = package(&mut sh, &app, &signing(&dir, true, &mount)).unwrap();
+    let (image, signature) = package(&mut sh, &app, &signing(&dir, true, &mount, &notary::Login::profile())).unwrap();
 
     assert_eq!(signature, SIGNATURE);
     let archive = app.with_extension("zip");
@@ -177,12 +178,16 @@ fn a_rejected_notarization_fetches_the_log_and_fails() {
             (0, String::new())
         }
     });
-    let failed = notarize(&mut sh, Path::new("/x/T.dmg")).unwrap_err().to_string();
+    let failed = notary::notarize(&mut sh, &notary::Login::profile(), Path::new("/x/T.dmg"))
+        .unwrap_err()
+        .to_string();
     assert!(failed.contains("status Invalid"), "{failed}");
     assert_eq!(sh.commands[1], "xcrun notarytool log 77-ab --keychain-profile notary");
 
     let mut refused = Fake::new(|_: &Command, _: &Call| (1, r#"{"status":"Accepted"}"#.into()));
-    let failed = notarize(&mut refused, Path::new("/x/T.dmg")).unwrap_err().to_string();
+    let failed = notary::notarize(&mut refused, &notary::Login::profile(), Path::new("/x/T.dmg"))
+        .unwrap_err()
+        .to_string();
     assert!(
         failed.contains("status Accepted, notarytool exit status: 1"),
         "{failed}"
@@ -439,7 +444,8 @@ fn a_failed_check_before_the_build_says_how_to_put_it_right() {
         "{}",
         failing.commands[0]
     );
-    let login = check_notary_profile(&mut failing).unwrap_err().to_string();
+    let profile = notary::Login::profile();
+    let login = notary::check_login(&mut failing, &profile).unwrap_err().to_string();
     assert!(
         login.contains("xcrun notarytool store-credentials notary --apple-id"),
         "{login}"
@@ -448,7 +454,7 @@ fn a_failed_check_before_the_build_says_how_to_put_it_right() {
         failing.commands[1],
         "xcrun notarytool history --keychain-profile notary"
     );
-    assert!(check_notary_profile(&mut Fake::new(stand_in)).is_ok());
+    assert!(notary::check_login(&mut Fake::new(stand_in), &profile).is_ok());
 }
 
 #[test]

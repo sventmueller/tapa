@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Generați din nou";
 "Neu kopieren" = "Copiați din nou";
 "Neu laden" = "Reîncărcați";
+"Neu starten" = "Reporniți";
 "Neu verbinden" = "Reconectați";
 "Neue Agent-Sitzung" = "Sesiune de agent nouă";
 "Neue Browser-Sitzung" = "Sesiune de browser nouă";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Sesiunea lipsește de pe server";
 "Sitzung fortsetzen" = "Reluați sesiunea";
 "Sitzung neu starten" = "Reporniți sesiunea";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Reporniți sesiunea? Comenzile și agenții care încă rulează în fundal se vor încheia.";
 "Sitzung starten" = "Porniți sesiunea";
 "Sitzung umbenennen" = "Redenumiți sesiunea";
 "Sitzung {} · Zug {}" = "Sesiunea {} · runda {}";

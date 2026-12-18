@@ -187,6 +187,7 @@ steps! {
     }
     "dictation (Lowspeak, only in a build with the feature `dictation`, such as `cargo xtask selftest \"<steps>\" --release`; stand-ins for microphone, engine and keychain, never the real ones)" {
         "dictate:<text>" => Run::Act(|text| dictation::run("dictate", text)), "dictates into the field with the focus through ⌃⌥D's action, the stand-in answering `text`; give it a `wait:1500`";
+        "dictatesend:<text>" => Run::Act(|text| dictation::run("dictatesend", text)), "dictates into the composer of the agent tab in front and ends the recording with its send button, which sends the stand-in's `text`";
         "dictatefail:<nospeech|nokey|nomodel>" => Run::Act(|how| dictation::run("dictatefail", how)), "ends the next dictation that way";
         "dictatecancel:" => Run::Act(|argument| dictation::run("dictatecancel", argument)), "starts one and cancels it with Esc";
         "dictation:<name>" => Run::Probe(|name| dictation::run("dictation", name)), "the field's controls, the menu action, the keys kept, the choices the engine reads, fn";

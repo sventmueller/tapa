@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Rigenera";
 "Neu kopieren" = "Copia di nuovo";
 "Neu laden" = "Ricarica";
+"Neu starten" = "Riavvia";
 "Neu verbinden" = "Riconnetti";
 "Neue Agent-Sitzung" = "Nuova sessione agente";
 "Neue Browser-Sitzung" = "Nuova sessione browser";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Sessione mancante sul server";
 "Sitzung fortsetzen" = "Riprendi sessione";
 "Sitzung neu starten" = "Riavvia sessione";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Riavviare la sessione? I comandi e gli agenti ancora in esecuzione in background termineranno.";
 "Sitzung starten" = "Avvia sessione";
 "Sitzung umbenennen" = "Rinomina sessione";
 "Sitzung {} · Zug {}" = "Sessione {} · turno {}";

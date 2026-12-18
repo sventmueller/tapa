@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Torna a generar";
 "Neu kopieren" = "Torna a copiar";
 "Neu laden" = "Torna a carregar";
+"Neu starten" = "Reinicia";
 "Neu verbinden" = "Torna a connectar";
 "Neue Agent-Sitzung" = "Sessió d’agent nova";
 "Neue Browser-Sitzung" = "Sessió de navegador nova";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "La sessió no és al servidor";
 "Sitzung fortsetzen" = "Continua una sessió";
 "Sitzung neu starten" = "Reinicia la sessió";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Vols reiniciar la sessió? Les ordres i els agents que encara s’executen en segon pla s’acabaran.";
 "Sitzung starten" = "Engega la sessió";
 "Sitzung umbenennen" = "Canvia el nom de la sessió";
 "Sitzung {} · Zug {}" = "Sessió {} · torn {}";

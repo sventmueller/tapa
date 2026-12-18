@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Volver a generar";
 "Neu kopieren" = "Copiar de nuevo";
 "Neu laden" = "Volver a cargar";
+"Neu starten" = "Reiniciar";
 "Neu verbinden" = "Volver a conectar";
 "Neue Agent-Sitzung" = "Nueva sesión de agente";
 "Neue Browser-Sitzung" = "Nueva sesión de navegador";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "La sesión no está en el servidor";
 "Sitzung fortsetzen" = "Continuar una sesión";
 "Sitzung neu starten" = "Reiniciar sesión";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "¿Reiniciar la sesión? Los comandos y agentes que aún se ejecutan en segundo plano terminarán.";
 "Sitzung starten" = "Arrancar la sesión";
 "Sitzung umbenennen" = "Renombrar sesión";
 "Sitzung {} · Zug {}" = "Sesión {} · turno {}";

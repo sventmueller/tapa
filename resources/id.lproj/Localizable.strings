@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Buat Ulang";
 "Neu kopieren" = "Salin Ulang";
 "Neu laden" = "Muat Ulang";
+"Neu starten" = "Mulai Ulang";
 "Neu verbinden" = "Sambungkan Ulang";
 "Neue Agent-Sitzung" = "Sesi Agen Baru";
 "Neue Browser-Sitzung" = "Sesi Browser Baru";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Sesi tidak ada di server";
 "Sitzung fortsetzen" = "Lanjutkan Sesi";
 "Sitzung neu starten" = "Mulai Ulang Sesi";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Mulai ulang sesi? Perintah dan agen yang masih berjalan di latar belakang akan berakhir.";
 "Sitzung starten" = "Mulai Sesi";
 "Sitzung umbenennen" = "Ubah Nama Sesi";
 "Sitzung {} · Zug {}" = "Sesi {} · giliran {}";

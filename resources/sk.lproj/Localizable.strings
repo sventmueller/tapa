@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Vygenerovať znova";
 "Neu kopieren" = "Skopírovať znova";
 "Neu laden" = "Znova načítať";
+"Neu starten" = "Reštartovať";
 "Neu verbinden" = "Znova pripojiť";
 "Neue Agent-Sitzung" = "Nová relácia agenta";
 "Neue Browser-Sitzung" = "Nová relácia prehliadača";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Relácia na serveri chýba";
 "Sitzung fortsetzen" = "Pokračovať v relácii";
 "Sitzung neu starten" = "Reštartovať reláciu";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Reštartovať reláciu? Príkazy a agenti, ktorí ešte bežia na pozadí, sa tým ukončia.";
 "Sitzung starten" = "Spustiť reláciu";
 "Sitzung umbenennen" = "Premenovať reláciu";
 "Sitzung {} · Zug {}" = "Relácia {} · kolo {}";

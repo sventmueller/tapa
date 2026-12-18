@@ -77,8 +77,8 @@ release-notarized: check audit ## The current version: Developer ID, notarized b
 	cargo xtask coverage --check
 	cargo xtask release --notarize
 
-deploy: ## Notarize the next version, commit it in Cargo.toml, upload the draft, push main and its tag, then publish the release; ARGS=--minor raises the minor version, ARGS=--major the major version, ARGS=--again publishes the current version anew (owner's word only)
-	cargo xtask deploy $(ARGS)
+deploy: ## Notarize the next version, commit it in Cargo.toml, upload the draft, push main and its tag, then publish the release; runs on its own in the background and writes target/deploy.log; ARGS=--minor raises the minor version, ARGS=--major the major version, ARGS=--again publishes the current version anew (owner's word only)
+	cargo xtask deploy --background $(ARGS)
 
 fuzz: ## The fuzz targets of the parsers the app runs, which live with their crates in Dango (E204): Dango's make fuzz with them, FUZZ_SECONDS each (60 by default); make deploy runs it
 	$(MAKE) -C ../dango fuzz ARGS="restore terminal scan graphics procargs git_refs git_files git_output git_config diff claude_stream codex_messages acp_messages opencode_events framing archive listing"

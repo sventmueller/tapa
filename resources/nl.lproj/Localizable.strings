@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Genereer opnieuw";
 "Neu kopieren" = "Opnieuw kopiëren";
 "Neu laden" = "Laad opnieuw";
+"Neu starten" = "Herstart";
 "Neu verbinden" = "Maak opnieuw verbinding";
 "Neue Agent-Sitzung" = "Nieuwe agentsessie";
 "Neue Browser-Sitzung" = "Nieuwe browsersessie";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Sessie ontbreekt op de server";
 "Sitzung fortsetzen" = "Sessie hervatten";
 "Sitzung neu starten" = "Herstart sessie";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Sessie herstarten? Opdrachten en agents die nog op de achtergrond draaien, worden beëindigd.";
 "Sitzung starten" = "Start sessie";
 "Sitzung umbenennen" = "Wijzig naam van sessie";
 "Sitzung {} · Zug {}" = "Sessie {} · beurt {}";

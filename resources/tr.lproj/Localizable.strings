@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Yeniden Oluştur";
 "Neu kopieren" = "Yeniden kopyala";
 "Neu laden" = "Yeniden Yükle";
+"Neu starten" = "Yeniden Başlat";
 "Neu verbinden" = "Yeniden Bağlan";
 "Neue Agent-Sitzung" = "Yeni Ajan Oturumu";
 "Neue Browser-Sitzung" = "Yeni Tarayıcı Oturumu";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Oturum sunucuda yok";
 "Sitzung fortsetzen" = "Oturumu Sürdür";
 "Sitzung neu starten" = "Oturumu Yeniden Başlat";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Oturum yeniden başlatılsın mı? Arka planda hâlâ çalışan komutlar ve ajanlar sona erer.";
 "Sitzung starten" = "Oturumu Başlat";
 "Sitzung umbenennen" = "Oturumun Adını Değiştir";
 "Sitzung {} · Zug {}" = "Oturum {} · Tur {}";

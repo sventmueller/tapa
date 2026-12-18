@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "다시 생성";
 "Neu kopieren" = "다시 복사";
 "Neu laden" = "다시 불러오기";
+"Neu starten" = "재시작";
 "Neu verbinden" = "다시 연결";
 "Neue Agent-Sitzung" = "새로운 에이전트 세션";
 "Neue Browser-Sitzung" = "새로운 브라우저 세션";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "서버에 세션이 없음";
 "Sitzung fortsetzen" = "세션 재개";
 "Sitzung neu starten" = "세션 재시작";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "세션을 재시작할까요? 백그라운드에서 아직 실행 중인 명령과 에이전트가 종료됩니다.";
 "Sitzung starten" = "세션 시작";
 "Sitzung umbenennen" = "세션 이름 변경";
 "Sitzung {} · Zug {}" = "세션 {} · 턴 {}";

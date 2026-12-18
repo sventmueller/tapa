@@ -179,6 +179,21 @@ pub(crate) fn quit() {
     ENDED.with(|ended| ended.borrow_mut().extend(sessions));
     ide_ui_agent::quit();
     ide_ui_agent::wait_for_writes(WRITES_LIMIT);
+    wait_for_outboxes();
+}
+
+/// Closing a tab hands the prompts that had not gone out to the upkeep lane, whose one thread works in order.
+pub(crate) fn wait_for_outboxes() {
+    let (written, all) = std::sync::mpsc::channel();
+    let queued = ide_core::lane::UPKEEP.try_run(move || {
+        let _ = written.send(());
+    });
+    if queued.is_err() || all.recv_timeout(WRITES_LIMIT).is_err() {
+        ide_core::diag::report(
+            "keeping the prompts that have not gone out",
+            "not done when the app quit",
+        );
+    }
 }
 
 /// How long quitting waits for the threads' index to reach the disk.

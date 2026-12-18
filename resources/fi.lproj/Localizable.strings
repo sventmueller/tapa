@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Luo uudelleen";
 "Neu kopieren" = "Kopioi uudelleen";
 "Neu laden" = "Lataa uudelleen";
+"Neu starten" = "Käynnistä uudelleen";
 "Neu verbinden" = "Yhdistä uudelleen";
 "Neue Agent-Sitzung" = "Uusi agenttiistunto";
 "Neue Browser-Sitzung" = "Uusi selainistunto";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Istunto puuttuu palvelimelta";
 "Sitzung fortsetzen" = "Jatka istuntoa";
 "Sitzung neu starten" = "Käynnistä istunto uudelleen";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Käynnistetäänkö istunto uudelleen? Taustalla vielä käynnissä olevat komennot ja agentit päättyvät.";
 "Sitzung starten" = "Käynnistä istunto";
 "Sitzung umbenennen" = "Nimeä istunto uudelleen";
 "Sitzung {} · Zug {}" = "Istunto {} · vuoro {}";

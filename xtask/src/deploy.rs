@@ -34,6 +34,9 @@ const fn github_path(address: &'static str) -> &'static str {
         Err(_) => panic!("the repository's address is not UTF-8"),
     }
 }
+/// Runs the deploy in a session of its own and returns at once.
+const BACKGROUND: &str = "--background";
+
 const MANIFEST: &str = "deployment.json";
 
 #[derive(Deserialize, Serialize)]
@@ -169,7 +172,19 @@ pub(crate) struct Host<'a> {
 
 /// Normal builds and a standalone notarization never change the version.
 pub(crate) fn deploy(args: &[String]) -> Result<(), Error> {
-    let options = Options::parse(args)?;
+    let (own, rest): (Vec<&String>, Vec<&String>) = args
+        .iter()
+        .partition(|arg| [BACKGROUND, detached::WORKER].contains(&arg.as_str()));
+    let rest: Vec<String> = rest.into_iter().cloned().collect();
+    let options = Options::parse(&rest)?;
+    if let Some(own) = own.first() {
+        let rest: Vec<&str> = rest.iter().map(String::as_str).collect();
+        return if *own == BACKGROUND {
+            detached::start(&rest)
+        } else {
+            detached::work(&rest)
+        };
+    }
     let mut notarize = |sh: &mut dyn Shell, version: &str| {
         let options = release::Options {
             notarize: true,

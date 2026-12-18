@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "Vytvořit znovu";
 "Neu kopieren" = "Zkopírovat znovu";
 "Neu laden" = "Znovu načíst";
+"Neu starten" = "Restartovat";
 "Neu verbinden" = "Znovu připojit";
 "Neue Agent-Sitzung" = "Nová relace agenta";
 "Neue Browser-Sitzung" = "Nová relace prohlížeče";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "Relace na serveru chybí";
 "Sitzung fortsetzen" = "Pokračovat v relaci";
 "Sitzung neu starten" = "Restartovat relaci";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "Restartovat relaci? Příkazy a agenti, kteří ještě běží na pozadí, tím skončí.";
 "Sitzung starten" = "Spustit relaci";
 "Sitzung umbenennen" = "Přejmenovat relaci";
 "Sitzung {} · Zug {}" = "Relace {} · kolo {}";

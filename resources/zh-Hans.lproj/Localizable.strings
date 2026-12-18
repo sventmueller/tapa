@@ -1146,6 +1146,7 @@
 "Neu erzeugen" = "重新生成";
 "Neu kopieren" = "重新复制";
 "Neu laden" = "重新载入";
+"Neu starten" = "重新启动";
 "Neu verbinden" = "重新连接";
 "Neue Agent-Sitzung" = "新建智能体会话";
 "Neue Browser-Sitzung" = "新建浏览器会话";
@@ -1440,6 +1441,7 @@
 "Sitzung fehlt auf dem Server" = "服务器上缺少会话";
 "Sitzung fortsetzen" = "恢复会话";
 "Sitzung neu starten" = "重新启动会话";
+"Sitzung neu starten? Befehle und Agenten, die im Hintergrund noch laufen, enden dabei." = "要重新启动会话吗？仍在后台运行的命令和智能体将随之结束。";
 "Sitzung starten" = "启动会话";
 "Sitzung umbenennen" = "重新命名会话";
 "Sitzung {} · Zug {}" = "会话 {} · 第 {} 轮";
