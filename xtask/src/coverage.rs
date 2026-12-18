@@ -62,6 +62,7 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
         }
         println!("coverage at or above every floor of {FLOORS}");
     }
+    let _ = std::fs::write(target_dir().join("llvm-cov-target/.measurement-complete"), []);
     Ok(())
 }
 
@@ -88,6 +89,8 @@ fn measure(root: &Path, export: &Path) -> Result<(), String> {
         .env("PATH", path)
         .env("RUSTUP_TOOLCHAIN", &toolchain)
         .env("CARGO_TARGET_DIR", target_dir().join("llvm-cov-target"))
+        .env("CARGO_BUILD_BUILD_DIR", target_dir().join("llvm-cov-target"))
+        .env("CARGO_INCREMENTAL", "0")
         .env_remove("CARGO")
         .env_remove("RUSTC")
         .env_remove("RUSTC_WRAPPER")

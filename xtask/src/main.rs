@@ -91,6 +91,13 @@ fn main() -> ExitCode {
         Some("sweep") => sweep::sweep(&args[1..]),
         _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps>|--list | selftest-suite [<name>] | selftest-docs [--check] | esctest … | icon | structure | toolchain | coverage [--check] [--raise] | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major|--again] [--skip-checks] | tap | seed <worktree>|--hook | size [--app <bundle>] [--dsyms <folder>] | size-accept | sweep [--dry-run]".into()),
     };
+    // Notify a local cache manager without making the build depend on it.
+    if matches!(args.first().map(String::as_str), Some("coverage" | "deploy" | "release" | "ci" | "dmg" | "appstore"))
+        && let Some(home) = std::env::home_dir()
+        && home.join(".cargo/svenos/cargo_build_gc.py").is_file()
+    {
+        let _ = std::fs::File::create(home.join("Library/Caches/svenos-cargo/request"));
+    }
     match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
