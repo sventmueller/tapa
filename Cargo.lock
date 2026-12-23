@@ -4757,7 +4757,7 @@ dependencies = [
 
 [[package]]
 name = "tapa"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "block2",
  "dispatch2",
@@ -4821,7 +4821,7 @@ dependencies = [
 
 [[package]]
 name = "term-config"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "ide-browser",
  "ide-core",
@@ -4834,7 +4834,7 @@ dependencies = [
 
 [[package]]
 name = "term-config-sync"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "block2",
  "ide-core",
@@ -4851,14 +4851,14 @@ dependencies = [
 
 [[package]]
 name = "term-product"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "term-workspace-hack",
 ]
 
 [[package]]
 name = "term-seal"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "ide-core",
  "objc2-core-foundation",
@@ -4868,7 +4868,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-panes"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "ide-core",
  "ide-layout",
@@ -4880,7 +4880,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-settings"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "block2",
  "ide-acp",
@@ -4906,7 +4906,7 @@ dependencies = [
 
 [[package]]
 name = "term-window-state"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "ide-core",
  "ide-restore",
@@ -4917,7 +4917,7 @@ dependencies = [
 
 [[package]]
 name = "term-workspace-hack"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "objc2-security",
  "once_cell",
@@ -5744,7 +5744,7 @@ checksum = "9440ea3e5aeabb0ac63af70daf835274065238cdd0cec83418f417eae38bacee"
 
 [[package]]
 name = "xtask"
-version = "1.0.33"
+version = "1.0.34"
 dependencies = [
  "roxmltree 0.21.2",
  "serde",
