@@ -1,11 +1,11 @@
 //! The shape rules of the sources: no Rust file over 1000 lines, no type over the bounds of [`crate::shape`], the
 //! product's name only in `term-product` (E19), no dependency that no code uses, every method the Objective-C runtime
-//! calls guarded ([`crate::callbacks`]), the gate of the crates shared with Dango ([`crate::shared`]) and the calls they
+//! calls guarded ([`crate::callbacks`]), every file written whole ([`crate::file_writes`]), the gate of the crates shared with Dango ([`crate::shared`]) and the calls they
 //! need of their host ([`crate::host_duties`]).
 
 use std::path::{Path, PathBuf};
 
-use crate::root;
+use crate::{Error, files, root};
 
 const MOST_LINES: usize = 1000;
 
@@ -32,14 +32,14 @@ fn files_with(dir: &Path, extensions: &[&str], into: &mut Vec<PathBuf>) {
     }
 }
 
-pub(crate) fn check() -> Result<(), String> {
+pub(crate) fn check() -> Result<(), Error> {
     let mut files = Vec::new();
     for dir in ["src", "crates", "xtask"] {
         rust_files(&root().join(dir), &mut files);
     }
     let mut broken = Vec::new();
     for file in &files {
-        let text = std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))?;
+        let text = files::read_to_string(file)?;
         let lines = text.lines().count();
         if lines > MOST_LINES {
             broken.push(format!("{}: {lines} lines, at most {MOST_LINES}", file.display()));
@@ -48,6 +48,7 @@ pub(crate) fn check() -> Result<(), String> {
     broken.extend(crate::shape::broken(&root(), &files)?);
     broken.extend(product_names()?);
     broken.extend(crate::callbacks::broken(&root(), &files)?);
+    broken.extend(crate::file_writes::broken(&root(), &files)?);
     broken.extend(crate::deps::unused()?);
     broken.extend(crate::shared::broken()?);
     broken.extend(crate::host_duties::broken()?);
@@ -55,12 +56,12 @@ pub(crate) fn check() -> Result<(), String> {
         println!("structure: {} files fine", files.len());
         Ok(())
     } else {
-        Err(broken.join("\n"))
+        Err(broken.join("\n").into())
     }
 }
 
 /// Outside `term-product` (E19), in code or in a shell script, comments aside.
-fn product_names() -> Result<Vec<String>, String> {
+fn product_names() -> Result<Vec<String>, Error> {
     let mut files = Vec::new();
     for dir in ["src", "crates"] {
         files_with(&root().join(dir), &["rs", "sh", "zsh", "bash", "fish"], &mut files);
@@ -68,7 +69,7 @@ fn product_names() -> Result<Vec<String>, String> {
     let own = root().join("crates/term-product");
     let mut broken = Vec::new();
     for file in files.iter().filter(|file| !file.starts_with(&own)) {
-        let text = std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))?;
+        let text = files::read_to_string(file)?;
         let comment = if file.extension().is_some_and(|ext| ext == "rs") {
             "//"
         } else {

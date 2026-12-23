@@ -1,7 +1,7 @@
-## Agenti
-- Zavihek Claude, ki ni viden, ne ustavi več ukazov in agentov, ki še tečejo v ozadju; doslej jih je Tapa lahko končal po treh minutah.
-- Kar napišete, medtem ko Codex dela, gre takoj v potekajoči krog, namesto da bi čakalo na njegov konec, tako kot pri Claude Code.
-- Sporočila, ki še niso bila poslana, in osnutek v vnosnem polju se ohranijo, ko končate Tapa, in so ob naslednjem zagonu spet tam.
-- Preden se seja znova zažene, na primer ob preklopu peskovnika ali previjanju nazaj, Tapa vpraša, če se v ozadju še izvajajo ukazi ali agenti.
-- Gumb za pošiljanje deluje tudi med narekovanjem: konča narekovanje in pošlje besedilo, takoj ko je pripravljeno.
-- Preverjeno s Claude Code 2.1.352, Codex 0.179.0 in OpenCode 2.6.4.
+- S trenutno aplikacijo za iPhone lahko v terminalih Tapa pritiskate posamezne tipke, prilepite besedilo in programe prekinete s Ctrl-C. Slika prihaja prek iClouda s približno sekundo zamika.
+- Zapiranje terminala na iPhonu ga zdaj zares zapre, obnovljeni terminal pa se tam odpre takoj.
+- Poškodovana datoteka z nastavitvami aplikacije Tapa ne ponastavi več na privzete vrednosti, Tapa pa ne prepiše več lastnih nastavitev in seznamov, ki jih ne more prebrati.
+- Slike, ki jih vrnejo orodja agenta, na primer posnetki zaslona, se prikažejo pod svojo kartico in se odprejo v veliki velikosti.
+- Shranjevanje ne prepiše več tega, kar je drug program, na primer agent, v istem trenutku zapisal v isto datoteko.
+- Hooki, nastavljeni v konfiguraciji Git, se v mapah, ki jim ne zaupate, ne izvajajo več.
+- Preverjeno s Claude Code 2.1.357, Codex 0.180.0 in OpenCode 2.6.7.

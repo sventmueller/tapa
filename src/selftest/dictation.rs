@@ -5,7 +5,7 @@
 mod on {
     use std::time::Duration;
 
-    use ide_ui_dictation::selftest::{self as probe, Answer};
+    use ide_ui_dictation::probe::{self as probe, Answer};
     use lowspeak::models::ApiProvider;
     use lowspeak::transcription::error::TranscriptionError;
     use objc2::MainThreadMarker;
@@ -66,7 +66,7 @@ mod on {
             result: Ok(text.to_string()),
         }]);
         tab.focus_composer();
-        let before = tab.probe().send_enabled();
+        let before = ide_ui_agent::probe::tab(&tab).send_enabled();
         ide_ui_dictation::toggle(mtm);
         ide_core::main_after(RECORDING, move || {
             let Some(tab) = super::super::agent::front_agent() else {
@@ -74,7 +74,7 @@ mod on {
             };
             say!(
                 "dictatesend: send enabled before {before}, recording {}",
-                tab.probe().send_enabled()
+                ide_ui_agent::probe::tab(&tab).send_enabled()
             );
             tab.send_or_stop();
         });
@@ -116,7 +116,7 @@ mod on {
         match super::super::agent::front_agent() {
             Some(tab) => {
                 tab.focus_composer();
-                say!("composer {name}: {:?}", tab.probe().composer_text());
+                say!("composer {name}: {:?}", ide_ui_agent::probe::tab(&tab).composer_text());
             }
             None => crate::selftest::fail(format!("composer {name}: no agent tab in front")),
         }

@@ -8,6 +8,8 @@ use std::time::{Duration, Instant};
 
 use serde_json::{Map, Value, json};
 
+use crate::Error;
+
 const IDLE_REPLIES: usize = 500;
 /// As in the r/CLI table.
 const FLOOD_BYTES: usize = 140_000_000;
@@ -27,7 +29,7 @@ const IMAGE: &[u8] = b"\x1b_Ga=T,f=32,s=1,v=1,q=2;/wAA/w==\x1b\\";
 const PAUSE: Duration = Duration::from_millis(500);
 
 /// Runs the measurements and leaves `probe.json` or `probe.err` and then `probe.done` in the folder.
-pub(crate) fn probe(args: &[String]) -> Result<(), String> {
+pub(crate) fn probe(args: &[String]) -> Result<(), Error> {
     let [program, dir, runs] = args else {
         return Err("usage: cargo xtask perf probe <program> <folder> <runs>".into());
     };
@@ -36,15 +38,15 @@ pub(crate) fn probe(args: &[String]) -> Result<(), String> {
     let outcome = measure(program, dir, runs.max(1));
     let (file, text) = match &outcome {
         Ok(value) => ("probe.json", value.to_string()),
-        Err(error) => ("probe.err", error.clone()),
+        Err(error) => ("probe.err", error.to_string()),
     };
-    std::fs::write(dir.join(file), text).map_err(|e| e.to_string())?;
-    std::fs::write(dir.join("probe.done"), "").map_err(|e| e.to_string())?;
+    crate::files::write(dir.join(file), text)?;
+    crate::files::write(dir.join("probe.done"), "")?;
     outcome.map(|_| ())
 }
 
 /// The trickle runs once per seven runs, as each of its runs already averages over `TRICKLE_SECONDS`.
-fn measure(program: &str, dir: &Path, runs: usize) -> Result<Value, String> {
+fn measure(program: &str, dir: &Path, runs: usize) -> Result<Value, Error> {
     let pid = terminal(program)?;
     // Some terminals start the program before their window has its size, and resize it a moment later.
     let wanted = format!("{} {}", crate::perf::ROWS, crate::perf::COLUMNS);
@@ -58,7 +60,8 @@ fn measure(program: &str, dir: &Path, runs: usize) -> Result<Value, String> {
         return Err(format!(
             "the terminal has {} rows and columns, not {wanted}; its window did not open at the protocol's size",
             size.trim()
-        ));
+        )
+        .into());
     }
     let _keyboard = Keyboard::raw()?;
     let mut tty = tty()?;
@@ -109,11 +112,11 @@ fn measure(program: &str, dir: &Path, runs: usize) -> Result<Value, String> {
     }))
 }
 
-fn read(dir: &Path, name: &str) -> Result<Vec<u8>, String> {
-    std::fs::read(dir.join(format!("{name}.txt"))).map_err(|e| e.to_string())
+fn read(dir: &Path, name: &str) -> Result<Vec<u8>, Error> {
+    crate::files::read(dir.join(format!("{name}.txt")))
 }
 
-fn terminal(program: &str) -> Result<u32, String> {
+fn terminal(program: &str) -> Result<u32, Error> {
     let mut pid = std::process::id();
     while pid > 1 {
         pid = ps(pid, "ppid=")?
@@ -127,10 +130,10 @@ fn terminal(program: &str) -> Result<u32, String> {
             return Ok(pid);
         }
     }
-    Err(format!("the probe does not run inside {program}"))
+    Err(format!("the probe does not run inside {program}").into())
 }
 
-fn ps(pid: u32, format: &str) -> Result<String, String> {
+fn ps(pid: u32, format: &str) -> Result<String, Error> {
     let output = Command::new("ps")
         .args(["-o", format, "-p", &pid.to_string()])
         .output()
@@ -143,7 +146,7 @@ fn ps(pid: u32, format: &str) -> Result<String, String> {
 struct Keyboard(String);
 
 impl Keyboard {
-    fn raw() -> Result<Keyboard, String> {
+    fn raw() -> Result<Keyboard, Error> {
         let saved = stty(&["-g"])?;
         stty(&["-icanon", "-echo", "min", "1", "time", "0"])?;
         Ok(Keyboard(saved.trim().to_string()))
@@ -156,7 +159,7 @@ impl Drop for Keyboard {
     }
 }
 
-fn stty(args: &[&str]) -> Result<String, String> {
+fn stty(args: &[&str]) -> Result<String, Error> {
     let output = Command::new("stty")
         .args(args)
         .stdin(tty()?)
@@ -164,20 +167,20 @@ fn stty(args: &[&str]) -> Result<String, String> {
         .output()
         .map_err(|e| e.to_string())?;
     if !output.status.success() {
-        return Err(format!("stty {args:?} failed"));
+        return Err(format!("stty {args:?} failed").into());
     }
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
 }
 
-fn tty() -> Result<File, String> {
-    File::options()
+fn tty() -> Result<File, Error> {
+    Ok(File::options()
         .read(true)
         .write(true)
         .open("/dev/tty")
-        .map_err(|e| e.to_string())
+        .map_err(|e| e.to_string())?)
 }
 
-fn settle(tty: &mut File, pause: Duration) -> Result<(), String> {
+fn settle(tty: &mut File, pause: Duration) -> Result<(), Error> {
     tty.write_all(b"\x1b[0m\x1b[2J\x1b[H").map_err(|e| e.to_string())?;
     reply(tty)?;
     std::thread::sleep(pause);
@@ -185,7 +188,7 @@ fn settle(tty: &mut File, pause: Duration) -> Result<(), String> {
 }
 
 /// Everything written before the question has been processed once the answer arrives.
-fn reply(tty: &mut File) -> Result<Duration, String> {
+fn reply(tty: &mut File) -> Result<Duration, Error> {
     let asked = Instant::now();
     tty.write_all(b"\x1b[c").map_err(|e| e.to_string())?;
     let mut answer = Vec::new();
@@ -204,7 +207,7 @@ fn reply(tty: &mut File) -> Result<Duration, String> {
     }
 }
 
-fn swallow(tty: &mut File, data: &[u8]) -> Result<Duration, String> {
+fn swallow(tty: &mut File, data: &[u8]) -> Result<Duration, Error> {
     let started = Instant::now();
     for chunk in data.chunks(64 * 1024) {
         tty.write_all(chunk).map_err(|e| e.to_string())?;
@@ -214,17 +217,17 @@ fn swallow(tty: &mut File, data: &[u8]) -> Result<Duration, String> {
 }
 
 /// Relies on `settle` leaving the cursor on the first row.
-fn leave_image(tty: &mut File) -> Result<(), String> {
+fn leave_image(tty: &mut File) -> Result<(), Error> {
     let rows = usize::try_from(crate::perf::ROWS).map_err(|e| e.to_string())?;
     tty.write_all(&[IMAGE, &b"\n".repeat(rows)].concat())
         .map_err(|e| e.to_string())?;
     reply(tty).map(drop)
 }
 
-fn flood(tty: &mut File, data: &[u8]) -> Result<Vec<Duration>, String> {
+fn flood(tty: &mut File, data: &[u8]) -> Result<Vec<Duration>, Error> {
     let mut writer = self::tty()?;
     std::thread::scope(|scope| {
-        let pouring = scope.spawn(move || -> Result<(), String> {
+        let pouring = scope.spawn(move || -> Result<(), Error> {
             let mut left = FLOOD_BYTES;
             for chunk in data.chunks(16 * 1024).cycle() {
                 if left == 0 {
@@ -249,7 +252,7 @@ fn flood(tty: &mut File, data: &[u8]) -> Result<Vec<Duration>, String> {
 }
 
 /// In percent of one core.
-fn trickle(tty: &mut File, pid: u32) -> Result<f64, String> {
+fn trickle(tty: &mut File, pid: u32) -> Result<f64, Error> {
     let line = format!(
         "{}\n",
         "steady output at a quarter thousand lines per second ".repeat(2)
@@ -270,17 +273,18 @@ fn trickle(tty: &mut File, pid: u32) -> Result<f64, String> {
 }
 
 /// In seconds, to the hundredth as `ps` reports it.
-fn cpu(pid: u32) -> Result<f64, String> {
+fn cpu(pid: u32) -> Result<f64, Error> {
     let text = ps(pid, "time=")?;
-    text.trim()
+    Ok(text
+        .trim()
         .split(':')
         .try_fold(0.0, |total, part| part.parse::<f64>().map(|value| total * 60.0 + value))
-        .map_err(|_| format!("unreadable CPU time {text:?}"))
+        .map_err(|_| format!("unreadable CPU time {text:?}"))?)
 }
 
 /// The physical footprint (what Activity Monitor shows as memory, macOS's nearest to Linux's PSS) and the resident
 /// size of `pid`, in bytes.
-fn memory(pid: u32) -> Result<Value, String> {
+fn memory(pid: u32) -> Result<Value, Error> {
     let output = Command::new("footprint")
         .args(["-f", "bytes", "-p", &pid.to_string()])
         .output()

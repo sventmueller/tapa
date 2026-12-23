@@ -4,14 +4,15 @@
 use std::cell::Cell;
 
 use ide_core::guarded;
+use ide_ui_common::workspace_host::{TabId, WindowId};
 use objc2::rc::Retained;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{NSWindow, NSWindowDelegate};
 use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSUndoManager};
 
 pub(crate) struct Ivars {
-    pub(crate) window: u64,
-    pub(crate) tab: Option<u64>,
+    pub(crate) window: WindowId,
+    pub(crate) tab: Option<TabId>,
     /// Set once the user agreed to close, so the second `windowShouldClose:` does not ask again.
     pub(crate) agreed: Cell<bool>,
     undo: Retained<NSUndoManager>,
@@ -80,7 +81,7 @@ define_class!(
 );
 
 impl Delegate {
-    pub(crate) fn new(mtm: MainThreadMarker, window: u64, tab: Option<u64>) -> Retained<Delegate> {
+    pub(crate) fn new(mtm: MainThreadMarker, window: WindowId, tab: Option<TabId>) -> Retained<Delegate> {
         let this = Self::alloc(mtm).set_ivars(Ivars {
             window,
             tab,

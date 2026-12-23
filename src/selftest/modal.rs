@@ -14,15 +14,15 @@ const SHOWN: Duration = Duration::from_millis(1500);
 
 pub(super) fn attended(on: &str) {
     match on {
-        "on" => ide_core::unattended::unset(),
-        "off" => ide_core::unattended::set(),
+        "on" => ide_ui_common::unattended::unset(),
+        "off" => ide_ui_common::unattended::set(),
         other => return crate::selftest::fail(format!("attended:{other} is not on or off")),
     }
     say!("attended {on}");
 }
 
 pub(super) fn save_as_name(path: &str) {
-    ide_ui_editor::offer_next(path.into());
+    ide_ui_editor::probe::offer_next(path.into());
 }
 
 pub(super) fn run(rest: &str, done: super::registry::Done) {

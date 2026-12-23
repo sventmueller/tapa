@@ -6,12 +6,12 @@ use std::process::Command;
 
 use serde_json::Value;
 
-use crate::root;
+use crate::{Error, files, root};
 
-pub(crate) fn check() -> Result<(), String> {
+pub(crate) fn check() -> Result<(), Error> {
     let root = root();
     let file = root.join("rust-toolchain.toml");
-    let pin = channel(&std::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?)?;
+    let pin = channel(&files::read_to_string(&file)?)?;
     let rustc = std::env::var_os("RUSTC").unwrap_or_else(|| "rustc".into());
     let compiler = stdout(Command::new(rustc).arg("-V"))?;
     let metadata = stdout(Command::new(env!("CARGO")).current_dir(&root).args([
@@ -27,31 +27,29 @@ pub(crate) fn check() -> Result<(), String> {
         println!("rustc {pin} as rust-toolchain.toml pins it, and every package's rust-version matches");
         Ok(())
     } else {
-        Err(problems.join("\n"))
+        Err(problems.join("\n").into())
     }
 }
 
-fn stdout(command: &mut Command) -> Result<String, String> {
+fn stdout(command: &mut Command) -> Result<String, Error> {
     let output = command.output().map_err(|e| format!("{command:?}: {e}"))?;
     if !output.status.success() {
-        return Err(format!(
-            "{command:?} failed: {}",
-            String::from_utf8_lossy(&output.stderr)
-        ));
+        return Err(format!("{command:?} failed: {}", String::from_utf8_lossy(&output.stderr)).into());
     }
-    String::from_utf8(output.stdout).map_err(|e| format!("{command:?}: {e}"))
+    Ok(String::from_utf8(output.stdout).map_err(|e| format!("{command:?}: {e}"))?)
 }
 
-pub(crate) fn channel(file: &str) -> Result<String, String> {
-    file.lines()
+pub(crate) fn channel(file: &str) -> Result<String, Error> {
+    Ok(file
+        .lines()
         .filter_map(|line| line.trim().strip_prefix("channel"))
         .filter_map(|rest| rest.trim().strip_prefix('='))
         .map(|value| value.trim().trim_matches('"').to_string())
         .find(|value| !value.is_empty())
-        .ok_or_else(|| "rust-toolchain.toml names no channel".to_string())
+        .ok_or_else(|| "rust-toolchain.toml names no channel".to_string())?)
 }
 
-fn packages(metadata: &str) -> Result<Vec<(String, Option<String>)>, String> {
+fn packages(metadata: &str) -> Result<Vec<(String, Option<String>)>, Error> {
     let metadata: Value = serde_json::from_str(metadata).map_err(|e| format!("cargo metadata: {e}"))?;
     let packages = metadata["packages"]
         .as_array()

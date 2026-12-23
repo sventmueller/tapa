@@ -1,5 +1,6 @@
 //! What the self-test reads of a window and sets on it as the user would.
 
+use ide_ui_common::workspace_host::{TabId, WorkspaceId};
 use objc2::rc::Retained;
 use objc2_app_kit::NSWindow;
 
@@ -33,10 +34,10 @@ impl Probe<'_> {
 
     pub(crate) fn groups_state(&self) -> Vec<String> {
         let window = self.window;
-        let mut seen: Vec<u64> = Vec::new();
+        let mut seen: Vec<TabId> = Vec::new();
         let mut lines = Vec::new();
         for workspace in window.workspaces.all() {
-            let unbuilt: Vec<u64> = workspace
+            let unbuilt: Vec<TabId> = workspace
                 .tabs()
                 .iter()
                 .filter(|tab| window.frames.waits(tab.id))
@@ -70,7 +71,7 @@ impl Probe<'_> {
                 let shown_rows = frame
                     .sidebar
                     .selected()
-                    .and_then(|id| window.workspaces.get(id))
+                    .and_then(|id| window.workspaces.get(WorkspaceId::new(id)))
                     .map(|selected| selected.name());
                 lines.push(format!(
                     "{} {} at {:.0},{:.0} {:.0}x{:.0} sidebar {} {} selects {:?}: {:?}",
@@ -90,7 +91,7 @@ impl Probe<'_> {
         lines
     }
 
-    pub(crate) fn front_group_tabs(&self) -> Vec<u64> {
+    pub(crate) fn front_group_tabs(&self) -> Vec<TabId> {
         self.window
             .front_frame()
             .map(|front| self.window.frames.group_tabs(&front))
@@ -141,7 +142,7 @@ impl Probe<'_> {
         self.window.frames.sync_group(front.tab);
     }
 
-    pub(crate) fn move_tab(&self, id: u64, index: usize) {
+    pub(crate) fn move_tab(&self, id: TabId, index: usize) {
         let Some(frame) = self.window.frames.of(id) else { return };
         let Some(group) = frame.ns().tabGroup() else { return };
         let Some(index) = tabs::drop_place(group.windows().len(), index) else {
@@ -158,7 +159,7 @@ impl Probe<'_> {
     }
 
     /// Leaves out AppKit's part of a window taking the keyboard.
-    pub(crate) fn take_key(&self, tab: u64) {
+    pub(crate) fn take_key(&self, tab: TabId) {
         self.window.tab_became_key(tab);
         if let Some(frame) = self.window.frames.of(tab) {
             toolbar::follow_agents(&frame.ns());
@@ -170,7 +171,7 @@ impl Probe<'_> {
             return;
         };
         if let Some(frame) = self.window.front_frame() {
-            frame.sidebar.drop_row(id, if to > from { to + 1 } else { to });
+            frame.sidebar.drop_row(id.get(), if to > from { to + 1 } else { to });
         }
     }
 
@@ -236,7 +237,7 @@ impl Probe<'_> {
             .is_some_and(|tab| plus_menu::choose(self.window.id(), tab, title))
     }
 
-    fn titles(&self, ids: &[u64]) -> Vec<String> {
+    fn titles(&self, ids: &[TabId]) -> Vec<String> {
         let window = self.window;
         let front = window.selected_tab_id();
         ids.iter()

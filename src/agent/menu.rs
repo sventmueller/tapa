@@ -6,6 +6,7 @@ use std::path::PathBuf;
 use ide_core::guarded;
 use ide_ui_agent::Agent;
 use ide_ui_common::util::ns;
+use ide_ui_common::workspace_host::WindowId;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -16,7 +17,7 @@ use splat_i18n::t;
 use crate::state::try_app;
 
 pub(crate) struct Ivars {
-    window: u64,
+    window: WindowId,
     agents: RefCell<Vec<Agent>>,
     button: Retained<NSMenuToolbarItem>,
 }
@@ -64,7 +65,7 @@ impl AgentMenu {
     pub(crate) fn item(
         mtm: MainThreadMarker,
         identifier: &NSString,
-        window: u64,
+        window: WindowId,
     ) -> (Retained<NSToolbarItem>, Retained<AgentMenu>) {
         let item = NSMenuToolbarItem::initWithItemIdentifier(NSMenuToolbarItem::alloc(mtm), identifier);
         let this = AgentMenu::alloc(mtm).set_ivars(Ivars {

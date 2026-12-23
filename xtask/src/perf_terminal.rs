@@ -7,7 +7,7 @@ use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
 use crate::perf::{COLUMNS, FONT, FONT_SIZE, HISTORY_LINES, ROWS};
-use crate::{home, run as execute, target_dir};
+use crate::{Error, home, run as execute, target_dir};
 
 /// Ghostty bounds its history in bytes; a cell takes eight, so this holds `HISTORY_LINES` rows of `COLUMNS` cells.
 const GHOSTTY_HISTORY_BYTES: u32 = HISTORY_LINES * COLUMNS * 8;
@@ -23,7 +23,7 @@ pub(crate) struct Terminal {
 
 impl Terminal {
     /// `tapa` for the release build, `ghostty` for the pinned Ghostty, `alacritty`, or the path of an app bundle.
-    pub(crate) fn resolve(arg: &str) -> Result<Terminal, String> {
+    pub(crate) fn resolve(arg: &str) -> Result<Terminal, Error> {
         if arg == "alacritty" {
             return alacritty();
         }
@@ -66,11 +66,11 @@ impl Terminal {
 
     /// Without a script every terminal starts as a program of its own, so the starts compare like with like; Tapa takes
     /// a script only as a file Launch Services opens.
-    pub(crate) fn launch(&self, script: Option<&Path>) -> Result<(), String> {
+    pub(crate) fn launch(&self, script: Option<&Path>) -> Result<(), Error> {
         let mut command = Command::new(&self.program);
         if let Some(bundle) = &self.bundle {
             if let Some(script) = script {
-                return Ok(execute(&mut crate::perf::open_tapa(bundle, script)?)?);
+                return execute(&mut crate::perf::open_tapa(bundle, script)?);
             }
             command.envs(crate::perf::tapa_env()?);
         }
@@ -78,16 +78,16 @@ impl Terminal {
         if let Some(script) = script {
             command.arg("-e").arg(script);
         }
-        command
+        Ok(command
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()
             .map(drop)
-            .map_err(|e| e.to_string())
+            .map_err(|e| e.to_string())?)
     }
 
-    pub(crate) fn pids(&self) -> Result<Vec<u32>, String> {
+    pub(crate) fn pids(&self) -> Result<Vec<u32>, Error> {
         let list = output(Command::new("ps").args(["-axo", "pid=,comm="]))?;
         Ok(list
             .lines()
@@ -98,7 +98,7 @@ impl Terminal {
             .collect())
     }
 
-    pub(crate) fn stop_new(&self, before: &[u32]) -> Result<(), String> {
+    pub(crate) fn stop_new(&self, before: &[u32]) -> Result<(), Error> {
         let started: Vec<u32> = self.pids()?.into_iter().filter(|pid| !before.contains(pid)).collect();
         for pid in &started {
             let _ = Command::new("kill").args(["-TERM", &pid.to_string()]).status();
@@ -115,7 +115,7 @@ impl Terminal {
     }
 
     /// The watcher runs before the launch, so its own start does not count.
-    pub(crate) fn starts(&self, runs: usize) -> Result<Vec<Duration>, String> {
+    pub(crate) fn starts(&self, runs: usize) -> Result<Vec<Duration>, Error> {
         let mut samples = Vec::new();
         for _ in 0..runs {
             let before = self.pids()?;
@@ -137,14 +137,14 @@ impl Terminal {
             let took = started.elapsed();
             self.stop_new(&before)?;
             if String::from_utf8_lossy(&shown.stdout).trim() != "shown" {
-                return Err(format!("{} showed no window within 10 s", self.name));
+                return Err(format!("{} showed no window within 10 s", self.name).into());
             }
             samples.push(took);
         }
         Ok(samples)
     }
 
-    pub(crate) fn run_script(&self, script: &Path, done: &Path, limit: Duration) -> Result<Vec<u32>, String> {
+    pub(crate) fn run_script(&self, script: &Path, done: &Path, limit: Duration) -> Result<Vec<u32>, Error> {
         crate::files::remove_if_present(done)?;
         execute(Command::new("chmod").arg("+x").arg(script))?;
         let before = self.pids()?;
@@ -155,7 +155,7 @@ impl Terminal {
         }
         self.stop_new(&before)?;
         if !done.exists() {
-            return Err(format!("{} did not finish within {} s", self.name, limit.as_secs()));
+            return Err(format!("{} did not finish within {} s", self.name, limit.as_secs()).into());
         }
         Ok(before)
     }
@@ -163,9 +163,9 @@ impl Terminal {
 
 impl Terminal {
     /// Per stage, in the order the stages came, the milliseconds after the launch of every run (`TERM_TRACE_START`).
-    pub(crate) fn trace_start(&self, runs: usize) -> Result<Vec<(String, Vec<f64>)>, String> {
+    pub(crate) fn trace_start(&self, runs: usize) -> Result<Vec<(String, Vec<f64>)>, Error> {
         if self.bundle.is_none() {
-            return Err(format!("{} has no start trace", self.name));
+            return Err(format!("{} has no start trace", self.name).into());
         }
         let mut stages: Vec<(String, Vec<f64>)> = Vec::new();
         for _ in 0..runs {
@@ -217,13 +217,14 @@ impl Terminal {
     }
 }
 
-fn alacritty() -> Result<Terminal, String> {
+fn alacritty() -> Result<Terminal, Error> {
     let program = home().join(".cache/tapa-tools/bin/alacritty");
     if !program.exists() {
         return Err(format!(
             "Alacritty is missing: cargo install alacritty --locked --root {}",
             home().join(".cache/tapa-tools").display()
-        ));
+        )
+        .into());
     }
     let version = output(Command::new(&program).arg("--version"))?;
     let options = [
@@ -241,10 +242,10 @@ fn alacritty() -> Result<Terminal, String> {
     })
 }
 
-fn output(command: &mut Command) -> Result<String, String> {
+fn output(command: &mut Command) -> Result<String, Error> {
     let out = command.output().map_err(|e| e.to_string())?;
     if !out.status.success() {
-        return Err(format!("{command:?} failed"));
+        return Err(format!("{command:?} failed").into());
     }
     Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
 }

@@ -1,6 +1,6 @@
 //! Editor tabs in a workspace's folder, and the file list and Git panel of a workspace.
 
-use ide_ui_common::workspace_host::{TabId, TabKind, Tabs, Trust, Workspace};
+use ide_ui_common::workspace_host::{TabKind, Tabs, Trust, Workspace};
 use ide_ui_workspaces::Panel;
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSTextInputClient, NSTextView};
@@ -31,18 +31,14 @@ fn a_file_opens_in_an_editor_tab_and_saves_what_was_typed(mtm: MainThreadMarker)
     window.open_workspace(project.clone());
     settle();
     let workspace = window.selected_workspace().expect("the workspace");
-    crate::editor_tab::open_in(
-        ide_ui_common::workspace_host::WorkspaceId::new(workspace.id),
-        &file,
-        false,
-    );
+    crate::editor_tab::open_in(workspace.id, &file, false);
     settle();
     let tab = workspace.selected_tab().expect("the editor in front");
     let hosted = tab.as_hosted().expect("an editor tab");
     assert_eq!(hosted.kind(), TabKind::File);
     assert_eq!(hosted.title(), "notes.txt");
     assert_eq!(crate::editor_tab::kept(workspace.id, &tab), Some(file.clone()));
-    let editor = ide_ui_editor::editor_of_tab(&workspace.handle(), TabId::new(tab.id)).expect("the editor's text");
+    let editor = ide_ui_editor::editor_of_tab(&workspace.handle(), tab.id).expect("the editor's text");
     let text: &NSTextView = &editor;
     assert_eq!(text.string().to_string(), "first\n");
     text.setSelectedRange(objc2_foundation::NSRange::new(0, 0));
@@ -89,11 +85,7 @@ fn an_editor_tab_comes_back_with_its_file(_mtm: MainThreadMarker) {
     window.open_workspace(project.clone());
     settle();
     let workspace = window.selected_workspace().expect("the workspace");
-    crate::editor_tab::open_in(
-        ide_ui_common::workspace_host::WorkspaceId::new(workspace.id),
-        &file,
-        false,
-    );
+    crate::editor_tab::open_in(workspace.id, &file, false);
     settle();
     let mut budget = crate::restore::Budget::new();
     let saved = window.snapshot(10, &mut budget).expect("the window is stored");
@@ -172,7 +164,9 @@ fn the_git_panel_counts_the_changes_of_a_repository(_mtm: MainThreadMarker) {
     window.open_workspace(repository);
     settle();
     let workspace = window.selected_workspace().expect("the workspace");
-    assert_eq!(workspace.entry().branch.as_deref(), Some("main"));
+    until("the branch of the workspace", || {
+        workspace.entry().branch.as_deref() == Some("main")
+    });
     perform(Action::ToggleGit);
     settle();
     assert!(workspace.panels.borrow().is_open(Panel::Git));
@@ -192,7 +186,7 @@ fn unsaved_text_out_of_view_survives_the_relief_of_memory(_mtm: MainThreadMarker
     crate::editor_tab::open_in(workspace.handle().id(), &file, false);
     settle();
     let tab = workspace.selected_tab().expect("the editor in front");
-    let editor = ide_ui_editor::editor_of_tab(&workspace.handle(), TabId::new(tab.id)).expect("the editor's text");
+    let editor = ide_ui_editor::editor_of_tab(&workspace.handle(), tab.id).expect("the editor's text");
     let text: &NSTextView = &editor;
     // SAFETY: A string is what `insertText:replacementRange:` takes, and the range lies inside the text.
     unsafe {

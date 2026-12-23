@@ -1,9 +1,9 @@
 //! The native tab groups of a window's workspaces (E20, F39); the order of a tab bar is the order of the workspace's
 //! tabs.
 
-use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::rc::Rc;
 
+use ide_ui_common::workspace_host::{TabId, TabKind, WorkspaceId};
 use objc2_foundation::NSRect;
 
 use super::frame::{Look, TabWindow};
@@ -15,8 +15,8 @@ impl Window {
     pub(super) fn attach(
         &self,
         tab: &Tab,
-        workspace: u64,
-        anchor: Option<u64>,
+        workspace: WorkspaceId,
+        anchor: Option<TabId>,
         frame: Option<NSRect>,
         look: Option<Look>,
     ) -> Rc<TabWindow> {
@@ -24,7 +24,7 @@ impl Window {
             .attach(tab, workspace, anchor, frame, look, self.selected_tab_id())
     }
 
-    pub(super) fn show_workspace(self: &Rc<Self>, id: u64, replacing: Option<Rc<TabWindow>>) {
+    pub(super) fn show_workspace(self: &Rc<Self>, id: WorkspaceId, replacing: Option<Rc<TabWindow>>) {
         let Some(workspace) = self.workspaces.get(id) else {
             return;
         };
@@ -46,7 +46,7 @@ impl Window {
         let Some(front) = rules::front(&workspace.tabs.borrow()) else {
             return;
         };
-        workspace.select_tab(TabId::new(front.id));
+        workspace.select_tab(front.id);
         self.workspaces.select(id);
         self.frames.build_waiting(&front, self.selected_tab_id());
         let Some(front_frame) = self.frames.of(front.id) else {
@@ -84,7 +84,7 @@ impl Window {
         }
     }
 
-    pub(crate) fn merge_all(&self, tab: u64) {
+    pub(crate) fn merge_all(&self, tab: TabId) {
         let Some(target) = self.frames.of(tab) else { return };
         self.sync_order();
         let Some(workspace) = self.workspaces.get(target.workspace) else {
@@ -105,7 +105,7 @@ impl Window {
         self.tabs_changed();
     }
 
-    pub(super) fn tab_became_key(&self, tab: u64) {
+    pub(super) fn tab_became_key(&self, tab: TabId) {
         if self.frames.is_arranging() {
             return;
         }
@@ -117,15 +117,15 @@ impl Window {
             self.sync_group_order(&frame);
         }
         self.workspaces.select(workspace.id);
-        workspace.select_tab(TabId::new(tab));
-        self.away.borrow_mut().came_back(workspace.id);
+        workspace.select_tab(tab);
+        self.away.borrow_mut().came_back(workspace.id.get());
         if let (Some(before), Some(own)) = (self.frames.took_key(tab), self.frames.of(tab))
             && own.groups_with(&before.ns())
         {
             own.apply(before.look());
         }
         let id = tab;
-        let tab = workspace.tabs.borrow().get(TabId::new(tab));
+        let tab = workspace.tabs.borrow().get(tab);
         if let Some(tab) = tab {
             self.start_restored_shells(&tab);
             tab.seen();
@@ -151,7 +151,7 @@ impl Window {
         }
     }
 
-    fn record_order(&self, workspace: u64, ids: &[u64]) {
+    fn record_order(&self, workspace: WorkspaceId, ids: &[TabId]) {
         if self.workspaces.arrange(workspace, ids) {
             self.tabs_changed();
         }

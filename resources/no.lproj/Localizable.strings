@@ -53,6 +53,7 @@
 "Achsen:" = "Akser:";
 "Adresse" = "Adresse";
 "Adresse des Links:" = "Lenkeadresse:";
+"Adresse für andere Sitzungen" = "Adresse for andre økter";
 "Adresse nach der Anmeldung" = "Adresse etter pålogging";
 "Adresse nicht unterstützt" = "Adressen støttes ikke";
 "Agent" = "Agent";
@@ -145,8 +146,10 @@
 "Archivieren" = "Arkiver";
 "Archiviert die Sitzung und schließt den Tab" = "Arkiverer økten og lukker fanen";
 "Art" = "Type";
+"Art der Sitzung" = "Type økt";
 "Auch den Branch {} löschen" = "Slett også branchen {}";
 "Auch den Verlauf, verschlüsselt" = "Også loggen, kryptert";
+"Auf claude.ai verbinden" = "Koble til på claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Det oppstod en feil på Macen.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Det er allerede stagede endringer på Macen. Commit dem der.";
 "Auf dem Server ausführen" = "Kjør på tjeneren";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Den lokale modellen er ikke installert. Last den ned under Diktering i Innstillinger.";
 "Das lässt sich hier nicht umschalten." = "Dette kan ikke slås av eller på her.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Bruk neste hurtigtast som trykkes; Escape avbryter";
+"Das sind zu viele Tasten auf einmal." = "Det er for mange taster på én gang.";
 "Datei außerhalb des Projekts" = "Fil utenfor prosjektet";
 "Datei behalten" = "Behold fil";
 "Datei löschen" = "Slett fil";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Tenkedybde";
 "Der Abschnitt ließ sich nicht vormerken." = "Kunne ikke stage blokken.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "Blokken, siste commit eller de stagede endringene har endret seg i mellomtiden.";
+"Der Agent arbeitet noch." = "Agenten jobber fortsatt.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agenten jobber fortsatt. Tilbakestill når den er ferdig.";
 "Der Agent beantwortet noch die letzte Frage." = "Agenten svarer fortsatt på det forrige spørsmålet.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agenten svarte ikke på {} i tide.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "Agenten har ikke bekreftet endringen ennå";
 "Der Agent hat die Antwort nicht angenommen." = "Agenten tok ikke imot svaret.";
+"Der Agent hat die Nachricht nicht angenommen." = "Agenten tok ikke imot meldingen.";
 "Der Agent ist fertig." = "Agenten er ferdig.";
+"Der Agent ist nicht erreichbar." = "Agenten kan ikke nås.";
 "Der Agent ist nicht gestartet: {}" = "Agenten har ikke startet: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Agenten kan ikke avslå forespørselen uten å stoppe.";
+"Der Agent kennt die Einstellung {} nicht." = "Agenten kjenner ikke innstillingen {}.";
 "Der Agent meldet keine Anmeldung." = "Agenten melder ingen pålogging.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Agenten husker selv det den lærer om prosjektet.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Agenten tar ikke imot flere forespørsler akkurat nå.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "Agenten reagerer ikke på å bli stoppet. Stopp en gang til for å avslutte den. Den neste meldingen fortsetter samtalen.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "Agenten reagerer ikke på å bli stoppet. Stopp en gang til for å avslutte den. Denne agenten kan ikke fortsette samtalen etterpå; den forblir synlig.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Agenten snakker protokollversjon {}, denne appen versjon 1";
 "Der Agent verlangt eine Anmeldung." = "Agenten ber deg logge på.";
 "Der Agent wartet auf deine Antwort." = "Agenten venter på svaret ditt.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "Agenten ble avsluttet. Den neste meldingen fortsetter samtalen.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "Agenten ble avsluttet. Den kan ikke fortsette denne samtalen; den neste meldingen begynner en ny.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Leverandøren for commit-meldinger trenger en nøkkel; skriv den inn i Innstillinger under «Agent».";
 "Der Anbieter hat den Schlüssel abgelehnt" = "Leverandøren avslo nøkkelen";
 "Der Anbieter hat die Anfrage abgelehnt" = "Leverandøren avslo forespørselen";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "Arbeidsordren venter på deg.";
 "Der Befehl ist inzwischen beendet." = "Kommandoen er avsluttet i mellomtiden.";
 "Der Befehl kam zu spät auf dem Mac an." = "Kommandoen kom for sent fram til Macen.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Kommandoen kunne ikke leses i sin helhet";
 "Der Befehl startete nicht: {}" = "Kommandoen startet ikke: {}";
+"Der Befehl „{}“" = "Kommandoen «{}»";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Rapporten ligger på denne Macen i {}; ingenting ble sendt.";
 "Der Bericht ließ sich nicht senden." = "Kunne ikke sende rapporten.";
 "Der Branch fehlt." = "Branchen mangler.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Datamaskinen kjører ikke programmer fra ~/.local/state; mappen er trolig montert med «noexec».";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remoten avslo pushen. Hent de nye commitene først (pull).";
 "Der Remote ist nicht erreichbar." = "Remoten kan ikke nås.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "Resten av commit-meldingen kunne ikke leses. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Nøkkelen fra Claude Console blir liggende i nøkkelringen på denne Macen.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Nøkkelen har ikke lov til å bruke denne modellen eller funksjonen";
 "Der Schlüssel fehlt" = "Nøkkelen mangler";
+"Der Schlüssel ließ sich nicht sichern: {}" = "Kunne ikke lagre nøkkelen: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Nøkkelen fra platform.openai.com blir liggende i nøkkelringen på denne Macen, og Codex får en kopi i mappen til denne kontoen.";
 "Der Schlüsselbund lehnt ab: {}" = "Nøkkelringen avslår: {}";
 "Der Server antwortet nicht." = "Tjeneren svarer ikke.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "Tjeneren kjører ikke lenger denne økten.";
 "Der Server hat zu lange nicht geantwortet." = "Tjeneren brukte for lang tid på å svare.";
 "Der Server ist nicht erreichbar." = "Tjeneren kan ikke nås.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Tjeneren er eldre enn appen: en melding der leveringen forble uklar, sendes ikke på nytt.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Tjeneren kjenner ikke denne kommandoen. Oppdater tjeneren.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Serveren bruker en annen protokollversjon enn denne appen.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Tilstanden har endret seg på Macen. Last inn på nytt.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stashen beholdes fordi bruken av den ga konflikter.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stashen har endret seg i mellomtiden. Se gjennom listen igjen og prøv på nytt.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stashen ser bare det som ligger på disken. Lagre først, slik at endringene dine blir med.";
+"Der Text darf keine Steuerzeichen enthalten." = "Teksten kan ikke inneholde kontrolltegn.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Teksten er for lang for en fil fra iPhone.";
 "Der Thread bietet diesen Modus nicht an." = "Tråden tilbyr ikke denne modusen.";
 "Der Thread hat keinen Speicherort." = "Tråden har ikke noe lagringssted.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Pålogging på {} mislyktes.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Pålogging på {} mislyktes: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Pålogging til remoten mislyktes.";
+"Die Antwort auf {} passt nicht zum Formular." = "Svaret for {} passer ikke til skjemaet.";
 "Die Antwort brach vor ihrem Ende ab" = "Svaret ble brutt av før slutten";
 "Die Antwort des Anbieters war nicht lesbar" = "Svaret fra leverandøren kunne ikke leses";
 "Die Antwort hat ihre Längengrenze erreicht." = "Svaret nådde lengdegrensen sin.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Filen er åpen på Macen med endringer som ikke er arkivert.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Filen er skrivebeskyttet på tjeneren.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Filen er utelukket og blir værende på Macen.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Filen er skadet og forblir uendret til du reparerer den.";
 "Die Datei ist binär." = "Filen er binær.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Filen er en kopi fra serveren, og ingen forbindelse til den er åpen.";
 "Die Datei ist gerade belegt." = "Filen er i bruk akkurat nå.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Filen ligger ikke i repositoryet.";
 "Die Datei ließ sich nicht löschen." = "Filen kunne ikke slettes.";
 "Die Datei lässt sich gerade nicht lesen." = "Filen kan ikke leses akkurat nå.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Filen kan ikke leses og forblir uendret.";
 "Die Datei oder der Ordner existiert nicht." = "Filen eller mappen finnes ikke.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Filen skriver ikke profilene sine som [[profile]]-tabeller; endre dem i et tekstredigeringsprogram.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Filen kommer fra en nyere versjon og forblir uendret.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Filen har i mellomtiden blitt endret et annet sted.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Modellens inndata var ikke gyldig JSON.";
+"Die Einstellung ließ sich nicht sichern." = "Innstillingen kunne ikke lagres.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Innstillingsfilen er ikke gyldig TOML og forblir som den er: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Innstillingsfilen kan ikke leses: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Innstillingsfilen kan ikke skrives: {}";
 "Die Fassung lässt sich nicht lesen." = "Versjonen kan ikke leses.";
 "Die Frage wurde abgebrochen." = "Spørsmålet ble avbrutt.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "Tillatelsesforespørselen kunne ikke leses i sin helhet";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Motparten avviste tilkoblingen.";
 "Die Installation wurde nicht bestätigt." = "Installeringen ble ikke bekreftet.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Filens tegnkoding er ukjent; den lagres aldri.";
 "Die Kopie von {} hält an" = "Kopien av {} har stanset";
+"Die Liste ist unvollständig oder veraltet. {}" = "Listen er ufullstendig eller utdatert. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Lengdegrensen for svaret kuttet inndataen; ingenting kjørte.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Meldingen kunne ikke lagres på denne Macen, så den ble ikke sendt. Kontroller den ledige plassen, og send meldingen på nytt.";
 "Die Pipeline ist fehlgeschlagen." = "Pipelinen mislyktes.";
 "Die Regel ist leer." = "Regelen er tom.";
 "Die Regel ließ sich nicht entfernen." = "Regelen kunne ikke fjernes.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Denne agenten kan ikke fortsette en økt.";
 "Dieser Agent nimmt keine Berichte an." = "Denne agenten tar ikke imot rapporter.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Denne redigeringen inneholder den siste kopien av filen. «Lagre» gjenoppretter den.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Denne oppføringen krever en nyere versjon av appen.";
 "Dieser Hook lässt sich hier nicht ändern." = "Denne hooken kan ikke endres her.";
 "Dieser Mac" = "Denne Macen";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Denne mappen er ennå ikke under versjonskontroll med Git.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Innstillinger…";
 "Einstellungsdatei:" = "Innstillingsfil:";
 "Einstellungsdateien" = "Innstillingsfiler";
+"Einstellungsquellen" = "Innstillingskilder";
 "Ende" = "Slutt";
 "Entfernen" = "Fjern";
 "Entfernen …" = "Fjern…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Det finnes ingen endringer å skrive en melding om.";
 "Es gibt schon ein Profil „{}“." = "Det finnes allerede en profil «{}».";
 "Etwa {}" = "For eksempel {}";
+"Experimentell" = "Eksperimentell";
 "Experimentelle Funktionen" = "Eksperimentelle funksjoner";
 "Experimentelle Funktionen ein- und ausschalten" = "Slå eksperimentelle funksjoner av og på";
 "Exportieren" = "Eksporter";
@@ -814,6 +843,7 @@
 "Gedacht" = "Tenkt";
 "Gedacht · {}" = "Tenkt · {}";
 "Gedächtnis und Anweisungen" = "Minne og instruksjoner";
+"Gedächtnisordner öffnen" = "Åpne minnemappe";
 "Geerbt aus den allgemeinen Einstellungen" = "Arvet fra de generelle innstillingene";
 "Geerbt von „{}“" = "Arvet fra «{}»";
 "Geerbt: {}" = "Arvet: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Tillat alltid…";
 "Immer erlauben: {}" = "Tillat alltid: {}";
 "In Arbeit" = "Pågår";
+"In Entwicklung" = "Under utvikling";
 "In Splat öffnen" = "Åpne i Splat";
 "In Standardbrowser öffnen" = "Åpne i standard nettleser";
 "In UTF-8 umwandeln (bisher {})" = "Konverter til UTF-8 (nå {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Installert";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Installert. Disse appene trenger fortsatt pålogging: {}";
 "Installiert: Version {}" = "Installert: versjon {}";
+"Interaktiv" = "Interaktiv";
 "Ja" = "Ja";
+"Jede Verwendung von {}" = "Enhver bruk av {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Hver linje kjøres umiddelbart som en egen kommando.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Enhver kommando som begynner med «{}»";
 "Jetzt neu starten" = "Start på nytt nå";
 "Kann" = "Kan";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Ingen API-nøkkel for {}. Legg den inn under Diktering i Innstillinger.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Stopp innlasting";
 "Lange Zeilen umbrechen" = "Bryt lange linjer";
 "Laufende Programme beenden?" = "Avslutte kjørende programmer?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Terminaler, agenter og arbeidsordrer som kjører, avsluttes med den.";
 "Laufzeit" = "Kjøretid";
 "Leer bleibt der Name des Ordners." = "Er feltet tomt, brukes navnet på mappen.";
 "Leeren" = "Tøm";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Endringer som ikke er staget, går tapt; filer som ikke er sporet, flyttes til papirkurven.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Endringer som ikke er staget, går tapt; filer og mapper som ikke er sporet, flyttes til papirkurven.";
 "Nicht vorhanden" = "Ikke installert";
+"Nichts gefunden" = "Ingenting funnet";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Ingenting sendt: Hemmelighetssjekken mislyktes ({}). Sjekk gitleaks, eller installer det på nytt med «{}».";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Ingenting sendt: Kanskje hemmeligheter i {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Ingenting sendt: Kanskje en hemmelighet i {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Ingen kjente kommandoer ennå";
 "Noch keine Sitzung" = "Ingen økter ennå";
 "Noch keine Suche" = "Ikke søkt ennå";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Ikke klar ennå. Codex lærer først etter noen samtaler.";
 "Noch nicht geladen" = "Ikke lastet inn ennå";
 "Noch nichts zu verdichten." = "Ingenting å komprimere ennå.";
 "Nummerierte Liste" = "Nummerert liste";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Neste treff";
 "Nächstes Lesezeichen" = "Neste bokmerke";
 "OK" = "OK";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "Det er uklart om agenten tok imot meldingen. Se i samtalen før du sender den på nytt.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "Det er uklart om kommandoen ble utført.";
 "Ob die Nachricht ankam, bleibt unklar." = "Det er fortsatt uklart om meldingen kom frem.";
 "Oben" = "Øverst";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Fjern regel";
 "Regel gespeichert" = "regel lagret";
 "Regel hinzufügen" = "Legg til regel";
+"Regel „{}“ entfernen?" = "Vil du fjerne regelen «{}»?";
 "Regeln, was der Agent ohne Frage darf" = "Regler for hva agenten kan gjøre uten å spørre";
 "Register laden" = "Last inn register";
 "Register wird geladen …" = "Laster inn registeret…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Send…";
 "Sequenzdiagramm" = "Sekvensdiagram";
 "Server entfernen" = "Fjern tjener";
+"Server für den Auto-Modus" = "Tjener for automatisk modus";
 "Server hinzufügen …" = "Legg til tjener…";
 "Server nicht gefunden" = "Fant ikke tjener";
 "Server passt nicht zur App" = "Tjeneren passer ikke til appen";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Behold økter (dager)";
 "Sitzungen laden" = "Last inn økter";
 "Sitzungen:" = "Økter:";
+"Sitzungs-ID" = "Økt-ID";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Slå skills av og på";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Språk";
 "Sprache:" = "Språk:";
 "Sprachserver" = "Språktjener";
-"Später" = "Senere";
+"Stabil" = "Stabil";
 "Stand" = "Status";
 "Stand im letzten Commit" = "Som i siste commit";
 "Standard" = "Standard";
+"Standard (empfohlen)" = "Standard (anbefalt)";
 "Standardmodell" = "Standardmodell";
 "Standardprofil für neue Sitzungen" = "Standardprofil for nye økter";
 "Start" = "Start";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "VISUELL BLOKK";
 "VISUELL ZEILE" = "VISUELL LINJE";
 "Verbieten" = "Nekt";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Koble til tjeneren i nettleseren, og klikk deretter på «Koble til på nytt» her.";
 "Verbinde mit {} …" = "Kobler til {}…";
 "Verbinden" = "Koble til";
 "Verbindet …" = "Kobler til…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Ordliste:";
 "Vollbildmodus aktivieren" = "Gå til fullskjerm";
 "Voller Zugriff" = "Full tilgang";
+"Vom Agenten nicht gemeldet" = "Ikke oppgitt av agenten";
 "Vom iPhone vertraut" = "Klarert fra iPhone";
 "Von AI erstellt, bitte prüfen" = "Skrevet av KI, kontroller den";
 "Von Tests ausgeführt" = "Kjørt av tester";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Venter";
 "Wartet auf dich" = "Venter på deg";
 "Wartet: {}" = "I kø: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Den kan ikke si akkurat nå hva som kjører i den; en omstart avslutter det.";
 "Was den Kontext füllt" = "Hva som fyller konteksten";
 "Was der Thread „{}“ geändert hat" = "Det tråden «{}» har endret";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Det du har tillatt Claude i et prosjekt med «Tillat alltid». ACP-agenter lagrer reglene sine selv, der appen verken kan se eller slette dem.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Flere commit-handlinger";
 "Weitere Elemente" = "Flere elementer";
 "Weitere Ordner" = "Andre mapper";
+"Weitere anzeigen ({})" = "Vis flere ({})";
 "Weitere {} Zeilen zeigen" = "Vis {} linjer til";
 "Weitersuchen" = "Finn neste";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Det er uklart hvilken leverandør du skal logges av. Logg av med «opencode auth logout» i Terminal.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Som systemet";
 "Wie der Anbieter" = "Leverandørens standard";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Det er ikke kjent hvordan nettsidene til {} er bygd opp. For en egen GitHub- eller GitLab-tjener hjelper en vertsregel i CI-innstillingene.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Det er ikke kjent hvordan nettsidene til {} er bygd opp. For en egen GitHub-, GitLab-, Forgejo- eller Gitea-tjener hjelper en vertsregel i CI-innstillingene.";
 "Wiederherstellen" = "Gjenopprett";
 "Wiederherstellen fehlgeschlagen" = "Gjenoppretting mislyktes";
 "Wiederherstellen:" = "Gjenopprett:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "For mange forespørsler; leverandøren bremser";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "For mange filoperasjoner venter akkurat nå. Endringene dine er ikke lagret og blir værende i editoren.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "For mange filoperasjoner venter akkurat nå. Prøv igjen om et øyeblikk.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Det var ikke mulig å fastslå hvilken underagent et spørsmål kommer fra. ({})";
 "Zugangs-Token" = "Tilgangstoken";
 "Zuletzt gemeldet: {}" = "Sist rapportert: {}";
 "Zum Anfang" = "Rull til starten";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, {} innsettinger (+), {} slettinger (−)";
 "{}, {} Einträge" = "{}, {} oppføringer";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} mill.";
+"{},{} Mrd." = "{},{} mrd.";
 "{}: Erlaubnis nötig" = "{}: tillatelse kreves";
 "{}: aus für {}" = "{}: av for {}";
 "{}: im Schlüsselbund" = "{}: i nøkkelringen";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} i {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Komprimer eldre runder til et sammendrag";
-"Älterer Server" = "Eldre tjener";
 "Ändern …" = "Endre…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Endrer filer i prosjektet og spør før skriving utenfor det eller nettverkstilgang.";
 "Änderungen" = "Endringer";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "«{}» er ikke en http- eller https-adresse.";
 "„{}“ ist nicht zusammengeführt." = "«{}» er ikke slått sammen.";
 "„{}“ liegt außerhalb des Repositorys." = "«{}» ligger utenfor repositoryet.";
+"„{}“ liegt in der Zwischenablage." = "«{}» ligger på utklippstavlen.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "«{}» kunne ikke flyttes til papirkurven: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "«{}» kan ikke lagres i {}. Fjern tegnet, eller konverter filen til UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "«{}» kan ikke leses som {}.";

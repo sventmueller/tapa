@@ -1,0 +1,8 @@
+/* German is the key in the code; this file only makes macOS offer German. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac.";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud Drive hat die Datei nicht zum Schreiben freigegeben";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud Drive hat nicht rechtzeitig geantwortet";
+"iCloud Drive ist auf diesem Mac aus." = "iCloud Drive ist auf diesem Mac aus.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner.";

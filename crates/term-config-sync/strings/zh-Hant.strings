@@ -1,0 +1,8 @@
+/* Traditional Chinese interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "同步失敗：{}。請允許取用 iCloud 雲碟，或自行選擇檔案夾。";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "同步已暫停：另一部 Mac 使用較新的版本。請在此 Mac 上更新 {}。";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "正在同步。視窗大小、麥克風、iPhone 以及描述檔的指令、資料夾和環境保留在這台 Mac 上。";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud 雲碟未釋出該檔案以供寫入";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud 雲碟未及時回應";
+"iCloud Drive ist auf diesem Mac aus." = "此 Mac 上的 iCloud 雲碟已關閉。";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "此 Mac 上的 iCloud 雲碟已關閉。請在「系統設定」中打開，或選擇一個檔案夾。";

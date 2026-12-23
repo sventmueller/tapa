@@ -23,7 +23,7 @@ fn the_recent_units_of_registry_packages_are_cloned_with_their_times_and_the_fol
     let worktree = root.join("worktree");
     let packages = HashSet::from(["serde".to_string()]);
 
-    assert_eq!(fill(&from, &to, &worktree, &packages), Ok(Some(1)));
+    assert_eq!(fill(&from, &to, &worktree, &packages).unwrap(), Some(1));
 
     let clone = to.join("debug/build/serde/faba822365272399");
     let written = |path: &Path| fs::metadata(path).unwrap().modified().unwrap();
@@ -49,8 +49,8 @@ fn the_recent_units_of_registry_packages_are_cloned_with_their_times_and_the_fol
     );
     assert_eq!(fs::read(to.join(WORKTREE)).unwrap(), worktree.as_os_str().as_bytes());
     assert_eq!(
-        fill(&from, &to, &worktree, &packages),
-        Ok(Some(0)),
+        fill(&from, &to, &worktree, &packages).unwrap(),
+        Some(0),
         "nothing is cloned twice"
     );
 }
@@ -71,7 +71,7 @@ fn a_build_in_the_main_checkout_leaves_the_worktree_to_build_its_dependencies_it
     let to = root.join("d5/df618857e9c689");
     let packages = HashSet::from(["serde".to_string()]);
 
-    assert_eq!(fill(&from, &to, &root.join("worktree"), &packages), Ok(None));
+    assert_eq!(fill(&from, &to, &root.join("worktree"), &packages).unwrap(), None);
     assert!(!to.join("debug/build").exists());
     drop(held);
 }
@@ -81,7 +81,10 @@ fn a_checkout_that_never_built_has_nothing_to_clone() {
     let root = scratch("seed-empty");
     let from = folder(&root, "ef116096e23958fb");
     let to = root.join("d5/df618857e9c689");
-    assert_eq!(fill(&from, &to, &root.join("worktree"), &HashSet::new()), Ok(Some(0)));
+    assert_eq!(
+        fill(&from, &to, &root.join("worktree"), &HashSet::new()).unwrap(),
+        Some(0)
+    );
     assert!(!to.exists());
 }
 

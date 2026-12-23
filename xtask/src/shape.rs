@@ -4,6 +4,8 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+use crate::{Error, files};
+
 pub(crate) const MOST_METHODS: usize = 100;
 
 pub(crate) const MOST_FIELDS: usize = 30;
@@ -177,11 +179,11 @@ fn count(text: &str, methods: &mut BTreeMap<String, usize>) -> Vec<(String, usiz
     wide
 }
 
-pub(crate) fn broken(root: &Path, files: &[PathBuf]) -> Result<Vec<String>, String> {
+pub(crate) fn broken(root: &Path, files: &[PathBuf]) -> Result<Vec<String>, Error> {
     let mut methods: BTreeMap<(String, String), usize> = BTreeMap::new();
     let mut broken = Vec::new();
     for file in files {
-        let text = std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))?;
+        let text = files::read_to_string(file)?;
         let krate = crate_of(root, file);
         let mut counted = BTreeMap::new();
         for (name, fields, line) in count(&text, &mut counted) {

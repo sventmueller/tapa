@@ -216,13 +216,13 @@ impl ide_ui_git::Host for GitHost {
 
     fn show_panel(&self, workspace: WorkspaceId) {
         if let Some(window) = window_of(workspace) {
-            window.set_panel_open(workspace.get(), Panel::Git, true);
+            window.set_panel_open(workspace, Panel::Git, true);
         }
     }
 
     fn set_change_count(&self, workspace: WorkspaceId, count: usize) {
         if let Some(window) = window_of(workspace) {
-            window.set_change_count(workspace.get(), count);
+            window.set_change_count(workspace, count);
             // The iPhone shows the branch, changes and ahead/behind of the last read, which only this call reports.
             ide_ui_companion::changed();
         }
@@ -243,7 +243,7 @@ pub(crate) fn install() {
 }
 
 fn window_of(workspace: WorkspaceId) -> Option<Rc<crate::window::Window>> {
-    crate::window::with_workspace(workspace.get()).map(|(window, _)| window)
+    crate::window::with_workspace(workspace).map(|(window, _)| window)
 }
 
 #[cfg(test)]

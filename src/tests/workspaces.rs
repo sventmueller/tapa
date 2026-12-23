@@ -1,4 +1,5 @@
 use ide_ui_common::workspace_host::TabKind;
+use ide_ui_common::workspace_host::{TabId, WorkspaceId};
 use ide_ui_workspaces::RowAction;
 use objc2::MainThreadMarker;
 use term_config::Action;
@@ -48,7 +49,7 @@ fn workspaces_step_in_their_order_and_wrap_around(_mtm: MainThreadMarker) {
     window.open_workspace(folder("step-a"));
     window.open_workspace(folder("step-b"));
     settle();
-    let ids: Vec<u64> = window.workspaces().iter().map(|workspace| workspace.id).collect();
+    let ids: Vec<WorkspaceId> = window.workspaces().iter().map(|workspace| workspace.id).collect();
     assert_eq!(ids.len(), 3);
     let selected = || window.selected_workspace().map(|workspace| workspace.id);
     window.select_workspace(ids[0]);
@@ -201,7 +202,7 @@ fn a_tab_opened_in_a_workspace_off_screen_waits_there_for_it(mtm: MainThreadMark
         "the workspace it opened in stays off screen"
     );
     assert_eq!(away.selected_tab().map(|tab| tab.id), Some(opened));
-    let order: Vec<u64> = away.tabs().iter().map(|tab| tab.id).collect();
+    let order: Vec<TabId> = away.tabs().iter().map(|tab| tab.id).collect();
     window.select_workspace(away.id);
     settle();
     assert_eq!(
@@ -210,7 +211,7 @@ fn a_tab_opened_in_a_workspace_off_screen_waits_there_for_it(mtm: MainThreadMark
         "it comes back with the tab in front"
     );
     let shown = window.front_ns_window().expect("a window shows");
-    let bar: Vec<u64> = shown
+    let bar: Vec<TabId> = shown
         .tabbedWindows()
         .map(|tabbed| {
             tabbed

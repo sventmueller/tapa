@@ -1,7 +1,7 @@
-## Agenti
-- Kartica Claudea koja nije vidljiva više ne zaustavlja naredbe i agente koji još rade u pozadini; dosad ih je Tapa mogao završiti nakon tri minute.
-- Ono što napišete dok Codex radi ide odmah u krug koji je u tijeku umjesto da čeka njegov kraj, kao i kod Claude Codea.
-- Poruke koje još nisu poslane i skica u polju za unos ostaju sačuvane kad zatvorite Tapa i ponovno su tu pri sljedećem pokretanju.
-- Prije nego što se sesija ponovno pokrene, primjerice kod prekidača sandboxa ili premotavanja, Tapa pita ako se u pozadini još izvode naredbe ili agenti.
-- Gumb za slanje radi i tijekom diktiranja: završava diktiranje i šalje tekst čim je spreman.
-- Provjereno s Claude Code 2.1.352, Codex 0.179.0 i OpenCode 2.6.4.
+- S trenutačnom aplikacijom za iPhone u terminalima aplikacije Tapa možete pritiskati pojedinačne tipke, lijepiti tekst i prekidati programe pomoću Ctrl-C. Slika stiže putem iClouda s kašnjenjem od otprilike jedne sekunde.
+- Zatvaranje terminala na iPhoneu sada ga doista zatvara, a vraćeni terminal ondje se odmah otvara.
+- Oštećena datoteka postavki više ne vraća aplikaciju Tapa na zadane vrijednosti, a Tapa više ne prepisuje vlastite postavke i popise koje ne može pročitati.
+- Slike koje vraćaju alati agenta, primjerice snimke zaslona, prikazuju se ispod svoje kartice i otvaraju u velikom prikazu.
+- Spremanje više ne prepisuje ono što je drugi program, primjerice agent, u istom trenutku zapisao u istu datoteku.
+- Hookovi postavljeni u konfiguraciji Gita više se ne pokreću u mapama kojima ne vjerujete.
+- Provjereno s Claude Code 2.1.357, Codex 0.180.0 i OpenCode 2.6.7.

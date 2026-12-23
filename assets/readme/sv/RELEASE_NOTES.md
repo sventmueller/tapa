@@ -1,7 +1,7 @@
-## Agenter
-- En Claude-flik som inte syns stoppar inte längre kommandon och agenter som fortfarande körs i bakgrunden; hittills kunde Tapa avsluta dem efter tre minuter.
-- Det du skriver medan Codex arbetar går direkt in i den pågående turen i stället för att vänta på att den tar slut, precis som med Claude Code.
-- Meddelanden som inte har skickats än och utkastet i inmatningsfältet finns kvar när du avslutar Tapa och är där igen vid nästa start.
-- Innan en session startar om, som vid sandlådereglaget eller en återspolning, frågar Tapa om kommandon eller agenter fortfarande körs i bakgrunden.
-- Skicka-knappen fungerar även under en diktering: den avslutar dikteringen och skickar texten så fort den är klar.
-- Kontrollerad mot Claude Code 2.1.352, Codex 0.179.0 och OpenCode 2.6.4.
+- Med den aktuella iPhone-appen trycker du på enskilda tangenter i Tapas terminaler, klistrar in text och avbryter program med Ctrl-C. Bilden följer via iCloud med ungefär en sekunds fördröjning.
+- När du stänger en terminal på iPhone stängs den nu verkligen, och en återställd terminal öppnas där direkt.
+- En skadad inställningsfil återställer inte längre Tapa till standardvärdena, och Tapa skriver inte längre över egna inställningar och listor som det inte kan läsa.
+- Bilder som en agents verktyg returnerar, till exempel skärmbilder, visas under sitt kort och kan öppnas i stort format.
+- Att spara skriver inte längre över det som ett annat program, till exempel en agent, skrev i samma fil i samma ögonblick.
+- Hookar som anges i en Git-konfiguration körs inte längre i mappar som du inte litar på.
+- Kontrollerat med Claude Code 2.1.357, Codex 0.180.0 och OpenCode 2.6.7.

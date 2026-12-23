@@ -140,10 +140,6 @@ pub(crate) mod on {
         })
     }
 
-    pub(crate) fn current() -> Choices {
-        ide_ui_dictation::Host::choices(&DictationHost)
-    }
-
     /// Lowspeak's defaults are the app's too.
     pub(crate) fn lowspeak_offer(lowspeak: &Choices) -> bool {
         !user_default(OFFERED) && *lowspeak != ide_ui_dictation::choices::defaults()

@@ -201,6 +201,7 @@ fn the_size_task_takes_only_its_options_with_their_paths() {
     assert!(
         size(&args(&["--fast"]))
             .unwrap_err()
+            .to_string()
             .starts_with("unknown argument --fast")
     );
 }

@@ -3,6 +3,8 @@
 
 use std::path::Path;
 
+use crate::{Error, files};
+
 const PAGE: &str = "render.html";
 
 pub(crate) const FORMULA_FIELD: [&str; 4] = [
@@ -12,12 +14,12 @@ pub(crate) const FORMULA_FIELD: [&str; 4] = [
     "LICENSE-mathlive",
 ];
 
-pub(crate) fn copy(splat: &Path, resources: &Path) -> Result<(), String> {
-    std::fs::create_dir_all(resources).map_err(|e| e.to_string())?;
+pub(crate) fn copy(splat: &Path, resources: &Path) -> Result<(), Error> {
+    crate::files::create_dir_all(resources)?;
     copy_file(&splat.join(PAGE), &resources.join(PAGE))?;
     let (from, to) = (splat.join("js"), resources.join("js"));
-    std::fs::create_dir_all(&to).map_err(|e| e.to_string())?;
-    for entry in std::fs::read_dir(&from).map_err(|e| format!("{}: {e}", from.display()))? {
+    crate::files::create_dir_all(&to)?;
+    for entry in files::read_dir(&from)? {
         let entry = entry.map_err(|e| format!("{}: {e}", from.display()))?;
         let name = entry.file_name().to_string_lossy().into_owned();
         if name.starts_with('.') || FORMULA_FIELD.contains(&name.as_str()) {
@@ -28,15 +30,12 @@ pub(crate) fn copy(splat: &Path, resources: &Path) -> Result<(), String> {
     crate::packing::pack_scripts(&to)
 }
 
-fn copy_any(from: &Path, to: &Path) -> Result<(), String> {
+fn copy_any(from: &Path, to: &Path) -> Result<(), Error> {
     if !from.is_dir() {
         return copy_file(from, to);
     }
-    std::fs::create_dir_all(to).map_err(|e| e.to_string())?;
-    for entry in std::fs::read_dir(from)
-        .map_err(|e| format!("{}: {e}", from.display()))?
-        .flatten()
-    {
+    crate::files::create_dir_all(to)?;
+    for entry in files::read_dir(from)?.flatten() {
         if entry.file_name() == crate::bundle::FINDER_STORE {
             continue;
         }
@@ -45,10 +44,10 @@ fn copy_any(from: &Path, to: &Path) -> Result<(), String> {
     Ok(())
 }
 
-fn copy_file(from: &Path, to: &Path) -> Result<(), String> {
-    std::fs::copy(from, to)
+fn copy_file(from: &Path, to: &Path) -> Result<(), Error> {
+    Ok(std::fs::copy(from, to)
         .map(drop)
-        .map_err(|e| format!("{}: {e}", from.display()))
+        .map_err(|e| format!("{}: {e}", from.display()))?)
 }
 
 #[cfg(test)]

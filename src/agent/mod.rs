@@ -14,8 +14,8 @@ pub(crate) use stored::rule_folders;
 
 use std::rc::Rc;
 
-use ide_ui_agent::{Agent, KeptSession};
-use ide_ui_common::workspace_host::{Workspace as Handle, WorkspaceId};
+use ide_ui_agent::Agent;
+use ide_ui_common::workspace_host::{TabId, Workspace as Handle, WorkspaceId};
 use splat_i18n::{t, tf};
 
 use crate::state::app;
@@ -43,11 +43,11 @@ pub(crate) fn config_changed() {
 }
 
 fn find(workspace: WorkspaceId) -> Option<(Rc<Window>, Rc<Workspace>)> {
-    crate::window::with_workspace(workspace.get())
+    crate::window::with_workspace(workspace)
 }
 
-fn handle(workspace: u64) -> Handle {
-    Handle::new(WorkspaceId::new(workspace))
+fn handle(workspace: WorkspaceId) -> Handle {
+    Handle::new(workspace)
 }
 
 /// The agents a new tab in `base` can run, with whether each is installed.
@@ -105,7 +105,7 @@ pub(crate) fn perform(window: &Window, action: term_config::Action) {
     }
 }
 
-pub(crate) fn shown(workspace: u64) {
+pub(crate) fn shown(workspace: WorkspaceId) {
     ide_ui_agent::show_pending(&handle(workspace));
 }
 
@@ -131,17 +131,15 @@ pub(crate) fn kept(key: &str) -> Option<String> {
 }
 
 /// The id of the reopened tab, or `None` when the session is gone.
-pub(crate) fn reopen(workspace: u64, session: &str) -> Option<u64> {
-    let kept = KeptSession {
-        session: session.to_string(),
-    };
-    let tab = ide_ui_agent::restore(&handle(workspace), &kept)?;
-    let (window, _) = find(WorkspaceId::new(workspace))?;
+pub(crate) fn reopen(workspace: WorkspaceId, session: &str) -> Option<TabId> {
+    let (window, base) = find(workspace).map(|(window, found)| (window, found.base.clone()))?;
+    let (agent, resume) = crate::restore::sessions::take(&base, session)?;
+    let tab = ide_ui_agent::restore_agent(&handle(workspace), agent, resume)?;
     Some(window.hosted_with_key(workspace, &tab.tab_key())?.id)
 }
 
-pub(crate) fn bring_forward(workspace: u64, key: &str) {
-    let Some((window, _)) = find(WorkspaceId::new(workspace)) else {
+pub(crate) fn bring_forward(workspace: WorkspaceId, key: &str) {
+    let Some((window, _)) = find(workspace) else {
         return;
     };
     if let Some(tab) = window.hosted_with_key(workspace, key) {

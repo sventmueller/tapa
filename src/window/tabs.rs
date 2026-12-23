@@ -1,9 +1,9 @@
 //! The tabs of the selected workspace and the panes of the tab in front.
 
-use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::path::PathBuf;
 use std::rc::Rc;
 
+use ide_ui_common::workspace_host::{TabId, TabKind};
 use objc2::AnyThread;
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
@@ -25,9 +25,9 @@ impl Window {
     }
 
     /// So that what opens next opens beside it.
-    pub(super) fn select_beside(&self, id: u64) -> Option<Rc<crate::workspace::Workspace>> {
+    pub(super) fn select_beside(&self, id: TabId) -> Option<Rc<crate::workspace::Workspace>> {
         let workspace = self.workspaces.of_tab(id)?;
-        workspace.select_tab(TabId::new(id));
+        workspace.select_tab(id);
         self.workspaces.select(workspace.id);
         Some(workspace)
     }
@@ -36,26 +36,27 @@ impl Window {
         open_tab(self, folder, None);
     }
 
-    pub(crate) fn select(self: &Rc<Self>, id: u64) {
+    pub(crate) fn select(self: &Rc<Self>, id: TabId) {
         let Some(workspace) = self.workspaces.of_tab(id) else {
             return;
         };
-        let tab = workspace.tabs.borrow().get(TabId::new(id));
+        let tab = workspace.tabs.borrow().get(id);
         if let Some(tab) = tab {
             self.frames.build_waiting(&tab, self.selected_tab_id());
         }
         let Some(frame) = self.frames.of(id) else {
             return;
         };
-        workspace.select_tab(TabId::new(id));
-        match tabs::bring(id, frame.is_shown(), self.frames.last_key_tab()) {
+        workspace.select_tab(id);
+        let last_key = || self.frames.last_key_tab().map(TabId::get);
+        match tabs::bring(id.get(), frame.is_shown(), last_key()) {
             Bring::Front => {
                 frame.ns().makeKeyAndOrderFront(None);
-                if tabs::needs_key(id, self.frames.last_key_tab(), self.selected_tab_id()) {
+                if tabs::needs_key(id.get(), last_key(), self.selected_tab_id().map(TabId::get)) {
                     self.tab_became_key(id);
                 }
             }
-            Bring::Swap { replacing } => self.show_workspace(workspace.id, self.frames.of(replacing)),
+            Bring::Swap { replacing } => self.show_workspace(workspace.id, self.frames.of(TabId::new(replacing))),
         }
         self.focus_active();
     }
@@ -130,7 +131,7 @@ fn open_tab(window: &Rc<Window>, folder: Option<PathBuf>, program: Option<ide_te
         .filter(|folder| folder.is_dir())
         .unwrap_or_else(|| session::start_folder(&config, None, false));
     let tab = window.make_tab(folder, program);
-    let anchor = workspace.tabs.borrow().selected_id().map(TabId::get);
+    let anchor = workspace.tabs.borrow().selected_id();
     if let Some(anchor) = anchor.and_then(|id| window.frames.of(id)) {
         window.sync_group_order(&anchor);
     }

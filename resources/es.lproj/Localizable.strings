@@ -53,6 +53,7 @@
 "Achsen:" = "Ejes:";
 "Adresse" = "Dirección";
 "Adresse des Links:" = "Dirección del enlace:";
+"Adresse für andere Sitzungen" = "Dirección para otras sesiones";
 "Adresse nach der Anmeldung" = "Dirección tras iniciar sesión";
 "Adresse nicht unterstützt" = "Dirección no compatible";
 "Agent" = "Agente";
@@ -145,8 +146,10 @@
 "Archivieren" = "Archivar";
 "Archiviert die Sitzung und schließt den Tab" = "Archiva la sesión y cierra la pestaña";
 "Art" = "Tipo";
+"Art der Sitzung" = "Tipo de sesión";
 "Auch den Branch {} löschen" = "Eliminar también la rama {}";
 "Auch den Verlauf, verschlüsselt" = "También el historial, cifrado";
+"Auf claude.ai verbinden" = "Conectar en claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Se ha producido un error en el Mac.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "En el Mac ya hay cambios preparados. Haz el commit allí.";
 "Auf dem Server ausführen" = "Ejecutar en el servidor";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "El modelo local no está instalado. Descárgalo en Ajustes, en «Dictado».";
 "Das lässt sich hier nicht umschalten." = "Esto no se puede cambiar aquí.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Usar el siguiente atajo pulsado; Escape cancela";
+"Das sind zu viele Tasten auf einmal." = "Son demasiadas teclas a la vez.";
 "Datei außerhalb des Projekts" = "Archivo fuera del proyecto";
 "Datei behalten" = "Conservar archivo";
 "Datei löschen" = "Eliminar archivo";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Razonamiento";
 "Der Abschnitt ließ sich nicht vormerken." = "No se ha podido preparar el fragmento.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "El fragmento, el último commit o los cambios preparados han cambiado entretanto.";
+"Der Agent arbeitet noch." = "El agente sigue trabajando.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "El agente sigue trabajando. Restaura cuando termine.";
 "Der Agent beantwortet noch die letzte Frage." = "El agente aún está respondiendo a la última pregunta.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "El agente no ha respondido a tiempo a {}.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "El agente aún no ha confirmado el cambio";
 "Der Agent hat die Antwort nicht angenommen." = "El agente no aceptó la respuesta.";
+"Der Agent hat die Nachricht nicht angenommen." = "El agente no ha aceptado el mensaje.";
 "Der Agent ist fertig." = "El agente ha terminado.";
+"Der Agent ist nicht erreichbar." = "No se puede acceder al agente.";
 "Der Agent ist nicht gestartet: {}" = "El agente no se ha iniciado: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "El agente no puede rechazar la solicitud sin detenerse.";
+"Der Agent kennt die Einstellung {} nicht." = "El agente no conoce el ajuste {}.";
 "Der Agent meldet keine Anmeldung." = "El agente no indica ningún inicio de sesión.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "El agente recuerda por sí solo lo que aprende sobre el proyecto.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "El agente no acepta más solicitudes en este momento.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "El agente no reacciona a la detención. Detenlo otra vez para finalizarlo. El siguiente mensaje continúa la conversación.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "El agente no reacciona a la detención. Detenlo otra vez para finalizarlo. Este agente no puede continuar la conversación después; seguirá visible.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "El agente usa la versión {} del protocolo; esta app, la versión 1";
 "Der Agent verlangt eine Anmeldung." = "El agente necesita que inicies sesión.";
 "Der Agent wartet auf deine Antwort." = "El agente espera tu respuesta.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "El agente se ha finalizado. El siguiente mensaje continúa la conversación.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "El agente se ha finalizado. No puede continuar esta conversación; el siguiente mensaje empieza una nueva.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "El proveedor de los mensajes de commit necesita una clave; introdúcela en Ajustes, en «Agente».";
 "Der Anbieter hat den Schlüssel abgelehnt" = "El proveedor ha rechazado la clave";
 "Der Anbieter hat die Anfrage abgelehnt" = "El proveedor ha rechazado la solicitud";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "La orden de trabajo te está esperando.";
 "Der Befehl ist inzwischen beendet." = "El comando ya ha terminado.";
 "Der Befehl kam zu spät auf dem Mac an." = "El comando llegó demasiado tarde al Mac.";
+"Der Befehl ließ sich nicht vollständig lesen" = "No se pudo leer el comando completo";
 "Der Befehl startete nicht: {}" = "El comando no se ha iniciado: {}";
+"Der Befehl „{}“" = "El comando «{}»";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "El informe está en este Mac en {}; no se ha enviado nada.";
 "Der Bericht ließ sich nicht senden." = "No se ha podido enviar el informe.";
 "Der Branch fehlt." = "Falta la rama.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "El ordenador no ejecuta programas desde ~/.local/state; probablemente la carpeta está montada con «noexec».";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "El remoto ha rechazado el push. Primero obtén sus commits nuevos (Pull).";
 "Der Remote ist nicht erreichbar." = "No se puede acceder al remoto.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "No se ha podido leer el resto del mensaje del commit. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "La clave de la Claude Console se queda en el llavero de este Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "La clave no puede usar este modelo o esta función";
 "Der Schlüssel fehlt" = "Falta la clave";
+"Der Schlüssel ließ sich nicht sichern: {}" = "No se ha podido guardar la clave: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "La clave de platform.openai.com se queda en el llavero de este Mac, y Codex recibe una copia en la carpeta de esta cuenta.";
 "Der Schlüsselbund lehnt ab: {}" = "El llavero lo rechaza: {}";
 "Der Server antwortet nicht." = "El servidor no responde.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "El servidor ya no ejecuta esta sesión.";
 "Der Server hat zu lange nicht geantwortet." = "El servidor ha tardado demasiado en responder.";
 "Der Server ist nicht erreichbar." = "No se puede acceder al servidor.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "El servidor es más antiguo que la app: un mensaje cuya entrega quedó sin aclarar no se vuelve a enviar.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "El servidor no conoce este comando. Actualiza el servidor.";
 "Der Server spricht eine andere Protokollversion als diese App." = "El servidor usa una versión del protocolo distinta de la de esta app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "El estado ha cambiado en el Mac. Vuelve a cargar.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "El stash se conserva porque al aplicarlo hubo conflictos.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "El stash ha cambiado mientras tanto. Revisa la lista de nuevo y vuelve a intentarlo.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "El stash solo ve lo que está en el disco. Guarda primero para que se incluyan tus cambios.";
+"Der Text darf keine Steuerzeichen enthalten." = "El texto no puede contener caracteres de control.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "El texto es demasiado largo para un archivo desde el iPhone.";
 "Der Thread bietet diesen Modus nicht an." = "El hilo no ofrece este modo.";
 "Der Thread hat keinen Speicherort." = "El hilo no tiene ninguna ubicación donde guardarse.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "No se ha podido iniciar sesión en {}.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "No se ha podido iniciar sesión en {}: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "No se ha podido iniciar sesión en el remoto.";
+"Die Antwort auf {} passt nicht zum Formular." = "La respuesta para {} no corresponde al formulario.";
 "Die Antwort brach vor ihrem Ende ab" = "La respuesta se ha cortado antes de terminar";
 "Die Antwort des Anbieters war nicht lesbar" = "No se ha podido leer la respuesta del proveedor";
 "Die Antwort hat ihre Längengrenze erreicht." = "La respuesta ha alcanzado su límite de longitud.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "El archivo está abierto en el Mac con cambios sin guardar.";
 "Die Datei ist auf dem Server schreibgeschützt." = "El archivo es de solo lectura en el servidor.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "El archivo está excluido y se queda en el Mac.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "El archivo está dañado y no se modificará hasta que lo repares.";
 "Die Datei ist binär." = "El archivo es binario.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "El archivo es una copia del servidor y no hay ninguna conexión abierta con él.";
 "Die Datei ist gerade belegt." = "El archivo está en uso en este momento.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "El archivo no está en el repositorio.";
 "Die Datei ließ sich nicht löschen." = "No se ha podido eliminar el archivo.";
 "Die Datei lässt sich gerade nicht lesen." = "Ahora mismo no se puede leer el archivo.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "No se puede leer el archivo y no se modificará.";
 "Die Datei oder der Ordner existiert nicht." = "El archivo o la carpeta no existe.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "El archivo no escribe sus perfiles como tablas [[profile]]; modifícalos en un editor de texto.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "El archivo procede de una versión más reciente y no se modificará.";
 "Die Datei wurde inzwischen außerhalb geändert." = "El archivo se ha modificado fuera del editor mientras tanto.";
 "Die Eingabe des Modells war kein gültiges JSON." = "La entrada del modelo no era un JSON válido.";
+"Die Einstellung ließ sich nicht sichern." = "No se ha podido guardar el ajuste.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "El archivo de ajustes no es un TOML válido y se deja como está: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "No se puede leer el archivo de ajustes: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "No se puede escribir el archivo de ajustes: {}";
 "Die Fassung lässt sich nicht lesen." = "No se puede leer la versión.";
 "Die Frage wurde abgebrochen." = "Se ha cancelado la pregunta.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "No se pudo leer la solicitud de permiso completa";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "El otro extremo ha rechazado la conexión.";
 "Die Installation wurde nicht bestätigt." = "No se ha confirmado la instalación.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "La codificación del archivo es desconocida; nunca se guarda.";
 "Die Kopie von {} hält an" = "La copia de {} está en pausa";
+"Die Liste ist unvollständig oder veraltet. {}" = "La lista está incompleta o desactualizada. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "El límite de longitud de la respuesta ha cortado la entrada; no se ha ejecutado nada.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "No se ha podido guardar el mensaje en este Mac, por lo que no se ha enviado. Comprueba el espacio libre y vuelve a enviar el mensaje.";
 "Die Pipeline ist fehlgeschlagen." = "El pipeline ha fallado.";
 "Die Regel ist leer." = "La regla está vacía.";
 "Die Regel ließ sich nicht entfernen." = "No se pudo eliminar la regla.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Este agente no puede continuar una sesión.";
 "Dieser Agent nimmt keine Berichte an." = "Este agente no acepta informes.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Este editor contiene la última copia del archivo. «Guardar» la restaura.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Esta entrada necesita una versión más reciente de la app.";
 "Dieser Hook lässt sich hier nicht ändern." = "Este hook no se puede cambiar aquí.";
 "Dieser Mac" = "Este Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Esta carpeta aún no tiene control de versiones con Git.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Ajustes…";
 "Einstellungsdatei:" = "Archivo de ajustes:";
 "Einstellungsdateien" = "Archivos de ajustes";
+"Einstellungsquellen" = "Orígenes de los ajustes";
 "Ende" = "Fin";
 "Entfernen" = "Eliminar";
 "Entfernen …" = "Eliminar…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "No hay cambios sobre los que escribir un mensaje.";
 "Es gibt schon ein Profil „{}“." = "Ya existe un perfil «{}».";
 "Etwa {}" = "Por ejemplo {}";
+"Experimentell" = "Experimental";
 "Experimentelle Funktionen" = "Funciones experimentales";
 "Experimentelle Funktionen ein- und ausschalten" = "Activar y desactivar funciones experimentales";
 "Exportieren" = "Exportar";
@@ -814,6 +843,7 @@
 "Gedacht" = "Pensamiento";
 "Gedacht · {}" = "Pensamiento · {}";
 "Gedächtnis und Anweisungen" = "Memoria e instrucciones";
+"Gedächtnisordner öffnen" = "Abrir carpeta de memoria";
 "Geerbt aus den allgemeinen Einstellungen" = "Heredado de los ajustes generales";
 "Geerbt von „{}“" = "Heredado de «{}»";
 "Geerbt: {}" = "Heredado: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Permitir siempre…";
 "Immer erlauben: {}" = "Permitir siempre: {}";
 "In Arbeit" = "En curso";
+"In Entwicklung" = "En desarrollo";
 "In Splat öffnen" = "Abrir en Splat";
 "In Standardbrowser öffnen" = "Abrir en el navegador por omisión";
 "In UTF-8 umwandeln (bisher {})" = "Convertir a UTF-8 (ahora {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Instalados";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Instalado. Estas apps aún necesitan un inicio de sesión: {}";
 "Installiert: Version {}" = "Instalado: versión {}";
+"Interaktiv" = "Interactiva";
 "Ja" = "Sí";
+"Jede Verwendung von {}" = "Cualquier uso de {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Cada línea se ejecuta de inmediato como un comando propio.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Cualquier comando que empiece por «{}»";
 "Jetzt neu starten" = "Reiniciar ahora";
 "Kann" = "Puede";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "No hay ninguna clave de API para {}. Introdúcela en Ajustes, en «Dictado».";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Detener carga";
 "Lange Zeilen umbrechen" = "Ajustar líneas largas";
 "Laufende Programme beenden?" = "¿Terminar los programas en ejecución?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Los terminales, agentes y órdenes de trabajo en curso terminan con él.";
 "Laufzeit" = "Duración";
 "Leer bleibt der Name des Ordners." = "Si lo dejas vacío, se usa el nombre de la carpeta.";
 "Leeren" = "Borrar";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Los cambios no preparados se perderán y los archivos sin seguimiento irán a la papelera.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Los cambios no preparados se perderán y los archivos y carpetas sin seguimiento irán a la papelera.";
 "Nicht vorhanden" = "No instalado";
+"Nichts gefunden" = "No se ha encontrado nada";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "No se ha enviado nada: ha fallado la búsqueda de secretos ({}). Revisa gitleaks o reinstálalo con «{}».";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "No se ha enviado nada: posibles secretos en {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "No se ha enviado nada: posible secreto en {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Aún no se conoce ningún comando";
 "Noch keine Sitzung" = "Aún no hay sesiones";
 "Noch keine Suche" = "Aún no hay ninguna búsqueda";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Aún no está lista. Codex aprende solo después de varias conversaciones.";
 "Noch nicht geladen" = "Aún no se ha cargado";
 "Noch nichts zu verdichten." = "Aún no hay nada que compactar.";
 "Nummerierte Liste" = "Lista numerada";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Siguiente coincidencia";
 "Nächstes Lesezeichen" = "Marcador siguiente";
 "OK" = "Aceptar";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "No está claro si el agente ha aceptado el mensaje. Consulta la conversación antes de volver a enviarlo.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "No está claro si se ha ejecutado el comando.";
 "Ob die Nachricht ankam, bleibt unklar." = "No está claro si el mensaje ha llegado.";
 "Oben" = "Arriba";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Eliminar regla";
 "Regel gespeichert" = "regla guardada";
 "Regel hinzufügen" = "Añadir una regla";
+"Regel „{}“ entfernen?" = "¿Eliminar la regla «{}»?";
 "Regeln, was der Agent ohne Frage darf" = "Reglas sobre lo que el agente puede hacer sin preguntar";
 "Register laden" = "Cargar registro";
 "Register wird geladen …" = "Cargando el registro…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Enviar…";
 "Sequenzdiagramm" = "Diagrama de secuencia";
 "Server entfernen" = "Eliminar servidor";
+"Server für den Auto-Modus" = "Servidor del modo automático";
 "Server hinzufügen …" = "Añadir servidor…";
 "Server nicht gefunden" = "No se ha encontrado el servidor";
 "Server passt nicht zur App" = "El servidor no es compatible con la app";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Conservar sesiones (días)";
 "Sitzungen laden" = "Cargar sesiones";
 "Sitzungen:" = "Sesiones:";
+"Sitzungs-ID" = "ID de sesión";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Activar y desactivar skills";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Lenguaje";
 "Sprache:" = "Idioma:";
 "Sprachserver" = "Servidor de lenguaje";
-"Später" = "Más tarde";
+"Stabil" = "Estable";
 "Stand" = "Estado";
 "Stand im letzten Commit" = "Estado en el último commit";
 "Standard" = "Por omisión";
+"Standard (empfohlen)" = "Por omisión (recomendado)";
 "Standardmodell" = "Modelo por omisión";
 "Standardprofil für neue Sitzungen" = "Perfil predeterminado para nuevas sesiones";
 "Start" = "Inicio";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "BLOQUE VISUAL";
 "VISUELL ZEILE" = "LÍNEA VISUAL";
 "Verbieten" = "Denegar";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Conecta el servidor en el navegador y haz clic después aquí en «Volver a conectar».";
 "Verbinde mit {} …" = "Conectando con {}…";
 "Verbinden" = "Conectar";
 "Verbindet …" = "Conectando…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Vocabulario:";
 "Vollbildmodus aktivieren" = "Entrar en pantalla completa";
 "Voller Zugriff" = "Acceso completo";
+"Vom Agenten nicht gemeldet" = "El agente no lo indica";
 "Vom iPhone vertraut" = "De confianza desde el iPhone";
 "Von AI erstellt, bitte prüfen" = "Escrito por IA, revísalo";
 "Von Tests ausgeführt" = "Ejecutado por pruebas";
@@ -1694,6 +1736,7 @@
 "Wartet" = "En espera";
 "Wartet auf dich" = "Esperándote";
 "Wartet: {}" = "En cola: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Ahora mismo no puede decir todo lo que se ejecuta en él; un reinicio lo termina.";
 "Was den Kontext füllt" = "Qué llena el contexto";
 "Was der Thread „{}“ geändert hat" = "Lo que ha cambiado el hilo «{}»";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Lo que permitiste a Claude en un proyecto con «Permitir siempre». Los agentes ACP guardan sus reglas ellos mismos, donde la app no puede verlas ni eliminarlas.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Más acciones de commit";
 "Weitere Elemente" = "Más elementos";
 "Weitere Ordner" = "Otras carpetas";
+"Weitere anzeigen ({})" = "Mostrar más ({})";
 "Weitere {} Zeilen zeigen" = "Mostrar {} líneas más";
 "Weitersuchen" = "Buscar siguiente";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "No está claro de qué proveedor cerrar sesión. Cierra sesión con «opencode auth logout» en Terminal.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Como el sistema";
 "Wie der Anbieter" = "Según el proveedor";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "No se sabe cómo están estructuradas las páginas web de {}. Para un servidor de GitHub o GitLab propio, ayuda una regla de host en los ajustes de CI.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "No se sabe cómo están estructuradas las páginas web de {}. Para un servidor de GitHub, GitLab, Forgejo o Gitea propio, ayuda una regla de host en los ajustes de CI.";
 "Wiederherstellen" = "Restaurar";
 "Wiederherstellen fehlgeschlagen" = "No se ha podido restaurar";
 "Wiederherstellen:" = "Restaurar:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Demasiadas solicitudes; el proveedor está limitando la velocidad";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Ahora mismo hay demasiadas operaciones de archivo en espera. Tus cambios no se han guardado y se quedan en el editor.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Ahora mismo hay demasiadas operaciones de archivo en espera. Vuelve a intentarlo en un momento.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "No se ha podido determinar a qué subagente pertenece una pregunta. ({})";
 "Zugangs-Token" = "Token de acceso";
 "Zuletzt gemeldet: {}" = "Último informe: {}";
 "Zum Anfang" = "Ir al principio";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, {} inserciones (+), {} eliminaciones (−)";
 "{}, {} Einträge" = "{}, {} entradas";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} M";
+"{},{} Mrd." = "{},{} mil M";
 "{}: Erlaubnis nötig" = "{}: se necesita permiso";
 "{}: aus für {}" = "{}: desactivado para {}";
 "{}: im Schlüsselbund" = "{}: en el llavero";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} en {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Compactar los turnos anteriores en un resumen";
-"Älterer Server" = "Servidor más antiguo";
 "Ändern …" = "Cambiar…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Cambia archivos del proyecto y pregunta antes de escribir fuera de él o acceder a la red.";
 "Änderungen" = "Cambios";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "«{}» no es una dirección http ni https.";
 "„{}“ ist nicht zusammengeführt." = "La rama «{}» no está fusionada.";
 "„{}“ liegt außerhalb des Repositorys." = "«{}» está fuera del repositorio.";
+"„{}“ liegt in der Zwischenablage." = "«{}» está en el portapapeles.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "No se ha podido trasladar «{}» a la papelera: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "«{}» no se puede guardar en {}. Elimina el carácter o convierte el archivo a UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "«{}» no se puede leer como {}.";

@@ -345,6 +345,30 @@ mod tests {
         assert_eq!(ctr(&key, &iv, &plain).unwrap(), hex("601ec313775789a5b7a7f504bbf3d228"));
     }
 
+    #[test]
+    fn every_error_says_what_failed() {
+        for (error, said) in [
+            (SealError::Damaged, "damaged or sealed with another key"),
+            (
+                SealError::System("CCCryptorUpdate", -4300),
+                "CCCryptorUpdate failed with status -4300",
+            ),
+            (SealError::Waiting, "has not answered yet"),
+            (SealError::LaneRefused, "took no question"),
+            (SealError::Broken, "asking the keychain failed"),
+            (
+                SealError::DamagedKey {
+                    length: 5,
+                    call: "SecItemAdd",
+                    status: -61,
+                },
+                "a damaged key of 5 bytes, which SecItemAdd could not replace (status -61)",
+            ),
+        ] {
+            assert!(error.to_string().contains(said), "{error}");
+        }
+    }
+
     fn hex(text: &str) -> Vec<u8> {
         (0..text.len())
             .step_by(2)

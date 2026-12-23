@@ -1,0 +1,8 @@
+/* Arabic interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "فشلت المزامنة: {}. اسمح بالوصول إلى iCloud Drive أو اختر المجلد بنفسك.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "المزامنة متوقفة مؤقتًا: يستخدم جهاز Mac آخر إصدارًا أحدث. حدّث {} على جهاز Mac هذا.";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "تجري المزامنة. يبقى حجم النافذة والميكروفون وiPhone وأوامر الملفات الشخصية ومجلداتها وبيئتها على جهاز Mac هذا.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "لم يحرّر iCloud Drive الملف للكتابة";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "لم يستجب iCloud Drive في الوقت المحدد";
+"iCloud Drive ist auf diesem Mac aus." = "تم إيقاف iCloud Drive على جهاز Mac هذا.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "تم إيقاف iCloud Drive على جهاز Mac هذا. شغّله في إعدادات النظام، أو اختر مجلدًا.";

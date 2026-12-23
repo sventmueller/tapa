@@ -3,6 +3,7 @@
 use std::path::{Path, PathBuf};
 
 use ide_terminal::Foreground;
+use ide_ui_common::workspace_host::TabId;
 use ide_ui_terminal::palette::Entry;
 use ide_ui_workspaces::model::short_folder;
 use objc2_app_kit::NSApplication;
@@ -16,7 +17,7 @@ mod search;
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Destination {
     Pane(u64),
-    Tab(u64),
+    Tab(TabId),
     File(ide_ui_common::workspace_host::WorkspaceId, PathBuf),
 }
 
@@ -32,12 +33,10 @@ impl Destination {
                 }
             }
             Self::File(workspace, path) => {
-                if let Some((window, _)) = crate::window::with_workspace(workspace.get())
-                    && window
-                        .selected_workspace()
-                        .is_none_or(|front| front.id != workspace.get())
+                if let Some((window, _)) = crate::window::with_workspace(workspace)
+                    && window.selected_workspace().is_none_or(|front| front.id != workspace)
                 {
-                    window.select_workspace(workspace.get());
+                    window.select_workspace(workspace);
                 }
                 crate::editor_tab::open_in(workspace, &path, false);
             }
@@ -85,7 +84,7 @@ pub(crate) fn bring_forward(view: u64) {
     select(&window, tab.id);
 }
 
-fn select(window: &std::rc::Rc<Window>, tab: u64) {
+fn select(window: &std::rc::Rc<Window>, tab: TabId) {
     window.select(tab);
     if let Some(ns_window) = window.front_ns_window() {
         ns_window.makeKeyAndOrderFront(None);
@@ -248,20 +247,20 @@ mod tests {
         use Destination::{Pane, Tab};
 
         let mut editor = place(4, Some("README.md"), "/Users/me/Repos/tapa", "");
-        editor.destination = Tab(4);
+        editor.destination = Tab(TabId::new(4));
         let places = [
             place(1, None, "/Users/me/Repos/tapa", "zsh"),
             place(2, Some("Fixing the parser"), "/Users/me/Repos/dango", "claude"),
             place(3, None, "/opt/homebrew/var/log", "nvim"),
             editor,
         ];
-        assert_eq!(found("", &places), [Pane(1), Pane(2), Pane(3), Tab(4)]);
+        assert_eq!(found("", &places), [Pane(1), Pane(2), Pane(3), Tab(TabId::new(4))]);
         assert_eq!(found("parser", &places), [Pane(2)]);
         assert_eq!(found("dango", &places), [Pane(2)]);
         assert_eq!(found("homebrew", &places), [Pane(3)]);
         assert_eq!(found("claude", &places), [Pane(2)]);
         assert_eq!(found("nvim", &places), [Pane(3)]);
-        assert_eq!(found("README", &places), [Tab(4)]);
+        assert_eq!(found("README", &places), [Tab(TabId::new(4))]);
         assert_eq!(found("tapa", &places)[0], Pane(1));
         assert_eq!(found("main", &places).len(), 4);
     }

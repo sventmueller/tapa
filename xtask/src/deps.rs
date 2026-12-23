@@ -6,7 +6,7 @@ use std::process::Command;
 
 use serde_json::Value;
 
-use crate::root;
+use crate::{Error, files, root};
 
 const HACK: &str = "term-workspace-hack";
 
@@ -18,7 +18,7 @@ struct Dependency {
     kind: &'static str,
 }
 
-pub(crate) fn unused() -> Result<Vec<String>, String> {
+pub(crate) fn unused() -> Result<Vec<String>, Error> {
     let output = Command::new(env!("CARGO"))
         .current_dir(root())
         .args([
@@ -32,14 +32,14 @@ pub(crate) fn unused() -> Result<Vec<String>, String> {
         .output()
         .map_err(|e| format!("cargo metadata: {e}"))?;
     if !output.status.success() {
-        return Err(format!("cargo metadata: {}", String::from_utf8_lossy(&output.stderr)));
+        return Err(format!("cargo metadata: {}", String::from_utf8_lossy(&output.stderr)).into());
     }
     let metadata: Value = serde_json::from_slice(&output.stdout).map_err(|e| format!("cargo metadata: {e}"))?;
     let mut broken = Vec::new();
     for (dir, dependencies) in members(&metadata)? {
         let mut sources = String::new();
         for file in rust_files(&dir) {
-            sources.push_str(&std::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?);
+            sources.push_str(&files::read_to_string(&file)?);
             sources.push('\n');
         }
         for dependency in dependencies {
@@ -54,7 +54,7 @@ pub(crate) fn unused() -> Result<Vec<String>, String> {
     Ok(broken)
 }
 
-fn members(metadata: &Value) -> Result<Vec<(PathBuf, Vec<Dependency>)>, String> {
+fn members(metadata: &Value) -> Result<Vec<(PathBuf, Vec<Dependency>)>, Error> {
     let packages = metadata["packages"]
         .as_array()
         .ok_or("cargo metadata lists no packages")?;

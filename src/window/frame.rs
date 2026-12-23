@@ -5,6 +5,7 @@ use std::rc::Rc;
 
 use ide_core::guarded;
 use ide_ui_common::util::ns;
+use ide_ui_common::workspace_host::{TabId, WindowId, WorkspaceId};
 use ide_ui_workspaces::{Mark, Sidebar};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
@@ -23,9 +24,9 @@ use crate::state::app;
 pub(super) mod shell;
 
 pub(crate) struct Ivars {
-    window: u64,
+    window: WindowId,
     /// Changes as tabs trade windows in full screen.
-    tab: Cell<u64>,
+    tab: Cell<TabId>,
     stale_loop: Cell<bool>,
 }
 
@@ -103,7 +104,7 @@ impl TabNsWindow {
         }
     }
 
-    fn on_window(&self, act: impl FnOnce(&Rc<Window>, u64)) {
+    fn on_window(&self, act: impl FnOnce(&Rc<Window>, TabId)) {
         if let Some(window) = crate::window::by_id(self.ivars().window) {
             act(&window, self.ivars().tab.get());
         }
@@ -117,13 +118,13 @@ pub(crate) struct Look {
 }
 
 pub(crate) struct TabWindow {
-    pub(crate) tab: u64,
-    pub(crate) workspace: u64,
+    pub(crate) tab: TabId,
+    pub(crate) workspace: WorkspaceId,
     /// Exchanged for another tab's in a switch in full screen.
     shell: RefCell<Retained<NSWindow>>,
     delegate: Retained<Delegate>,
     /// The Tapa window the tab belongs to.
-    window: u64,
+    window: WindowId,
     /// The toolbar of the tab's window, which stays with the window when tabs trade windows in full screen.
     toolbar: RefCell<Retained<Toolbar>>,
     pub(crate) sidebar: Retained<Sidebar>,
@@ -150,8 +151,8 @@ pub(crate) struct TabWindow {
 impl TabWindow {
     pub(crate) fn new(
         mtm: MainThreadMarker,
-        window: u64,
-        (tab, workspace): (u64, u64),
+        window: WindowId,
+        (tab, workspace): (TabId, WorkspaceId),
         content: &NSView,
         frame: Option<NSRect>,
         look: Look,
@@ -389,11 +390,11 @@ fn status_dot(mtm: MainThreadMarker) -> Retained<NSImageView> {
     status
 }
 
-fn tabbing_identifier(workspace: u64) -> Retained<objc2_foundation::NSString> {
-    ns(&format!("term.workspace.{workspace}"))
+fn tabbing_identifier(workspace: WorkspaceId) -> Retained<objc2_foundation::NSString> {
+    ns(&format!("term.workspace.{}", workspace.get()))
 }
 
-fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NSRect>) -> Retained<NSWindow> {
+fn make_ns_window(mtm: MainThreadMarker, window: WindowId, tab: TabId, frame: Option<NSRect>) -> Retained<NSWindow> {
     // The sidebar runs up under the traffic lights, as in Finder and Mail.
     let style = NSWindowStyleMask::Titled
         | NSWindowStyleMask::Closable
@@ -439,8 +440,8 @@ fn make_ns_window(mtm: MainThreadMarker, window: u64, tab: u64, frame: Option<NS
 fn watch_divider(
     mtm: MainThreadMarker,
     split: &NSSplitViewController,
-    window: u64,
-    tab: u64,
+    window: WindowId,
+    tab: TabId,
 ) -> ide_ui_common::util::Observation {
     // SAFETY: AppKit sets its exported notification names when it loads and never changes them.
     let name = unsafe { objc2_app_kit::NSSplitViewDidResizeSubviewsNotification };
@@ -477,12 +478,12 @@ fn place_new(ns_window: &NSWindow, initial: NSRect) {
     geometry::fit_screen(ns_window);
 }
 
-fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sidebar>, Retained<NSView>) {
+fn make_sidebar(mtm: MainThreadMarker, window: WindowId, tab: TabId) -> (Retained<Sidebar>, Retained<NSView>) {
     let (sidebar, view) = Sidebar::new(mtm, move |workspace| {
         // Later, as the window of this sidebar leaves the screen with the workspace it showed.
         ide_core::main_soon(move || {
             if let Some(window) = crate::window::by_id(window) {
-                window.show_workspace(workspace, window.frames.of(tab));
+                window.show_workspace(WorkspaceId::new(workspace), window.frames.of(tab));
             }
         });
     });
@@ -490,7 +491,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
         // Later, as the sidebar's menu is still busy with the click.
         ide_core::main_soon(move || {
             if let Some(window) = crate::window::by_id(window) {
-                window.row_action(workspace, action);
+                window.row_action(WorkspaceId::new(workspace), action);
             }
         });
     });
@@ -498,7 +499,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
         // Later, as the field still ends its editing.
         ide_core::main_soon(move || {
             if let Some(window) = crate::window::by_id(window) {
-                window.set_workspace_name(workspace, &name);
+                window.set_workspace_name(WorkspaceId::new(workspace), &name);
             }
         });
     });
@@ -506,7 +507,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
         // Later, as the table still ends the drag.
         ide_core::main_soon(move || {
             if let Some(window) = crate::window::by_id(window) {
-                window.move_workspace(workspace, index);
+                window.move_workspace(WorkspaceId::new(workspace), index);
             }
         });
     });
@@ -516,7 +517,7 @@ fn make_sidebar(mtm: MainThreadMarker, window: u64, tab: u64) -> (Retained<Sideb
         // Later, as the table reloads the row whose switch was clicked.
         ide_core::main_soon(move || {
             if let Some(window) = crate::window::by_id(window) {
-                window.toggle_panel(workspace, panel);
+                window.toggle_panel(WorkspaceId::new(workspace), panel);
             }
         });
     });

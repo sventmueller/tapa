@@ -1,0 +1,8 @@
+/* Korean interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "동기화 실패: {}. iCloud Drive에 대한 접근을 허용하거나 폴더를 직접 선택하십시오.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "동기화 일시 정지됨: 다른 Mac이 더 최신 버전을 사용합니다. 이 Mac에서 {}을(를) 업데이트하십시오.";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "동기화 중입니다. 윈도우 크기, 마이크, iPhone 그리고 프로필의 명령, 폴더, 환경은 이 Mac에 남습니다.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud Drive가 파일 쓰기를 허용하지 않았습니다";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud Drive가 제시간에 응답하지 않았습니다";
+"iCloud Drive ist auf diesem Mac aus." = "이 Mac에서 iCloud Drive가 꺼져 있습니다.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "이 Mac에서 iCloud Drive가 꺼져 있습니다. 시스템 설정에서 켜거나 폴더를 선택하십시오.";

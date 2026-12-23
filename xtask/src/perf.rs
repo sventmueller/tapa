@@ -7,14 +7,14 @@ use std::time::{Duration, Instant};
 
 use crate::perf_terminal::Terminal;
 use crate::run as execute;
-use crate::{Shell, root, target_dir};
+use crate::{Error, Shell, files, root, target_dir};
 
 const RUNS: usize = 20;
 
 /// The Ghostty version the gate measures against (R5); raising it is a decision of its own.
 pub(crate) const GHOSTTY_PINNED: &str = "1.4.0";
 
-pub(crate) fn main(args: &[String]) -> Result<(), String> {
+pub(crate) fn main(args: &[String]) -> Result<(), Error> {
     match args.first().map(String::as_str) {
         Some("crates") | None => crates(),
         Some("start") => start(args.get(1).map_or("tapa", String::as_str)),
@@ -25,11 +25,11 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
         Some("throughput") => throughput(args.get(1).map_or("tapa", String::as_str)),
         Some(other) => Err(format!(
             "unknown perf task {other}; crates | start <terminal> | trace-start <app> | throughput <terminal> | spread | suite [--runs n] [--gate] [--baseline] <terminal>…; a terminal is tapa, ghostty, alacritty or an app's path"
-        )),
+        ).into()),
     }
 }
 
-fn crates() -> Result<(), String> {
+fn crates() -> Result<(), Error> {
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
     let dango = root().join("../dango/Cargo.toml");
     execute(Command::new(&cargo).current_dir(root()).args([
@@ -45,7 +45,7 @@ fn crates() -> Result<(), String> {
         "--ignored",
         "--test-threads=1",
     ]))?;
-    Ok(execute(Command::new(&cargo).current_dir(root()).args([
+    execute(Command::new(&cargo).current_dir(root()).args([
         "test",
         "--manifest-path",
         &dango.to_string_lossy(),
@@ -56,10 +56,10 @@ fn crates() -> Result<(), String> {
         "--ignored",
         "--nocapture",
         "ten_megabyte",
-    ]))?)
+    ]))
 }
 
-pub(crate) fn ghostty(sh: &mut dyn Shell) -> Result<PathBuf, String> {
+pub(crate) fn ghostty(sh: &mut dyn Shell) -> Result<PathBuf, Error> {
     let app = PathBuf::from("/Applications/Sonstige Apps/Ghostty.app");
     let output = sh
         .output(
@@ -73,19 +73,19 @@ pub(crate) fn ghostty(sh: &mut dyn Shell) -> Result<PathBuf, String> {
     if version != GHOSTTY_PINNED {
         return Err(format!(
             "Ghostty {version} is installed, the gate measures against {GHOSTTY_PINNED}; install that one or raise the pin"
-        ));
+        ).into());
     }
     Ok(app)
 }
 
-fn start(arg: &str) -> Result<(), String> {
+fn start(arg: &str) -> Result<(), Error> {
     let terminal = Terminal::resolve(arg)?;
     let samples = terminal.starts(RUNS)?;
     report(&format!("{}: start to first window", terminal.name), &samples)
 }
 
 /// Stage by stage (P6d).
-fn trace_start(arg: &str) -> Result<(), String> {
+fn trace_start(arg: &str) -> Result<(), Error> {
     let terminal = Terminal::resolve(arg)?;
     let stages = terminal.trace_start(RUNS)?;
     println!("{}: start, median of {RUNS} runs, ms after the launch", terminal.name);
@@ -111,7 +111,7 @@ pub(crate) const FONT: &str = "Menlo";
 pub(crate) const FONT_SIZE: u32 = 13;
 pub(crate) const HISTORY_LINES: u32 = 10_000;
 
-pub(crate) fn open_tapa(app: &std::path::Path, script: &std::path::Path) -> Result<Command, String> {
+pub(crate) fn open_tapa(app: &std::path::Path, script: &std::path::Path) -> Result<Command, Error> {
     let mut command = Command::new("open");
     command.arg("-n");
     for (name, value) in tapa_env()? {
@@ -122,32 +122,31 @@ pub(crate) fn open_tapa(app: &std::path::Path, script: &std::path::Path) -> Resu
 }
 
 /// A folder of its own for the windows, so a bench instance never touches the owner's.
-pub(crate) fn tapa_env() -> Result<[(&'static str, PathBuf); 2], String> {
+pub(crate) fn tapa_env() -> Result<[(&'static str, PathBuf); 2], Error> {
     let dir = target_dir().join("perf");
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    crate::files::create_dir_all(&dir)?;
     let settings = dir.join("tapa.toml");
-    std::fs::write(
+    crate::files::write(
         &settings,
         format!(
             "version = 1\n[font]\nfamily = \"{FONT}\"\nsize = {FONT_SIZE}\n[window]\ncolumns = {COLUMNS}\nrows = {ROWS}\nconfirm_close = false\n[terminal]\nscrollback = {HISTORY_LINES}\n"
         ),
-    )
-    .map_err(|e| e.to_string())?;
+    )?;
     Ok([("TAPA_CONFIG", settings), ("TAPA_RESTORE_DIR", fresh_restore(&dir)?)])
 }
 
 /// An instance stores its windows when it quits, and the next would restore them and measure with more windows each
 /// run.
-fn fresh_restore(dir: &Path) -> Result<PathBuf, String> {
+fn fresh_restore(dir: &Path) -> Result<PathBuf, Error> {
     let restore = dir.join("restore");
     if restore.exists() {
-        std::fs::remove_dir_all(&restore).map_err(|e| format!("{}: {e}", restore.display()))?;
+        files::remove_dir_all(&restore)?;
     }
-    std::fs::create_dir_all(&restore).map_err(|e| format!("{}: {e}", restore.display()))?;
+    files::create_dir_all(&restore)?;
     Ok(restore)
 }
 
-fn vtebench() -> Result<(PathBuf, PathBuf), String> {
+fn vtebench() -> Result<(PathBuf, PathBuf), Error> {
     let tools = crate::home().join(".cache/tapa-tools");
     let binary = tools.join("bin/vtebench");
     let benchmarks = tools.join("src/vtebench/benchmarks");
@@ -159,16 +158,16 @@ fn vtebench() -> Result<(PathBuf, PathBuf), String> {
             tools.join("src/vtebench").display(),
             tools.join("src/vtebench").display(),
             tools.display()
-        ))
+        ).into())
     }
 }
 
 /// The terminal's window must stay in front and unobstructed while it runs.
-fn throughput(arg: &str) -> Result<(), String> {
+fn throughput(arg: &str) -> Result<(), Error> {
     let terminal = Terminal::resolve(arg)?;
     let (binary, benchmarks) = vtebench()?;
     let dir = target_dir().join("perf");
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    crate::files::create_dir_all(&dir)?;
     let dat = dir.join(format!("vtebench-{}.dat", terminal.name.replace(' ', "-")));
     let done = dir.join("vtebench.done");
     crate::files::remove_if_present(&dat)?;
@@ -181,9 +180,9 @@ fn throughput(arg: &str) -> Result<(), String> {
         quoted(&dat),
         quoted(&done)
     );
-    std::fs::write(&script, text).map_err(|e| e.to_string())?;
+    crate::files::write(&script, text)?;
     terminal.run_script(&script, &done, Duration::from_secs(900))?;
-    let results = std::fs::read_to_string(&dat).map_err(|e| e.to_string())?;
+    let results = crate::files::read_to_string(&dat)?;
     println!("{}: vtebench results in {}", terminal.name, dat.display());
     for line in results.lines().take(1) {
         println!("{line}");
@@ -216,7 +215,7 @@ pub(crate) fn quoted(path: &std::path::Path) -> String {
 }
 
 /// Its deviation sets the threshold for a regression.
-fn spread() -> Result<(), String> {
+fn spread() -> Result<(), Error> {
     let mut samples = Vec::new();
     for _ in 0..RUNS {
         let started = Instant::now();
@@ -230,7 +229,7 @@ fn spread() -> Result<(), String> {
     report("machine spread: busy loop", &samples)
 }
 
-fn report(name: &str, samples: &[Duration]) -> Result<(), String> {
+fn report(name: &str, samples: &[Duration]) -> Result<(), Error> {
     let spread = Spread::of(samples).ok_or_else(|| format!("{name}: no samples"))?;
     let Spread {
         median,
@@ -240,7 +239,7 @@ fn report(name: &str, samples: &[Duration]) -> Result<(), String> {
     } = spread;
     println!("{name}: median {median:.1} ms, p99 {p99:.1} ms, regression above +{threshold:.1} %");
     let dir = target_dir().join("perf");
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    crate::files::create_dir_all(&dir)?;
     let file = dir.join(format!("{}.json", name.replace([' ', ':', '/'], "-")));
     let json = serde_json::json!({
         "name": name,
@@ -249,7 +248,7 @@ fn report(name: &str, samples: &[Duration]) -> Result<(), String> {
         "threshold_percent": threshold,
         "samples": millis,
     });
-    std::fs::write(file, format!("{json}\n")).map_err(|e| e.to_string())
+    crate::files::write(file, format!("{json}\n"))
 }
 
 struct Spread {
@@ -322,7 +321,10 @@ mod tests {
         assert!(ghostty(&mut pinned).unwrap().ends_with("Ghostty.app"));
         assert!(pinned.commands[0].is("defaults", &["read"]));
         let refused = ghostty(&mut answering("1.3.9")).unwrap_err();
-        assert!(refused.starts_with("Ghostty 1.3.9 is installed"), "{refused}");
+        assert!(
+            refused.to_string().starts_with("Ghostty 1.3.9 is installed"),
+            "{refused}"
+        );
     }
 
     #[test]

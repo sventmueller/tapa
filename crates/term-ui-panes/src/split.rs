@@ -2,7 +2,7 @@
 
 use std::rc::{Rc, Weak};
 
-use ide_core::panes::SplitId;
+use ide_layout::panes::SplitId;
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};

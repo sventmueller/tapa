@@ -1,7 +1,7 @@
-## Agenty
-- Karta Claude, której nie widać, nie zatrzymuje już poleceń i agentów wciąż działających w tle; dotąd Tapa mógł je zakończyć po trzech minutach.
-- To, co piszesz, gdy Codex pracuje, trafia od razu do trwającej tury, zamiast czekać na jej koniec, tak jak w Claude Code.
-- Wiadomości, które nie zostały jeszcze wysłane, i szkic w polu wprowadzania są zachowywane po zakończeniu Tapa i wracają przy następnym uruchomieniu.
-- Zanim sesja uruchomi się ponownie, na przykład po przełączeniu piaskownicy lub cofnięciu, Tapa pyta, jeśli w tle nadal działają polecenia lub agenci.
-- Przycisk wysyłania działa też podczas dyktowania: kończy dyktowanie i wysyła tekst, gdy tylko jest gotowy.
-- Sprawdzono z Claude Code 2.1.352, Codex 0.179.0 i OpenCode 2.6.4.
+- W aktualnej aplikacji na iPhone’a możesz naciskać pojedyncze klawisze w terminalach Tapa, wklejać tekst i przerywać programy za pomocą Ctrl-C. Obraz dociera przez iCloud z opóźnieniem około sekundy.
+- Zamknięcie terminala na iPhonie teraz naprawdę go zamyka, a przywrócony terminal otwiera się tam od razu.
+- Uszkodzony plik ustawień nie przywraca już Tapa do wartości domyślnych, a Tapa nie nadpisuje już własnych ustawień i list, których nie może odczytać.
+- Obrazy zwracane przez narzędzia agenta, na przykład zrzuty ekranu, pojawiają się pod swoją kartą i otwierają się w dużym rozmiarze.
+- Zapisywanie nie nadpisuje już tego, co inny program, na przykład agent, zapisał w tym samym pliku w tej samej chwili.
+- Hooki ustawione w konfiguracji Git nie są już uruchamiane w folderach, którym nie ufasz.
+- Sprawdzono z Claude Code 2.1.357, Codex 0.180.0 i OpenCode 2.6.7.

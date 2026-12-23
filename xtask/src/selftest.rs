@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-use crate::{bundle, root, target_dir};
+use crate::{Error, bundle, files, root, target_dir};
 
 const SCENARIO_LIMIT: Duration = Duration::from_secs(180);
 
@@ -17,7 +17,7 @@ struct Scenario {
     needs_unlocked: bool,
 }
 
-pub(crate) fn main(args: &[String]) -> Result<(), String> {
+pub(crate) fn main(args: &[String]) -> Result<(), Error> {
     if args.iter().any(|arg| arg == "--list") {
         print!("{}", crate::selftest_docs::list());
         return Ok(());
@@ -32,7 +32,7 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
     )
 }
 
-pub(crate) fn selftest(steps: &str, release: bool, config: Option<&Path>, limit: Duration) -> Result<(), String> {
+pub(crate) fn selftest(steps: &str, release: bool, config: Option<&Path>, limit: Duration) -> Result<(), Error> {
     let app = bundle::bundle(release).map_err(|error| error.to_string())?;
     run_app(&app, steps, &target_dir().join("selftest"), config, limit, false)
 }
@@ -44,9 +44,9 @@ fn run_app(
     config: Option<&Path>,
     limit: Duration,
     quiet: bool,
-) -> Result<(), String> {
+) -> Result<(), Error> {
     let _ = std::fs::remove_dir_all(dir);
-    std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    files::create_dir_all(dir)?;
     let settings = dir.join("config.toml");
     if let Some(own) = config {
         std::fs::copy(own, &settings).map_err(|e| format!("{}: {e}", own.display()))?;
@@ -72,7 +72,7 @@ fn run_app(
         if started.elapsed() > limit {
             let _ = child.kill();
             let _ = child.wait();
-            return Err(format!("the self-test took longer than {} s", limit.as_secs()));
+            return Err(format!("the self-test took longer than {} s", limit.as_secs()).into());
         }
         std::thread::sleep(Duration::from_millis(100));
     };
@@ -85,7 +85,7 @@ fn run_app(
     if status.success() {
         Ok(())
     } else {
-        Err(format!("the self-test failed ({status}); its output names the steps"))
+        Err(format!("the self-test failed ({status}); its output names the steps").into())
     }
 }
 
@@ -123,10 +123,10 @@ fn scenarios_dir() -> PathBuf {
     root().join("xtask/scenarios")
 }
 
-fn scenarios(only: Option<&str>) -> Result<Vec<Scenario>, String> {
+fn scenarios(only: Option<&str>) -> Result<Vec<Scenario>, Error> {
     let dir = scenarios_dir();
     let mut found = Vec::new();
-    for entry in std::fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))? {
+    for entry in files::read_dir(&dir)? {
         let path = entry.map_err(|e| e.to_string())?.path();
         if path.extension().is_none_or(|ext| ext != "steps") {
             continue;
@@ -135,7 +135,7 @@ fn scenarios(only: Option<&str>) -> Result<Vec<Scenario>, String> {
         if only.is_some_and(|only| !name.contains(only)) {
             continue;
         }
-        let text = std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let text = files::read_to_string(&path)?;
         found.push(Scenario {
             name,
             steps: steps_of(&text),
@@ -155,11 +155,11 @@ fn steps_of(text: &str) -> String {
         .collect()
 }
 
-pub(crate) fn suite(args: &[String]) -> Result<(), String> {
+pub(crate) fn suite(args: &[String]) -> Result<(), Error> {
     let only = args.iter().find(|arg| !arg.starts_with("--")).map(String::as_str);
     let scenarios = scenarios(only)?;
     if scenarios.is_empty() {
-        return Err(format!("no scenario in {}", scenarios_dir().display()));
+        return Err(format!("no scenario in {}", scenarios_dir().display()).into());
     }
     let app = bundle::bundle(args.iter().any(|arg| arg == "--release")).map_err(|error| error.to_string())?;
     let started = Instant::now();
@@ -205,7 +205,7 @@ pub(crate) fn suite(args: &[String]) -> Result<(), String> {
     if failed.is_empty() {
         Ok(())
     } else {
-        Err(format!("failed: {}", failed.join(", ")))
+        Err(format!("failed: {}", failed.join(", ")).into())
     }
 }
 

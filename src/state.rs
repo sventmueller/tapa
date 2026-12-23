@@ -5,9 +5,10 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use ide_ui_common::workspace_host::WindowId;
 use objc2::MainThreadMarker;
 use term_config::theme::Themes;
-use term_config::{Binding, Config};
+use term_config::{Binding, Config, Warning};
 
 use crate::window::Window;
 
@@ -27,7 +28,9 @@ pub(crate) struct App {
     pub(crate) remotes: ide_ui_remote::Remotes,
     next_id: Cell<u64>,
     watcher: RefCell<Option<term_config::Watcher>>,
-    pub(crate) warnings: RefCell<Vec<term_config::Warning>>,
+    pub(crate) warnings: RefCell<Vec<Warning>>,
+    /// The settings in force are the user's rather than the defaults that stand in for a file never read so far.
+    config_known: Cell<bool>,
     /// For suggestions (E8, F88).
     pub(crate) history: RefCell<ide_suggest::History>,
 }
@@ -52,10 +55,10 @@ pub(crate) fn try_app() -> Option<Rc<App>> {
 
 pub(crate) fn start(mtm: MainThreadMarker) {
     let config_path = std::env::var_os("TAPA_CONFIG").map_or_else(term_config::default_path, PathBuf::from);
-    let (config, warnings) = Config::load(&config_path).unwrap_or_else(|error| {
-        ide_core::diag::report("reading the settings", &error);
-        (Config::default(), Vec::new())
-    });
+    let (config, warnings, config_known) = match Config::load(&config_path) {
+        Ok((config, warnings)) => (config, warnings, true),
+        Err(error) => (Config::default(), vec![Warning::new(error.to_string())], false),
+    };
     for warning in &warnings {
         ide_core::diag::report("settings", warning.text());
     }
@@ -81,6 +84,7 @@ pub(crate) fn start(mtm: MainThreadMarker) {
         next_id: Cell::new(1),
         watcher: RefCell::new(None),
         warnings: RefCell::new(warnings),
+        config_known: Cell::new(config_known),
         history: RefCell::new(history),
     });
     APP.with(|cell| {
@@ -148,11 +152,10 @@ fn load(always: bool) {
     let Some(app) = try_app() else { return };
     let (config, warnings) = match Config::load(&app.config_path) {
         Ok(read) => read,
-        Err(error) => {
-            ide_core::diag::report("reading the settings", &error);
-            return;
-        }
+        // The settings in force stay, as defaults in their place would undo what the user turned off.
+        Err(error) => return warn(&app, Warning::new(error.to_string())),
     };
+    app.config_known.set(true);
     if !always && *app.config() == config && *app.warnings.borrow() == warnings {
         return;
     }
@@ -177,7 +180,7 @@ fn load(always: bool) {
     crate::settings::config_changed();
     crate::agent::config_changed();
     crate::companion::config_changed();
-    crate::settings_sync::config_changed();
+    term_config_sync::config_changed();
     crate::dictation::config_changed();
     let now = app.config();
     if now.editor != before.editor {
@@ -192,7 +195,20 @@ fn load(always: bool) {
     }
 }
 
+fn warn(app: &App, warning: Warning) {
+    ide_core::diag::report("reading the settings", &warning);
+    let warnings = vec![warning];
+    if app.warnings.replace(warnings.clone()) != warnings {
+        crate::settings::config_changed();
+    }
+}
+
 impl App {
+    /// Whether the settings were read at least once since the start.
+    pub(crate) fn knows_config(&self) -> bool {
+        self.config_known.get()
+    }
+
     /// Never reused while the app runs.
     pub(crate) fn next_id(&self) -> u64 {
         let id = self.next_id.get();
@@ -221,7 +237,7 @@ impl App {
         self.windows.borrow_mut().push(window);
     }
 
-    pub(crate) fn window(&self, id: u64) -> Option<Rc<Window>> {
+    pub(crate) fn window(&self, id: WindowId) -> Option<Rc<Window>> {
         self.windows.borrow().iter().find(|window| window.id() == id).cloned()
     }
 
@@ -240,10 +256,12 @@ impl App {
     }
 
     pub(crate) fn window_of_view(&self, view: u64) -> Option<Rc<Window>> {
-        self.windows().into_iter().find(|window| window.holds_view(view))
+        self.windows()
+            .into_iter()
+            .find(|window| window.tab_of_view(view).is_some())
     }
 
-    pub(crate) fn forget_window(&self, id: u64) {
+    pub(crate) fn forget_window(&self, id: WindowId) {
         let gone: Vec<Rc<Window>> = {
             let mut windows = self.windows.borrow_mut();
             let (gone, kept) = std::mem::take(&mut *windows)

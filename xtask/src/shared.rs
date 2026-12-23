@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 use std::path::Path;
 use std::process::Command;
 
-use crate::root;
+use crate::{Error, root};
 
 const MARKER: &str = "[package.metadata.shared]";
 
@@ -23,7 +23,7 @@ struct Crate {
     readme: String,
 }
 
-pub(crate) fn broken() -> Result<Vec<String>, String> {
+pub(crate) fn broken() -> Result<Vec<String>, Error> {
     let dango = root().join("../dango/crates");
     let dango = std::fs::canonicalize(&dango).map_err(|e| format!("{}: {e}", dango.display()))?;
     let shared = crates_in(&dango, true);
@@ -35,7 +35,7 @@ pub(crate) fn broken() -> Result<Vec<String>, String> {
 
 /// `cargo metadata` would list optional dependencies that only a weak feature (`dep?/f`) names, which no build takes;
 /// `cargo tree` resolves features as a build does.
-fn tree() -> Result<String, String> {
+fn tree() -> Result<String, Error> {
     let output = Command::new(env!("CARGO"))
         .current_dir(root())
         .args([
@@ -55,7 +55,7 @@ fn tree() -> Result<String, String> {
         .output()
         .map_err(|e| format!("cargo tree: {e}"))?;
     if !output.status.success() {
-        return Err(format!("cargo tree: {}", String::from_utf8_lossy(&output.stderr)));
+        return Err(format!("cargo tree: {}", String::from_utf8_lossy(&output.stderr)).into());
     }
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
 }

@@ -55,11 +55,11 @@ fn expand_home(dir: &Path) -> PathBuf {
 
 pub(crate) fn make(
     mtm: MainThreadMarker,
-    window: u64,
+    window: WindowId,
     folder: PathBuf,
     program: Option<Program>,
 ) -> (Retained<TerminalView>, Retained<NSView>) {
-    let (view, root) = TerminalView::new(mtm, WindowId::new(window), folder.clone());
+    let (view, root) = TerminalView::new(mtm, window, folder.clone());
     let config = app().config();
     let remote = crate::remote::terminal_program_for(&folder);
     if remote.is_some() {

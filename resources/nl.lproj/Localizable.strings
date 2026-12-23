@@ -53,6 +53,7 @@
 "Achsen:" = "Assen:";
 "Adresse" = "Adres";
 "Adresse des Links:" = "Adres van de link:";
+"Adresse für andere Sitzungen" = "Adres voor andere sessies";
 "Adresse nach der Anmeldung" = "Adres na het inloggen";
 "Adresse nicht unterstützt" = "Adres niet ondersteund";
 "Agent" = "Agent";
@@ -145,8 +146,10 @@
 "Archivieren" = "Archiveer";
 "Archiviert die Sitzung und schließt den Tab" = "Archiveert de sessie en sluit het tabblad";
 "Art" = "Soort";
+"Art der Sitzung" = "Soort sessie";
 "Auch den Branch {} löschen" = "Verwijder ook branch {}";
 "Auch den Verlauf, verschlüsselt" = "Ook de geschiedenis, versleuteld";
+"Auf claude.ai verbinden" = "Verbind op claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Er is iets misgegaan op de Mac.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Er zijn op de Mac al wijzigingen gestaged. Commit daar alsjeblieft.";
 "Auf dem Server ausführen" = "Voer uit op server";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Het lokale model is niet geïnstalleerd. Download het bij Instellingen onder Dicteerfunctie.";
 "Das lässt sich hier nicht umschalten." = "Dit kan hier niet worden in- of uitgeschakeld.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Neem de volgende ingedrukte toetscombinatie over; Escape annuleert";
+"Das sind zu viele Tasten auf einmal." = "Dat zijn te veel toetsen tegelijk.";
 "Datei außerhalb des Projekts" = "Bestand buiten het project";
 "Datei behalten" = "Behoud bestand";
 "Datei löschen" = "Verwijder bestand";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Denkdiepte";
 "Der Abschnitt ließ sich nicht vormerken." = "De hunk kon niet worden gestaged.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "De hunk, de laatste commit of de gestagede wijzigingen zijn intussen gewijzigd.";
+"Der Agent arbeitet noch." = "De agent is nog bezig.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "De agent is nog bezig. Zet terug zodra hij klaar is.";
 "Der Agent beantwortet noch die letzte Frage." = "De agent beantwoordt de laatste vraag nog.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "De agent heeft niet op tijd op {} geantwoord.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "De agent heeft de wijziging nog niet bevestigd";
 "Der Agent hat die Antwort nicht angenommen." = "De agent heeft het antwoord niet aangenomen.";
+"Der Agent hat die Nachricht nicht angenommen." = "De agent heeft het bericht niet aangenomen.";
 "Der Agent ist fertig." = "De agent is klaar.";
+"Der Agent ist nicht erreichbar." = "De agent is niet bereikbaar.";
 "Der Agent ist nicht gestartet: {}" = "De agent is niet gestart: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "De agent kan het verzoek niet weigeren zonder te stoppen.";
+"Der Agent kennt die Einstellung {} nicht." = "De agent kent de instelling {} niet.";
 "Der Agent meldet keine Anmeldung." = "De agent meldt geen inlog.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "De agent onthoudt zelf wat hij over het project leert.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "De agent neemt op dit moment geen verzoeken meer aan.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "De agent reageert niet op het stoppen. Stop nog een keer om hem te beëindigen. Het volgende bericht zet het gesprek voort.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "De agent reageert niet op het stoppen. Stop nog een keer om hem te beëindigen. Deze agent kan het gesprek daarna niet voortzetten; het blijft zichtbaar.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "De agent spreekt protocolversie {}, deze app versie 1";
 "Der Agent verlangt eine Anmeldung." = "De agent vraagt je om in te loggen.";
 "Der Agent wartet auf deine Antwort." = "De agent wacht op je antwoord.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "De agent is beëindigd. Het volgende bericht zet het gesprek voort.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "De agent is beëindigd. Hij kan dit gesprek niet voortzetten; het volgende bericht begint een nieuw gesprek.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "De aanbieder voor commitberichten heeft een sleutel nodig; voer die in bij Instellingen onder 'Agent'.";
 "Der Anbieter hat den Schlüssel abgelehnt" = "De aanbieder heeft de sleutel geweigerd";
 "Der Anbieter hat die Anfrage abgelehnt" = "De aanbieder heeft het verzoek geweigerd";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "De werkorder wacht op jou.";
 "Der Befehl ist inzwischen beendet." = "Het commando is inmiddels beëindigd.";
 "Der Befehl kam zu spät auf dem Mac an." = "De opdracht kwam te laat aan op de Mac.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Het commando kon niet volledig worden gelezen";
 "Der Befehl startete nicht: {}" = "Het commando is niet gestart: {}";
+"Der Befehl „{}“" = "De opdracht '{}'";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Het rapport staat op deze Mac in {}; er is niets verstuurd.";
 "Der Bericht ließ sich nicht senden." = "Het rapport kon niet worden verstuurd.";
 "Der Branch fehlt." = "De branch ontbreekt.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "De computer voert geen programma's uit vanuit ~/.local/state; de map is waarschijnlijk met 'noexec' aangekoppeld.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "De remote heeft de push geweigerd. Haal eerst zijn nieuwe commits op (pull).";
 "Der Remote ist nicht erreichbar." = "De remote is niet bereikbaar.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "De rest van het commitbericht kon niet worden gelezen. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "De sleutel uit de Claude Console blijft in de sleutelhanger van deze Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "De sleutel mag dit model of deze functie niet gebruiken";
 "Der Schlüssel fehlt" = "De sleutel ontbreekt";
+"Der Schlüssel ließ sich nicht sichern: {}" = "De sleutel kon niet worden bewaard: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "De sleutel van platform.openai.com blijft in de sleutelhanger van deze Mac, en Codex krijgt een kopie in de map van dit account.";
 "Der Schlüsselbund lehnt ab: {}" = "De sleutelhanger weigert: {}";
 "Der Server antwortet nicht." = "De server antwoordt niet.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "De server voert deze sessie niet meer uit.";
 "Der Server hat zu lange nicht geantwortet." = "De server deed er te lang over om te antwoorden.";
 "Der Server ist nicht erreichbar." = "De server is niet bereikbaar.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "De server is ouder dan de app: een bericht waarvan de aflevering onduidelijk bleef, wordt niet opnieuw verstuurd.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "De server kent deze opdracht niet. Werk de server bij.";
 "Der Server spricht eine andere Protokollversion als diese App." = "De server gebruikt een andere protocolversie dan deze app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "De toestand is op de Mac gewijzigd. Laad opnieuw.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "De stash blijft bewaard, omdat het toepassen ervan conflicten had.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "De stash is intussen gewijzigd. Bekijk de lijst opnieuw en probeer het nog eens.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "De stash ziet alleen wat op schijf staat. Bewaar eerst, zodat je wijzigingen worden meegenomen.";
+"Der Text darf keine Steuerzeichen enthalten." = "De tekst mag geen besturingstekens bevatten.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "De tekst is te lang voor een bestand vanaf de iPhone.";
 "Der Thread bietet diesen Modus nicht an." = "De thread biedt deze modus niet aan.";
 "Der Thread hat keinen Speicherort." = "De thread heeft geen bewaarplaats.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Inloggen bij {} is mislukt.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Inloggen bij {} is mislukt: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Inloggen bij de remote is mislukt.";
+"Die Antwort auf {} passt nicht zum Formular." = "Het antwoord voor {} past niet bij het formulier.";
 "Die Antwort brach vor ihrem Ende ab" = "Het antwoord brak af voor het einde";
 "Die Antwort des Anbieters war nicht lesbar" = "Het antwoord van de aanbieder was niet leesbaar";
 "Die Antwort hat ihre Längengrenze erreicht." = "Het antwoord heeft de maximale lengte bereikt.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Het bestand is op de Mac geopend met niet-bewaarde wijzigingen.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Het bestand is op de server alleen-lezen.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Het bestand is uitgesloten en blijft op de Mac.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Het bestand is beschadigd en blijft ongewijzigd tot je het herstelt.";
 "Die Datei ist binär." = "Het bestand is binair.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Het bestand is een kopie van de server en er is geen verbinding met de server geopend.";
 "Die Datei ist gerade belegt." = "Het bestand is momenteel in gebruik.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Het bestand staat niet in de repository.";
 "Die Datei ließ sich nicht löschen." = "Het bestand kon niet worden verwijderd.";
 "Die Datei lässt sich gerade nicht lesen." = "Het bestand kan op dit moment niet worden gelezen.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Het bestand kan niet worden gelezen en blijft ongewijzigd.";
 "Die Datei oder der Ordner existiert nicht." = "Het bestand of de map bestaat niet.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Het bestand schrijft zijn profielen niet als [[profile]]-tabellen; wijzig ze in een teksteditor.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Het bestand komt van een nieuwere versie en blijft ongewijzigd.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Het bestand is intussen elders gewijzigd.";
 "Die Eingabe des Modells war kein gültiges JSON." = "De invoer van het model was geen geldige JSON.";
+"Die Einstellung ließ sich nicht sichern." = "De instelling kon niet worden bewaard.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Het instellingenbestand is geen geldige TOML en blijft zoals het is: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Het instellingenbestand kan niet worden gelezen: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Het instellingenbestand kan niet worden geschreven: {}";
 "Die Fassung lässt sich nicht lesen." = "De versie kan niet worden gelezen.";
 "Die Frage wurde abgebrochen." = "De vraag is geannuleerd.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "Het toestemmingsverzoek kon niet volledig worden gelezen";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "De andere kant heeft de verbinding geweigerd.";
 "Die Installation wurde nicht bestätigt." = "De installatie is niet bevestigd.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "De codering van het bestand is onbekend; het wordt nooit bewaard.";
 "Die Kopie von {} hält an" = "De kopie van {} is gepauzeerd";
+"Die Liste ist unvollständig oder veraltet. {}" = "De lijst is onvolledig of verouderd. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "De maximale lengte van het antwoord heeft de invoer afgekapt; er is niets uitgevoerd.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Het bericht kon niet op deze Mac worden bewaard, dus het is niet verstuurd. Controleer de vrije ruimte en verstuur het bericht opnieuw.";
 "Die Pipeline ist fehlgeschlagen." = "De pipeline is mislukt.";
 "Die Regel ist leer." = "De regel is leeg.";
 "Die Regel ließ sich nicht entfernen." = "De regel kon niet worden verwijderd.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Deze agent kan geen sessie voortzetten.";
 "Dieser Agent nimmt keine Berichte an." = "Deze agent neemt geen rapporten aan.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Deze editor bevat de laatste kopie van het bestand. 'Bewaar' herstelt het.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Voor dit item is een nieuwere versie van de app nodig.";
 "Dieser Hook lässt sich hier nicht ändern." = "Deze hook kan hier niet worden gewijzigd.";
 "Dieser Mac" = "Deze Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Deze map staat nog niet onder versiebeheer van Git.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Instellingen…";
 "Einstellungsdatei:" = "Instellingenbestand:";
 "Einstellungsdateien" = "Instellingsbestanden";
+"Einstellungsquellen" = "Bronnen van instellingen";
 "Ende" = "Einde";
 "Entfernen" = "Verwijder";
 "Entfernen …" = "Verwijder…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Er zijn geen wijzigingen om een bericht over te schrijven.";
 "Es gibt schon ein Profil „{}“." = "Er bestaat al een profiel “{}”.";
 "Etwa {}" = "Bijvoorbeeld {}";
+"Experimentell" = "Experimenteel";
 "Experimentelle Funktionen" = "Experimentele functies";
 "Experimentelle Funktionen ein- und ausschalten" = "Schakel experimentele functies in en uit";
 "Exportieren" = "Exporteer";
@@ -814,6 +843,7 @@
 "Gedacht" = "Nagedacht";
 "Gedacht · {}" = "Nagedacht · {}";
 "Gedächtnis und Anweisungen" = "Geheugen en instructies";
+"Gedächtnisordner öffnen" = "Open geheugenmap";
 "Geerbt aus den allgemeinen Einstellungen" = "Geërfd van de algemene instellingen";
 "Geerbt von „{}“" = "Geërfd van “{}”";
 "Geerbt: {}" = "Geërfd: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Sta altijd toe…";
 "Immer erlauben: {}" = "Sta altijd toe: {}";
 "In Arbeit" = "Bezig";
+"In Entwicklung" = "In ontwikkeling";
 "In Splat öffnen" = "Open in Splat";
 "In Standardbrowser öffnen" = "Open in standaardbrowser";
 "In UTF-8 umwandeln (bisher {})" = "Zet om naar UTF-8 (nu {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Geïnstalleerd";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Geïnstalleerd. Deze apps hebben nog een login nodig: {}";
 "Installiert: Version {}" = "Geïnstalleerd: versie {}";
+"Interaktiv" = "Interactief";
 "Ja" = "Ja";
+"Jede Verwendung von {}" = "Elk gebruik van {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Elke regel wordt meteen als eigen opdracht uitgevoerd.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Elke opdracht die begint met '{}'";
 "Jetzt neu starten" = "Herstart nu";
 "Kann" = "Kan";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Geen API-sleutel voor {}. Voer er een in bij Instellingen onder Dicteerfunctie.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Stop met laden";
 "Lange Zeilen umbrechen" = "Lange regels afbreken";
 "Laufende Programme beenden?" = "Actieve programma’s beëindigen?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Actieve terminals, agents en werkorders stoppen met hem.";
 "Laufzeit" = "Looptijd";
 "Leer bleibt der Name des Ordners." = "Laat je het leeg, dan wordt de naam van de map gebruikt.";
 "Leeren" = "Wis";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Niet-gestagede wijzigingen gaan verloren, niet-gevolgde bestanden gaan naar de prullenmand.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Niet-gestagede wijzigingen gaan verloren, niet-gevolgde bestanden en mappen gaan naar de prullenmand.";
 "Nicht vorhanden" = "Niet geïnstalleerd";
+"Nichts gefunden" = "Niets gevonden";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Niets verzonden: de controle op geheimen is mislukt ({}). Controleer gitleaks of installeer het opnieuw met '{}'.";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Niets verzonden: mogelijk geheimen in {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Niets verzonden: mogelijk een geheim in {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Nog geen commando's bekend";
 "Noch keine Sitzung" = "Nog geen sessies";
 "Noch keine Suche" = "Nog geen zoekopdracht";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Nog niet gereed. Codex leert pas na enkele gesprekken.";
 "Noch nicht geladen" = "Nog niet geladen";
 "Noch nichts zu verdichten." = "Nog niets om te compacteren.";
 "Nummerierte Liste" = "Genummerde lijst";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Volgende overeenkomst";
 "Nächstes Lesezeichen" = "Volgende bladwijzer";
 "OK" = "OK";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "Het is niet duidelijk of de agent het bericht heeft aangenomen. Bekijk het gesprek voordat je het bericht opnieuw verstuurt.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "Het is niet duidelijk of het commando is uitgevoerd.";
 "Ob die Nachricht ankam, bleibt unklar." = "Het blijft onduidelijk of het bericht is aangekomen.";
 "Oben" = "Boven";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Verwijder regel";
 "Regel gespeichert" = "regel bewaard";
 "Regel hinzufügen" = "Voeg regel toe";
+"Regel „{}“ entfernen?" = "Regel '{}' verwijderen?";
 "Regeln, was der Agent ohne Frage darf" = "Regels voor wat de agent zonder te vragen mag";
 "Register laden" = "Laad register";
 "Register wird geladen …" = "Register laden…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Verstuur…";
 "Sequenzdiagramm" = "Sequentiediagram";
 "Server entfernen" = "Verwijder server";
+"Server für den Auto-Modus" = "Server voor automatische modus";
 "Server hinzufügen …" = "Voeg server toe…";
 "Server nicht gefunden" = "Server niet gevonden";
 "Server passt nicht zur App" = "Server past niet bij de app";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Bewaar sessies (dagen)";
 "Sitzungen laden" = "Sessies laden";
 "Sitzungen:" = "Sessies:";
+"Sitzungs-ID" = "Sessie-ID";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Schakel skills in en uit";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Taal";
 "Sprache:" = "Taal:";
 "Sprachserver" = "Taalserver";
-"Später" = "Later";
+"Stabil" = "Stabiel";
 "Stand" = "Status";
 "Stand im letzten Commit" = "Zoals in de laatste commit";
 "Standard" = "Standaard";
+"Standard (empfohlen)" = "Standaard (aanbevolen)";
 "Standardmodell" = "Standaardmodel";
 "Standardprofil für neue Sitzungen" = "Standaardprofiel voor nieuwe sessies";
 "Start" = "Begin";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "VISUEEL BLOK";
 "VISUELL ZEILE" = "VISUELE REGEL";
 "Verbieten" = "Verbied";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Verbind de server in de browser en klik daarna hier op 'Maak opnieuw verbinding'.";
 "Verbinde mit {} …" = "Verbinden met {}…";
 "Verbinden" = "Verbind";
 "Verbindet …" = "Verbinden…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Woordenlijst:";
 "Vollbildmodus aktivieren" = "Activeer schermvullende weergave";
 "Voller Zugriff" = "Volledige toegang";
+"Vom Agenten nicht gemeldet" = "Niet gemeld door de agent";
 "Vom iPhone vertraut" = "Vertrouwd vanaf iPhone";
 "Von AI erstellt, bitte prüfen" = "Geschreven door AI, controleer het";
 "Von Tests ausgeführt" = "Door tests uitgevoerd";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Wacht";
 "Wartet auf dich" = "Wacht op jou";
 "Wartet: {}" = "In de wachtrij: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Hij kan nu niet zeggen wat er allemaal in draait; een herstart beëindigt het.";
 "Was den Kontext füllt" = "Wat de context vult";
 "Was der Thread „{}“ geändert hat" = "Wat de thread '{}' heeft gewijzigd";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Wat je Claude in een project hebt toegestaan met ‘Altijd toestaan’. ACP-agents bewaren hun regels zelf, waar de app ze niet kan zien of verwijderen.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Meer commitacties";
 "Weitere Elemente" = "Meer onderdelen";
 "Weitere Ordner" = "Andere mappen";
+"Weitere anzeigen ({})" = "Toon meer ({})";
 "Weitere {} Zeilen zeigen" = "Toon nog {} regels";
 "Weitersuchen" = "Zoek volgende";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Het is niet duidelijk bij welke aanbieder je moet uitloggen. Log uit met 'opencode auth logout' in Terminal.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Zoals systeem";
 "Wie der Anbieter" = "Standaard van aanbieder";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Hoe de webpagina's van {} zijn opgebouwd, is niet bekend. Voor een eigen GitHub- of GitLab-server helpt een hostregel in de CI-instellingen.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Hoe de webpagina's van {} zijn opgebouwd, is niet bekend. Voor een eigen GitHub-, GitLab-, Forgejo- of Gitea-server helpt een hostregel in de CI-instellingen.";
 "Wiederherstellen" = "Herstel";
 "Wiederherstellen fehlgeschlagen" = "Herstellen mislukt";
 "Wiederherstellen:" = "Herstel:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Te veel verzoeken; de aanbieder remt af";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Er wachten op dit moment te veel bestandsbewerkingen. Je wijzigingen zijn niet bewaard en blijven in de editor.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Er wachten op dit moment te veel bestandsbewerkingen. Probeer het zo meteen opnieuw.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Er kon niet worden vastgesteld bij welke subagent een vraag hoort. ({})";
 "Zugangs-Token" = "Toegangstoken";
 "Zuletzt gemeldet: {}" = "Laatst gemeld: {}";
 "Zum Anfang" = "Scrol naar begin";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, {} invoegingen (+), {} verwijderingen (−)";
 "{}, {} Einträge" = "{}, {} items";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} mln.";
+"{},{} Mrd." = "{},{} mld.";
 "{}: Erlaubnis nötig" = "{}: toestemming nodig";
 "{}: aus für {}" = "{}: uit voor {}";
 "{}: im Schlüsselbund" = "{}: in de sleutelhanger";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} in {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Compacteer oudere beurten tot een samenvatting";
-"Älterer Server" = "Oudere server";
 "Ändern …" = "Wijzig…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Wijzigt bestanden in het project en vraagt vóór schrijven daarbuiten of netwerktoegang.";
 "Änderungen" = "Wijzigingen";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "'{}' is geen http- of https-adres.";
 "„{}“ ist nicht zusammengeführt." = "'{}' is niet samengevoegd.";
 "„{}“ liegt außerhalb des Repositorys." = "'{}' ligt buiten de repository.";
+"„{}“ liegt in der Zwischenablage." = "'{}' staat op het klembord.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "'{}' kon niet naar de prullenmand worden verplaatst: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "'{}' kan niet in {} worden bewaard. Verwijder het teken of zet het bestand om naar UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "'{}' kan niet als {} worden gelezen.";

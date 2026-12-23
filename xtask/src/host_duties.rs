@@ -4,7 +4,7 @@
 
 use std::path::Path;
 
-use crate::root;
+use crate::{Error, files, root};
 
 /// The paths the list's lines name, each as ``- `path` — why``.
 fn duties(list: &str) -> Vec<&str> {
@@ -24,11 +24,13 @@ fn missing<'a>(list: &'a str, sources: &[String]) -> Vec<&'a str> {
         .collect()
 }
 
-pub(crate) fn broken() -> Result<Vec<String>, String> {
+pub(crate) fn broken() -> Result<Vec<String>, Error> {
     let list_path = root().join("../dango/docs/host-duties.md");
-    let list = std::fs::read_to_string(&list_path).map_err(|e| format!("{}: {e}", list_path.display()))?;
+    let list = files::read_to_string(&list_path)?;
     let mut files = Vec::new();
-    crate::structure::rust_files(&root().join("src"), &mut files);
+    for dir in ["src", "crates"] {
+        crate::structure::rust_files(&root().join(dir), &mut files);
+    }
     let sources = files.iter().map(|file| read(file)).collect::<Result<Vec<_>, _>>()?;
     Ok(missing(&list, &sources)
         .into_iter()
@@ -36,8 +38,8 @@ pub(crate) fn broken() -> Result<Vec<String>, String> {
         .collect())
 }
 
-fn read(file: &Path) -> Result<String, String> {
-    std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))
+fn read(file: &Path) -> Result<String, Error> {
+    files::read_to_string(file)
 }
 
 #[cfg(test)]

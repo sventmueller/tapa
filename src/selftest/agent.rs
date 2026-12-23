@@ -4,7 +4,7 @@ use std::path::PathBuf;
 use std::rc::Rc;
 
 use ide_ui_agent::{AcpAgent, Agent, AgentTab};
-use ide_ui_common::workspace_host::{Workspace as Handle, WorkspaceId};
+use ide_ui_common::workspace_host::Workspace as Handle;
 
 use super::stand_in;
 use crate::state::app;
@@ -48,26 +48,29 @@ fn agent_tab(step: &str) -> Option<Rc<AgentTab>> {
 
 pub(super) fn say_to(text: &str) {
     if let Some(tab) = agent_tab("agentsay") {
-        tab.probe().type_and_send(text);
+        ide_ui_agent::probe::tab(&tab).type_and_send(text);
     }
 }
 
 pub(super) fn focus(_: &str) {
     match app().front().and_then(|window| window.selected_workspace()) {
-        Some(workspace) => ide_ui_agent::toggle_focus(&Handle::new(WorkspaceId::new(workspace.id))),
+        Some(workspace) => ide_ui_agent::toggle_focus(&Handle::new(workspace.id)),
         None => crate::selftest::fail("no workspace for agentfocus"),
     }
 }
 
 pub(super) fn dialog(name: &str) {
     if let Some(tab) = agent_tab("agentdialog") {
-        say!("agentdialog {name}: {:?}", tab.probe().dialog_texts());
+        say!(
+            "agentdialog {name}: {:?}",
+            ide_ui_agent::probe::tab(&tab).dialog_texts()
+        );
     }
 }
 
 pub(super) fn dialog_search(text: &str) {
     if let Some(tab) = agent_tab("agentdialogsearch")
-        && !tab.probe().search_dialog(text)
+        && !ide_ui_agent::probe::tab(&tab).search_dialog(text)
     {
         crate::selftest::fail(format!("no overlay search field for {text}"));
     }
@@ -75,7 +78,7 @@ pub(super) fn dialog_search(text: &str) {
 
 pub(super) fn dialog_press(title: &str) {
     if let Some(tab) = agent_tab("agentdialogpress")
-        && !tab.probe().press_dialog_button(title)
+        && !ide_ui_agent::probe::tab(&tab).press_dialog_button(title)
     {
         crate::selftest::fail(format!("no overlay button {title}"));
     }
@@ -93,14 +96,14 @@ pub(super) fn args(name: &str) {
 
 pub(super) fn link(text: &str) {
     let Some(tab) = agent_tab("agentlink") else { return };
-    match tab.timeline().click_link(text) {
+    match ide_ui_agent::probe::timeline(&tab).click_link(text) {
         Some(address) => say!("agentlink {text}: {address:?}"),
         None => crate::selftest::fail(format!("no link {text} in the timeline")),
     }
 }
 
 pub(super) fn searches(name: &str) {
-    say!("agentsearches {name}: {}", ide_ui_agent::agent_searches());
+    say!("agentsearches {name}: {}", ide_ui_agent::probe::agent_searches());
 }
 
 pub(super) fn work(part: &str) {
@@ -108,8 +111,8 @@ pub(super) fn work(part: &str) {
         return crate::selftest::fail(format!("agentwork {part}: no agent tab"));
     };
     match part {
-        "subagents" => tab.probe().press_work(ide_ui_agent::work::Part::Subagents),
-        "background" => tab.probe().press_work(ide_ui_agent::work::Part::Background),
+        "subagents" => ide_ui_agent::probe::tab(&tab).press_work(ide_ui_agent::work::Part::Subagents),
+        "background" => ide_ui_agent::probe::tab(&tab).press_work(ide_ui_agent::work::Part::Background),
         "all" => tab.show_work(ide_ui_agent::work::Part::All, None),
         other => return crate::selftest::fail(format!("agentwork {other}: no such part")),
     }
@@ -136,15 +139,15 @@ pub(super) fn open(kind: &str) {
     let Some(workspace) = window.selected_workspace() else {
         return crate::selftest::fail(format!("agent:{kind} opened no workspace"));
     };
-    let handle = Handle::new(WorkspaceId::new(workspace.id));
+    let handle = Handle::new(workspace.id);
     if kind == "claude"
         && let Some(fixture) = std::env::var("TAPA_SELFTEST_AGENT")
             .ok()
             .and_then(|value| value.strip_prefix("replay:").map(PathBuf::from))
     {
-        let tab = ide_ui_agent::open_replay_in(&handle, workspace.base.clone(), "Claude");
+        let tab = ide_ui_agent::probe::open_replay_in(&handle, workspace.base.clone(), "Claude");
         match std::fs::read_to_string(&fixture) {
-            Ok(lines) => tab.probe().feed(&lines),
+            Ok(lines) => ide_ui_agent::probe::tab(&tab).feed(&lines),
             Err(error) => crate::selftest::fail(format!("{}: {error}", fixture.display())),
         }
         return;
@@ -186,7 +189,7 @@ pub(super) fn open(kind: &str) {
 
 pub(super) fn front_agent() -> Option<Rc<AgentTab>> {
     let workspace = app().front()?.selected_workspace()?;
-    ide_ui_agent::of_workspace(&Handle::new(WorkspaceId::new(workspace.id)))
+    ide_ui_agent::of_workspace(&Handle::new(workspace.id))
         .into_iter()
         .last()
 }
@@ -196,16 +199,15 @@ pub(super) fn answer(how: &str) {
         return crate::selftest::fail("no agent tab to answer");
     };
     let what = match how {
-        "allow" => ide_ui_agent::ALLOW_ONCE,
-        "always" => ide_ui_agent::ALLOW_ALWAYS,
-        "deny" => ide_ui_agent::DENY,
+        "allow" => ide_ui_agent::probe::ALLOW_ONCE,
+        "always" => ide_ui_agent::probe::ALLOW_ALWAYS,
+        "deny" => ide_ui_agent::probe::DENY,
         other => return crate::selftest::fail(format!("agentanswer:{other} is not allow, deny or always")),
     };
-    let asked = tab
-        .probe()
-        .entry_ids(|kind| matches!(kind, ide_thread::EntryKind::PermissionRequest(_)));
+    let asked =
+        ide_ui_agent::probe::tab(&tab).entry_ids(|kind| matches!(kind, ide_thread::EntryKind::PermissionRequest(_)));
     match asked.last() {
-        Some(id) => tab.probe().permission(*id, what),
+        Some(id) => ide_ui_agent::probe::tab(&tab).permission(*id, what),
         None => crate::selftest::fail(format!("agentanswer {how}: no approval waits")),
     }
 }
@@ -214,18 +216,26 @@ pub(super) fn text(name: &str) {
     let Some(tab) = front_agent() else {
         return crate::selftest::fail(format!("no agent tab for agenttext:{name}"));
     };
-    let seen = tab.probe().inspect();
+    let seen = ide_ui_agent::probe::tab(&tab).inspect();
     say!("agenttext {name} title {:?}: {:?}", seen.title, seen.visible);
-    say!("agenttext {name} cards: {:?}", tab.timeline().visible_summaries());
+    say!(
+        "agenttext {name} cards: {:?}",
+        ide_ui_agent::probe::timeline(&tab).visible_summaries()
+    );
 }
 
 pub(super) fn rows(name: &str) {
     let Some(workspace) = app().front().and_then(|window| window.selected_workspace()) else {
         return crate::selftest::fail("no workspace for agentrowcount");
     };
-    let mut rows: Vec<_> = ide_ui_agent::of_workspace(&Handle::new(WorkspaceId::new(workspace.id)))
+    let mut rows: Vec<_> = ide_ui_agent::of_workspace(&Handle::new(workspace.id))
         .iter()
-        .map(|tab| (tab.timeline().count(), tab.timeline().rows_in_table()))
+        .map(|tab| {
+            (
+                ide_ui_agent::probe::timeline(tab).count(),
+                ide_ui_agent::probe::timeline(tab).rows_in_table(),
+            )
+        })
         .collect();
     rows.sort_unstable();
     say!("agentrowcount {name}: {rows:?}");
@@ -248,10 +258,10 @@ pub(super) fn status(name: &str) {
         "agentstatus {name}: agent {:?}, tab {shown:?}, sidebar {:?}, live {}, parked {}, trusted {}, note {}, app active {}",
         tab.agent_status(),
         workspace.entry().mark(),
-        tab.probe().is_live(),
-        tab.probe().is_parked_for_selftest(),
+        ide_ui_agent::probe::tab(&tab).is_live(),
+        ide_ui_agent::probe::tab(&tab).is_parked_for_selftest(),
         workspace.is_trusted(),
-        tab.probe().trust_note_shown(),
+        ide_ui_agent::probe::tab(&tab).trust_note_shown(),
         objc2_app_kit::NSApplication::sharedApplication(app().mtm).isActive()
     );
 }
@@ -270,7 +280,7 @@ pub(super) fn sleep(name: &str) {
     {
         window.select_relative(-1);
     }
-    tab.probe().check_parking_for_selftest();
+    ide_ui_agent::probe::tab(&tab).check_parking_for_selftest();
     say!("agentsleep {name}: asked to park");
 }
 

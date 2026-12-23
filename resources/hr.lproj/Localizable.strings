@@ -53,6 +53,7 @@
 "Achsen:" = "Osi:";
 "Adresse" = "Adresa";
 "Adresse des Links:" = "Adresa poveznice:";
+"Adresse für andere Sitzungen" = "Adresa za druge sesije";
 "Adresse nach der Anmeldung" = "Adresa nakon prijave";
 "Adresse nicht unterstützt" = "Adresa nije podržana";
 "Agent" = "Agent";
@@ -145,8 +146,10 @@
 "Archivieren" = "Arhiviraj";
 "Archiviert die Sitzung und schließt den Tab" = "Arhivira sesiju i zatvara karticu";
 "Art" = "Vrsta";
+"Art der Sitzung" = "Vrsta sesije";
 "Auch den Branch {} löschen" = "Obriši i granu {}";
 "Auch den Verlauf, verschlüsselt" = "I povijest, šifrirano";
+"Auf claude.ai verbinden" = "Poveži na claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Na Macu je došlo do pogreške.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Na Macu su promjene već pripremljene. Napravite commit ondje.";
 "Auf dem Server ausführen" = "Pokreni na poslužitelju";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Lokalni model nije instaliran. Preuzmite ga u postavkama pod Diktat.";
 "Das lässt sich hier nicht umschalten." = "Ovo se ovdje ne može uključiti ni isključiti.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Preuzmi sljedeći pritisnuti prečac; Escape poništava";
+"Das sind zu viele Tasten auf einmal." = "To je previše tipki odjednom.";
 "Datei außerhalb des Projekts" = "Datoteka izvan projekta";
 "Datei behalten" = "Zadrži datoteku";
 "Datei löschen" = "Obriši datoteku";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Dubina razmišljanja";
 "Der Abschnitt ließ sich nicht vormerken." = "Blok se nije mogao pripremiti.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "Blok, zadnji commit ili pripremljene promjene u međuvremenu su se promijenili.";
+"Der Agent arbeitet noch." = "Agent još radi.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agent još radi. Vratite kad završi.";
 "Der Agent beantwortet noch die letzte Frage." = "Agent još odgovara na posljednje pitanje.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agent nije na vrijeme odgovorio na {}.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "Agent još nije potvrdio promjenu";
 "Der Agent hat die Antwort nicht angenommen." = "Agent nije prihvatio odgovor.";
+"Der Agent hat die Nachricht nicht angenommen." = "Agent nije prihvatio poruku.";
 "Der Agent ist fertig." = "Agent je završio.";
+"Der Agent ist nicht erreichbar." = "Agent nije dostupan.";
 "Der Agent ist nicht gestartet: {}" = "Agent nije pokrenut: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Agent ne može odbiti zahtjev a da se ne zaustavi.";
+"Der Agent kennt die Einstellung {} nicht." = "Agent ne poznaje postavku {}.";
 "Der Agent meldet keine Anmeldung." = "Agent ne javlja nikakvu prijavu.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Agent sam pamti što nauči o projektu.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Agent trenutačno ne prima više zahtjeva.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "Agent ne reagira na zaustavljanje. Zaustavite ga još jednom da biste ga prekinuli. Sljedeća poruka nastavlja razgovor.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "Agent ne reagira na zaustavljanje. Zaustavite ga još jednom da biste ga prekinuli. Ovaj agent nakon toga ne može nastaviti razgovor; on ostaje vidljiv.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Agent koristi verziju protokola {}, a ova aplikacija verziju 1";
 "Der Agent verlangt eine Anmeldung." = "Agent traži prijavu.";
 "Der Agent wartet auf deine Antwort." = "Agent čeka vaš odgovor.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "Agent je prekinut. Sljedeća poruka nastavlja razgovor.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "Agent je prekinut. Ne može nastaviti ovaj razgovor; sljedeća poruka započinje novi.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Pružatelj za poruke commita treba ključ; unesite ga u postavkama pod “Agent”.";
 "Der Anbieter hat den Schlüssel abgelehnt" = "Pružatelj je odbio ključ";
 "Der Anbieter hat die Anfrage abgelehnt" = "Pružatelj je odbio zahtjev";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "Radni nalog vas čeka.";
 "Der Befehl ist inzwischen beendet." = "Naredba je u međuvremenu završila.";
 "Der Befehl kam zu spät auf dem Mac an." = "Naredba je prekasno stigla na Mac.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Naredba se nije mogla pročitati u cijelosti";
 "Der Befehl startete nicht: {}" = "Naredba se nije pokrenula: {}";
+"Der Befehl „{}“" = "Naredba “{}”";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Izvješće je na ovom Macu u {}; ništa nije poslano.";
 "Der Bericht ließ sich nicht senden." = "Izvješće nije bilo moguće poslati.";
 "Der Branch fehlt." = "Nedostaje grana.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Računalo ne pokreće programe iz ~/.local/state; mapa je vjerojatno montirana s “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Udaljeni repozitorij odbio je push. Najprije preuzmite njegove nove commitove (pull).";
 "Der Remote ist nicht erreichbar." = "Udaljeni repozitorij nije dostupan.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "Ostatak poruke commita nije moguće pročitati. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Ključ iz Claude Consolea ostaje u privjesku ključeva ovog Maca.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Ključ ne smije koristiti ovaj model ili ovu značajku";
 "Der Schlüssel fehlt" = "Nedostaje ključ";
+"Der Schlüssel ließ sich nicht sichern: {}" = "Ključ nije moguće spremiti: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Ključ s platform.openai.com ostaje u privjesku ključeva ovog Maca, a Codex dobiva kopiju u mapi ovog računa.";
 "Der Schlüsselbund lehnt ab: {}" = "Privjesak ključeva odbija: {}";
 "Der Server antwortet nicht." = "Poslužitelj ne odgovara.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "Poslužitelj više ne pokreće ovu sesiju.";
 "Der Server hat zu lange nicht geantwortet." = "Poslužitelju je trebalo predugo da odgovori.";
 "Der Server ist nicht erreichbar." = "Poslužitelj nije dostupan.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Poslužitelj je stariji od aplikacije: poruka čija je isporuka ostala nejasna ne šalje se ponovno.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Poslužitelj ne poznaje ovu naredbu. Ažurirajte poslužitelj.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Poslužitelj koristi drugu verziju protokola od ove aplikacije.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Stanje se promijenilo na Macu. Ponovno učitajte.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash je zadržan jer je njegova primjena imala konflikte.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash se u međuvremenu promijenio. Ponovno pregledajte popis i pokušajte ponovno.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash vidi samo ono što je na disku. Najprije spremite kako bi vaše promjene bile uključene.";
+"Der Text darf keine Steuerzeichen enthalten." = "Tekst ne smije sadržavati kontrolne znakove.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Tekst je predug za datoteku s iPhonea.";
 "Der Thread bietet diesen Modus nicht an." = "Nit ne nudi ovaj način.";
 "Der Thread hat keinen Speicherort." = "Nit nema mjesto za pohranu.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Prijava u {} nije uspjela.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Prijava u {} nije uspjela: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Prijava na udaljeni repozitorij nije uspjela.";
+"Die Antwort auf {} passt nicht zum Formular." = "Odgovor za {} ne odgovara obrascu.";
 "Die Antwort brach vor ihrem Ende ab" = "Odgovor je prekinut prije kraja";
 "Die Antwort des Anbieters war nicht lesbar" = "Odgovor pružatelja nije bilo moguće pročitati";
 "Die Antwort hat ihre Längengrenze erreicht." = "Odgovor je dosegnuo ograničenje duljine.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Datoteka je otvorena na Macu s nespremljenim promjenama.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Datoteka je na poslužitelju samo za čitanje.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Datoteka je isključena i ostaje na Macu.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Datoteka je oštećena i ostaje nepromijenjena dok je ne popravite.";
 "Die Datei ist binär." = "Datoteka je binarna.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Datoteka je kopija s poslužitelja i nijedna veza s njim nije otvorena.";
 "Die Datei ist gerade belegt." = "Datoteka je trenutačno u upotrebi.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Datoteka nije u repozitoriju.";
 "Die Datei ließ sich nicht löschen." = "Brisanje datoteke nije uspjelo.";
 "Die Datei lässt sich gerade nicht lesen." = "Datoteku trenutačno nije moguće pročitati.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Datoteku nije moguće pročitati i ostaje nepromijenjena.";
 "Die Datei oder der Ordner existiert nicht." = "Datoteka ili mapa ne postoji.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Datoteka ne zapisuje svoje profile kao tablice [[profile]]; promijenite ih u uređivaču teksta.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Datoteka potječe iz novije verzije i ostaje nepromijenjena.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Datoteka je u međuvremenu promijenjena izvan aplikacije.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Ulaz modela nije bio valjan JSON.";
+"Die Einstellung ließ sich nicht sichern." = "Postavku nije moguće spremiti.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Datoteka postavki nije valjani TOML i ostaje nepromijenjena: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Datoteka postavki ne može se pročitati: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Datoteka postavki ne može se zapisati: {}";
 "Die Fassung lässt sich nicht lesen." = "Verziju nije moguće pročitati.";
 "Die Frage wurde abgebrochen." = "Pitanje je otkazano.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "Zahtjev za dozvolu nije se mogao pročitati u cijelosti";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Druga strana odbila je vezu.";
 "Die Installation wurde nicht bestätigt." = "Instalacija nije potvrđena.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kodiranje datoteke nije poznato; datoteka se nikad ne sprema.";
 "Die Kopie von {} hält an" = "Kopija {} je zaustavljena";
+"Die Liste ist unvollständig oder veraltet. {}" = "Popis je nepotpun ili zastario. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Ograničenje duljine odgovora odsjeklo je ulaz; ništa nije izvršeno.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Poruku nije bilo moguće spremiti na ovom Macu, pa nije poslana. Provjerite slobodan prostor i pošaljite je ponovno.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline nije uspio.";
 "Die Regel ist leer." = "Pravilo je prazno.";
 "Die Regel ließ sich nicht entfernen." = "Pravilo se nije moglo ukloniti.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Ovaj agent ne može nastaviti sesiju.";
 "Dieser Agent nimmt keine Berichte an." = "Ovaj agent ne prima izvješća.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Ovaj urednik čuva posljednju kopiju datoteke. “Spremi” je vraća.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Ovaj unos zahtijeva noviju verziju aplikacije.";
 "Dieser Hook lässt sich hier nicht ändern." = "Ovaj se hook ovdje ne može promijeniti.";
 "Dieser Mac" = "Ovaj Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Ova mapa još nije pod Git kontrolom verzija.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Postavke…";
 "Einstellungsdatei:" = "Datoteka postavki:";
 "Einstellungsdateien" = "Datoteke postavki";
+"Einstellungsquellen" = "Izvori postavki";
 "Ende" = "Kraj";
 "Entfernen" = "Ukloni";
 "Entfernen …" = "Ukloni…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Nema promjena o kojima bi se mogla napisati poruka.";
 "Es gibt schon ein Profil „{}“." = "Profil „{}“ već postoji.";
 "Etwa {}" = "Na primjer {}";
+"Experimentell" = "Eksperimentalno";
 "Experimentelle Funktionen" = "Eksperimentalne značajke";
 "Experimentelle Funktionen ein- und ausschalten" = "Uključivanje i isključivanje eksperimentalnih značajki";
 "Exportieren" = "Eksportiraj";
@@ -814,6 +843,7 @@
 "Gedacht" = "Razmislio";
 "Gedacht · {}" = "Razmislio · {}";
 "Gedächtnis und Anweisungen" = "Memorija i upute";
+"Gedächtnisordner öffnen" = "Otvori mapu memorije";
 "Geerbt aus den allgemeinen Einstellungen" = "Naslijeđeno iz općih postavki";
 "Geerbt von „{}“" = "Naslijeđeno od profila „{}“";
 "Geerbt: {}" = "Naslijeđeno: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Uvijek dozvoli…";
 "Immer erlauben: {}" = "Uvijek dozvoli: {}";
 "In Arbeit" = "U tijeku";
+"In Entwicklung" = "U razvoju";
 "In Splat öffnen" = "Otvori u aplikaciji Splat";
 "In Standardbrowser öffnen" = "Otvori u standardnom pregledniku";
 "In UTF-8 umwandeln (bisher {})" = "Pretvori u UTF-8 (trenutačno {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Instalirano";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Instalirano. Ove aplikacije još trebaju prijavu: {}";
 "Installiert: Version {}" = "Instalirano: verzija {}";
+"Interaktiv" = "Interaktivna";
 "Ja" = "Da";
+"Jede Verwendung von {}" = "Svaka upotreba: {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Svaki se redak odmah izvršava kao zasebna naredba.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Svaka naredba koja počinje s “{}”";
 "Jetzt neu starten" = "Ponovno pokreni sada";
 "Kann" = "Može";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Nema API ključa za {}. Unesite ga u postavkama pod Diktat.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Zaustavi učitavanje";
 "Lange Zeilen umbrechen" = "Prelomi duge retke";
 "Laufende Programme beenden?" = "Prekinuti pokrenute programe?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Pokrenuti terminali, agenti i radni nalozi završavaju s njim.";
 "Laufzeit" = "Trajanje";
 "Leer bleibt der Name des Ordners." = "Ako ostane prazno, koristi se naziv mape.";
 "Leeren" = "Očisti";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Nepripremljene promjene izgubit će se, a nepraćene datoteke premjestit će se u Smeće.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Nepripremljene promjene izgubit će se, a nepraćene datoteke i mape premjestit će se u Smeće.";
 "Nicht vorhanden" = "Nije instalirano";
+"Nichts gefunden" = "Ništa nije pronađeno";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Ništa nije poslano: provjera tajnih podataka nije uspjela ({}). Provjerite gitleaks ili ga ponovno instalirajte naredbom “{}”.";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Ništa nije poslano: mogući tajni podaci u {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Ništa nije poslano: mogući tajni podatak u {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Još nema poznatih naredbi";
 "Noch keine Sitzung" = "Još nema sesija";
 "Noch keine Suche" = "Još nema pretraživanja";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Još nije spremno. Codex uči tek nakon nekoliko razgovora.";
 "Noch nicht geladen" = "Još nije učitano";
 "Noch nichts zu verdichten." = "Još nema ničega za sažimanje.";
 "Nummerierte Liste" = "Numerirani popis";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Sljedeći rezultat";
 "Nächstes Lesezeichen" = "Sljedeća oznaka";
 "OK" = "U redu";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "Nije jasno je li agent prihvatio poruku. Pogledajte razgovor prije nego što je ponovno pošaljete.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "Nije jasno je li naredba izvršena.";
 "Ob die Nachricht ankam, bleibt unklar." = "Ostaje nejasno je li poruka stigla.";
 "Oben" = "Gore";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Ukloni pravilo";
 "Regel gespeichert" = "pravilo spremljeno";
 "Regel hinzufügen" = "Dodaj pravilo";
+"Regel „{}“ entfernen?" = "Ukloniti pravilo “{}”?";
 "Regeln, was der Agent ohne Frage darf" = "Pravila o tome što agent smije bez pitanja";
 "Register laden" = "Učitaj registar";
 "Register wird geladen …" = "Učitavanje registra…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Pošalji…";
 "Sequenzdiagramm" = "Dijagram slijeda";
 "Server entfernen" = "Ukloni poslužitelj";
+"Server für den Auto-Modus" = "Poslužitelj automatskog načina rada";
 "Server hinzufügen …" = "Dodaj poslužitelj…";
 "Server nicht gefunden" = "Poslužitelj nije pronađen";
 "Server passt nicht zur App" = "Poslužitelj ne odgovara aplikaciji";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Čuvaj sesije (dani)";
 "Sitzungen laden" = "Učitati sesije";
 "Sitzungen:" = "Sesije:";
+"Sitzungs-ID" = "ID sesije";
 "Skills" = "Vještine";
 "Skills ein- und ausschalten" = "Uključivanje i isključivanje vještina";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Jezik";
 "Sprache:" = "Jezik:";
 "Sprachserver" = "Jezični poslužitelj";
-"Später" = "Kasnije";
+"Stabil" = "Stabilno";
 "Stand" = "Stanje";
 "Stand im letzten Commit" = "Stanje u zadnjem commitu";
 "Standard" = "Standardno";
+"Standard (empfohlen)" = "Standardno (preporučeno)";
 "Standardmodell" = "Standardni model";
 "Standardprofil für neue Sitzungen" = "Zadani profil za nove sesije";
 "Start" = "Početak";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
 "Verbieten" = "Odbij";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Povežite poslužitelj u pregledniku, a zatim ovdje kliknite “Ponovno poveži”.";
 "Verbinde mit {} …" = "Povezivanje s {}…";
 "Verbinden" = "Poveži";
 "Verbindet …" = "Povezivanje…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Vokabular:";
 "Vollbildmodus aktivieren" = "Uđi u cijeli zaslon";
 "Voller Zugriff" = "Potpuni pristup";
+"Vom Agenten nicht gemeldet" = "Agent ne navodi";
 "Vom iPhone vertraut" = "Pouzdano s iPhonea";
 "Von AI erstellt, bitte prüfen" = "Napisao AI, provjerite";
 "Von Tests ausgeführt" = "Pokrenuli testovi";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Čeka";
 "Wartet auf dich" = "Čeka vas";
 "Wartet: {}" = "U redu čekanja: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Trenutačno ne može reći što se sve u njemu izvodi; ponovno pokretanje to prekida.";
 "Was den Kontext füllt" = "Što ispunjava kontekst";
 "Was der Thread „{}“ geändert hat" = "Što je nit “{}” promijenila";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Što si Claudeu dopustio u projektu pomoću „Uvijek dopusti”. ACP agenti sami čuvaju svoja pravila, gdje ih aplikacija ne može ni vidjeti ni izbrisati.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Više radnji za commit";
 "Weitere Elemente" = "Više elemenata";
 "Weitere Ordner" = "Dodatne mape";
+"Weitere anzeigen ({})" = "Prikaži više ({})";
 "Weitere {} Zeilen zeigen" = "Prikaži još redaka ({})";
 "Weitersuchen" = "Traži sljedeće";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nije jasno od kojeg se pružatelja treba odjaviti. Odjavite se naredbom “opencode auth logout” u Terminalu.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Kao sustav";
 "Wie der Anbieter" = "Prema pružatelju";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Nije poznato kako su građene web stranice za {}. Za vlastiti GitHub ili GitLab poslužitelj pomaže pravilo hosta u postavkama CI-ja.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Nije poznato kako su građene web stranice za {}. Za vlastiti GitHub, GitLab, Forgejo ili Gitea poslužitelj pomaže pravilo hosta u postavkama CI-ja.";
 "Wiederherstellen" = "Vrati";
 "Wiederherstellen fehlgeschlagen" = "Vraćanje nije uspjelo";
 "Wiederherstellen:" = "Vrati:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Previše zahtjeva; pružatelj usporava";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Trenutačno čeka previše operacija s datotekama. Vaše promjene nisu spremljene i ostaju u uredniku.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Trenutačno čeka previše operacija s datotekama. Pokušajte ponovno za trenutak.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Nije moguće utvrditi kojem podagentu pripada pitanje. ({})";
 "Zugangs-Token" = "Pristupni token";
 "Zuletzt gemeldet: {}" = "Posljednje prijavljeno: {}";
 "Zum Anfang" = "Na početak";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, umetanja: {} (+), brisanja: {} (−)";
 "{}, {} Einträge" = "{}, unosi: {}";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} mil.";
+"{},{} Mrd." = "{},{} mlrd.";
 "{}: Erlaubnis nötig" = "{}: potrebna dozvola";
 "{}: aus für {}" = "{}: isključeno za {}";
 "{}: im Schlüsselbund" = "{}: u privjesku ključeva";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} u commitu {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Sažmi starije krugove u sažetak";
-"Älterer Server" = "Stariji poslužitelj";
 "Ändern …" = "Promijeni…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Mijenja datoteke u projektu i pita prije pisanja izvan njega ili pristupa mreži.";
 "Änderungen" = "Promjene";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "“{}” nije http ili https adresa.";
 "„{}“ ist nicht zusammengeführt." = "Grana “{}” nije spojena.";
 "„{}“ liegt außerhalb des Repositorys." = "“{}” se nalazi izvan repozitorija.";
+"„{}“ liegt in der Zwischenablage." = "“{}” je u memorijskom pretincu.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Stavku “{}” nije moguće premjestiti u Smeće: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "“{}” nije moguće spremiti u kodiranju {}. Uklonite znak ili pretvorite datoteku u UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "“{}” nije moguće pročitati kao {}.";

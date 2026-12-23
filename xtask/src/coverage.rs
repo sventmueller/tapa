@@ -8,7 +8,7 @@ use std::process::Command;
 
 use serde_json::Value;
 
-use crate::{root, run, target_dir};
+use crate::{Error, files, root, run, target_dir};
 
 const FLOORS: &str = "xtask/coverage-floors.toml";
 
@@ -33,15 +33,15 @@ impl Lines {
     }
 }
 
-pub(crate) fn main(args: &[String]) -> Result<(), String> {
+pub(crate) fn main(args: &[String]) -> Result<(), Error> {
     let [check, raise] = crate::flags(args, ["--check", "--raise"])?;
     let root = root();
     let build = crate::job_build::BuildDirectory::new(target_dir().join("coverage-build"))?;
     let out = target_dir().join("coverage");
-    std::fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
+    files::create_dir_all(&out)?;
     let export = out.join("llvm-cov.json");
     measure(&root, &export, build.path())?;
-    let text = std::fs::read_to_string(&export).map_err(|e| format!("{}: {e}", export.display()))?;
+    let text = files::read_to_string(&export)?;
     let by_crate = by_crate(
         &root,
         &serde_json::from_str(&text).map_err(|e| format!("llvm-cov: {e}"))?,
@@ -53,20 +53,20 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
     let floors = floors(&std::fs::read_to_string(&floors_path).unwrap_or_default())?;
     if raise {
         let raised = raised(&floors, &by_crate);
-        std::fs::write(&floors_path, written(&raised)).map_err(|e| format!("{}: {e}", floors_path.display()))?;
+        files::write(&floors_path, written(&raised))?;
         println!("floors raised in {FLOORS}");
     }
     if check {
         let problems = below(&floors, &by_crate);
         if !problems.is_empty() {
-            return Err(problems.join("\n"));
+            return Err(problems.join("\n").into());
         }
         println!("coverage at or above every floor of {FLOORS}");
     }
     Ok(())
 }
 
-fn measure(root: &Path, export: &Path, build: &Path) -> Result<(), String> {
+fn measure(root: &Path, export: &Path, build: &Path) -> Result<(), Error> {
     let toolchain = crate::toolchain::channel(
         &std::fs::read_to_string(root.join("rust-toolchain.toml")).map_err(|e| format!("rust-toolchain.toml: {e}"))?,
     )?;
@@ -77,7 +77,8 @@ fn measure(root: &Path, export: &Path, build: &Path) -> Result<(), String> {
     if !cargo.status.success() {
         return Err(format!(
             "rustup has no toolchain {toolchain}: rustup toolchain install {toolchain} --component llvm-tools"
-        ));
+        )
+        .into());
     }
     let cargo = PathBuf::from(String::from_utf8_lossy(&cargo.stdout).trim());
     let mut path = OsString::from(cargo.parent().unwrap_or(Path::new("/")));
@@ -99,10 +100,10 @@ fn measure(root: &Path, export: &Path, build: &Path) -> Result<(), String> {
         .args(["--ignore-filename-regex", IGNORED])
         .arg("--output-path")
         .arg(export);
-    Ok(run(&mut command)?)
+    run(&mut command)
 }
 
-fn by_crate(root: &Path, export: &Value) -> Result<BTreeMap<String, Lines>, String> {
+fn by_crate(root: &Path, export: &Value) -> Result<BTreeMap<String, Lines>, Error> {
     let files = export["data"][0]["files"]
         .as_array()
         .ok_or("llvm-cov's export holds no files")?;
@@ -151,7 +152,7 @@ fn summary(crates: &BTreeMap<String, Lines>) -> String {
 }
 
 /// `name = percent` per crate, `total` for all crates together.
-fn floors(text: &str) -> Result<BTreeMap<String, f64>, String> {
+fn floors(text: &str) -> Result<BTreeMap<String, f64>, Error> {
     let document = text
         .parse::<toml_edit::DocumentMut>()
         .map_err(|e| format!("{FLOORS}: {e}"))?;

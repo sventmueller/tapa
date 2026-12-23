@@ -254,6 +254,9 @@ mod tests {
         }
 
         fn set(&self, account: &str, secret: &str) -> Result<(), SecretError> {
+            if self.refuses {
+                return Err(SecretError::Keychain("SecItemUpdate", -128));
+            }
             let _ = self.opened.lock_ignoring_poison().recv();
             self.kept.set(account, secret)
         }
@@ -307,5 +310,92 @@ mod tests {
             );
         }
         assert_eq!(slow.asked.load(Ordering::SeqCst), 1);
+    }
+    #[test]
+    fn a_refused_write_is_told_and_leaves_what_was_read() {
+        static LANE: Lane = Lane::new("test-secrets-write", 1, 8);
+        let (slow, _open) = Slow::new(true);
+        let store: Arc<dyn SecretStore> = slow.clone();
+        let secrets = Remembered::on(&LANE, store);
+        let refused = Some(Err(SecretError::Keychain("SecItemUpdate", -128)));
+        assert_eq!(secrets.write("a", Some("new"), Duration::from_secs(5)), refused);
+        assert_eq!(
+            secrets.get("a", Some(Duration::from_secs(5))),
+            Some(Err(SecretError::Keychain("SecItemCopyMatching", -128))),
+            "the secret that was not kept is not handed out"
+        );
+    }
+
+    struct Panics;
+
+    impl SecretStore for Panics {
+        fn get(&self, _: &str) -> Read {
+            panic!("the store broke")
+        }
+
+        fn set(&self, _: &str, _: &str) -> Result<(), SecretError> {
+            panic!("the store broke")
+        }
+
+        fn delete(&self, _: &str) -> Result<(), SecretError> {
+            panic!("the store broke")
+        }
+    }
+
+    #[test]
+    fn a_store_that_panics_answers_with_an_error() {
+        static LANE: Lane = Lane::new("test-secrets-panic", 1, 8);
+        let secrets = Remembered::on(&LANE, Arc::new(Panics));
+        let limit = Duration::from_secs(5);
+        assert_eq!(secrets.get("a", Some(limit)), Some(Err(SecretError::Broken)));
+        assert_eq!(secrets.write("a", Some("x"), limit), Some(Err(SecretError::Broken)));
+        assert_eq!(secrets.write("a", None, limit), Some(Err(SecretError::Broken)));
+    }
+
+    #[test]
+    fn a_write_refused_after_its_wait_no_longer_counts_as_kept() {
+        static LANE: Lane = Lane::new("test-secrets-late", 1, 8);
+
+        struct Late(Mutex<Receiver<()>>);
+
+        impl SecretStore for Late {
+            fn get(&self, _: &str) -> Read {
+                Ok(Some("old".into()))
+            }
+
+            fn set(&self, _: &str, _: &str) -> Result<(), SecretError> {
+                let _ = self.0.lock_ignoring_poison().recv();
+                Err(SecretError::Keychain("SecItemUpdate", -128))
+            }
+
+            fn delete(&self, _: &str) -> Result<(), SecretError> {
+                Ok(())
+            }
+        }
+
+        let (open, opened) = channel();
+        let secrets = Remembered::on(&LANE, Arc::new(Late(Mutex::new(opened))));
+        assert_eq!(secrets.write("a", Some("new"), Duration::from_millis(20)), None);
+        assert_eq!(secrets.get("a", Some(Duration::ZERO)), Some(Ok(Some("new".into()))));
+        open.send(()).unwrap();
+        let (done, settled) = channel();
+        LANE.try_run(move || done.send(()).unwrap()).unwrap();
+        settled.recv().unwrap();
+        assert_eq!(secrets.get("a", None), Some(Ok(Some("old".into()))));
+    }
+
+    #[test]
+    fn every_error_says_what_failed() {
+        for (error, said) in [
+            (
+                SecretError::Keychain("SecItemAdd", -61),
+                "SecItemAdd failed with status -61",
+            ),
+            (SecretError::NotText, "the secret in the keychain is not text"),
+            (SecretError::LaneRefused, "the keychain's lane took no question"),
+            (SecretError::Broken, "asking the keychain failed"),
+        ] {
+            assert_eq!(error.to_string(), said);
+        }
     }
 }

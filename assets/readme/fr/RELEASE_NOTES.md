@@ -1,7 +1,7 @@
-## Agents
-- Un onglet Claude hors de vue n’arrête plus les commandes et les agents encore actifs en arrière-plan ; jusqu’ici, Tapa pouvait y mettre fin au bout de trois minutes.
-- Ce que vous écrivez pendant que Codex travaille entre directement dans son tour en cours au lieu d’en attendre la fin, comme avec Claude Code.
-- Les messages qui ne sont pas encore partis et le brouillon du champ de saisie sont conservés lorsque vous quittez Tapa et réapparaissent au prochain lancement.
-- Avant de redémarrer une session, par exemple pour le sandbox ou un retour en arrière, Tapa demande confirmation si des commandes ou agents tournent encore en arrière-plan.
-- Le bouton d’envoi fonctionne aussi pendant une dictée : il termine la dictée et envoie le texte dès qu’il est prêt.
-- Vérifié avec Claude Code 2.1.352, Codex 0.179.0 et OpenCode 2.6.4.
+- Avec l’app iPhone actuelle, vous appuyez sur des touches isolées dans les terminaux de Tapa, collez du texte et arrêtez des programmes avec Ctrl-C. L’affichage suit par iCloud avec environ une seconde de décalage.
+- Fermer un terminal sur l’iPhone le ferme désormais vraiment, et un terminal restauré s’y ouvre aussitôt.
+- Un fichier de réglages endommagé ne ramène plus Tapa aux valeurs par défaut, et Tapa n’écrase plus ses propres réglages et listes qu’il ne peut pas lire.
+- Les images renvoyées par les outils d’un agent, comme des captures d’écran, apparaissent sous leur carte et s’ouvrent en grand.
+- L’enregistrement n’écrase plus ce qu’un autre programme, par exemple un agent, a écrit au même moment dans le même fichier.
+- Les hooks définis dans une configuration Git ne s’exécutent plus dans les dossiers auxquels vous ne faites pas confiance.
+- Vérifié avec Claude Code 2.1.357, Codex 0.180.0 et OpenCode 2.6.7.

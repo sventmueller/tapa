@@ -1,12 +1,12 @@
 //! The turns of the updates that may wait while the user gives input (after Dango's E331), which the agent tabs and the
 //! terminals out of focus hand in through their hosts: a turn runs them, oldest first, for at most
-//! `ide_core::defer::BUDGET` and leaves the rest to the next; while input came within the last frame it yields until
-//! after the next frame, at most `ide_core::defer::YIELDS` times in a row.
+//! `ide_ui_common::defer::BUDGET` and leaves the rest to the next; while input came within the last frame it yields until
+//! after the next frame, at most `ide_ui_common::defer::YIELDS` times in a row.
 
 use std::cell::RefCell;
 use std::time::{Duration, Instant};
 
-use ide_core::defer::{BUDGET, Key, Turn};
+use ide_ui_common::defer::{BUDGET, Key, Turn};
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSApplication, NSEventType};
 use objc2_foundation::NSProcessInfo;
@@ -18,7 +18,7 @@ type Job = Box<dyn FnOnce()>;
 const FRAME: Duration = Duration::from_millis(16);
 
 thread_local! {
-    static QUEUE: RefCell<ide_core::defer::Queue<Key, Job>> = RefCell::new(ide_core::defer::Queue::default());
+    static QUEUE: RefCell<ide_ui_common::defer::Queue<Key, Job>> = RefCell::new(ide_ui_common::defer::Queue::default());
 }
 
 /// Runs `job` in a turn after the input waiting, in place of an update of `key` that has not run yet.
@@ -48,7 +48,7 @@ fn turn() {
             break;
         }
     }
-    if QUEUE.with_borrow_mut(ide_core::defer::Queue::end) {
+    if QUEUE.with_borrow_mut(ide_ui_common::defer::Queue::end) {
         after_frame();
     }
 }

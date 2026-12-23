@@ -81,19 +81,27 @@ mod tests {
 
     use super::*;
 
-    /// `refuses` makes `delete` fail with that status.
+    /// The status a call answers with in place of doing its work.
     #[derive(Default)]
     struct Fake {
         item: Mutex<Option<Vec<u8>>>,
+        read: Option<i32>,
+        add: Option<i32>,
         refuses: Option<i32>,
+    }
+
+    fn refusal(call: &'static str, status: Option<i32>) -> Result<(), Refusal> {
+        status.map_or(Ok(()), |status| Err(Refusal { call, status }))
     }
 
     impl Items for Fake {
         fn read(&self) -> Result<Option<Vec<u8>>, Refusal> {
+            refusal("SecItemCopyMatching", self.read)?;
             Ok(self.item.lock_ignoring_poison().clone())
         }
 
         fn add(&self, key: &[u8; KEY_LEN]) -> Result<(), Refusal> {
+            refusal("SecItemAdd", self.add)?;
             let mut item = self.item.lock_ignoring_poison();
             if item.is_some() {
                 return Err(Refusal {
@@ -106,12 +114,7 @@ mod tests {
         }
 
         fn delete(&self) -> Result<(), Refusal> {
-            if let Some(status) = self.refuses {
-                return Err(Refusal {
-                    call: "SecItemDelete",
-                    status,
-                });
-            }
+            refusal("SecItemDelete", self.refuses)?;
             *self.item.lock_ignoring_poison() = None;
             Ok(())
         }
@@ -129,7 +132,7 @@ mod tests {
     fn a_damaged_key_is_replaced_by_a_new_one_that_stays() {
         let fake = Fake {
             item: Mutex::new(Some(vec![1; 5])),
-            refuses: None,
+            ..Fake::default()
         };
         let new = fetch_from(&fake).unwrap();
         assert_eq!(fake.item.lock_ignoring_poison().as_deref(), Some(new.as_slice()));
@@ -141,6 +144,7 @@ mod tests {
         let fake = Fake {
             item: Mutex::new(Some(Vec::new())),
             refuses: Some(-25308),
+            ..Fake::default()
         };
         assert_eq!(
             fetch_from(&fake),
@@ -151,5 +155,46 @@ mod tests {
             })
         );
         assert_eq!(fake.item.lock_ignoring_poison().as_deref(), Some(&[][..]));
+    }
+    #[test]
+    fn a_keychain_that_will_not_be_read_keeps_the_key_it_holds() {
+        let fake = Fake {
+            item: Mutex::new(Some(vec![7; KEY_LEN])),
+            read: Some(-128),
+            ..Fake::default()
+        };
+        assert_eq!(
+            fetch_from(&fake),
+            Err(SealError::System("SecItemCopyMatching", -128)),
+            "a refusal is not a missing key, which a new one would replace"
+        );
+        assert_eq!(fake.item.lock_ignoring_poison().as_deref(), Some(&[7; KEY_LEN][..]));
+    }
+
+    #[test]
+    fn a_key_that_could_not_be_stored_is_not_handed_out() {
+        let fake = Fake {
+            add: Some(-61),
+            ..Fake::default()
+        };
+        assert_eq!(fetch_from(&fake), Err(SealError::System("SecItemAdd", -61)));
+        assert_eq!(*fake.item.lock_ignoring_poison(), None);
+    }
+
+    #[test]
+    fn a_damaged_key_whose_replacement_the_keychain_refuses_says_so() {
+        let fake = Fake {
+            item: Mutex::new(Some(vec![1; 5])),
+            add: Some(-61),
+            ..Fake::default()
+        };
+        assert_eq!(
+            fetch_from(&fake),
+            Err(SealError::DamagedKey {
+                length: 5,
+                call: "SecItemAdd",
+                status: -61
+            })
+        );
     }
 }

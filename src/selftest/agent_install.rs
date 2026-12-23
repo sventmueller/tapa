@@ -93,23 +93,23 @@ pub(super) fn registry(version: &str) {
         Err(error) => return crate::selftest::fail(format!("the stand-in registry: {error}")),
     }
     ide_session::stand_in::set_test_installs(folder().join("agents"), vec![(address(version), bytes)]);
-    let Some(target) = crate::settings::installs_target() else {
+    let Some(pane) = crate::settings::installs_pane() else {
         return crate::selftest::fail("agentregister needs settings:agents first");
     };
-    target.show_register_window();
+    pane.show_register();
     rows(&format!("register-{version}"));
 }
 
 pub(super) fn install(id: &str) {
-    let Some(target) = crate::settings::installs_target() else {
+    let Some(pane) = crate::settings::installs_pane() else {
         return crate::selftest::fail("agentinstall needs settings:agents first");
     };
     if let Some(preset) = register::preset(id) {
-        return target.install(preset.id, preset.name, Plan::of_preset(preset), false);
+        return pane.install(preset.id, preset.name, Plan::of_preset(preset));
     }
     let entry = ide_session::install::cached_register().and_then(|(register, _)| register.entry(id).cloned());
     match entry.map(|entry| (Plan::of_entry(&entry), entry)) {
-        Some((Ok(plan), entry)) => target.install(&entry.id, &entry.name, plan, false),
+        Some((Ok(plan), entry)) => pane.install(&entry.id, &entry.name, plan),
         Some((Err(refusal), _)) => say!(
             "agentinstall refused {id}: {}",
             ide_session::install::refusal_text(&refusal)
@@ -119,10 +119,10 @@ pub(super) fn install(id: &str) {
 }
 
 pub(super) fn rollback(id: &str) {
-    let Some(target) = crate::settings::installs_target() else {
+    let Some(pane) = crate::settings::installs_pane() else {
         return crate::selftest::fail("agentrollback needs settings:agents first");
     };
-    target.rollback(id, id);
+    pane.rollback(id);
     let current = ide_session::install::installs()
         .current(id)
         .map(|(installed, program)| {
@@ -135,11 +135,11 @@ pub(super) fn rollback(id: &str) {
 }
 
 pub(super) fn rows(name: &str) {
-    let Some(target) = crate::settings::installs_target() else {
+    let Some(pane) = crate::settings::installs_pane() else {
         return crate::selftest::fail("agentrows needs settings:agents first");
     };
-    say!("agentrows {name}: {:?}", target.lines_text());
-    say!("agentrows {name} window: {:?}", crate::settings::register_text());
+    say!("agentrows {name}: {:?}", pane.lines());
+    say!("agentrows {name} window: {:?}", pane.register_lines());
 }
 
 pub(super) fn problem(name: &str) {
@@ -148,8 +148,8 @@ pub(super) fn problem(name: &str) {
     };
     say!(
         "agentproblem {name}: {:?} {:?}, installed {:?}",
-        tab.probe().problem_name(),
-        tab.probe().problem_texts(),
+        ide_ui_agent::probe::tab(&tab).problem_name(),
+        ide_ui_agent::probe::tab(&tab).problem_texts(),
         ide_session::install::installs()
             .current(AGENT)
             .map(|(installed, _)| installed.version)
@@ -158,7 +158,7 @@ pub(super) fn problem(name: &str) {
 
 /// `modal:` around this step answers the alert the button asks.
 pub(super) fn press(title: &str) {
-    match super::agent::front_agent().map(|tab| tab.probe().press_problem(title)) {
+    match super::agent::front_agent().map(|tab| ide_ui_agent::probe::tab(&tab).press_problem(title)) {
         Some(true) => say!("agentpress {title}: pressed"),
         Some(false) => crate::selftest::fail(format!("no overlay button {title}")),
         None => crate::selftest::fail(format!("no agent tab for agentpress:{title}")),

@@ -1,7 +1,7 @@
-## Agents
-- Una pestanya de Claude que no es veu ja no atura les ordres i els agents que encara s’executen en segon pla; fins ara, Tapa els podia acabar al cap de tres minuts.
-- El que escrius mentre Codex treballa entra directament al seu torn en curs en lloc d’esperar que acabi, com amb Claude Code.
-- Els missatges que encara no s’han enviat i l’esborrany del camp d’entrada es conserven en sortir de Tapa i hi tornen a ser en obrir-lo de nou.
-- Abans de reiniciar una sessió, com en canviar el sandbox o en rebobinar, Tapa pregunta si encara s’hi executen ordres o agents en segon pla.
-- El botó d’enviar també funciona durant un dictat: acaba el dictat i envia el text tan bon punt arriba.
-- Comprovat amb Claude Code 2.1.352, Codex 0.179.0 i OpenCode 2.6.4.
+- Amb l’app actual per a l’iPhone pots prémer tecles soltes als terminals de Tapa, enganxar text i aturar programes amb Ctrl-C. La imatge arriba per iCloud amb un retard d’aproximadament un segon.
+- Tancar un terminal a l’iPhone ara el tanca de debò, i un terminal restaurat s’hi obre de seguida.
+- Un fitxer de configuració malmès ja no retorna Tapa als valors per defecte, i Tapa ja no sobreescriu la configuració i les llistes pròpies que no pot llegir.
+- Les imatges que retornen les eines d’un agent, com ara captures de pantalla, apareixen sota la seva targeta i s’obren en gran.
+- Desar ja no sobreescriu el que un altre programa, com ara un agent, ha escrit al mateix fitxer en el mateix moment.
+- Els hooks definits en una configuració de Git ja no s’executen en carpetes en què no confies.
+- Comprovat amb Claude Code 2.1.357, Codex 0.180.0 i OpenCode 2.6.7.

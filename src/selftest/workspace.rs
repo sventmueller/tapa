@@ -302,7 +302,7 @@ fn print_sidebar(window: &crate::window::Window, name: &str) {
     let front_tab = window.selected_tab_id();
     for workspace in window.workspaces() {
         let row = workspace.entry();
-        let mark = if selected == Some(row.id) { "*" } else { " " };
+        let mark = if selected == Some(workspace.id) { "*" } else { " " };
         say!(
             "sidebar {name}: {mark} {} | {} | {:?} | {}",
             row.name,
@@ -326,7 +326,7 @@ fn print_sidebar(window: &crate::window::Window, name: &str) {
 
 pub(super) fn iphone(name: &str) {
     let snapshot = crate::companion::snapshot();
-    say!("iphone {name}: app {}", snapshot.app);
+    say!("iphone {name}: app {} types {}", snapshot.app, snapshot.types);
     for workspace in &snapshot.workspaces {
         let trust = if workspace.trusted { "trusted" } else { "untrusted" };
         let branch = workspace.git.as_ref().and_then(|git| git.branch.clone());
@@ -355,7 +355,7 @@ pub(super) fn iphone(name: &str) {
 }
 
 pub(super) fn iphone_do(spec: &str) {
-    use ide_companion::{Action, Kind};
+    use ide_companion::{Action, Kind, Status, Want};
     let (what, arg) = spec.split_once('=').unwrap_or((spec, ""));
     let Some((what, row)) = what.split_once('.') else {
         return fail(format!("iphonedo needs <what>.<row>[=<text>], not {spec}"));
@@ -364,7 +364,18 @@ pub(super) fn iphone_do(spec: &str) {
     let Some(workspace) = row.parse::<usize>().ok().and_then(|row| snapshot.workspaces.get(row)) else {
         return fail(format!("iphonedo: no workspace in row {row}"));
     };
+    let first = snapshot
+        .sessions
+        .iter()
+        .find(|session| session.workspace == workspace.id && session.kind == Kind::Terminal);
+    let terminal = || first.map(|session| session.id.clone()).unwrap_or_default();
+    let running = first
+        .filter(|session| session.status == Status::Running)
+        .map(|session| session.detail.clone());
     let text = Some(arg.to_owned()).filter(|arg| !arg.is_empty());
+    if first.is_none() && !matches!(what, "terminal" | "agent") {
+        return fail(format!("iphonedo: no terminal in row {row}"));
+    }
     let action = match what {
         "terminal" => Action::NewTerminal {
             workspace: workspace.id.clone(),
@@ -374,22 +385,38 @@ pub(super) fn iphone_do(spec: &str) {
             workspace: workspace.id.clone(),
             agent: arg.to_owned(),
             prompt: None,
+            images: Vec::new(),
         },
-        "type" => {
-            let Some(session) = snapshot
-                .sessions
-                .iter()
-                .find(|session| session.workspace == workspace.id && session.kind == Kind::Terminal)
-            else {
-                return fail(format!("iphonedo: no terminal in row {row}"));
+        "type" => Action::TypeLine {
+            session: terminal(),
+            text: arg.to_owned(),
+            running: None,
+        },
+        "paste" => Action::TypeText {
+            session: terminal(),
+            text: arg.to_owned(),
+            enter: true,
+            running,
+        },
+        "keys" => {
+            let names: Vec<&str> = arg.split('+').collect();
+            let Ok(keys) = serde_json::from_value(serde_json::json!(names)) else {
+                return fail(format!("iphonedo: not all of {arg} are keys of the iPhone"));
             };
-            Action::TypeLine {
-                session: session.id.clone(),
-                text: arg.to_owned(),
-                running: None,
+            Action::TypeKeys {
+                session: terminal(),
+                keys,
+                running,
             }
         }
-        _ => return fail(format!("iphonedo knows terminal, agent and type, not {what}")),
+        "show" => Action::Fetch(Want::Terminal { session: terminal() }),
+        "interrupt" => Action::Interrupt { session: terminal() },
+        "close" => Action::Close { session: terminal() },
+        _ => {
+            return fail(format!(
+                "iphonedo knows terminal, agent, type, paste, keys, show, interrupt and close, not {what}"
+            ));
+        }
     };
     for answer in crate::companion::carry_out(&action) {
         say!("iphonedo {spec}: {answer}");

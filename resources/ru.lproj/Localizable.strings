@@ -53,6 +53,7 @@
 "Achsen:" = "Оси:";
 "Adresse" = "Адрес";
 "Adresse des Links:" = "Адрес ссылки:";
+"Adresse für andere Sitzungen" = "Адрес для других сеансов";
 "Adresse nach der Anmeldung" = "Адрес после входа";
 "Adresse nicht unterstützt" = "Адрес не поддерживается";
 "Agent" = "Агент";
@@ -145,8 +146,10 @@
 "Archivieren" = "Архивировать";
 "Archiviert die Sitzung und schließt den Tab" = "Архивирует сеанс и закрывает вкладку";
 "Art" = "Тип";
+"Art der Sitzung" = "Тип сеанса";
 "Auch den Branch {} löschen" = "Также удалить ветку {}";
 "Auch den Verlauf, verschlüsselt" = "Также историю прокрутки, в зашифрованном виде";
+"Auf claude.ai verbinden" = "Подключить на claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "На Mac произошла ошибка.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "На Mac изменения уже добавлены в индекс. Сделайте коммит там.";
 "Auf dem Server ausführen" = "Выполнять на сервере";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Локальная модель не установлена. Загрузите ее в настройках в разделе «Диктовка».";
 "Das lässt sich hier nicht umschalten." = "Это нельзя переключить здесь.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Записать следующее нажатое сочетание клавиш; Escape — отмена";
+"Das sind zu viele Tasten auf einmal." = "Слишком много клавиш за один раз.";
 "Datei außerhalb des Projekts" = "Файл вне проекта";
 "Datei behalten" = "Оставить файл";
 "Datei löschen" = "Удалить файл";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Глубина рассуждений";
 "Der Abschnitt ließ sich nicht vormerken." = "Не удалось индексировать фрагмент.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "Фрагмент, последний коммит или индексированные изменения тем временем изменились.";
+"Der Agent arbeitet noch." = "Агент еще работает.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Агент еще работает. Вернитесь, когда он закончит.";
 "Der Agent beantwortet noch die letzte Frage." = "Агент еще отвечает на последний вопрос.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Агент не ответил вовремя на {}.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "Агент ещё не подтвердил изменение";
 "Der Agent hat die Antwort nicht angenommen." = "Агент не принял ответ.";
+"Der Agent hat die Nachricht nicht angenommen." = "Агент не принял сообщение.";
 "Der Agent ist fertig." = "Агент закончил.";
+"Der Agent ist nicht erreichbar." = "Агент недоступен.";
 "Der Agent ist nicht gestartet: {}" = "Агент не запустился: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Агент не может отклонить запрос, не остановившись.";
+"Der Agent kennt die Einstellung {} nicht." = "Агент не знает настройку {}.";
 "Der Agent meldet keine Anmeldung." = "Агент не сообщает о входе.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Агент сам запоминает то, что узнает о проекте.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Сейчас агент не принимает новые запросы.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "Агент не реагирует на остановку. Остановите еще раз, чтобы завершить его. Следующее сообщение продолжит диалог.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "Агент не реагирует на остановку. Остановите еще раз, чтобы завершить его. После этого агент не сможет продолжить диалог; он останется видимым.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Агент использует протокол версии {}, а это приложение — версии 1";
 "Der Agent verlangt eine Anmeldung." = "Агент требует входа.";
 "Der Agent wartet auf deine Antwort." = "Агент ждет Вашего ответа.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "Агент завершен. Следующее сообщение продолжит диалог.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "Агент завершен. Он не может продолжить этот диалог; следующее сообщение начнет новый.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Провайдеру для сообщений коммитов нужен ключ; введите его в Настройках в разделе «Агент».";
 "Der Anbieter hat den Schlüssel abgelehnt" = "Провайдер отклонил ключ";
 "Der Anbieter hat die Anfrage abgelehnt" = "Провайдер отклонил запрос";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "Заказ ожидает Вас.";
 "Der Befehl ist inzwischen beendet." = "Команда тем временем завершилась.";
 "Der Befehl kam zu spät auf dem Mac an." = "Команда пришла на Mac слишком поздно.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Не удалось прочитать команду полностью";
 "Der Befehl startete nicht: {}" = "Команда не запустилась: {}";
+"Der Befehl „{}“" = "Команда «{}»";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Отчет находится на этом Mac: {}; ничего не отправлено.";
 "Der Bericht ließ sich nicht senden." = "Не удалось отправить отчет.";
 "Der Branch fehlt." = "Ветка отсутствует.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Компьютер не запускает программы из ~/.local/state; вероятно, папка подключена с параметром «noexec».";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Удаленный репозиторий отклонил push. Сначала получите его новые коммиты (pull).";
 "Der Remote ist nicht erreichbar." = "Удаленный репозиторий недоступен.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "Не удалось прочитать остальную часть сообщения коммита. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Ключ из Claude Console остается в связке ключей этого Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Ключ не дает права использовать эту модель или функцию";
 "Der Schlüssel fehlt" = "Ключ отсутствует";
+"Der Schlüssel ließ sich nicht sichern: {}" = "Не удалось сохранить ключ: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Ключ с platform.openai.com остается в связке ключей этого Mac, а Codex получает его копию в папке этой учетной записи.";
 "Der Schlüsselbund lehnt ab: {}" = "Связка ключей отказывает: {}";
 "Der Server antwortet nicht." = "Сервер не отвечает.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "Сервер больше не выполняет этот сеанс.";
 "Der Server hat zu lange nicht geantwortet." = "Сервер слишком долго не отвечал.";
 "Der Server ist nicht erreichbar." = "Сервер недоступен.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Сервер старше приложения: сообщение, доставка которого осталась неясной, повторно не отправляется.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Сервер не знает эту команду. Обновите сервер.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Сервер использует другую версию протокола, чем это приложение.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Состояние на Mac изменилось. Перезагрузите.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash сохранен, так как при его применении возникли конфликты.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash тем временем изменился. Просмотрите список еще раз и повторите попытку.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash видит только то, что сохранено на диске. Сначала сохраните документы, чтобы Ваши изменения были учтены.";
+"Der Text darf keine Steuerzeichen enthalten." = "Текст не может содержать управляющие символы.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Текст слишком длинный для файла с iPhone.";
 "Der Thread bietet diesen Modus nicht an." = "Этот чат не предлагает такой режим.";
 "Der Thread hat keinen Speicherort." = "Для чата нет места хранения.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Не удалось войти в {}.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Не удалось войти в {}: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Не удалось выполнить вход в удаленный репозиторий.";
+"Die Antwort auf {} passt nicht zum Formular." = "Ответ для {} не подходит к форме.";
 "Die Antwort brach vor ihrem Ende ab" = "Ответ оборвался до завершения";
 "Die Antwort des Anbieters war nicht lesbar" = "Не удалось прочитать ответ провайдера";
 "Die Antwort hat ihre Längengrenze erreicht." = "Ответ достиг ограничения длины.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Файл открыт на Mac с несохраненными изменениями.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Файл на сервере доступен только для чтения.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Файл исключен и остается на Mac.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Файл поврежден и останется без изменений, пока Вы его не исправите.";
 "Die Datei ist binär." = "Файл двоичный.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Файл — копия с сервера, и соединение с ним не открыто.";
 "Die Datei ist gerade belegt." = "Файл сейчас занят.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Файл не находится в репозитории.";
 "Die Datei ließ sich nicht löschen." = "Не удалось удалить файл.";
 "Die Datei lässt sich gerade nicht lesen." = "Сейчас не удается прочитать файл.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Файл не удаётся прочитать, он останется без изменений.";
 "Die Datei oder der Ordner existiert nicht." = "Файл или папка не существует.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Профили в файле записаны не в виде таблиц [[profile]]; измените их в текстовом редакторе.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Файл создан более новой версией и останется без изменений.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Тем временем файл был изменен извне.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Входные данные модели не являются допустимым JSON.";
+"Die Einstellung ließ sich nicht sichern." = "Не удалось сохранить настройку.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Файл настроек не является допустимым TOML и остается без изменений: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Не удается прочитать файл настроек: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Не удается записать файл настроек: {}";
 "Die Fassung lässt sich nicht lesen." = "Не удается прочитать версию.";
 "Die Frage wurde abgebrochen." = "Вопрос отменен.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "Не удалось прочитать запрос разрешения полностью";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Удаленная сторона отклонила подключение.";
 "Die Installation wurde nicht bestätigt." = "Установка не подтверждена.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Кодировка файла неизвестна; он никогда не сохраняется.";
 "Die Kopie von {} hält an" = "Копия {} приостановлена";
+"Die Liste ist unvollständig oder veraltet. {}" = "Список неполон или устарел. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Ограничение длины ответа обрезало входные данные; ничего не выполнено.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Не удалось сохранить сообщение на этом Mac, поэтому оно не было отправлено. Проверьте свободное место и отправьте сообщение снова.";
 "Die Pipeline ist fehlgeschlagen." = "Конвейер завершился с ошибкой.";
 "Die Regel ist leer." = "Правило пустое.";
 "Die Regel ließ sich nicht entfernen." = "Не удалось удалить правило.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Этот агент не может продолжить сеанс.";
 "Dieser Agent nimmt keine Berichte an." = "Этот агент не принимает отчеты.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "В этом редакторе находится последняя копия файла. Команда «Сохранить» восстановит его.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Для этой записи нужна более новая версия приложения.";
 "Dieser Hook lässt sich hier nicht ändern." = "Этот хук нельзя изменить здесь.";
 "Dieser Mac" = "Этот Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Эта папка еще не находится под управлением Git.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Настройки…";
 "Einstellungsdatei:" = "Файл настроек:";
 "Einstellungsdateien" = "Файлы настроек";
+"Einstellungsquellen" = "Источники настроек";
 "Ende" = "Конец";
 "Entfernen" = "Удалить";
 "Entfernen …" = "Удалить…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Нет изменений, из которых можно составить сообщение.";
 "Es gibt schon ein Profil „{}“." = "Профиль «{}» уже существует.";
 "Etwa {}" = "Например, {}";
+"Experimentell" = "Экспериментально";
 "Experimentelle Funktionen" = "Экспериментальные функции";
 "Experimentelle Funktionen ein- und ausschalten" = "Включение и выключение экспериментальных функций";
 "Exportieren" = "Экспортировать";
@@ -814,6 +843,7 @@
 "Gedacht" = "Рассуждения";
 "Gedacht · {}" = "Рассуждения · {}";
 "Gedächtnis und Anweisungen" = "Память и инструкции";
+"Gedächtnisordner öffnen" = "Открыть папку памяти";
 "Geerbt aus den allgemeinen Einstellungen" = "Унаследовано из общих настроек";
 "Geerbt von „{}“" = "Унаследовано от профиля «{}»";
 "Geerbt: {}" = "Унаследовано: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Разрешать всегда…";
 "Immer erlauben: {}" = "Разрешать всегда: {}";
 "In Arbeit" = "В работе";
+"In Entwicklung" = "В разработке";
 "In Splat öffnen" = "Открыть в Splat";
 "In Standardbrowser öffnen" = "Открыть в браузере по умолчанию";
 "In UTF-8 umwandeln (bisher {})" = "Преобразовать в UTF-8 (сейчас {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Установленные";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Установлено. Этим приложениям еще нужен вход: {}";
 "Installiert: Version {}" = "Установлено: версия {}";
+"Interaktiv" = "Интерактивный";
 "Ja" = "Да";
+"Jede Verwendung von {}" = "Любое использование {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Каждая строка сразу выполняется как отдельная команда.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Любая команда, начинающаяся с «{}»";
 "Jetzt neu starten" = "Перезапустить сейчас";
 "Kann" = "Умеет";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Не задан ключ API для {}. Введите его в настройках в разделе «Диктовка».";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Остановить загрузку";
 "Lange Zeilen umbrechen" = "Переносить длинные строки";
 "Laufende Programme beenden?" = "Завершить запущенные программы?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Работающие терминалы, агенты и заказы завершатся вместе с ним.";
 "Laufzeit" = "Время выполнения";
 "Leer bleibt der Name des Ordners." = "Если поле пустое, используется имя папки.";
 "Leeren" = "Очистить";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Неиндексированные изменения будут потеряны, неотслеживаемые файлы будут перемещены в Корзину.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Неиндексированные изменения будут потеряны, неотслеживаемые файлы и папки будут перемещены в Корзину.";
 "Nicht vorhanden" = "Не установлен";
+"Nichts gefunden" = "Ничего не найдено";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Ничего не отправлено: ошибка проверки на секреты ({}). Проверьте gitleaks или переустановите его командой «{}».";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Ничего не отправлено: возможно, секреты в {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Ничего не отправлено: возможно, секрет в {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Команды пока неизвестны";
 "Noch keine Sitzung" = "Сеансов пока нет";
 "Noch keine Suche" = "Поиск еще не выполнялся";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Ещё не готова. Codex учится только после нескольких разговоров.";
 "Noch nicht geladen" = "Еще не загружен";
 "Noch nichts zu verdichten." = "Пока нечего сжимать.";
 "Nummerierte Liste" = "Нумерованный список";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Следующее совпадение";
 "Nächstes Lesezeichen" = "Следующая закладка";
 "OK" = "ОК";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "Неясно, принял ли агент сообщение. Проверьте диалог, прежде чем отправлять его снова.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "Неясно, была ли выполнена команда.";
 "Ob die Nachricht ankam, bleibt unklar." = "Неясно, дошло ли сообщение.";
 "Oben" = "Сверху";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Удалить правило";
 "Regel gespeichert" = "правило сохранено";
 "Regel hinzufügen" = "Добавить правило";
+"Regel „{}“ entfernen?" = "Удалить правило «{}»?";
 "Regeln, was der Agent ohne Frage darf" = "Правила того, что агенту можно делать без вопроса";
 "Register laden" = "Загрузить реестр";
 "Register wird geladen …" = "Загрузка реестра…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Отправить…";
 "Sequenzdiagramm" = "Диаграмма последовательности";
 "Server entfernen" = "Удалить сервер";
+"Server für den Auto-Modus" = "Сервер автоматического режима";
 "Server hinzufügen …" = "Добавить сервер…";
 "Server nicht gefunden" = "Сервер не найден";
 "Server passt nicht zur App" = "Сервер не подходит к приложению";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Хранить сеансы (дни)";
 "Sitzungen laden" = "Загрузка сеансов";
 "Sitzungen:" = "Сеансы:";
+"Sitzungs-ID" = "ID сеанса";
 "Skills" = "Навыки";
 "Skills ein- und ausschalten" = "Включение и выключение навыков";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Язык";
 "Sprache:" = "Язык:";
 "Sprachserver" = "Языковой сервер";
-"Später" = "Позже";
+"Stabil" = "Стабильно";
 "Stand" = "Статус";
 "Stand im letzten Commit" = "Состояние в последнем коммите";
 "Standard" = "По умолчанию";
+"Standard (empfohlen)" = "По умолчанию (рекомендуется)";
 "Standardmodell" = "Модель по умолчанию";
 "Standardprofil für neue Sitzungen" = "Профиль по умолчанию для новых сеансов";
 "Start" = "Начало";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
 "Verbieten" = "Запретить";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Подключите сервер в браузере, затем нажмите здесь «Переподключить».";
 "Verbinde mit {} …" = "Подключение к {}…";
 "Verbinden" = "Подключиться";
 "Verbindet …" = "Подключение…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Словарь:";
 "Vollbildmodus aktivieren" = "Войти в полноэкранный режим";
 "Voller Zugriff" = "Полный доступ";
+"Vom Agenten nicht gemeldet" = "Агент не сообщает";
 "Vom iPhone vertraut" = "Доверенный с iPhone";
 "Von AI erstellt, bitte prüfen" = "Создано ИИ, проверьте";
 "Von Tests ausgeführt" = "Выполнено тестами";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Ожидает";
 "Wartet auf dich" = "Ждет Вас";
 "Wartet: {}" = "В очереди: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Сейчас он не может сказать, что в нем выполняется; перезапуск завершит все это.";
 "Was den Kontext füllt" = "Чем заполнен контекст";
 "Was der Thread „{}“ geändert hat" = "Что изменил чат «{}»";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Что вы разрешили Claude в проекте кнопкой «Всегда разрешать». Агенты ACP хранят свои правила сами, там, где приложение не может ни увидеть, ни удалить их.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Другие действия с коммитом";
 "Weitere Elemente" = "Другие элементы";
 "Weitere Ordner" = "Другие папки";
+"Weitere anzeigen ({})" = "Показать ещё ({})";
 "Weitere {} Zeilen zeigen" = "Показать еще строки ({})";
 "Weitersuchen" = "Найти далее";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Неясно, из учетной записи какого провайдера выйти. Выйдите командой «opencode auth logout» в Терминале.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Как в системе";
 "Wie der Anbieter" = "Как у провайдера";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Неизвестно, как устроены веб-страницы {}. Для собственного сервера GitHub или GitLab поможет правило хоста в настройках CI.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Неизвестно, как устроены веб-страницы {}. Для собственного сервера GitHub, GitLab, Forgejo или Gitea поможет правило хоста в настройках CI.";
 "Wiederherstellen" = "Восстановить";
 "Wiederherstellen fehlgeschlagen" = "Не удалось восстановить";
 "Wiederherstellen:" = "Восстановить:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Слишком много запросов, провайдер ограничивает скорость";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Сейчас в очереди слишком много операций с файлами. Ваши изменения не сохранены и остаются в редакторе.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Сейчас в очереди слишком много операций с файлами. Повторите попытку чуть позже.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Не удалось определить, какому субагенту принадлежит вопрос. ({})";
 "Zugangs-Token" = "Токен доступа";
 "Zuletzt gemeldet: {}" = "Последний отчет: {}";
 "Zum Anfang" = "Прокрутить в начало";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, вставок: {} (+), удалений: {} (−)";
 "{}, {} Einträge" = "{}, записей: {}";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} млн";
+"{},{} Mrd." = "{},{} млрд";
 "{}: Erlaubnis nötig" = "{}: нужно разрешение";
 "{}: aus für {}" = "{}: выключено для {}";
 "{}: im Schlüsselbund" = "{}: в связке ключей";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} в {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Сжать старые запросы в сводку";
-"Älterer Server" = "Старый сервер";
 "Ändern …" = "Изменить…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Изменяет файлы проекта и спрашивает перед записью за его пределами или доступом к сети.";
 "Änderungen" = "Изменения";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "«{}» не является адресом http или https.";
 "„{}“ ist nicht zusammengeführt." = "Ветка «{}» не слита.";
 "„{}“ liegt außerhalb des Repositorys." = "«{}» находится вне репозитория.";
+"„{}“ liegt in der Zwischenablage." = "«{}» в буфере обмена.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Не удалось переместить «{}» в Корзину: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "«{}» нельзя сохранить в {}. Удалите символ или преобразуйте файл в UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "Не удается прочитать «{}» как {}.";

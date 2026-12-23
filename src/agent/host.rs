@@ -37,7 +37,7 @@ impl ide_ui_agent::StateHost for AgentHost {
         crate::quit::left()
     }
 
-    fn defer(&self, key: ide_core::defer::Key, job: Box<dyn FnOnce()>) {
+    fn defer(&self, key: ide_ui_common::defer::Key, job: Box<dyn FnOnce()>) {
         crate::defer::hand_in(key, job);
     }
 }
@@ -74,7 +74,7 @@ impl ide_ui_agent::ContextHost for AgentHost {
     }
 
     fn tab_windows(&self, workspace: WorkspaceId) -> Vec<Retained<NSWindow>> {
-        find(workspace).map_or_else(Vec::new, |(window, _)| window.workspace_ns_windows(workspace.get()))
+        find(workspace).map_or_else(Vec::new, |(window, _)| window.workspace_ns_windows(workspace))
     }
 }
 
@@ -123,7 +123,7 @@ impl ide_ui_agent::SessionEventsHost for AgentHost {
     }
 
     fn post_notice(&self, workspace: WorkspaceId, key: &str, title: &str, body: &str) {
-        crate::notify::post_agent(workspace.get(), key, title, body);
+        crate::notify::post_agent(workspace, key, title, body);
     }
 
     fn thread_changed(&self, _tab: &ide_ui_agent::AgentTab) {
@@ -141,7 +141,7 @@ impl ide_ui_agent::ViewsHost for AgentHost {
 
     fn show_changes(&self, workspace: WorkspaceId) {
         if let Some((window, _)) = find(workspace) {
-            window.set_panel_open(workspace.get(), ide_ui_workspaces::Panel::Git, true);
+            window.set_panel_open(workspace, ide_ui_workspaces::Panel::Git, true);
         }
     }
 

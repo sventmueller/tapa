@@ -1,6 +1,6 @@
 //! The browser tabs (E22): where words typed into the address field are searched.
 
-pub use ide_core::search_engine::SearchEngine;
+pub use ide_browser::SearchEngine;
 use serde::{Deserialize, Serialize};
 
 /// The browser tabs.

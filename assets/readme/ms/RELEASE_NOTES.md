@@ -1,7 +1,7 @@
-## Ejen
-- Tab Claude yang tidak kelihatan tidak lagi menghentikan arahan dan ejen yang masih berjalan di latar belakang; sebelum ini Tapa boleh menamatkannya selepas tiga minit.
-- Apa yang anda tulis semasa Codex bekerja terus masuk ke giliran yang sedang berjalan tanpa menunggu ia tamat, seperti dengan Claude Code.
-- Mesej yang belum dihantar dan draf dalam medan input kekal tersimpan apabila anda keluar daripada Tapa dan ada semula pada pelancaran seterusnya.
-- Sebelum sesi dimulakan semula, seperti untuk suis kotak pasir atau undur semula, Tapa bertanya jika perintah atau ejen masih berjalan di latar belakang.
-- Butang hantar juga berfungsi semasa imlak: ia menamatkan imlak dan menghantar teks sebaik sahaja sedia.
-- Disemak dengan Claude Code 2.1.352, Codex 0.179.0 dan OpenCode 2.6.4.
+- Dengan app iPhone semasa, anda boleh menekan kekunci satu demi satu dalam terminal Tapa, menampal teks dan menghentikan program dengan Ctrl-C. Paparan menyusul melalui iCloud dengan kelewatan kira-kira satu saat.
+- Menutup terminal pada iPhone kini benar-benar menutupnya, dan terminal yang dipulihkan terus dibuka di sana.
+- Fail seting yang rosak tidak lagi mengembalikan Tapa kepada nilai lalai, dan Tapa tidak lagi menulis ganti seting dan senarainya sendiri yang tidak dapat dibaca.
+- Gambar yang dikembalikan oleh alat ejen, seperti gambar skrin, dipaparkan di bawah kadnya dan boleh dibuka dalam saiz besar.
+- Menyimpan tidak lagi menulis ganti apa yang ditulis oleh program lain, misalnya ejen, ke dalam fail yang sama pada saat yang sama.
+- Hook yang ditetapkan dalam konfigurasi Git tidak lagi dijalankan dalam folder yang tidak anda percayai.
+- Diperiksa dengan Claude Code 2.1.357, Codex 0.180.0 dan OpenCode 2.6.7.

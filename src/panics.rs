@@ -21,7 +21,7 @@ pub(crate) fn install() {
         let current = std::thread::current();
         let line = line(SystemTime::now(), current.name(), place.as_deref(), message);
         ide_core::diag::report("a panic", &line);
-        let _ = ide_core::log_file::append(&log, &line, MOST_BYTES);
+        let _ = ide_health::log_file::append(&log, &line, MOST_BYTES);
         if objc2::MainThreadMarker::new().is_some() {
             redraw_soon();
         }

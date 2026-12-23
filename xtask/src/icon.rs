@@ -3,16 +3,16 @@
 
 use std::process::Command;
 
-use crate::{root, run, target_dir};
+use crate::{Error, root, run, target_dir};
 
 /// Each also at twice the size.
 const SIZES: [u32; 5] = [16, 32, 128, 256, 512];
 
-pub(crate) fn build() -> Result<(), String> {
+pub(crate) fn build() -> Result<(), Error> {
     let source = root().join("assets/logo/app-icon.svg");
     let set = target_dir().join("AppIcon.iconset");
     let _ = std::fs::remove_dir_all(&set);
-    std::fs::create_dir_all(&set).map_err(|e| e.to_string())?;
+    crate::files::create_dir_all(&set)?;
     for size in SIZES {
         for (scale, suffix) in [(1, ""), (2, "@2x")] {
             run(Command::new("resvg")

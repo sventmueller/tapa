@@ -12,7 +12,7 @@ pub(crate) fn read(account: &str, then: Box<dyn FnOnce(Option<String>) + Send>) 
     let then = Arc::new(Mutex::new(Some(then)));
     let theirs = then.clone();
     let queued = term_seal::keychain_lane().try_run(move || {
-        let kept = crate::remote::secrets().get(&account).unwrap_or_else(|error| {
+        let kept = crate::secrets::store().get(&account).unwrap_or_else(|error| {
             ide_core::diag::report("reading a git password", error);
             None
         });
@@ -31,7 +31,7 @@ pub(crate) fn read(account: &str, then: Box<dyn FnOnce(Option<String>) + Send>) 
 pub(crate) fn write(account: &str, password: Option<String>) {
     let account = account.to_string();
     let queued = term_seal::keychain_lane().try_run(move || {
-        let store = crate::remote::secrets();
+        let store = crate::secrets::store();
         let written = match &password {
             Some(password) => store.set(&account, password),
             None => store.delete(&account),

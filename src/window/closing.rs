@@ -1,9 +1,9 @@
 //! Closing panes, tabs, workspaces and the window, asking first while programs run in them (F213); only the user
 //! removes a workspace, never the Terminal.
 
-use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::rc::Rc;
 
+use ide_ui_common::workspace_host::{TabId, TabKind, WorkspaceId};
 use objc2::MainThreadMarker;
 use splat_i18n::{t, tf};
 
@@ -41,7 +41,7 @@ impl Window {
         }
     }
 
-    pub(crate) fn close_tab(self: &Rc<Self>, id: u64) {
+    pub(crate) fn close_tab(self: &Rc<Self>, id: TabId) {
         let Some(tab) = self.workspaces.tab(id) else {
             return;
         };
@@ -53,7 +53,7 @@ impl Window {
         }
     }
 
-    pub(crate) fn close_workspace(self: &Rc<Self>, id: u64) {
+    pub(crate) fn close_workspace(self: &Rc<Self>, id: WorkspaceId) {
         let Some(workspace) = self.workspaces.get(id).filter(|workspace| !workspace.scratch) else {
             return;
         };
@@ -94,7 +94,7 @@ impl Window {
             }
             rules::Window::Quit => {
                 #[cfg(feature = "selftest")]
-                if ide_core::unattended::is() {
+                if ide_ui_common::unattended::is() {
                     crate::quit::may_quit(self.mtm);
                     return crate::selftest::menus::quits();
                 }
@@ -109,7 +109,7 @@ impl Window {
         }
     }
 
-    pub(super) fn may_close_tab(self: &Rc<Self>, id: u64) -> bool {
+    pub(super) fn may_close_tab(self: &Rc<Self>, id: TabId) -> bool {
         self.workspaces.tab(id).is_none_or(|tab| {
             self.editors_may_close(std::slice::from_ref(&tab), Retry::Tab(id)) && confirm(self.mtm, &tab.busy())
         })
@@ -135,7 +135,7 @@ impl Window {
                 }
             });
             let handle = workspace.handle();
-            match ide_ui_editor::may_close(&handle, TabId::new(tab.id), &again) {
+            match ide_ui_editor::may_close(&handle, tab.id, &again) {
                 ide_ui_editor::Answer::Yes => {}
                 ide_ui_editor::Answer::No | ide_ui_editor::Answer::Later => return false,
             }
@@ -175,7 +175,7 @@ impl Window {
         }
         let in_place = self.frames.of(tab.id).filter(|frame| frame.is_shown());
         end(workspace.id, tab);
-        workspace.tabs.borrow_mut().remove(TabId::new(tab.id));
+        workspace.tabs.borrow_mut().remove(tab.id);
         if workspace.tabs.borrow().is_empty()
             && rules::last_tab(&crate::workspace::POLICY, true, false) == rules::LastTabClosed::GiveWay
         {
@@ -187,7 +187,7 @@ impl Window {
         ide_core::memory::give_back_soon();
     }
 
-    fn show_in_place(self: &Rc<Self>, replaced: Option<Rc<TabWindow>>, next: Option<u64>) {
+    fn show_in_place(self: &Rc<Self>, replaced: Option<Rc<TabWindow>>, next: Option<WorkspaceId>) {
         if let (Some(replaced), Some(next)) = (replaced, next) {
             self.show_workspace(next, Some(replaced));
         }
@@ -215,7 +215,7 @@ impl Window {
         }
     }
 
-    pub(super) fn tab_window_closed(self: &Rc<Self>, id: u64) {
+    pub(super) fn tab_window_closed(self: &Rc<Self>, id: TabId) {
         if self.closing.get() || self.frames.of(id).is_none() {
             return;
         }
@@ -231,10 +231,15 @@ impl Window {
     }
 }
 
+/// Closes any tab of `window` without asking, as what runs in it or the iPhone, which asked there, wants.
+pub(crate) fn end_tab(window: &Rc<Window>, tab: &Rc<Tab>) {
+    window.remove_tab(tab, true);
+}
+
 #[derive(Debug, Clone, Copy)]
 enum Retry {
-    Tab(u64),
-    Workspace(u64),
+    Tab(TabId),
+    Workspace(WorkspaceId),
     Window,
 }
 
@@ -255,7 +260,7 @@ fn confirm(mtm: MainThreadMarker, busy: &[String]) -> bool {
     if !rules::asks(busy, app.config().window.confirm_close) {
         return true;
     }
-    if ide_core::unattended::is() {
+    if ide_ui_common::unattended::is() {
         #[cfg(feature = "selftest")]
         crate::selftest::menus::asked(busy);
         return true;
@@ -268,11 +273,10 @@ fn confirm(mtm: MainThreadMarker, busy: &[String]) -> bool {
     crate::quit::ask(mtm, message, &detail, t("Beenden"))
 }
 
-fn end(workspace: u64, tab: &Tab) {
+fn end(workspace: WorkspaceId, tab: &Tab) {
     if tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File) {
-        let handle =
-            ide_ui_common::workspace_host::Workspace::new(ide_ui_common::workspace_host::WorkspaceId::new(workspace));
-        ide_ui_editor::closing(&handle, TabId::new(tab.id));
+        let handle = ide_ui_common::workspace_host::Workspace::new(workspace);
+        ide_ui_editor::closing(&handle, tab.id);
     }
     tab.close();
 }

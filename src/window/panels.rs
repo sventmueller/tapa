@@ -2,6 +2,7 @@
 
 use std::rc::Rc;
 
+use ide_ui_common::workspace_host::WorkspaceId;
 use ide_ui_workspaces::{Panel, PanelView};
 
 use super::Window;
@@ -9,7 +10,7 @@ use crate::workspace::Workspace;
 use ide_workspaces::panels;
 
 impl Window {
-    pub(super) fn toggle_panel(self: &Rc<Self>, id: u64, panel: Panel) {
+    pub(super) fn toggle_panel(self: &Rc<Self>, id: WorkspaceId, panel: Panel) {
         let open = self
             .workspaces
             .get(id)
@@ -26,7 +27,7 @@ impl Window {
         }
     }
 
-    pub(crate) fn set_panel_open(self: &Rc<Self>, id: u64, panel: Panel, open: bool) {
+    pub(crate) fn set_panel_open(self: &Rc<Self>, id: WorkspaceId, panel: Panel, open: bool) {
         let Some(workspace) = self.workspaces.get(id) else {
             return;
         };
@@ -49,7 +50,7 @@ impl Window {
         }
     }
 
-    pub(crate) fn set_change_count(&self, id: u64, count: usize) {
+    pub(crate) fn set_change_count(&self, id: WorkspaceId, count: usize) {
         if self
             .workspaces
             .get(id)
@@ -59,7 +60,7 @@ impl Window {
         }
     }
 
-    pub(super) fn show_panels(&self) {
+    pub(crate) fn show_panels(&self) {
         let target = self.frames.panel_frame(self.selected_tab_id());
         for frame in self.frames.all() {
             let is_target = target.as_ref().is_some_and(|target| target.tab == frame.tab);
@@ -81,7 +82,7 @@ fn panel_view(workspace: &Workspace, with_content: bool) -> Option<PanelView> {
         None
     };
     Some(PanelView {
-        workspace: workspace.id,
+        workspace: workspace.id.get(),
         panel,
         title: crate::panels::title(panel, &workspace.name()),
         content,

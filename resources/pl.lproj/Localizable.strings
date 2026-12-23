@@ -53,6 +53,7 @@
 "Achsen:" = "Osie:";
 "Adresse" = "Adres";
 "Adresse des Links:" = "Adres łącza:";
+"Adresse für andere Sitzungen" = "Adres dla innych sesji";
 "Adresse nach der Anmeldung" = "Adres po zalogowaniu";
 "Adresse nicht unterstützt" = "Adres nieobsługiwany";
 "Agent" = "Agent";
@@ -145,8 +146,10 @@
 "Archivieren" = "Archiwizuj";
 "Archiviert die Sitzung und schließt den Tab" = "Archiwizuje sesję i zamyka kartę";
 "Art" = "Rodzaj";
+"Art der Sitzung" = "Rodzaj sesji";
 "Auch den Branch {} löschen" = "Usuń również gałąź {}";
 "Auch den Verlauf, verschlüsselt" = "Także historię, zaszyfrowaną";
+"Auf claude.ai verbinden" = "Połącz na claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Na Macu wystąpił błąd.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Na Macu zmiany są już przygotowane. Zacommituj je tam.";
 "Auf dem Server ausführen" = "Uruchom na serwerze";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Model lokalny nie jest zainstalowany. Pobierz go w Ustawieniach w sekcji Dyktowanie.";
 "Das lässt sich hier nicht umschalten." = "Tego nie można tutaj włączyć ani wyłączyć.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Przejmij następny naciśnięty skrót; Escape anuluje";
+"Das sind zu viele Tasten auf einmal." = "To za dużo klawiszy naraz.";
 "Datei außerhalb des Projekts" = "Plik poza projektem";
 "Datei behalten" = "Zachowaj plik";
 "Datei löschen" = "Usuń plik";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Głębokość myślenia";
 "Der Abschnitt ließ sich nicht vormerken." = "Nie można przygotować fragmentu.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "Fragment, ostatni commit lub przygotowane zmiany zmieniły się w międzyczasie.";
+"Der Agent arbeitet noch." = "Agent nadal pracuje.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agent nadal pracuje. Przywróć, gdy skończy.";
 "Der Agent beantwortet noch die letzte Frage." = "Agent wciąż odpowiada na ostatnie pytanie.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agent nie odpowiedział na czas na {}.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "Agent nie potwierdził jeszcze zmiany";
 "Der Agent hat die Antwort nicht angenommen." = "Agent nie przyjął odpowiedzi.";
+"Der Agent hat die Nachricht nicht angenommen." = "Agent nie przyjął wiadomości.";
 "Der Agent ist fertig." = "Agent skończył.";
+"Der Agent ist nicht erreichbar." = "Agent jest nieosiągalny.";
 "Der Agent ist nicht gestartet: {}" = "Agent nie został uruchomiony: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Agent nie może odrzucić prośby bez zatrzymania się.";
+"Der Agent kennt die Einstellung {} nicht." = "Agent nie zna ustawienia {}.";
 "Der Agent meldet keine Anmeldung." = "Agent nie zgłasza logowania.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Agent sam zapamiętuje, czego dowiaduje się o projekcie.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Agent nie przyjmuje teraz więcej próśb.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "Agent nie reaguje na zatrzymanie. Zatrzymaj go jeszcze raz, aby go zakończyć. Następna wiadomość będzie kontynuować rozmowę.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "Agent nie reaguje na zatrzymanie. Zatrzymaj go jeszcze raz, aby go zakończyć. Ten agent nie może potem kontynuować rozmowy; pozostanie ona widoczna.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Agent używa protokołu w wersji {}, ta aplikacja w wersji 1";
 "Der Agent verlangt eine Anmeldung." = "Agent prosi o zalogowanie się.";
 "Der Agent wartet auf deine Antwort." = "Agent czeka na twoją odpowiedź.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "Agent został zakończony. Następna wiadomość będzie kontynuować rozmowę.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "Agent został zakończony. Nie może kontynuować tej rozmowy; następna wiadomość rozpocznie nową.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Dostawca wiadomości commitów potrzebuje klucza; wpisz go w Ustawieniach w sekcji „Agent”.";
 "Der Anbieter hat den Schlüssel abgelehnt" = "Dostawca odrzucił klucz";
 "Der Anbieter hat die Anfrage abgelehnt" = "Dostawca odrzucił zapytanie";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "Zlecenie czeka na ciebie.";
 "Der Befehl ist inzwischen beendet." = "Polecenie w międzyczasie się zakończyło.";
 "Der Befehl kam zu spät auf dem Mac an." = "Polecenie dotarło do Maca za późno.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Nie udało się odczytać całego polecenia";
 "Der Befehl startete nicht: {}" = "Polecenie się nie uruchomiło: {}";
+"Der Befehl „{}“" = "Polecenie „{}”";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Zgłoszenie jest na tym Macu w {}; nic nie wysłano.";
 "Der Bericht ließ sich nicht senden." = "Nie można wysłać zgłoszenia.";
 "Der Branch fehlt." = "Brak gałęzi.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Komputer nie uruchamia programów z ~/.local/state; folder jest prawdopodobnie zamontowany z opcją „noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Repozytorium zdalne odrzuciło push. Najpierw pobierz jego nowe commity (pull).";
 "Der Remote ist nicht erreichbar." = "Repozytorium zdalne jest nieosiągalne.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "Nie można odczytać reszty wiadomości commitu. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Klucz z Claude Console pozostaje w pęku kluczy tego Maca.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Klucz nie może używać tego modelu ani tej funkcji";
 "Der Schlüssel fehlt" = "Brak klucza";
+"Der Schlüssel ließ sich nicht sichern: {}" = "Nie można zachować klucza: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Klucz z platform.openai.com pozostaje w pęku kluczy tego Maca, a Codex dostaje jego kopię w folderze tego konta.";
 "Der Schlüsselbund lehnt ab: {}" = "Pęk kluczy odmawia: {}";
 "Der Server antwortet nicht." = "Serwer nie odpowiada.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "Serwer nie uruchamia już tej sesji.";
 "Der Server hat zu lange nicht geantwortet." = "Serwer zbyt długo nie odpowiadał.";
 "Der Server ist nicht erreichbar." = "Serwer jest nieosiągalny.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Serwer jest starszy niż aplikacja: wiadomość, której doręczenie pozostało niejasne, nie jest wysyłana ponownie.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Serwer nie zna tego polecenia. Uaktualnij serwer.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Serwer używa innej wersji protokołu niż ta aplikacja.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Stan zmienił się na Macu. Wczytaj ponownie.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash zostaje zachowany, ponieważ jego zastosowanie wywołało konflikty.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash zmienił się w międzyczasie. Przejrzyj listę jeszcze raz i spróbuj ponownie.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash widzi tylko to, co jest na dysku. Najpierw zachowaj dokumenty, aby zmiany zostały uwzględnione.";
+"Der Text darf keine Steuerzeichen enthalten." = "Tekst nie może zawierać znaków sterujących.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Tekst jest za długi na plik z iPhone’a.";
 "Der Thread bietet diesen Modus nicht an." = "Wątek nie oferuje tego trybu.";
 "Der Thread hat keinen Speicherort." = "Wątek nie ma miejsca zapisu.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Nie udało się zalogować do {}.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Nie udało się zalogować do {}: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Logowanie do repozytorium zdalnego nie powiodło się.";
+"Die Antwort auf {} passt nicht zum Formular." = "Odpowiedź dla {} nie pasuje do formularza.";
 "Die Antwort brach vor ihrem Ende ab" = "Odpowiedź urwała się przed końcem";
 "Die Antwort des Anbieters war nicht lesbar" = "Odpowiedzi dostawcy nie dało się odczytać";
 "Die Antwort hat ihre Längengrenze erreicht." = "Odpowiedź osiągnęła limit długości.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Plik jest otwarty na Macu z niezachowanymi zmianami.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Plik jest na serwerze tylko do odczytu.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Plik jest wykluczony i pozostaje na Macu.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Plik jest uszkodzony i pozostanie niezmieniony, dopóki go nie naprawisz.";
 "Die Datei ist binär." = "Plik jest binarny.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Plik jest kopią z serwera i nie jest otwarte żadne połączenie z nim.";
 "Die Datei ist gerade belegt." = "Plik jest obecnie w użyciu.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Plik nie znajduje się w repozytorium.";
 "Die Datei ließ sich nicht löschen." = "Nie udało się usunąć pliku.";
 "Die Datei lässt sich gerade nicht lesen." = "W tej chwili nie można odczytać pliku.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Nie można odczytać pliku; pozostanie niezmieniony.";
 "Die Datei oder der Ordner existiert nicht." = "Plik lub folder nie istnieje.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Plik nie zapisuje profili jako tabel [[profile]]; zmień je w edytorze tekstu.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Plik pochodzi z nowszej wersji i pozostanie niezmieniony.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Plik został w międzyczasie zmieniony w innym miejscu.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Dane wejściowe modelu nie były prawidłowym JSON.";
+"Die Einstellung ließ sich nicht sichern." = "Nie można zachować ustawienia.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Plik ustawień nie jest prawidłowym plikiem TOML i pozostaje bez zmian: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Nie można odczytać pliku ustawień: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Nie można zapisać pliku ustawień: {}";
 "Die Fassung lässt sich nicht lesen." = "Nie można odczytać wersji.";
 "Die Frage wurde abgebrochen." = "Pytanie zostało anulowane.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "Nie udało się odczytać całej prośby o uprawnienie";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Druga strona odrzuciła połączenie.";
 "Die Installation wurde nicht bestätigt." = "Instalacja nie została potwierdzona.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kodowanie pliku jest nieznane; plik nigdy nie jest zachowywany.";
 "Die Kopie von {} hält an" = "Kopia {} jest wstrzymana";
+"Die Liste ist unvollständig oder veraltet. {}" = "Lista jest niepełna lub nieaktualna. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Limit długości odpowiedzi uciął dane wejściowe; nic nie zostało wykonane.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Nie można było zachować wiadomości na tym Macu, dlatego nie została ona wysłana. Sprawdź wolne miejsce i wyślij ją ponownie.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline zakończył się niepowodzeniem.";
 "Die Regel ist leer." = "Reguła jest pusta.";
 "Die Regel ließ sich nicht entfernen." = "Nie udało się usunąć reguły.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Ten agent nie może kontynuować sesji.";
 "Dieser Agent nimmt keine Berichte an." = "Ten agent nie przyjmuje zgłoszeń.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Ten edytor przechowuje ostatnią kopię pliku. „Zachowaj” ją przywraca.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Ten wpis wymaga nowszej wersji aplikacji.";
 "Dieser Hook lässt sich hier nicht ändern." = "Tego hooka nie można tutaj zmienić.";
 "Dieser Mac" = "Ten Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Ten folder nie jest jeszcze objęty kontrolą wersji Git.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Ustawienia…";
 "Einstellungsdatei:" = "Plik ustawień:";
 "Einstellungsdateien" = "Pliki ustawień";
+"Einstellungsquellen" = "Źródła ustawień";
 "Ende" = "Koniec";
 "Entfernen" = "Usuń";
 "Entfernen …" = "Usuń…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Brak zmian, z których mogłaby powstać wiadomość.";
 "Es gibt schon ein Profil „{}“." = "Profil „{}” już istnieje.";
 "Etwa {}" = "Na przykład {}";
+"Experimentell" = "Eksperymentalne";
 "Experimentelle Funktionen" = "Funkcje eksperymentalne";
 "Experimentelle Funktionen ein- und ausschalten" = "Włączaj i wyłączaj funkcje eksperymentalne";
 "Exportieren" = "Eksportuj";
@@ -814,6 +843,7 @@
 "Gedacht" = "Przemyślane";
 "Gedacht · {}" = "Przemyślane · {}";
 "Gedächtnis und Anweisungen" = "Pamięć i instrukcje";
+"Gedächtnisordner öffnen" = "Otwórz folder pamięci";
 "Geerbt aus den allgemeinen Einstellungen" = "Odziedziczone z ustawień ogólnych";
 "Geerbt von „{}“" = "Odziedziczone z profilu „{}”";
 "Geerbt: {}" = "Odziedziczone: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Zawsze pozwalaj…";
 "Immer erlauben: {}" = "Zawsze pozwalaj: {}";
 "In Arbeit" = "W toku";
+"In Entwicklung" = "W trakcie rozwoju";
 "In Splat öffnen" = "Otwórz w Splat";
 "In Standardbrowser öffnen" = "Otwórz w domyślnej przeglądarce";
 "In UTF-8 umwandeln (bisher {})" = "Konwertuj na UTF-8 (teraz {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Zainstalowane";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Zainstalowano. Te aplikacje wymagają jeszcze zalogowania: {}";
 "Installiert: Version {}" = "Zainstalowano: wersja {}";
+"Interaktiv" = "Interaktywna";
 "Ja" = "Tak";
+"Jede Verwendung von {}" = "Każde użycie {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Każdy wiersz zostanie od razu wykonany jako osobne polecenie.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Każde polecenie zaczynające się od „{}”";
 "Jetzt neu starten" = "Uruchom ponownie teraz";
 "Kann" = "Potrafi";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Brak klucza API dla {}. Wpisz go w Ustawieniach w sekcji Dyktowanie.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Zatrzymaj wczytywanie";
 "Lange Zeilen umbrechen" = "Zawijaj długie wiersze";
 "Laufende Programme beenden?" = "Zakończyć działające programy?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Działające terminale, agenty i zlecenia zakończą się razem z nim.";
 "Laufzeit" = "Czas działania";
 "Leer bleibt der Name des Ordners." = "Jeśli pole pozostanie puste, zostanie użyta nazwa folderu.";
 "Leeren" = "Wyczyść";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Nieprzygotowane zmiany zostaną utracone, a nieśledzone pliki trafią do Kosza.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Nieprzygotowane zmiany zostaną utracone, a nieśledzone pliki i foldery trafią do Kosza.";
 "Nicht vorhanden" = "Niezainstalowany";
+"Nichts gefunden" = "Nic nie znaleziono";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Nic nie wysłano: sprawdzanie sekretów nie powiodło się ({}). Sprawdź gitleaks lub zainstaluj go ponownie poleceniem „{}”.";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Nic nie wysłano: możliwe sekrety w {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Nic nie wysłano: możliwy sekret w {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Nie znamy jeszcze żadnych poleceń";
 "Noch keine Sitzung" = "Brak jeszcze sesji";
 "Noch keine Suche" = "Jeszcze nie wyszukiwano";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Jeszcze niegotowa. Codex uczy się dopiero po kilku rozmowach.";
 "Noch nicht geladen" = "Jeszcze nie wczytano";
 "Noch nichts zu verdichten." = "Jeszcze nie ma czego kompaktować.";
 "Nummerierte Liste" = "Lista numerowana";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Następne trafienie";
 "Nächstes Lesezeichen" = "Następna zakładka";
 "OK" = "OK";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "Nie wiadomo, czy agent przyjął wiadomość. Zajrzyj do rozmowy, zanim wyślesz ją ponownie.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "Nie wiadomo, czy polecenie zostało wykonane.";
 "Ob die Nachricht ankam, bleibt unklar." = "Nie wiadomo, czy wiadomość dotarła.";
 "Oben" = "Góra";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Usuń regułę";
 "Regel gespeichert" = "reguła zachowana";
 "Regel hinzufügen" = "Dodaj regułę";
+"Regel „{}“ entfernen?" = "Usunąć regułę „{}”?";
 "Regeln, was der Agent ohne Frage darf" = "Reguły tego, co agent może robić bez pytania";
 "Register laden" = "Wczytaj rejestr";
 "Register wird geladen …" = "Wczytywanie rejestru…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Wyślij…";
 "Sequenzdiagramm" = "Diagram sekwencji";
 "Server entfernen" = "Usuń serwer";
+"Server für den Auto-Modus" = "Serwer trybu automatycznego";
 "Server hinzufügen …" = "Dodaj serwer…";
 "Server nicht gefunden" = "Nie znaleziono serwera";
 "Server passt nicht zur App" = "Serwer nie pasuje do aplikacji";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Przechowuj sesje (dni)";
 "Sitzungen laden" = "Wczytywanie sesji";
 "Sitzungen:" = "Sesje:";
+"Sitzungs-ID" = "Identyfikator sesji";
 "Skills" = "Umiejętności";
 "Skills ein- und ausschalten" = "Włączaj i wyłączaj umiejętności";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Język";
 "Sprache:" = "Język:";
 "Sprachserver" = "Serwer języka";
-"Später" = "Później";
+"Stabil" = "Stabilne";
 "Stand" = "Stan";
 "Stand im letzten Commit" = "Stan z ostatniego commitu";
 "Standard" = "Domyślne";
+"Standard (empfohlen)" = "Domyślne (zalecane)";
 "Standardmodell" = "Model domyślny";
 "Standardprofil für neue Sitzungen" = "Domyślny profil dla nowych sesji";
 "Start" = "Start";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "WIZUALNY BLOKOWY";
 "VISUELL ZEILE" = "WIZUALNY LINIOWY";
 "Verbieten" = "Zabroń";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Połącz serwer w przeglądarce, a następnie kliknij tutaj „Połącz ponownie”.";
 "Verbinde mit {} …" = "Łączenie z {}…";
 "Verbinden" = "Połącz";
 "Verbindet …" = "Łączenie…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Słownictwo:";
 "Vollbildmodus aktivieren" = "Przejdź na pełny ekran";
 "Voller Zugriff" = "Pełny dostęp";
+"Vom Agenten nicht gemeldet" = "Agent tego nie podaje";
 "Vom iPhone vertraut" = "Zaufane z iPhone’a";
 "Von AI erstellt, bitte prüfen" = "Napisane przez AI, sprawdź";
 "Von Tests ausgeführt" = "Uruchomione przez testy";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Czeka";
 "Wartet auf dich" = "Czeka na ciebie";
 "Wartet: {}" = "W kolejce: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Nie może teraz powiedzieć, co wszystko w nim działa; ponowne uruchomienie to zakończy.";
 "Was den Kontext füllt" = "Co wypełnia kontekst";
 "Was der Thread „{}“ geändert hat" = "Co zmienił wątek „{}”";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Na co pozwoliłeś Claude’owi w projekcie przyciskiem „Zawsze zezwalaj”. Agenty ACP sami przechowują swoje reguły, tam gdzie aplikacja nie może ich ani zobaczyć, ani usunąć.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Więcej czynności commitu";
 "Weitere Elemente" = "Więcej elementów";
 "Weitere Ordner" = "Dodatkowe foldery";
+"Weitere anzeigen ({})" = "Pokaż więcej ({})";
 "Weitere {} Zeilen zeigen" = "Pokaż dalsze wiersze ({})";
 "Weitersuchen" = "Znajdź następny";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nie wiadomo, z którego dostawcy się wylogować. Wyloguj się poleceniem „opencode auth logout” w Terminalu.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Jak system";
 "Wie der Anbieter" = "Domyślne dostawcy";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Nie wiadomo, jak zbudowane są strony internetowe {}. Dla własnego serwera GitHub lub GitLab pomoże reguła hosta w ustawieniach CI.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Nie wiadomo, jak zbudowane są strony internetowe {}. Dla własnego serwera GitHub, GitLab, Forgejo lub Gitea pomoże reguła hosta w ustawieniach CI.";
 "Wiederherstellen" = "Przywróć";
 "Wiederherstellen fehlgeschlagen" = "Nie udało się przywrócić";
 "Wiederherstellen:" = "Przywróć:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Zbyt wiele zapytań; dostawca zwalnia";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "W tej chwili czeka zbyt wiele operacji na plikach. Twoje zmiany nie zostały zachowane i pozostają w edytorze.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "W tej chwili czeka zbyt wiele operacji na plikach. Spróbuj ponownie za chwilę.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Nie udało się ustalić, do którego subagenta należy pytanie. ({})";
 "Zugangs-Token" = "Token dostępu";
 "Zuletzt gemeldet: {}" = "Ostatnio zgłoszono: {}";
 "Zum Anfang" = "Przewiń na początek";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, wstawienia: {} (+), usunięcia: {} (−)";
 "{}, {} Einträge" = "{}, wpisy: {}";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} mln";
+"{},{} Mrd." = "{},{} mld";
 "{}: Erlaubnis nötig" = "{}: wymagane pozwolenie";
 "{}: aus für {}" = "{}: wyłączone dla {}";
 "{}: im Schlüsselbund" = "{}: w pęku kluczy";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} w {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Skompaktuj starsze tury do podsumowania";
-"Älterer Server" = "Starszy serwer";
 "Ändern …" = "Zmień…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Zmienia pliki w projekcie i pyta przed zapisem poza nim lub dostępem do sieci.";
 "Änderungen" = "Zmiany";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "„{}” nie jest adresem http ani https.";
 "„{}“ ist nicht zusammengeführt." = "„{}” nie został scalony.";
 "„{}“ liegt außerhalb des Repositorys." = "„{}” znajduje się poza repozytorium.";
+"„{}“ liegt in der Zwischenablage." = "„{}” jest w schowku.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Nie można przenieść „{}” do Kosza: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "„{}” nie można zachować w kodowaniu {}. Usuń znak lub przekonwertuj plik na UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "„{}” nie można odczytać jako {}.";

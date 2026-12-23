@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{Duration, SystemTime};
 
-use crate::{Shell, System, files, flags};
+use crate::{Error, Shell, System, files, flags};
 
 const DAY: u64 = 24 * 60 * 60;
 
@@ -71,7 +71,7 @@ impl Unit {
     }
 }
 
-pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
+pub(crate) fn sweep(args: &[String]) -> Result<(), Error> {
     let [dry_run] = flags(args, ["--dry-run"])?;
     // An explicitly installed per-user manager knows the other workspaces and the APFS free-space budget.
     if let Some(manager) = std::env::home_dir()
@@ -80,7 +80,7 @@ pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
     {
         let mut command = Command::new("/usr/bin/python3");
         command.args(["-I", "-B"]).arg(manager).arg("run").args(args);
-        return crate::run(&mut command).map_err(String::from);
+        return crate::run(&mut command);
     }
     let Some(root) = shared_root(&build_dir(&crate::root())?) else {
         println!("sweep: cargo's build-dir is not shared between workspaces; nothing to do");
@@ -91,7 +91,7 @@ pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-pub(crate) fn build_dir(dir: &Path) -> Result<PathBuf, String> {
+pub(crate) fn build_dir(dir: &Path) -> Result<PathBuf, Error> {
     let shown = System.stdout(cargo().current_dir(dir).args([
         "metadata",
         "--format-version",
@@ -152,7 +152,7 @@ pub(crate) fn sweep_under(root: &Path, policy: Policy, now: SystemTime, dry_run:
             removed[unit.folder].0 += 1;
             removed[unit.folder].1 += unit.bytes;
             if !dry_run {
-                report.failures.extend(remove(unit).err());
+                report.failures.extend(remove(unit).err().map(String::from));
             }
         } else {
             kept[unit.folder] += 1;
@@ -278,7 +278,7 @@ pub(crate) fn lock(dest: &Path) -> Option<File> {
     None
 }
 
-const LOCK_TRIES: u32 = 10;
+const LOCK_TRIES: u32 = 100;
 
 fn units_of(dest: &Path) -> Vec<Unit> {
     let build = dest.join("build");
@@ -319,7 +319,7 @@ fn units_of(dest: &Path) -> Vec<Unit> {
     found
 }
 
-fn remove(unit: &Unit) -> Result<(), String> {
+fn remove(unit: &Unit) -> Result<(), Error> {
     for path in &unit.paths {
         match fs::symlink_metadata(path) {
             Ok(meta) if meta.is_dir() => files::remove_dir_all(path)?,

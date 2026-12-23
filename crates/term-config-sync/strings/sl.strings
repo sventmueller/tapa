@@ -1,0 +1,8 @@
+/* Slovenian interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "Sinhronizacija ni uspela: {}. Dovolite dostop do storitve iCloud Drive ali sami izberite mapo.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "Sinhronizacija je zaustavljena: drug Mac uporablja novejšo različico. Posodobite {} v tem računalniku Mac.";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "Usklajevanje poteka. Velikost okna, mikrofon, iPhone ter ukazi, mape in okolje profilov ostanejo na tem Macu.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud Drive datoteke ni sprostil za pisanje";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud Drive ni pravočasno odgovoril";
+"iCloud Drive ist auf diesem Mac aus." = "iCloud Drive je v tem računalniku Mac izklopljen.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "iCloud Drive je v tem računalniku Mac izklopljen. Vklopite ga v Nastavitvah sistema ali izberite mapo.";

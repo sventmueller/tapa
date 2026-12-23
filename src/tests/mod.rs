@@ -7,6 +7,7 @@ mod host_parts;
 mod menus;
 pub(crate) mod offscreen;
 mod overlays;
+mod pull_downs;
 mod restore;
 mod settings;
 pub(crate) mod support;
@@ -46,6 +47,7 @@ fn all() -> Vec<Test> {
         settings::tests(),
         restore::tests(),
         overlays::tests(),
+        pull_downs::tests(),
         editor::tests(),
         companion::tests(),
         accounts::tests(),
@@ -56,8 +58,8 @@ fn all() -> Vec<Test> {
     .collect()
 }
 
-/// 101 when one failed, as libtest has it.
-pub(crate) fn run() -> i32 {
+/// Runs the tests on the main thread and gives the exit status: 101 when one failed, as libtest has it.
+pub fn run() -> i32 {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let filter = args
         .iter()
@@ -128,7 +130,7 @@ fn start(mtm: MainThreadMarker) -> PathBuf {
         command: "appkit-tests".into(),
         url_scheme: "appkit-tests".into(),
     });
-    ide_core::unattended::set();
+    ide_ui_common::unattended::set();
     std::fs::create_dir_all(ide_core::data_dir()).expect("a data folder for the tests");
     // The quick terminal's chord is a global hotkey, which would take the key from the owner's own apps.
     std::fs::write(term_config::default_path(), "[keys]\n\"ctrl+alt+cmd+space\" = \"\"\n")
@@ -141,12 +143,15 @@ fn start(mtm: MainThreadMarker) -> PathBuf {
     crate::state::start(mtm);
     crate::remote::start();
     crate::agent::install();
+    crate::restore::install();
+    crate::companion::install();
     crate::browser::install();
     crate::editor_tab::install();
     crate::files::install();
     crate::panels::install();
     crate::preview_tab::start(mtm);
     crate::dictation::install();
+    crate::settings::install();
     crate::menu::install(&app, &crate::app::AppDelegate::new(mtm), mtm);
     home
 }

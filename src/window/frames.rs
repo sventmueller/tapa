@@ -1,10 +1,10 @@
 //! The native windows of a window's tabs and their tab groups (E20, F39): each built once its tab first shows, kept
 //! off screen while another workspace's group shows and let go of after long away.
 
-use ide_ui_common::workspace_host::{TabId, TabKind, WorkspaceId};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use ide_ui_common::workspace_host::{TabId, TabKind, WindowId, WorkspaceId};
 use ide_ui_workspaces::swap;
 use ide_workspaces::frames::{Book, OfTab};
 use ide_workspaces::groups::{self, Join};
@@ -17,7 +17,7 @@ use super::frame::{Look, TabWindow};
 use crate::tab::{Tab, TabContent};
 
 pub(super) struct RestoredFrame {
-    pub(super) workspace: u64,
+    pub(super) workspace: WorkspaceId,
     pub(super) frame: Option<NSRect>,
     pub(super) look: Look,
 }
@@ -32,14 +32,19 @@ impl RestoredFrame {
     }
 }
 
+/// The tabs' numbers, as the rules shared with Dango take them.
+pub(super) fn numbers(tabs: &[TabId]) -> Vec<u64> {
+    tabs.iter().map(|tab| tab.get()).collect()
+}
+
 impl OfTab for TabWindow {
     fn tab(&self) -> u64 {
-        self.tab
+        self.tab.get()
     }
 }
 
 pub(super) struct Frames {
-    window: u64,
+    window: WindowId,
     mtm: MainThreadMarker,
     book: RefCell<Book<Rc<TabWindow>, RestoredFrame>>,
     /// Set while a tab group swaps or comes back, so that its windows taking the keyboard in passing pick nothing.
@@ -47,7 +52,7 @@ pub(super) struct Frames {
 }
 
 impl Frames {
-    pub(super) fn new(mtm: MainThreadMarker, window: u64) -> Frames {
+    pub(super) fn new(mtm: MainThreadMarker, window: WindowId) -> Frames {
         Frames {
             window,
             mtm,
@@ -56,8 +61,8 @@ impl Frames {
         }
     }
 
-    pub(super) fn of(&self, tab: u64) -> Option<Rc<TabWindow>> {
-        self.book.borrow().of(tab)
+    pub(super) fn of(&self, tab: TabId) -> Option<Rc<TabWindow>> {
+        self.book.borrow().of(tab.get())
     }
 
     pub(super) fn all(&self) -> Vec<Rc<TabWindow>> {
@@ -79,11 +84,11 @@ impl Frames {
     pub(super) fn attach(
         &self,
         tab: &Tab,
-        workspace: u64,
-        anchor: Option<u64>,
+        workspace: WorkspaceId,
+        anchor: Option<TabId>,
         frame: Option<NSRect>,
         look: Option<Look>,
-        front: Option<u64>,
+        front: Option<TabId>,
     ) -> Rc<TabWindow> {
         let anchor = anchor.and_then(|id| self.of(id));
         let near = anchor.clone().or_else(|| self.of(front?));
@@ -107,10 +112,8 @@ impl Frames {
         if let Some(view) = tab.focused_view() {
             own.ns().setInitialFirstResponder(Some(&view));
         } else if tab.as_hosted().is_some_and(|hosted| hosted.kind() == TabKind::File)
-            && let Some(editor) = ide_ui_editor::editor_of_tab(
-                &ide_ui_common::workspace_host::Workspace::new(WorkspaceId::new(workspace)),
-                TabId::new(tab.id),
-            )
+            && let Some(editor) =
+                ide_ui_editor::editor_of_tab(&ide_ui_common::workspace_host::Workspace::new(workspace), tab.id)
         {
             own.ns().setInitialFirstResponder(Some(&editor));
         }
@@ -125,27 +128,27 @@ impl Frames {
         own
     }
 
-    pub(super) fn build_waiting(&self, tab: &Tab, front: Option<u64>) {
-        let waiting = self.book.borrow_mut().take(tab.id);
+    pub(super) fn build_waiting(&self, tab: &Tab, front: Option<TabId>) {
+        let waiting = self.book.borrow_mut().take(tab.id.get());
         if let Some(RestoredFrame { workspace, frame, look }) = waiting {
             self.attach(tab, workspace, None, frame, Some(look), front);
         }
     }
 
-    pub(super) fn keep_waiting(&self, tab: u64, recipe: RestoredFrame) {
-        self.book.borrow_mut().keep(tab, recipe);
+    pub(super) fn keep_waiting(&self, tab: TabId, recipe: RestoredFrame) {
+        self.book.borrow_mut().keep(tab.get(), recipe);
     }
 
     #[cfg(feature = "selftest")]
-    pub(super) fn waits(&self, tab: u64) -> bool {
-        self.book.borrow().waits(tab)
+    pub(super) fn waits(&self, tab: TabId) -> bool {
+        self.book.borrow().waits(tab.get())
     }
 
-    pub(super) fn forget(&self, tab: u64, close: bool) {
+    pub(super) fn forget(&self, tab: TabId, close: bool) {
         if close && let Some(frame) = self.of(tab) {
             self.loosen(frame.workspace);
         }
-        let frame = self.book.borrow_mut().forget(tab);
+        let frame = self.book.borrow_mut().forget(tab.get());
         if let Some(frame) = frame
             && close
         {
@@ -156,12 +159,12 @@ impl Frames {
     pub(super) fn release(&self, frame: &TabWindow) {
         self.loosen(frame.workspace);
         let recipe = RestoredFrame::of(frame);
-        self.book.borrow_mut().release(frame.tab, recipe);
+        self.book.borrow_mut().release(frame.tab.get(), recipe);
         frame.release();
     }
 
     pub(super) fn close_all(&self) {
-        let mut away: Vec<u64> = self
+        let mut away: Vec<WorkspaceId> = self
             .all()
             .iter()
             .filter(|frame| !frame.is_shown())
@@ -178,16 +181,16 @@ impl Frames {
     }
 
     pub(super) fn last_key(&self) -> Option<Rc<TabWindow>> {
-        self.of(self.book.borrow().last_key()?)
+        self.of(self.last_key_tab()?)
     }
 
-    pub(super) fn last_key_tab(&self) -> Option<u64> {
-        self.book.borrow().last_key()
+    pub(super) fn last_key_tab(&self) -> Option<TabId> {
+        self.book.borrow().last_key().map(TabId::new)
     }
 
-    pub(super) fn took_key(&self, tab: u64) -> Option<Rc<TabWindow>> {
-        let before = self.book.borrow_mut().took_key(tab)?;
-        self.of(before)
+    pub(super) fn took_key(&self, tab: TabId) -> Option<Rc<TabWindow>> {
+        let before = self.book.borrow_mut().took_key(tab.get())?;
+        self.of(TabId::new(before))
     }
 
     pub(super) fn is_arranging(&self) -> bool {
@@ -203,9 +206,9 @@ impl Frames {
     pub(super) fn bring_back(
         &self,
         tabs: &[Rc<Tab>],
-        front: Option<u64>,
+        front: Option<TabId>,
         replacing: Option<&TabWindow>,
-        selected: Option<u64>,
+        selected: Option<TabId>,
     ) {
         for tab in tabs {
             self.build_waiting(tab, selected);
@@ -234,11 +237,11 @@ impl Frames {
         });
     }
 
-    pub(super) fn take_away(&self, frame: &TabWindow) -> Vec<u64> {
+    pub(super) fn take_away(&self, frame: &TabWindow) -> Vec<WorkspaceId> {
         let frames = self.all();
         let mut gone = Vec::new();
         let mut windows = frame.group();
-        let workspaces = |windows: &[Retained<NSWindow>], gone: &mut Vec<u64>| {
+        let workspaces = |windows: &[Retained<NSWindow>], gone: &mut Vec<WorkspaceId>| {
             for window in windows {
                 if let Some(own) = frames.iter().find(|own| std::ptr::eq(&*own.ns(), &**window))
                     && !gone.contains(&own.workspace)
@@ -287,7 +290,7 @@ impl Frames {
 
     /// Breaks up the tab group `workspace` kept whole off screen, before one of its windows closes or moves, as AppKit
     /// would show a group whose member closes.
-    pub(super) fn loosen(&self, workspace: u64) {
+    pub(super) fn loosen(&self, workspace: WorkspaceId) {
         let away: Vec<Rc<TabWindow>> = self.away_of(workspace);
         let Some(tabbed) = away.iter().find_map(|frame| {
             let tabbed = frame.ns().tabbedWindows()?;
@@ -331,7 +334,7 @@ impl Frames {
         }
     }
 
-    pub(super) fn group_tabs(&self, frame: &TabWindow) -> Vec<u64> {
+    pub(super) fn group_tabs(&self, frame: &TabWindow) -> Vec<TabId> {
         let frames = self.all();
         frame
             .group()
@@ -342,19 +345,26 @@ impl Frames {
     }
 
     /// Read from the tab bars, as the user may have dragged tabs around.
-    pub(super) fn orders(&self) -> Vec<(u64, Vec<u64>)> {
+    pub(super) fn orders(&self) -> Vec<(WorkspaceId, Vec<TabId>)> {
         let frames = self.all();
-        let tabs: Vec<u64> = frames.iter().map(|frame| frame.tab).collect();
-        let of = |tab: u64| frames.iter().find(|frame| frame.tab == tab);
+        let tabs: Vec<u64> = frames.iter().map(|frame| frame.tab.get()).collect();
+        let of = |tab: TabId| frames.iter().find(|frame| frame.tab == tab);
         groups::orders(&tabs, |tab| {
-            of(tab).map(|frame| self.group_tabs(frame)).unwrap_or_default()
+            of(TabId::new(tab))
+                .map(|frame| numbers(&self.group_tabs(frame)))
+                .unwrap_or_default()
         })
         .into_iter()
-        .filter_map(|(tab, ids)| Some((of(tab)?.workspace, ids)))
+        .filter_map(|(tab, ids)| {
+            Some((
+                of(TabId::new(tab))?.workspace,
+                ids.into_iter().map(TabId::new).collect(),
+            ))
+        })
         .collect()
     }
 
-    pub(super) fn sync_group(&self, tab: u64) {
+    pub(super) fn sync_group(&self, tab: TabId) {
         let Some(own) = self.of(tab) else { return };
         let rect = own.ns().frame();
         for other in self.group_others(&own) {
@@ -366,7 +376,7 @@ impl Frames {
     }
 
     /// New windows take its size and sidebar width too.
-    pub(super) fn sync_look(&self, tab: u64) {
+    pub(super) fn sync_look(&self, tab: TabId) {
         let Some(own) = self.of(tab) else { return };
         let look = own.look();
         for other in self.group_others(&own) {
@@ -402,7 +412,7 @@ impl Frames {
         collapsed
     }
 
-    pub(super) fn shown_of(&self, workspace: u64) -> Option<Rc<TabWindow>> {
+    pub(super) fn shown_of(&self, workspace: WorkspaceId) -> Option<Rc<TabWindow>> {
         let shown: Vec<_> = self
             .all()
             .into_iter()
@@ -415,14 +425,14 @@ impl Frames {
             .cloned()
     }
 
-    pub(super) fn away_of(&self, workspace: u64) -> Vec<Rc<TabWindow>> {
+    pub(super) fn away_of(&self, workspace: WorkspaceId) -> Vec<Rc<TabWindow>> {
         self.all()
             .into_iter()
             .filter(|frame| frame.workspace == workspace && !frame.is_shown())
             .collect()
     }
 
-    pub(super) fn panel_frame(&self, front: Option<u64>) -> Option<Rc<TabWindow>> {
+    pub(super) fn panel_frame(&self, front: Option<TabId>) -> Option<Rc<TabWindow>> {
         self.last_key()
             .filter(|frame| frame.ns().isVisible())
             .or_else(|| self.of(front?).filter(|frame| frame.ns().isVisible()))

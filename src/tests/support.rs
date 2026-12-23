@@ -4,6 +4,7 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
+use ide_ui_common::workspace_host::WindowId;
 use objc2_core_foundation::{CFRunLoop, kCFRunLoopDefaultMode};
 
 use crate::state::app;
@@ -17,7 +18,7 @@ pub(crate) fn window() -> Rc<Window> {
     let window = Window::open(None, None);
     settle();
     let front = app().front().map(|front| front.id());
-    let all: Vec<(u64, bool)> = app().windows().iter().map(|w| (w.id(), w.is_asleep())).collect();
+    let all: Vec<(WindowId, bool)> = app().windows().iter().map(|w| (w.id(), w.is_asleep())).collect();
     assert_eq!(front, Some(window.id()), "the new window is in front: {all:?}");
     window
 }
@@ -58,7 +59,7 @@ pub(crate) fn clean() {
         }
     }
     settle();
-    let awake: Vec<u64> = app()
+    let awake: Vec<WindowId> = app()
         .windows()
         .iter()
         .filter(|window| !window.is_asleep())

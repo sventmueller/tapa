@@ -53,6 +53,7 @@
 "Achsen:" = "Akselit:";
 "Adresse" = "Osoite";
 "Adresse des Links:" = "Linkin osoite:";
+"Adresse für andere Sitzungen" = "Osoite muille istunnoille";
 "Adresse nach der Anmeldung" = "Osoite kirjautumisen jälkeen";
 "Adresse nicht unterstützt" = "Osoitetta ei tueta";
 "Agent" = "Agentti";
@@ -145,8 +146,10 @@
 "Archivieren" = "Arkistoi";
 "Archiviert die Sitzung und schließt den Tab" = "Arkistoi istunnon ja sulkee välilehden";
 "Art" = "Tyyppi";
+"Art der Sitzung" = "Istunnon tyyppi";
 "Auch den Branch {} löschen" = "Poista myös haara {}";
 "Auch den Verlauf, verschlüsselt" = "Myös historia, salattuna";
+"Auf claude.ai verbinden" = "Yhdistä claude.aissa";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Macissa tapahtui virhe.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Macissa on jo valmisteltuja muutoksia. Tee commit siellä.";
 "Auf dem Server ausführen" = "Suorita palvelimella";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Paikallista mallia ei ole asennettu. Lataa se asetusten kohdassa Sanelu.";
 "Das lässt sich hier nicht umschalten." = "Tätä ei voi vaihtaa tässä.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Käytä seuraavaksi painettua näppäinyhdistelmää; Escape kumoaa";
+"Das sind zu viele Tasten auf einmal." = "Liian monta näppäintä kerralla.";
 "Datei außerhalb des Projekts" = "Tiedosto projektin ulkopuolella";
 "Datei behalten" = "Säilytä tiedosto";
 "Datei löschen" = "Poista tiedosto";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Ajattelun syvyys";
 "Der Abschnitt ließ sich nicht vormerken." = "Lohkoa ei voitu valmistella.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "Lohko, viimeisin commit tai valmistellut muutokset ovat muuttuneet sillä välin.";
+"Der Agent arbeitet noch." = "Agentti työskentelee vielä.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agentti työskentelee vielä. Palauta, kun se on valmis.";
 "Der Agent beantwortet noch die letzte Frage." = "Agentti vastaa vielä edelliseen kysymykseen.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agentti ei vastannut ajoissa pyyntöön: {}";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "Agentti ei ole vielä vahvistanut muutosta";
 "Der Agent hat die Antwort nicht angenommen." = "Agentti ei hyväksynyt vastausta.";
+"Der Agent hat die Nachricht nicht angenommen." = "Agentti ei ottanut viestiä vastaan.";
 "Der Agent ist fertig." = "Agentti on valmis.";
+"Der Agent ist nicht erreichbar." = "Agenttiin ei saada yhteyttä.";
 "Der Agent ist nicht gestartet: {}" = "Agentti ei käynnistynyt: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Agentti ei voi hylätä pyyntöä pysähtymättä.";
+"Der Agent kennt die Einstellung {} nicht." = "Agentti ei tunne asetusta {}.";
 "Der Agent meldet keine Anmeldung." = "Agentti ei ilmoita kirjautumisesta.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Agentti muistaa itse, mitä se oppii projektista.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Agentti ei ota juuri nyt vastaan enempää pyyntöjä.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "Agentti ei reagoi pysäytykseen. Lopeta se pysäyttämällä uudelleen. Seuraava viesti jatkaa keskustelua.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "Agentti ei reagoi pysäytykseen. Lopeta se pysäyttämällä uudelleen. Tämä agentti ei voi jatkaa keskustelua sen jälkeen; se jää näkyviin.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Agentti käyttää protokollaversiota {}, tämä appi versiota 1";
 "Der Agent verlangt eine Anmeldung." = "Agentti pyytää sinua kirjautumaan sisään.";
 "Der Agent wartet auf deine Antwort." = "Agentti odottaa vastaustasi.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "Agentti lopetettiin. Seuraava viesti jatkaa keskustelua.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "Agentti lopetettiin. Se ei voi jatkaa tätä keskustelua; seuraava viesti aloittaa uuden.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Commit-viestien palveluntarjoaja tarvitsee avaimen; lisää se asetusten kohdassa ”Agentti”.";
 "Der Anbieter hat den Schlüssel abgelehnt" = "Palveluntarjoaja hylkäsi avaimen";
 "Der Anbieter hat die Anfrage abgelehnt" = "Palveluntarjoaja hylkäsi pyynnön";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "Työtilaus odottaa sinua.";
 "Der Befehl ist inzwischen beendet." = "Komento on sillä välin päättynyt.";
 "Der Befehl kam zu spät auf dem Mac an." = "Komento saapui Maciin liian myöhään.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Komentoa ei voitu lukea kokonaan";
 "Der Befehl startete nicht: {}" = "Komento ei käynnistynyt: {}";
+"Der Befehl „{}“" = "Komento ”{}”";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Raportti on tässä Macissa sijainnissa {}; mitään ei lähetetty.";
 "Der Bericht ließ sich nicht senden." = "Raporttia ei voitu lähettää.";
 "Der Branch fehlt." = "Haara puuttuu.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Tietokone ei suorita ohjelmia sijainnista ~/.local/state; kansio on luultavasti liitetty ”noexec”-asetuksella.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Etärepositorio hylkäsi pushin. Hae ensin sen uudet commitit (Pull).";
 "Der Remote ist nicht erreichbar." = "Etärepositorioon ei saada yhteyttä.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "Commit-viestin loppuosaa ei voitu lukea. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Consolen avain pysyy tämän Macin avainnipussa.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Avain ei saa käyttää tätä mallia tai ominaisuutta";
 "Der Schlüssel fehlt" = "Avain puuttuu";
+"Der Schlüssel ließ sich nicht sichern: {}" = "Avainta ei voitu tallentaa: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "platform.openai.comin avain pysyy tämän Macin avainnipussa, ja Codex saa siitä kopion tämän tilin kansioon.";
 "Der Schlüsselbund lehnt ab: {}" = "Avainnippu hylkää: {}";
 "Der Server antwortet nicht." = "Palvelin ei vastaa.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "Palvelin ei enää suorita tätä istuntoa.";
 "Der Server hat zu lange nicht geantwortet." = "Palvelimen vastaaminen kesti liian kauan.";
 "Der Server ist nicht erreichbar." = "Palvelinta ei tavoiteta.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Palvelin on appia vanhempi: viestiä, jonka toimitus jäi epäselväksi, ei lähetetä uudelleen.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Palvelin ei tunne tätä komentoa. Päivitä palvelin.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Palvelin käyttää eri protokollaversiota kuin tämä app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Tila on muuttunut Macissa. Lataa uudelleen.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash säilytetään, koska sen käytössä tuli ristiriitoja.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash on muuttunut sillä välin. Käy luettelo uudelleen läpi ja yritä uudelleen.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash näkee vain sen, mikä on levyllä. Tallenna ensin, jotta muutoksesi tulevat mukaan.";
+"Der Text darf keine Steuerzeichen enthalten." = "Teksti ei saa sisältää ohjausmerkkejä.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Teksti on liian pitkä tiedostoksi iPhonesta.";
 "Der Thread bietet diesen Modus nicht an." = "Ketju ei tarjoa tätä tilaa.";
 "Der Thread hat keinen Speicherort." = "Ketjulla ei ole tallennuspaikkaa.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Kirjautuminen palveluun {} epäonnistui.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Kirjautuminen palveluun {} epäonnistui: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Kirjautuminen etärepositorioon epäonnistui.";
+"Die Antwort auf {} passt nicht zum Formular." = "Vastaus kohtaan {} ei sovi lomakkeeseen.";
 "Die Antwort brach vor ihrem Ende ab" = "Vastaus katkesi ennen loppuaan";
 "Die Antwort des Anbieters war nicht lesbar" = "Palveluntarjoajan vastausta ei voitu lukea";
 "Die Antwort hat ihre Längengrenze erreicht." = "Vastaus saavutti pituusrajansa.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Tiedosto on auki Macissa tallentamattomin muutoksin.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Tiedosto on palvelimella vain luettavissa.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Tiedosto on suljettu pois ja pysyy Macissa.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Tiedosto on vahingoittunut, eikä sitä muuteta ennen kuin korjaat sen.";
 "Die Datei ist binär." = "Tiedosto on binääri.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Tiedosto on kopio palvelimelta, eikä yhteyttä siihen ole auki.";
 "Die Datei ist gerade belegt." = "Tiedosto on juuri nyt käytössä.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Tiedosto ei ole repositoriossa.";
 "Die Datei ließ sich nicht löschen." = "Tiedostoa ei voitu poistaa.";
 "Die Datei lässt sich gerade nicht lesen." = "Tiedostoa ei voi lukea juuri nyt.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Tiedostoa ei voi lukea, eikä sitä muuteta.";
 "Die Datei oder der Ordner existiert nicht." = "Tiedostoa tai kansiota ei ole olemassa.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Tiedosto ei kirjoita profiilejaan [[profile]]-taulukoina; muuta niitä tekstieditorissa.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Tiedosto on peräisin uudemmasta versiosta, eikä sitä muuteta.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Tiedostoa on sillä välin muutettu muualla.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Mallin syöte ei ollut kelvollista JSONia.";
+"Die Einstellung ließ sich nicht sichern." = "Asetusta ei voitu tallentaa.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Asetustiedosto ei ole kelvollista TOML:ää, eikä sitä muuteta: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Asetustiedostoa ei voi lukea: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Asetustiedostoon ei voi kirjoittaa: {}";
 "Die Fassung lässt sich nicht lesen." = "Versiota ei voi lukea.";
 "Die Frage wurde abgebrochen." = "Kysymys peruttiin.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "Lupapyyntöä ei voitu lukea kokonaan";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Vastapuoli torjui yhteyden.";
 "Die Installation wurde nicht bestätigt." = "Asennusta ei vahvistettu.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Tiedoston merkistökoodaus on tuntematon; sitä ei koskaan tallenneta.";
 "Die Kopie von {} hält an" = "Kohteen {} kopio on keskeytetty";
+"Die Liste ist unvollständig oder veraltet. {}" = "Luettelo on puutteellinen tai vanhentunut. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Vastauksen pituusraja katkaisi syötteen; mitään ei suoritettu.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Viestiä ei voitu tallentaa tässä Macissa, joten sitä ei lähetetty. Tarkista vapaa tila ja lähetä viesti uudelleen.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline epäonnistui.";
 "Die Regel ist leer." = "Sääntö on tyhjä.";
 "Die Regel ließ sich nicht entfernen." = "Sääntöä ei voitu poistaa.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Tämä agentti ei voi jatkaa istuntoa.";
 "Dieser Agent nimmt keine Berichte an." = "Tämä agentti ei vastaanota raportteja.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Tämä editori sisältää tiedoston viimeisen kopion. ”Tallenna” palauttaa sen.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Tämä merkintä vaatii apin uudemman version.";
 "Dieser Hook lässt sich hier nicht ändern." = "Tätä hookia ei voi muuttaa tässä.";
 "Dieser Mac" = "Tämä Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Tämä kansio ei ole vielä Gitin versionhallinnassa.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Asetukset…";
 "Einstellungsdatei:" = "Asetustiedosto:";
 "Einstellungsdateien" = "Asetustiedostot";
+"Einstellungsquellen" = "Asetusten lähteet";
 "Ende" = "Loppu";
 "Entfernen" = "Poista";
 "Entfernen …" = "Poista…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Ei muutoksia, joista viestin voisi kirjoittaa.";
 "Es gibt schon ein Profil „{}“." = "Profiili ”{}” on jo olemassa.";
 "Etwa {}" = "Esimerkiksi {}";
+"Experimentell" = "Kokeellinen";
 "Experimentelle Funktionen" = "Kokeelliset ominaisuudet";
 "Experimentelle Funktionen ein- und ausschalten" = "Kytke kokeellisia ominaisuuksia päälle ja pois";
 "Exportieren" = "Vie";
@@ -814,6 +843,7 @@
 "Gedacht" = "Ajatteli";
 "Gedacht · {}" = "Ajatteli · {}";
 "Gedächtnis und Anweisungen" = "Muisti ja ohjeet";
+"Gedächtnisordner öffnen" = "Avaa muistikansio";
 "Geerbt aus den allgemeinen Einstellungen" = "Peritty yleisistä asetuksista";
 "Geerbt von „{}“" = "Peritty profiilista ”{}”";
 "Geerbt: {}" = "Peritty: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Salli aina…";
 "Immer erlauben: {}" = "Salli aina: {}";
 "In Arbeit" = "Työn alla";
+"In Entwicklung" = "Kehitteillä";
 "In Splat öffnen" = "Avaa Splatissa";
 "In Standardbrowser öffnen" = "Avaa oletusselaimessa";
 "In UTF-8 umwandeln (bisher {})" = "Muunna UTF-8:ksi (nyt {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Asennetut";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Asennettu. Nämä apit tarvitsevat vielä kirjautumisen: {}";
 "Installiert: Version {}" = "Asennettu: versio {}";
+"Interaktiv" = "Vuorovaikutteinen";
 "Ja" = "Kyllä";
+"Jede Verwendung von {}" = "Mikä tahansa käyttö: {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Jokainen rivi suoritetaan heti omana komentonaan.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Mikä tahansa komento, jonka alussa on ”{}”";
 "Jetzt neu starten" = "Käynnistä uudelleen nyt";
 "Kann" = "Osaa";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Palvelulle {} ei ole API-avainta. Syötä se asetusten kohdassa Sanelu.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Lopeta lataaminen";
 "Lange Zeilen umbrechen" = "Rivitä pitkät rivit";
 "Laufende Programme beenden?" = "Lopetetaanko käynnissä olevat ohjelmat?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Käynnissä olevat päätteet, agentit ja työtilaukset päättyvät sen mukana.";
 "Laufzeit" = "Kesto";
 "Leer bleibt der Name des Ordners." = "Jos kenttä on tyhjä, käytetään kansion nimeä.";
 "Leeren" = "Tyhjennä";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Valmistelemattomat muutokset menetetään, ja seuraamattomat tiedostot siirretään roskakoriin.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Valmistelemattomat muutokset menetetään, ja seuraamattomat tiedostot ja kansiot siirretään roskakoriin.";
 "Nicht vorhanden" = "Ei asennettu";
+"Nichts gefunden" = "Mitään ei löytynyt";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Mitään ei lähetetty: salaisuuksien tarkistus epäonnistui ({}). Tarkista gitleaks tai asenna se uudelleen komennolla ”{}”.";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Mitään ei lähetetty: mahdollisia salaisuuksia kohdissa {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Mitään ei lähetetty: mahdollinen salaisuus kohdassa {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Komentoja ei vielä tiedossa";
 "Noch keine Sitzung" = "Ei vielä istuntoja";
 "Noch keine Suche" = "Ei vielä hakua";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Ei vielä valmis. Codex oppii vasta muutaman keskustelun jälkeen.";
 "Noch nicht geladen" = "Ei vielä ladattu";
 "Noch nichts zu verdichten." = "Ei vielä mitään tiivistettävää.";
 "Nummerierte Liste" = "Numeroitu luettelo";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Seuraava osuma";
 "Nächstes Lesezeichen" = "Seuraava kirjanmerkki";
 "OK" = "OK";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "On epäselvää, ottiko agentti viestin vastaan. Tarkista keskustelu, ennen kuin lähetät viestin uudelleen.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "On epäselvää, suoritettiinko komento.";
 "Ob die Nachricht ankam, bleibt unklar." = "Jää epäselväksi, saapuiko viesti.";
 "Oben" = "Ylhäällä";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Poista sääntö";
 "Regel gespeichert" = "sääntö tallennettu";
 "Regel hinzufügen" = "Lisää sääntö";
+"Regel „{}“ entfernen?" = "Poistetaanko sääntö ”{}”?";
 "Regeln, was der Agent ohne Frage darf" = "Säännöt siitä, mitä agentti saa tehdä kysymättä";
 "Register laden" = "Lataa rekisteri";
 "Register wird geladen …" = "Ladataan rekisteriä…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Lähetä…";
 "Sequenzdiagramm" = "Sekvenssikaavio";
 "Server entfernen" = "Poista palvelin";
+"Server für den Auto-Modus" = "Automaattisen tilan palvelin";
 "Server hinzufügen …" = "Lisää palvelin…";
 "Server nicht gefunden" = "Palvelinta ei löytynyt";
 "Server passt nicht zur App" = "Palvelin ei sovi appiin";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Säilytä istunnot (päivää)";
 "Sitzungen laden" = "Ladata istuntoja";
 "Sitzungen:" = "Istunnot:";
+"Sitzungs-ID" = "Istunnon tunnus";
 "Skills" = "Taidot";
 "Skills ein- und ausschalten" = "Kytke taitoja päälle ja pois";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Kieli";
 "Sprache:" = "Kieli:";
 "Sprachserver" = "Kielipalvelin";
-"Später" = "Myöhemmin";
+"Stabil" = "Vakaa";
 "Stand" = "Tila";
 "Stand im letzten Commit" = "Tila viimeisimmässä commitissa";
 "Standard" = "Oletus";
+"Standard (empfohlen)" = "Oletus (suositus)";
 "Standardmodell" = "Oletusmalli";
 "Standardprofil für neue Sitzungen" = "Oletusprofiili uusille istunnoille";
 "Start" = "Alku";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "VALINTALOHKO";
 "VISUELL ZEILE" = "VALINTARIVI";
 "Verbieten" = "Hylkää";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Yhdistä palvelin selaimessa ja klikkaa sitten täällä ”Yhdistä uudelleen”.";
 "Verbinde mit {} …" = "Yhdistetään kohteeseen {}…";
 "Verbinden" = "Yhdistä";
 "Verbindet …" = "Yhdistetään…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Sanasto:";
 "Vollbildmodus aktivieren" = "Siirry koko näytön tilaan";
 "Voller Zugriff" = "Täysi pääsy";
+"Vom Agenten nicht gemeldet" = "Agentti ei ilmoita";
 "Vom iPhone vertraut" = "Luotettu iPhonesta";
 "Von AI erstellt, bitte prüfen" = "AI:n kirjoittama, tarkista";
 "Von Tests ausgeführt" = "Testien suorittama";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Odottaa";
 "Wartet auf dich" = "Odottaa sinua";
 "Wartet: {}" = "Jonossa: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Se ei juuri nyt pysty kertomaan, mitä kaikkea siinä on käynnissä; uudelleenkäynnistys lopettaa sen.";
 "Was den Kontext füllt" = "Mikä täyttää kontekstin";
 "Was der Thread „{}“ geändert hat" = "Mitä ketju ”{}” muutti";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Mitä olet sallinut Claudelle projektissa valinnalla ”Salli aina”. ACP-agentit tallentavat sääntönsä itse paikkaan, jossa appi ei näe eikä voi poistaa niitä.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Lisää commit-toimintoja";
 "Weitere Elemente" = "Muut elementit";
 "Weitere Ordner" = "Muut kansiot";
+"Weitere anzeigen ({})" = "Näytä lisää ({})";
 "Weitere {} Zeilen zeigen" = "Näytä {} riviä lisää";
 "Weitersuchen" = "Etsi seuraava";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "On epäselvää, mistä palveluntarjoajasta kirjaudutaan ulos. Kirjaudu ulos komennolla ”opencode auth logout” Päätteessä.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Kuten järjestelmä";
 "Wie der Anbieter" = "Palveluntarjoajan oletus";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Palvelimen {} verkkosivujen rakennetta ei tunneta. Omalle GitHub- tai GitLab-palvelimelle auttaa palvelinsääntö CI-asetuksissa.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Palvelimen {} verkkosivujen rakennetta ei tunneta. Omalle GitHub-, GitLab-, Forgejo- tai Gitea-palvelimelle auttaa palvelinsääntö CI-asetuksissa.";
 "Wiederherstellen" = "Palauta";
 "Wiederherstellen fehlgeschlagen" = "Palautus epäonnistui";
 "Wiederherstellen:" = "Palauta:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Liian monta pyyntöä; palveluntarjoaja hidastaa";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Liian moni tiedostotoiminto odottaa juuri nyt. Muutoksiasi ei ole tallennettu, ja ne pysyvät editorissa.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Liian moni tiedostotoiminto odottaa juuri nyt. Yritä hetken päästä uudelleen.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Ei voitu selvittää, mille aliagentille kysymys kuuluu. ({})";
 "Zugangs-Token" = "Käyttötoken";
 "Zuletzt gemeldet: {}" = "Viimeksi ilmoitettu: {}";
 "Zum Anfang" = "Vieritä alkuun";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, lisäyksiä {} (+), poistoja {} (−)";
 "{}, {} Einträge" = "{}, {} kohdetta";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} milj.";
+"{},{} Mrd." = "{},{} mrd.";
 "{}: Erlaubnis nötig" = "{}: lupa tarvitaan";
 "{}: aus für {}" = "{}: pois kielessä {}";
 "{}: im Schlüsselbund" = "{}: avainnipussa";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} commitissa {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Tiivistä vanhemmat vuorot yhteenvedoksi";
-"Älterer Server" = "Vanhempi palvelin";
 "Ändern …" = "Muuta…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Muuttaa projektin tiedostoja ja kysyy ennen kirjoittamista sen ulkopuolelle tai verkkoyhteyttä.";
 "Änderungen" = "Muutokset";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "”{}” ei ole http- tai https-osoite.";
 "„{}“ ist nicht zusammengeführt." = "”{}” ei ole yhdistetty.";
 "„{}“ liegt außerhalb des Repositorys." = "”{}” on repositorion ulkopuolella.";
+"„{}“ liegt in der Zwischenablage." = "”{}” on leikepöydällä.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Kohdetta ”{}” ei voitu siirtää roskakoriin: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "”{}” ei tallennu merkistöön {}. Poista merkki tai muunna tiedosto UTF-8:ksi.";
 "„{}“ lässt sich nicht als {} lesen." = "”{}” ei ole luettavissa merkistöllä {}.";

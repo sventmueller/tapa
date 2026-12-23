@@ -8,6 +8,7 @@ use block2::{DynBlock, RcBlock};
 use ide_core::guarded;
 use ide_terminal::event::{Notification, Urgency};
 use ide_ui_common::util::ns;
+use ide_ui_common::workspace_host::WorkspaceId;
 use objc2::rc::Retained;
 use objc2::runtime::{Bool, ProtocolObject};
 use objc2::{AnyThread, define_class, msg_send};
@@ -376,13 +377,13 @@ struct Look<'a> {
     category: Option<&'a str>,
 }
 
-pub(crate) fn post_agent(workspace: u64, key: &str, title: &str, body: &str) {
+pub(crate) fn post_agent(workspace: WorkspaceId, key: &str, title: &str, body: &str) {
     let look = Look {
         silent: false,
         urgency: Urgency::Normal,
         category: None,
     };
-    show(&format!("{AGENT_PREFIX}{workspace}-{key}"), title, body, &look);
+    show(&format!("{AGENT_PREFIX}{}-{key}", workspace.get()), title, body, &look);
 }
 
 /// A new notification replaces the one shown under the same identifier.
@@ -464,9 +465,9 @@ fn view_of(identifier: &str) -> Option<u64> {
     rest.split_once(':').map_or(rest, |(view, _)| view).parse().ok()
 }
 
-fn agent_of(identifier: &str) -> Option<(u64, String)> {
+fn agent_of(identifier: &str) -> Option<(WorkspaceId, String)> {
     let (workspace, key) = identifier.strip_prefix(AGENT_PREFIX)?.split_once('-')?;
-    Some((workspace.parse().ok()?, key.to_string()))
+    Some((WorkspaceId::new(workspace.parse().ok()?), key.to_string()))
 }
 
 #[cfg(test)]
@@ -641,7 +642,10 @@ mod tests {
         assert_eq!(view_of(&format!("{PREFIX}42:build-1")), Some(42));
         assert_eq!(view_of(&format!("{PREFIX}42:#3")), Some(42));
         assert_eq!(view_of("other-42"), None);
-        assert_eq!(agent_of("agent-7-agent:3"), Some((7, "agent:3".into())));
+        assert_eq!(
+            agent_of("agent-7-agent:3"),
+            Some((WorkspaceId::new(7), "agent:3".into()))
+        );
         assert_eq!(agent_of(&format!("{PREFIX}42")), None);
     }
 }

@@ -5,6 +5,7 @@ use std::rc::Rc;
 
 use ide_core::guarded;
 use ide_ui_agent::Agent;
+use ide_ui_common::workspace_host::{TabId, WindowId};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, Sel};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
@@ -20,8 +21,8 @@ thread_local! {
 }
 
 pub(crate) struct Ivars {
-    window: u64,
-    tab: u64,
+    window: WindowId,
+    tab: TabId,
     agents: RefCell<Vec<Agent>>,
 }
 
@@ -77,7 +78,7 @@ impl PlusMenu {
     }
 }
 
-pub(super) fn open(ns_window: &NSWindow, window: u64, tab: u64) {
+pub(super) fn open(ns_window: &NSWindow, window: WindowId, tab: TabId) {
     let Some(menu) = prepare(window, tab) else { return };
     let (view, at) = match plus_button(ns_window) {
         Some(button) => {
@@ -94,7 +95,7 @@ pub(super) fn open(ns_window: &NSWindow, window: u64, tab: u64) {
     menu.popUpMenuPositioningItem_atLocation_inView(None, at, Some(&view));
 }
 
-fn prepare(window: u64, tab: u64) -> Option<Retained<NSMenu>> {
+fn prepare(window: WindowId, tab: TabId) -> Option<Retained<NSMenu>> {
     let mtm = MainThreadMarker::new()?;
     let own = crate::window::by_id(window)?;
     if own.is_quick() {
@@ -164,8 +165,8 @@ fn plus_button(window: &NSWindow) -> Option<Retained<NSView>> {
     find(&frame)
 }
 
-#[cfg(feature = "selftest")]
-pub(super) fn entries(window: u64, tab: u64) -> Vec<String> {
+#[cfg(any(feature = "selftest", feature = "appkit-tests"))]
+pub(super) fn entries(window: WindowId, tab: TabId) -> Vec<String> {
     let Some(menu) = prepare(window, tab) else {
         return Vec::new();
     };
@@ -179,8 +180,8 @@ pub(super) fn entries(window: u64, tab: u64) -> Vec<String> {
         .collect()
 }
 
-#[cfg(feature = "selftest")]
-pub(super) fn choose(window: u64, tab: u64, title: &str) -> bool {
+#[cfg(any(feature = "selftest", feature = "appkit-tests"))]
+pub(super) fn choose(window: WindowId, tab: TabId, title: &str) -> bool {
     let Some(menu) = prepare(window, tab) else { return false };
     let Some(index) = menu
         .itemArray()

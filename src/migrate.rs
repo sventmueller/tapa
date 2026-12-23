@@ -53,10 +53,9 @@ fn finish(marker: &Path, former: &str, copied: Result<Vec<String>, term_seal::se
         Ok(_) => {}
         Err(error) => return ide_core::diag::report("taking over former keychain items", &error),
     }
-    if let Some(dir) = marker.parent() {
-        let _ = std::fs::create_dir_all(dir);
+    if let Err(error) = ide_core::atomic_write::write(marker, format!("{former}\n").as_bytes()) {
+        ide_core::diag::report("noting that the former data was taken over", &error);
     }
-    let _ = std::fs::write(marker, format!("{former}\n"));
 }
 
 fn former_id(current: &str, base: &str, former_base: &str) -> Option<String> {

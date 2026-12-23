@@ -88,10 +88,10 @@ pub(crate) fn start() {
     let Ok(steps) = std::env::var("TAPA_SELFTEST") else {
         return;
     };
-    ide_core::unattended::set();
+    ide_ui_common::unattended::set();
     agent::prepare();
     agent_install::prepare();
-    ide_ui_git::selftest::isolate_git_config();
+    ide_ui_git::probe::isolate_git_config();
     let separator = if steps.contains('\n') { '\n' } else { ',' };
     let steps: Vec<String> = steps
         .split(separator)

@@ -13,5 +13,5 @@ pub(crate) fn report(what: &str, detail: &str) {
     let format = NSString::from_str("%@");
     // SAFETY: One object placeholder and that one object, so nothing in the message is read as format.
     unsafe { NSLog(&*format, &*message as *const NSString) };
-    ide_core::app_log::append(what, detail);
+    ide_health::app_log::append(what, detail);
 }

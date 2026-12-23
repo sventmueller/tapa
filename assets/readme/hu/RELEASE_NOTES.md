@@ -1,7 +1,7 @@
-## Ügynökök
-- A nem látható Claude-lap már nem állítja le a háttérben még futó parancsokat és ágenseket; eddig a Tapa három perc után leállíthatta őket.
-- Amit a Codex munkája közben írsz, azonnal a futó körbe kerül, és nem várja meg a végét, ahogy a Claude Code-nál.
-- A még el nem küldött üzenetek és a beviteli mező piszkozata megmaradnak, amikor kilépsz a Tapából, és a következő indításkor újra ott vannak.
-- Mielőtt egy munkamenet újraindul, például a sandbox kapcsolójánál vagy visszatekeréskor, a Tapa rákérdez, ha a háttérben még futnak parancsok vagy ágensek.
-- A küldés gomb diktálás közben is működik: befejezi a diktálást, és elküldi a szöveget, amint elkészült.
-- Ellenőrizve a Claude Code 2.1.352-es, a Codex 0.179.0-s és az OpenCode 2.6.4-as verziójával.
+- A jelenlegi iPhone-appal egyes billentyűket nyomhat le a Tapa termináljaiban, szöveget illeszthet be, és Ctrl-C-vel leállíthatja a programokat. A kép az iCloudon keresztül körülbelül egy másodperces késéssel érkezik.
+- Egy terminál bezárása az iPhone-on most már valóban bezárja azt, a visszaállított terminál pedig azonnal megnyílik ott.
+- Egy sérült beállításfájl többé nem állítja vissza a Tapát az alapértékekre, és a Tapa többé nem írja felül azokat a saját beállításait és listáit, amelyeket nem tud beolvasni.
+- Az ágens eszközei által visszaadott képek, például képernyőfotók, a kártyájuk alatt jelennek meg, és nagy méretben nyithatók meg.
+- A mentés többé nem írja felül azt, amit egy másik program, például egy ágens, ugyanabban a pillanatban írt ugyanabba a fájlba.
+- A Git-konfigurációban megadott hookok többé nem futnak le azokban a mappákban, amelyekben nem bízik meg.
+- Ellenőrizve a Claude Code 2.1.357, a Codex 0.180.0 és az OpenCode 2.6.7 verzióval.

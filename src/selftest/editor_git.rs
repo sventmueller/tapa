@@ -57,29 +57,29 @@ fn conflicted_repository(folder: &Path) -> Result<(), String> {
 }
 
 pub(super) fn conflict_diff(file: &str) {
-    on_front(|workspace| ide_ui_git::selftest::show_conflict_diff(&workspace.handle(), Path::new(file)));
+    on_front(|workspace| ide_ui_git::probe::show_conflict_diff(&workspace.handle(), Path::new(file)));
 }
 
 pub(super) fn resolve_offered(file: &str) {
     on_front(|workspace| {
-        let offered = ide_ui_git::selftest::offers_resolve(&workspace.handle(), Path::new(file));
+        let offered = ide_ui_git::probe::offers_resolve(&workspace.handle(), Path::new(file));
         say!("resolveoffered {file}: {offered}");
     });
 }
 
 pub(super) fn resolve(file: &str) {
     on_front(|workspace| {
-        if !ide_ui_git::selftest::offers_resolve(&workspace.handle(), Path::new(file)) {
+        if !ide_ui_git::probe::offers_resolve(&workspace.handle(), Path::new(file)) {
             return fail(format!("resolve {file}: the diff tab offers no „Konflikte lösen“"));
         }
-        ide_ui_git::selftest::press_resolve(&workspace.handle(), Path::new(file));
+        ide_ui_git::probe::press_resolve(&workspace.handle(), Path::new(file));
     });
 }
 
 pub(super) fn conflict_bar(name: &str) {
     let Some(view) = editor("conflictbar") else { return };
-    let bar = ide_ui_editor::conflict_bar(&view);
-    let places = ide_ui_editor::git_conflict_places(&view);
+    let bar = ide_ui_editor::probe::conflict_bar(&view);
+    let places = ide_ui_editor::probe::git_conflict_places(&view);
     let open = places
         .as_ref()
         .map(|places| places.iter().filter(|(open, _)| *open).count());
@@ -88,14 +88,14 @@ pub(super) fn conflict_bar(name: &str) {
 
 pub(super) fn conflict_press(title: &str) {
     let Some(view) = editor("conflictpress") else { return };
-    if !ide_ui_editor::press_conflict_button(&view, title) {
+    if !ide_ui_editor::probe::press_conflict_button(&view, title) {
         fail(format!("conflictpress: the bar has no button {title}"));
     }
 }
 
 pub(super) fn history(name: &str) {
     let Some(view) = editor("history") else { return };
-    let versions = ide_ui_editor::history_versions(&view);
+    let versions = ide_ui_editor::probe::history_versions(&view);
     let text = view.document().text().to_string();
     let plain = !text.is_empty() && holds(&ide_core::data_dir().join("history"), text.as_bytes());
     say!("history {name}: {versions} versions, plain text on disk {plain}");
@@ -119,7 +119,7 @@ pub(super) fn encoding(name: &str) {
     let Some(view) = editor("encoding") else { return };
     if name != "show" {
         match Charset::named(name) {
-            Some(charset) => ide_ui_editor::open_with_encoding(&view, charset),
+            Some(charset) => ide_ui_editor::probe::open_with_encoding(&view, charset),
             None => return fail(format!("encoding: no encoding {name}")),
         }
     }
@@ -130,7 +130,7 @@ pub(super) fn encoding(name: &str) {
         .map(Charset::label);
     say!(
         "encoding {name}: {:?}, kept {kept:?}, read-only {:?}, text {:?}",
-        ide_ui_editor::encoding_label(&view),
+        ide_ui_editor::probe::encoding_label(&view),
         view.document().read_only(),
         view.document().text().to_string()
     );
@@ -155,7 +155,7 @@ pub(super) fn git_asks(_: &str) {
         return fail(format!("gitasks: {error}"));
     }
     on_front(|workspace| {
-        ide_ui_git::selftest::click(&workspace.handle(), ide_ui_git::selftest::Control::Fetch);
+        ide_ui_git::probe::click(&workspace.handle(), ide_ui_git::probe::Control::Fetch);
     });
     say!("gitasks: fetching from {url}");
 }

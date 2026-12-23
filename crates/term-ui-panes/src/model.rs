@@ -1,6 +1,6 @@
 //! What the panes do to their tree and how their views are measured, apart from the views, so that tests reach it.
 
-use ide_core::panes::{PaneTree, Place, Side, SplitId};
+use ide_layout::panes::{PaneTree, Place, Side, SplitId};
 
 pub(crate) fn split(tree: &mut PaneTree<u64>, side: Side, id: u64) {
     if tree.is_zoomed() {

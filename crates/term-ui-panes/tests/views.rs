@@ -6,7 +6,7 @@
     reason = "a test without libtest's harness, whose failures are panics"
 )]
 
-use ide_core::panes::layout;
+use ide_layout::panes::layout;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSSplitView, NSView};

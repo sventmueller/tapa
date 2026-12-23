@@ -53,6 +53,7 @@
 "Achsen:" = "Eksenler:";
 "Adresse" = "Adres";
 "Adresse des Links:" = "Bağlantı adresi:";
+"Adresse für andere Sitzungen" = "Diğer oturumlar için adres";
 "Adresse nach der Anmeldung" = "Girişten Sonraki Adres";
 "Adresse nicht unterstützt" = "Adres Desteklenmiyor";
 "Agent" = "Ajan";
@@ -145,8 +146,10 @@
 "Archivieren" = "Arşivle";
 "Archiviert die Sitzung und schließt den Tab" = "Oturumu arşivler ve sekmeyi kapatır";
 "Art" = "Tür";
+"Art der Sitzung" = "Oturum türü";
 "Auch den Branch {} löschen" = "{} dalını da sil";
 "Auch den Verlauf, verschlüsselt" = "Geri kaydırma da, şifreli";
+"Auf claude.ai verbinden" = "claude.ai’de Bağlan";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Mac’te bir hata oluştu.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Mac’te değişiklikler zaten hazırlandı. Lütfen commit’i orada yapın.";
 "Auf dem Server ausführen" = "Sunucuda Çalıştır";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Yerel model yüklü değil. Ayarlar’da “Dikte” altında indirin.";
 "Das lässt sich hier nicht umschalten." = "Bu, burada açılıp kapatılamaz.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Basılan sonraki kısayolu al; Escape vazgeçer";
+"Das sind zu viele Tasten auf einmal." = "Bir seferde çok fazla tuş var.";
 "Datei außerhalb des Projekts" = "Proje Dışında Bir Dosya";
 "Datei behalten" = "Dosyayı Koru";
 "Datei löschen" = "Dosyayı Sil";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Düşünme Derinliği";
 "Der Abschnitt ließ sich nicht vormerken." = "Parça hazırlanamadı.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "Parça, son commit veya hazırlanmış değişiklikler bu arada değişti.";
+"Der Agent arbeitet noch." = "Ajan hâlâ çalışıyor.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Ajan hâlâ çalışıyor. İşi bitince geri dönün.";
 "Der Agent beantwortet noch die letzte Frage." = "Ajan hâlâ son soruyu yanıtlıyor.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Ajan zamanında yanıt vermedi: {}";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "Ajan değişikliği henüz onaylamadı";
 "Der Agent hat die Antwort nicht angenommen." = "Ajan yanıtı kabul etmedi.";
+"Der Agent hat die Nachricht nicht angenommen." = "Ajan mesajı kabul etmedi.";
 "Der Agent ist fertig." = "Ajan işini bitirdi.";
+"Der Agent ist nicht erreichbar." = "Ajana ulaşılamıyor.";
 "Der Agent ist nicht gestartet: {}" = "Ajan başlamadı: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Ajan durmadan isteği reddedemez.";
+"Der Agent kennt die Einstellung {} nicht." = "Ajan {} ayarını tanımıyor.";
 "Der Agent meldet keine Anmeldung." = "Ajan giriş bilgisi bildirmiyor.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Ajan, proje hakkında öğrendiklerini kendisi hatırlar.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Ajan şu anda başka istek kabul etmiyor.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "Ajan durdurmaya tepki vermiyor. Sonlandırmak için bir kez daha durdurun. Sonraki mesaj konuşmayı sürdürür.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "Ajan durdurmaya tepki vermiyor. Sonlandırmak için bir kez daha durdurun. Bu ajan daha sonra konuşmayı sürdüremez; konuşma görünür kalır.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Ajan {} protokol sürümünü kullanıyor; bu uygulama ise sürüm 1’i";
 "Der Agent verlangt eine Anmeldung." = "Ajan giriş yapmanızı istiyor.";
 "Der Agent wartet auf deine Antwort." = "Ajan yanıtınızı bekliyor.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "Ajan sonlandırıldı. Sonraki mesaj konuşmayı sürdürür.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "Ajan sonlandırıldı. Bu konuşmayı sürdüremez; sonraki mesaj yeni bir konuşma başlatır.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Commit iletileri için sağlayıcının bir anahtara ihtiyacı var; Ayarlar’da “Ajan” altında girin.";
 "Der Anbieter hat den Schlüssel abgelehnt" = "Sağlayıcı anahtarı reddetti";
 "Der Anbieter hat die Anfrage abgelehnt" = "Sağlayıcı isteği reddetti";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "İş emri sizi bekliyor.";
 "Der Befehl ist inzwischen beendet." = "Komut bu arada sona erdi.";
 "Der Befehl kam zu spät auf dem Mac an." = "Komut Mac’e çok geç ulaştı.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Komut tamamen okunamadı";
 "Der Befehl startete nicht: {}" = "Komut başlamadı: {}";
+"Der Befehl „{}“" = "“{}” komutu";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Rapor bu Mac’te şu konumda: {}; hiçbir şey gönderilmedi.";
 "Der Bericht ließ sich nicht senden." = "Rapor gönderilemedi.";
 "Der Branch fehlt." = "Dal eksik.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Bilgisayar ~/.local/state içinden program çalıştırmıyor; klasör büyük olasılıkla “noexec” ile bağlanmış.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Uzak depo push’u reddetti. Önce yeni commit’lerini alın (pull).";
 "Der Remote ist nicht erreichbar." = "Uzak depoya ulaşılamıyor.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "Commit iletisinin geri kalanı okunamadı. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude Console’daki anahtar bu Mac’in Anahtar Zinciri’nde kalır.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Anahtar bu modeli veya bu özelliği kullanamaz";
 "Der Schlüssel fehlt" = "Anahtar eksik";
+"Der Schlüssel ließ sich nicht sichern: {}" = "Anahtar kaydedilemedi: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "platform.openai.com’daki anahtar bu Mac’in Anahtar Zinciri’nde kalır ve Codex bu hesabın klasöründe bir kopyasını alır.";
 "Der Schlüsselbund lehnt ab: {}" = "Anahtar Zinciri reddediyor: {}";
 "Der Server antwortet nicht." = "Sunucu yanıt vermiyor.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "Sunucu artık bu oturumu çalıştırmıyor.";
 "Der Server hat zu lange nicht geantwortet." = "Sunucunun yanıt vermesi çok uzun sürdü.";
 "Der Server ist nicht erreichbar." = "Sunucuya ulaşılamıyor.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Sunucu uygulamadan eski: teslimi belirsiz kalan bir ileti yeniden gönderilmez.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Sunucu bu komutu tanımıyor. Sunucuyu güncelleyin.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Sunucu bu uygulamadan farklı bir protokol sürümü kullanıyor.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Durum Mac’te değişti. Lütfen yeniden yükleyin.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Uygulanırken çakışma çıktığı için stash korunur.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash bu arada değişti. Listeye yeniden göz atıp tekrar deneyin.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash yalnızca diskte olanı görür. Değişikliklerinizin dahil olması için önce kaydedin.";
+"Der Text darf keine Steuerzeichen enthalten." = "Metin denetim karakterleri içeremez.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Metin, iPhone’dan bir dosya için çok uzun.";
 "Der Thread bietet diesen Modus nicht an." = "Sohbet bu modu sunmuyor.";
 "Der Thread hat keinen Speicherort." = "Sohbetin kaydedileceği bir yer yok.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "{} oturumu açılamadı.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "{} oturumu açılamadı: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Uzak depoda giriş başarısız oldu.";
+"Die Antwort auf {} passt nicht zum Formular." = "{} için verilen yanıt formla uyuşmuyor.";
 "Die Antwort brach vor ihrem Ende ab" = "Yanıt bitmeden kesildi";
 "Die Antwort des Anbieters war nicht lesbar" = "Sağlayıcının yanıtı okunamadı";
 "Die Antwort hat ihre Längengrenze erreicht." = "Yanıt uzunluk sınırına ulaştı.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Dosya Mac'te kaydedilmemiş değişikliklerle açık.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Dosya sunucuda salt okunurdur.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Dosya hariç tutuldu ve Mac’te kalır.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Dosya hasarlı ve siz onarana kadar değiştirilmeden kalır.";
 "Die Datei ist binär." = "Dosya ikili.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Dosya sunucudan alınmış bir kopya ve sunucuyla açık bir bağlantı yok.";
 "Die Datei ist gerade belegt." = "Dosya şu anda kullanımda.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Dosya depoda değil.";
 "Die Datei ließ sich nicht löschen." = "Dosya silinemedi.";
 "Die Datei lässt sich gerade nicht lesen." = "Dosya şu anda okunamıyor.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Dosya okunamıyor ve değiştirilmeden kalır.";
 "Die Datei oder der Ordner existiert nicht." = "Dosya veya klasör yok.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Dosya, profillerini [[profile]] tabloları olarak yazmıyor; lütfen bir metin düzenleyicide değiştirin.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Dosya daha yeni bir sürümden geliyor ve değiştirilmeden kalır.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Dosya bu arada başka bir yerde değiştirildi.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Modelin girdisi geçerli bir JSON değildi.";
+"Die Einstellung ließ sich nicht sichern." = "Ayar kaydedilemedi.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Ayarlar dosyası geçerli bir TOML değil ve olduğu gibi bırakılıyor: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Ayarlar dosyası okunamıyor: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Ayarlar dosyası yazılamıyor: {}";
 "Die Fassung lässt sich nicht lesen." = "Sürüm okunamıyor.";
 "Die Frage wurde abgebrochen." = "Soru iptal edildi.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "İzin isteği tamamen okunamadı";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Karşı taraf bağlantıyı reddetti.";
 "Die Installation wurde nicht bestätigt." = "Yükleme onaylanmadı.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Dosyanın kodlaması bilinmiyor; asla kaydedilmez.";
 "Die Kopie von {} hält an" = "{} kopyası duraklatıldı";
+"Die Liste ist unvollständig oder veraltet. {}" = "Liste eksik veya eski. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Yanıtın uzunluk sınırı girdiyi kesti; hiçbir şey çalışmadı.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Mesaj bu Mac’e kaydedilemedi, bu nedenle gönderilmedi. Boş alanı denetleyin ve mesajı yeniden gönderin.";
 "Die Pipeline ist fehlgeschlagen." = "İşlem hattı başarısız oldu.";
 "Die Regel ist leer." = "Kural boş.";
 "Die Regel ließ sich nicht entfernen." = "Kural kaldırılamadı.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Bu ajan bir oturumu sürdüremez.";
 "Dieser Agent nimmt keine Berichte an." = "Bu ajan rapor kabul etmiyor.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Bu düzenleyici dosyanın son kopyasını tutuyor. “Kaydet” onu geri yükler.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Bu girdi için uygulamanın daha yeni bir sürümü gerekiyor.";
 "Dieser Hook lässt sich hier nicht ändern." = "Bu hook burada değiştirilemez.";
 "Dieser Mac" = "Bu Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Bu klasör henüz Git ile sürüm denetimi altında değil.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Ayarlar…";
 "Einstellungsdatei:" = "Ayarlar dosyası:";
 "Einstellungsdateien" = "Ayar Dosyaları";
+"Einstellungsquellen" = "Ayar kaynakları";
 "Ende" = "Bitiş";
 "Entfernen" = "Sil";
 "Entfernen …" = "Sil…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "İleti yazılabilecek bir değişiklik yok.";
 "Es gibt schon ein Profil „{}“." = "“{}” adlı bir profil zaten var.";
 "Etwa {}" = "Örneğin {}";
+"Experimentell" = "Deneysel";
 "Experimentelle Funktionen" = "Deneysel Özellikler";
 "Experimentelle Funktionen ein- und ausschalten" = "Deneysel özellikleri açma ve kapatma";
 "Exportieren" = "Dışa Aktar";
@@ -814,6 +843,7 @@
 "Gedacht" = "Düşündü";
 "Gedacht · {}" = "Düşündü · {}";
 "Gedächtnis und Anweisungen" = "Bellek ve Talimatlar";
+"Gedächtnisordner öffnen" = "Bellek Klasörünü Aç";
 "Geerbt aus den allgemeinen Einstellungen" = "Genel ayarlardan devralındı";
 "Geerbt von „{}“" = "“{}” profilinden devralındı";
 "Geerbt: {}" = "Devralındı: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Her Zaman İzin Ver…";
 "Immer erlauben: {}" = "Her Zaman İzin Ver: {}";
 "In Arbeit" = "Devam Ediyor";
+"In Entwicklung" = "Geliştiriliyor";
 "In Splat öffnen" = "Splat’te Aç";
 "In Standardbrowser öffnen" = "Saptanmış Tarayıcıda Aç";
 "In UTF-8 umwandeln (bisher {})" = "UTF-8’e Dönüştür (şu anki: {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Yüklü";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Yüklendi. Bu uygulamaların hâlâ giriş yapması gerekiyor: {}";
 "Installiert: Version {}" = "Yüklü: sürüm {}";
+"Interaktiv" = "Etkileşimli";
 "Ja" = "Evet";
+"Jede Verwendung von {}" = "Her {} kullanımı";
 "Jede Zeile läuft sofort als eigener Befehl." = "Her satır hemen ayrı bir komut olarak çalışır.";
+"Jeder Befehl, der mit „{}“ beginnt" = "“{}” ile başlayan her komut";
 "Jetzt neu starten" = "Şimdi Yeniden Başlat";
 "Kann" = "Yapabilir";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{} için API anahtarı yok. Ayarlar’da “Dikte” altında girin.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Yüklemeyi Durdur";
 "Lange Zeilen umbrechen" = "Uzun satırları kaydır";
 "Laufende Programme beenden?" = "Çalışan programlar sonlandırılsın mı?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Çalışan terminaller, ajanlar ve iş emirleri onunla birlikte sona erer.";
 "Laufzeit" = "Süre";
 "Leer bleibt der Name des Ordners." = "Boş bırakılırsa klasörün adı kullanılır.";
 "Leeren" = "Temizle";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Hazırlanmamış değişiklikler kaybolacak, izlenmeyen dosyalar Çöp Sepeti’ne taşınacak.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Hazırlanmamış değişiklikler kaybolacak, izlenmeyen dosyalar ve klasörler Çöp Sepeti’ne taşınacak.";
 "Nicht vorhanden" = "Yüklü değil";
+"Nichts gefunden" = "Hiçbir şey bulunamadı";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Hiçbir şey gönderilmedi: gizli bilgi denetimi başarısız oldu ({}). gitleaks’i denetleyin veya şu komutla yeniden yükleyin: “{}”.";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Hiçbir şey gönderilmedi: {} içinde olası gizli bilgiler var.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Hiçbir şey gönderilmedi: {} içinde olası gizli bilgi ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Henüz Bilinen Komut Yok";
 "Noch keine Sitzung" = "Henüz oturum yok";
 "Noch keine Suche" = "Henüz arama yapılmadı";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Henüz hazır değil. Codex ancak birkaç konuşmadan sonra öğrenir.";
 "Noch nicht geladen" = "Henüz yüklenmedi";
 "Noch nichts zu verdichten." = "Henüz sıkıştırılacak bir şey yok.";
 "Nummerierte Liste" = "Numaralı Liste";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Sonraki Eşleşme";
 "Nächstes Lesezeichen" = "Sonraki Yer İşareti";
 "OK" = "Tamam";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "Ajanın mesajı kabul edip etmediği belli değil. Mesajı yeniden göndermeden önce konuşmaya bakın.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "Komutun yürütülüp yürütülmediği belli değil.";
 "Ob die Nachricht ankam, bleibt unklar." = "Mesajın ulaşıp ulaşmadığı belli değil.";
 "Oben" = "Üst";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Kuralı Kaldır";
 "Regel gespeichert" = "kural kaydedildi";
 "Regel hinzufügen" = "Kural Ekle";
+"Regel „{}“ entfernen?" = "“{}” adlı kural kaldırılsın mı?";
 "Regeln, was der Agent ohne Frage darf" = "Ajanın sormadan yapabilecekleri için kurallar";
 "Register laden" = "Kayıt Defterini Yükle";
 "Register wird geladen …" = "Kayıt defteri yükleniyor…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Gönder…";
 "Sequenzdiagramm" = "Sıralama Diyagramı";
 "Server entfernen" = "Sunucuyu Kaldır";
+"Server für den Auto-Modus" = "Otomatik mod sunucusu";
 "Server hinzufügen …" = "Sunucu Ekle…";
 "Server nicht gefunden" = "Sunucu Bulunamadı";
 "Server passt nicht zur App" = "Sunucu uygulamayla uyuşmuyor";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Oturumları Sakla (Gün)";
 "Sitzungen laden" = "Oturumları Yükle";
 "Sitzungen:" = "Oturumlar:";
+"Sitzungs-ID" = "Oturum kimliği";
 "Skills" = "Beceriler";
 "Skills ein- und ausschalten" = "Becerileri açma ve kapatma";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Dil";
 "Sprache:" = "Dil:";
 "Sprachserver" = "Dil sunucusu";
-"Später" = "Daha Sonra";
+"Stabil" = "Kararlı";
 "Stand" = "Durum";
 "Stand im letzten Commit" = "Son commit’teki hali";
 "Standard" = "Saptanmış";
+"Standard (empfohlen)" = "Saptanmış (önerilen)";
 "Standardmodell" = "Saptanmış model";
 "Standardprofil für neue Sitzungen" = "Yeni oturumlar için varsayılan profil";
 "Start" = "Başlangıç";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "GÖRSEL BLOK";
 "VISUELL ZEILE" = "GÖRSEL SATIR";
 "Verbieten" = "Reddet";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Sunucuyu tarayıcıda bağlayın, sonra burada “Yeniden Bağlan” düğmesini tıklayın.";
 "Verbinde mit {} …" = "{} sunucusuna bağlanılıyor…";
 "Verbinden" = "Bağlan";
 "Verbindet …" = "Bağlanıyor…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Sözlük:";
 "Vollbildmodus aktivieren" = "Tam Ekrana Geç";
 "Voller Zugriff" = "Tam Erişim";
+"Vom Agenten nicht gemeldet" = "Ajan bildirmiyor";
 "Vom iPhone vertraut" = "iPhone’dan Güvenildi";
 "Von AI erstellt, bitte prüfen" = "AI tarafından yazıldı, lütfen gözden geçirin";
 "Von Tests ausgeführt" = "Testler tarafından çalıştırıldı";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Bekliyor";
 "Wartet auf dich" = "Sizi bekliyor";
 "Wartet: {}" = "Sırada: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Şu anda içinde nelerin çalıştığını söyleyemiyor; yeniden başlatma bunları sonlandırır.";
 "Was den Kontext füllt" = "Bağlamı dolduranlar";
 "Was der Thread „{}“ geändert hat" = "“{}” sohbetinin değiştirdikleri";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Bir projede “Her zaman izin ver” ile Claude’a izin verdiklerin. ACP ajanları kurallarını kendileri saklar; uygulama bunları ne görebilir ne silebilir.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Diğer Commit İşlemleri";
 "Weitere Elemente" = "Diğer Öğeler";
 "Weitere Ordner" = "Diğer Klasörler";
+"Weitere anzeigen ({})" = "Daha Fazla Göster ({})";
 "Weitere {} Zeilen zeigen" = "{} Satır Daha Göster";
 "Weitersuchen" = "Sonrakini Bul";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Hangi sağlayıcıdan çıkış yapılacağı belli değil. Terminal’de “opencode auth logout” ile çıkış yapın.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Sistemle Aynı";
 "Wie der Anbieter" = "Sağlayıcıya Göre";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Şu sunucunun web sayfalarının yapısı bilinmiyor: {}. Kendi GitHub veya GitLab sunucunuz için CI ayarlarındaki bir ana makine kuralı yardımcı olur.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Şu sunucunun web sayfalarının yapısı bilinmiyor: {}. Kendi GitHub, GitLab, Forgejo veya Gitea sunucunuz için CI ayarlarındaki bir ana makine kuralı yardımcı olur.";
 "Wiederherstellen" = "Geri Yükle";
 "Wiederherstellen fehlgeschlagen" = "Geri Yükleme Başarısız";
 "Wiederherstellen:" = "Geri yükle:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Çok fazla istek, sağlayıcı yavaşlatıyor";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Şu anda bekleyen çok fazla dosya işlemi var. Değişiklikleriniz kaydedilmedi ve düzenleyicide kalıyor.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Şu anda bekleyen çok fazla dosya işlemi var. Biraz sonra yeniden deneyin.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Bir sorunun hangi alt ajana ait olduğu belirlenemedi. ({})";
 "Zugangs-Token" = "Erişim Token’ı";
 "Zuletzt gemeldet: {}" = "Son bildirilen: {}";
 "Zum Anfang" = "En Üste Kaydır";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, {} ekleme (+), {} silme (−)";
 "{}, {} Einträge" = "{}, {} öge";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} Mn";
+"{},{} Mrd." = "{},{} Mr";
 "{}: Erlaubnis nötig" = "{}: izin gerekli";
 "{}: aus für {}" = "{}: {} için kapalı";
 "{}: im Schlüsselbund" = "{}: Anahtar Zinciri’nde";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} ({} commit’inde)";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Eski turları bir özete sıkıştır";
-"Älterer Server" = "Eski sunucu";
 "Ändern …" = "Değiştir…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Projedeki dosyaları değiştirir; proje dışına yazmadan veya ağa erişmeden önce sorar.";
 "Änderungen" = "Değişiklikler";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "“{}” bir http veya https adresi değil.";
 "„{}“ ist nicht zusammengeführt." = "“{}” birleştirilmedi.";
 "„{}“ liegt außerhalb des Repositorys." = "“{}” deponun dışında.";
+"„{}“ liegt in der Zwischenablage." = "“{}” panoda.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” Çöp Sepeti’ne taşınamadı: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "“{}” {} olarak kaydedilemiyor. Karakteri kaldırın veya dosyayı UTF-8’e dönüştürün.";
 "„{}“ lässt sich nicht als {} lesen." = "“{}” {} olarak okunamıyor.";

@@ -4,6 +4,8 @@
 
 use std::path::Path;
 
+use crate::{Error, files};
+
 /// The calls a method may make outside a guard.
 const UNGUARDED: [&str; 8] = [
     "ivars",
@@ -115,10 +117,10 @@ fn calls(code: &str) -> Vec<String> {
 }
 
 /// The problems of the app's sources below `root`.
-pub(crate) fn broken(root: &Path, files: &[std::path::PathBuf]) -> Result<Vec<String>, String> {
+pub(crate) fn broken(root: &Path, files: &[std::path::PathBuf]) -> Result<Vec<String>, Error> {
     let mut broken = Vec::new();
     for file in files.iter().filter(|file| !file.starts_with(root.join("xtask"))) {
-        let text = std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))?;
+        let text = files::read_to_string(file)?;
         for (line, name) in unguarded(&text) {
             broken.push(format!(
                 "{}:{line}: `{name}`, which the Objective-C runtime calls, does more outside `guarded(..)` than \

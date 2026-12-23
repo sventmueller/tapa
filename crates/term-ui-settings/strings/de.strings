@@ -1,0 +1,9 @@
+/* German is the key in the code; this file only makes macOS offer German. */
+"3D-Ansicht wechseln" = "3D-Ansicht wechseln";
+"Abgleich:" = "Abgleich:";
+"Mit der iPhone-App verbinden" = "Mit der iPhone-App verbinden";
+"Schriftgrößen" = "Schriftgrößen";
+"Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen.";
+"Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud.";
+"iPhone" = "iPhone";
+"Über iCloud Drive mit meinen anderen Macs abgleichen" = "Über iCloud Drive mit meinen anderen Macs abgleichen";

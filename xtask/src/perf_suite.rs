@@ -10,7 +10,7 @@ use serde_json::Value;
 
 use crate::perf::{COLUMNS, ROWS, quoted};
 use crate::perf_terminal::Terminal;
-use crate::target_dir;
+use crate::{Error, target_dir};
 
 const THROUGHPUT_BYTES: usize = 64 << 20;
 const CURSOR_BYTES: usize = 4 << 20;
@@ -130,7 +130,7 @@ struct Options {
     terminals: Vec<String>,
 }
 
-fn options(args: &[String]) -> Result<Options, String> {
+fn options(args: &[String]) -> Result<Options, Error> {
     let mut options = Options {
         runs: 20,
         gate: false,
@@ -155,7 +155,7 @@ fn options(args: &[String]) -> Result<Options, String> {
     Ok(options)
 }
 
-pub(crate) fn suite(args: &[String]) -> Result<(), String> {
+pub(crate) fn suite(args: &[String]) -> Result<(), Error> {
     let options = options(args)?;
     let terminals = options
         .terminals
@@ -173,35 +173,35 @@ pub(crate) fn suite(args: &[String]) -> Result<(), String> {
         let metrics = metrics(&result, &starts);
         let file = dir.join(format!("{}.json", terminal.name.replace(' ', "-")));
         let json = serde_json::to_string(&metrics).map_err(|e| e.to_string())?;
-        std::fs::write(&file, json).map_err(|e| e.to_string())?;
+        crate::files::write(&file, json)?;
         columns.push((terminal.name.clone(), terminal.is_tapa(), metrics));
     }
     let baseline = baseline(&dir, &columns, options.baseline)?;
     let (table, failures) = table(&columns, baseline.as_ref(), options.gate);
     println!("{table}");
-    std::fs::write(dir.join("table.md"), &table).map_err(|e| e.to_string())?;
+    crate::files::write(dir.join("table.md"), &table)?;
     if failures.is_empty() {
         return Ok(());
     }
-    Err(format!("the gate failed in: {}", failures.join(", ")))
+    Err(format!("the gate failed in: {}", failures.join(", ")).into())
 }
 
 /// Tapa's results the first run or `--baseline` kept in `baseline.json`, to compare the later runs with.
-fn baseline(dir: &Path, columns: &[(String, bool, Metrics)], renew: bool) -> Result<Option<(String, Metrics)>, String> {
+fn baseline(dir: &Path, columns: &[(String, bool, Metrics)], renew: bool) -> Result<Option<(String, Metrics)>, Error> {
     let file = dir.join("baseline.json");
     if !renew && let Ok(text) = std::fs::read_to_string(&file) {
-        return serde_json::from_str(&text).map(Some).map_err(|e| e.to_string());
+        return Ok(serde_json::from_str(&text).map(Some).map_err(|e| e.to_string())?);
     }
     let Some((name, _, metrics)) = columns.iter().find(|(_, tapa, _)| *tapa) else {
         return Ok(None);
     };
     let kept = (name.clone(), metrics.clone());
     let json = serde_json::to_string(&kept).map_err(|e| e.to_string())?;
-    std::fs::write(&file, json).map_err(|e| e.to_string())?;
+    crate::files::write(&file, json)?;
     Ok(None)
 }
 
-fn probe(terminal: &Terminal, dir: &Path, runs: usize) -> Result<Value, String> {
+fn probe(terminal: &Terminal, dir: &Path, runs: usize) -> Result<Value, Error> {
     for file in ["probe.json", "probe.err"] {
         crate::files::remove_if_present(dir.join(file))?;
     }
@@ -214,7 +214,7 @@ fn probe(terminal: &Terminal, dir: &Path, runs: usize) -> Result<Value, String> 
         quoted(Path::new(program)),
         quoted(dir)
     );
-    std::fs::write(&script, text).map_err(|e| e.to_string())?;
+    crate::files::write(&script, text)?;
     let limit = Duration::from_secs(600 + 120 * u64::try_from(runs).unwrap_or(u64::MAX / 240));
     let before = terminal.run_script(&script, &dir.join("probe.done"), limit)?;
     if let Ok(text) = std::fs::read_to_string(dir.join("probe.json")) {
@@ -226,11 +226,14 @@ fn probe(terminal: &Terminal, dir: &Path, runs: usize) -> Result<Value, String> 
             return Err(format!(
                 "the probe ran in an instance of {} that was already open",
                 terminal.name
-            ));
+            )
+            .into());
         }
         return Ok(result);
     }
-    Err(std::fs::read_to_string(dir.join("probe.err")).unwrap_or_else(|_| "the probe left no result".into()))
+    Err(std::fs::read_to_string(dir.join("probe.err"))
+        .unwrap_or_else(|_| "the probe left no result".into())
+        .into())
 }
 
 fn metrics(result: &Value, starts: &[Duration]) -> Metrics {
@@ -418,8 +421,8 @@ impl Random {
     }
 }
 
-fn data(dir: &Path) -> Result<(), String> {
-    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+fn data(dir: &Path) -> Result<(), Error> {
+    crate::files::create_dir_all(dir)?;
     let kinds: [(&str, usize, Piece); 5] = [
         ("ascii", THROUGHPUT_BYTES, ascii_line),
         ("sgr", THROUGHPUT_BYTES, sgr_line),
@@ -437,7 +440,7 @@ fn data(dir: &Path) -> Result<(), String> {
         while out.len() < size {
             piece(&mut random, &mut out);
         }
-        std::fs::write(&path, out).map_err(|e| e.to_string())?;
+        crate::files::write(&path, out)?;
     }
     Ok(())
 }

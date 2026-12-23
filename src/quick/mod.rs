@@ -4,13 +4,14 @@ mod hotkey;
 
 use std::cell::Cell;
 
+use ide_ui_common::workspace_host::WindowId;
 use term_config::{Action, QuickPosition};
 
 use crate::state::app;
 use crate::window::Window;
 
 thread_local! {
-    static WINDOW: Cell<Option<u64>> = const { Cell::new(None) };
+    static WINDOW: Cell<Option<WindowId>> = const { Cell::new(None) };
     /// Counts the slides, so a slide out that finishes after a slide in began does not hide the window.
     static SLIDE: Cell<u64> = const { Cell::new(0) };
 }

@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::services::SERVICES;
 use crate::universal::universal_dsym;
-use crate::{PROGRAM, files, root, target_dir};
+use crate::{Error, PROGRAM, files, root, target_dir};
 
 /// How much a part of the bundle may grow over its baseline before it fails: 3 %.
 const PART_TOLERANCE: f64 = 1.03;
@@ -62,14 +62,14 @@ fn baseline_file() -> PathBuf {
 
 /// `cargo xtask size [--app <bundle>] [--dsyms <folder>]`: the distribution bundle and the dSYMs of the last universal
 /// build unless named otherwise, such as a release's `dist/<name>-<version>-dSYMs`.
-pub(crate) fn size(args: &[String]) -> Result<(), String> {
+pub(crate) fn size(args: &[String]) -> Result<(), Error> {
     let (mut app, mut dsyms) = (None, None);
     let mut rest = args.iter();
     while let Some(arg) = rest.next() {
         let target = match arg.as_str() {
             "--app" => &mut app,
             "--dsyms" => &mut dsyms,
-            _ => return Err(format!("unknown argument {arg}\n{USAGE}")),
+            _ => return Err(format!("unknown argument {arg}\n{USAGE}").into()),
         };
         *target = Some(PathBuf::from(
             rest.next().ok_or_else(|| format!("{arg} needs a path\n{USAGE}"))?,
@@ -81,7 +81,7 @@ pub(crate) fn size(args: &[String]) -> Result<(), String> {
 
 /// Measures `app` with the dSYMs in `dsyms` (else the universal build's), writes the measurement to `target/size/` and
 /// fails for a part or crate that grew past its tolerance.
-pub(crate) fn check(app: &Path, dsyms: Option<&Path>) -> Result<(), String> {
+pub(crate) fn check(app: &Path, dsyms: Option<&Path>) -> Result<(), Error> {
     let sizes = measure(app, dsyms)?;
     files::create_dir_all(dir())?;
     write(&measured_file(), &sizes)?;
@@ -99,12 +99,13 @@ pub(crate) fn check(app: &Path, dsyms: Option<&Path>) -> Result<(), String> {
             file.display(),
             grown.join(", "),
             measured_file().display()
-        ))
+        )
+        .into())
     }
 }
 
 /// Takes the last measurement in `target/size/` as `perf/size.json`.
-pub(crate) fn accept() -> Result<(), String> {
+pub(crate) fn accept() -> Result<(), Error> {
     let sizes = read(&measured_file()).map_err(|e| format!("{e}; cargo xtask size or a release measures it"))?;
     let file = baseline_file();
     write(&file, &sizes)?;
@@ -118,31 +119,27 @@ pub(crate) fn accept() -> Result<(), String> {
     Ok(())
 }
 
-fn read_bytes(file: &Path) -> Result<Vec<u8>, String> {
-    std::fs::read(file).map_err(|e| format!("{}: {e}", file.display()))
-}
-
-fn stdout(command: &mut Command) -> Result<String, String> {
+fn stdout(command: &mut Command) -> Result<String, Error> {
     let output = command.output().map_err(|e| format!("{command:?}: {e}"))?;
     if !output.status.success() {
-        return Err(format!("{command:?}: {}", output.status));
+        return Err(format!("{command:?}: {}", output.status).into());
     }
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
 }
 
-fn read(file: &Path) -> Result<Sizes, String> {
-    serde_json::from_str(&files::read_to_string(file)?).map_err(|e| format!("{}: {e}", file.display()))
+fn read(file: &Path) -> Result<Sizes, Error> {
+    Ok(serde_json::from_str(&files::read_to_string(file)?).map_err(|e| format!("{}: {e}", file.display()))?)
 }
 
-fn write(file: &Path, sizes: &Sizes) -> Result<(), String> {
+fn write(file: &Path, sizes: &Sizes) -> Result<(), Error> {
     let mut text = serde_json::to_string_pretty(sizes).map_err(|e| e.to_string())?;
     text.push('\n');
-    Ok(files::write(file, text)?)
+    files::write(file, text)
 }
 
-fn measure(app: &Path, dsyms: Option<&Path>) -> Result<Sizes, String> {
+fn measure(app: &Path, dsyms: Option<&Path>) -> Result<Sizes, Error> {
     if !app.is_dir() {
-        return Err(format!("no bundle at {}; make release builds one", app.display()));
+        return Err(format!("no bundle at {}; make release builds one", app.display()).into());
     }
     let contents = app.join("Contents");
     let version = stdout(
@@ -157,7 +154,7 @@ fn measure(app: &Path, dsyms: Option<&Path>) -> Result<Sizes, String> {
         bytes: folder_bytes(app)?,
     }];
     let program = crate::bundle::executable(app);
-    for (arch, bytes) in slices(&read_bytes(&program)?)? {
+    for (arch, bytes) in slices(&files::read(&program)?)? {
         parts.push(Entry {
             name: format!("program {arch}"),
             bytes,
@@ -210,7 +207,7 @@ fn relocations(dsym: &Path, program: &str) -> PathBuf {
 }
 
 /// The bytes of the files below `folder` without their code signatures, which only the signed bundle carries.
-fn folder_bytes(folder: &Path) -> Result<u64, String> {
+fn folder_bytes(folder: &Path) -> Result<u64, Error> {
     if !folder.exists() {
         return Ok(0);
     }
@@ -224,7 +221,7 @@ fn folder_bytes(folder: &Path) -> Result<u64, String> {
         total += if kind.is_dir() {
             folder_bytes(&path)?
         } else {
-            let bytes = read_bytes(&path)?;
+            let bytes = files::read(&path)?;
             match slices(&bytes) {
                 Ok(slices) if !slices.is_empty() => slices.iter().map(|(_, size)| size).sum(),
                 _ => bytes.len() as u64,
@@ -239,7 +236,7 @@ const MACHO_MAGIC_64: u32 = 0xFEED_FACF;
 const LC_CODE_SIGNATURE: u32 = 0x1D;
 
 /// The architectures of a Mach-O file with the bytes of each before its code signature; none for another file.
-fn slices(bytes: &[u8]) -> Result<Vec<(&'static str, u64)>, String> {
+fn slices(bytes: &[u8]) -> Result<Vec<(&'static str, u64)>, Error> {
     let be = |at: usize| {
         bytes
             .get(at..at + 4)
@@ -254,12 +251,12 @@ fn slices(bytes: &[u8]) -> Result<Vec<(&'static str, u64)>, String> {
             let at = 8 + i * 20;
             let (offset, size) = (be(at + 8), be(at + 12));
             let (Some(offset), Some(size)) = (offset, size) else {
-                return Err("a fat header cut short".to_string());
+                return Err(Error::from("a fat header cut short"));
             };
             let slice = bytes
                 .get(offset as usize..offset as usize + size as usize)
                 .ok_or("a slice beyond the end of the file")?;
-            thin(slice).ok_or_else(|| "a slice that is no 64-bit Mach-O".to_string())
+            thin(slice).ok_or_else(|| Error::from("a slice that is no 64-bit Mach-O"))
         })
         .collect()
 }

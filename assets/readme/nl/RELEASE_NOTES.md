@@ -1,7 +1,7 @@
-## Agents
-- Een Claude-tabblad dat niet in beeld is, stopt geen opdrachten en agents meer die nog op de achtergrond lopen; tot nu toe kon Tapa ze na drie minuten beëindigen.
-- Wat je schrijft terwijl Codex werkt, gaat meteen de lopende beurt in, in plaats van op het einde ervan te wachten, net als bij Claude Code.
-- Berichten die nog niet verstuurd zijn en het concept in het invoerveld blijven bewaard als je Tapa afsluit en staan er bij de volgende start weer.
-- Voordat een sessie opnieuw start, zoals bij de sandbox-schakelaar of terugspoelen, vraagt Tapa het na als er op de achtergrond nog opdrachten of agents draaien.
-- De verzendknop werkt ook tijdens een dictaat: hij beëindigt het dictaat en verstuurt de tekst zodra die klaar is.
-- Gecontroleerd met Claude Code 2.1.352, Codex 0.179.0 en OpenCode 2.6.4.
+- Met de huidige iPhone-app druk je in de terminals van Tapa op losse toetsen, plak je tekst en stop je programma’s met Ctrl-C. Het beeld volgt via iCloud met ongeveer een seconde vertraging.
+- Een terminal sluiten op de iPhone sluit hem nu echt, en een herstelde terminal opent daar meteen.
+- Een beschadigd instellingenbestand zet Tapa niet meer terug op de standaardwaarden, en Tapa overschrijft eigen instellingen en lijsten die het niet kan lezen niet meer.
+- Afbeeldingen die de tools van een agent teruggeven, zoals schermafbeeldingen, verschijnen onder hun kaart en openen in het groot.
+- Bewaren overschrijft niet meer wat een ander programma, zoals een agent, op hetzelfde moment in hetzelfde bestand schreef.
+- Hooks uit een Git-configuratie worden niet meer uitgevoerd in mappen die je niet vertrouwt.
+- Gecontroleerd met Claude Code 2.1.357, Codex 0.180.0 en OpenCode 2.6.7.

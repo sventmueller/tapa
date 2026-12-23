@@ -1,7 +1,7 @@
-## Agenten
-- Ein Claude-Tab, der nicht zu sehen ist, bricht Befehle und Agenten nicht mehr ab, die im Hintergrund noch laufen; bisher konnte Tapa sie nach drei Minuten beenden.
-- Was du schreibst, während Codex arbeitet, geht sofort in den laufenden Zug, statt auf dessen Ende zu warten, wie bei Claude Code.
-- Nachrichten, die noch nicht abgeschickt sind, und der Entwurf im Eingabefeld überstehen das Beenden von Tapa und sind beim nächsten Start wieder da.
-- Bevor eine Sitzung neu startet, etwa beim Sandbox-Schalter oder beim Zurückspulen, fragt Tapa nach, wenn im Hintergrund noch Befehle oder Agenten laufen.
-- Der Sendeknopf funktioniert auch während eines Diktats: Er beendet das Diktat und sendet den Text, sobald er da ist.
-- Geprüft mit Claude Code 2.1.352, Codex 0.179.0 und OpenCode 2.6.4.
+- Mit der aktuellen iPhone-App drückst du in Tapas Terminals einzelne Tasten, fügst Text ein und brichst Programme mit Ctrl-C ab. Das Bild folgt über iCloud mit rund einer Sekunde Verzögerung.
+- Ein Terminal auf dem iPhone zu schließen, schließt es jetzt wirklich, und ein wiederhergestelltes Terminal öffnet sich dort sofort.
+- Eine beschädigte Einstellungsdatei setzt Tapa nicht mehr auf die Vorgaben zurück, und eigene Einstellungen und Listen, die Tapa nicht lesen kann, überschreibt es nicht mehr.
+- Bilder, die Werkzeuge eines Agenten zurückgeben, etwa Bildschirmfotos, erscheinen unter ihrer Karte und lassen sich groß öffnen.
+- Sichern überschreibt nicht mehr, was ein anderes Programm, etwa ein Agent, im selben Moment in dieselbe Datei geschrieben hat.
+- In einer Git-Konfiguration festgelegte Hooks laufen in Ordnern, denen du nicht vertraust, nicht mehr.
+- Geprüft mit Claude Code 2.1.357, Codex 0.180.0 und OpenCode 2.6.7.

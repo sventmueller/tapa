@@ -10,6 +10,7 @@ mod deps;
 mod detached;
 mod error;
 mod esctest;
+mod file_writes;
 mod host_duties;
 mod icloud;
 mod icon;
@@ -59,11 +60,9 @@ fn main() -> ExitCode {
     let flag = |name: &str| args.iter().any(|arg| arg == name);
     let result = match args.first().map(String::as_str) {
         Some("bundle") => bundle::bundle(flag("--release"))
-            .map(|app| println!("{}", app.display()))
-            .map_err(String::from),
+            .map(|app| println!("{}", app.display())),
         Some("run") => bundle::bundle(flag("--release"))
-            .map_err(String::from)
-            .and_then(|app| Ok(run(Command::new("open").arg("-n").arg(app))?)),
+            .and_then(|app| run(Command::new("open").arg("-n").arg(app))),
         Some("size") => size::size(&args[1..]),
         Some("size-accept") => size::accept(),
         Some("selftest") => selftest::main(&args[1..]),
@@ -89,8 +88,8 @@ fn main() -> ExitCode {
             println!("{}", out.display());
             Ok(())
         }),
-        Some("deploy") => deploy::deploy(&args[1..]).map_err(String::from),
-        Some("tap") => tap::main().map_err(String::from),
+        Some("deploy") => deploy::deploy(&args[1..]),
+        Some("tap") => tap::main(),
         Some("seed") => seed::seed(&args[1..]),
         Some("sweep") => sweep::sweep(&args[1..]),
         _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps>|--list | selftest-suite [<name>] | selftest-docs [--check] | esctest … | icon | structure | toolchain | coverage [--check] [--raise] | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major|--again] [--skip-checks] [--background] | tap | seed <worktree>|--hook | size [--app <bundle>] [--dsyms <folder>] | size-accept | sweep [--dry-run]".into()),
@@ -136,12 +135,9 @@ pub(crate) fn run(command: &mut Command) -> Result<(), Error> {
     }
 }
 
-pub(crate) fn flags<const N: usize>(args: &[String], known: [&str; N]) -> Result<[bool; N], String> {
+pub(crate) fn flags<const N: usize>(args: &[String], known: [&str; N]) -> Result<[bool; N], Error> {
     if let Some(unknown) = args.iter().find(|a| !known.contains(&a.as_str())) {
-        return Err(format!(
-            "unknown argument {unknown}; this task knows {}",
-            known.join(", ")
-        ));
+        return Err(format!("unknown argument {unknown}; this task knows {}", known.join(", ")).into());
     }
     Ok(known.map(|flag| args.iter().any(|a| a == flag)))
 }
@@ -156,13 +152,13 @@ pub(crate) fn is_version(v: &str) -> bool {
 }
 
 /// Only deploy changes it.
-pub(crate) fn version() -> Result<String, String> {
-    Ok(version::current(&root())?)
+pub(crate) fn version() -> Result<String, Error> {
+    version::current(&root())
 }
 
-pub(crate) fn following(version: &str) -> Result<String, String> {
+pub(crate) fn following(version: &str) -> Result<String, Error> {
     if !is_version(version) {
-        return Err(format!("{version:?} is not major.minor.build"));
+        return Err(format!("{version:?} is not major.minor.build").into());
     }
     let (head, build) = version.rsplit_once('.').ok_or("no build number")?;
     let build: u64 = build.parse().map_err(|e| format!("build number {build}: {e}"))?;
@@ -170,9 +166,9 @@ pub(crate) fn following(version: &str) -> Result<String, String> {
     Ok(format!("{head}.{next}"))
 }
 
-pub(crate) fn following_minor(version: &str) -> Result<String, String> {
+pub(crate) fn following_minor(version: &str) -> Result<String, Error> {
     if !is_version(version) {
-        return Err(format!("{version:?} is not major.minor.build"));
+        return Err(format!("{version:?} is not major.minor.build").into());
     }
     let mut parts = version.split('.');
     let (major, minor) = (parts.next().unwrap_or_default(), parts.next().unwrap_or_default());
@@ -181,9 +177,9 @@ pub(crate) fn following_minor(version: &str) -> Result<String, String> {
     Ok(format!("{major}.{next}.0"))
 }
 
-pub(crate) fn following_major(version: &str) -> Result<String, String> {
+pub(crate) fn following_major(version: &str) -> Result<String, Error> {
     if !is_version(version) {
-        return Err(format!("{version:?} is not major.minor.build"));
+        return Err(format!("{version:?} is not major.minor.build").into());
     }
     let major = version.split('.').next().unwrap_or_default();
     let major: u64 = major.parse().map_err(|e| format!("major number {major}: {e}"))?;
@@ -207,6 +203,10 @@ pub(crate) mod files {
 
     pub(crate) fn write(path: impl AsRef<Path>, content: impl AsRef<[u8]>) -> Result<(), Error> {
         at(path.as_ref(), fs::write(path.as_ref(), content))
+    }
+
+    pub(crate) fn read(path: impl AsRef<Path>) -> Result<Vec<u8>, Error> {
+        at(path.as_ref(), fs::read(path.as_ref()))
     }
 
     pub(crate) fn read_to_string(path: impl AsRef<Path>) -> Result<String, Error> {

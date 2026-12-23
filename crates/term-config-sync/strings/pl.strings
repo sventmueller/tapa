@@ -1,0 +1,8 @@
+/* Polish interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "Synchronizacja nie powiodła się: {}. Pozwól na dostęp do iCloud Drive lub wybierz folder samodzielnie.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "Synchronizacja wstrzymana: inny Mac używa nowszej wersji. Uaktualnij {} na tym Macu.";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "Synchronizowanie. Rozmiar okna, mikrofon, iPhone oraz polecenia, foldery i środowisko profili pozostają na tym Macu.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud Drive nie udostępnił pliku do zapisu";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud Drive nie odpowiedział na czas";
+"iCloud Drive ist auf diesem Mac aus." = "iCloud Drive jest wyłączony na tym Macu.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "iCloud Drive jest wyłączony na tym Macu. Włącz go w Ustawieniach systemowych lub wybierz folder.";

@@ -53,6 +53,7 @@
 "Achsen:" = "Άξονες:";
 "Adresse" = "Διεύθυνση";
 "Adresse des Links:" = "Διεύθυνση συνδέσμου:";
+"Adresse für andere Sitzungen" = "Διεύθυνση για άλλες συνεδρίες";
 "Adresse nach der Anmeldung" = "Διεύθυνση μετά τη σύνδεση";
 "Adresse nicht unterstützt" = "Η διεύθυνση δεν υποστηρίζεται";
 "Agent" = "Πράκτορας";
@@ -145,8 +146,10 @@
 "Archivieren" = "Αρχειοθέτηση";
 "Archiviert die Sitzung und schließt den Tab" = "Αρχειοθετεί τη συνεδρία και κλείνει την καρτέλα";
 "Art" = "Είδος";
+"Art der Sitzung" = "Είδος συνεδρίας";
 "Auch den Branch {} löschen" = "Διαγραφή και του branch {}";
 "Auch den Verlauf, verschlüsselt" = "Και το ιστορικό κύλισης, κρυπτογραφημένο";
+"Auf claude.ai verbinden" = "Σύνδεση στο claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Παρουσιάστηκε σφάλμα στο Mac.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Στο Mac υπάρχουν ήδη αλλαγές σε stage. Κάντε εκεί commit.";
 "Auf dem Server ausführen" = "Εκτέλεση στον διακομιστή";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Το τοπικό μοντέλο δεν είναι εγκατεστημένο. Κάντε λήψη του στις Ρυθμίσεις, στην ενότητα «Υπαγόρευση».";
 "Das lässt sich hier nicht umschalten." = "Δεν είναι δυνατή η εναλλαγή εδώ.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Καταγραφή της επόμενης συντόμευσης που πατιέται· το Escape ακυρώνει";
+"Das sind zu viele Tasten auf einmal." = "Είναι πάρα πολλά πλήκτρα μαζί.";
 "Datei außerhalb des Projekts" = "Αρχείο εκτός του έργου";
 "Datei behalten" = "Διατήρηση αρχείου";
 "Datei löschen" = "Διαγραφή αρχείου";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Βάθος σκέψης";
 "Der Abschnitt ließ sich nicht vormerken." = "Δεν ήταν δυνατό το stage του τμήματος.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "Το τμήμα, το τελευταίο commit ή οι αλλαγές σε stage άλλαξαν στο μεταξύ.";
+"Der Agent arbeitet noch." = "Ο πράκτορας εργάζεται ακόμη.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Ο πράκτορας εργάζεται ακόμη. Κάντε επαναφορά όταν τελειώσει.";
 "Der Agent beantwortet noch die letzte Frage." = "Ο πράκτορας απαντά ακόμα στην τελευταία ερώτηση.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Ο πράκτορας δεν απάντησε εγκαίρως στο {}.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "Ο πράκτορας δεν έχει επιβεβαιώσει ακόμη την αλλαγή";
 "Der Agent hat die Antwort nicht angenommen." = "Ο πράκτορας δεν δέχτηκε την απάντηση.";
+"Der Agent hat die Nachricht nicht angenommen." = "Ο πράκτορας δεν δέχτηκε το μήνυμα.";
 "Der Agent ist fertig." = "Ο πράκτορας τελείωσε.";
+"Der Agent ist nicht erreichbar." = "Ο πράκτορας δεν είναι προσβάσιμος.";
 "Der Agent ist nicht gestartet: {}" = "Ο πράκτορας δεν ξεκίνησε: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Ο πράκτορας δεν μπορεί να απορρίψει το αίτημα χωρίς να σταματήσει.";
+"Der Agent kennt die Einstellung {} nicht." = "Ο πράκτορας δεν γνωρίζει τη ρύθμιση {}.";
 "Der Agent meldet keine Anmeldung." = "Ο πράκτορας δεν αναφέρει σύνδεση.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Ο πράκτορας θυμάται μόνος του όσα μαθαίνει για το έργο.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Ο πράκτορας δεν δέχεται άλλα αιτήματα αυτήν τη στιγμή.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "Ο πράκτορας δεν αντιδρά στη διακοπή. Διακόψτε ξανά για να τον τερματίσετε. Το επόμενο μήνυμα συνεχίζει τη συνομιλία.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "Ο πράκτορας δεν αντιδρά στη διακοπή. Διακόψτε ξανά για να τον τερματίσετε. Αυτός ο πράκτορας δεν μπορεί να συνεχίσει τη συνομιλία μετά· παραμένει ορατή.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Ο πράκτορας χρησιμοποιεί την έκδοση πρωτοκόλλου {}, ενώ αυτή η εφαρμογή την έκδοση 1";
 "Der Agent verlangt eine Anmeldung." = "Ο πράκτορας ζητά σύνδεση.";
 "Der Agent wartet auf deine Antwort." = "Ο πράκτορας περιμένει την απάντησή σας.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "Ο πράκτορας τερματίστηκε. Το επόμενο μήνυμα συνεχίζει τη συνομιλία.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "Ο πράκτορας τερματίστηκε. Δεν μπορεί να συνεχίσει αυτή τη συνομιλία· το επόμενο μήνυμα ξεκινά μια νέα.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Ο πάροχος για τα μηνύματα commit χρειάζεται κλειδί. Καταχωρίστε το στις Ρυθμίσεις, στην ενότητα «Πράκτορας».";
 "Der Anbieter hat den Schlüssel abgelehnt" = "Ο πάροχος απέρριψε το κλειδί";
 "Der Anbieter hat die Anfrage abgelehnt" = "Ο πάροχος απέρριψε το αίτημα";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "Το δελτίο εργασίας σας περιμένει.";
 "Der Befehl ist inzwischen beendet." = "Η εντολή έχει ήδη ολοκληρωθεί.";
 "Der Befehl kam zu spät auf dem Mac an." = "Η εντολή έφτασε στο Mac πολύ αργά.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Δεν ήταν δυνατή η πλήρης ανάγνωση της εντολής";
 "Der Befehl startete nicht: {}" = "Η εντολή δεν ξεκίνησε: {}";
+"Der Befehl „{}“" = "Η εντολή «{}»";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Η αναφορά βρίσκεται σε αυτό το Mac στο {}· δεν στάλθηκε τίποτα.";
 "Der Bericht ließ sich nicht senden." = "Δεν ήταν δυνατή η αποστολή της αναφοράς.";
 "Der Branch fehlt." = "Λείπει το branch.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Ο υπολογιστής δεν εκτελεί προγράμματα από το ~/.local/state· ο φάκελος είναι μάλλον προσαρτημένος με «noexec».";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Το remote απέρριψε το push. Φέρτε πρώτα τα νέα commit του (pull).";
 "Der Remote ist nicht erreichbar." = "Το remote δεν είναι προσβάσιμο.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "Δεν ήταν δυνατή η ανάγνωση του υπόλοιπου μηνύματος commit. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Το κλειδί από το Claude Console παραμένει στην κλειδοθήκη αυτού του Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Το κλειδί δεν έχει άδεια χρήσης αυτού του μοντέλου ή αυτής της λειτουργίας";
 "Der Schlüssel fehlt" = "Λείπει το κλειδί";
+"Der Schlüssel ließ sich nicht sichern: {}" = "Δεν ήταν δυνατή η αποθήκευση του κλειδιού: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Το κλειδί από το platform.openai.com παραμένει στην κλειδοθήκη αυτού του Mac, και το Codex λαμβάνει ένα αντίγραφο στον φάκελο αυτού του λογαριασμού.";
 "Der Schlüsselbund lehnt ab: {}" = "Η κλειδοθήκη αρνείται: {}";
 "Der Server antwortet nicht." = "Ο διακομιστής δεν αποκρίνεται.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "Ο διακομιστής δεν εκτελεί πλέον αυτήν τη συνεδρία.";
 "Der Server hat zu lange nicht geantwortet." = "Ο διακομιστής άργησε πολύ να αποκριθεί.";
 "Der Server ist nicht erreichbar." = "Ο διακομιστής δεν είναι προσβάσιμος.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Ο διακομιστής είναι παλαιότερος από την εφαρμογή: ένα μήνυμα του οποίου η παράδοση παρέμεινε ασαφής δεν αποστέλλεται ξανά.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Ο διακομιστής δεν γνωρίζει αυτή την εντολή. Ενημερώστε τον διακομιστή.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Ο διακομιστής χρησιμοποιεί διαφορετική έκδοση πρωτοκόλλου από αυτή την εφαρμογή.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Η κατάσταση άλλαξε στο Mac. Φορτώστε ξανά.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Το stash διατηρείται, επειδή η εφαρμογή του προκάλεσε διενέξεις.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Το stash άλλαξε στο μεταξύ. Ελέγξτε ξανά τη λίστα και δοκιμάστε πάλι.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Το stash βλέπει μόνο ό,τι υπάρχει στον δίσκο. Αποθηκεύστε πρώτα, ώστε να συμπεριληφθούν οι αλλαγές σας.";
+"Der Text darf keine Steuerzeichen enthalten." = "Το κείμενο δεν επιτρέπεται να περιέχει χαρακτήρες ελέγχου.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Το κείμενο είναι πολύ μεγάλο για αρχείο από το iPhone.";
 "Der Thread bietet diesen Modus nicht an." = "Το νήμα δεν προσφέρει αυτή τη λειτουργία.";
 "Der Thread hat keinen Speicherort." = "Το νήμα δεν έχει θέση αποθήκευσης.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Η σύνδεση στο {} απέτυχε.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Η σύνδεση στο {} απέτυχε: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Η σύνδεση στο remote απέτυχε.";
+"Die Antwort auf {} passt nicht zum Formular." = "Η απάντηση για {} δεν ταιριάζει στη φόρμα.";
 "Die Antwort brach vor ihrem Ende ab" = "Η απάντηση διακόπηκε πριν ολοκληρωθεί";
 "Die Antwort des Anbieters war nicht lesbar" = "Δεν ήταν δυνατή η ανάγνωση της απάντησης του παρόχου";
 "Die Antwort hat ihre Längengrenze erreicht." = "Η απάντηση έφτασε στο όριο μήκους της.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Το αρχείο είναι ανοιχτό στο Mac με μη αποθηκευμένες αλλαγές.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Το αρχείο είναι μόνο για ανάγνωση στον διακομιστή.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Το αρχείο εξαιρείται και παραμένει στο Mac.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Το αρχείο είναι κατεστραμμένο και μένει αμετάβλητο μέχρι να το επιδιορθώσετε.";
 "Die Datei ist binär." = "Το αρχείο είναι δυαδικό.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Το αρχείο είναι αντίγραφο από τον διακομιστή και δεν υπάρχει ανοιχτή σύνδεση με αυτόν.";
 "Die Datei ist gerade belegt." = "Το αρχείο χρησιμοποιείται αυτήν τη στιγμή.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Το αρχείο δεν βρίσκεται στο αποθετήριο.";
 "Die Datei ließ sich nicht löschen." = "Δεν ήταν δυνατή η διαγραφή του αρχείου.";
 "Die Datei lässt sich gerade nicht lesen." = "Δεν είναι δυνατή η ανάγνωση του αρχείου αυτή τη στιγμή.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Το αρχείο δεν μπορεί να διαβαστεί και μένει αμετάβλητο.";
 "Die Datei oder der Ordner existiert nicht." = "Το αρχείο ή ο φάκελος δεν υπάρχει.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Το αρχείο δεν γράφει τα προφίλ του ως πίνακες [[profile]]· αλλάξτε τα σε επεξεργαστή κειμένου.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Το αρχείο προέρχεται από νεότερη έκδοση και μένει αμετάβλητο.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Το αρχείο άλλαξε στο μεταξύ εκτός της εφαρμογής.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Η είσοδος του μοντέλου δεν ήταν έγκυρο JSON.";
+"Die Einstellung ließ sich nicht sichern." = "Δεν ήταν δυνατή η αποθήκευση της ρύθμισης.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Το αρχείο ρυθμίσεων δεν είναι έγκυρο TOML και μένει ως έχει: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Δεν είναι δυνατή η ανάγνωση του αρχείου ρυθμίσεων: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Δεν είναι δυνατή η εγγραφή του αρχείου ρυθμίσεων: {}";
 "Die Fassung lässt sich nicht lesen." = "Δεν είναι δυνατή η ανάγνωση της έκδοσης.";
 "Die Frage wurde abgebrochen." = "Η ερώτηση ακυρώθηκε.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "Δεν ήταν δυνατή η πλήρης ανάγνωση του αιτήματος άδειας";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Η άλλη πλευρά απέρριψε τη σύνδεση.";
 "Die Installation wurde nicht bestätigt." = "Η εγκατάσταση δεν επιβεβαιώθηκε.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Η κωδικοποίηση του αρχείου είναι άγνωστη, οπότε δεν αποθηκεύεται ποτέ.";
 "Die Kopie von {} hält an" = "Το αντίγραφο του {} είναι σε παύση";
+"Die Liste ist unvollständig oder veraltet. {}" = "Η λίστα είναι ελλιπής ή παλιά. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Το όριο μήκους της απάντησης έκοψε την είσοδο, οπότε δεν εκτελέστηκε τίποτα.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Δεν ήταν δυνατή η αποθήκευση του μηνύματος σε αυτό το Mac, γι’ αυτό δεν στάλθηκε. Ελέγξτε τον ελεύθερο χώρο και στείλτε το ξανά.";
 "Die Pipeline ist fehlgeschlagen." = "Το pipeline απέτυχε.";
 "Die Regel ist leer." = "Ο κανόνας είναι κενός.";
 "Die Regel ließ sich nicht entfernen." = "Ο κανόνας δεν αφαιρέθηκε.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Αυτός ο πράκτορας δεν μπορεί να συνεχίσει μια συνεδρία.";
 "Dieser Agent nimmt keine Berichte an." = "Αυτός ο πράκτορας δεν δέχεται αναφορές.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Αυτός ο επεξεργαστής κρατά το τελευταίο αντίγραφο του αρχείου. Η «Αποθήκευση» το επαναφέρει.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Αυτή η καταχώριση χρειάζεται νεότερη έκδοση της εφαρμογής.";
 "Dieser Hook lässt sich hier nicht ändern." = "Αυτό το hook δεν μπορεί να αλλάξει εδώ.";
 "Dieser Mac" = "Αυτό το Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Αυτός ο φάκελος δεν βρίσκεται ακόμη υπό έλεγχο εκδόσεων με το Git.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Ρυθμίσεις…";
 "Einstellungsdatei:" = "Αρχείο ρυθμίσεων:";
 "Einstellungsdateien" = "Αρχεία ρυθμίσεων";
+"Einstellungsquellen" = "Πηγές ρυθμίσεων";
 "Ende" = "Τέλος";
 "Entfernen" = "Αφαίρεση";
 "Entfernen …" = "Αφαίρεση…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Δεν υπάρχουν αλλαγές για τις οποίες να γραφτεί μήνυμα.";
 "Es gibt schon ein Profil „{}“." = "Υπάρχει ήδη προφίλ «{}».";
 "Etwa {}" = "Για παράδειγμα {}";
+"Experimentell" = "Πειραματικό";
 "Experimentelle Funktionen" = "Πειραματικές λειτουργίες";
 "Experimentelle Funktionen ein- und ausschalten" = "Ενεργοποίηση και απενεργοποίηση πειραματικών λειτουργιών";
 "Exportieren" = "Εξαγωγή";
@@ -814,6 +843,7 @@
 "Gedacht" = "Σκέφτηκε";
 "Gedacht · {}" = "Σκέφτηκε · {}";
 "Gedächtnis und Anweisungen" = "Μνήμη και οδηγίες";
+"Gedächtnisordner öffnen" = "Άνοιγμα φακέλου μνήμης";
 "Geerbt aus den allgemeinen Einstellungen" = "Κληρονομείται από τις γενικές ρυθμίσεις";
 "Geerbt von „{}“" = "Κληρονομείται από το προφίλ «{}»";
 "Geerbt: {}" = "Κληρονομείται: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Να επιτρέπεται πάντα…";
 "Immer erlauben: {}" = "Να επιτρέπεται πάντα: {}";
 "In Arbeit" = "Σε εξέλιξη";
+"In Entwicklung" = "Υπό ανάπτυξη";
 "In Splat öffnen" = "Άνοιγμα στο Splat";
 "In Standardbrowser öffnen" = "Άνοιγμα στο προεπιλεγμένο πρόγραμμα περιήγησης";
 "In UTF-8 umwandeln (bisher {})" = "Μετατροπή σε UTF-8 (τώρα {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Εγκατεστημένα";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Εγκαταστάθηκε. Αυτές οι εφαρμογές χρειάζονται ακόμη σύνδεση: {}";
 "Installiert: Version {}" = "Εγκατεστημένη: έκδοση {}";
+"Interaktiv" = "Διαδραστική";
 "Ja" = "Ναι";
+"Jede Verwendung von {}" = "Κάθε χρήση του {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Κάθε γραμμή εκτελείται αμέσως ως ξεχωριστή εντολή.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Κάθε εντολή που αρχίζει με «{}»";
 "Jetzt neu starten" = "Επανεκκίνηση τώρα";
 "Kann" = "Μπορεί";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Δεν υπάρχει κλειδί API για {}. Καταχωρίστε ένα στις Ρυθμίσεις, στην ενότητα «Υπαγόρευση».";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Διακοπή φόρτωσης";
 "Lange Zeilen umbrechen" = "Αναδίπλωση μεγάλων γραμμών";
 "Laufende Programme beenden?" = "Τερματισμός των προγραμμάτων που εκτελούνται;";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Τα τερματικά, οι πράκτορες και τα δελτία εργασίας που εκτελούνται τερματίζονται μαζί του.";
 "Laufzeit" = "Διάρκεια";
 "Leer bleibt der Name des Ordners." = "Αν μείνει κενό, χρησιμοποιείται το όνομα του φακέλου.";
 "Leeren" = "Εκκαθάριση";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Οι αλλαγές εκτός stage θα χαθούν και τα μη παρακολουθούμενα αρχεία θα μεταφερθούν στον Κάδο.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Οι αλλαγές εκτός stage θα χαθούν και τα μη παρακολουθούμενα αρχεία και οι φάκελοι θα μεταφερθούν στον Κάδο.";
 "Nicht vorhanden" = "Δεν είναι εγκατεστημένο";
+"Nichts gefunden" = "Δεν βρέθηκε τίποτα";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Δεν στάλθηκε τίποτα: ο έλεγχος για μυστικά απέτυχε ({}). Ελέγξτε το gitleaks ή εγκαταστήστε το ξανά με «{}».";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Δεν στάλθηκε τίποτα: πιθανά μυστικά σε {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Δεν στάλθηκε τίποτα: πιθανό μυστικό σε {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Δεν υπάρχουν ακόμη γνωστές εντολές";
 "Noch keine Sitzung" = "Δεν υπάρχει ακόμη συνεδρία";
 "Noch keine Suche" = "Δεν έχει γίνει ακόμη αναζήτηση";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Δεν είναι ακόμη έτοιμη. Το Codex μαθαίνει μόνο μετά από μερικές συνομιλίες.";
 "Noch nicht geladen" = "Δεν έχει φορτωθεί ακόμη";
 "Noch nichts zu verdichten." = "Δεν υπάρχει ακόμη τίποτα για συμπύκνωση.";
 "Nummerierte Liste" = "Αριθμημένη λίστα";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Επόμενο αποτέλεσμα";
 "Nächstes Lesezeichen" = "Επόμενος σελιδοδείκτης";
 "OK" = "OK";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "Δεν είναι σαφές αν ο πράκτορας δέχτηκε το μήνυμα. Ελέγξτε τη συνομιλία προτού το στείλετε ξανά.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "Δεν είναι σαφές αν εκτελέστηκε η εντολή.";
 "Ob die Nachricht ankam, bleibt unklar." = "Παραμένει ασαφές αν το μήνυμα έφτασε.";
 "Oben" = "Πάνω";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Αφαίρεση κανόνα";
 "Regel gespeichert" = "ο κανόνας αποθηκεύτηκε";
 "Regel hinzufügen" = "Προσθήκη κανόνα";
+"Regel „{}“ entfernen?" = "Αφαίρεση του κανόνα «{}»;";
 "Regeln, was der Agent ohne Frage darf" = "Κανόνες για το τι μπορεί να κάνει ο πράκτορας χωρίς ερώτηση";
 "Register laden" = "Φόρτωση μητρώου";
 "Register wird geladen …" = "Φόρτωση μητρώου…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Αποστολή…";
 "Sequenzdiagramm" = "Διάγραμμα ακολουθίας";
 "Server entfernen" = "Αφαίρεση διακομιστή";
+"Server für den Auto-Modus" = "Διακομιστής αυτόματης λειτουργίας";
 "Server hinzufügen …" = "Προσθήκη διακομιστή…";
 "Server nicht gefunden" = "Δεν βρέθηκε ο διακομιστής";
 "Server passt nicht zur App" = "Ο διακομιστής δεν ταιριάζει με την εφαρμογή";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Διατήρηση συνεδριών (ημέρες)";
 "Sitzungen laden" = "Φόρτωση συνεδριών";
 "Sitzungen:" = "Συνεδρίες:";
+"Sitzungs-ID" = "Αναγνωριστικό συνεδρίας";
 "Skills" = "Δεξιότητες";
 "Skills ein- und ausschalten" = "Ενεργοποίηση και απενεργοποίηση δεξιοτήτων";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Γλώσσα";
 "Sprache:" = "Γλώσσα:";
 "Sprachserver" = "Διακομιστής γλώσσας";
-"Später" = "Αργότερα";
+"Stabil" = "Σταθερό";
 "Stand" = "Κατάσταση";
 "Stand im letzten Commit" = "Όπως στο τελευταίο commit";
 "Standard" = "Προεπιλογή";
+"Standard (empfohlen)" = "Προεπιλογή (συνιστάται)";
 "Standardmodell" = "Προεπιλεγμένο μοντέλο";
 "Standardprofil für neue Sitzungen" = "Προεπιλεγμένο προφίλ για νέες συνεδρίες";
 "Start" = "Αρχή";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
 "Verbieten" = "Άρνηση";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Συνδέστε τον διακομιστή στο πρόγραμμα περιήγησης και μετά κάντε κλικ εδώ στο «Επανασύνδεση».";
 "Verbinde mit {} …" = "Σύνδεση με {}…";
 "Verbinden" = "Σύνδεση";
 "Verbindet …" = "Σύνδεση…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Λεξιλόγιο:";
 "Vollbildmodus aktivieren" = "Είσοδος σε πλήρη οθόνη";
 "Voller Zugriff" = "Πλήρης πρόσβαση";
+"Vom Agenten nicht gemeldet" = "Δεν αναφέρεται από τον πράκτορα";
 "Vom iPhone vertraut" = "Έμπιστο από το iPhone";
 "Von AI erstellt, bitte prüfen" = "Δημιουργήθηκε από AI, ελέγξτε το";
 "Von Tests ausgeführt" = "Εκτελέστηκε από δοκιμές";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Σε αναμονή";
 "Wartet auf dich" = "Σας περιμένει";
 "Wartet: {}" = "Σε αναμονή: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Αυτή τη στιγμή δεν μπορεί να πει τι εκτελείται συνολικά σε αυτόν· μια επανεκκίνηση το τερματίζει.";
 "Was den Kontext füllt" = "Τι γεμίζει τα συμφραζόμενα";
 "Was der Thread „{}“ geändert hat" = "Τι άλλαξε το νήμα «{}»";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Ό,τι επέτρεψες στο Claude για ένα έργο με «Να επιτρέπεται πάντα». Οι πράκτορες ACP κρατούν μόνοι τους τους κανόνες τους, όπου η εφαρμογή δεν μπορεί ούτε να τους δει ούτε να τους διαγράψει.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Περισσότερες ενέργειες commit";
 "Weitere Elemente" = "Περισσότερα στοιχεία";
 "Weitere Ordner" = "Επιπλέον φάκελοι";
+"Weitere anzeigen ({})" = "Εμφάνιση περισσότερων ({})";
 "Weitere {} Zeilen zeigen" = "Εμφάνιση {} ακόμη γραμμών";
 "Weitersuchen" = "Εύρεση επόμενου";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Δεν είναι σαφές από ποιον πάροχο πρέπει να γίνει αποσύνδεση. Αποσυνδεθείτε με «opencode auth logout» στο Τερματικό.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Όπως το σύστημα";
 "Wie der Anbieter" = "Προεπιλογή παρόχου";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Δεν είναι γνωστό πώς είναι δομημένες οι ιστοσελίδες του {}. Για δικό σας διακομιστή GitHub ή GitLab βοηθά ένας κανόνας host στις ρυθμίσεις CI.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Δεν είναι γνωστό πώς είναι δομημένες οι ιστοσελίδες του {}. Για δικό σας διακομιστή GitHub, GitLab, Forgejo ή Gitea βοηθά ένας κανόνας host στις ρυθμίσεις CI.";
 "Wiederherstellen" = "Επαναφορά";
 "Wiederherstellen fehlgeschlagen" = "Η επαναφορά απέτυχε";
 "Wiederherstellen:" = "Επαναφορά:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Πάρα πολλά αιτήματα, ο πάροχος περιορίζει τον ρυθμό";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Υπάρχουν πάρα πολλές λειτουργίες αρχείων σε αναμονή αυτή τη στιγμή. Οι αλλαγές σας δεν έχουν αποθηκευτεί και παραμένουν στον επεξεργαστή.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Υπάρχουν πάρα πολλές λειτουργίες αρχείων σε αναμονή αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Δεν ήταν δυνατό να διαπιστωθεί σε ποιον υποπράκτορα ανήκει μια ερώτηση. ({})";
 "Zugangs-Token" = "Token πρόσβασης";
 "Zuletzt gemeldet: {}" = "Τελευταία αναφορά: {}";
 "Zum Anfang" = "Κύλιση στην αρχή";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, {} εισαγωγές (+), {} διαγραφές (−)";
 "{}, {} Einträge" = "{}, {} καταχωρίσεις";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} εκ.";
+"{},{} Mrd." = "{},{} δισ.";
 "{}: Erlaubnis nötig" = "{}: απαιτείται άδεια";
 "{}: aus für {}" = "{}: ανενεργό για {}";
 "{}: im Schlüsselbund" = "{}: στην κλειδοθήκη";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} στο {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Συμπύκνωση παλαιότερων γύρων σε σύνοψη";
-"Älterer Server" = "Παλαιότερος διακομιστής";
 "Ändern …" = "Αλλαγή…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Αλλάζει αρχεία στο έργο και ρωτά πριν γράψει εκτός αυτού ή αποκτήσει πρόσβαση στο δίκτυο.";
 "Änderungen" = "Αλλαγές";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "Το «{}» δεν είναι διεύθυνση http ή https.";
 "„{}“ ist nicht zusammengeführt." = "Το «{}» δεν έχει συγχωνευθεί.";
 "„{}“ liegt außerhalb des Repositorys." = "Το «{}» βρίσκεται εκτός του αποθετηρίου.";
+"„{}“ liegt in der Zwischenablage." = "Το «{}» βρίσκεται στο πρόχειρο.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Δεν ήταν δυνατή η μεταφορά του «{}» στον Κάδο: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "Το «{}» δεν μπορεί να αποθηκευτεί σε {}. Αφαιρέστε τον χαρακτήρα ή μετατρέψτε το αρχείο σε UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "Δεν είναι δυνατή η ανάγνωση του «{}» ως {}.";

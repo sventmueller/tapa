@@ -19,7 +19,7 @@ pub(crate) const POLICY: Policy = Policy {
 };
 
 pub(crate) struct Workspace {
-    pub(crate) id: u64,
+    pub(crate) id: WorkspaceId,
     pub(crate) base: PathBuf,
     /// The window's Terminal: always first, never stored and never removed.
     pub(crate) scratch: bool,
@@ -39,7 +39,7 @@ impl Keyed for Workspace {
     type Id = WorkspaceId;
 
     fn key(&self) -> Self::Id {
-        WorkspaceId::new(self.id)
+        self.id
     }
 }
 
@@ -47,19 +47,18 @@ impl Keyed for Tab {
     type Id = TabId;
 
     fn key(&self) -> Self::Id {
-        TabId::new(self.id)
+        self.id
     }
 }
 
 impl Workspace {
-    pub(crate) fn new(id: u64, base: PathBuf, name: Option<String>) -> Workspace {
-        let branch = ide_ui_workspaces::git::branch(&base);
+    pub(crate) fn new(id: WorkspaceId, base: PathBuf, name: Option<String>) -> Workspace {
         Workspace {
             id,
             scratch: false,
             base,
             name: RefCell::new(name.filter(|name| !name.trim().is_empty())),
-            branch: RefCell::new(branch),
+            branch: RefCell::new(None),
             trusted: Cell::new(false),
             tabs: RefCell::new(Ordered::new()),
             panels: RefCell::new(crate::panels::Panels::default()),
@@ -68,9 +67,8 @@ impl Workspace {
         }
     }
 
-    pub(crate) fn remote(id: u64, remote: Rc<ide_ui_remote::Remote>, name: Option<String>) -> Workspace {
+    pub(crate) fn remote(id: WorkspaceId, remote: Rc<ide_ui_remote::Remote>, name: Option<String>) -> Workspace {
         Workspace {
-            branch: RefCell::new(None),
             remote: Some(remote.clone()),
             ..Workspace::new(id, remote.base.clone(), name)
         }
@@ -80,7 +78,7 @@ impl Workspace {
         self.remote.clone()
     }
 
-    pub(crate) fn scratch(id: u64, base: PathBuf) -> Workspace {
+    pub(crate) fn scratch(id: WorkspaceId, base: PathBuf) -> Workspace {
         Workspace {
             scratch: true,
             ..Workspace::new(id, base, None)
@@ -122,18 +120,23 @@ impl Workspace {
     }
 
     pub(crate) fn handle(&self) -> ide_ui_common::workspace_host::Workspace {
-        ide_ui_common::workspace_host::Workspace::new(ide_ui_common::workspace_host::WorkspaceId::new(self.id))
+        ide_ui_common::workspace_host::Workspace::new(self.id)
     }
 
     pub(crate) fn set_changes(&self, count: usize) -> bool {
         self.changes.replace(count) != count
     }
 
+    /// Has the branch read again, which then shows by itself.
     pub(crate) fn refresh_branch(&self) {
         // A remote workspace's repository is on its server; a look here could only find one above its copy (E212).
         if self.remote.is_none() {
-            *self.branch.borrow_mut() = ide_ui_workspaces::git::branch(&self.base);
+            crate::branches::follow_workspace(self.id, self.base.clone());
         }
+    }
+
+    pub(crate) fn set_branch(&self, branch: Option<String>) -> bool {
+        self.branch.replace(branch.clone()) != branch
     }
 
     pub(crate) fn tabs(&self) -> Vec<Rc<Tab>> {
@@ -158,7 +161,7 @@ impl Workspace {
 
     pub(crate) fn entry(&self) -> ide_ui_workspaces::Workspace {
         ide_ui_workspaces::Workspace {
-            id: self.id,
+            id: self.id.get(),
             name: self.name(),
             base: self.base.clone(),
             branch: self.branch.borrow().clone(),
@@ -178,7 +181,7 @@ mod tests {
 
     #[test]
     fn a_workspace_is_named_by_the_user_or_after_its_folder_and_the_terminal_keeps_its_name() {
-        let workspace = Workspace::new(2, PathBuf::from("/nowhere/tapa"), Some("  ".into()));
+        let workspace = Workspace::new(WorkspaceId::new(2), PathBuf::from("/nowhere/tapa"), Some("  ".into()));
         assert_eq!(workspace.custom_name(), None, "a blank name is none");
         assert_eq!(workspace.name(), "tapa");
         workspace.rename("Terminal app");
@@ -189,7 +192,7 @@ mod tests {
             None,
             "an empty name gives it its folder's again"
         );
-        let scratch = Workspace::scratch(1, PathBuf::from("/nowhere/home"));
+        let scratch = Workspace::scratch(WorkspaceId::new(1), PathBuf::from("/nowhere/home"));
         scratch.rename("Mine");
         assert_eq!(scratch.custom_name(), None);
         assert!(scratch.scratch && !workspace.scratch);
@@ -197,7 +200,7 @@ mod tests {
 
     #[test]
     fn its_row_shows_name_changes_and_that_it_is_the_terminal() {
-        let workspace = Workspace::scratch(1, PathBuf::from("/nowhere/home"));
+        let workspace = Workspace::scratch(WorkspaceId::new(1), PathBuf::from("/nowhere/home"));
         assert!(workspace.set_changes(3));
         assert!(!workspace.set_changes(3), "the same count changes nothing");
         workspace.refresh_branch();

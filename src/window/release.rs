@@ -3,6 +3,8 @@
 
 use std::time::Duration;
 
+use ide_ui_common::workspace_host::WorkspaceId;
+
 use super::Window;
 
 /// How long the windows of a workspace off screen stay built; rebuilding costs about 65 ms per tab window, which a
@@ -10,8 +12,8 @@ use super::Window;
 const AWAY: Duration = Duration::from_secs(15 * 60);
 
 impl Window {
-    pub(super) fn went_away(&self, id: u64) {
-        let departure = self.away.borrow_mut().went(id);
+    pub(super) fn went_away(&self, id: WorkspaceId) {
+        let departure = self.away.borrow_mut().went(id.get());
         let window = self.id();
         ide_core::main_after(away(), move || {
             if let Some(window) = crate::window::by_id(window) {
@@ -20,10 +22,10 @@ impl Window {
         });
     }
 
-    fn release_if_away(&self, id: u64, departure: u64) {
+    fn release_if_away(&self, id: WorkspaceId, departure: u64) {
         let selected = self.workspaces.selected_id() == Some(id);
         let kept = selected || self.closing.get() || self.is_quick() || crate::quit::left();
-        if !self.away.borrow_mut().due(id, departure, kept) {
+        if !self.away.borrow_mut().due(id.get(), departure, kept) {
             return;
         }
         self.sync_order();

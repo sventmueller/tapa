@@ -1,6 +1,5 @@
 //! A window's workspaces (E20) as the user deals with them.
 
-use ide_ui_common::workspace_host::{TabId, TabKind};
 use std::path::PathBuf;
 use std::rc::Rc;
 
@@ -8,6 +7,7 @@ use block2::RcBlock;
 use ide_core::guarded;
 use ide_ui_common::alert::{Alert, Role};
 use ide_ui_common::util::ns;
+use ide_ui_common::workspace_host::{TabKind, WorkspaceId};
 use ide_ui_workspaces::RowAction;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSModalResponse, NSModalResponseOK, NSOpenPanel, NSWindow};
@@ -22,11 +22,11 @@ impl Window {
     pub(super) fn add_scratch(&self) -> Rc<Workspace> {
         let app = app();
         let base = session::start_folder(&app.config(), None, false);
-        self.workspaces.add_scratch(app.next_id(), base)
+        self.workspaces.add_scratch(WorkspaceId::new(app.next_id()), base)
     }
 
     pub(super) fn add_workspace(&self, base: PathBuf, name: Option<String>) -> Rc<Workspace> {
-        self.workspaces.add(app().next_id(), base, name)
+        self.workspaces.add(WorkspaceId::new(app().next_id()), base, name)
     }
 
     /// Asks where a new workspace works: a folder on this Mac or another machine (E25).
@@ -80,7 +80,7 @@ impl Window {
         let app = app();
         let remote = app.remotes.create(target);
         remote.connect();
-        let workspace = Rc::new(Workspace::remote(app.next_id(), remote, None));
+        let workspace = Rc::new(Workspace::remote(WorkspaceId::new(app.next_id()), remote, None));
         self.workspaces.insert(workspace.clone());
         self.select_workspace(workspace.id);
         crate::restore::save();
@@ -130,7 +130,7 @@ impl Window {
         crate::restore::save();
     }
 
-    pub(crate) fn select_workspace(self: &Rc<Self>, id: u64) {
+    pub(crate) fn select_workspace(self: &Rc<Self>, id: WorkspaceId) {
         let replacing = self.frames.last_key();
         self.show_workspace(id, replacing.or_else(|| self.front_frame()));
         self.focus_active();
@@ -142,17 +142,17 @@ impl Window {
         }
     }
 
-    pub(crate) fn rename_workspace(&self, id: Option<u64>) {
+    pub(crate) fn rename_workspace(&self, id: Option<WorkspaceId>) {
         let Some(id) = id.or_else(|| self.workspaces.selected_id()) else {
             return;
         };
         if let Some(frame) = self.front_frame() {
-            frame.sidebar.begin_rename(id);
+            frame.sidebar.begin_rename(id.get());
         }
     }
 
     /// An empty name gives it its folder's again.
-    pub(crate) fn set_workspace_name(&self, id: u64, name: &str) {
+    pub(crate) fn set_workspace_name(&self, id: WorkspaceId, name: &str) {
         if let Some(workspace) = self.workspaces.get(id) {
             workspace.rename(name);
         }
@@ -160,14 +160,14 @@ impl Window {
         crate::restore::save();
     }
 
-    pub(super) fn move_workspace(&self, id: u64, index: usize) {
+    pub(super) fn move_workspace(&self, id: WorkspaceId, index: usize) {
         if self.workspaces.move_row(id, index) {
             self.refresh();
             crate::restore::save();
         }
     }
 
-    pub(crate) fn row_action(self: &Rc<Self>, id: u64, action: RowAction) {
+    pub(crate) fn row_action(self: &Rc<Self>, id: WorkspaceId, action: RowAction) {
         match action {
             RowAction::NewTab => {
                 self.select_workspace(id);
@@ -211,7 +211,7 @@ pub(super) fn front_editor(workspaces: &super::Workspaces) -> Option<Retained<ob
     let workspace = workspaces.selected()?;
     let tab = workspace.selected_tab()?;
     tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::File)?;
-    ide_ui_editor::editor_of_tab(&workspace.handle(), TabId::new(tab.id)).map(Retained::into_super)
+    ide_ui_editor::editor_of_tab(&workspace.handle(), tab.id).map(Retained::into_super)
 }
 
 fn edit_connection(remote: &Rc<ide_ui_remote::Remote>, ns_window: &NSWindow) {

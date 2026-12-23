@@ -13,13 +13,17 @@ objc2-cloud-kit = { path = "../dango/vendor/objc2-cloud-kit" }
 
 [workspace.dependencies]
 ide-acp = { path = "../dango/crates/ide-acp" }
+ide-browser = { path = "../dango/crates/ide-browser" }
 ide-claude = { path = "../dango/crates/ide-claude" }
 ide-codex = { path = "../dango/crates/ide-codex" }
 ide-core = { path = "../dango/crates/ide-core" }
+ide-health = { path = "../dango/crates/ide-health" }
+ide-layout = { path = "../dango/crates/ide-layout" }
 ide-document = { path = "../dango/crates/ide-document" }
 ide-opencode = { path = "../dango/crates/ide-opencode" }
 ide-project = { path = "../dango/crates/ide-project" }
 ide-session = { path = "../dango/crates/ide-session" }
+ide-settings-sync = { path = "../dango/crates/ide-settings-sync" }
 ide-thread = { path = "../dango/crates/ide-thread" }
 ide-ui-activity = { path = "../dango/crates/ide-ui-activity" }
 ide-ui-agent = { path = "../dango/crates/ide-ui-agent" }
@@ -35,7 +39,10 @@ term-product = { path = "crates/term-product" }
 ide-remote = { path = "../dango/crates/ide-remote" }
 ide-ui-terminal-render = { path = "../dango/crates/ide-ui-terminal-render" }
 ide-restore = { path = "../dango/crates/ide-restore" }
+term-window-state = { path = "crates/term-window-state" }
 term-seal = { path = "crates/term-seal" }
+term-config-sync = { path = "crates/term-config-sync" }
+term-ui-settings = { path = "crates/term-ui-settings" }
 ide-terminal = { path = "../dango/crates/ide-terminal" }
 ide-suggest = { path = "../dango/crates/ide-suggest" }
 ide-ui-terminal = { path = "../dango/crates/ide-ui-terminal" }
@@ -125,6 +132,10 @@ license.workspace = true
 publish.workspace = true
 rust-version.workspace = true
 
+[lib]
+name = "tapa"
+path = "src/lib.rs"
+
 [[bin]]
 name = "tapa"
 path = "src/main.rs"
@@ -139,6 +150,8 @@ workspace = true
 
 [dependencies]
 ide-core.workspace = true
+ide-health.workspace = true
+ide-layout.workspace = true
 term-config.workspace = true
 ide-process.workspace = true
 term-product.workspace = true
@@ -146,13 +159,16 @@ ide-ui-terminal-render.workspace = true
 ide-remote.workspace = true
 ide-restore.workspace = true
 ide-project.workspace = true
+term-window-state.workspace = true
 term-seal.workspace = true
+term-config-sync.workspace = true
 ide-terminal.workspace = true
 ide-suggest.workspace = true
 ide-ui-common.workspace = true
 ide-ui-terminal.workspace = true
 ide-ui-icons.workspace = true
 term-ui-panes.workspace = true
+term-ui-settings.workspace = true
 ide-ui-workspaces.workspace = true
 ide-workspaces.workspace = true
 ide-ui-activity.workspace = true
@@ -195,6 +211,8 @@ term-workspace-hack.workspace = true
 
 [dev-dependencies]
 ide-core = { workspace = true, features = ["testing"] }
+# Its own library with the AppKit tests, which `cargo test` then runs without a flag.
+tapa = { path = ".", features = ["appkit-tests"] }
 
 # The tests of the app's AppKit code, which need the process's main thread that libtest keeps for itself.
 [[test]]
@@ -207,6 +225,8 @@ name = "embed"
 path = "examples/embed.rs"
 
 [features]
+# The AppKit tests, which are part of the library as they reach into its windows; only the dev-dependency turns it on.
+appkit-tests = ["ide-core/testing", "ide-ui-companion/selftest"]
 # What the self-test drives in the app's windows.
 selftest = [
     "ide-ui-terminal/selftest",
@@ -221,6 +241,7 @@ selftest = [
     "ide-ui-preview/selftest",
     "ide-ui-workspaces/selftest",
     "splat-decoder/selftest",
+    "term-ui-settings/selftest",
     "dep:ide-codex",
     "dep:ide-opencode",
     "dep:ide-thread",
@@ -232,6 +253,7 @@ dictation = [
     "ide-ui-dictation/engine",
     "dep:lowspeak",
     "ide-ui-editor/dictation",
+    "term-ui-settings/dictation",
 ]
 
 [profile.dev.package."*"]
@@ -252,6 +274,7 @@ split-debuginfo = "packed"
 # Code off the hot paths, built for size as in Dango: under fat LTO each function keeps its crate's level as an
 # attribute, and the generics a crate instantiates take that crate's level.
 [profile.dist.package]
+ide-browser = { opt-level = "z" }
 ide-cloud = { opt-level = "z" }
 ide-companion = { opt-level = "z" }
 ide-restore = { opt-level = "z" }

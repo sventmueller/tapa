@@ -5,6 +5,8 @@
 use std::ffi::{c_int, c_void};
 use std::path::{Path, PathBuf};
 
+use crate::Error;
+
 const PACKED: &str = ".lzfse";
 
 /// Smaller files stay as they are: packing them saves next to nothing.
@@ -85,7 +87,7 @@ fn io(path: &Path) -> impl Fn(std::io::Error) -> String + '_ {
 
 /// Replaces every file below `dir` larger than `PACKED_ABOVE` with its packed `<name>.lzfse`, once that unpacks to the
 /// same bytes; a file packing would not make smaller stays.
-pub(crate) fn pack_scripts(dir: &Path) -> Result<(), String> {
+pub(crate) fn pack_scripts(dir: &Path) -> Result<(), Error> {
     let entries: Vec<PathBuf> = std::fs::read_dir(dir)
         .map_err(io(dir))?
         .map(|entry| entry.map(|e| e.path()).map_err(io(dir)))
@@ -103,7 +105,7 @@ pub(crate) fn pack_scripts(dir: &Path) -> Result<(), String> {
             continue;
         };
         if unpack(&packed).as_deref() != Some(&script[..]) {
-            return Err(format!("{}: LZFSE does not give back the same bytes", path.display()));
+            return Err(format!("{}: LZFSE does not give back the same bytes", path.display()).into());
         }
         let mut name = path.clone().into_os_string();
         name.push(PACKED);

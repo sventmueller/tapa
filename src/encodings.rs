@@ -7,6 +7,7 @@ use std::path::Path;
 use ide_document::Charset;
 
 const FILE: &str = "file-encodings.json";
+const WHAT: &str = "the encodings of files";
 
 thread_local! {
     static CHOSEN: RefCell<Option<BTreeMap<String, String>>> = const { RefCell::new(None) };
@@ -23,24 +24,20 @@ pub(crate) fn chosen(path: &Path) -> Option<Charset> {
 
 /// Keeps `charset` for `path`, or forgets the choice for `None`.
 pub(crate) fn choose(path: &Path, charset: Option<Charset>) {
-    let json = with_chosen(|chosen| {
+    let now = with_chosen(|chosen| {
         let key = path.to_string_lossy().into_owned();
         match charset {
             Some(charset) => chosen.insert(key, charset.name().to_string()),
             None => chosen.remove(&key),
         };
-        serde_json::to_vec(chosen)
+        chosen.clone()
     });
-    let Ok(json) = json else { return };
-    let dir = crate::restore::folder();
+    let file = crate::restore::folder().join(FILE);
     let queued = ide_core::lane::DISK.try_run(move || {
-        let _ = std::fs::create_dir_all(&dir);
-        if let Err(error) = ide_core::atomic_write::write(&dir.join(FILE), &json) {
-            ide_core::diag::report("keeping the encoding of a file", &error);
-        }
+        let _ = crate::kept::write(&file, &now, WHAT);
     });
     if let Err(refused) = queued {
-        ide_core::diag::report("keeping the encoding of a file", format!("{refused:?}"));
+        ide_core::diag::report(WHAT, format!("{refused:?}"));
     }
 }
 
@@ -53,10 +50,7 @@ fn with_chosen<R>(then: impl FnOnce(&mut BTreeMap<String, String>) -> R) -> R {
 }
 
 fn read(path: &Path) -> BTreeMap<String, String> {
-    std::fs::read(path)
-        .ok()
-        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-        .unwrap_or_default()
+    crate::kept::read(path, WHAT).unwrap_or_default()
 }
 
 #[cfg(test)]

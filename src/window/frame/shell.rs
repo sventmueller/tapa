@@ -1,6 +1,7 @@
 //! The window a tab shows in, which a switch in full screen exchanges (E20): the windows in a full-screen Space stay,
 //! and the tabs of the workspace that comes take them over with their live views, toolbar and delegate.
 
+use ide_ui_common::workspace_host::{TabId, WindowId};
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message};
@@ -20,8 +21,8 @@ struct Carried {
 }
 
 /// An empty window for a tab of window `window`, at `frame`.
-pub(in crate::window) fn empty(mtm: MainThreadMarker, window: u64, frame: NSRect) -> Retained<NSWindow> {
-    make_ns_window(mtm, window, 0, Some(frame))
+pub(in crate::window) fn empty(mtm: MainThreadMarker, window: WindowId, frame: NSRect) -> Retained<NSWindow> {
+    make_ns_window(mtm, window, TabId::new(0), Some(frame))
 }
 
 /// `a` and `b` trade windows, each taking its live views along and the toolbar of its new window over.

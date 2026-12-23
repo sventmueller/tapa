@@ -28,7 +28,9 @@ mod watch;
 pub use agent::{Agent, Claude, ClaudeMode, Codex, CodexApproval, OpenCode};
 pub use browser::{Browser, SearchEngine};
 pub use dictation::Dictation;
-pub use edit::{Document, EditError, Origin, Part, chords_text, number, parse_chords, strings, unique_profile_name};
+pub use edit::{
+    Document, DocumentError, EditError, Origin, Part, chords_text, number, parse_chords, strings, unique_profile_name,
+};
 pub use editor::{Editor, Files};
 pub use ide_terminal_config::{
     Chord, Cursor, CursorStyle, Font, Input, KeyError, OptionAsMeta, Profile, ProfileError, Terminal, ThemeChoice,
@@ -93,12 +95,14 @@ impl std::fmt::Display for Warning {
 impl Config {
     /// The settings in `text`, migrated; what could not be read keeps its default and comes back as a warning.
     pub fn parse(text: &str) -> (Config, Vec<Warning>) {
-        let (config, warnings, _) = read_text(text, migrate::STEPS);
-        (config, warnings)
+        match read_text(text, migrate::STEPS) {
+            Ok((config, warnings, _)) => (config, warnings),
+            Err(error) => (Config::default(), vec![Warning::new(error.to_string())]),
+        }
     }
 
     /// The settings in `path`, the defaults when it does not exist; a file of an older layout is written back in the current one.
-    pub fn load(path: &Path) -> io::Result<(Config, Vec<Warning>)> {
+    pub fn load(path: &Path) -> Result<(Config, Vec<Warning>), LoadError> {
         load_with(path, migrate::STEPS)
     }
 
@@ -108,34 +112,44 @@ impl Config {
     }
 }
 
-fn read_text(text: &str, steps: &[migrate::Step]) -> (Config, Vec<Warning>, Option<Document>) {
-    let mut warnings = Vec::new();
-    let (doc, ran) = match Document::migrated(text, steps, &mut warnings) {
-        Ok(read) => read,
-        Err(error) => {
-            warnings.push(Warning::new(error));
-            return (Config::default(), warnings, None);
-        }
-    };
-    let table = match doc.text().parse::<toml::Table>() {
-        Ok(table) => table,
-        Err(error) => {
-            warnings.push(Warning::new(error.to_string()));
-            return (Config::default(), warnings, None);
-        }
-    };
-    let config = schema::read(table, &mut warnings);
-    (config, warnings, ran.then_some(doc))
+/// Why a settings file gave no settings, so that those in force stay.
+#[derive(Debug)]
+pub enum LoadError {
+    /// The file is there and could not be read.
+    Unreadable(io::Error),
+    /// The file is no valid TOML, as while the user is in the middle of writing it.
+    Broken(DocumentError),
 }
 
-fn load_with(path: &Path, steps: &[migrate::Step]) -> io::Result<(Config, Vec<Warning>)> {
+impl std::fmt::Display for LoadError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            LoadError::Unreadable(error) => error.fmt(f),
+            LoadError::Broken(error) => error.fmt(f),
+        }
+    }
+}
+
+impl std::error::Error for LoadError {}
+
+type Read = (Config, Vec<Warning>, Option<Document>);
+
+fn read_text(text: &str, steps: &[migrate::Step]) -> Result<Read, DocumentError> {
+    let mut warnings = Vec::new();
+    let (doc, ran) = Document::migrated(text, steps, &mut warnings)?;
+    let table = doc.text().parse::<toml::Table>().map_err(DocumentError::Table)?;
+    let config = schema::read(table, &mut warnings);
+    Ok((config, warnings, ran.then_some(doc)))
+}
+
+fn load_with(path: &Path, steps: &[migrate::Step]) -> Result<(Config, Vec<Warning>), LoadError> {
     let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
     let text = match std::fs::read_to_string(&path) {
         Ok(text) => text,
         Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok((Config::default(), Vec::new())),
-        Err(error) => return Err(error),
+        Err(error) => return Err(LoadError::Unreadable(error)),
     };
-    let (config, mut warnings, migrated) = read_text(&text, steps);
+    let (config, mut warnings, migrated) = read_text(&text, steps).map_err(LoadError::Broken)?;
     if let Some(doc) = migrated
         && let Err(error) = doc.save(&path)
     {
@@ -246,6 +260,19 @@ mod tests {
         let (config, warnings) = Config::parse("font = [");
         assert_eq!(config, Config::default());
         assert_eq!(warnings.len(), 1);
+    }
+
+    #[test]
+    fn a_broken_or_unreadable_file_is_told_from_a_missing_one_and_stays_as_it_is() {
+        let dir = ide_core::testing::scratch("config-broken");
+        let path = dir.join("config.toml");
+        std::fs::write(&path, "[restore]\nenabled = false\n[font\n").unwrap();
+        assert!(matches!(Config::load(&path), Err(LoadError::Broken(_))));
+        assert_eq!(
+            std::fs::read_to_string(&path).unwrap(),
+            "[restore]\nenabled = false\n[font\n"
+        );
+        assert!(matches!(Config::load(&dir), Err(LoadError::Unreadable(_))));
     }
 
     #[test]

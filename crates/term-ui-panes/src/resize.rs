@@ -1,6 +1,6 @@
 //! Moving a divider with the keyboard (F43).
 
-use ide_core::panes::{Node, PaneId, PaneTree, SplitId};
+use ide_layout::panes::{Node, PaneId, PaneTree, SplitId};
 
 /// Which way the divider moves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -68,7 +68,7 @@ pub(crate) fn step<D: Copy + Eq>(tree: &mut PaneTree<D>, direction: Direction) -
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ide_core::panes::{Place, Side};
+    use ide_layout::panes::{Place, Side};
 
     fn split_right() -> PaneTree<u64> {
         let mut tree = PaneTree::new();

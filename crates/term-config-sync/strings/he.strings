@@ -1,0 +1,8 @@
+/* Hebrew interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "הסנכרון נכשל: {}. יש לאשר גישה ל-iCloud Drive או לבחור את התיקיה באופן ידני.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "הסנכרון הושהה: Mac אחר משתמש בגרסה חדשה יותר. יש לעדכן את {} ב-Mac זה.";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "מסנכרן. גודל החלון, המיקרופון, ה-iPhone והפקודות, התיקיות והסביבה של הפרופילים נשארים ב-Mac הזה.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "‏iCloud Drive לא שחרר את הקובץ לכתיבה";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "‏iCloud Drive לא הגיב בזמן";
+"iCloud Drive ist auf diesem Mac aus." = "‏iCloud Drive כבוי ב-Mac זה.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "‏iCloud Drive כבוי ב-Mac זה. ניתן להפעיל אותו בהגדרות המערכת, או לבחור תיקיה.";

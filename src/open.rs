@@ -71,8 +71,9 @@ pub(crate) fn settings() {
     let app = crate::state::app();
     let path = app.config_path.clone();
     if !path.exists() {
-        let written =
-            term_config::Document::of(&app.config()).and_then(|doc| doc.save(&path).map_err(|error| error.to_string()));
+        let written = term_config::Document::of(&app.config())
+            .map_err(|error| error.to_string())
+            .and_then(|doc| doc.save(&path).map_err(|error| error.to_string()));
         if let Err(error) = written {
             ide_core::diag::report("writing the settings", &error);
             return;

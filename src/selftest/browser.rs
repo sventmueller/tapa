@@ -5,8 +5,6 @@ use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
-use ide_ui_common::workspace_host::WorkspaceId;
-
 use crate::state::app;
 
 const PAGE: &str = "<!doctype html><html><head><meta charset=\"utf-8\"><title>{title}</title>\
@@ -31,7 +29,7 @@ pub(super) fn open(argument: &str) {
     }
     if argument == "reload" {
         match window.selected_workspace() {
-            Some(workspace) => ide_ui_browser::perform(WorkspaceId::new(workspace.id), objc2::sel!(ideBrowserReload:)),
+            Some(workspace) => ide_ui_browser::perform(workspace.id, objc2::sel!(ideBrowserReload:)),
             None => crate::selftest::fail("no workspace for browser:reload"),
         }
         return;
@@ -53,14 +51,14 @@ pub(super) fn page(name: &str) {
     let Some(workspace) = app().front().and_then(|window| window.selected_workspace()) else {
         return crate::selftest::fail(format!("page {name}: no workspace"));
     };
-    let id = WorkspaceId::new(workspace.id);
-    let failures: Vec<String> = ide_ui_browser::inspect(id)
+    let id = workspace.id;
+    let failures: Vec<String> = ide_ui_browser::probe::inspect(id)
         .into_iter()
         .map(|seen| seen.failure.unwrap_or_else(|| "-".into()))
         .collect();
     say!("page {name}: failures {failures:?}");
     let name = name.to_string();
-    ide_ui_browser::read_front_page(id, move |page| say!("page {name}: {page}"));
+    ide_ui_browser::probe::read_front_page(id, move |page| say!("page {name}: {page}"));
 }
 
 fn site() -> std::io::Result<(PathBuf, PathBuf)> {

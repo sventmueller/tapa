@@ -58,7 +58,7 @@ pub(crate) fn may_quit(mtm: MainThreadMarker) -> bool {
     if busy.is_empty() || !app.config().window.confirm_close {
         return true;
     }
-    if ide_core::unattended::is() {
+    if ide_ui_common::unattended::is() {
         #[cfg(feature = "selftest")]
         crate::selftest::menus::asked(&busy);
         return true;

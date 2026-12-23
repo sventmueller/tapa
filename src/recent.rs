@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 
 const MOST: usize = 10;
 const FILE: &str = "recent-folders.json";
+const WHAT: &str = "the recent folders";
 
 pub(crate) fn folders() -> Vec<PathBuf> {
     read(&crate::restore::folder().join(FILE))
@@ -14,22 +15,14 @@ pub(crate) fn folders() -> Vec<PathBuf> {
 }
 
 pub(crate) fn used(folder: &Path) {
-    let dir = crate::restore::folder();
-    let path = dir.join(FILE);
-    let list = with(read(&path), folder);
-    let _ = std::fs::create_dir_all(&dir);
-    if let Ok(json) = serde_json::to_vec(&list)
-        && let Err(error) = ide_core::atomic_write::write(&path, &json)
-    {
-        ide_core::diag::report("storing the recent folders", &error);
-    }
+    let _ = crate::kept::update(&crate::restore::folder().join(FILE), WHAT, |list| {
+        *list = with(std::mem::take(list), folder);
+        true
+    });
 }
 
 fn read(path: &Path) -> Vec<PathBuf> {
-    std::fs::read(path)
-        .ok()
-        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-        .unwrap_or_default()
+    crate::kept::read(path, WHAT).unwrap_or_default()
 }
 
 fn with(mut list: Vec<PathBuf>, folder: &Path) -> Vec<PathBuf> {

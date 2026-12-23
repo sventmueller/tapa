@@ -11,12 +11,12 @@ pub(super) fn sheet(_: &str) {
 
 pub(super) fn fill(values: &str) {
     let values: Vec<&str> = values.split('|').collect();
-    let filled = app().remotes.fill_shown((values.len() > 1).then_some(&values[..]));
+    let filled = ide_ui_remote::probe::fill_shown(&app().remotes, (values.len() > 1).then_some(&values[..]));
     say!("remotefill: sheet {filled}");
 }
 
 pub(super) fn askpass(text: &str) {
-    let answered = app().remotes.answer_shown((!text.is_empty()).then_some(text));
+    let answered = ide_ui_remote::probe::answer_shown(&app().remotes, (!text.is_empty()).then_some(text));
     say!("askpass: {answered:?}");
 }
 
@@ -66,7 +66,7 @@ pub(super) fn print(name: &str) {
             workspace.name(),
             row.place(),
             row.connection,
-            remote.stand_ins(),
+            ide_ui_remote::probe::stand_ins(&remote),
             remote.mirror().len()
         );
     }
@@ -82,11 +82,7 @@ pub(super) fn open(path: &str) {
         return crate::selftest::fail("remoteopen: no remote workspace in front");
     };
     let here = remote.here(std::path::Path::new(path));
-    crate::remote::open_in_copy(
-        &remote,
-        ide_ui_common::workspace_host::WorkspaceId::new(workspace.id),
-        std::path::Path::new(path),
-    );
+    crate::remote::open_in_copy(&remote, workspace.id, std::path::Path::new(path));
     say!("remoteopen {path}: {here:?}");
 }
 
@@ -108,13 +104,13 @@ fn change_there(step: &str, path: &str) {
         "remotenew:" => {
             let folder = path.ends_with('/');
             let made = remote.base.join(path.trim_end_matches('/'));
-            ide_ui_files::selftest::create(&handle, &made, folder)
+            ide_ui_files::probe::create(&handle, &made, folder)
         }
         "remotemove:" => {
             let (from, to) = path.split_once('|').unwrap_or((path, path));
-            ide_ui_files::selftest::rename(&handle, &remote.base.join(from), &remote.base.join(to))
+            ide_ui_files::probe::rename(&handle, &remote.base.join(from), &remote.base.join(to))
         }
-        _ => ide_ui_files::selftest::delete(&handle, &remote.base.join(path)),
+        _ => ide_ui_files::probe::delete(&handle, &remote.base.join(path)),
     };
     say!("{step}{path}: asked {asked}");
 }

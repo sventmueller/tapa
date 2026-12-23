@@ -322,13 +322,16 @@ fn a_change_of_the_file_shows_in_the_window(mtm: MainThreadMarker) {
     crate::state::reload();
     settle();
     assert_eq!(blink().state() == NSControlStateValueOn, !on);
+    let fine = notice(&window);
     std::fs::write(&app().config_path, format!("{before}\n[cursor]\nblink = [\n")).expect("the settings file");
     crate::state::reload();
     settle();
+    let warned = notice(&window);
     assert!(
-        notice(&window).contains("TOML") || !notice(&window).is_empty(),
-        "the window warns of the broken file"
+        warned.len() > fine.len(),
+        "the window warns of the broken file: {warned}"
     );
+    assert_eq!(app().config().cursor.blink, !on, "the settings in force stay");
     close(&window, &before);
     assert_eq!(app().config().cursor.blink, on);
 }

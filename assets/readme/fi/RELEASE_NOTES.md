@@ -1,7 +1,7 @@
-## Agentit
-- Claude-välilehti, joka ei ole näkyvissä, ei enää pysäytä taustalla yhä käynnissä olevia komentoja ja agentteja; tähän asti Tapa saattoi lopettaa ne kolmen minuutin kuluttua.
-- Se, mitä kirjoitat Codexin työskennellessä, menee suoraan käynnissä olevaan vuoroon eikä odota sen päättymistä, kuten Claude Codessa.
-- Viestit, joita ei ole vielä lähetetty, ja syöttökentän luonnos säilyvät, kun lopetat Tapan, ja ovat taas paikallaan seuraavalla käynnistyskerralla.
-- Ennen kuin istunto käynnistyy uudelleen, kuten sandbox-kytkimestä tai takaisinkelauksesta, Tapa kysyy, jos taustalla on vielä komentoja tai agentteja käynnissä.
-- Lähetyspainike toimii myös sanelun aikana: se lopettaa sanelun ja lähettää tekstin heti, kun se on valmis.
-- Tarkistettu versioilla Claude Code 2.1.352, Codex 0.179.0 ja OpenCode 2.6.4.
+- Nykyisellä iPhone-apilla voit painaa Tapan päätteissä yksittäisiä näppäimiä, sijoittaa tekstiä ja keskeyttää ohjelmia Ctrl-C:llä. Kuva seuraa iCloudin kautta noin sekunnin viiveellä.
+- Päätteen sulkeminen iPhonessa sulkee sen nyt oikeasti, ja palautettu pääte avautuu siellä heti.
+- Vioittunut asetustiedosto ei enää palauta Tapaa oletusarvoihin, eikä Tapa enää korvaa omia asetuksiaan ja luetteloitaan, joita se ei pysty lukemaan.
+- Agentin työkalujen palauttamat kuvat, kuten näyttökuvat, näkyvät korttinsa alla ja avautuvat suurina.
+- Tallentaminen ei enää korvaa sitä, mitä toinen ohjelma, kuten agentti, kirjoitti samaan tiedostoon samalla hetkellä.
+- Git-määrityksissä asetettuja hookeja ei enää ajeta kansioissa, joihin et luota.
+- Tarkistettu Claude Code 2.1.357:n, Codex 0.180.0:n ja OpenCode 2.6.7:n kanssa.

@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
 
-use crate::{home, run, selftest, target_dir};
+use crate::{Error, files, home, run, selftest, target_dir};
 
 const REPOSITORY: &str = "https://github.com/ThomasDickey/esctest2";
 
@@ -30,7 +30,7 @@ enum Outcome {
     Skipped,
 }
 
-pub(crate) fn main(args: &[String]) -> Result<(), String> {
+pub(crate) fn main(args: &[String]) -> Result<(), Error> {
     let value = |name: &str| {
         args.iter()
             .position(|arg| arg == name)
@@ -65,22 +65,22 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-fn checkout() -> Result<PathBuf, String> {
+fn checkout() -> Result<PathBuf, Error> {
     let source = home().join(".cache/tapa-tools/src/esctest2");
     if !source.join("esctest/esctest.py").exists() {
-        std::fs::create_dir_all(source.parent().unwrap_or(&source)).map_err(|e| e.to_string())?;
+        crate::files::create_dir_all(source.parent().unwrap_or(&source))?;
         run(Command::new("git").args(["clone", "-q", REPOSITORY]).arg(&source))?;
     }
     Ok(source)
 }
 
-fn run_in_app(checkout: &Path, include: &str) -> Result<BTreeMap<String, Outcome>, String> {
+fn run_in_app(checkout: &Path, include: &str) -> Result<BTreeMap<String, Outcome>, Error> {
     let dir = target_dir().join("esctest");
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    crate::files::create_dir_all(&dir)?;
     let config = dir.join("settings.toml");
     let settings = "version = 1\n[window]\ncolumns = 80\nrows = 25\nconfirm_close = false\n\
          [terminal]\nshell_integration = false\n[input]\nfield = false\n";
-    std::fs::write(&config, settings).map_err(|e| e.to_string())?;
+    crate::files::write(&config, settings)?;
     let log = dir.join("esctest.log");
     let done = dir.join("esctest.done");
     for stale in [&log, &done] {
@@ -92,7 +92,8 @@ fn run_in_app(checkout: &Path, include: &str) -> Result<BTreeMap<String, Outcome
             return Err(format!(
                 "{}: the self-test cannot type a path with commas or spaces",
                 path.display()
-            ));
+            )
+            .into());
         }
     }
     let command = format!(
@@ -104,7 +105,7 @@ fn run_in_app(checkout: &Path, include: &str) -> Result<BTreeMap<String, Outcome
     );
     let steps = format!("wait:1000,type:clear; {command}\\n,until:{}", done.display());
     selftest(&steps, false, Some(&config), Duration::from_secs(3600))?;
-    let text = std::fs::read_to_string(&log).map_err(|e| format!("{}: {e}", log.display()))?;
+    let text = files::read_to_string(&log)?;
     Ok(outcomes(&text))
 }
 

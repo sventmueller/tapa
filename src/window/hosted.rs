@@ -1,9 +1,9 @@
 //! The tabs whose views UI crates hand over through the workspace host (E21). Each view stays in its tab's window
 //! until the tab closes, as an agent's view that leaves its window for good ends its session.
 
-use ide_ui_common::workspace_host::{AgentStatus, TabId, TabKind};
 use std::rc::Rc;
 
+use ide_ui_common::workspace_host::{AgentStatus, TabId, TabKind, WorkspaceId};
 use objc2::rc::Retained;
 use objc2_app_kit::{NSColor, NSView};
 
@@ -21,16 +21,16 @@ pub(crate) struct HostedTab<'a> {
 impl Window {
     pub(crate) fn add_hosted(
         self: &Rc<Self>,
-        workspace: u64,
+        workspace: WorkspaceId,
         kind: TabKind,
         key: Option<String>,
         title: &str,
         view: Retained<NSView>,
-    ) -> Option<u64> {
+    ) -> Option<TabId> {
         let workspace = self.workspaces.get(workspace)?;
         let hosted = Hosted::new(kind, key, title, view, workspace.base.clone());
-        let tab = Rc::new(Tab::hosted(app().next_id(), hosted));
-        let anchor = workspace.tabs.borrow().selected_id().map(TabId::get);
+        let tab = Rc::new(Tab::hosted(TabId::new(app().next_id()), hosted));
+        let anchor = workspace.tabs.borrow().selected_id();
         if let Some(anchor) = anchor.and_then(|id| self.frames.of(id)) {
             self.sync_group_order(&anchor);
         }
@@ -39,7 +39,7 @@ impl Window {
         let in_front = self.selected_workspace().is_some_and(|front| front.id == workspace.id);
         if !in_front {
             // A workspace off screen takes the tab into its tab group only when it comes back.
-            workspace.select_tab(TabId::new(tab.id));
+            workspace.select_tab(tab.id);
         } else if !self.restoring.get() {
             self.select(tab.id);
         }
@@ -47,12 +47,12 @@ impl Window {
         Some(tab.id)
     }
 
-    pub(crate) fn hosted(self: &Rc<Self>, workspace: u64, tab: u64) -> Option<HostedTab<'_>> {
+    pub(crate) fn hosted(self: &Rc<Self>, workspace: WorkspaceId, tab: TabId) -> Option<HostedTab<'_>> {
         let tab = self.workspaces.hosted(workspace, tab)?;
         Some(HostedTab { window: self, tab })
     }
 
-    pub(crate) fn hosted_with_key(&self, workspace: u64, key: &str) -> Option<Rc<Tab>> {
+    pub(crate) fn hosted_with_key(&self, workspace: WorkspaceId, key: &str) -> Option<Rc<Tab>> {
         self.workspaces.hosted_with_key(workspace, key)
     }
 
@@ -123,11 +123,6 @@ impl HostedTab<'_> {
             hosted.set_key(key);
             self.window.tabs_changed();
         }
-    }
-
-    /// Without asking, as what runs in it asked for that.
-    pub(crate) fn close(&self) {
-        self.window.remove_tab(&self.tab, true);
     }
 }
 

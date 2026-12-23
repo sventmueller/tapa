@@ -1,0 +1,27 @@
+[package]
+name = "term-config-sync"
+version.workspace = true
+description = "The sync of the settings file between the user's Macs through a folder in iCloud Drive, a file per Mac"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ide-core.workspace = true
+ide-settings-sync.workspace = true
+ide-ui-common.workspace = true
+splat-i18n.workspace = true
+term-config.workspace = true
+block2.workspace = true
+objc2.workspace = true
+objc2-foundation.workspace = true
+serde_json.workspace = true
+toml_edit.workspace = true
+term-workspace-hack.workspace = true
+
+[dev-dependencies]
+ide-core = { workspace = true, features = ["testing"] }

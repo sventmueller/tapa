@@ -3,6 +3,8 @@
 
 use std::cell::Cell;
 
+use ide_ui_common::workspace_host::WindowId;
+
 #[must_use = "the flag is lowered as soon as this drops"]
 pub(super) struct Lowers<'a>(Option<&'a Cell<bool>>);
 
@@ -27,7 +29,7 @@ impl Drop for Lowers<'_> {
 
 /// Forgets the closing window of this id once dropped, so that a step of the closing that fails leaves no window
 /// behind that the app takes for open.
-pub(super) struct Forgets(pub(super) u64);
+pub(super) struct Forgets(pub(super) WindowId);
 
 impl Drop for Forgets {
     fn drop(&mut self) {

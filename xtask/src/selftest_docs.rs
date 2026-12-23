@@ -1,7 +1,7 @@
 //! The self-test's steps as the app's table `src/selftest/table.rs` has them, for `cargo xtask selftest --list` and
 //! the paragraph of CLAUDE.md between its markers, which `cargo xtask selftest-docs` writes and a test keeps current.
 
-use crate::root;
+use crate::{Error, files, root};
 
 macro_rules! steps {
     ($($group:literal { $($usage:literal => $run:expr, $help:literal;)* })*) => {
@@ -52,12 +52,12 @@ fn paragraph() -> String {
     out
 }
 
-fn rewrite(text: &str) -> Result<String, String> {
+fn rewrite(text: &str) -> Result<String, Error> {
     let (Some(begin), Some(end)) = (text.find(BEGIN), text.find(END)) else {
-        return Err(format!("CLAUDE.md lacks the markers {BEGIN} and {END}"));
+        return Err(format!("CLAUDE.md lacks the markers {BEGIN} and {END}").into());
     };
     if end < begin {
-        return Err(format!("{END} comes before {BEGIN} in CLAUDE.md"));
+        return Err(format!("{END} comes before {BEGIN} in CLAUDE.md").into());
     }
     Ok(format!(
         "{}{}{}",
@@ -67,9 +67,9 @@ fn rewrite(text: &str) -> Result<String, String> {
     ))
 }
 
-pub(crate) fn main(args: &[String]) -> Result<(), String> {
+pub(crate) fn main(args: &[String]) -> Result<(), Error> {
     let path = root().join("CLAUDE.md");
-    let text = std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let text = files::read_to_string(&path)?;
     let wanted = rewrite(&text)?;
     if args.iter().any(|arg| arg == "--check") {
         return if wanted == text {
@@ -82,7 +82,7 @@ pub(crate) fn main(args: &[String]) -> Result<(), String> {
         };
     }
     if wanted != text {
-        std::fs::write(&path, wanted).map_err(|e| format!("{}: {e}", path.display()))?;
+        files::write(&path, wanted)?;
     }
     println!("selftest-docs: {} steps in CLAUDE.md", STEPS.len());
     Ok(())

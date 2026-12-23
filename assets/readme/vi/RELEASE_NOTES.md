@@ -1,7 +1,7 @@
-## Tác nhân
-- Thẻ Claude không hiển thị không còn dừng các lệnh và tác nhân vẫn đang chạy nền; trước đây Tapa có thể kết thúc chúng sau ba phút.
-- Những gì bạn viết trong khi Codex làm việc sẽ vào thẳng lượt đang chạy thay vì đợi lượt đó kết thúc, giống như với Claude Code.
-- Những tin nhắn chưa gửi đi và bản nháp trong ô nhập vẫn được giữ lại khi bạn thoát Tapa và xuất hiện lại ở lần khởi động sau.
-- Trước khi một phiên khởi động lại, như khi chuyển sandbox hoặc tua lại, Tapa sẽ hỏi nếu vẫn còn lệnh hoặc tác nhân chạy nền.
-- Nút gửi cũng hoạt động trong khi đọc chính tả: nút này kết thúc việc đọc chính tả và gửi văn bản ngay khi có.
-- Đã kiểm tra với Claude Code 2.1.352, Codex 0.179.0 và OpenCode 2.6.4.
+- Với ứng dụng iPhone hiện tại, bạn có thể nhấn từng phím trong terminal của Tapa, dán văn bản và dừng chương trình bằng Ctrl-C. Hình ảnh đến qua iCloud với độ trễ khoảng một giây.
+- Đóng terminal trên iPhone giờ thực sự đóng nó, và terminal được khôi phục sẽ mở ngay tại đó.
+- Tệp cài đặt bị hỏng không còn đưa Tapa về giá trị mặc định, và Tapa không còn ghi đè các cài đặt và danh sách của chính mình mà nó không đọc được.
+- Hình ảnh do công cụ của tác nhân trả về, chẳng hạn ảnh chụp màn hình, hiển thị bên dưới thẻ của chúng và có thể mở lớn.
+- Việc lưu không còn ghi đè những gì chương trình khác, chẳng hạn một tác nhân, đã ghi vào cùng tệp tại cùng thời điểm.
+- Các hook được đặt trong cấu hình Git không còn chạy trong những thư mục mà bạn không tin cậy.
+- Đã kiểm tra với Claude Code 2.1.357, Codex 0.180.0 và OpenCode 2.6.7.

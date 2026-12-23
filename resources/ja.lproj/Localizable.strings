@@ -53,6 +53,7 @@
 "Achsen:" = "軸：";
 "Adresse" = "アドレス";
 "Adresse des Links:" = "リンクのアドレス:";
+"Adresse für andere Sitzungen" = "ほかのセッション用のアドレス";
 "Adresse nach der Anmeldung" = "サインイン後のアドレス";
 "Adresse nicht unterstützt" = "アドレスはサポートされていません";
 "Agent" = "エージェント";
@@ -145,8 +146,10 @@
 "Archivieren" = "アーカイブ";
 "Archiviert die Sitzung und schließt den Tab" = "セッションをアーカイブしてタブを閉じます";
 "Art" = "種類";
+"Art der Sitzung" = "セッションの種類";
 "Auch den Branch {} löschen" = "ブランチ{}も削除";
 "Auch den Verlauf, verschlüsselt" = "スクロールバックも（暗号化）";
+"Auf claude.ai verbinden" = "claude.aiで接続";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Macでエラーが発生しました。";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Macではすでに変更がステージされています。そちらでコミットしてください。";
 "Auf dem Server ausführen" = "サーバで実行";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "ローカルモデルがインストールされていません。設定の“音声入力”でダウンロードしてください。";
 "Das lässt sich hier nicht umschalten." = "ここではオン/オフを切り替えられません。";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "次に押したショートカットを使用します。Escapeでキャンセル";
+"Das sind zu viele Tasten auf einmal." = "一度に送るキーが多すぎます。";
 "Datei außerhalb des Projekts" = "プロジェクト外のファイル";
 "Datei behalten" = "ファイルを残す";
 "Datei löschen" = "ファイルを削除";
@@ -393,19 +397,28 @@
 "Denktiefe" = "思考の深さ";
 "Der Abschnitt ließ sich nicht vormerken." = "ハンクをステージできませんでした。";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "ハンク、最後のコミット、またはステージ済みの変更がその間に変更されました。";
+"Der Agent arbeitet noch." = "エージェントはまだ作業中です。";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "エージェントはまだ作業中です。完了してから戻してください。";
 "Der Agent beantwortet noch die letzte Frage." = "エージェントはまだ前の質問に応答しています。";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "エージェントが{}に時間内に応答しませんでした。";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "エージェントはまだ変更を確認していません";
 "Der Agent hat die Antwort nicht angenommen." = "エージェントが回答を受け付けませんでした。";
+"Der Agent hat die Nachricht nicht angenommen." = "エージェントがメッセージを受け付けませんでした。";
 "Der Agent ist fertig." = "エージェントの作業が完了しました。";
+"Der Agent ist nicht erreichbar." = "エージェントに接続できません。";
 "Der Agent ist nicht gestartet: {}" = "エージェントが起動しませんでした: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "エージェントは停止せずにリクエストを拒否できません。";
+"Der Agent kennt die Einstellung {} nicht." = "エージェントは設定“{}”を認識していません。";
 "Der Agent meldet keine Anmeldung." = "エージェントはサインインを報告していません。";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "エージェントはプロジェクトについて学んだことを自分で記憶します。";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "エージェントは現在これ以上リクエストを受け付けません。";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "エージェントが停止に反応しません。もう一度停止すると終了します。次のメッセージで会話が続きます。";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "エージェントが停止に反応しません。もう一度停止すると終了します。その後、このエージェントは会話を続けられませんが、会話は表示されたままになります。";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "エージェントはプロトコルバージョン{}を使用していますが、このアプリはバージョン1です";
 "Der Agent verlangt eine Anmeldung." = "エージェントがサインインを求めています。";
 "Der Agent wartet auf deine Antwort." = "エージェントが応答を待っています。";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "エージェントを終了しました。次のメッセージで会話が続きます。";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "エージェントを終了しました。この会話は続けられません。次のメッセージで新しい会話が始まります。";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "コミットメッセージ用のプロバイダにはキーが必要です。設定の“エージェント”で入力してください。";
 "Der Anbieter hat den Schlüssel abgelehnt" = "プロバイダがキーを拒否しました";
 "Der Anbieter hat die Anfrage abgelehnt" = "プロバイダが要求を拒否しました";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "作業指示が対応を待っています。";
 "Der Befehl ist inzwischen beendet." = "コマンドはすでに終了しました。";
 "Der Befehl kam zu spät auf dem Mac an." = "コマンドがMacに届くのが遅すぎました。";
+"Der Befehl ließ sich nicht vollständig lesen" = "コマンドを最後まで読み取れませんでした";
 "Der Befehl startete nicht: {}" = "コマンドが起動しませんでした: {}";
+"Der Befehl „{}“" = "コマンド“{}”";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "レポートはこのMacの{}にあります。何も送信されていません。";
 "Der Bericht ließ sich nicht senden." = "レポートを送信できませんでした。";
 "Der Branch fehlt." = "ブランチがありません。";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "このコンピュータは~/.local/stateからプログラムを実行しません。フォルダが“noexec”でマウントされている可能性があります。";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "リモートがプッシュを拒否しました。まずリモートの新しいコミットをプルしてください。";
 "Der Remote ist nicht erreichbar." = "リモートに接続できません。";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "コミットメッセージの残りを読み込めませんでした。{}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Claude ConsoleのキーはこのMacのキーチェーンに残ります。";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "このキーではこのモデルまたは機能を使用できません";
 "Der Schlüssel fehlt" = "キーがありません";
+"Der Schlüssel ließ sich nicht sichern: {}" = "キーを保存できませんでした: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "platform.openai.comのキーはこのMacのキーチェーンに残り、Codexにはこのアカウントのフォルダにそのコピーが渡されます。";
 "Der Schlüsselbund lehnt ab: {}" = "キーチェーンが拒否しました: {}";
 "Der Server antwortet nicht." = "サーバが応答しません。";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "サーバはこのセッションを実行していません。";
 "Der Server hat zu lange nicht geantwortet." = "サーバの応答に時間がかかりすぎました。";
 "Der Server ist nicht erreichbar." = "サーバに接続できません。";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "サーバがアプリより古いため、配信が不明なままのメッセージは再送されません。";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "サーバはこのコマンドを認識できません。サーバをアップデートしてください。";
 "Der Server spricht eine andere Protokollversion als diese App." = "サーバはこのアプリと異なるプロトコルバージョンを使用しています。";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Macで状態が変わりました。再読み込みしてください。";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "スタッシュの適用で競合が発生したため、スタッシュは保持されます。";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "その間にスタッシュが変更されました。リストをもう一度確認してから、やり直してください。";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "スタッシュにはディスク上の内容しか含まれません。変更が含まれるように、先に保存してください。";
+"Der Text darf keine Steuerzeichen enthalten." = "テキストに制御文字を含めることはできません。";
 "Der Text ist zu lang für eine Datei vom iPhone." = "iPhoneから作成するファイルとしてはテキストが長すぎます。";
 "Der Thread bietet diesen Modus nicht an." = "このスレッドではこのモードを選べません。";
 "Der Thread hat keinen Speicherort." = "スレッドの保存場所がありません。";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "{} へのサインインに失敗しました。";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "{} へのサインインに失敗しました: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "リモートへのサインインに失敗しました。";
+"Die Antwort auf {} passt nicht zum Formular." = "“{}”への回答がフォームに合いません。";
 "Die Antwort brach vor ihrem Ende ab" = "応答が最後まで届く前に途切れました";
 "Die Antwort des Anbieters war nicht lesbar" = "プロバイダの応答を読み取れませんでした";
 "Die Antwort hat ihre Längengrenze erreicht." = "応答が長さの上限に達しました。";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "このファイルは Mac 上で未保存の変更がある状態で開かれています。";
 "Die Datei ist auf dem Server schreibgeschützt." = "このファイルはサーバ上で読み出し専用です。";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "ファイルは除外されており、Macに残ります。";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "ファイルが破損しているため、修復するまで変更されません。";
 "Die Datei ist binär." = "ファイルはバイナリです。";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "このファイルはサーバのコピーで、サーバへの接続は開いていません。";
 "Die Datei ist gerade belegt." = "ファイルは現在使用中です。";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "ファイルがリポジトリにありません。";
 "Die Datei ließ sich nicht löschen." = "ファイルを削除できませんでした。";
 "Die Datei lässt sich gerade nicht lesen." = "現在ファイルを読み込めません。";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "ファイルを読み込めないため、変更されません。";
 "Die Datei oder der Ordner existiert nicht." = "ファイルまたはフォルダが存在しません。";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "このファイルではプロファイルが[[profile]]テーブルとして記述されていません。テキストエディタで変更してください。";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "ファイルはより新しいバージョンのものなので、変更されません。";
 "Die Datei wurde inzwischen außerhalb geändert." = "ファイルはその間にほかの場所で変更されました。";
 "Die Eingabe des Modells war kein gültiges JSON." = "モデルの入力が有効なJSONではありませんでした。";
+"Die Einstellung ließ sich nicht sichern." = "設定を保存できませんでした。";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "設定ファイルが有効なTOMLではないため、変更されません：{}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "設定ファイルを読み込めません：{}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "設定ファイルに書き込めません：{}";
 "Die Fassung lässt sich nicht lesen." = "バージョンを読み込めません。";
 "Die Frage wurde abgebrochen." = "質問はキャンセルされました。";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "権限の要求を最後まで読み取れませんでした";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "接続先が接続を拒否しました。";
 "Die Installation wurde nicht bestätigt." = "インストールは確認されませんでした。";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "ファイルのエンコーディングが不明なため、保存されることはありません。";
 "Die Kopie von {} hält an" = "{} のコピーを一時停止しています";
+"Die Liste ist unvollständig oder veraltet. {}" = "リストが不完全か古くなっています。{}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "応答の長さの上限により入力が切り捨てられたため、何も実行されませんでした。";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "メッセージをこのMacに保存できなかったため、送信されませんでした。空き容量を確認して、もう一度送信してください。";
 "Die Pipeline ist fehlgeschlagen." = "パイプラインが失敗しました。";
 "Die Regel ist leer." = "ルールが空です。";
 "Die Regel ließ sich nicht entfernen." = "ルールを削除できませんでした。";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "このエージェントはセッションを続行できません。";
 "Dieser Agent nimmt keine Berichte an." = "このエージェントはレポートを受け付けません。";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "このエディタにはファイルの最後のコピーがあります。“保存”で復元されます。";
+"Dieser Eintrag braucht eine neuere Version der App." = "この項目には、より新しいバージョンのアプリが必要です。";
 "Dieser Hook lässt sich hier nicht ändern." = "このフックはここでは変更できません。";
 "Dieser Mac" = "このMac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "このフォルダはまだGitでバージョン管理されていません。";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "設定…";
 "Einstellungsdatei:" = "設定ファイル：";
 "Einstellungsdateien" = "設定ファイル";
+"Einstellungsquellen" = "設定の取得元";
 "Ende" = "終了";
 "Entfernen" = "削除";
 "Entfernen …" = "削除…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "メッセージを書くための変更がありません。";
 "Es gibt schon ein Profil „{}“." = "プロファイル「{}」はすでに存在します。";
 "Etwa {}" = "例: {}";
+"Experimentell" = "試験的";
 "Experimentelle Funktionen" = "実験的な機能";
 "Experimentelle Funktionen ein- und ausschalten" = "実験的な機能のオン/オフ";
 "Exportieren" = "書き出す";
@@ -814,6 +843,7 @@
 "Gedacht" = "思考済み";
 "Gedacht · {}" = "思考済み · {}";
 "Gedächtnis und Anweisungen" = "メモリと指示";
+"Gedächtnisordner öffnen" = "メモリフォルダを開く";
 "Geerbt aus den allgemeinen Einstellungen" = "一般設定から継承";
 "Geerbt von „{}“" = "「{}」から継承";
 "Geerbt: {}" = "継承：{}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "常に許可…";
 "Immer erlauben: {}" = "常に許可: {}";
 "In Arbeit" = "進行中";
+"In Entwicklung" = "開発中";
 "In Splat öffnen" = "Splatで開く";
 "In Standardbrowser öffnen" = "デフォルトのブラウザで開く";
 "In UTF-8 umwandeln (bisher {})" = "UTF-8に変換（現在: {}）";
@@ -946,8 +977,11 @@
 "Installiert" = "インストール済み";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "インストールしました。これらのAppはまだサインインが必要です: {}";
 "Installiert: Version {}" = "インストール済み: バージョン{}";
+"Interaktiv" = "対話型";
 "Ja" = "はい";
+"Jede Verwendung von {}" = "{}のすべての使用";
 "Jede Zeile läuft sofort als eigener Befehl." = "各行はすぐにそれぞれ個別のコマンドとして実行されます。";
+"Jeder Befehl, der mit „{}“ beginnt" = "“{}”で始まるすべてのコマンド";
 "Jetzt neu starten" = "今すぐ再起動";
 "Kann" = "できること";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{}のAPIキーがありません。設定の“音声入力”で入力してください。";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "読み込みを停止";
 "Lange Zeilen umbrechen" = "長い行を折り返す";
 "Laufende Programme beenden?" = "実行中のプログラムを終了しますか？";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "実行中のターミナル、エージェント、作業指示もサーバと一緒に終了します。";
 "Laufzeit" = "実行時間";
 "Leer bleibt der Name des Ordners." = "空のままにするとフォルダの名前が使われます。";
 "Leeren" = "消去";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "ステージされていない変更は失われ、追跡されていないファイルはゴミ箱に入れられます。";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "ステージされていない変更は失われ、追跡されていないファイルとフォルダはゴミ箱に入れられます。";
 "Nicht vorhanden" = "インストールされていません";
+"Nichts gefunden" = "見つかりません";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "何も送信されませんでした。シークレットのチェックに失敗しました（{}）。gitleaksを確認するか、“{}”で再インストールしてください。";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "何も送信されませんでした。{}にシークレットが含まれている可能性があります。";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "何も送信されませんでした。{}にシークレットが含まれている可能性があります（{}）。";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "既知のコマンドはまだありません";
 "Noch keine Sitzung" = "セッションはまだありません";
 "Noch keine Suche" = "まだ検索していません";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "まだ準備ができていません。Codexはいくつかの会話の後に学習します。";
 "Noch nicht geladen" = "まだ読み込まれていません";
 "Noch nichts zu verdichten." = "圧縮するものはまだありません。";
 "Nummerierte Liste" = "番号付きリスト";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "次の一致";
 "Nächstes Lesezeichen" = "次のブックマーク";
 "OK" = "OK";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "エージェントがメッセージを受け付けたかどうかは不明です。再送信する前に会話を確認してください。";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "コマンドが実行されたかどうかは不明です。";
 "Ob die Nachricht ankam, bleibt unklar." = "メッセージが届いたかどうかは不明です。";
 "Oben" = "上";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "ルールを削除";
 "Regel gespeichert" = "ルールを保存しました";
 "Regel hinzufügen" = "ルールを追加";
+"Regel „{}“ entfernen?" = "ルール“{}”を削除しますか?";
 "Regeln, was der Agent ohne Frage darf" = "エージェントが確認なしで実行できることのルール";
 "Register laden" = "レジストリを読み込む";
 "Register wird geladen …" = "レジストリを読み込み中…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "送信…";
 "Sequenzdiagramm" = "シーケンス図";
 "Server entfernen" = "サーバを削除";
+"Server für den Auto-Modus" = "自動モードのサーバ";
 "Server hinzufügen …" = "サーバを追加…";
 "Server nicht gefunden" = "サーバが見つかりません";
 "Server passt nicht zur App" = "サーバがアプリと合いません";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "セッションの保持期間（日）";
 "Sitzungen laden" = "セッションの読み込み";
 "Sitzungen:" = "セッション：";
+"Sitzungs-ID" = "セッションID";
 "Skills" = "スキル";
 "Skills ein- und ausschalten" = "スキルのオン/オフ";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "言語";
 "Sprache:" = "言語:";
 "Sprachserver" = "言語サーバ";
-"Später" = "あとで";
+"Stabil" = "安定版";
 "Stand" = "状態";
 "Stand im letzten Commit" = "最後のコミットでの状態";
 "Standard" = "デフォルト";
+"Standard (empfohlen)" = "デフォルト（推奨）";
 "Standardmodell" = "デフォルトのモデル";
 "Standardprofil für neue Sitzungen" = "新規セッションのデフォルトプロファイル";
 "Start" = "開始";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "ビジュアル 矩形";
 "VISUELL ZEILE" = "ビジュアル 行";
 "Verbieten" = "拒否";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "ブラウザでサーバを接続してから、ここで“再接続”をクリックしてください。";
 "Verbinde mit {} …" = "{} に接続中…";
 "Verbinden" = "接続";
 "Verbindet …" = "接続中…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "語彙:";
 "Vollbildmodus aktivieren" = "フルスクリーンにする";
 "Voller Zugriff" = "フルアクセス";
+"Vom Agenten nicht gemeldet" = "エージェントからの報告なし";
 "Vom iPhone vertraut" = "iPhoneから信頼済み";
 "Von AI erstellt, bitte prüfen" = "AIによる作成。確認してください";
 "Von Tests ausgeführt" = "テストで実行済み";
@@ -1694,6 +1736,7 @@
 "Wartet" = "待機中";
 "Wartet auf dich" = "応答待ち";
 "Wartet: {}" = "キュー内: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "現在、サーバは実行中のものをすべて確認できません。再起動するとそれらは終了します。";
 "Was den Kontext füllt" = "コンテキストを占めているもの";
 "Was der Thread „{}“ geändert hat" = "スレッド“{}”が変更した内容";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "プロジェクトで「常に許可」により Claude に許可した内容です。ACP エージェントはルールを自身で保存し、App からは表示も削除もできません。";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "その他のコミット操作";
 "Weitere Elemente" = "その他の要素";
 "Weitere Ordner" = "その他のフォルダ";
+"Weitere anzeigen ({})" = "さらに表示（{}）";
 "Weitere {} Zeilen zeigen" = "さらに{}行を表示";
 "Weitersuchen" = "次を検索";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "どのプロバイダからサインアウトするかが不明です。ターミナルで“opencode auth logout”を使ってサインアウトしてください。";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "システムと同じ";
 "Wie der Anbieter" = "プロバイダのデフォルト";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "{}のWebページの構成は不明です。独自のGitHubまたはGitLabサーバの場合は、CI設定のホストルールが役立ちます。";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "{}のWebページの構成は不明です。独自のGitHub、GitLab、ForgejoまたはGiteaサーバの場合は、CI設定のホストルールが役立ちます。";
 "Wiederherstellen" = "復元";
 "Wiederherstellen fehlgeschlagen" = "復元できませんでした";
 "Wiederherstellen:" = "復元：";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "リクエストが多すぎるため、プロバイダが速度を制限しています";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "現在、待機中のファイル操作が多すぎます。変更は保存されておらず、エディタに残っています。";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "現在、待機中のファイル操作が多すぎます。しばらくしてからもう一度お試しください。";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "質問がどのサブエージェントのものか特定できませんでした。({})";
 "Zugangs-Token" = "アクセストークン";
 "Zuletzt gemeldet: {}" = "前回の報告: {}";
 "Zum Anfang" = "先頭へスクロール";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}、{}行追加（+）、{}行削除（−）";
 "{}, {} Einträge" = "{}、{}件";
 "{}, {} · {}" = "{}、{} · {}";
+"{},{} Mio." = "{}.{}M";
+"{},{} Mrd." = "{}.{}B";
 "{}: Erlaubnis nötig" = "{}: 許可が必要です";
 "{}: aus für {}" = "{}: {}ではオフ";
 "{}: im Schlüsselbund" = "{}: キーチェーン内";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}、{}";
 "{}:{} in {}" = "{}:{}（{}内）";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "古いターンを圧縮して要約にする";
-"Älterer Server" = "古いサーバ";
 "Ändern …" = "変更…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "プロジェクト内のファイルを変更し、プロジェクト外への書き込みやネットワークアクセスの前に確認します。";
 "Änderungen" = "変更";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "“{}”はhttpまたはhttpsのアドレスではありません。";
 "„{}“ ist nicht zusammengeführt." = "“{}”はマージされていません。";
 "„{}“ liegt außerhalb des Repositorys." = "“{}”はリポジトリの外にあります。";
+"„{}“ liegt in der Zwischenablage." = "“{}”をクリップボードにコピーしました。";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}”をゴミ箱に入れられませんでした: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "“{}”は{}で保存できません。その文字を削除するか、ファイルをUTF-8に変換してください。";
 "„{}“ lässt sich nicht als {} lesen." = "“{}”を{}として読み込めません。";

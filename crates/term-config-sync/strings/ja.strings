@@ -1,0 +1,8 @@
+/* Japanese interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "同期できませんでした: {}。iCloud Driveへのアクセスを許可するか、フォルダを自分で選択してください。";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "同期を一時停止しました: 別のMacがより新しいバージョンを使用しています。このMacの{}をアップデートしてください。";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "同期しています。ウインドウサイズ、マイク、iPhone、プロファイルのコマンド・フォルダ・環境はこの Mac に残ります。";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud Driveがファイルへの書き込みを許可しませんでした";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud Driveが時間内に応答しませんでした";
+"iCloud Drive ist auf diesem Mac aus." = "このMacではiCloud Driveがオフです。";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "このMacではiCloud Driveがオフです。“システム設定”でオンにするか、フォルダを選択してください。";

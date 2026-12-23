@@ -53,6 +53,7 @@
 "Achsen:" = "Trục:";
 "Adresse" = "Địa chỉ";
 "Adresse des Links:" = "Địa chỉ liên kết:";
+"Adresse für andere Sitzungen" = "Địa chỉ cho các phiên khác";
 "Adresse nach der Anmeldung" = "Địa chỉ sau khi đăng nhập";
 "Adresse nicht unterstützt" = "Địa chỉ không được hỗ trợ";
 "Agent" = "Tác nhân";
@@ -145,8 +146,10 @@
 "Archivieren" = "Lưu trữ";
 "Archiviert die Sitzung und schließt den Tab" = "Lưu trữ phiên và đóng tab";
 "Art" = "Loại";
+"Art der Sitzung" = "Loại phiên";
 "Auch den Branch {} löschen" = "Xóa luôn nhánh {}";
 "Auch den Verlauf, verschlüsselt" = "Cả lịch sử cuộn, được mã hóa";
+"Auf claude.ai verbinden" = "Kết nối trên claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Đã xảy ra lỗi trên Mac.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Trên Mac đã có thay đổi được stage. Hãy commit ở đó.";
 "Auf dem Server ausführen" = "Chạy trên máy chủ";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Mô hình cục bộ chưa được cài đặt. Hãy tải về trong Cài đặt, mục Đọc chính tả.";
 "Das lässt sich hier nicht umschalten." = "Không thể bật/tắt mục này ở đây.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Dùng phím tắt được nhấn tiếp theo; Escape để hủy";
+"Das sind zu viele Tasten auf einmal." = "Quá nhiều phím cùng một lúc.";
 "Datei außerhalb des Projekts" = "Tệp nằm ngoài dự án";
 "Datei behalten" = "Giữ tệp";
 "Datei löschen" = "Xóa tệp";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Mức độ suy nghĩ";
 "Der Abschnitt ließ sich nicht vormerken." = "Không thể stage khối thay đổi.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "Khối thay đổi, commit gần nhất hoặc các thay đổi đã stage đã thay đổi trong lúc đó.";
+"Der Agent arbeitet noch." = "Tác nhân vẫn đang làm việc.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Tác nhân vẫn đang làm việc. Hãy khôi phục khi nó xong.";
 "Der Agent beantwortet noch die letzte Frage." = "Tác nhân vẫn đang trả lời câu hỏi trước.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Tác nhân không phản hồi {} kịp thời.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "Tác nhân chưa xác nhận thay đổi";
 "Der Agent hat die Antwort nicht angenommen." = "Tác nhân không nhận câu trả lời.";
+"Der Agent hat die Nachricht nicht angenommen." = "Tác nhân không nhận tin nhắn.";
 "Der Agent ist fertig." = "Tác nhân đã xong.";
+"Der Agent ist nicht erreichbar." = "Không thể kết nối với tác nhân.";
 "Der Agent ist nicht gestartet: {}" = "Tác nhân chưa khởi động: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Tác nhân không thể từ chối yêu cầu mà không dừng lại.";
+"Der Agent kennt die Einstellung {} nicht." = "Tác nhân không biết cài đặt {}.";
 "Der Agent meldet keine Anmeldung." = "Tác nhân không báo cáo việc đăng nhập.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Tác nhân tự ghi nhớ những gì nó học được về dự án.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Hiện tác nhân không nhận thêm yêu cầu.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "Tác nhân không phản hồi khi dừng. Hãy dừng thêm một lần nữa để kết thúc tác nhân. Tin nhắn tiếp theo sẽ tiếp tục cuộc hội thoại.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "Tác nhân không phản hồi khi dừng. Hãy dừng thêm một lần nữa để kết thúc tác nhân. Sau đó tác nhân này không thể tiếp tục cuộc hội thoại; cuộc hội thoại vẫn hiển thị.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Tác nhân dùng giao thức phiên bản {}, ứng dụng này dùng phiên bản 1";
 "Der Agent verlangt eine Anmeldung." = "Tác nhân yêu cầu bạn đăng nhập.";
 "Der Agent wartet auf deine Antwort." = "Tác nhân đang chờ câu trả lời của bạn.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "Tác nhân đã được kết thúc. Tin nhắn tiếp theo sẽ tiếp tục cuộc hội thoại.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "Tác nhân đã được kết thúc. Tác nhân không thể tiếp tục cuộc hội thoại này; tin nhắn tiếp theo sẽ bắt đầu một cuộc hội thoại mới.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Nhà cung cấp cho thông điệp commit cần khóa; hãy nhập khóa trong Cài đặt, mục “Tác nhân”.";
 "Der Anbieter hat den Schlüssel abgelehnt" = "Nhà cung cấp đã từ chối khóa";
 "Der Anbieter hat die Anfrage abgelehnt" = "Nhà cung cấp đã từ chối yêu cầu";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "Phiếu công việc đang chờ bạn.";
 "Der Befehl ist inzwischen beendet." = "Lệnh đã kết thúc trong lúc đó.";
 "Der Befehl kam zu spät auf dem Mac an." = "Lệnh đến Mac quá muộn.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Không thể đọc toàn bộ lệnh";
 "Der Befehl startete nicht: {}" = "Lệnh không khởi động được: {}";
+"Der Befehl „{}“" = "Lệnh “{}”";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Báo cáo nằm trên máy Mac này tại {}; chưa có gì được gửi.";
 "Der Bericht ließ sich nicht senden." = "Không thể gửi báo cáo.";
 "Der Branch fehlt." = "Thiếu nhánh.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Máy tính không chạy chương trình từ ~/.local/state; có lẽ thư mục được gắn với “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Remote đã từ chối push. Hãy pull các commit mới của remote trước.";
 "Der Remote ist nicht erreichbar." = "Không thể kết nối với remote.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "Không thể đọc phần còn lại của thông điệp commit. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Khóa từ Claude Console vẫn nằm trong Chuỗi khóa của máy Mac này.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Khóa không được phép dùng mô hình hoặc tính năng này";
 "Der Schlüssel fehlt" = "Thiếu khóa";
+"Der Schlüssel ließ sich nicht sichern: {}" = "Không thể lưu khóa: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Khóa từ platform.openai.com vẫn nằm trong Chuỗi khóa của máy Mac này, và Codex nhận một bản sao trong thư mục của tài khoản này.";
 "Der Schlüsselbund lehnt ab: {}" = "Chuỗi khóa từ chối: {}";
 "Der Server antwortet nicht." = "Máy chủ không phản hồi.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "Máy chủ không còn chạy phiên này.";
 "Der Server hat zu lange nicht geantwortet." = "Máy chủ mất quá nhiều thời gian để phản hồi.";
 "Der Server ist nicht erreichbar." = "Không thể kết nối với máy chủ.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Máy chủ cũ hơn ứng dụng: tin nhắn chưa rõ đã được gửi hay chưa sẽ không được gửi lại.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Máy chủ không nhận ra lệnh này. Hãy cập nhật máy chủ.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Máy chủ dùng phiên bản giao thức khác với ứng dụng này.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Trạng thái đã thay đổi trên Mac. Hãy tải lại.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash được giữ lại vì việc áp dụng gặp xung đột.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash đã thay đổi trong lúc đó. Hãy xem lại danh sách và thử lại.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash chỉ thấy những gì có trên ổ đĩa. Hãy lưu trước để bao gồm các thay đổi của bạn.";
+"Der Text darf keine Steuerzeichen enthalten." = "Văn bản không được chứa ký tự điều khiển.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Văn bản quá dài cho một tệp từ iPhone.";
 "Der Thread bietet diesen Modus nicht an." = "Luồng không có chế độ này.";
 "Der Thread hat keinen Speicherort." = "Luồng không có nơi lưu trữ.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Đăng nhập vào {} thất bại.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Đăng nhập vào {} thất bại: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Đăng nhập vào remote không thành công.";
+"Die Antwort auf {} passt nicht zum Formular." = "Câu trả lời cho {} không khớp với biểu mẫu.";
 "Die Antwort brach vor ihrem Ende ab" = "Câu trả lời bị ngắt trước khi kết thúc";
 "Die Antwort des Anbieters war nicht lesbar" = "Không thể đọc câu trả lời của nhà cung cấp";
 "Die Antwort hat ihre Längengrenze erreicht." = "Câu trả lời đã đạt giới hạn độ dài.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Tệp đang mở trên máy Mac với các thay đổi chưa lưu.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Tệp chỉ đọc trên máy chủ.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Tệp bị loại trừ và ở lại trên Mac.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Tệp bị hỏng và được giữ nguyên cho đến khi bạn sửa tệp.";
 "Die Datei ist binär." = "Tệp là tệp nhị phân.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Tệp là bản sao từ máy chủ và không có kết nối nào đến máy chủ đang mở.";
 "Die Datei ist gerade belegt." = "Tệp hiện đang được sử dụng.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Tệp không nằm trong kho lưu trữ.";
 "Die Datei ließ sich nicht löschen." = "Không thể xóa tệp.";
 "Die Datei lässt sich gerade nicht lesen." = "Hiện không thể đọc tệp.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Không thể đọc tệp và tệp được giữ nguyên.";
 "Die Datei oder der Ordner existiert nicht." = "Tệp hoặc thư mục không tồn tại.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Tệp không ghi các hồ sơ dưới dạng bảng [[profile]]; vui lòng thay đổi trong trình sửa văn bản.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Tệp đến từ một phiên bản mới hơn và được giữ nguyên.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Trong lúc đó, tệp đã được thay đổi ở nơi khác.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Đầu vào của mô hình không phải là JSON hợp lệ.";
+"Die Einstellung ließ sich nicht sichern." = "Không thể lưu cài đặt.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Tệp cài đặt không phải là TOML hợp lệ và được giữ nguyên: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Không thể đọc tệp cài đặt: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Không thể ghi tệp cài đặt: {}";
 "Die Fassung lässt sich nicht lesen." = "Không thể đọc phiên bản.";
 "Die Frage wurde abgebrochen." = "Câu hỏi đã bị hủy.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "Không thể đọc toàn bộ yêu cầu cấp quyền";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Phía bên kia đã từ chối kết nối.";
 "Die Installation wurde nicht bestätigt." = "Cài đặt chưa được xác nhận.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Không rõ mã hóa của tệp; tệp không bao giờ được lưu.";
 "Die Kopie von {} hält an" = "Bản sao của {} đang tạm dừng";
+"Die Liste ist unvollständig oder veraltet. {}" = "Danh sách chưa đầy đủ hoặc đã cũ. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Giới hạn độ dài của câu trả lời đã cắt mất đầu vào; không có gì được chạy.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Không thể lưu tin nhắn trên máy Mac này nên tin nhắn chưa được gửi. Hãy kiểm tra dung lượng trống rồi gửi lại tin nhắn.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline đã thất bại.";
 "Die Regel ist leer." = "Quy tắc đang trống.";
 "Die Regel ließ sich nicht entfernen." = "Không thể xóa quy tắc.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Tác nhân này không thể tiếp tục một phiên.";
 "Dieser Agent nimmt keine Berichte an." = "Tác nhân này không nhận báo cáo.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Trình soạn thảo này giữ bản sao cuối cùng của tệp. “Lưu” sẽ khôi phục tệp.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Mục này cần phiên bản mới hơn của ứng dụng.";
 "Dieser Hook lässt sich hier nicht ändern." = "Không thể thay đổi hook này ở đây.";
 "Dieser Mac" = "Máy Mac này";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Thư mục này chưa được quản lý phiên bản bằng Git.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Cài đặt…";
 "Einstellungsdatei:" = "Tệp cài đặt:";
 "Einstellungsdateien" = "Tệp cài đặt";
+"Einstellungsquellen" = "Nguồn cài đặt";
 "Ende" = "Kết thúc";
 "Entfernen" = "Xóa";
 "Entfernen …" = "Xóa…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Không có thay đổi nào để viết thông điệp.";
 "Es gibt schon ein Profil „{}“." = "Hồ sơ “{}” đã tồn tại.";
 "Etwa {}" = "Ví dụ {}";
+"Experimentell" = "Thử nghiệm";
 "Experimentelle Funktionen" = "Tính năng thử nghiệm";
 "Experimentelle Funktionen ein- und ausschalten" = "Bật và tắt tính năng thử nghiệm";
 "Exportieren" = "Xuất";
@@ -814,6 +843,7 @@
 "Gedacht" = "Đã suy nghĩ";
 "Gedacht · {}" = "Đã suy nghĩ · {}";
 "Gedächtnis und Anweisungen" = "Bộ nhớ và hướng dẫn";
+"Gedächtnisordner öffnen" = "Mở thư mục bộ nhớ";
 "Geerbt aus den allgemeinen Einstellungen" = "Kế thừa từ cài đặt chung";
 "Geerbt von „{}“" = "Kế thừa từ “{}”";
 "Geerbt: {}" = "Kế thừa: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Luôn cho phép…";
 "Immer erlauben: {}" = "Luôn cho phép: {}";
 "In Arbeit" = "Đang thực hiện";
+"In Entwicklung" = "Đang phát triển";
 "In Splat öffnen" = "Mở trong Splat";
 "In Standardbrowser öffnen" = "Mở trong trình duyệt mặc định";
 "In UTF-8 umwandeln (bisher {})" = "Chuyển sang UTF-8 (hiện là {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Đã cài đặt";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Đã cài đặt. Các ứng dụng này vẫn cần đăng nhập: {}";
 "Installiert: Version {}" = "Đã cài đặt: phiên bản {}";
+"Interaktiv" = "Tương tác";
 "Ja" = "Có";
+"Jede Verwendung von {}" = "Mọi lần sử dụng {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Mỗi dòng sẽ chạy ngay như một lệnh riêng.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Mọi lệnh bắt đầu bằng “{}”";
 "Jetzt neu starten" = "Khởi động lại ngay";
 "Kann" = "Có thể";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Không có khóa API cho {}. Hãy nhập khóa trong Cài đặt, mục Đọc chính tả.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Dừng tải";
 "Lange Zeilen umbrechen" = "Ngắt dòng dài";
 "Laufende Programme beenden?" = "Kết thúc các chương trình đang chạy?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Các terminal, tác nhân và phiếu công việc đang chạy sẽ kết thúc cùng với nó.";
 "Laufzeit" = "Thời gian chạy";
 "Leer bleibt der Name des Ordners." = "Nếu để trống, tên thư mục sẽ được dùng.";
 "Leeren" = "Xóa sạch";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Các thay đổi chưa stage sẽ bị mất, các tệp chưa theo dõi sẽ được chuyển vào Thùng rác.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Các thay đổi chưa stage sẽ bị mất, các tệp và thư mục chưa theo dõi sẽ được chuyển vào Thùng rác.";
 "Nicht vorhanden" = "Chưa cài đặt";
+"Nichts gefunden" = "Không tìm thấy gì";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Chưa gửi gì: kiểm tra thông tin bí mật không thành công ({}). Hãy kiểm tra gitleaks hoặc cài đặt lại bằng “{}”.";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Chưa gửi gì: có thể có thông tin bí mật trong {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Chưa gửi gì: có thể có thông tin bí mật trong {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Chưa biết lệnh nào";
 "Noch keine Sitzung" = "Chưa có phiên nào";
 "Noch keine Suche" = "Chưa tìm kiếm";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Chưa sẵn sàng. Codex chỉ học sau một vài cuộc trò chuyện.";
 "Noch nicht geladen" = "Chưa tải";
 "Noch nichts zu verdichten." = "Chưa có gì để thu gọn.";
 "Nummerierte Liste" = "Danh sách Đánh số";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Kết quả khớp tiếp theo";
 "Nächstes Lesezeichen" = "Dấu trang tiếp theo";
 "OK" = "OK";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "Không rõ tác nhân đã nhận tin nhắn hay chưa. Hãy xem cuộc hội thoại trước khi gửi lại tin nhắn.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "Không rõ lệnh đã được thực hiện hay chưa.";
 "Ob die Nachricht ankam, bleibt unklar." = "Không rõ tin nhắn đã đến hay chưa.";
 "Oben" = "Trên";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Xóa quy tắc";
 "Regel gespeichert" = "đã lưu quy tắc";
 "Regel hinzufügen" = "Thêm quy tắc";
+"Regel „{}“ entfernen?" = "Xóa quy tắc “{}”?";
 "Regeln, was der Agent ohne Frage darf" = "Quy tắc về những gì tác nhân được làm mà không cần hỏi";
 "Register laden" = "Tải sổ đăng ký";
 "Register wird geladen …" = "Đang tải sổ đăng ký…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Gửi…";
 "Sequenzdiagramm" = "Sơ đồ tuần tự";
 "Server entfernen" = "Xóa máy chủ";
+"Server für den Auto-Modus" = "Máy chủ chế độ tự động";
 "Server hinzufügen …" = "Thêm máy chủ…";
 "Server nicht gefunden" = "Không tìm thấy máy chủ";
 "Server passt nicht zur App" = "Máy chủ không khớp với ứng dụng";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Giữ phiên (ngày)";
 "Sitzungen laden" = "Tải phiên";
 "Sitzungen:" = "Phiên:";
+"Sitzungs-ID" = "ID phiên";
 "Skills" = "Skill";
 "Skills ein- und ausschalten" = "Bật và tắt skill";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Ngôn ngữ";
 "Sprache:" = "Ngôn ngữ:";
 "Sprachserver" = "Máy chủ ngôn ngữ";
-"Später" = "Để sau";
+"Stabil" = "Ổn định";
 "Stand" = "Trạng thái";
 "Stand im letzten Commit" = "Như trong commit gần nhất";
 "Standard" = "Mặc định";
+"Standard (empfohlen)" = "Mặc định (khuyên dùng)";
 "Standardmodell" = "Mô hình mặc định";
 "Standardprofil für neue Sitzungen" = "Hồ sơ mặc định cho phiên mới";
 "Start" = "Bắt đầu";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "KHỐI VISUAL";
 "VISUELL ZEILE" = "DÒNG VISUAL";
 "Verbieten" = "Từ chối";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Kết nối máy chủ trong trình duyệt, sau đó bấm “Kết nối lại” tại đây.";
 "Verbinde mit {} …" = "Đang kết nối tới {}…";
 "Verbinden" = "Kết nối";
 "Verbindet …" = "Đang kết nối…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Từ vựng:";
 "Vollbildmodus aktivieren" = "Vào toàn màn hình";
 "Voller Zugriff" = "Toàn quyền truy cập";
+"Vom Agenten nicht gemeldet" = "Tác nhân không báo cáo";
 "Vom iPhone vertraut" = "Đã tin cậy từ iPhone";
 "Von AI erstellt, bitte prüfen" = "Do AI viết, hãy kiểm tra lại";
 "Von Tests ausgeführt" = "Được kiểm thử chạy";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Đang chờ";
 "Wartet auf dich" = "Đang chờ bạn";
 "Wartet: {}" = "Trong hàng đợi: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Hiện máy chủ không thể cho biết tất cả những gì đang chạy trong đó; khởi động lại sẽ kết thúc chúng.";
 "Was den Kontext füllt" = "Những gì chiếm ngữ cảnh";
 "Was der Thread „{}“ geändert hat" = "Những gì luồng “{}” đã thay đổi";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Những gì bạn đã cho phép Claude trong một dự án bằng “Luôn cho phép”. Tác nhân ACP tự lưu quy tắc của chúng, ở nơi ứng dụng không thể xem hay xóa.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Thao tác commit khác";
 "Weitere Elemente" = "Thành phần khác";
 "Weitere Ordner" = "Thư mục khác";
+"Weitere anzeigen ({})" = "Hiển thị thêm ({})";
 "Weitere {} Zeilen zeigen" = "Hiển thị thêm {} dòng";
 "Weitersuchen" = "Tìm tiếp";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Không rõ cần đăng xuất khỏi nhà cung cấp nào. Hãy đăng xuất bằng “opencode auth logout” trong Terminal.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Giống Hệ thống";
 "Wie der Anbieter" = "Theo nhà cung cấp";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Không rõ cấu trúc các trang web của {}. Với máy chủ GitHub hoặc GitLab của riêng bạn, một quy tắc máy chủ trong cài đặt CI sẽ giúp ích.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Không rõ cấu trúc các trang web của {}. Với máy chủ GitHub, GitLab, Forgejo hoặc Gitea của riêng bạn, một quy tắc máy chủ trong cài đặt CI sẽ giúp ích.";
 "Wiederherstellen" = "Khôi phục";
 "Wiederherstellen fehlgeschlagen" = "Khôi phục không thành công";
 "Wiederherstellen:" = "Khôi phục:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Quá nhiều yêu cầu, nhà cung cấp đang giới hạn tốc độ";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Hiện có quá nhiều thao tác tệp đang chờ. Các thay đổi của bạn chưa được lưu và vẫn nằm trong trình soạn thảo.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Hiện có quá nhiều thao tác tệp đang chờ. Hãy thử lại sau giây lát.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Không thể xác định câu hỏi thuộc về tác nhân phụ nào. ({})";
 "Zugangs-Token" = "Token truy cập";
 "Zuletzt gemeldet: {}" = "Báo cáo gần nhất: {}";
 "Zum Anfang" = "Cuộn lên đầu";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, {} dòng thêm (+), {} dòng xóa (−)";
 "{}, {} Einträge" = "{}, {} mục";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} Tr";
+"{},{} Mrd." = "{},{} T";
 "{}: Erlaubnis nötig" = "{}: cần quyền";
 "{}: aus für {}" = "{}: tắt cho {}";
 "{}: im Schlüsselbund" = "{}: trong Chuỗi khóa";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} trong {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Thu gọn các lượt cũ hơn thành bản tóm tắt";
-"Älterer Server" = "Máy chủ cũ hơn";
 "Ändern …" = "Thay đổi…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Thay đổi tệp trong dự án và hỏi trước khi ghi ra ngoài hoặc truy cập mạng.";
 "Änderungen" = "Thay đổi";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "“{}” không phải là địa chỉ http hoặc https.";
 "„{}“ ist nicht zusammengeführt." = "“{}” chưa được hợp nhất.";
 "„{}“ liegt außerhalb des Repositorys." = "“{}” nằm ngoài kho lưu trữ.";
+"„{}“ liegt in der Zwischenablage." = "“{}” đã ở trong bảng nhớ tạm.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "Không thể chuyển “{}” vào Thùng rác: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "Không thể lưu “{}” trong {}. Hãy xóa ký tự đó hoặc chuyển tệp sang UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "Không thể đọc “{}” dưới dạng {}.";

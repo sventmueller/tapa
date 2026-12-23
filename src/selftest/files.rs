@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
 
-use ide_ui_common::workspace_host::{TabId, TabKind};
+use ide_ui_common::workspace_host::TabKind;
 use ide_ui_workspaces::Panel;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSButton, NSTextField, NSView, NSWindow};
@@ -38,7 +38,7 @@ pub(super) fn editor_type(text: &str) {
         .and_then(|window| window.selected_workspace())
         .and_then(|workspace| editor_in_front(&workspace));
     match editor {
-        Some(editor) => ide_ui_editor::type_text(&editor, text),
+        Some(editor) => ide_ui_editor::probe::type_text(&editor, text),
         None => crate::selftest::fail("editortype: no editor in front"),
     }
 }
@@ -69,7 +69,7 @@ pub(super) fn files_step(name: &str) {
 }
 
 pub(super) fn git_views(name: &str) {
-    let (panels, built) = ide_ui_git::selftest::views_built();
+    let (panels, built) = ide_ui_git::probe::views_built();
     say!("gitviews {name}: {panels} panels, {built} with views");
 }
 
@@ -86,16 +86,16 @@ pub(super) fn git_panel_step(name: &str) {
 }
 
 pub(super) fn git_stage(file: &str) {
-    on_front(|workspace| ide_ui_git::selftest::stage(&workspace.handle(), Path::new(file)));
+    on_front(|workspace| ide_ui_git::probe::stage(&workspace.handle(), Path::new(file)));
 }
 
 pub(super) fn git_commit(message: &str) {
-    on_front(|workspace| ide_ui_git::selftest::commit(&workspace.handle(), message));
+    on_front(|workspace| ide_ui_git::probe::commit(&workspace.handle(), message));
 }
 
 pub(super) fn git_push(_: &str) {
     on_front(|workspace| {
-        ide_ui_git::selftest::click(&workspace.handle(), ide_ui_git::selftest::Control::Push);
+        ide_ui_git::probe::click(&workspace.handle(), ide_ui_git::probe::Control::Push);
     });
 }
 
@@ -242,7 +242,7 @@ pub(super) fn front_editor_scroll() -> Option<Retained<objc2_app_kit::NSScrollVi
 pub(super) fn editor_in_front(workspace: &Workspace) -> Option<Retained<ide_ui_editor::EditorTextView>> {
     let tab = workspace.selected_tab()?;
     tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::File)?;
-    ide_ui_editor::editor_of_tab(&workspace.handle(), TabId::new(tab.id))
+    ide_ui_editor::editor_of_tab(&workspace.handle(), tab.id)
 }
 
 pub(super) fn save(_: &str) {
@@ -252,7 +252,7 @@ pub(super) fn save(_: &str) {
     let Some(editor) = editor_in_front(&workspace) else {
         return crate::selftest::fail("save: no editor in front");
     };
-    let written = ide_ui_editor::save(&editor, false);
+    let written = ide_ui_editor::probe::save(&editor, false);
     let file = editor
         .document()
         .path()
@@ -275,8 +275,8 @@ fn files(window: &Window, name: &str) {
         let handle = workspace.handle();
         say!(
             "files {name}: watching {}, rows {:?}",
-            ide_ui_files::selftest::watching(&handle),
-            ide_ui_files::selftest::row_names(&handle)
+            ide_ui_files::probe::watching(&handle),
+            ide_ui_files::probe::row_names(&handle)
         );
     });
 }
@@ -287,7 +287,7 @@ fn files_click(window: &Window, argument: &str) {
         .map_or((argument, false), |argument| (argument, true));
     let path = path_in(window, argument);
     on_workspace(window, |workspace| {
-        let clicked = ide_ui_files::selftest::click(&workspace.handle(), &path, double);
+        let clicked = ide_ui_files::probe::click(&workspace.handle(), &path, double);
         if !clicked {
             crate::selftest::fail(format!("no file row {argument}"));
         }
@@ -296,7 +296,7 @@ fn files_click(window: &Window, argument: &str) {
 
 fn git_panel(window: &Window, name: &str) {
     on_workspace(window, |workspace| {
-        let Some(seen) = ide_ui_git::selftest::seen(&workspace.handle()) else {
+        let Some(seen) = ide_ui_git::probe::seen(&workspace.handle()) else {
             return crate::selftest::fail(format!("gitpanel {name}: no panel"));
         };
         say!(
@@ -312,7 +312,7 @@ fn git_panel(window: &Window, name: &str) {
             seen.top,
             seen.problem,
             seen.busy,
-            ide_ui_git::selftest::untrusted_note(&workspace.handle())
+            ide_ui_git::probe::untrusted_note(&workspace.handle())
         );
     });
 }

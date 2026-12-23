@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use crate::sweep::{self, POLICY};
-use crate::{Shell, System, files};
+use crate::{Error, Shell, System, files};
 
 /// Names the worktree, so that the sweep, Dango's too, removes the folder with it.
 pub(crate) const WORKTREE: &str = ".xtask-worktree";
@@ -19,7 +19,7 @@ pub(crate) const WORKTREE: &str = ".xtask-worktree";
 /// The file in a worktree's git folder that says it was filled, whatever came of it.
 const SEEDED: &str = "xtask-seeded";
 
-pub(crate) fn seed(args: &[String]) -> Result<(), String> {
+pub(crate) fn seed(args: &[String]) -> Result<(), Error> {
     match args {
         [flag] if flag == "--hook" => from_hook(),
         [worktree] if !worktree.starts_with("--") => seed_worktree(Path::new(worktree)),
@@ -27,7 +27,7 @@ pub(crate) fn seed(args: &[String]) -> Result<(), String> {
     }
 }
 
-fn from_hook() -> Result<(), String> {
+fn from_hook() -> Result<(), Error> {
     let mut input = String::new();
     std::io::stdin()
         .read_to_string(&mut input)
@@ -45,10 +45,10 @@ fn from_hook() -> Result<(), String> {
     seed_worktree(&worktree)
 }
 
-fn seed_worktree(worktree: &Path) -> Result<(), String> {
+fn seed_worktree(worktree: &Path) -> Result<(), Error> {
     let main = crate::root();
     let Some((worktree, git_dir)) = linked_worktree(worktree, &main) else {
-        return Err(format!("{} is no worktree of {}", worktree.display(), main.display()));
+        return Err(format!("{} is no worktree of {}", worktree.display(), main.display()).into());
     };
     files::write(git_dir.join(SEEDED), "")?;
     let from = sweep::build_dir(&main)?;
@@ -76,7 +76,7 @@ fn linked_worktree(dir: &Path, main: &Path) -> Option<(PathBuf, PathBuf)> {
     git_dir.starts_with(worktrees).then(|| (root.to_path_buf(), git_dir))
 }
 
-fn registry_packages() -> Result<HashSet<String>, String> {
+fn registry_packages() -> Result<HashSet<String>, Error> {
     let shown = System.stdout(sweep::cargo().current_dir(crate::root()).args([
         "metadata",
         "--format-version",
@@ -99,7 +99,7 @@ pub(crate) fn fill(
     to: &Path,
     worktree: &Path,
     packages: &HashSet<String>,
-) -> Result<Option<usize>, String> {
+) -> Result<Option<usize>, Error> {
     let source = from.join("debug");
     if !source.join("build").is_dir() {
         return Ok(Some(0));
@@ -133,7 +133,7 @@ pub(crate) fn fill(
 }
 
 /// On APFS `fs::copy` clones each file, which keeps the times cargo compares.
-fn clone_dir(from: &Path, to: &Path) -> Result<(), String> {
+fn clone_dir(from: &Path, to: &Path) -> Result<(), Error> {
     files::create_dir_all(to)?;
     for entry in files::read_dir(from)? {
         let entry = entry.map_err(|e| format!("{}: {e}", from.display()))?;

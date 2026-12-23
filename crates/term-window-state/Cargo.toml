@@ -1,0 +1,21 @@
+[package]
+name = "term-window-state"
+version.workspace = true
+description = "The windows stored at a quit and opened again at the next start: when to store, sealed on disk, and a launch and a quit that wait for the keychain only so long"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ide-core.workspace = true
+ide-restore.workspace = true
+term-seal.workspace = true
+term-workspace-hack.workspace = true
+
+[dev-dependencies]
+ide-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true

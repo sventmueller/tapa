@@ -1,7 +1,7 @@
-## Agenti
-- Karta Claude, která není vidět, už nezastaví příkazy a agenty, kteří ještě běží na pozadí; dosud je Tapa mohl po třech minutách ukončit.
-- Co napíšete, zatímco Codex pracuje, jde rovnou do probíhajícího tahu a nečeká na jeho konec, stejně jako u Claude Code.
-- Zprávy, které ještě neodešly, i koncept ve vstupním poli přečkají ukončení Tapa a po dalším spuštění jsou zase k dispozici.
-- Než se relace spustí znovu, třeba při přepnutí sandboxu nebo přetočení zpět, Tapa se zeptá, pokud na jejím pozadí ještě běží příkazy nebo agenti.
-- Tlačítko odeslání funguje také během diktování: ukončí ho a odešle text, jakmile je k dispozici.
-- Ověřeno s Claude Code 2.1.352, Codex 0.179.0 a OpenCode 2.6.4.
+- S aktuální aplikací pro iPhone můžete v terminálech Tapa mačkat jednotlivé klávesy, vkládat text a přerušovat programy pomocí Ctrl-C. Obraz přichází přes iCloud se zpožděním asi jedné sekundy.
+- Zavření terminálu na iPhonu jej teď opravdu zavře a obnovený terminál se tam otevře okamžitě.
+- Poškozený soubor nastavení už nevrátí aplikaci Tapa k výchozím hodnotám a Tapa už nepřepisuje vlastní nastavení a seznamy, které nedokáže přečíst.
+- Obrázky, které vracejí nástroje agenta, například snímky obrazovky, se zobrazují pod svou kartou a otevírají se ve velkém.
+- Ukládání už nepřepíše to, co do stejného souboru ve stejném okamžiku zapsal jiný program, například agent.
+- Hooky nastavené v konfiguraci Gitu se už nespouštějí ve složkách, kterým nedůvěřujete.
+- Ověřeno s Claude Code 2.1.357, Codex 0.180.0 a OpenCode 2.6.7.

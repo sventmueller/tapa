@@ -37,16 +37,16 @@ define_class!(
         #[unsafe(method(applicationDidFinishLaunching:))]
         fn did_finish_launching(&self, _notification: &NSNotification) {
             guarded((), || {
-                ide_core::startup::mark("launched");
+                ide_health::startup::mark("launched");
                 crate::window::spoken_tab::install();
                 crate::window::watch_presses();
                 crate::memory::start();
                 let restored = crate::restore::reopen();
-                ide_core::startup::mark("restored");
+                ide_health::startup::mark("restored");
                 if !restored && !self.ivars().opened_at_launch.get() {
                     Window::open(None, None);
                 }
-                ide_core::startup::mark("window");
+                ide_health::startup::mark("window");
                 NSApplication::sharedApplication(self.mtm()).activate();
                 crate::updates::load_later();
                 // Not needed for the first frame, which it would hold up by about 10 ms.
@@ -61,7 +61,7 @@ define_class!(
                         if let Some(mtm) = MainThreadMarker::new() {
                             crate::companion::launched(mtm);
                         }
-                        crate::settings_sync::launched();
+                        term_config_sync::launched();
                     });
                 });
                 let traffic = ide_core::logs_dir().join(ide_claude::record::FOLDER);

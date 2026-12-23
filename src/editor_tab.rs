@@ -71,11 +71,13 @@ struct EditorHost;
 
 static HOST: EditorHost = EditorHost;
 
-impl ide_ui_editor::Host for EditorHost {
+impl ide_ui_editor::StateHost for EditorHost {
     fn state(&self) -> Rc<State> {
         STATE.with(Rc::clone)
     }
+}
 
+impl ide_ui_editor::SettingsHost for EditorHost {
     fn style(&self) -> Style {
         Style {
             tab: TabKind::File,
@@ -87,7 +89,6 @@ impl ide_ui_editor::Host for EditorHost {
             redraw_painted_lines: true,
         }
     }
-
     fn settings(&self) -> Settings {
         let editor = app().config().editor.clone();
         Settings {
@@ -98,37 +99,18 @@ impl ide_ui_editor::Host for EditorHost {
             wrap: editor.wrap,
         }
     }
-
-    fn bracket_colors(&self) -> bool {
-        app().config().editor.bracket_colors
-    }
-
-    fn charset(&self, path: &Path) -> Option<ide_document::Charset> {
-        crate::encodings::chosen(path)
-    }
-
-    fn set_charset(&self, path: &Path, charset: Option<ide_document::Charset>) {
-        crate::encodings::choose(path, charset);
-    }
-
-    fn history(&self) -> Option<History> {
-        local_history()
-    }
-
-    fn stage_resolved(&self, workspace: WorkspaceId, path: &Path, content: Option<Vec<u8>>) {
-        if find(workspace).is_some() {
-            ide_ui_git::stage_resolved(&crate::panels::git_state(), &Handle::new(workspace), path, content);
-        }
-    }
-
     fn set_vim_mode(&self, on: bool) {
         write(term_config::key::EDITOR_VIM, on);
     }
-
     fn set_show_whitespace(&self, on: bool) {
         write(term_config::key::EDITOR_SHOW_WHITESPACE, on);
     }
+    fn bracket_colors(&self) -> bool {
+        app().config().editor.bracket_colors
+    }
+}
 
+impl ide_ui_editor::CopiesHost for EditorHost {
     fn copies(&self) -> Result<Recovery, NoCopies> {
         match crate::restore::seal_key() {
             Ok(key) => Ok(Recovery::sealed(
@@ -139,15 +121,31 @@ impl ide_ui_editor::Host for EditorHost {
             Err(error) => Err(NoCopies::Never(error.to_string())),
         }
     }
+    fn history(&self) -> Option<History> {
+        local_history()
+    }
+}
 
+impl ide_ui_editor::DiskHost for EditorHost {
+    fn store(&self, path: &Path) -> Option<Arc<dyn ide_document::Store>> {
+        ide_ui_remote::store_of(path)
+    }
+    fn charset(&self, path: &Path) -> Option<ide_document::Charset> {
+        crate::encodings::chosen(path)
+    }
+    fn set_charset(&self, path: &Path, charset: Option<ide_document::Charset>) {
+        crate::encodings::choose(path, charset);
+    }
+}
+
+impl ide_ui_editor::EventsHost for EditorHost {
     fn set_tab_dirty(&self, workspace: WorkspaceId, tab: TabId, dirty: bool) {
         if let Some((window, _)) = find(workspace)
-            && let Some(tab) = window.hosted(workspace.get(), tab.get())
+            && let Some(tab) = window.hosted(workspace, tab)
         {
             tab.set_dirty(dirty);
         }
     }
-
     fn saved(&self, workspace: WorkspaceId, path: &Path, _renamed: bool) {
         if let Some((_, workspace)) = find(workspace)
             && path.starts_with(&workspace.base)
@@ -155,31 +153,32 @@ impl ide_ui_editor::Host for EditorHost {
             ide_ui_git::changed(&workspace.base);
         }
     }
-
     fn opened(&self, workspace: WorkspaceId, editor: EditorSerial, path: &Path) {
         crate::preview_tab::opened(workspace, editor, path);
     }
-
     fn edited(&self, editor: EditorSerial, path: Option<&Path>) {
         crate::preview_tab::edited(editor, path);
     }
-
-    fn toggle_preview(&self, workspace: WorkspaceId, editor: EditorSerial) {
-        crate::preview_tab::toggle(workspace, editor);
-    }
-
-    fn preview_shown(&self, editor: EditorSerial) -> bool {
-        crate::preview_tab::shown(editor)
-    }
-
     fn closing(&self, editor: EditorSerial) {
         crate::preview_tab::closing(editor);
     }
-
-    fn store(&self, path: &Path) -> Option<Arc<dyn ide_document::Store>> {
-        ide_ui_remote::store_of(path)
+    fn stage_resolved(&self, workspace: WorkspaceId, path: &Path, content: Option<Vec<u8>>) {
+        if find(workspace).is_some() {
+            ide_ui_git::stage_resolved(&crate::panels::git_state(), &Handle::new(workspace), path, content);
+        }
     }
 }
+
+impl ide_ui_editor::PreviewsHost for EditorHost {
+    fn toggle_preview(&self, workspace: WorkspaceId, editor: EditorSerial) {
+        crate::preview_tab::toggle(workspace, editor);
+    }
+    fn preview_shown(&self, editor: EditorSerial) -> bool {
+        crate::preview_tab::shown(editor)
+    }
+}
+
+impl ide_ui_editor::ToolsHost for EditorHost {}
 
 fn write(place: term_config::Key, on: bool) {
     let written = crate::settings::apply(|doc| {
@@ -201,7 +200,7 @@ fn font_size() -> f64 {
 }
 
 fn find(workspace: WorkspaceId) -> Option<(Rc<Window>, Rc<crate::workspace::Workspace>)> {
-    crate::window::with_workspace(workspace.get())
+    crate::window::with_workspace(workspace)
 }
 
 fn selected(window: &Window) -> Option<Handle> {
@@ -209,7 +208,7 @@ fn selected(window: &Window) -> Option<Handle> {
         return None;
     }
     let workspace = window.selected_workspace()?;
-    Some(Handle::new(WorkspaceId::new(workspace.id)))
+    Some(Handle::new(workspace.id))
 }
 
 pub(crate) fn open_in(workspace: WorkspaceId, path: &Path, preview: bool) {
@@ -270,13 +269,13 @@ pub(crate) fn save_all() {
     ide_ui_editor::save_every(Box::new(|_| ()));
 }
 
-pub(crate) fn kept(workspace: u64, tab: &Tab) -> Option<PathBuf> {
+pub(crate) fn kept(workspace: WorkspaceId, tab: &Tab) -> Option<PathBuf> {
     tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::File)?;
-    let (path, _) = ide_ui_editor::tab_document(&Handle::new(WorkspaceId::new(workspace)), TabId::new(tab.id))?;
+    let (path, _) = ide_ui_editor::tab_document(&Handle::new(workspace), tab.id)?;
     path
 }
 
-pub(crate) fn reopen(window: &Rc<Window>, workspace: u64, path: &Path) -> Option<u64> {
+pub(crate) fn reopen(window: &Rc<Window>, workspace: WorkspaceId, path: &Path) -> Option<TabId> {
     if !path.is_file() {
         return None;
     }
@@ -288,8 +287,8 @@ pub(crate) fn reopen(window: &Rc<Window>, workspace: u64, path: &Path) -> Option
         |name| name.to_string_lossy().into_owned(),
     );
     let id = window.add_hosted(workspace, TabKind::File, Some(key), &title, host.clone())?;
-    let handle = Handle::new(WorkspaceId::new(workspace));
-    ide_ui_editor::attach_restored(&handle, TabId::new(id), &host, document, font_size(), RecoveryId::new());
+    let handle = Handle::new(workspace);
+    ide_ui_editor::attach_restored(&handle, id, &host, document, font_size(), RecoveryId::new());
     Some(id)
 }
 
@@ -316,7 +315,7 @@ fn open_recovered() {
                     .workspaces()
                     .into_iter()
                     .find(|workspace| path.starts_with(&workspace.base))?;
-                Some(Handle::new(WorkspaceId::new(workspace.id)))
+                Some(Handle::new(workspace.id))
             })
         });
         if let Some(workspace) = holder.or(front) {

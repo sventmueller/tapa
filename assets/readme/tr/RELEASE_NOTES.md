@@ -1,7 +1,7 @@
-## Ajanlar
-- Görünmeyen bir Claude sekmesi artık arka planda süren komutları ve ajanları durdurmuyor; şimdiye kadar Tapa bunları üç dakika sonra sonlandırabiliyordu.
-- Codex çalışırken yazdıklarınız, Claude Code’da olduğu gibi, bitmesini beklemeden doğrudan süren tura giriyor.
-- Henüz gönderilmemiş mesajlar ve giriş alanındaki taslak, Tapa’dan çıktığınızda korunur ve bir sonraki açılışta yeniden yerinde olur.
-- Korumalı alan anahtarı veya geri sarma gibi bir nedenle oturum yeniden başlamadan önce, arka planda hâlâ komut veya ajan çalışıyorsa Tapa sorar.
-- Gönder düğmesi dikte sırasında da çalışır: dikteyi bitirir ve metni hazır olur olmaz gönderir.
-- Claude Code 2.1.352, Codex 0.179.0 ve OpenCode 2.6.4 ile denetlendi.
+- Güncel iPhone uygulamasıyla Tapa’nın terminallerinde tek tek tuşlara basabilir, metin yapıştırabilir ve programları Ctrl-C ile durdurabilirsiniz. Görüntü iCloud üzerinden yaklaşık bir saniye gecikmeyle gelir.
+- iPhone’da bir terminali kapatmak artık onu gerçekten kapatıyor ve geri yüklenen bir terminal orada hemen açılıyor.
+- Hasarlı bir ayar dosyası artık Tapa’yı varsayılanlara döndürmüyor ve Tapa, okuyamadığı kendi ayarlarının ve listelerinin üzerine artık yazmıyor.
+- Bir ajanın araçlarının döndürdüğü resimler, örneğin ekran görüntüleri, kartlarının altında görünüyor ve büyük olarak açılıyor.
+- Kaydetme, başka bir programın, örneğin bir ajanın, aynı anda aynı dosyaya yazdıklarının üzerine artık yazmıyor.
+- Git yapılandırmasında ayarlanan hook’lar, güvenmediğiniz klasörlerde artık çalışmıyor.
+- Claude Code 2.1.357, Codex 0.180.0 ve OpenCode 2.6.7 ile denetlendi.

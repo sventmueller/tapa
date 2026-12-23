@@ -1,7 +1,7 @@
-## Agen
-- Tab Claude yang tidak terlihat tidak lagi menghentikan perintah dan agen yang masih berjalan di latar belakang; sebelumnya Tapa dapat mengakhirinya setelah tiga menit.
-- Yang Anda tulis saat Codex bekerja langsung masuk ke giliran yang sedang berjalan, tanpa menunggu selesai, seperti pada Claude Code.
-- Pesan yang belum terkirim dan draf di kolom input tetap tersimpan saat Anda keluar dari Tapa dan kembali muncul saat Tapa dibuka lagi.
-- Sebelum sesi dimulai ulang, misalnya karena sakelar sandbox atau pemutaran balik, Tapa bertanya jika perintah atau agen masih berjalan di latar belakang.
-- Tombol kirim juga berfungsi selama dikte: tombol ini mengakhiri dikte dan mengirim teksnya begitu siap.
-- Diperiksa terhadap Claude Code 2.1.352, Codex 0.179.0, dan OpenCode 2.6.4.
+- Dengan app iPhone saat ini, Anda dapat menekan tombol satu per satu di terminal Tapa, menempelkan teks, dan menghentikan program dengan Ctrl-C. Tampilan menyusul melalui iCloud dengan jeda sekitar satu detik.
+- Menutup terminal di iPhone kini benar-benar menutupnya, dan terminal yang dipulihkan langsung terbuka di sana.
+- File pengaturan yang rusak tidak lagi mengembalikan Tapa ke nilai default, dan Tapa tidak lagi menimpa pengaturan dan daftarnya sendiri yang tidak dapat dibaca.
+- Gambar yang dikembalikan alat agen, seperti jepretan layar, muncul di bawah kartunya dan dapat dibuka dalam ukuran besar.
+- Menyimpan tidak lagi menimpa apa yang ditulis program lain, misalnya agen, ke file yang sama pada saat yang sama.
+- Hook yang diatur dalam konfigurasi Git tidak lagi dijalankan di folder yang tidak Anda percayai.
+- Diperiksa dengan Claude Code 2.1.357, Codex 0.180.0, dan OpenCode 2.6.7.

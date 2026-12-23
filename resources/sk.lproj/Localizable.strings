@@ -53,6 +53,7 @@
 "Achsen:" = "Osi:";
 "Adresse" = "Adresa";
 "Adresse des Links:" = "Adresa odkazu:";
+"Adresse für andere Sitzungen" = "Adresa pre iné relácie";
 "Adresse nach der Anmeldung" = "Adresa po prihlásení";
 "Adresse nicht unterstützt" = "Adresa nie je podporovaná";
 "Agent" = "Agent";
@@ -145,8 +146,10 @@
 "Archivieren" = "Archivovať";
 "Archiviert die Sitzung und schließt den Tab" = "Archivuje reláciu a zavrie tab";
 "Art" = "Druh";
+"Art der Sitzung" = "Druh relácie";
 "Auch den Branch {} löschen" = "Vymazať aj vetvu {}";
 "Auch den Verlauf, verschlüsselt" = "Aj históriu, šifrovane";
+"Auf claude.ai verbinden" = "Pripojiť na claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Na Macu sa vyskytla chyba.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Na Macu sú už pripravené zmeny. Commitnite ich tam.";
 "Auf dem Server ausführen" = "Spustiť na serveri";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "Lokálny model nie je nainštalovaný. Stiahnite ho v Nastaveniach v časti Diktovanie.";
 "Das lässt sich hier nicht umschalten." = "Toto sa tu nedá prepnúť.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Prevziať ďalšiu stlačenú skratku; Escape zruší";
+"Das sind zu viele Tasten auf einmal." = "To je príliš veľa klávesov naraz.";
 "Datei außerhalb des Projekts" = "Súbor mimo projektu";
 "Datei behalten" = "Ponechať súbor";
 "Datei löschen" = "Vymazať súbor";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Hĺbka uvažovania";
 "Der Abschnitt ließ sich nicht vormerken." = "Úsek sa nepodarilo pripraviť na commit.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "Úsek, posledný commit alebo zmeny pripravené na commit sa medzitým zmenili.";
+"Der Agent arbeitet noch." = "Agent ešte pracuje.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "Agent ešte pracuje. Obnovte, keď skončí.";
 "Der Agent beantwortet noch die letzte Frage." = "Agent ešte odpovedá na poslednú otázku.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "Agent neodpovedal včas na {}.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "Agent zmenu zatiaľ nepotvrdil";
 "Der Agent hat die Antwort nicht angenommen." = "Agent odpoveď neprijal.";
+"Der Agent hat die Nachricht nicht angenommen." = "Agent správu neprijal.";
 "Der Agent ist fertig." = "Agent je hotový.";
+"Der Agent ist nicht erreichbar." = "Agent je nedostupný.";
 "Der Agent ist nicht gestartet: {}" = "Agent sa nespustil: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "Agent nemôže žiadosť zamietnuť bez toho, aby sa zastavil.";
+"Der Agent kennt die Einstellung {} nicht." = "Agent nepozná nastavenie {}.";
 "Der Agent meldet keine Anmeldung." = "Agent nehlási žiadne prihlásenie.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "Agent si sám pamätá, čo sa naučí o projekte.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Agent momentálne neprijíma ďalšie žiadosti.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "Agent na zastavenie nereaguje. Ďalším zastavením ho ukončíte. Ďalšia správa nadviaže na konverzáciu.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "Agent na zastavenie nereaguje. Ďalším zastavením ho ukončíte. Tento agent potom nemôže v konverzácii pokračovať; zostane viditeľná.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "Agent používa verziu protokolu {}, táto aplikácia verziu 1";
 "Der Agent verlangt eine Anmeldung." = "Agent vyžaduje prihlásenie.";
 "Der Agent wartet auf deine Antwort." = "Agent čaká na vašu odpoveď.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "Agent bol ukončený. Ďalšia správa nadviaže na konverzáciu.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "Agent bol ukončený. V tejto konverzácii nemôže pokračovať; ďalšia správa začne novú.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "Poskytovateľ pre správy commitov potrebuje kľúč; zadajte ho v Nastaveniach v časti „Agent“.";
 "Der Anbieter hat den Schlüssel abgelehnt" = "Poskytovateľ odmietol kľúč";
 "Der Anbieter hat die Anfrage abgelehnt" = "Poskytovateľ odmietol požiadavku";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "Zákazka čaká na vás.";
 "Der Befehl ist inzwischen beendet." = "Príkaz medzitým skončil.";
 "Der Befehl kam zu spät auf dem Mac an." = "Príkaz dorazil na Mac príliš neskoro.";
+"Der Befehl ließ sich nicht vollständig lesen" = "Príkaz sa nepodarilo prečítať celý";
 "Der Befehl startete nicht: {}" = "Príkaz sa nespustil: {}";
+"Der Befehl „{}“" = "Príkaz „{}“";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "Hlásenie je v tomto Macu v {}; nič sa neodoslalo.";
 "Der Bericht ließ sich nicht senden." = "Hlásenie sa nepodarilo odoslať.";
 "Der Branch fehlt." = "Chýba vetva.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "Počítač nespúšťa programy z ~/.local/state; priečinok je zrejme pripojený s voľbou „noexec“.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "Vzdialený repozitár odmietol push. Najprv stiahnite jeho nové commity (pull).";
 "Der Remote ist nicht erreichbar." = "Vzdialený repozitár je nedostupný.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "Zvyšok správy commitu sa nepodarilo prečítať. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "Kľúč z Claude Console zostane v kľúčenke tohto Macu.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "Kľúč nesmie používať tento model alebo túto funkciu";
 "Der Schlüssel fehlt" = "Chýba kľúč";
+"Der Schlüssel ließ sich nicht sichern: {}" = "Kľúč sa nepodarilo uložiť: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "Kľúč z platform.openai.com zostane v kľúčenke tohto Macu a Codex dostane jeho kópiu v priečinku tohto účtu.";
 "Der Schlüsselbund lehnt ab: {}" = "Kľúčenka odmieta: {}";
 "Der Server antwortet nicht." = "Server neodpovedá.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "Server už túto reláciu nespúšťa.";
 "Der Server hat zu lange nicht geantwortet." = "Odpoveď servera trvala príliš dlho.";
 "Der Server ist nicht erreichbar." = "Server je nedostupný.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "Server je starší ako aplikácia: správa, ktorej doručenie zostalo nejasné, sa znova neodošle.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Server tento príkaz nepozná. Aktualizujte server.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Server používa inú verziu protokolu ako táto aplikácia.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Stav sa na Macu zmenil. Načítajte ho znova.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "Stash zostane zachovaný, pretože pri jeho použití vznikli konflikty.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "Stash sa medzitým zmenil. Prezrite si zoznam znova a skúste to ešte raz.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "Stash vidí len to, čo je na disku. Najprv uložte, aby boli zahrnuté aj vaše zmeny.";
+"Der Text darf keine Steuerzeichen enthalten." = "Text nesmie obsahovať riadiace znaky.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "Text je príliš dlhý na súbor z iPhonu.";
 "Der Thread bietet diesen Modus nicht an." = "Vlákno tento režim neponúka.";
 "Der Thread hat keinen Speicherort." = "Vlákno nemá miesto na uloženie.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Prihlásenie do {} zlyhalo.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Prihlásenie do {} zlyhalo: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Prihlásenie do vzdialeného repozitára zlyhalo.";
+"Die Antwort auf {} passt nicht zum Formular." = "Odpoveď pre {} nezodpovedá formuláru.";
 "Die Antwort brach vor ihrem Ende ab" = "Odpoveď sa prerušila pred koncom";
 "Die Antwort des Anbieters war nicht lesbar" = "Odpoveď poskytovateľa sa nedala prečítať";
 "Die Antwort hat ihre Längengrenze erreicht." = "Odpoveď dosiahla limit dĺžky.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "Súbor je v Macu otvorený s neuloženými zmenami.";
 "Die Datei ist auf dem Server schreibgeschützt." = "Súbor je na serveri len na čítanie.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "Súbor je vylúčený a zostáva na Macu.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "Súbor je poškodený a zostane nezmenený, kým ho neopravíte.";
 "Die Datei ist binär." = "Súbor je binárny.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "Súbor je kópiou zo servera a žiadne spojenie s ním nie je otvorené.";
 "Die Datei ist gerade belegt." = "Súbor sa práve používa.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "Súbor nie je v repozitári.";
 "Die Datei ließ sich nicht löschen." = "Súbor sa nepodarilo vymazať.";
 "Die Datei lässt sich gerade nicht lesen." = "Súbor sa teraz nedá prečítať.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "Súbor sa nedá prečítať a zostane nezmenený.";
 "Die Datei oder der Ordner existiert nicht." = "Súbor alebo priečinok neexistuje.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Súbor nezapisuje svoje profily ako tabuľky [[profile]]; zmeňte ich, prosím, v textovom editore.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "Súbor pochádza z novšej verzie a zostane nezmenený.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Súbor bol medzitým zmenený inde.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Vstup modelu nebol platný JSON.";
+"Die Einstellung ließ sich nicht sichern." = "Nastavenie sa nepodarilo uložiť.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Súbor nastavení nie je platný TOML a zostáva bez zmeny: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "Súbor nastavení sa nedá prečítať: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "Súbor nastavení sa nedá zapísať: {}";
 "Die Fassung lässt sich nicht lesen." = "Verzia sa nedá prečítať.";
 "Die Frage wurde abgebrochen." = "Otázka bola zrušená.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "Žiadosť o povolenie sa nepodarilo prečítať celú";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "Protistrana odmietla spojenie.";
 "Die Installation wurde nicht bestätigt." = "Inštalácia nebola potvrdená.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kódovanie súboru je neznáme; súbor sa nikdy neuloží.";
 "Die Kopie von {} hält an" = "Kópia {} je pozastavená";
+"Die Liste ist unvollständig oder veraltet. {}" = "Zoznam je neúplný alebo zastaraný. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Limit dĺžky odpovede orezal vstup; nič sa nespustilo.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Správu sa na tomto Macu nepodarilo uložiť, preto nebola odoslaná. Skontrolujte voľné miesto a odošlite ju znova.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline zlyhala.";
 "Die Regel ist leer." = "Pravidlo je prázdne.";
 "Die Regel ließ sich nicht entfernen." = "Pravidlo sa nepodarilo odstrániť.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Tento agent nedokáže pokračovať v relácii.";
 "Dieser Agent nimmt keine Berichte an." = "Tento agent neprijíma hlásenia.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Tento editor obsahuje poslednú kópiu súboru. „Uložiť“ ju obnoví.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Táto položka vyžaduje novšiu verziu aplikácie.";
 "Dieser Hook lässt sich hier nicht ändern." = "Tento hook sa tu nedá zmeniť.";
 "Dieser Mac" = "Tento Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Tento priečinok ešte nie je pod správou verzií Gitu.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Nastavenia…";
 "Einstellungsdatei:" = "Súbor nastavení:";
 "Einstellungsdateien" = "Súbory nastavení";
+"Einstellungsquellen" = "Zdroje nastavení";
 "Ende" = "Koniec";
 "Entfernen" = "Odstrániť";
 "Entfernen …" = "Odstrániť…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Nie sú žiadne zmeny, o ktorých by sa dala napísať správa.";
 "Es gibt schon ein Profil „{}“." = "Profil „{}“ už existuje.";
 "Etwa {}" = "Napríklad {}";
+"Experimentell" = "Experimentálne";
 "Experimentelle Funktionen" = "Experimentálne funkcie";
 "Experimentelle Funktionen ein- und ausschalten" = "Zapínanie a vypínanie experimentálnych funkcií";
 "Exportieren" = "Exportovať";
@@ -814,6 +843,7 @@
 "Gedacht" = "Premyslené";
 "Gedacht · {}" = "Premyslené · {}";
 "Gedächtnis und Anweisungen" = "Pamäť a pokyny";
+"Gedächtnisordner öffnen" = "Otvoriť priečinok pamäte";
 "Geerbt aus den allgemeinen Einstellungen" = "Zdedené zo všeobecných nastavení";
 "Geerbt von „{}“" = "Zdedené z profilu „{}“";
 "Geerbt: {}" = "Zdedené: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Vždy povoliť…";
 "Immer erlauben: {}" = "Vždy povoliť: {}";
 "In Arbeit" = "Prebieha";
+"In Entwicklung" = "Vo vývoji";
 "In Splat öffnen" = "Otvoriť v aplikácii Splat";
 "In Standardbrowser öffnen" = "Otvoriť v predvolenom prehliadači";
 "In UTF-8 umwandeln (bisher {})" = "Konvertovať do UTF-8 (teraz {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Nainštalované";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Nainštalované. Tieto aplikácie ešte potrebujú prihlásenie: {}";
 "Installiert: Version {}" = "Nainštalované: verzia {}";
+"Interaktiv" = "Interaktívna";
 "Ja" = "Áno";
+"Jede Verwendung von {}" = "Akékoľvek použitie {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Každý riadok sa okamžite spustí ako samostatný príkaz.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Každý príkaz začínajúci na „{}“";
 "Jetzt neu starten" = "Reštartovať teraz";
 "Kann" = "Dokáže";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Chýba kľúč API pre {}. Zadajte ho v Nastaveniach v časti Diktovanie.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Zastaviť načítavanie";
 "Lange Zeilen umbrechen" = "Zalamovať dlhé riadky";
 "Laufende Programme beenden?" = "Ukončiť bežiace programy?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Bežiace terminály, agenti a zákazky skončia s ním.";
 "Laufzeit" = "Čas behu";
 "Leer bleibt der Name des Ordners." = "Ak pole necháte prázdne, použije sa názov priečinka.";
 "Leeren" = "Vyčistiť";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Zmeny nepripravené na commit sa stratia, nesledované súbory sa presunú do koša.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Zmeny nepripravené na commit sa stratia, nesledované súbory a priečinky sa presunú do koša.";
 "Nicht vorhanden" = "Nenainštalované";
+"Nichts gefunden" = "Nič sa nenašlo";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Nič sa neodoslalo: kontrola tajných údajov zlyhala ({}). Skontrolujte gitleaks alebo ho znova nainštalujte pomocou „{}“.";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Nič sa neodoslalo: možné tajné údaje v {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Nič sa neodoslalo: možný tajný údaj v {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Zatiaľ nie sú známe žiadne príkazy";
 "Noch keine Sitzung" = "Zatiaľ žiadna relácia";
 "Noch keine Suche" = "Zatiaľ žiadne hľadanie";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Ešte nie je pripravená. Codex sa učí až po niekoľkých konverzáciách.";
 "Noch nicht geladen" = "Zatiaľ nenačítané";
 "Noch nichts zu verdichten." = "Zatiaľ nie je čo zhustiť.";
 "Nummerierte Liste" = "Číslovaný zoznam";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Ďalšia zhoda";
 "Nächstes Lesezeichen" = "Ďalšia záložka";
 "OK" = "Potvrdiť";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "Nie je jasné, či agent správu prijal. Skôr než ju odošlete znova, pozrite si konverzáciu.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "Nie je jasné, či bol príkaz vykonaný.";
 "Ob die Nachricht ankam, bleibt unklar." = "Nie je jasné, či správa dorazila.";
 "Oben" = "Hore";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Odstrániť pravidlo";
 "Regel gespeichert" = "pravidlo uložené";
 "Regel hinzufügen" = "Pridať pravidlo";
+"Regel „{}“ entfernen?" = "Odstrániť pravidlo „{}“?";
 "Regeln, was der Agent ohne Frage darf" = "Pravidlá, čo smie agent bez opýtania";
 "Register laden" = "Načítať register";
 "Register wird geladen …" = "Načítava sa register…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Odoslať…";
 "Sequenzdiagramm" = "Sekvenčný diagram";
 "Server entfernen" = "Odstrániť server";
+"Server für den Auto-Modus" = "Server automatického režimu";
 "Server hinzufügen …" = "Pridať server…";
 "Server nicht gefunden" = "Server sa nenašiel";
 "Server passt nicht zur App" = "Server nezodpovedá aplikácii";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Uchovávať relácie (dni)";
 "Sitzungen laden" = "Načítanie relácií";
 "Sitzungen:" = "Relácie:";
+"Sitzungs-ID" = "ID relácie";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Zapínanie a vypínanie skills";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Jazyk";
 "Sprache:" = "Jazyk:";
 "Sprachserver" = "Jazykový server";
-"Später" = "Neskôr";
+"Stabil" = "Stabilné";
 "Stand" = "Stav";
 "Stand im letzten Commit" = "Stav v poslednom commite";
 "Standard" = "Predvolené";
+"Standard (empfohlen)" = "Predvolené (odporúčané)";
 "Standardmodell" = "Predvolený model";
 "Standardprofil für neue Sitzungen" = "Predvolený profil pre nové relácie";
 "Start" = "Začiatok";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "VIZUÁLNY BLOK";
 "VISUELL ZEILE" = "VIZUÁLNY RIADOK";
 "Verbieten" = "Zamietnuť";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Pripojte server v prehliadači a potom tu kliknite na „Znova pripojiť“.";
 "Verbinde mit {} …" = "Pripája sa k {}…";
 "Verbinden" = "Pripojiť";
 "Verbindet …" = "Pripája sa…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Slovník:";
 "Vollbildmodus aktivieren" = "Prejsť na celú obrazovku";
 "Voller Zugriff" = "Plný prístup";
+"Vom Agenten nicht gemeldet" = "Agent neuvádza";
 "Vom iPhone vertraut" = "Dôveryhodné z iPhonu";
 "Von AI erstellt, bitte prüfen" = "Napísala AI, skontrolujte";
 "Von Tests ausgeführt" = "Spustené testami";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Čaká";
 "Wartet auf dich" = "Čaká na vás";
 "Wartet: {}" = "Vo fronte: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Práve teraz nevie povedať, čo všetko v ňom beží; reštart to ukončí.";
 "Was den Kontext füllt" = "Čo napĺňa kontext";
 "Was der Thread „{}“ geändert hat" = "Čo zmenilo vlákno „{}“";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Čo si Claudovi v projekte povolil pomocou „Vždy povoliť“. Agenti ACP si svoje pravidlá ukladajú sami, kde ich aplikácia nevidí ani nemôže vymazať.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Ďalšie akcie commitu";
 "Weitere Elemente" = "Ďalšie prvky";
 "Weitere Ordner" = "Ďalšie priečinky";
+"Weitere anzeigen ({})" = "Zobraziť ďalšie ({})";
 "Weitere {} Zeilen zeigen" = "Zobraziť ďalšie riadky ({})";
 "Weitersuchen" = "Hľadať ďalšie";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nie je jasné, od ktorého poskytovateľa sa odhlásiť. Odhláste sa príkazom „opencode auth logout“ v Termináli.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Podľa systému";
 "Wie der Anbieter" = "Podľa poskytovateľa";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Nie je známe, ako sú usporiadané webové stránky {}. Pre vlastný server GitHub alebo GitLab pomôže pravidlo hostiteľa v nastaveniach CI.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "Nie je známe, ako sú usporiadané webové stránky {}. Pre vlastný server GitHub, GitLab, Forgejo alebo Gitea pomôže pravidlo hostiteľa v nastaveniach CI.";
 "Wiederherstellen" = "Obnoviť";
 "Wiederherstellen fehlgeschlagen" = "Obnovenie zlyhalo";
 "Wiederherstellen:" = "Obnoviť:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Príliš veľa požiadaviek, poskytovateľ spomaľuje";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Práve čaká príliš veľa operácií so súbormi. Vaše zmeny nie sú uložené a zostávajú v editore.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Práve čaká príliš veľa operácií so súbormi. Skúste to znova o chvíľu.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "Nepodarilo sa zistiť, ktorému subagentovi patrí otázka. ({})";
 "Zugangs-Token" = "Prístupový token";
 "Zuletzt gemeldet: {}" = "Naposledy nahlásené: {}";
 "Zum Anfang" = "Na začiatok";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, vloženia: {} (+), odstránenia: {} (−)";
 "{}, {} Einträge" = "{}, záznamy: {}";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} mil.";
+"{},{} Mrd." = "{},{} mld.";
 "{}: Erlaubnis nötig" = "{}: je potrebné povolenie";
 "{}: aus für {}" = "{}: vypnuté pre {}";
 "{}: im Schlüsselbund" = "{}: v kľúčenke";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} v {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Zhustiť staršie kolá do zhrnutia";
-"Älterer Server" = "Starší server";
 "Ändern …" = "Zmeniť…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Mení súbory v projekte a pýta sa pred zápisom mimo neho alebo prístupom k sieti.";
 "Änderungen" = "Zmeny";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "„{}“ nie je adresa http ani https.";
 "„{}“ ist nicht zusammengeführt." = "Vetva „{}“ nie je zlúčená.";
 "„{}“ liegt außerhalb des Repositorys." = "„{}“ sa nachádza mimo repozitára.";
+"„{}“ liegt in der Zwischenablage." = "„{}“ je v schránke.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "„{}“ sa nepodarilo presunúť do koša: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "„{}“ nemožno uložiť v kódovaní {}. Odstráňte znak alebo skonvertujte súbor do UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "„{}“ sa nedá prečítať ako {}.";

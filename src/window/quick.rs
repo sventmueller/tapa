@@ -1,10 +1,10 @@
 //! The quick terminal's window (F45): a panel without a frame that slides in above other apps' windows, also over a
 //! full-screen space, without making the app active.
 
-use ide_ui_common::workspace_host::TabId;
 use std::rc::Rc;
 
 use block2::RcBlock;
+use ide_ui_common::workspace_host::WindowId;
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
 use objc2::{MainThreadMarker, MainThreadOnly, Message, define_class, msg_send};
@@ -50,7 +50,7 @@ pub(super) struct Quick {
 }
 
 impl Quick {
-    fn new(mtm: MainThreadMarker, window: u64, content: Option<Retained<NSView>>) -> Quick {
+    fn new(mtm: MainThreadMarker, window: WindowId, content: Option<Retained<NSView>>) -> Quick {
         let style =
             NSWindowStyleMask::Borderless | NSWindowStyleMask::NonactivatingPanel | NSWindowStyleMask::Resizable;
         let frame = NSRect::new(objc2_foundation::NSPoint::new(0.0, 0.0), NSSize::new(800.0, 400.0));
@@ -123,7 +123,7 @@ impl Quick {
         animate(&self.panel, shown, mtm, None);
     }
 
-    fn slide_out(&self, mtm: MainThreadMarker, window: u64) {
+    fn slide_out(&self, mtm: MainThreadMarker, window: WindowId) {
         if !self.panel.isVisible() {
             return;
         }
@@ -153,7 +153,7 @@ impl Quick {
         }
     }
 
-    pub(super) fn resigned(&self, window: u64) {
+    pub(super) fn resigned(&self, window: WindowId) {
         if !app().config().quick_terminal.autohide {
             return;
         }
@@ -184,7 +184,7 @@ impl Window {
         let workspace = window.add_workspace(folder.clone(), None);
         let tab = window.make_tab(folder, None);
         workspace.tabs.borrow_mut().push(tab.clone());
-        workspace.select_tab(TabId::new(tab.id));
+        workspace.select_tab(tab.id);
         window.workspaces.select(workspace.id);
         let quick = window
             .quick

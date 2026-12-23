@@ -1,0 +1,8 @@
+/* Turkish interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "Eşzamanlama başarısız: {}. iCloud Drive’a erişime izin verin veya klasörü kendiniz seçin.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "Eşzamanlama duraklatıldı: Başka bir Mac daha yeni bir sürüm kullanıyor. Bu Mac’te şunu güncelleyin: {}";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "Eşitleniyor. Pencere boyutu, mikrofon, iPhone ile profillerin komutları, klasörleri ve ortamı bu Mac'te kalır.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud Drive dosyayı yazma için serbest bırakmadı";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud Drive zamanında yanıt vermedi";
+"iCloud Drive ist auf diesem Mac aus." = "iCloud Drive bu Mac’te kapalı.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "iCloud Drive bu Mac’te kapalı. Sistem Ayarları’nda açın veya bir klasör seçin.";

@@ -15,6 +15,29 @@ use crate::Warning;
 use crate::key::{Key, Map};
 use crate::migrate::{self, Step};
 
+/// Why there is no document.
+#[derive(Debug)]
+pub enum DocumentError {
+    /// The text is no valid TOML.
+    Syntax(toml_edit::TomlError),
+    /// The text is no table of settings.
+    Table(toml::de::Error),
+    /// The settings cannot be written as TOML.
+    Values(toml::ser::Error),
+}
+
+impl std::fmt::Display for DocumentError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            DocumentError::Syntax(error) => error.fmt(f),
+            DocumentError::Table(error) => error.fmt(f),
+            DocumentError::Values(error) => error.fmt(f),
+        }
+    }
+}
+
+impl std::error::Error for DocumentError {}
+
 /// The settings file as text that can be changed field by field, always in the current layout.
 #[derive(Debug, Clone)]
 pub struct Document {
@@ -23,7 +46,7 @@ pub struct Document {
 
 impl Document {
     /// The file's text brought to the current layout; an empty text is a new file of the current version.
-    pub fn parse(text: &str) -> Result<Document, String> {
+    pub fn parse(text: &str) -> Result<Document, DocumentError> {
         Document::migrated(text, migrate::STEPS, &mut Vec::new()).map(|(doc, _)| doc)
     }
 
@@ -31,21 +54,21 @@ impl Document {
         text: &str,
         steps: &[Step],
         warnings: &mut Vec<Warning>,
-    ) -> Result<(Document, bool), String> {
+    ) -> Result<(Document, bool), DocumentError> {
         let current = migrate::version_after(steps);
         let source = if text.trim().is_empty() {
             format!("version = {current}\n")
         } else {
             text.to_string()
         };
-        let mut doc = source.parse::<DocumentMut>().map_err(|error| error.to_string())?;
+        let mut doc = source.parse::<DocumentMut>().map_err(DocumentError::Syntax)?;
         let ran = migrate::run(doc.as_table_mut(), steps, warnings);
         Ok((Document { doc }, ran))
     }
 
     /// A file holding every setting of `config`, without comments.
-    pub fn of(config: &crate::Config) -> Result<Document, String> {
-        let text = config.to_toml().map_err(|error| error.to_string())?;
+    pub fn of(config: &crate::Config) -> Result<Document, DocumentError> {
+        let text = config.to_toml().map_err(DocumentError::Values)?;
         Document::parse(&text)
     }
 

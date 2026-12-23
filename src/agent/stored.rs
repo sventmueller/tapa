@@ -7,6 +7,7 @@ use ide_ui_agent::AgentChoice;
 use serde::{Deserialize, Serialize};
 
 const FILE: &str = "agents.json";
+const WHAT: &str = "the agents' choices";
 
 #[derive(Debug, Default, Serialize, Deserialize)]
 #[serde(default)]
@@ -24,18 +25,7 @@ fn load() -> Stored {
 }
 
 fn load_from(path: &Path) -> Stored {
-    read(path).unwrap_or_default()
-}
-
-/// `None` for a file that holds something else, which stays as it is.
-fn read(path: &Path) -> Option<Stored> {
-    match ide_core::atomic_write::read_json(path) {
-        Ok(stored) => Some(stored.unwrap_or_default()),
-        Err(error) => {
-            ide_core::diag::report("reading the agents' choices", &error);
-            None
-        }
-    }
+    crate::kept::read(path, WHAT).unwrap_or_default()
 }
 
 fn update(change: impl FnOnce(&mut Stored) -> bool) {
@@ -43,12 +33,7 @@ fn update(change: impl FnOnce(&mut Stored) -> bool) {
 }
 
 fn update_in(path: &Path, change: impl FnOnce(&mut Stored) -> bool) {
-    let Some(mut stored) = read(path) else { return };
-    if change(&mut stored)
-        && let Err(error) = ide_core::atomic_write::write_json(path, &stored)
-    {
-        ide_core::diag::report("storing the agents' choices", &error);
-    }
+    let _ = crate::kept::update(path, WHAT, change);
 }
 
 pub(crate) fn choice(agent: &str, config: &term_config::Agent) -> AgentChoice {

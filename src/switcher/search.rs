@@ -133,7 +133,7 @@ fn roots() -> Vec<Root> {
             roots.push((
                 (workspace.scratch, number, Some(workspace.id) != selected),
                 Root {
-                    workspace: WorkspaceId::new(workspace.id),
+                    workspace: workspace.id,
                     path: workspace.base.clone(),
                     name,
                 },

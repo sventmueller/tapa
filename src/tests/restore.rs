@@ -1,3 +1,4 @@
+use ide_ui_common::workspace_host::TabId;
 use objc2::MainThreadMarker;
 use term_config::Action;
 
@@ -16,7 +17,7 @@ pub(super) fn tests() -> Vec<Test> {
     ]
 }
 
-fn panes_of(window: &Window, tab: u64) -> usize {
+fn panes_of(window: &Window, tab: TabId) -> usize {
     window
         .tab(tab)
         .and_then(|tab| tab.terminal().map(|terminal| terminal.panes.len()))
@@ -113,6 +114,13 @@ fn with_restoring_off_nothing_is_stored(_mtm: MainThreadMarker) {
     crate::restore::save_at_quit();
     assert!(!ide_core::data_dir().join("restore.sealed").exists());
     assert!(!crate::restore::reopen());
+    std::fs::write(&app().config_path, "[restore\n").expect("the settings file");
+    crate::state::reload();
+    crate::restore::save_at_quit();
+    assert!(
+        !ide_core::data_dir().join("restore.sealed").exists(),
+        "a broken file does not turn storing the windows on again"
+    );
     std::fs::write(&app().config_path, before).expect("the settings file");
     crate::state::reload();
 }

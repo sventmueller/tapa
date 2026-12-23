@@ -3,11 +3,7 @@
 mod closing;
 mod delegate;
 mod exchange;
-#[cfg(test)]
-#[allow(
-    unused_imports,
-    reason = "only the AppKit tests call it, not the unit tests of the binary"
-)]
+#[cfg(feature = "appkit-tests")]
 pub(crate) use exchange::exchange_to;
 mod flags;
 mod frame;
@@ -35,20 +31,21 @@ mod title;
 pub(crate) mod toolbar;
 mod workspaces;
 
+pub(crate) use closing::end_tab;
 pub(crate) use last::store as store_last_window;
 pub(crate) use release::memory_short;
+pub(crate) use restore::wake;
 pub(crate) use session::{start_folder, toggle_field};
 #[cfg(feature = "selftest")]
 pub(crate) use stale_press::press_behind_front;
 
-use ide_ui_common::workspace_host::TabId;
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use ide_terminal::Program;
-use ide_ui_common::workspace_host::WindowId;
+use ide_ui_common::workspace_host::{TabId, WindowId, WorkspaceId};
 use ide_ui_terminal::Change;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
@@ -61,7 +58,7 @@ use crate::workspace::Workspace;
 use frame::TabWindow;
 use frames::Frames;
 use ide_ui_workspaces::reports;
-use ide_workspaces::away::Departures;
+use ide_workspaces::departures::Departures;
 use model::report::Route;
 use model::workspaces::Workspaces;
 use quick::Quick;
@@ -103,7 +100,7 @@ impl Window {
             folder.unwrap_or_else(|| session::start_folder(&config, None, config.window.inherit_directory.window));
         let tab = window.make_tab(folder, program);
         scratch.tabs.borrow_mut().push(tab.clone());
-        scratch.tabs.borrow_mut().select(TabId::new(tab.id));
+        scratch.tabs.borrow_mut().select(tab.id);
         window.workspaces.select(scratch.id);
         window.attach(&tab, scratch.id, None, None, Some(last::look(&config)));
         window.show_workspace(scratch.id, None);
@@ -126,9 +123,9 @@ impl Window {
 
     fn empty() -> Rc<Window> {
         let app = app();
-        let id = app.next_id();
+        let id = WindowId::new(app.next_id());
         let window = Rc::new(Window {
-            id: WindowId::new(id),
+            id,
             mtm: app.mtm,
             workspaces: Workspaces::new(),
             frames: Frames::new(app.mtm, id),
@@ -144,16 +141,16 @@ impl Window {
         window
     }
 
-    pub(crate) fn id(&self) -> u64 {
-        self.id.get()
+    pub(crate) fn id(&self) -> WindowId {
+        self.id
     }
 
     pub(crate) fn owns(&self, ns_window: &NSWindow) -> bool {
         self.quick.get().is_some_and(|quick| quick.owns(ns_window)) || self.frames.owns(ns_window)
     }
 
-    pub(crate) fn holds_view(&self, view: u64) -> bool {
-        self.workspaces.tab_of_view(view).is_some()
+    pub(crate) fn tab_of_view(&self, view: u64) -> Option<Rc<Tab>> {
+        self.workspaces.tab_of_view(view)
     }
 
     pub(crate) fn front_ns_window(&self) -> Option<Retained<NSWindow>> {
@@ -163,7 +160,7 @@ impl Window {
         Some(self.front_frame()?.ns())
     }
 
-    pub(crate) fn workspace_ns_windows(&self, workspace: u64) -> Vec<Retained<NSWindow>> {
+    pub(crate) fn workspace_ns_windows(&self, workspace: WorkspaceId) -> Vec<Retained<NSWindow>> {
         self.frames
             .all()
             .into_iter()
@@ -172,7 +169,7 @@ impl Window {
             .collect()
     }
 
-    fn tab_ns_window(&self, tab: u64) -> Option<Retained<NSWindow>> {
+    fn tab_ns_window(&self, tab: TabId) -> Option<Retained<NSWindow>> {
         Some(self.frames.of(tab)?.ns())
     }
 
@@ -180,7 +177,7 @@ impl Window {
         self.frames.of(self.selected_tab_id()?)
     }
 
-    pub(crate) fn selected_tab_id(&self) -> Option<u64> {
+    pub(crate) fn selected_tab_id(&self) -> Option<TabId> {
         self.workspaces.selected_tab().map(|tab| tab.id)
     }
 
@@ -203,7 +200,7 @@ impl Window {
         }
     }
 
-    pub(crate) fn tab(&self, id: u64) -> Option<Rc<Tab>> {
+    pub(crate) fn tab(&self, id: TabId) -> Option<Rc<Tab>> {
         self.workspaces.tab(id)
     }
 
@@ -228,7 +225,7 @@ impl Window {
 
     fn make_tab(&self, folder: PathBuf, program: Option<Program>) -> Rc<Tab> {
         let (view, root) = session::make(self.mtm, self.id(), folder.clone(), program);
-        Rc::new(Tab::new(app().next_id(), &view, root, folder))
+        Rc::new(Tab::new(TabId::new(app().next_id()), &view, root, folder))
     }
 
     /// Shells start only once their views have their size in the tab's window.
@@ -401,7 +398,7 @@ impl Window {
         let selected = self.selected_tab_id();
         let home = ide_core::home();
         for frame in self.frames.all() {
-            let Some(&(row, entry)) = entries.get(&frame.tab) else {
+            let Some(&(row, entry)) = entries.get(&frame.tab.get()) else {
                 continue;
             };
             let Some(tab) = self.workspaces.tab(frame.tab) else {
@@ -419,12 +416,12 @@ impl Window {
 
     /// Only what must be right before the window draws as it comes to the front; titles and the other windows follow
     /// with the refresh after it drew.
-    fn show_front(&self, id: u64) {
+    fn show_front(&self, id: TabId) {
         if let (Some(frame), Some(tab)) = (self.frames.of(id), self.workspaces.tab(id)) {
             let rows = self.workspaces.rows();
             let front = rows
                 .iter()
-                .find_map(|row| Some((row, row.tabs.iter().find(|entry| entry.id == id)?)));
+                .find_map(|row| Some((row, row.tabs.iter().find(|entry| entry.id == id.get())?)));
             if let Some((row, entry)) = front {
                 show_heading(&frame, row, entry, &ide_core::home());
             }
@@ -438,7 +435,7 @@ impl Window {
     }
 }
 
-fn seen(window: &Window, tab: u64, view: u64) -> reports::Seen {
+fn seen(window: &Window, tab: TabId, view: u64) -> reports::Seen {
     let front = window.front_ns_window();
     let ns_app = NSApplication::sharedApplication(window.mtm);
     reports::Seen {
@@ -451,18 +448,18 @@ fn seen(window: &Window, tab: u64, view: u64) -> reports::Seen {
     }
 }
 
-pub(crate) fn by_id(id: u64) -> Option<Rc<Window>> {
+pub(crate) fn by_id(id: WindowId) -> Option<Rc<Window>> {
     crate::state::try_app().and_then(|app| app.window(id))
 }
 
-pub(crate) fn with_workspace(workspace: u64) -> Option<(Rc<Window>, Rc<Workspace>)> {
+pub(crate) fn with_workspace(workspace: WorkspaceId) -> Option<(Rc<Window>, Rc<Workspace>)> {
     crate::state::try_app()?.windows().into_iter().find_map(|window| {
         let found = window.workspaces.get(workspace)?;
         Some((window, found))
     })
 }
 
-fn refresh_queued(id: u64) {
+fn refresh_queued(id: WindowId) {
     if let Some(window) = crate::window::by_id(id)
         && window.refresh_queued.get()
     {
@@ -478,7 +475,7 @@ fn show_heading(frame: &TabWindow, row: &ide_ui_workspaces::Workspace, entry: &i
 
 fn show_sidebar(frame: &TabWindow, rows: &Rc<[ide_ui_workspaces::Workspace]>, tab: &Tab) {
     frame.filled.set(true);
-    frame.sidebar.show(rows.clone(), Some(frame.workspace));
+    frame.sidebar.show(rows.clone(), Some(frame.workspace.get()));
     toolbar::show_field(&frame.ns(), tab.focused_view().map(|view| view.field_look()));
     // AppKit makes the toolbar's items only once the window shows, after the sidebar's look was applied.
     toolbar::follow_sidebar(&frame.ns(), frame.sidebar_collapsed());
@@ -516,13 +513,24 @@ pub(crate) fn app_activated() {
 }
 
 /// The tab whose window `ns_window` is.
-#[cfg(test)]
-#[allow(
-    dead_code,
-    reason = "only the AppKit tests call it, not the unit tests of the binary"
-)]
-pub(crate) fn tab_of_ns_window(window: &Window, ns_window: &NSWindow) -> Option<u64> {
+#[cfg(feature = "appkit-tests")]
+pub(crate) fn tab_of_ns_window(window: &Window, ns_window: &NSWindow) -> Option<TabId> {
     let frames = window.frames.all();
     let own = frames.iter().find(|frame| std::ptr::eq(&*frame.ns(), ns_window))?;
     Some(own.tab)
+}
+
+/// The entries of the `+` menu beside the tab in front, those that cannot be chosen in parentheses.
+#[cfg(feature = "appkit-tests")]
+pub(crate) fn plus_entries(window: &Window) -> Vec<String> {
+    window
+        .selected_tab_id()
+        .map_or_else(Vec::new, |tab| plus_menu::entries(window.id(), tab))
+}
+
+#[cfg(feature = "appkit-tests")]
+pub(crate) fn choose_plus_entry(window: &Window, title: &str) -> bool {
+    window
+        .selected_tab_id()
+        .is_some_and(|tab| plus_menu::choose(window.id(), tab, title))
 }

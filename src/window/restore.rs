@@ -1,19 +1,19 @@
 //! A window stored as the app quits and opened again at the next start (F71).
 
-use ide_ui_common::workspace_host::TabId;
 use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
 use std::rc::Rc;
 use std::time::Duration;
 
-use ide_core::panes::layout::{Layout, Node, WindowTab};
+use ide_layout::panes::layout::{Layout, Node, WindowTab};
 use ide_ui_common::util::FlagGuard;
+use ide_ui_common::workspace_host::{TabId, WindowId, WorkspaceId};
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use term_ui_panes::Panes;
 
 use super::flags::Lowers;
 use super::frame::Look;
-use super::frames::{Frames, RestoredFrame};
+use super::frames::{Frames, RestoredFrame, numbers};
 use super::{Window, geometry, session};
 use crate::restore::{Budget, SavedGroup, SavedSession, SavedWindow, SavedWorkspace, put_rows};
 use crate::state::app;
@@ -34,8 +34,8 @@ fn start_next_shell_tab() {
     }
     let next = RESTORED_SHELLS.with(|shells| shells.borrow_mut().next_due());
     if let Some((window, tab)) = next {
-        if let Some(window) = crate::window::by_id(window)
-            && let Some(tab) = window.tab(tab)
+        if let Some(window) = crate::window::by_id(WindowId::new(window))
+            && let Some(tab) = window.tab(TabId::new(tab))
         {
             window.frames.build_waiting(&tab, window.selected_tab_id());
             window.start_sessions(&tab);
@@ -114,7 +114,7 @@ impl Window {
                 selected = workspace.id;
             }
         }
-        let hosted = |id: u64| with_agents.iter().any(|(workspace, _)| workspace.id == id);
+        let hosted = |id: WorkspaceId| with_agents.iter().any(|(workspace, _)| workspace.id == id);
         if let Some(front) = window.workspaces.get(selected)
             && front.tabs.borrow().is_empty()
             && !hosted(front.id)
@@ -154,11 +154,17 @@ impl Window {
 
     /// A restored tab taking the keyboard starts before the next key can arrive.
     pub(super) fn start_restored_shells(&self, tab: &Tab) {
-        let waiting = RESTORED_SHELLS.with(|shells| shells.borrow_mut().take((self.id(), tab.id)));
+        let waiting = RESTORED_SHELLS.with(|shells| shells.borrow_mut().take((self.id().get(), tab.id.get())));
         if waiting {
             self.start_sessions(tab);
         }
     }
+}
+
+/// Starts the shells of a restored tab that still waits for its turn, for whoever uses it without selecting it.
+pub(crate) fn wake(window: &Window, tab: &Tab) {
+    window.frames.build_waiting(tab, window.selected_tab_id());
+    window.start_restored_shells(tab);
 }
 
 struct Reopen<'a> {
@@ -175,7 +181,11 @@ impl Reopen<'_> {
                 let app = app();
                 let remote = app.remotes.at(target.clone(), stored.base.clone());
                 remote.connect();
-                let workspace = Rc::new(Workspace::remote(app.next_id(), remote, stored.name.clone()));
+                let workspace = Rc::new(Workspace::remote(
+                    WorkspaceId::new(app.next_id()),
+                    remote,
+                    stored.name.clone(),
+                ));
                 window.workspaces.insert(workspace.clone());
                 workspace
             }
@@ -192,7 +202,7 @@ impl Reopen<'_> {
                 let mut tabs = workspace.tabs.borrow_mut();
                 tabs.push(tab.clone());
                 if stored.layout.selected == Some(at) || tabs.selected_id().is_none() {
-                    tabs.select(TabId::new(tab.id));
+                    tabs.select(tab.id);
                 }
             }
             if eager {
@@ -217,13 +227,13 @@ impl Reopen<'_> {
         let window = self.window;
         let tab = window.make_tab(front.base.clone(), None);
         front.tabs.borrow_mut().push(tab.clone());
-        front.tabs.borrow_mut().select(TabId::new(tab.id));
+        front.tabs.borrow_mut().select(tab.id);
         window.attach(&tab, front.id, None, self.place.get(), Some(self.look));
     }
 
     fn hosted(&self, workspace: &Rc<Workspace>, stored: &SavedWorkspace) {
         let window = self.window;
-        let mut selected = workspace.tabs.borrow().selected_id().map(TabId::get);
+        let mut selected = workspace.tabs.borrow().selected_id();
         for (at, was_selected, hosted) in rules::hosted_tabs(stored) {
             window.workspaces.select(workspace.id);
             let reopened = match hosted {
@@ -234,7 +244,7 @@ impl Reopen<'_> {
             let Some(id) = reopened else {
                 continue;
             };
-            workspace.tabs.borrow_mut().move_to(TabId::new(id), at);
+            workspace.tabs.borrow_mut().move_to(id, at);
             if was_selected || selected.is_none() {
                 selected = Some(id);
             }
@@ -246,7 +256,7 @@ impl Reopen<'_> {
             window.attach(&tab, workspace.id, None, None, None);
         }
         if let Some(id) = selected {
-            workspace.select_tab(TabId::new(id));
+            workspace.select_tab(id);
         }
     }
 
@@ -286,7 +296,7 @@ impl Reopen<'_> {
             opened.push((view.id(), saved));
             (view.id(), view_root)
         })?;
-        let tab = Rc::new(Tab::with_panes(app().next_id(), panes));
+        let tab = Rc::new(Tab::with_panes(TabId::new(app().next_id()), panes));
         for (view, saved) in opened {
             let folder = ide_ui_terminal::find(view).map_or_else(|| saved.folder.clone(), |view| view.cwd());
             tab.add_session(view, folder);
@@ -305,8 +315,11 @@ impl Reopen<'_> {
         tabs.retain(|tab| tab.terminal().is_some());
         // Detached windows already on screen should fill before the tabs behind them.
         tabs.sort_by_cached_key(|tab| !window.frames.of(tab.id).is_some_and(|frame| frame.ns().isVisible()));
-        let schedule =
-            RESTORED_SHELLS.with(|shells| shells.borrow_mut().queue(tabs.iter().map(|tab| (window.id(), tab.id))));
+        let schedule = RESTORED_SHELLS.with(|shells| {
+            shells
+                .borrow_mut()
+                .queue(tabs.iter().map(|tab| (window.id().get(), tab.id.get())))
+        });
         if schedule {
             ide_core::main_thread::after_frame(|| ide_core::main_after(SHELL_START_GAP, start_next_shell_tab));
         }
@@ -342,7 +355,7 @@ fn host_later(window: Rc<Window>, mut later: VecDeque<(Rc<Workspace>, SavedWorks
             window.workspaces.select(shown);
         }
         if on_screen && let Some(front) = front {
-            window.select(front.get());
+            window.select(front);
         }
     }
     hosting.keep();
@@ -351,12 +364,12 @@ fn host_later(window: Rc<Window>, mut later: VecDeque<(Rc<Workspace>, SavedWorks
     ide_core::main_soon(|| {});
 }
 
-fn separate_groups(frames: &Frames, workspace: &Workspace, kept: &[u64]) -> Vec<SavedGroup> {
-    let tabs: Vec<u64> = workspace.tabs().iter().map(|tab| tab.id).collect();
+fn separate_groups(frames: &Frames, workspace: &Workspace, kept: &[TabId]) -> Vec<SavedGroup> {
+    let tabs: Vec<u64> = workspace.tabs().iter().map(|tab| tab.id.get()).collect();
     let front = workspace.tabs.borrow().selected_id().map(TabId::get);
-    rules::separate(&tabs, front, kept, |tab| {
-        let frame = frames.of(tab).filter(|frame| frame.is_shown())?;
-        Some((frames.group_tabs(&frame), rect(frame.ns().frame())))
+    rules::separate(&tabs, front, &numbers(kept), |tab| {
+        let frame = frames.of(TabId::new(tab)).filter(|frame| frame.is_shown())?;
+        Some((numbers(&frames.group_tabs(&frame)), rect(frame.ns().frame())))
     })
 }
 
@@ -364,14 +377,15 @@ fn snapshot_workspace(
     workspace: &Workspace,
     lines: usize,
     budget: &RefCell<&mut Budget>,
-) -> Option<(SavedWorkspace, Vec<u64>)> {
+) -> Option<(SavedWorkspace, Vec<TabId>)> {
     if workspace.scratch {
         return None;
     }
     let front = workspace.tabs.borrow().selected_id().map(TabId::get);
     let tabs = workspace.tabs();
     let kept = rules::keep(
-        tabs.iter().map(|tab| (tab.id, keep(workspace.id, tab, lines, budget))),
+        tabs.iter()
+            .map(|tab| (tab.id.get(), keep(workspace.id, tab, lines, budget))),
         front,
     );
     let stored = SavedWorkspace {
@@ -391,10 +405,15 @@ fn snapshot_workspace(
         documents: Vec::new(),
         document: None,
     };
-    Some((stored, kept.ids))
+    Some((stored, kept.ids.into_iter().map(TabId::new).collect()))
 }
 
-fn keep(workspace: u64, tab: &Tab, lines: usize, budget: &RefCell<&mut Budget>) -> Option<Keep<Node<SavedSession>>> {
+fn keep(
+    workspace: WorkspaceId,
+    tab: &Tab,
+    lines: usize,
+    budget: &RefCell<&mut Budget>,
+) -> Option<Keep<Node<SavedSession>>> {
     if let Some(session) = tab.as_hosted().and_then(|hosted| crate::agent::kept(&hosted.key()?)) {
         return Some(Keep::Agent(session));
     }

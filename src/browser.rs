@@ -47,15 +47,15 @@ pub(crate) fn open(window: &Window, url: Option<&str>) {
     if window.is_quick() {
         return objc2_app_kit::NSBeep();
     }
-    let _ = ide_ui_browser::open_tab(app().mtm, WorkspaceId::new(workspace.id), url);
+    let _ = ide_ui_browser::open_tab(app().mtm, workspace.id, url);
 }
 
-pub(crate) fn kept(workspace: u64, tab: &Tab) -> Option<String> {
+pub(crate) fn kept(workspace: WorkspaceId, tab: &Tab) -> Option<String> {
     tab.as_hosted().filter(|hosted| hosted.kind() == TabKind::Browser)?;
-    ide_ui_browser::url_of_tab(WorkspaceId::new(workspace), TabId::new(tab.id))
+    ide_ui_browser::url_of_tab(workspace, tab.id)
 }
 
 /// Loads only once it first shows.
-pub(crate) fn reopen(workspace: u64, url: &str) -> Option<u64> {
-    ide_ui_browser::open_restored_tab(app().mtm, WorkspaceId::new(workspace), url).map(TabId::get)
+pub(crate) fn reopen(workspace: WorkspaceId, url: &str) -> Option<TabId> {
+    ide_ui_browser::open_restored_tab(app().mtm, workspace, url)
 }

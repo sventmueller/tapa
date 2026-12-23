@@ -1,4 +1,4 @@
-//! A tab's panes on screen (E12), mirrored from `ide_core::panes::PaneTree` into nested split views.
+//! A tab's panes on screen (E12), mirrored from `ide_layout::panes::PaneTree` into nested split views.
 //! Written anew after Dango's `src/window/panes`, which is woven into its windows and documents (E2).
 
 mod model;
@@ -10,13 +10,13 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use ide_core::panes::layout;
-use ide_core::panes::{Node, PaneTree, Place};
+use ide_layout::panes::layout;
+use ide_layout::panes::{Node, PaneTree, Place};
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSAutoresizingMaskOptions, NSView};
 
-pub use ide_core::panes::Side;
+pub use ide_layout::panes::Side;
 pub use resize::Direction;
 
 /// How strongly panes without the focus are dimmed, as their opacity.

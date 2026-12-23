@@ -3,7 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 
-use ide_ui_common::workspace_host::{AgentStatus, TabKind};
+use ide_ui_common::workspace_host::{AgentStatus, TabId, TabKind};
 use ide_ui_workspaces::{Entry, Kind, Status};
 use objc2::rc::Retained;
 use objc2_app_kit::{NSColor, NSView};
@@ -124,9 +124,9 @@ impl Card {
         self.status.replace(status) != status
     }
 
-    pub(crate) fn entry(&self, id: u64) -> Entry {
+    pub(crate) fn entry(&self, id: TabId) -> Entry {
         Entry {
-            id,
+            id: id.get(),
             kind: kind(self.kind),
             icon: self.icon,
             others: Vec::new(),
@@ -240,7 +240,7 @@ mod tests {
         card.seen();
         assert_eq!(card.status(), AgentStatus::Idle, "seen, it needs nothing more");
         assert!(card.set_dirty(true) && card.is_dirty() && !card.set_dirty(true));
-        let entry = card.entry(4);
+        let entry = card.entry(TabId::new(4));
         assert_eq!((entry.id, entry.kind, entry.status), (4, Kind::Agent, Status::Idle));
         assert_eq!(entry.title.as_deref(), Some("Fixing the parser"));
         assert_eq!(entry.folder, PathBuf::from("/nowhere/tapa"));

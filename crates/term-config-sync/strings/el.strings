@@ -1,0 +1,8 @@
+/* Greek interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "Ο συγχρονισμός απέτυχε: {}. Επιτρέψτε την πρόσβαση στο iCloud Drive ή επιλέξτε μόνοι σας τον φάκελο.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "Ο συγχρονισμός τέθηκε σε παύση: ένα άλλο Mac χρησιμοποιεί νεότερη έκδοση. Ενημερώστε το {} σε αυτό το Mac.";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "Γίνεται συγχρονισμός. Το μέγεθος παραθύρου, το μικρόφωνο, το iPhone και οι εντολές, οι φάκελοι και το περιβάλλον των προφίλ μένουν σε αυτό το Mac.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "Το iCloud Drive δεν αποδέσμευσε το αρχείο για εγγραφή";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "Το iCloud Drive δεν απάντησε εγκαίρως";
+"iCloud Drive ist auf diesem Mac aus." = "Το iCloud Drive είναι απενεργοποιημένο σε αυτό το Mac.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "Το iCloud Drive είναι απενεργοποιημένο σε αυτό το Mac. Ενεργοποιήστε το στις Ρυθμίσεις συστήματος ή επιλέξτε έναν φάκελο.";

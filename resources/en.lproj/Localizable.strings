@@ -53,6 +53,7 @@
 "Achsen:" = "Axes:";
 "Adresse" = "Address";
 "Adresse des Links:" = "Link address:";
+"Adresse für andere Sitzungen" = "Address for other sessions";
 "Adresse nach der Anmeldung" = "Address after signing in";
 "Adresse nicht unterstützt" = "Address Not Supported";
 "Agent" = "Agent";
@@ -145,8 +146,10 @@
 "Archivieren" = "Archive";
 "Archiviert die Sitzung und schließt den Tab" = "Archives the session and closes the tab";
 "Art" = "Kind";
+"Art der Sitzung" = "Kind of session";
 "Auch den Branch {} löschen" = "Also delete the branch {}";
 "Auch den Verlauf, verschlüsselt" = "Also the scrollback, encrypted";
+"Auf claude.ai verbinden" = "Connect on claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Something went wrong on the Mac.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Changes are already staged on the Mac. Please commit there.";
 "Auf dem Server ausführen" = "Run on the Server";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "The local model is not installed. Download it in Settings under Dictation.";
 "Das lässt sich hier nicht umschalten." = "This can’t be switched here.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Take the next shortcut pressed; Escape cancels";
+"Das sind zu viele Tasten auf einmal." = "That is too many keys at once.";
 "Datei außerhalb des Projekts" = "File Outside the Project";
 "Datei behalten" = "Keep File";
 "Datei löschen" = "Delete File";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Effort";
 "Der Abschnitt ließ sich nicht vormerken." = "The hunk could not be staged.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "The hunk, the last commit or the staged changes have changed in the meantime.";
+"Der Agent arbeitet noch." = "The agent is still working.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "The agent is still working. Restore once it is done.";
 "Der Agent beantwortet noch die letzte Frage." = "The agent is still answering the last question.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "The agent did not answer {} in time.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "The agent has not confirmed the change yet";
 "Der Agent hat die Antwort nicht angenommen." = "The agent did not accept the answer.";
+"Der Agent hat die Nachricht nicht angenommen." = "The agent did not take the message.";
 "Der Agent ist fertig." = "The agent is done.";
+"Der Agent ist nicht erreichbar." = "The agent cannot be reached.";
 "Der Agent ist nicht gestartet: {}" = "The agent did not start: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "The agent can't decline the request without stopping.";
+"Der Agent kennt die Einstellung {} nicht." = "The agent does not know the setting {}.";
 "Der Agent meldet keine Anmeldung." = "The agent reports no sign-in.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "The agent remembers on its own what it learns about the project.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "The agent takes no more requests right now.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "The agent does not react to being stopped. Stop once more to end it. Your next message continues the conversation.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "The agent does not react to being stopped. Stop once more to end it. This agent cannot continue the conversation afterwards; it stays visible.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "The agent speaks protocol version {}, this app version 1";
 "Der Agent verlangt eine Anmeldung." = "The agent asks you to sign in.";
 "Der Agent wartet auf deine Antwort." = "The agent is waiting for your answer.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "The agent was ended. Your next message continues the conversation.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "The agent was ended. It cannot continue this conversation; your next message starts a new one.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "The provider for commit messages needs a key; enter it in Settings under “Agent”.";
 "Der Anbieter hat den Schlüssel abgelehnt" = "The provider refused the key";
 "Der Anbieter hat die Anfrage abgelehnt" = "The provider rejected the request";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "The work order is waiting for you.";
 "Der Befehl ist inzwischen beendet." = "The command has finished in the meantime.";
 "Der Befehl kam zu spät auf dem Mac an." = "The command reached the Mac too late.";
+"Der Befehl ließ sich nicht vollständig lesen" = "The command could not be read in full";
 "Der Befehl startete nicht: {}" = "The command did not start: {}";
+"Der Befehl „{}“" = "The command “{}”";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "The report is on this Mac at {}; nothing was sent.";
 "Der Bericht ließ sich nicht senden." = "The report couldn’t be sent.";
 "Der Branch fehlt." = "The branch is missing.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "The machine doesn’t run programs from ~/.local/state; the folder is probably mounted “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "The remote rejected the push. Pull its new commits first.";
 "Der Remote ist nicht erreichbar." = "The remote cannot be reached.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "The rest of the commit message could not be read. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "The key from the Claude Console stays in this Mac's keychain.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "The key may not use this model or feature";
 "Der Schlüssel fehlt" = "The key is missing";
+"Der Schlüssel ließ sich nicht sichern: {}" = "The key could not be saved: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "The key from platform.openai.com stays in this Mac's keychain, and Codex gets a copy in this account's folder.";
 "Der Schlüsselbund lehnt ab: {}" = "The keychain refuses: {}";
 "Der Server antwortet nicht." = "The server doesn’t respond.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "The server no longer runs this session.";
 "Der Server hat zu lange nicht geantwortet." = "The server took too long to respond.";
 "Der Server ist nicht erreichbar." = "The server cannot be reached.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "The server is older than the app: a message whose delivery remained unclear is not sent again.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "The server does not know this command. Update the server.";
 "Der Server spricht eine andere Protokollversion als diese App." = "The server speaks a different protocol version than this app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "The state changed on the Mac. Please reload.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "The stash is kept because applying it had conflicts.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "The stash has changed in the meantime. Look through the list again and try once more.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "The stash sees only what is on disk. Save first so that your changes are included.";
+"Der Text darf keine Steuerzeichen enthalten." = "The text may not contain control characters.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "The text is too long for a file from the iPhone.";
 "Der Thread bietet diesen Modus nicht an." = "The thread doesn’t offer this mode.";
 "Der Thread hat keinen Speicherort." = "The thread has no place to be stored.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "Signing in to {} failed.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "Signing in to {} failed: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "Signing in to the remote failed.";
+"Die Antwort auf {} passt nicht zum Formular." = "The answer for {} does not fit the form.";
 "Die Antwort brach vor ihrem Ende ab" = "The answer broke off before its end";
 "Die Antwort des Anbieters war nicht lesbar" = "The provider's answer could not be read";
 "Die Antwort hat ihre Längengrenze erreicht." = "The answer reached its length limit.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "The file is open on the Mac with unsaved changes.";
 "Die Datei ist auf dem Server schreibgeschützt." = "The file is read-only on the server.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "The file is excluded and stays on the Mac.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "The file is damaged and stays unchanged until you repair it.";
 "Die Datei ist binär." = "The file is binary.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "The file is a copy from the server, and no connection to it is open.";
 "Die Datei ist gerade belegt." = "The file is in use right now.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "The file is not in the repository.";
 "Die Datei ließ sich nicht löschen." = "The file could not be deleted.";
 "Die Datei lässt sich gerade nicht lesen." = "The file cannot be read right now.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "The file cannot be read and stays unchanged.";
 "Die Datei oder der Ordner existiert nicht." = "The file or folder does not exist.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "The file does not write its profiles as [[profile]] tables; please change them in a text editor.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "The file comes from a newer version and stays unchanged.";
 "Die Datei wurde inzwischen außerhalb geändert." = "The file was changed elsewhere in the meantime.";
 "Die Eingabe des Modells war kein gültiges JSON." = "The model's input was not valid JSON.";
+"Die Einstellung ließ sich nicht sichern." = "The setting could not be saved.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "The settings file is not valid TOML and is left as it is: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "The settings file cannot be read: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "The settings file cannot be written: {}";
 "Die Fassung lässt sich nicht lesen." = "The version cannot be read.";
 "Die Frage wurde abgebrochen." = "The question was cancelled.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "The permission request could not be read in full";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "The other side refused the connection.";
 "Die Installation wurde nicht bestätigt." = "The installation was not confirmed.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "The file's encoding is unknown; it is never saved.";
 "Die Kopie von {} hält an" = "The copy of {} is paused";
+"Die Liste ist unvollständig oder veraltet. {}" = "The list is incomplete or out of date. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "The answer's length limit cut the input off; nothing ran.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "The message could not be saved on this Mac, so it was not sent. Check the free space and send it again.";
 "Die Pipeline ist fehlgeschlagen." = "The pipeline failed.";
 "Die Regel ist leer." = "The rule is empty.";
 "Die Regel ließ sich nicht entfernen." = "The rule could not be removed.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "This agent cannot continue a session.";
 "Dieser Agent nimmt keine Berichte an." = "This agent takes no reports.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "This editor holds the last copy of the file. “Save” restores it.";
+"Dieser Eintrag braucht eine neuere Version der App." = "This entry needs a newer version of the app.";
 "Dieser Hook lässt sich hier nicht ändern." = "This hook can’t be changed here.";
 "Dieser Mac" = "This Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "This folder is not under Git version control yet.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Settings…";
 "Einstellungsdatei:" = "Settings file:";
 "Einstellungsdateien" = "Settings files";
+"Einstellungsquellen" = "Settings sources";
 "Ende" = "End";
 "Entfernen" = "Remove";
 "Entfernen …" = "Remove…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "There are no changes to write a message about.";
 "Es gibt schon ein Profil „{}“." = "A profile “{}” exists already.";
 "Etwa {}" = "For example {}";
+"Experimentell" = "Experimental";
 "Experimentelle Funktionen" = "Experimental Features";
 "Experimentelle Funktionen ein- und ausschalten" = "Turn experimental features on and off";
 "Exportieren" = "Export";
@@ -814,6 +843,7 @@
 "Gedacht" = "Thought";
 "Gedacht · {}" = "Thought · {}";
 "Gedächtnis und Anweisungen" = "Memory and Instructions";
+"Gedächtnisordner öffnen" = "Open Memory Folder";
 "Geerbt aus den allgemeinen Einstellungen" = "Inherited from the general settings";
 "Geerbt von „{}“" = "Inherited from “{}”";
 "Geerbt: {}" = "Inherited: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Always Allow…";
 "Immer erlauben: {}" = "Always Allow: {}";
 "In Arbeit" = "In Progress";
+"In Entwicklung" = "In development";
 "In Splat öffnen" = "Open in Splat";
 "In Standardbrowser öffnen" = "Open in Default Browser";
 "In UTF-8 umwandeln (bisher {})" = "Convert to UTF-8 (now {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Installed";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Installed. These apps still need a sign-in: {}";
 "Installiert: Version {}" = "Installed: version {}";
+"Interaktiv" = "Interactive";
 "Ja" = "Yes";
+"Jede Verwendung von {}" = "Any use of {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Each line runs at once as its own command.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Any command starting with “{}”";
 "Jetzt neu starten" = "Restart Now";
 "Kann" = "Can";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "No API key for {}. Enter one in Settings under Dictation.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Stop Loading";
 "Lange Zeilen umbrechen" = "Wrap long lines";
 "Laufende Programme beenden?" = "End running programs?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Running terminals, agents and orders end with it.";
 "Laufzeit" = "Runtime";
 "Leer bleibt der Name des Ordners." = "If left empty, the folder’s name is used.";
 "Leeren" = "Clear";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Unstaged changes will be lost; untracked files go to the Trash.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Unstaged changes will be lost; untracked files and folders go to the Trash.";
 "Nicht vorhanden" = "Not installed";
+"Nichts gefunden" = "Nothing found";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "Nothing sent: the secrets check failed ({}). Check gitleaks or reinstall it with “{}”.";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "Nothing sent: possible secrets in {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "Nothing sent: possible secret in {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "No Commands Known Yet";
 "Noch keine Sitzung" = "No Sessions Yet";
 "Noch keine Suche" = "No search yet";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Not ready yet. Codex learns only after a few conversations.";
 "Noch nicht geladen" = "Not loaded yet";
 "Noch nichts zu verdichten." = "Nothing to compact yet.";
 "Nummerierte Liste" = "Numbered List";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Next Match";
 "Nächstes Lesezeichen" = "Next Bookmark";
 "OK" = "OK";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "It is unclear whether the agent took the message. Check the conversation before you send it again.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "It's unclear whether the command was carried out.";
 "Ob die Nachricht ankam, bleibt unklar." = "It stays unclear whether the message arrived.";
 "Oben" = "Top";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Remove Rule";
 "Regel gespeichert" = "rule stored";
 "Regel hinzufügen" = "Add a Rule";
+"Regel „{}“ entfernen?" = "Remove the rule “{}”?";
 "Regeln, was der Agent ohne Frage darf" = "Rules for what the agent may do without asking";
 "Register laden" = "Load Registry";
 "Register wird geladen …" = "Loading the registry …";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Send …";
 "Sequenzdiagramm" = "Sequence Diagram";
 "Server entfernen" = "Remove Server";
+"Server für den Auto-Modus" = "Auto mode server";
 "Server hinzufügen …" = "Add Server…";
 "Server nicht gefunden" = "Server Not Found";
 "Server passt nicht zur App" = "Server does not match the app";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Keep sessions (days)";
 "Sitzungen laden" = "Load sessions";
 "Sitzungen:" = "Sessions:";
+"Sitzungs-ID" = "Session ID";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Turn skills on and off";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Language";
 "Sprache:" = "Language:";
 "Sprachserver" = "Language server";
-"Später" = "Later";
+"Stabil" = "Stable";
 "Stand" = "State";
 "Stand im letzten Commit" = "As in the last commit";
 "Standard" = "Default";
+"Standard (empfohlen)" = "Default (recommended)";
 "Standardmodell" = "Default model";
 "Standardprofil für neue Sitzungen" = "Default profile for new sessions";
 "Start" = "Start";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
 "Verbieten" = "Deny";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Connect the server in the browser, then click “Reconnect” here.";
 "Verbinde mit {} …" = "Connecting to {}…";
 "Verbinden" = "Connect";
 "Verbindet …" = "Connecting …";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Vocabulary:";
 "Vollbildmodus aktivieren" = "Enter Full Screen";
 "Voller Zugriff" = "Full Access";
+"Vom Agenten nicht gemeldet" = "Not reported by the agent";
 "Vom iPhone vertraut" = "Trusted from iPhone";
 "Von AI erstellt, bitte prüfen" = "Written by AI, please review";
 "Von Tests ausgeführt" = "Run by tests";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Waiting";
 "Wartet auf dich" = "Waiting for you";
 "Wartet: {}" = "Queued: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "It cannot tell everything that runs in it right now; a restart ends it.";
 "Was den Kontext füllt" = "What fills the context";
 "Was der Thread „{}“ geändert hat" = "What the thread “{}” changed";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "What you allowed Claude for a project with “Always allow”. ACP agents keep their rules themselves, where the app can neither see nor delete them.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "More Commit Actions";
 "Weitere Elemente" = "More Elements";
 "Weitere Ordner" = "Further folders";
+"Weitere anzeigen ({})" = "Show More ({})";
 "Weitere {} Zeilen zeigen" = "Show {} More Lines";
 "Weitersuchen" = "Find Next";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "It's unclear which provider to sign out of. Sign out with “opencode auth logout” in Terminal.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Same as System";
 "Wie der Anbieter" = "Provider's Default";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "How the web pages of {} are laid out is not known. For a GitHub or GitLab server of your own, a host rule in the CI settings helps.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "How the web pages of {} are laid out is not known. For a GitHub, GitLab, Forgejo or Gitea server of your own, a host rule in the CI settings helps.";
 "Wiederherstellen" = "Restore";
 "Wiederherstellen fehlgeschlagen" = "Restore Failed";
 "Wiederherstellen:" = "Restore:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Too many requests; the provider is slowing down";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Too many file operations are waiting right now. Your changes are not saved and stay in the editor.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Too many file operations are waiting. Try again in a moment.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "It could not be determined which subagent a question belongs to. ({})";
 "Zugangs-Token" = "Access token";
 "Zuletzt gemeldet: {}" = "Last reported: {}";
 "Zum Anfang" = "Scroll to Top";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, {} insertions (+), {} deletions (−)";
 "{}, {} Einträge" = "{}, {} entries";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{}.{}M";
+"{},{} Mrd." = "{}.{}B";
 "{}: Erlaubnis nötig" = "{}: permission needed";
 "{}: aus für {}" = "{}: off for {}";
 "{}: im Schlüsselbund" = "{}: in the keychain";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} in {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Compact older turns into a summary";
-"Älterer Server" = "Older Server";
 "Ändern …" = "Change…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Changes files in the project and asks before writing outside it or accessing the network.";
 "Änderungen" = "Changes";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "“{}” is not an http or https address.";
 "„{}“ ist nicht zusammengeführt." = "“{}” is not merged.";
 "„{}“ liegt außerhalb des Repositorys." = "“{}” lies outside the repository.";
+"„{}“ liegt in der Zwischenablage." = "“{}” is on the clipboard.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "“{}” could not be moved to the Trash: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "“{}” cannot be saved in {}. Remove the character or convert the file to UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "“{}” cannot be read as {}.";

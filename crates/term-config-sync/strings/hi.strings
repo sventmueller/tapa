@@ -1,0 +1,8 @@
+/* Hindi interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "सिंक विफल: {}। iCloud Drive का ऐक्सेस दें या फ़ोल्डर ख़ुद चुनें।";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "सिंक रुका हुआ है: एक दूसरा Mac नया संस्करण इस्तेमाल करता है। इस Mac पर {} अपडेट करें।";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "सिंक हो रहा है। विंडो का आकार, माइक्रोफ़ोन, iPhone और प्रोफ़ाइलों के कमांड, फ़ोल्डर और परिवेश इसी Mac पर रहते हैं।";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud Drive ने फ़ाइल को लिखने के लिए उपलब्ध नहीं कराया";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud Drive ने समय पर जवाब नहीं दिया";
+"iCloud Drive ist auf diesem Mac aus." = "इस Mac पर iCloud Drive बंद है।";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "इस Mac पर iCloud Drive बंद है। इसे सिस्टम सेटिंग्ज़ में चालू करें, या कोई फ़ोल्डर चुनें।";

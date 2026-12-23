@@ -13,6 +13,7 @@ use super::geometry;
 use crate::state::app;
 
 const FILE: &str = "window.json";
+const WHAT: &str = "the window size";
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub(crate) struct Last {
@@ -87,7 +88,7 @@ impl Kept {
 }
 
 fn read(path: &Path) -> Option<Last> {
-    serde_json::from_slice(&std::fs::read(path).ok()?).ok()
+    crate::kept::read(path, WHAT).flatten()
 }
 
 pub(super) fn remember(frame: &TabWindow, look: Look) {
@@ -120,13 +121,7 @@ pub(crate) fn store() {
     let Some(last) = with(Kept::take_changed) else {
         return;
     };
-    let dir = crate::restore::folder();
-    let _ = std::fs::create_dir_all(&dir);
-    if let Ok(json) = serde_json::to_vec(&last)
-        && let Err(error) = ide_core::atomic_write::write(&dir.join(FILE), &json)
-    {
-        ide_core::diag::report("storing the window size", &error);
-    }
+    let _ = crate::kept::write(&crate::restore::folder().join(FILE), &Some(last), WHAT);
 }
 
 pub(super) fn frame(config: &Config) -> Option<NSRect> {

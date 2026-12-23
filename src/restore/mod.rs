@@ -1,90 +1,33 @@
-//! Restoring the windows after quitting and starting again (F71, E20, E21, E22, R7), sealed on disk (E17).
-//! Neither the launch nor a quit waits for the keychain longer than a few seconds.
+//! What `term-window-state` needs of the app: where the windows are stored, what they hold and how they open again.
 
-mod arrival;
+pub(crate) mod sessions;
 
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Condvar, Mutex};
-use std::time::{Duration, Instant};
+use std::cell::RefCell;
+use std::path::PathBuf;
 
-use ide_core::{IgnoringPoison, LockIgnoringPoison};
-use ide_restore::VERSION;
-use ide_restore::store::{self, Refused, Sealer};
-pub(crate) use ide_restore::{Saved, SavedGroup, SavedSession, SavedWindow, SavedWorkspace};
+pub(crate) use ide_restore::{SavedGroup, SavedSession, SavedWindow, SavedWorkspace};
+pub(crate) use term_window_state::{
+    Budget, changed, pending_rows, prepare, put_rows, reopen, save, save_at_quit, seal_key, take_rows, when_key,
+};
+use term_window_state::{Collected, Host};
 
-use self::arrival::{Arrival, NotNow, Stored, Waited};
-use crate::state::{app, try_app};
+use crate::state::try_app;
 use crate::window::Window;
 
-const MAX_SESSION_BYTES: usize = 512 * 1024;
-const MAX_TOTAL_BYTES: usize = 16 * 1024 * 1024;
-const FILE: &str = "restore.sealed";
-const UNREADABLE_KEPT: usize = 3;
-/// Also the most of them a crash loses.
-const SETTLE: Duration = Duration::from_secs(30);
-/// Stored windows that come later still open.
-const LAUNCH_WAIT: Duration = Duration::from_secs(2);
-const QUIT_WAIT: Duration = Duration::from_secs(2);
-
-static ARRIVAL: Arrival = Arrival::new();
-/// Set while the stored windows are not back, so that nothing is stored over them.
-static HELD: AtomicBool = AtomicBool::new(false);
-
-pub(crate) struct Budget(usize);
-
-impl Budget {
-    pub(crate) fn new() -> Budget {
-        Budget(MAX_TOTAL_BYTES)
-    }
-
-    pub(crate) fn available(&self) -> usize {
-        self.0.min(MAX_SESSION_BYTES)
-    }
-
-    pub(crate) fn spent(&mut self, rows: &[String]) {
-        self.0 = self
-            .0
-            .saturating_sub(rows.iter().map(|row| row.len() + 1).sum::<usize>());
-    }
+pub(crate) fn install() {
+    term_window_state::install(Host {
+        folder,
+        own_key: || in_test() || std::env::var_os("TAPA_SELFTEST").is_some_and(|_| cfg!(feature = "selftest")),
+        enabled: || try_app().is_some_and(|app| app.config().restore.enabled),
+        left: || crate::quit::left() || try_app().is_none(),
+        collect,
+        read: sessions::look_up,
+        open: |saved| drop(Window::reopen(saved)),
+    });
 }
 
-thread_local! {
-    static ROWS: RefCell<HashMap<u64, Vec<String>>> = RefCell::new(HashMap::new());
-    static CHANGED: Cell<Option<Instant>> = const { Cell::new(None) };
-}
-
-pub(crate) fn put_rows(view: u64, rows: Vec<String>) {
-    if !rows.is_empty() {
-        ROWS.with(|cell| cell.borrow_mut().insert(view, rows));
-    }
-}
-
-pub(crate) fn take_rows(view: u64) -> Vec<String> {
-    ROWS.with(|cell| cell.borrow_mut().remove(&view)).unwrap_or_default()
-}
-
-/// For a save before the session's shell starts.
-pub(crate) fn pending_rows(view: u64, lines: usize, mut bytes: usize) -> Vec<String> {
-    ROWS.with(|cell| {
-        let rows = cell.borrow();
-        let Some(rows) = rows.get(&view) else { return Vec::new() };
-        let count = rows
-            .iter()
-            .rev()
-            .take(lines)
-            .take_while(|row| {
-                let Some(left) = bytes.checked_sub(row.len() + 1) else {
-                    return false;
-                };
-                bytes = left;
-                true
-            })
-            .count();
-        rows[rows.len() - count..].to_vec()
-    })
+const fn in_test() -> bool {
+    cfg!(any(test, feature = "appkit-tests"))
 }
 
 pub(crate) fn folder() -> PathBuf {
@@ -100,399 +43,24 @@ pub(crate) fn folder() -> PathBuf {
     ide_core::data_dir()
 }
 
-/// A self-test or a test keeps its key beside the state, so it never asks the keychain.
-fn own_key() -> bool {
-    cfg!(test) || (cfg!(feature = "selftest") && std::env::var_os("TAPA_SELFTEST").is_some())
-}
-
-/// `None` waits without a limit, which the main thread never asks for.
-fn key(folder: &Path, limit: Option<Duration>) -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> {
-    if own_key() {
-        let path = folder.join("restore.key");
-        if let Some(key) = std::fs::read(&path).ok().and_then(|bytes| bytes.try_into().ok()) {
-            return Ok(key);
-        }
-        let key = term_seal::new_key()?;
-        let _ = ide_core::atomic_write::write(&path, &key);
-        return Ok(key);
-    }
-    match limit {
-        Some(limit) => term_seal::key_within(limit),
-        None => term_seal::key(),
-    }
-}
-
-/// The key that seals what the app keeps on disk (E17); `SealError::Waiting` while the keychain has not answered.
-pub(crate) fn seal_key() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError> {
-    key(&folder(), Some(Duration::ZERO))
-}
-
-/// `then` runs on whichever thread heard the keychain's answer.
-pub(crate) fn when_key(then: impl FnOnce() + Send + 'static) {
-    if own_key() {
-        then();
-    } else {
-        term_seal::when_key(move |_| then());
-    }
-}
-
-pub(crate) fn changed() {
-    if CHANGED.with(|changed| changed.replace(Some(Instant::now()))).is_none() {
-        settle(SETTLE);
-    }
-}
-
-fn settle(delay: Duration) {
-    ide_core::main_after(delay, || match due(CHANGED.with(Cell::get), Instant::now()) {
-        Due::Nothing => {}
-        Due::In(left) => settle(left),
-        Due::Now => save(),
-    });
-}
-
-#[derive(Debug, PartialEq, Eq)]
-enum Due {
-    Nothing,
-    In(Duration),
-    Now,
-}
-
-fn due(changed: Option<Instant>, now: Instant) -> Due {
-    let Some(at) = changed else { return Due::Nothing };
-    match SETTLE.checked_sub(now.saturating_duration_since(at)) {
-        Some(left) if !left.is_zero() => Due::In(left),
-        _ => Due::Now,
-    }
-}
-
-pub(crate) fn save() {
-    CHANGED.with(|changed| changed.set(None));
-    if crate::quit::left() {
-        return;
-    }
-    let Some(app) = try_app() else { return };
+fn collect() -> Collected {
+    let Some(app) = try_app() else { return Collected::NotNow };
     crate::window::store_last_window();
-    if HELD.load(Ordering::Relaxed) || app.windows().iter().any(|window| window.hosting_later()) {
-        return;
+    // Defaults in place of a settings file that cannot be read would store what the user turned off.
+    if !app.knows_config() || app.windows().iter().any(|window| window.hosting_later()) {
+        return Collected::NotNow;
     }
     let config = app.config();
-    let folder = folder();
     if !config.restore.enabled {
-        queue_save(Save { folder, saved: None });
-        return;
+        return Collected::Off;
     }
     let lines = config.restore.lines();
-    let mut budget = Budget::new();
-    let windows: Vec<SavedWindow> = app
+    let budget = RefCell::new(Budget::new());
+    let windows = app
         .windows()
         .iter()
         .filter(|window| !window.is_quick())
-        .filter_map(|window| window.snapshot(lines, &mut budget))
+        .filter_map(|window| window.snapshot(lines, &mut budget.borrow_mut()))
         .collect();
-    let saved = Saved {
-        version: VERSION,
-        windows,
-    };
-    queue_save(Save {
-        folder,
-        saved: Some(saved),
-    });
-}
-
-/// The final snapshot must reach disk before the app exits, unless the keychain keeps the writer waiting for the key.
-pub(crate) fn save_at_quit() {
-    save();
-    if !written(&SAVE, QUIT_WAIT) {
-        ide_core::diag::report(
-            "storing the windows",
-            format!("not done {QUIT_WAIT:?} into the quit; the windows stored before stay"),
-        );
-    }
-}
-
-fn written(saves: &(Mutex<Saves>, Condvar), limit: Duration) -> bool {
-    let state = saves.0.lock_ignoring_poison();
-    let (state, _) = saves
-        .1
-        .wait_timeout_while(state, limit, |state| state.running)
-        .ignoring_poison();
-    !state.running
-}
-
-struct Save {
-    folder: PathBuf,
-    saved: Option<Saved>,
-}
-
-struct Saves {
-    pending: Option<Save>,
-    running: bool,
-}
-
-static SAVE: (Mutex<Saves>, Condvar) = (
-    Mutex::new(Saves {
-        pending: None,
-        running: false,
-    }),
-    Condvar::new(),
-);
-
-fn queue_save(save: Save) {
-    let start = {
-        let mut state = SAVE.0.lock_ignoring_poison();
-        state.pending = Some(save);
-        !std::mem::replace(&mut state.running, true)
-    };
-    if start
-        && let Err(unstarted) = ide_core::thread::detach("tapa-restore", || {
-            ide_core::priority::utility();
-            save_pending();
-        })
-    {
-        ide_core::diag::report("starting the restore writer", &unstarted.error);
-        save_pending();
-    }
-}
-
-fn save_pending() {
-    loop {
-        let job = {
-            let mut state = SAVE.0.lock_ignoring_poison();
-            let Some(job) = state.pending.take() else {
-                state.running = false;
-                SAVE.1.notify_all();
-                return;
-            };
-            job
-        };
-        let path = job.folder.join(FILE);
-        if let Some(saved) = job.saved {
-            if let Err(error) = write(&job.folder, &path, &saved) {
-                ide_core::diag::report("storing the windows", &error);
-            }
-        } else {
-            let _ = std::fs::remove_file(&path);
-        }
-    }
-}
-
-fn write(folder: &Path, path: &Path, saved: &Saved) -> Result<(), String> {
-    store::write(path, saved, &Keyed(|| key(folder, None)))
-}
-
-/// Asks for the key only once it is needed (E17).
-struct Keyed<K>(K);
-
-impl<K: Fn() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>> Sealer for Keyed<K> {
-    fn seal(&self, plain: &[u8]) -> Result<Vec<u8>, String> {
-        let key = (self.0)().map_err(|error| error.to_string())?;
-        term_seal::seal(&key, term_seal::Purpose::Restore, plain).map_err(|error| error.to_string())
-    }
-
-    fn open(&self, sealed: &[u8]) -> Result<Vec<u8>, Refused> {
-        match (self.0)() {
-            Err(term_seal::SealError::Waiting | term_seal::SealError::LaneRefused) => Err(Refused::NotNow),
-            Err(error) => Err(Refused::Failed(error.to_string())),
-            Ok(key) => term_seal::open(&key, term_seal::Purpose::Restore, sealed)
-                .map_err(|error| Refused::Failed(error.to_string())),
-        }
-    }
-}
-
-pub(crate) fn prepare() {
-    let folder = folder();
-    let _ = key(&folder, Some(Duration::ZERO));
-    if !app().config().restore.enabled {
-        return;
-    }
-    ARRIVAL.start();
-    let started = ide_core::thread::detach("reading saved windows", move || {
-        ide_core::priority::user_initiated();
-        if let Some(late) = ARRIVAL.deliver(load_from(&folder, || key(&folder, None))) {
-            ide_core::main_soon(move || reopen_late(late));
-        }
-    });
-    if let Err(unstarted) = started {
-        ide_core::diag::report("reading the stored windows", &unstarted.error);
-        ARRIVAL.unstarted();
-    }
-}
-
-/// Windows the keychain keeps back longer than the launch waits open once it answers.
-pub(crate) fn reopen() -> bool {
-    if !app().config().restore.enabled {
-        return false;
-    }
-    let stored = match ARRIVAL.wait(LAUNCH_WAIT) {
-        Waited::Read(stored) => stored,
-        Waited::Unstarted => {
-            let folder = folder();
-            load_from(&folder, || key(&folder, Some(LAUNCH_WAIT)))
-        }
-        Waited::Late => {
-            HELD.store(true, Ordering::Relaxed);
-            ide_core::diag::report(
-                "restoring the windows",
-                format!("not read within {LAUNCH_WAIT:?}; they open once the keychain answers"),
-            );
-            return false;
-        }
-    };
-    open(stored)
-}
-
-fn reopen_late(stored: Stored) {
-    if crate::quit::left() || try_app().is_none() {
-        return;
-    }
-    ide_core::guarded((), || {
-        open(stored);
-    });
-}
-
-fn open(stored: Stored) -> bool {
-    let saved = match stored {
-        Ok(saved) => {
-            HELD.store(false, Ordering::Relaxed);
-            saved
-        }
-        Err(NotNow) => {
-            HELD.store(true, Ordering::Relaxed);
-            ide_core::diag::report(
-                "restoring the windows",
-                "the keychain did not answer; they stay stored for the next start",
-            );
-            None
-        }
-    };
-    let Some(saved) = saved else { return false };
-    for window in &saved.windows {
-        Window::reopen(window);
-    }
-    !saved.windows.is_empty()
-}
-
-/// Set aside if it does not open, as the next save would overwrite it and its key, lost in a keychain reset, may return.
-fn load_from(folder: &Path, key: impl Fn() -> Result<[u8; term_seal::KEY_LEN], term_seal::SealError>) -> Stored {
-    store::load(folder, FILE, &Keyed(key), UNREADABLE_KEPT)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_save_before_shell_start_keeps_the_budgeted_history_for_next_time() {
-        put_rows(42, vec!["old".into(), "newer".into(), "latest".into()]);
-        assert_eq!(pending_rows(42, 3, 13), ["newer", "latest"]);
-        assert_eq!(pending_rows(42, 1, 100), ["latest"]);
-        assert!(pending_rows(42, 3, 6).is_empty());
-        assert_eq!(take_rows(42), ["old", "newer", "latest"]);
-        assert!(pending_rows(42, 3, 100).is_empty());
-    }
-
-    #[test]
-    fn a_state_that_no_longer_opens_is_set_aside_before_anything_writes_over_it() {
-        let dir = ide_core::testing::scratch("restore-unreadable");
-        let old_key = [1u8; term_seal::KEY_LEN];
-        let new_key = || Ok([2u8; term_seal::KEY_LEN]);
-        let saved = Saved {
-            version: VERSION,
-            windows: Vec::new(),
-        };
-        let plain = serde_json::to_vec(&saved).unwrap();
-        let sealed = term_seal::seal(&old_key, term_seal::Purpose::Restore, &plain).unwrap();
-        let unreadable = |n: u32| dir.join(format!("{FILE}.unreadable-{n}"));
-
-        assert_eq!(load_from(&dir, new_key), Ok(None), "nothing stored yet");
-        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
-        std::fs::write(dir.join(FILE), &sealed).unwrap();
-        assert_eq!(load_from(&dir, || Ok(old_key)), Ok(Some(saved)));
-        assert!(dir.join(FILE).exists(), "a state that opens stays");
-        assert_eq!(load_from(&dir, || Err(term_seal::SealError::Waiting)), Err(NotNow));
-        assert!(
-            dir.join(FILE).exists(),
-            "a keychain that has not answered yet leaves it"
-        );
-
-        for _ in 0..UNREADABLE_KEPT + 1 {
-            std::fs::write(dir.join(FILE), &sealed).unwrap();
-            assert_eq!(load_from(&dir, new_key), Ok(None));
-            assert!(!dir.join(FILE).exists(), "the next save finds no file to write over");
-        }
-        assert_eq!(std::fs::read(unreadable(4)).unwrap(), sealed);
-        assert!(unreadable(2).exists() && unreadable(3).exists());
-        assert!(!unreadable(1).exists(), "only the newest few are kept");
-        std::fs::write(dir.join(FILE), &sealed).unwrap();
-        assert_eq!(
-            load_from(&dir, || Err(term_seal::SealError::System(
-                "SecItemCopyMatching",
-                -25308
-            ))),
-            Ok(None)
-        );
-        assert_eq!(
-            std::fs::read(unreadable(5)).unwrap(),
-            sealed,
-            "a keychain that refuses sets it aside too"
-        );
-    }
-
-    #[test]
-    fn a_quit_waits_for_the_writer_only_so_long() {
-        let saves = std::sync::Arc::new((
-            Mutex::new(Saves {
-                pending: None,
-                running: true,
-            }),
-            Condvar::new(),
-        ));
-        let writer = std::sync::Arc::clone(&saves);
-        let (release, released) = std::sync::mpsc::channel::<()>();
-        let finished = std::thread::spawn(move || {
-            released.recv().unwrap();
-            writer.0.lock_ignoring_poison().running = false;
-            writer.1.notify_all();
-        });
-        assert!(!written(&saves, Duration::from_millis(50)));
-        release.send(()).unwrap();
-        assert!(written(&saves, Duration::from_secs(60)));
-        finished.join().unwrap();
-    }
-
-    #[test]
-    fn a_save_waits_until_tabs_and_panes_settle() {
-        let start = Instant::now();
-        let seconds = Duration::from_secs;
-        assert_eq!(
-            due(None, start + SETTLE),
-            Due::Nothing,
-            "a save stored the change already"
-        );
-        assert_eq!(due(Some(start), start + seconds(10)), Due::In(SETTLE - seconds(10)));
-        assert_eq!(due(Some(start), start + SETTLE), Due::Now);
-        assert_eq!(due(Some(start), start + SETTLE + seconds(5)), Due::Now);
-        assert_eq!(
-            due(Some(start + seconds(25)), start + SETTLE),
-            Due::In(seconds(25)),
-            "a later change puts it off"
-        );
-    }
-
-    #[test]
-    fn the_total_budget_runs_out_and_each_session_is_capped() {
-        assert_eq!(Budget::new().available(), MAX_SESSION_BYTES);
-        let mut budget = Budget(10);
-        budget.spent(&["67890".to_string(), "abc".to_string()]);
-        assert_eq!(budget.available(), 0);
-    }
-
-    #[test]
-    fn a_tail_longer_than_the_budget_leaves_nothing_rather_than_wrapping() {
-        let mut budget = Budget(4);
-        budget.spent(&["a much longer row than the budget".to_string()]);
-        assert_eq!(budget.available(), 0);
-        budget.spent(&["more".to_string()]);
-        assert_eq!(budget.available(), 0);
-    }
+    Collected::Windows(windows)
 }

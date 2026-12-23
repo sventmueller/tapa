@@ -31,7 +31,7 @@ pub(super) fn open(argument: &str) {
     let Some(workspace) = window.selected_workspace() else {
         return crate::selftest::fail(format!("no workspace for preview:{argument}"));
     };
-    let id = WorkspaceId::new(workspace.id);
+    let id = workspace.id;
     if crate::preview_tab::open_document(id, &path) {
         return;
     }
@@ -62,9 +62,9 @@ pub(super) fn text(name: &str) {
     let editor = app()
         .front()
         .and_then(|window| window.selected_workspace())
-        .and_then(|workspace| ide_ui_editor::focused_editor(&Workspace::new(WorkspaceId::new(workspace.id))));
+        .and_then(|workspace| ide_ui_editor::focused_editor(&Workspace::new(workspace.id)));
     let editor = editor.map(|editor| editor.serial());
-    let Some((text, attachments)) = editor.and_then(ide_ui_preview::selftest::text) else {
+    let Some((text, attachments)) = editor.and_then(ide_ui_preview::probe::text) else {
         return crate::selftest::fail(format!("previewtext {name}: no preview"));
     };
     let top = editor.and_then(top_line).unwrap_or_default();
@@ -72,8 +72,8 @@ pub(super) fn text(name: &str) {
 }
 
 fn top_line(editor: EditorSerial) -> Option<String> {
-    ide_ui_preview::selftest::settle(editor);
-    ide_ui_preview::selftest::top_line(editor)
+    ide_ui_preview::probe::settle(editor);
+    ide_ui_preview::probe::top_line(editor)
 }
 
 pub(super) fn scroll(line: &str) {
@@ -83,7 +83,7 @@ pub(super) fn scroll(line: &str) {
     let editor = app()
         .front()
         .and_then(|window| window.selected_workspace())
-        .and_then(|workspace| ide_ui_editor::focused_editor(&Workspace::new(WorkspaceId::new(workspace.id))));
+        .and_then(|workspace| ide_ui_editor::focused_editor(&Workspace::new(workspace.id)));
     let Some(editor) = editor else {
         return crate::selftest::fail(format!("previewscroll {line}: no editor"));
     };
@@ -107,11 +107,11 @@ pub(super) fn decoder(name: &str) {
         Ok(base) => base.join("picture.png"),
         Err(error) => return say!("decoder {name}: the demo folder: {error}"),
     };
-    let size = ide_ui_preview::selftest::decode_file(&picture);
+    let size = ide_ui_preview::probe::decode_file(&picture);
     let app_pid = std::process::id();
-    let services = ide_ui_preview::selftest::service_pids();
+    let services = ide_ui_preview::probe::service_pids();
     let apart = !services.is_empty() && services.iter().all(|&pid| u32::try_from(pid).ok() != Some(app_pid));
-    let sandboxed = ide_ui_preview::selftest::sandboxed(&picture.to_string_lossy());
+    let sandboxed = ide_ui_preview::probe::sandboxed(&picture.to_string_lossy());
     say!(
         "decoder {name}: decoded {size:?} through the service, service pids {services:?}, app pid {app_pid}, \
          apart {apart}, sandbox refused file and network {sandboxed:?}"

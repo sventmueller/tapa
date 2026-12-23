@@ -2,14 +2,14 @@
 //! comes from the settings file, their list per agent and the one new sessions run with in `agent-accounts.json` of
 //! the data folder, an API key in the keychain, a login's configuration folder in the data folder.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use ide_core::explain::Explained;
 use ide_session::accounts::{self, Account, Chosen, Harness, Kind};
 use serde_json::{Map, Value, json};
 use splat_i18n::t;
-use term_seal::secrets::SecretStore;
 
+use crate::secrets::store;
 use crate::state::try_app;
 
 const FILE: &str = "agent-accounts.json";
@@ -43,24 +43,10 @@ fn path() -> PathBuf {
     ide_core::paths::data_dir().join(FILE)
 }
 
-fn load() -> Map<String, Value> {
-    std::fs::read_to_string(path())
-        .ok()
-        .and_then(|text| match serde_json::from_str(&text) {
-            Ok(Value::Object(map)) => Some(map),
-            _ => None,
-        })
-        .unwrap_or_default()
-}
+const WHAT: &str = "the agent accounts";
 
-fn store(map: Map<String, Value>) {
-    let path = path();
-    let partial = path.with_extension("json.partial");
-    let text = Value::Object(map).to_string();
-    let written = std::fs::write(&partial, text).and_then(|()| std::fs::rename(&partial, &path));
-    if let Err(why) = written {
-        ide_core::diag::report("keeping the agent accounts", why);
-    }
+fn load() -> Map<String, Value> {
+    crate::kept::read(&path(), WHAT).unwrap_or_default()
 }
 
 fn kept(map: &Map<String, Value>, harness: Harness) -> Vec<Value> {
@@ -79,21 +65,32 @@ fn chosen_id(map: &Map<String, Value>, harness: Harness) -> String {
         .to_string()
 }
 
-fn write(harness: Harness, kept: Option<Vec<Value>>, active: Option<&str>) {
-    let mut map = load();
-    let entry = map.entry(harness.id()).or_insert_with(|| json!({}));
-    if !entry.is_object() {
-        *entry = json!({});
-    }
-    if let Some(object) = entry.as_object_mut() {
+/// Whether the file holds it now; one that cannot be read, or holds something else for `harness`, stays as it is.
+fn write(harness: Harness, kept: Option<Vec<Value>>, active: Option<&str>) -> bool {
+    write_in(&path(), harness, kept, active)
+}
+
+fn write_in(path: &Path, harness: Harness, kept: Option<Vec<Value>>, active: Option<&str>) -> bool {
+    let mut fits = true;
+    let written = crate::kept::update(path, WHAT, |map: &mut Map<String, Value>| {
+        let entry = map.entry(harness.id()).or_insert_with(|| json!({}));
+        fits = entry.get("accounts").is_none_or(Value::is_array);
+        let Some(object) = entry.as_object_mut().filter(|_| fits) else {
+            fits = false;
+            return false;
+        };
         if let Some(kept) = kept {
             object.insert("accounts".into(), Value::Array(kept));
         }
         if let Some(active) = active {
             object.insert("active".into(), Value::String(active.into()));
         }
+        true
+    });
+    if !fits {
+        ide_core::diag::report(WHAT, "the file holds something else and stays as it is");
     }
-    store(map);
+    written && fits
 }
 
 /// Every account of `harness`, the own one first.
@@ -113,7 +110,7 @@ pub(crate) fn active(harness: Harness) -> Account {
 
 /// Makes `id` the account of `harness` new sessions run with.
 pub(crate) fn activate(harness: Harness, id: &str) {
-    write(harness, None, Some(id));
+    let _ = write(harness, None, Some(id));
 }
 
 /// The active account of `harness` as a session that starts now needs it; none while the accounts are off.
@@ -127,7 +124,10 @@ pub(crate) fn chosen_for(account: &Account) -> Option<Chosen> {
         return None;
     }
     let key = match account.kind {
-        Kind::ApiKey => secrets().get(&account.key_name()).ok().flatten(),
+        Kind::ApiKey => store().get(&account.key_name()).unwrap_or_else(|why| {
+            ide_core::diag::report("reading the key of an agent account", why);
+            None
+        }),
         Kind::Login => None,
     };
     Some(Chosen {
@@ -138,10 +138,10 @@ pub(crate) fn chosen_for(account: &Account) -> Option<Chosen> {
 }
 
 /// Keeps `accounts` of `harness`, the own one only once the user named it.
-fn keep(harness: Harness, accounts: &[Account]) {
+fn keep(harness: Harness, accounts: &[Account]) -> bool {
     let named = |a: &&Account| !a.is_own() || a.name != own_name(harness);
     let kept: Vec<Value> = accounts.iter().filter(named).map(Account::to_json).collect();
-    write(harness, Some(kept), None);
+    write(harness, Some(kept), None)
 }
 
 /// Adds an account of `harness` named `name` of `kind`, with `key` in the keychain for an API key account.
@@ -157,12 +157,15 @@ pub(crate) fn add(harness: Harness, name: &str, kind: Kind, key: Option<&str>) -
         harness,
     };
     if let Some(key) = key {
-        secrets()
+        store()
             .set(&account.key_name(), key.trim())
             .map_err(|why| Explained(why.to_string()))?;
     }
     all.push(account.clone());
-    keep(harness, &all);
+    if !keep(harness, &all) {
+        forget_key(&account);
+        return Err(Explained(t("Das Konto ließ sich nicht anlegen.").to_string()));
+    }
     Ok(account)
 }
 
@@ -172,7 +175,7 @@ pub(crate) fn rename(harness: Harness, id: &str, name: &str) {
     if let Some(account) = all.iter_mut().find(|account| account.id == id) {
         account.name = name.trim().to_string();
     }
-    keep(harness, &all);
+    let _ = keep(harness, &all);
 }
 
 /// Forgets account `id` of `harness`: its key leaves the keychain and its configuration folder goes to the Trash.
@@ -182,20 +185,28 @@ pub(crate) fn remove(harness: Harness, id: &str) {
         return;
     };
     let account = all.remove(at);
-    keep(harness, &all);
+    if !keep(harness, &all) {
+        return;
+    }
     if chosen_id(&load(), harness) == id {
         activate(harness, accounts::OWN);
     }
-    if account.kind == Kind::ApiKey {
-        let _ = secrets().delete(&account.key_name());
-    }
+    forget_key(&account);
     if let Some(folder) = account.folder(&folder(harness)) {
         trash(&folder);
     }
 }
 
+fn forget_key(account: &Account) {
+    if account.kind == Kind::ApiKey
+        && let Err(why) = store().delete(&account.key_name())
+    {
+        ide_core::diag::report("forgetting the key of an agent account", why);
+    }
+}
+
 /// The user can still take back from the Trash a login removed by mistake.
-fn trash(path: &std::path::Path) {
+fn trash(path: &Path) {
     if !path.exists() {
         return;
     }
@@ -204,18 +215,6 @@ fn trash(path: &std::path::Path) {
         objc2_foundation::NSFileManager::defaultManager().trashItemAtURL_resultingItemURL_error(&url, None)
     {
         ide_core::diag::report("moving an agent account folder to the Trash", format!("{why:?}"));
-    }
-}
-
-fn secrets() -> &'static dyn SecretStore {
-    #[cfg(feature = "selftest")]
-    {
-        static MEMORY: std::sync::OnceLock<term_seal::secrets::Memory> = std::sync::OnceLock::new();
-        MEMORY.get_or_init(term_seal::secrets::Memory::default)
-    }
-    #[cfg(not(feature = "selftest"))]
-    {
-        &term_seal::secrets::Keychain
     }
 }
 
@@ -234,5 +233,28 @@ mod tests {
         assert_eq!(chosen_id(&map, Harness::Claude), accounts::OWN);
         assert_eq!(kept(&map, Harness::Codex).len(), 1);
         assert!(kept(&map, Harness::Claude).is_empty());
+    }
+
+    #[test]
+    fn a_file_that_cannot_be_read_keeps_its_accounts() {
+        let dir = ide_core::testing::scratch("agent-accounts");
+        let path = dir.join(FILE);
+        for held in [
+            "{ not json",
+            "[1]",
+            r#"{"codex": "from a newer version"}"#,
+            r#"{"codex": {"accounts": {"a1": {}}}}"#,
+        ] {
+            std::fs::write(&path, held).unwrap();
+            assert!(!write_in(&path, Harness::Codex, Some(Vec::new()), None), "{held}");
+            assert!(!write_in(&path, Harness::Codex, None, Some("a1")), "{held}");
+            assert_eq!(std::fs::read_to_string(&path).unwrap(), held);
+        }
+        std::fs::remove_file(&path).unwrap();
+        assert!(write_in(&path, Harness::Codex, None, Some("a1")));
+        assert_eq!(
+            chosen_id(&crate::kept::read(&path, WHAT).unwrap(), Harness::Codex),
+            "a1"
+        );
     }
 }

@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 
 use ide_terminal::Foreground;
 use ide_terminal::event::{Notification, Progress};
+use ide_ui_common::workspace_host::TabId;
 use ide_ui_terminal::{Change, TerminalView};
 use ide_ui_workspaces::{Entry, Status};
 use objc2::Message;
@@ -62,7 +63,7 @@ pub(crate) trait TabContent {
 }
 
 pub(crate) struct Tab {
-    pub(crate) id: u64,
+    pub(crate) id: TabId,
     body: Body,
 }
 
@@ -94,7 +95,7 @@ pub(crate) struct Taken {
 }
 
 impl Tab {
-    pub(crate) fn new(id: u64, view: &TerminalView, root: Retained<objc2_app_kit::NSView>, folder: PathBuf) -> Tab {
+    pub(crate) fn new(id: TabId, view: &TerminalView, root: Retained<objc2_app_kit::NSView>, folder: PathBuf) -> Tab {
         let panes = Panes::new(objc2::MainThreadOnly::mtm(view), view.id(), root);
         let tab = Tab::with_panes(id, panes);
         tab.add_session(view.id(), folder);
@@ -102,7 +103,7 @@ impl Tab {
     }
 
     /// The caller adds the sessions.
-    pub(crate) fn with_panes(id: u64, panes: Panes) -> Tab {
+    pub(crate) fn with_panes(id: TabId, panes: Panes) -> Tab {
         Tab {
             id,
             body: Body::Terminal(Terminal {
@@ -112,7 +113,7 @@ impl Tab {
         }
     }
 
-    pub(crate) fn hosted(id: u64, hosted: Hosted) -> Tab {
+    pub(crate) fn hosted(id: TabId, hosted: Hosted) -> Tab {
         Tab {
             id,
             body: Body::Hosted(hosted),
@@ -176,15 +177,14 @@ impl Tab {
 
 impl Terminal {
     fn add_session(&self, view: u64, folder: PathBuf) {
-        let branch = ide_ui_workspaces::git::branch(&folder);
         self.sessions.borrow_mut().insert(
             view,
             Session {
-                folder,
-                branch,
+                folder: folder.clone(),
                 ..Session::default()
             },
         );
+        crate::branches::follow_session(view, folder);
     }
 
     fn focused(&self) -> Option<u64> {
@@ -192,11 +192,23 @@ impl Terminal {
     }
 
     fn changed(&self, view: u64, change: &Change, in_front: bool) -> Taken {
+        let mut sessions = self.sessions.borrow_mut();
+        let Some(session) = sessions.get_mut(&view) else {
+            return Taken::default();
+        };
+        let taken = session.take(change, in_front, &ide_core::home());
+        if matches!(change, Change::Directory(_) | Change::Prompt) {
+            crate::branches::follow_session(view, session.folder.clone());
+        }
+        taken
+    }
+
+    /// Takes the branch read for `folder` unless the shell has left it since; whether that changed what shows.
+    pub(crate) fn set_branch(&self, view: u64, folder: &std::path::Path, branch: Option<String>) -> bool {
         self.sessions
             .borrow_mut()
             .get_mut(&view)
-            .map(|session| session.take(change, in_front, &ide_core::home()))
-            .unwrap_or_default()
+            .is_some_and(|session| session.take_branch(folder, branch))
     }
 
     pub(crate) fn session(&self, view: u64) -> Option<Session> {
@@ -224,6 +236,14 @@ impl Terminal {
 }
 
 impl Session {
+    fn take_branch(&mut self, folder: &std::path::Path, branch: Option<String>) -> bool {
+        if self.folder != folder || self.branch == branch {
+            return false;
+        }
+        self.branch = branch;
+        true
+    }
+
     fn take(&mut self, change: &Change, in_front: bool, home: &std::path::Path) -> Taken {
         let shows = |shows| Taken { shows, effect: None };
         if matches!(
@@ -244,7 +264,6 @@ impl Session {
                 self.title.clone_from(title);
             }
             Change::Directory(folder) => {
-                self.branch = ide_ui_workspaces::git::branch(folder);
                 self.folder.clone_from(folder);
                 self.elsewhere = None;
             }
@@ -259,7 +278,6 @@ impl Session {
                     self.status = Status::Idle;
                 }
                 self.progress = None;
-                self.branch = ide_ui_workspaces::git::branch(&self.folder);
             }
             Change::Input | Change::Focused | Change::Field => return shows(false),
             // A banner for every `vite` would be noise in a terminal; Dango opens them in its browser tab.
@@ -419,7 +437,7 @@ impl Terminal {
 impl TabContent for Tab {
     fn entry(&self) -> Entry {
         match &self.body {
-            Body::Terminal(terminal) => terminal.entry(self.id),
+            Body::Terminal(terminal) => terminal.entry(self.id.get()),
             Body::Hosted(hosted) => hosted.entry(self.id),
         }
     }
@@ -568,6 +586,24 @@ mod tests {
         assert!(!worth_showing("~/tapa", folder));
         assert!(!worth_showing("zsh tapa", folder));
         assert!(worth_showing("✳ Refactoring the parser", folder));
+    }
+
+    #[test]
+    fn a_branch_read_for_a_folder_the_shell_has_left_is_dropped() {
+        let mut session = Session {
+            folder: "/work/one".into(),
+            ..Session::default()
+        };
+        assert!(session.take_branch("/work/one".as_ref(), Some("main".into())));
+        assert!(
+            !session.take_branch("/work/one".as_ref(), Some("main".into())),
+            "the same branch changes nothing"
+        );
+        session_take(&mut session, &Change::Directory("/work/two".into()));
+        assert!(!session.take_branch("/work/one".as_ref(), Some("late".into())));
+        assert_eq!(session.branch.as_deref(), Some("main"));
+        assert!(session.take_branch("/work/two".as_ref(), None));
+        assert_eq!(session.branch, None);
     }
 
     #[test]

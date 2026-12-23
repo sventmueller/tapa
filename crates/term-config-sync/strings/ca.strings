@@ -1,0 +1,8 @@
+/* Catalan interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "La sincronització ha fallat: {}. Permet l’accés a l’iCloud Drive o tria tu mateix la carpeta.";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "Sincronització en pausa: un altre Mac fa servir una versió més nova. Actualitza {} en aquest Mac.";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "S'està sincronitzant. La mida de la finestra, el micròfon, l'iPhone i les ordres, carpetes i entorn dels perfils es queden en aquest Mac.";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "L’iCloud Drive no ha alliberat el fitxer per escriure-hi";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "L’iCloud Drive no ha respost a temps";
+"iCloud Drive ist auf diesem Mac aus." = "L’iCloud Drive està desactivat en aquest Mac.";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "L’iCloud Drive està desactivat en aquest Mac. Activa’l a Configuració del Sistema, o tria una carpeta.";

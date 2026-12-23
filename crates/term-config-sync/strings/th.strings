@@ -1,0 +1,8 @@
+/* Thai interface texts; the keys are the German texts in the code. */
+"Abgleich fehlgeschlagen: {}. Erlaube den Zugriff auf iCloud Drive oder wähle den Ordner selbst." = "การเชื่อมข้อมูลล้มเหลว: {} ให้อนุญาตการเข้าถึง iCloud Drive หรือเลือกโฟลเดอร์ด้วยตัวเอง";
+"Abgleich pausiert: Ein anderer Mac nutzt eine neuere Version. Aktualisiere {} auf diesem Mac." = "หยุดการเชื่อมข้อมูลชั่วคราว: Mac อีกเครื่องใช้เวอร์ชันที่ใหม่กว่า ให้อัปเดต {} บน Mac เครื่องนี้";
+"Gleicht ab. Fenstergröße, Mikrofon, iPhone sowie Befehle, Ordner und Umgebung der Profile bleiben auf diesem Mac." = "กำลังซิงค์ ขนาดหน้าต่าง ไมโครโฟน iPhone รวมถึงคำสั่ง โฟลเดอร์ และสภาพแวดล้อมของโปรไฟล์จะอยู่บน Mac เครื่องนี้";
+"iCloud Drive hat die Datei nicht zum Schreiben freigegeben" = "iCloud Drive ไม่ได้อนุญาตให้เขียนไฟล์";
+"iCloud Drive hat nicht rechtzeitig geantwortet" = "iCloud Drive ไม่ตอบสนองภายในเวลาที่กำหนด";
+"iCloud Drive ist auf diesem Mac aus." = "iCloud Drive ปิดอยู่บน Mac เครื่องนี้";
+"iCloud Drive ist auf diesem Mac aus. Schalte es in den Systemeinstellungen ein, oder wähle einen Ordner." = "iCloud Drive ปิดอยู่บน Mac เครื่องนี้ ให้เปิดในการตั้งค่าระบบ หรือเลือกโฟลเดอร์";

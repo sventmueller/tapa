@@ -4,6 +4,8 @@ use std::fs::{self, File};
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
+use crate::Error;
+
 /// Tells a job build directory from any other.
 const MARKER: &str = ".job-build-directory";
 
@@ -13,7 +15,7 @@ pub(crate) struct BuildDirectory {
 }
 
 impl BuildDirectory {
-    pub(crate) fn new(path: PathBuf) -> Result<Self, String> {
+    pub(crate) fn new(path: PathBuf) -> Result<Self, Error> {
         let lock_path = path.with_extension("run-lock");
         let parent = path.parent().ok_or("the build directory has no parent")?;
         fs::create_dir_all(parent).map_err(|error| format!("{}: {error}", parent.display()))?;
@@ -27,7 +29,7 @@ impl BuildDirectory {
         lock.lock()
             .map_err(|error| format!("{}: {error}", lock_path.display()))?;
         if path.is_symlink() || (path.exists() && !path.join(MARKER).is_file()) {
-            return Err(format!("{} is not a job build directory", path.display()));
+            return Err(format!("{} is not a job build directory", path.display()).into());
         }
         let dir = Self { path, _lock: lock };
         dir.remove()?;
@@ -49,22 +51,22 @@ impl BuildDirectory {
     }
 
     /// Removes the directory and what an interrupted job left of one.
-    fn remove(&self) -> Result<(), String> {
+    fn remove(&self) -> Result<(), Error> {
         let aside = self.aside();
         remove_all(&aside)?;
         match fs::rename(&self.path, &aside) {
             Ok(()) => remove_all(&aside),
             Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
-            Err(error) => Err(format!("{}: {error}", self.path.display())),
+            Err(error) => Err(format!("{}: {error}", self.path.display()).into()),
         }
     }
 }
 
-fn remove_all(path: &Path) -> Result<(), String> {
+fn remove_all(path: &Path) -> Result<(), Error> {
     match fs::remove_dir_all(path) {
         Ok(()) => Ok(()),
         Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
-        Err(error) => Err(format!("{}: {error}", path.display())),
+        Err(error) => Err(format!("{}: {error}", path.display()).into()),
     }
 }
 

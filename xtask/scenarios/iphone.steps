@@ -3,10 +3,24 @@ iphone:start
 expectout:app Tapa
 expectout:Terminal | ~
 workspace:/tmp
-type:sleep 30\n
+type:sh -c 'echo up-$((40+2)); sleep 30'\n
+expect:up-42
 iphone:running
 expectout:tmp | /tmp
-expectout:Terminal | /tmp | sleep 30 | Running
+expectout:sleep 30' | Running
+expectout:types true
+# What the iPhone's terminal does where no server carries it: Ctrl-C, a paste, keys, the lines shown and closing.
+iphonedo:interrupt.1
+expectout:done
+iphone:interrupted
+expectnotout:sleep 30
+iphonedo:paste.1=echo pasted-$((40+2))
+expectout:done
+expect:pasted-42
+iphonedo:keys.1=up+enter
+expectout:done
+iphonedo:show.1
+expectout:pasted-42
 # Only the agents the settings offer; trust here decides only what an agent loads, so the Terminal workspace, never trusted, takes terminals and threads from the iPhone.
 setting:agent.offer.opencode=false
 iphone:offered
@@ -19,3 +33,7 @@ iphonedo:agent.0=claude
 expectout:done
 iphone:opened
 expectout:Agent | Neue Sitzung
+iphonedo:close.1
+expectout:done
+iphone:closed
+expectnotout:/tmp | /tmp

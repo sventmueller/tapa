@@ -53,6 +53,7 @@
 "Achsen:" = "Eixos:";
 "Adresse" = "Adreça";
 "Adresse des Links:" = "Adreça de l’enllaç:";
+"Adresse für andere Sitzungen" = "Adreça per a altres sessions";
 "Adresse nach der Anmeldung" = "Adreça després d’iniciar la sessió";
 "Adresse nicht unterstützt" = "Adreça no compatible";
 "Agent" = "Agent";
@@ -145,8 +146,10 @@
 "Archivieren" = "Arxiva";
 "Archiviert die Sitzung und schließt den Tab" = "Arxiva la sessió i tanca la pestanya";
 "Art" = "Tipus";
+"Art der Sitzung" = "Tipus de sessió";
 "Auch den Branch {} löschen" = "Elimina també la branca {}";
 "Auch den Verlauf, verschlüsselt" = "També l’historial, xifrat";
+"Auf claude.ai verbinden" = "Connecta a claude.ai";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "S’ha produït un error al Mac.";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Al Mac ja hi ha canvis preparats. Fes-hi el commit.";
 "Auf dem Server ausführen" = "Executa al servidor";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "El model local no està instal·lat. Descarrega’l a la configuració, a Dictat.";
 "Das lässt sich hier nicht umschalten." = "Això no es pot canviar aquí.";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Fer servir la següent drecera premuda; Escape cancel·la";
+"Das sind zu viele Tasten auf einmal." = "Són massa tecles alhora.";
 "Datei außerhalb des Projekts" = "Fitxer fora del projecte";
 "Datei behalten" = "Conserva el fitxer";
 "Datei löschen" = "Elimina el fitxer";
@@ -393,19 +397,28 @@
 "Denktiefe" = "Raonament";
 "Der Abschnitt ließ sich nicht vormerken." = "No s’ha pogut preparar el fragment.";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "El fragment, l’últim commit o els canvis preparats han canviat mentrestant.";
+"Der Agent arbeitet noch." = "L’agent encara treballa.";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "L’agent encara treballa. Restaura quan hagi acabat.";
 "Der Agent beantwortet noch die letzte Frage." = "L’agent encara respon la darrera pregunta.";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "L’agent no ha respost a temps a {}.";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "L’agent encara no ha confirmat el canvi";
 "Der Agent hat die Antwort nicht angenommen." = "L’agent no ha acceptat la resposta.";
+"Der Agent hat die Nachricht nicht angenommen." = "L’agent no ha acceptat el missatge.";
 "Der Agent ist fertig." = "L’agent ha acabat.";
+"Der Agent ist nicht erreichbar." = "No es pot accedir a l’agent.";
 "Der Agent ist nicht gestartet: {}" = "L’agent no s’ha iniciat: {}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "L’agent no pot denegar la sol·licitud sense aturar-se.";
+"Der Agent kennt die Einstellung {} nicht." = "L’agent no coneix la configuració {}.";
 "Der Agent meldet keine Anmeldung." = "L’agent no informa de cap inici de sessió.";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "L’agent recorda pel seu compte el que aprèn del projecte.";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "Ara mateix l’agent no accepta més sol·licituds.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "L’agent no reacciona a l’aturada. Atura’l una altra vegada per finalitzar-lo. El missatge següent continua la conversa.";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "L’agent no reacciona a l’aturada. Atura’l una altra vegada per finalitzar-lo. Aquest agent no pot continuar la conversa després; es manté visible.";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "L’agent utilitza la versió {} del protocol, i aquesta app, la versió 1";
 "Der Agent verlangt eine Anmeldung." = "L’agent demana que iniciïs la sessió.";
 "Der Agent wartet auf deine Antwort." = "L’agent espera la teva resposta.";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "L’agent s’ha finalitzat. El missatge següent continua la conversa.";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "L’agent s’ha finalitzat. No pot continuar aquesta conversa; el missatge següent en comença una de nova.";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "El proveïdor dels missatges de commit necessita una clau; introdueix‑la a la configuració, a “Agent”.";
 "Der Anbieter hat den Schlüssel abgelehnt" = "El proveïdor ha rebutjat la clau";
 "Der Anbieter hat die Anfrage abgelehnt" = "El proveïdor ha rebutjat la sol·licitud";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "L’ordre de treball t’espera.";
 "Der Befehl ist inzwischen beendet." = "L’ordre ja ha acabat.";
 "Der Befehl kam zu spät auf dem Mac an." = "L’ordre ha arribat massa tard al Mac.";
+"Der Befehl ließ sich nicht vollständig lesen" = "No s’ha pogut llegir l’ordre completa";
 "Der Befehl startete nicht: {}" = "L’ordre no s’ha iniciat: {}";
+"Der Befehl „{}“" = "L’ordre “{}”";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "L’informe és en aquest Mac a {}; no s’ha enviat res.";
 "Der Bericht ließ sich nicht senden." = "No s’ha pogut enviar l’informe.";
 "Der Branch fehlt." = "Falta la branca.";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "L’ordinador no executa programes des de ~/.local/state; probablement la carpeta està muntada amb “noexec”.";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "El remot ha rebutjat el push. Primer fes pull dels seus commits nous.";
 "Der Remote ist nicht erreichbar." = "No es pot accedir al remot.";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "No s’ha pogut llegir la resta del missatge del commit. {}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "La clau de la Claude Console es queda al clauer d’aquest Mac.";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "La clau no pot utilitzar aquest model o aquesta funció";
 "Der Schlüssel fehlt" = "Falta la clau";
+"Der Schlüssel ließ sich nicht sichern: {}" = "No s’ha pogut desar la clau: {}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "La clau de platform.openai.com es queda al clauer d’aquest Mac, i Codex en rep una còpia a la carpeta d’aquest compte.";
 "Der Schlüsselbund lehnt ab: {}" = "El clauer ho rebutja: {}";
 "Der Server antwortet nicht." = "El servidor no respon.";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "El servidor ja no executa aquesta sessió.";
 "Der Server hat zu lange nicht geantwortet." = "El servidor ha trigat massa a respondre.";
 "Der Server ist nicht erreichbar." = "No es pot accedir al servidor.";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "El servidor és més antic que l’app: un missatge el lliurament del qual no ha quedat clar no es torna a enviar.";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "El servidor no coneix aquesta ordre. Actualitza el servidor.";
 "Der Server spricht eine andere Protokollversion als diese App." = "El servidor utilitza una versió del protocol diferent de la d’aquesta app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "L’estat ha canviat al Mac. Torna a carregar.";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "L’stash es conserva perquè en aplicar‑lo hi ha hagut conflictes.";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "L’stash ha canviat mentrestant. Revisa la llista de nou i torna‑ho a provar.";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "L’stash només veu el que hi ha al disc. Desa primer perquè s’hi incloguin els teus canvis.";
+"Der Text darf keine Steuerzeichen enthalten." = "El text no pot contenir caràcters de control.";
 "Der Text ist zu lang für eine Datei vom iPhone." = "El text és massa llarg per a un fitxer des de l’iPhone.";
 "Der Thread bietet diesen Modus nicht an." = "El fil no ofereix aquest mode.";
 "Der Thread hat keinen Speicherort." = "El fil no té cap ubicació on desar‑se.";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "No s’ha pogut iniciar la sessió a {}.";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "No s’ha pogut iniciar la sessió a {}: {}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "No s’ha pogut iniciar la sessió al remot.";
+"Die Antwort auf {} passt nicht zum Formular." = "La resposta per a {} no correspon al formulari.";
 "Die Antwort brach vor ihrem Ende ab" = "La resposta s’ha interromput abans d’acabar";
 "Die Antwort des Anbieters war nicht lesbar" = "No s’ha pogut llegir la resposta del proveïdor";
 "Die Antwort hat ihre Längengrenze erreicht." = "La resposta ha arribat al límit de longitud.";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "El fitxer és obert al Mac amb canvis sense desar.";
 "Die Datei ist auf dem Server schreibgeschützt." = "El fitxer és de només lectura al servidor.";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "El fitxer està exclòs i es queda al Mac.";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "El fitxer està malmès i no es modificarà fins que el reparis.";
 "Die Datei ist binär." = "El fitxer és binari.";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "El fitxer és una còpia del servidor i no hi ha cap connexió oberta amb ell.";
 "Die Datei ist gerade belegt." = "El fitxer està en ús ara mateix.";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "El fitxer no és al repositori.";
 "Die Datei ließ sich nicht löschen." = "No s’ha pogut eliminar el fitxer.";
 "Die Datei lässt sich gerade nicht lesen." = "Ara mateix no es pot llegir el fitxer.";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "No es pot llegir el fitxer i no es modificarà.";
 "Die Datei oder der Ordner existiert nicht." = "El fitxer o la carpeta no existeix.";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "El fitxer no escriu els perfils com a taules [[profile]]; modifica’ls en un editor de text.";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "El fitxer és d’una versió més nova i no es modificarà.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Mentrestant, el fitxer s’ha modificat en un altre lloc.";
 "Die Eingabe des Modells war kein gültiges JSON." = "L’entrada del model no era un JSON vàlid.";
+"Die Einstellung ließ sich nicht sichern." = "No s’ha pogut desar la configuració.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "El fitxer de configuració no és un TOML vàlid i es deixa tal com és: {}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "No es pot llegir el fitxer de configuració: {}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "No es pot escriure el fitxer de configuració: {}";
 "Die Fassung lässt sich nicht lesen." = "No es pot llegir la versió.";
 "Die Frage wurde abgebrochen." = "S’ha cancel·lat la pregunta.";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "No s’ha pogut llegir la sol·licitud de permís completa";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "L’altre extrem ha rebutjat la connexió.";
 "Die Installation wurde nicht bestätigt." = "No s’ha confirmat la instal·lació.";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "La codificació del fitxer és desconeguda; no es desa mai.";
 "Die Kopie von {} hält an" = "La còpia de {} està en pausa";
+"Die Liste ist unvollständig oder veraltet. {}" = "La llista és incompleta o està desactualitzada. {}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "El límit de longitud de la resposta ha tallat l’entrada; no s’ha executat res.";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "No s’ha pogut desar el missatge en aquest Mac; per això no s’ha enviat. Comprova l’espai lliure i torna a enviar el missatge.";
 "Die Pipeline ist fehlgeschlagen." = "El pipeline ha fallat.";
 "Die Regel ist leer." = "La regla és buida.";
 "Die Regel ließ sich nicht entfernen." = "No s’ha pogut eliminar la regla.";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "Aquest agent no pot continuar una sessió.";
 "Dieser Agent nimmt keine Berichte an." = "Aquest agent no accepta informes.";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "Aquest editor conserva l’última còpia del fitxer. “Desa” el restaura.";
+"Dieser Eintrag braucht eine neuere Version der App." = "Aquesta entrada necessita una versió més nova de l’app.";
 "Dieser Hook lässt sich hier nicht ändern." = "Aquest hook no es pot canviar aquí.";
 "Dieser Mac" = "Aquest Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "Aquesta carpeta encara no té control de versions amb Git.";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "Configuració…";
 "Einstellungsdatei:" = "Fitxer de configuració:";
 "Einstellungsdateien" = "Fitxers de configuració";
+"Einstellungsquellen" = "Orígens de la configuració";
 "Ende" = "Fi";
 "Entfernen" = "Elimina";
 "Entfernen …" = "Elimina…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "No hi ha canvis sobre els quals escriure un missatge.";
 "Es gibt schon ein Profil „{}“." = "Ja existeix un perfil «{}».";
 "Etwa {}" = "Per exemple {}";
+"Experimentell" = "Experimental";
 "Experimentelle Funktionen" = "Funcions experimentals";
 "Experimentelle Funktionen ein- und ausschalten" = "Activa o desactiva les funcions experimentals";
 "Exportieren" = "Exporta";
@@ -814,6 +843,7 @@
 "Gedacht" = "Ha pensat";
 "Gedacht · {}" = "Ha pensat · {}";
 "Gedächtnis und Anweisungen" = "Memòria i instruccions";
+"Gedächtnisordner öffnen" = "Obre la carpeta de memòria";
 "Geerbt aus den allgemeinen Einstellungen" = "Heretat de la configuració general";
 "Geerbt von „{}“" = "Heretat de «{}»";
 "Geerbt: {}" = "Heretat: {}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "Permet sempre…";
 "Immer erlauben: {}" = "Permet sempre: {}";
 "In Arbeit" = "En curs";
+"In Entwicklung" = "En desenvolupament";
 "In Splat öffnen" = "Obre a Splat";
 "In Standardbrowser öffnen" = "Obre al navegador per omissió";
 "In UTF-8 umwandeln (bisher {})" = "Converteix a UTF-8 (ara {})";
@@ -946,8 +977,11 @@
 "Installiert" = "Instal·lats";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "Instal·lat. Aquestes apps encara necessiten un inici de sessió: {}";
 "Installiert: Version {}" = "Instal·lat: versió {}";
+"Interaktiv" = "Interactiva";
 "Ja" = "Sí";
+"Jede Verwendung von {}" = "Qualsevol ús de {}";
 "Jede Zeile läuft sofort als eigener Befehl." = "Cada línia s’executa immediatament com a ordre pròpia.";
+"Jeder Befehl, der mit „{}“ beginnt" = "Qualsevol ordre que comenci per “{}”";
 "Jetzt neu starten" = "Reinicia ara";
 "Kann" = "Pot";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "No hi ha cap clau d’API per a {}. Introdueix‑la a la configuració, a Dictat.";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "Atura la càrrega";
 "Lange Zeilen umbrechen" = "Ajusta les línies llargues";
 "Laufende Programme beenden?" = "Vols acabar els programes en execució?";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "Els terminals, agents i ordres de treball en execució acaben amb ell.";
 "Laufzeit" = "Durada";
 "Leer bleibt der Name des Ordners." = "Si el deixes buit, s’utilitza el nom de la carpeta.";
 "Leeren" = "Esborrar";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "Es perdran els canvis no preparats i els fitxers sense seguiment es traslladaran a la paperera.";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "Es perdran els canvis no preparats i els fitxers i les carpetes sense seguiment es traslladaran a la paperera.";
 "Nicht vorhanden" = "No instal·lat";
+"Nichts gefunden" = "No s’ha trobat res";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "No s’ha enviat res: la comprovació de secrets ha fallat ({}). Revisa gitleaks o torna a instal·lar‑lo amb “{}”.";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "No s’ha enviat res: possibles secrets a {}.";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "No s’ha enviat res: possible secret a {} ({}).";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "Encara no es coneix cap ordre";
 "Noch keine Sitzung" = "Encara no hi ha cap sessió";
 "Noch keine Suche" = "Encara no hi ha cap cerca";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "Encara no està a punt. Codex només aprèn després d’unes quantes converses.";
 "Noch nicht geladen" = "Encara no s’ha carregat";
 "Noch nichts zu verdichten." = "Encara no hi ha res per compactar.";
 "Nummerierte Liste" = "Llista numerada";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "Coincidència següent";
 "Nächstes Lesezeichen" = "Marcador següent";
 "OK" = "D’acord";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "No queda clar si l’agent ha acceptat el missatge. Consulta la conversa abans de tornar‑lo a enviar.";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "No queda clar si s’ha executat l’ordre.";
 "Ob die Nachricht ankam, bleibt unklar." = "No queda clar si el missatge ha arribat.";
 "Oben" = "A dalt";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "Elimina la regla";
 "Regel gespeichert" = "regla desada";
 "Regel hinzufügen" = "Afegeix una regla";
+"Regel „{}“ entfernen?" = "Vols eliminar la regla “{}”?";
 "Regeln, was der Agent ohne Frage darf" = "Regles sobre què pot fer l’agent sense preguntar";
 "Register laden" = "Carrega el registre";
 "Register wird geladen …" = "Carregant el registre…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "Envia…";
 "Sequenzdiagramm" = "Diagrama de seqüència";
 "Server entfernen" = "Elimina el servidor";
+"Server für den Auto-Modus" = "Servidor del mode automàtic";
 "Server hinzufügen …" = "Afegeix un servidor…";
 "Server nicht gefunden" = "No s’ha trobat el servidor";
 "Server passt nicht zur App" = "El servidor no és compatible amb l’app";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "Conserva les sessions (dies)";
 "Sitzungen laden" = "Carregar sessions";
 "Sitzungen:" = "Sessions:";
+"Sitzungs-ID" = "ID de la sessió";
 "Skills" = "Habilitats";
 "Skills ein- und ausschalten" = "Activa o desactiva les habilitats";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "Llenguatge";
 "Sprache:" = "Idioma:";
 "Sprachserver" = "Servidor de llenguatge";
-"Später" = "Més tard";
+"Stabil" = "Estable";
 "Stand" = "Estat";
 "Stand im letzten Commit" = "Estat a l’últim commit";
 "Standard" = "Per omissió";
+"Standard (empfohlen)" = "Per omissió (recomanat)";
 "Standardmodell" = "Model per omissió";
 "Standardprofil für neue Sitzungen" = "Perfil per omissió per a sessions noves";
 "Start" = "Inici";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "VISUAL BLOC";
 "VISUELL ZEILE" = "VISUAL LÍNIA";
 "Verbieten" = "Denega";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Connecta el servidor al navegador i després fes clic aquí a “Torna a connectar”.";
 "Verbinde mit {} …" = "S’està connectant a {}…";
 "Verbinden" = "Connecta";
 "Verbindet …" = "Connectant…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "Vocabulari:";
 "Vollbildmodus aktivieren" = "Entrar a pantalla completa";
 "Voller Zugriff" = "Accés complet";
+"Vom Agenten nicht gemeldet" = "L’agent no n’informa";
 "Vom iPhone vertraut" = "De confiança des de l’iPhone";
 "Von AI erstellt, bitte prüfen" = "Escrit per IA, revisa’l";
 "Von Tests ausgeführt" = "Executat per proves";
@@ -1694,6 +1736,7 @@
 "Wartet" = "Esperant";
 "Wartet auf dich" = "T’està esperant";
 "Wartet: {}" = "A la cua: {}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Ara mateix no pot dir tot el que s’hi executa; un reinici ho acaba.";
 "Was den Kontext füllt" = "Què omple el context";
 "Was der Thread „{}“ geändert hat" = "Què ha canviat el fil “{}”";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "El que has permès a Claude en un projecte amb «Permet sempre». Els agents ACP desen les seves regles ells mateixos, on l’app no les pot veure ni eliminar.";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "Més accions de commit";
 "Weitere Elemente" = "Més elements";
 "Weitere Ordner" = "Altres carpetes";
+"Weitere anzeigen ({})" = "Mostra’n més ({})";
 "Weitere {} Zeilen zeigen" = "Mostra {} línies més";
 "Weitersuchen" = "Buscar el següent";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "No queda clar de quin proveïdor s’ha de tancar la sessió. Tanca la sessió amb “opencode auth logout” al Terminal.";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "Com el sistema";
 "Wie der Anbieter" = "Per omissió del proveïdor";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "No se sap com estan organitzades les pàgines web de {}. Per a un servidor de GitHub o GitLab propi, ajuda una regla de host a la configuració de CI.";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "No se sap com estan organitzades les pàgines web de {}. Per a un servidor de GitHub, GitLab, Forgejo o Gitea propi, ajuda una regla de host a la configuració de CI.";
 "Wiederherstellen" = "Restaura";
 "Wiederherstellen fehlgeschlagen" = "No s’ha pogut restaurar";
 "Wiederherstellen:" = "Restaurar:";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "Massa sol·licituds; el proveïdor en limita el ritme";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Ara mateix hi ha massa operacions de fitxer en espera. Els teus canvis no s’han desat i es queden a l’editor.";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "Ara mateix hi ha massa operacions de fitxer en espera. Torna‑ho a provar d’aquí a un moment.";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "No s’ha pogut determinar de quin subagent és una pregunta. ({})";
 "Zugangs-Token" = "Token d’accés";
 "Zuletzt gemeldet: {}" = "Últim informe: {}";
 "Zum Anfang" = "Anar al principi";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}, {} insercions (+), {} supressions (−)";
 "{}, {} Einträge" = "{}, {} entrades";
 "{}, {} · {}" = "{}, {} · {}";
+"{},{} Mio." = "{},{} M";
+"{},{} Mrd." = "{},{} mil M";
 "{}: Erlaubnis nötig" = "{}: cal permís";
 "{}: aus für {}" = "{}: desactivat per a {}";
 "{}: im Schlüsselbund" = "{}: al clauer";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}: {}, {}";
 "{}:{} in {}" = "{}:{} a {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "Compacta els torns antics en un resum";
-"Älterer Server" = "Servidor més antic";
 "Ändern …" = "Canvia…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "Canvia fitxers del projecte i pregunta abans d’escriure fora d’aquest o d’accedir a la xarxa.";
 "Änderungen" = "Canvis";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "“{}” no és una adreça http o https.";
 "„{}“ ist nicht zusammengeführt." = "“{}” no s’ha fusionat.";
 "„{}“ liegt außerhalb des Repositorys." = "“{}” és fora del repositori.";
+"„{}“ liegt in der Zwischenablage." = "“{}” és al porta-retalls.";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "No s’ha pogut traslladar “{}” a la paperera: {}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "“{}” no es pot desar en {}. Elimina el caràcter o converteix el fitxer a UTF-8.";
 "„{}“ lässt sich nicht als {} lesen." = "“{}” no es pot llegir com a {}.";

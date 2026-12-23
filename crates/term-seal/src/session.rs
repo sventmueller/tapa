@@ -74,3 +74,43 @@ pub fn on_keychain_lane(job: impl FnOnce() + Send + 'static) -> bool {
         .map_err(|refused| ide_core::diag::report("asking the keychain", format!("its lane refused: {refused:?}")))
         .is_ok()
 }
+
+#[cfg(test)]
+mod tests {
+    use std::sync::mpsc::channel;
+
+    use ide_core::lane::Refused;
+
+    use super::*;
+
+    #[test]
+    fn a_missing_answer_says_whether_to_wait_or_to_ask_again() {
+        assert_eq!(answer(Ok(Ok([1; KEY_LEN]))), Ok([1; KEY_LEN]));
+        assert_eq!(answer(Ok(Err(SealError::Damaged))), Err(SealError::Damaged));
+        assert_eq!(answer(Err(Unanswered::Waiting)), Err(SealError::Waiting));
+        assert_eq!(
+            answer(Err(Unanswered::Refused(Refused::Full))),
+            Err(SealError::LaneRefused)
+        );
+    }
+
+    #[test]
+    fn work_on_the_lane_that_outlasts_the_wait_reaches_its_late_taker_and_a_panic_reaches_none() {
+        let long = Duration::from_secs(5);
+        assert_eq!(on_keychain_lane_within(long, || 3, |_| {}), Some(3));
+        assert_eq!(on_keychain_lane_within(long, || -> u8 { panic!("lost") }, |_| {}), None);
+        let (open, opened) = channel::<()>();
+        let (told, heard) = channel();
+        let work = move || {
+            let _ = opened.recv();
+            7
+        };
+        let late = move |answer| told.send(answer).unwrap();
+        assert_eq!(on_keychain_lane_within(Duration::from_millis(20), work, late), None);
+        open.send(()).unwrap();
+        assert_eq!(heard.recv_timeout(long), Ok(7));
+        let (ran, done) = channel();
+        assert!(on_keychain_lane(move || ran.send(()).unwrap()));
+        assert_eq!(done.recv_timeout(long), Ok(()));
+    }
+}

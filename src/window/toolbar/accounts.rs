@@ -405,8 +405,7 @@ fn add_login(mtm: MainThreadMarker, harness: Harness) {
     ide_core::thread::detach_or_run("sharing an account's folder", move || {
         let env = ide_ui_common::workspace_host::environment(std::time::Duration::from_secs(15));
         let base = harness.user_folder(&env);
-        let shared =
-            ide_session::accounts::share(harness, &folder, &base, &ide_core::home()).map_err(|why| why.to_string());
+        let shared = ide_session::accounts::share(harness, &folder, &base, &ide_core::home());
         ide_core::main_soon(move || {
             if let Some(mtm) = MainThreadMarker::new() {
                 guarded((), || sign_in(mtm, harness, &account.id, &folder, shared));
@@ -415,9 +414,9 @@ fn add_login(mtm: MainThreadMarker, harness: Harness) {
     });
 }
 
-fn sign_in(mtm: MainThreadMarker, harness: Harness, id: &str, folder: &std::path::Path, shared: Result<(), String>) {
+fn sign_in(mtm: MainThreadMarker, harness: Harness, id: &str, folder: &std::path::Path, shared: std::io::Result<()>) {
     if let Err(why) = shared {
-        return failed(mtm, &why);
+        return failed(mtm, &why.to_string());
     }
     accounts::activate(harness, id);
     refresh_items();

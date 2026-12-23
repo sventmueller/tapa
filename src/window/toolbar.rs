@@ -5,6 +5,7 @@ use std::path::PathBuf;
 
 use ide_core::guarded;
 use ide_ui_common::util::ns;
+use ide_ui_common::workspace_host::{TabId, WindowId, WorkspaceId};
 use ide_ui_terminal::FieldLook;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
@@ -42,10 +43,10 @@ const FIELD_SYMBOL: &str = "character.textbox";
 const ON_POINTS: f64 = 17.0;
 
 pub(crate) struct Ivars {
-    window: u64,
+    window: WindowId,
     /// Change when a switch in full screen hands the window, and this toolbar with it, to another tab.
-    workspace: Cell<u64>,
-    tab: Cell<u64>,
+    workspace: Cell<WorkspaceId>,
+    tab: Cell<TabId>,
     new_menu: RefCell<Option<Retained<NSMenu>>>,
     /// Indexed by the menu items' tags.
     recent: RefCell<Vec<PathBuf>>,
@@ -184,8 +185,8 @@ impl Toolbar {
     pub(crate) fn attach(
         mtm: MainThreadMarker,
         ns_window: &NSWindow,
-        window: u64,
-        (tab, workspace): (u64, u64),
+        window: WindowId,
+        (tab, workspace): (TabId, WorkspaceId),
     ) -> Retained<Toolbar> {
         let this = Toolbar::alloc(mtm).set_ivars(Ivars {
             window,
@@ -211,7 +212,7 @@ impl Toolbar {
 
     /// Hands the toolbar of `ns_window` to tab `tab` of `workspace`, whose sidebar is the first of `split`, as a switch
     /// in full screen keeps each window's toolbar.
-    pub(crate) fn retarget(&self, ns_window: &NSWindow, (tab, workspace): (u64, u64), split: &NSSplitView) {
+    pub(crate) fn retarget(&self, ns_window: &NSWindow, (tab, workspace): (TabId, WorkspaceId), split: &NSSplitView) {
         self.ivars().tab.set(tab);
         let Some(toolbar) = ns_window.toolbar() else {
             return;
@@ -372,7 +373,7 @@ impl Toolbar {
             NEW_WORKSPACE => return Some(self.new_workspace_item(identifier)),
             super::title::ID => return Some(super::title::item(mtm, identifier)),
             BRANCH => {
-                let workspace = ide_ui_common::workspace_host::WorkspaceId::new(self.ivars().workspace.get());
+                let workspace = self.ivars().workspace.get();
                 return Some(ide_ui_git::toolbar_item(
                     &ide_ui_common::workspace_host::Workspace::new(workspace),
                 ));
@@ -557,7 +558,7 @@ pub(crate) fn state(ns_window: &NSWindow) -> String {
         .collect();
     let branch = delegate_of(ns_window)
         .map(|delegate| {
-            let workspace = ide_ui_common::workspace_host::WorkspaceId::new(delegate.ivars().workspace.get());
+            let workspace = delegate.ivars().workspace.get();
             ide_ui_git::toolbar_seen(&ide_ui_common::workspace_host::Workspace::new(workspace))
         })
         .and_then(|seen| seen.into_iter().flatten().next())

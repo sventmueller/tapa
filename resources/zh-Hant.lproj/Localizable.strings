@@ -53,6 +53,7 @@
 "Achsen:" = "軸：";
 "Adresse" = "網址";
 "Adresse des Links:" = "連結位址：";
+"Adresse für andere Sitzungen" = "供其他工作階段使用的位址";
 "Adresse nach der Anmeldung" = "登入後的網址";
 "Adresse nicht unterstützt" = "不支援此網址";
 "Agent" = "代理程式";
@@ -145,8 +146,10 @@
 "Archivieren" = "封存";
 "Archiviert die Sitzung und schließt den Tab" = "封存工作階段並關閉標籤頁";
 "Art" = "類型";
+"Art der Sitzung" = "工作階段類型";
 "Auch den Branch {} löschen" = "同時刪除分支 {}";
 "Auch den Verlauf, verschlüsselt" = "同時回復回捲內容（加密）";
+"Auf claude.ai verbinden" = "在 claude.ai 上連線";
 "Auf dem Mac ist dabei ein Fehler aufgetreten." = "Mac 上發生了錯誤。";
 "Auf dem Mac sind schon Änderungen vorgemerkt. Bitte dort committen." = "Mac 上已暫存了變更。請在那裡提交。";
 "Auf dem Server ausführen" = "在伺服器上執行";
@@ -361,6 +364,7 @@
 "Das lokale Modell ist nicht installiert. Lade es in den Einstellungen unter Diktat." = "未安裝本機模型。請在設定的「聽寫」中下載。";
 "Das lässt sich hier nicht umschalten." = "無法在這裡切換此項目。";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "使用下一個按下的快速鍵；按 Escape 取消";
+"Das sind zu viele Tasten auf einmal." = "一次傳送的按鍵過多。";
 "Datei außerhalb des Projekts" = "專案外的檔案";
 "Datei behalten" = "保留檔案";
 "Datei löschen" = "刪除檔案";
@@ -393,19 +397,28 @@
 "Denktiefe" = "思考深度";
 "Der Abschnitt ließ sich nicht vormerken." = "無法暫存變更區塊。";
 "Der Abschnitt, der letzte Commit oder die vorgemerkten Änderungen haben sich inzwischen geändert." = "變更區塊、上次提交或已暫存的變更在此期間已被修改。";
+"Der Agent arbeitet noch." = "代理程式仍在工作。";
 "Der Agent arbeitet noch. Setze zurück, wenn er fertig ist." = "代理程式仍在工作。請在它完成後再回復。";
 "Der Agent beantwortet noch die letzte Frage." = "代理程式仍在回答上一個問題。";
 "Der Agent hat auf {} nicht rechtzeitig geantwortet." = "代理程式未及時回應 {}。";
 "Der Agent hat den Wechsel noch nicht bestätigt" = "代理程式尚未確認此變更";
 "Der Agent hat die Antwort nicht angenommen." = "代理程式沒有接受回答。";
+"Der Agent hat die Nachricht nicht angenommen." = "代理程式沒有接受該訊息。";
 "Der Agent ist fertig." = "代理程式已完成。";
+"Der Agent ist nicht erreichbar." = "無法連接代理程式。";
 "Der Agent ist nicht gestartet: {}" = "代理程式未能啟動：{}";
 "Der Agent kann die Anfrage nicht ablehnen, ohne anzuhalten." = "代理程式無法在不停止的情況下拒絕該請求。";
+"Der Agent kennt die Einstellung {} nicht." = "代理程式不認得設定「{}」。";
 "Der Agent meldet keine Anmeldung." = "代理程式未回報登入資訊。";
 "Der Agent merkt sich selbst, was er über das Projekt lernt." = "代理程式會自行記住它對專案的了解。";
+"Der Agent nimmt gerade keine weiteren Anfragen an." = "代理程式目前不再接受更多請求。";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Die nächste Nachricht setzt die Unterhaltung fort." = "代理程式對停止沒有反應。請再停止一次以結束它。下一則訊息會繼續對話。";
+"Der Agent reagiert nicht auf das Stoppen. Stoppe noch einmal, um ihn zu beenden. Dieser Agent kann die Unterhaltung danach nicht fortsetzen; sie bleibt sichtbar." = "代理程式對停止沒有反應。請再停止一次以結束它。此後該代理程式無法繼續對話；對話內容仍會顯示。";
 "Der Agent spricht die Protokollversion {}, diese App Version 1" = "代理程式使用協定版本 {}，此 App 使用版本 1";
 "Der Agent verlangt eine Anmeldung." = "代理程式要求你登入。";
 "Der Agent wartet auf deine Antwort." = "代理程式正在等待你的回答。";
+"Der Agent wurde beendet. Die nächste Nachricht setzt die Unterhaltung fort." = "代理程式已結束。下一則訊息會繼續對話。";
+"Der Agent wurde beendet. Er kann diese Unterhaltung nicht fortsetzen; die nächste Nachricht beginnt eine neue." = "代理程式已結束。它無法繼續此對話；下一則訊息會開始新的對話。";
 "Der Anbieter für Commit-Nachrichten braucht einen Schlüssel; trag ihn in den Einstellungen unter „Agent“ ein." = "提交訊息的供應商需要金鑰；請在設定的「代理程式」中輸入。";
 "Der Anbieter hat den Schlüssel abgelehnt" = "供應商拒絕了金鑰";
 "Der Anbieter hat die Anfrage abgelehnt" = "供應商拒絕了請求";
@@ -417,7 +430,9 @@
 "Der Auftrag wartet auf dich." = "工單正在等待你。";
 "Der Befehl ist inzwischen beendet." = "指令已經結束。";
 "Der Befehl kam zu spät auf dem Mac an." = "該指令到達 Mac 時已太遲。";
+"Der Befehl ließ sich nicht vollständig lesen" = "無法完整讀取該指令";
 "Der Befehl startete nicht: {}" = "指令未能啟動：{}";
+"Der Befehl „{}“" = "指令「{}」";
 "Der Bericht liegt auf diesem Mac unter {}; gesendet wurde nichts." = "報告位於這台 Mac 上的 {}；未傳送任何內容。";
 "Der Bericht ließ sich nicht senden." = "無法傳送報告。";
 "Der Branch fehlt." = "缺少分支。";
@@ -458,9 +473,11 @@
 "Der Rechner führt keine Programme aus ~/.local/state aus; der Ordner ist wohl mit „noexec“ eingebunden." = "這台電腦不會執行 ~/.local/state 中的程式；該檔案夾可能是以「noexec」方式掛載。";
 "Der Remote hat den Push abgelehnt. Hol zuerst seine neuen Commits (Pull)." = "遠端拒絕了推送。請先提取遠端的新提交。";
 "Der Remote ist nicht erreichbar." = "無法連接遠端。";
+"Der Rest der Commit-Nachricht ließ sich nicht lesen. {}" = "無法讀取提交訊息的其餘部分。{}";
 "Der Schlüssel aus der Claude Console bleibt im Schlüsselbund dieses Macs." = "來自 Claude Console 的金鑰會保留在這台 Mac 的鑰匙圈中。";
 "Der Schlüssel darf dieses Modell oder diese Funktion nicht nutzen" = "此金鑰無權使用此模型或功能";
 "Der Schlüssel fehlt" = "缺少金鑰";
+"Der Schlüssel ließ sich nicht sichern: {}" = "無法儲存金鑰：{}";
 "Der Schlüssel von platform.openai.com bleibt im Schlüsselbund dieses Macs, und Codex bekommt eine Kopie im Ordner dieses Kontos." = "來自 platform.openai.com 的金鑰會保留在這台 Mac 的鑰匙圈中，Codex 會在此帳號的檔案夾中取得一份副本。";
 "Der Schlüsselbund lehnt ab: {}" = "鑰匙圈拒絕：{}";
 "Der Server antwortet nicht." = "伺服器沒有回應。";
@@ -468,12 +485,13 @@
 "Der Server führt diese Sitzung nicht mehr." = "伺服器已不再執行此工作階段。";
 "Der Server hat zu lange nicht geantwortet." = "伺服器回應時間過長。";
 "Der Server ist nicht erreichbar." = "無法連接伺服器。";
-"Der Server ist älter als die App: eine Nachricht, deren Zustellung unklar blieb, wird nicht erneut gesendet." = "伺服器比 App 舊：送達情況不明的訊息不會重新傳送。";
+"Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "伺服器無法識別此指令。請更新伺服器。";
 "Der Server spricht eine andere Protokollversion als diese App." = "伺服器使用的通訊協定版本與此 App 不同。";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Mac 上的狀態已變更。請重新載入。";
 "Der Stash bleibt erhalten, weil sein Anwenden Konflikte hatte." = "儲藏會保留，因為套用時發生了衝突。";
 "Der Stash hat sich inzwischen geändert. Sieh die Liste noch einmal durch und versuch es erneut." = "儲藏在此期間已變更。請重新查看清單並再試一次。";
 "Der Stash sieht nur, was auf der Platte steht. Sichere zuerst, damit deine Änderungen dabei sind." = "儲藏只會看到磁碟上的內容。請先儲存，以便納入你的變更。";
+"Der Text darf keine Steuerzeichen enthalten." = "文字不能包含控制字元。";
 "Der Text ist zu lang für eine Datei vom iPhone." = "文字太長，無法作為來自 iPhone 的檔案。";
 "Der Thread bietet diesen Modus nicht an." = "該對話不提供此模式。";
 "Der Thread hat keinen Speicherort." = "此對話沒有儲存位置。";
@@ -498,6 +516,7 @@
 "Die Anmeldung bei {} ist fehlgeschlagen." = "登入 {} 失敗。";
 "Die Anmeldung bei {} ist fehlgeschlagen: {}" = "登入 {} 失敗：{}";
 "Die Anmeldung beim Remote ist fehlgeschlagen." = "登入遠端失敗。";
+"Die Antwort auf {} passt nicht zum Formular." = "對「{}」的回答與表單不符。";
 "Die Antwort brach vor ihrem Ende ab" = "回答在結束前中斷";
 "Die Antwort des Anbieters war nicht lesbar" = "無法讀取供應商的回應";
 "Die Antwort hat ihre Längengrenze erreicht." = "回答已達長度上限。";
@@ -527,6 +546,7 @@
 "Die Datei ist auf dem Mac mit ungesicherten Änderungen geöffnet." = "該檔案在 Mac 上開啟且有未儲存的變更。";
 "Die Datei ist auf dem Server schreibgeschützt." = "此檔案在伺服器上為唯讀。";
 "Die Datei ist ausgeschlossen und bleibt auf dem Mac." = "檔案已被排除，保留在 Mac 上。";
+"Die Datei ist beschädigt und bleibt unverändert, bis du sie reparierst." = "此檔案已損毀，在你修復之前會保持不變。";
 "Die Datei ist binär." = "檔案是二進位檔。";
 "Die Datei ist eine Kopie vom Server, und kein Weg zu ihm ist offen." = "此檔案是伺服器上檔案的拷貝，且與伺服器之間沒有開啟的連線。";
 "Die Datei ist gerade belegt." = "檔案目前正在使用中。";
@@ -541,20 +561,26 @@
 "Die Datei liegt nicht im Repository." = "此檔案不在儲存庫中。";
 "Die Datei ließ sich nicht löschen." = "無法刪除檔案。";
 "Die Datei lässt sich gerade nicht lesen." = "目前無法讀取此檔案。";
+"Die Datei lässt sich nicht lesen und bleibt unverändert." = "無法讀取此檔案，會保持不變。";
 "Die Datei oder der Ordner existiert nicht." = "檔案或檔案夾不存在。";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "此檔案未以 [[profile]] 表格寫入描述檔；請在文字編輯器中更改。";
+"Die Datei stammt von einer neueren Version und bleibt unverändert." = "此檔案來自較新的版本，會保持不變。";
 "Die Datei wurde inzwischen außerhalb geändert." = "此檔案在此期間已在別處被修改。";
 "Die Eingabe des Modells war kein gültiges JSON." = "模型的輸入不是有效的 JSON。";
+"Die Einstellung ließ sich nicht sichern." = "無法儲存此設定。";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "設定檔不是有效的 TOML，將維持不變：{}";
 "Die Einstellungsdatei lässt sich nicht lesen: {}" = "無法讀取設定檔：{}";
 "Die Einstellungsdatei lässt sich nicht schreiben: {}" = "無法寫入設定檔：{}";
 "Die Fassung lässt sich nicht lesen." = "無法讀取此版本。";
 "Die Frage wurde abgebrochen." = "問題已取消。";
+"Die Freigabeanfrage ließ sich nicht vollständig lesen" = "無法完整讀取該權限請求";
 "Die Gegenstelle hat die Verbindung abgelehnt." = "對方拒絕了連線。";
 "Die Installation wurde nicht bestätigt." = "安裝未獲確認。";
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "此檔案的編碼不明，永遠不會儲存。";
 "Die Kopie von {} hält an" = "{} 的副本已暫停";
+"Die Liste ist unvollständig oder veraltet. {}" = "列表不完整或已過時。{}";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "回答的長度上限截斷了輸入；沒有執行任何內容。";
+"Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "無法在此 Mac 上儲存訊息，因此訊息未傳送。請檢查可用空間，然後重新傳送。";
 "Die Pipeline ist fehlgeschlagen." = "管線失敗。";
 "Die Regel ist leer." = "規則是空的。";
 "Die Regel ließ sich nicht entfernen." = "無法移除該規則。";
@@ -622,6 +648,7 @@
 "Dieser Agent kann eine Sitzung nicht fortsetzen." = "此代理程式無法繼續工作階段。";
 "Dieser Agent nimmt keine Berichte an." = "此代理程式不接受報告。";
 "Dieser Editor hält die letzte Kopie der Datei. „Sichern“ stellt sie wieder her." = "此編輯器保有檔案的最後一份拷貝。「儲存」可將其復原。";
+"Dieser Eintrag braucht eine neuere Version der App." = "此項目需要較新版本的 App。";
 "Dieser Hook lässt sich hier nicht ändern." = "無法在這裡更改此掛鉤。";
 "Dieser Mac" = "這部 Mac";
 "Dieser Ordner wird noch nicht mit Git versioniert." = "此檔案夾尚未使用 Git 進行版本控制。";
@@ -723,6 +750,7 @@
 "Einstellungen …" = "設定…";
 "Einstellungsdatei:" = "設定檔案：";
 "Einstellungsdateien" = "設定檔案";
+"Einstellungsquellen" = "設定來源";
 "Ende" = "結束";
 "Entfernen" = "移除";
 "Entfernen …" = "移除…";
@@ -750,6 +778,7 @@
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "沒有可用來撰寫訊息的變更。";
 "Es gibt schon ein Profil „{}“." = "描述檔「{}」已存在。";
 "Etwa {}" = "例如 {}";
+"Experimentell" = "實驗性";
 "Experimentelle Funktionen" = "實驗性功能";
 "Experimentelle Funktionen ein- und ausschalten" = "開啟或關閉實驗性功能";
 "Exportieren" = "輸出";
@@ -814,6 +843,7 @@
 "Gedacht" = "已思考";
 "Gedacht · {}" = "已思考 · {}";
 "Gedächtnis und Anweisungen" = "記憶和指示";
+"Gedächtnisordner öffnen" = "打開記憶檔案夾";
 "Geerbt aus den allgemeinen Einstellungen" = "繼承自一般設定";
 "Geerbt von „{}“" = "繼承自「{}」";
 "Geerbt: {}" = "繼承：{}";
@@ -922,6 +952,7 @@
 "Immer erlauben …" = "永遠允許…";
 "Immer erlauben: {}" = "永遠允許：{}";
 "In Arbeit" = "進行中";
+"In Entwicklung" = "開發中";
 "In Splat öffnen" = "在 Splat 中打開";
 "In Standardbrowser öffnen" = "在預設瀏覽器中打開";
 "In UTF-8 umwandeln (bisher {})" = "轉換為 UTF-8（目前為 {}）";
@@ -946,8 +977,11 @@
 "Installiert" = "已安裝";
 "Installiert. Diese Apps brauchen noch eine Anmeldung: {}" = "已安裝。這些 App 仍需登入：{}";
 "Installiert: Version {}" = "已安裝：版本 {}";
+"Interaktiv" = "互動式";
 "Ja" = "是";
+"Jede Verwendung von {}" = "任何使用 {} 的情況";
 "Jede Zeile läuft sofort als eigener Befehl." = "每一行都會立即作為獨立的指令執行。";
+"Jeder Befehl, der mit „{}“ beginnt" = "以「{}」開頭的任何指令";
 "Jetzt neu starten" = "立即重新啟動";
 "Kann" = "支援";
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "沒有 {} 的 API 金鑰。請在設定的「聽寫」中輸入。";
@@ -1025,7 +1059,6 @@
 "Laden stoppen" = "停止載入";
 "Lange Zeilen umbrechen" = "長行自動換行";
 "Laufende Programme beenden?" = "要終止執行中的程式嗎？";
-"Laufende Terminals, Agenten und Aufträge enden mit ihm." = "正在執行的終端機、代理程式和工單會隨之結束。";
 "Laufzeit" = "執行時間";
 "Leer bleibt der Name des Ordners." = "留空則使用檔案夾的名稱。";
 "Leeren" = "清除";
@@ -1196,6 +1229,7 @@
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien kommen in den Papierkorb." = "未暫存的變更將會遺失，未追蹤的檔案會被丟到垃圾桶。";
 "Nicht vorgemerkte Änderungen gehen verloren, nicht versionierte Dateien und Ordner kommen in den Papierkorb." = "未暫存的變更將會遺失，未追蹤的檔案和資料夾會被丟到垃圾桶。";
 "Nicht vorhanden" = "未安裝";
+"Nichts gefunden" = "找不到任何內容";
 "Nichts gesendet: Die Secrets-Prüfung ist fehlgeschlagen ({}). Prüf gitleaks oder installiere es neu mit „{}“." = "未傳送任何內容：機密資訊檢查失敗（{}）。請檢查 gitleaks，或使用「{}」重新安裝。";
 "Nichts gesendet: Möglicherweise Secrets in {}." = "未傳送任何內容：{} 中可能有機密資訊。";
 "Nichts gesendet: Möglicherweise ein Secret in {} ({})." = "未傳送任何內容：{} 中可能有一項機密資訊（{}）。";
@@ -1211,6 +1245,7 @@
 "Noch keine Befehle bekannt" = "尚無已知指令";
 "Noch keine Sitzung" = "尚無工作階段";
 "Noch keine Suche" = "尚未搜尋";
+"Noch nicht bereit. Codex lernt erst nach einigen Unterhaltungen." = "尚未就緒。Codex 會在幾次對話後才開始學習。";
 "Noch nicht geladen" = "尚未載入";
 "Noch nichts zu verdichten." = "目前還沒有可壓縮的內容。";
 "Nummerierte Liste" = "編號列表";
@@ -1237,6 +1272,7 @@
 "Nächster Treffer" = "下一個相符項目";
 "Nächstes Lesezeichen" = "下一個書籤";
 "OK" = "好";
+"Ob der Agent die Nachricht annahm, ist unklar. Sieh im Verlauf nach, bevor du sie noch einmal sendest." = "不清楚代理程式是否已接受該訊息。重新傳送前，請先查看對話內容。";
 "Ob der Befehl ausgeführt wurde, ist unklar." = "不清楚該指令是否已執行。";
 "Ob die Nachricht ankam, bleibt unklar." = "不清楚該訊息是否已送達。";
 "Oben" = "頂部";
@@ -1347,6 +1383,7 @@
 "Regel entfernen" = "移除規則";
 "Regel gespeichert" = "已儲存規則";
 "Regel hinzufügen" = "加入規則";
+"Regel „{}“ entfernen?" = "要移除規則「{}」嗎？";
 "Regeln, was der Agent ohne Frage darf" = "規定代理程式無需詢問即可執行哪些操作的規則";
 "Register laden" = "載入登錄庫";
 "Register wird geladen …" = "正在載入登錄庫…";
@@ -1415,6 +1452,7 @@
 "Senden …" = "傳送…";
 "Sequenzdiagramm" = "循序圖";
 "Server entfernen" = "移除伺服器";
+"Server für den Auto-Modus" = "自動模式伺服器";
 "Server hinzufügen …" = "加入伺服器…";
 "Server nicht gefunden" = "找不到伺服器";
 "Server passt nicht zur App" = "伺服器與 App 不相符";
@@ -1450,6 +1488,7 @@
 "Sitzungen aufbewahren (Tage)" = "保留工作階段（天）";
 "Sitzungen laden" = "載入工作階段";
 "Sitzungen:" = "工作階段：";
+"Sitzungs-ID" = "工作階段 ID";
 "Skills" = "技能";
 "Skills ein- und ausschalten" = "開啟或關閉技能";
 "Software Factory" = "Software Factory";
@@ -1461,10 +1500,11 @@
 "Sprache" = "語言";
 "Sprache:" = "語言：";
 "Sprachserver" = "語言伺服器";
-"Später" = "稍後";
+"Stabil" = "穩定";
 "Stand" = "狀態";
 "Stand im letzten Commit" = "上次提交時的內容";
 "Standard" = "預設";
+"Standard (empfohlen)" = "預設（建議）";
 "Standardmodell" = "預設模型";
 "Standardprofil für neue Sitzungen" = "新工作階段的預設描述檔";
 "Start" = "開始";
@@ -1592,6 +1632,7 @@
 "VISUELL BLOCK" = "選取 區塊";
 "VISUELL ZEILE" = "選取 行";
 "Verbieten" = "拒絕";
+"Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "請在瀏覽器中連接伺服器，然後在此按一下「重新連線」。";
 "Verbinde mit {} …" = "正在連線到 {}…";
 "Verbinden" = "連線";
 "Verbindet …" = "正在連線…";
@@ -1643,6 +1684,7 @@
 "Vokabular:" = "詞彙表：";
 "Vollbildmodus aktivieren" = "進入全螢幕";
 "Voller Zugriff" = "完整存取";
+"Vom Agenten nicht gemeldet" = "代理程式未回報";
 "Vom iPhone vertraut" = "已從 iPhone 信任";
 "Von AI erstellt, bitte prüfen" = "由 AI 撰寫，請檢查";
 "Von Tests ausgeführt" = "已被測試執行";
@@ -1694,6 +1736,7 @@
 "Wartet" = "等待中";
 "Wartet auf dich" = "等待你的回應";
 "Wartet: {}" = "佇列中：{}";
+"Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "它目前無法說明其中正在執行的全部內容；重新啟動會結束這些內容。";
 "Was den Kontext füllt" = "上下文的組成";
 "Was der Thread „{}“ geändert hat" = "對話「{}」所做的變更";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "你在專案中透過「一律允許」授予 Claude 的權限。ACP 代理程式會自行儲存其規則，App 無法檢視或刪除。";
@@ -1710,6 +1753,7 @@
 "Weitere Commit-Aktionen" = "更多提交動作";
 "Weitere Elemente" = "更多項目";
 "Weitere Ordner" = "其他檔案夾";
+"Weitere anzeigen ({})" = "顯示更多（{}）";
 "Weitere {} Zeilen zeigen" = "再顯示 {} 行";
 "Weitersuchen" = "尋找下一個";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "不清楚要登出哪個供應商。請在「終端機」中使用「opencode auth logout」登出。";
@@ -1727,6 +1771,7 @@
 "Wie das System" = "跟隨系統";
 "Wie der Anbieter" = "供應商預設值";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "尚不清楚 {} 的網頁結構。若為自架的 GitHub 或 GitLab 伺服器，可在 CI 設定中加入主機規則。";
+"Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub-, GitLab-, Forgejo- oder Gitea-Server hilft eine Host-Regel in den CI-Einstellungen." = "尚不清楚 {} 的網頁結構。若為自架的 GitHub、GitLab、Forgejo 或 Gitea 伺服器，可在 CI 設定中加入主機規則。";
 "Wiederherstellen" = "回復";
 "Wiederherstellen fehlgeschlagen" = "回復失敗";
 "Wiederherstellen:" = "回復：";
@@ -1781,6 +1826,7 @@
 "Zu viele Anfragen, der Anbieter bremst" = "請求過多，供應商正在限速";
 "Zu viele Dateizugriffe warten gerade. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "目前等待中的檔案操作過多。你的變更尚未儲存，仍保留在編輯器中。";
 "Zu viele Dateizugriffe warten gerade. Versuche es gleich noch einmal." = "目前等待中的檔案操作過多。請稍後再試。";
+"Zu welchem Subagenten eine Rückfrage gehört, ließ sich nicht feststellen. ({})" = "無法確定提問屬於哪個子代理程式。（{}）";
 "Zugangs-Token" = "存取 Token";
 "Zuletzt gemeldet: {}" = "上次回報：{}";
 "Zum Anfang" = "捲動至頂端";
@@ -2023,6 +2069,8 @@
 "{}, {} Einfügungen (+), {} Löschungen (−)" = "{}，{} 處插入（+），{} 處刪除（−）";
 "{}, {} Einträge" = "{}，{} 個項目";
 "{}, {} · {}" = "{}，{} · {}";
+"{},{} Mio." = "{}.{}M";
+"{},{} Mrd." = "{}.{}B";
 "{}: Erlaubnis nötig" = "{}：需要許可";
 "{}: aus für {}" = "{}：{} 已關閉";
 "{}: im Schlüsselbund" = "{}：在鑰匙圈中";
@@ -2035,7 +2083,6 @@
 "{}: {}, {}" = "{}：{}，{}";
 "{}:{} in {}" = "{}:{}，位於提交 {}";
 "Ältere Züge zu einer Zusammenfassung verdichten" = "將較早的對話輪次壓縮為摘要";
-"Älterer Server" = "較舊的伺服器";
 "Ändern …" = "更改…";
 "Ändert Dateien im Projekt und fragt vor Schreibzugriffen außerhalb und vor Netzzugriffen." = "更改專案中的檔案，在寫入專案外部或存取網路前詢問。";
 "Änderungen" = "變更";
@@ -2090,6 +2137,7 @@
 "„{}“ ist keine http- oder https-Adresse." = "「{}」不是 http 或 https 網址。";
 "„{}“ ist nicht zusammengeführt." = "「{}」尚未合併。";
 "„{}“ liegt außerhalb des Repositorys." = "「{}」位於儲存庫之外。";
+"„{}“ liegt in der Zwischenablage." = "「{}」已在剪貼板中。";
 "„{}“ ließ sich nicht in den Papierkorb legen: {}" = "無法將「{}」丟到垃圾桶：{}";
 "„{}“ lässt sich in {} nicht sichern. Entferne das Zeichen oder wandle die Datei in UTF-8 um." = "「{}」無法以 {} 儲存。請刪除該字元或將檔案轉換為 UTF-8。";
 "„{}“ lässt sich nicht als {} lesen." = "「{}」無法以 {} 讀取。";

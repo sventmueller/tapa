@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use crate::root;
+use crate::{Error, files, root};
 
 /// The interface languages (F191); macOS picks one by its `.lproj` folder, and German is the key and needs no file.
 pub(crate) const LANGUAGES: [&str; 35] = [
@@ -194,7 +194,7 @@ fn report(gaps: &Gaps) -> Option<String> {
     (!out.is_empty()).then_some(out)
 }
 
-fn read_parts(used: &mut Vec<String>) -> Result<Vec<Part>, String> {
+fn read_parts(used: &mut Vec<String>) -> Result<Vec<Part>, Error> {
     let mut read = Vec::new();
     for path in parts() {
         keys_in(&path.join("src"), used);
@@ -212,9 +212,9 @@ fn read_parts(used: &mut Vec<String>) -> Result<Vec<Part>, String> {
                 continue;
             };
             if !LANGUAGES.contains(&language) {
-                return Err(format!("{}: {language} is none of the app's languages", file.display()));
+                return Err(format!("{}: {language} is none of the app's languages", file.display()).into());
             }
-            let text = std::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?;
+            let text = files::read_to_string(&file)?;
             by_language.insert(language.to_string(), parse(&text));
         }
         let folder = folder.strip_prefix(root()).unwrap_or(&folder).display().to_string();
@@ -223,7 +223,7 @@ fn read_parts(used: &mut Vec<String>) -> Result<Vec<Part>, String> {
     Ok(read)
 }
 
-pub(crate) fn check() -> Result<(), String> {
+pub(crate) fn check() -> Result<(), Error> {
     let mut used = Vec::new();
     let parts = read_parts(&mut used)?;
     for language in LANGUAGES {
@@ -234,13 +234,13 @@ pub(crate) fn check() -> Result<(), String> {
             }
         }
         let folder = root().join("resources").join(format!("{language}.lproj"));
-        std::fs::create_dir_all(&folder).map_err(|e| e.to_string())?;
+        crate::files::create_dir_all(&folder)?;
         let mut text =
             String::from("/* Joined by `cargo xtask strings` from the crates' strings/ folders; edit those. */\n");
         for (key, value) in joined {
             text.push_str(&format!("\"{key}\" = \"{value}\";\n"));
         }
-        std::fs::write(folder.join("Localizable.strings"), text).map_err(|e| e.to_string())?;
+        crate::files::write(folder.join("Localizable.strings"), text)?;
     }
     let mut english = Entries::new();
     for part in &parts {
@@ -271,7 +271,7 @@ pub(crate) fn check() -> Result<(), String> {
         );
         Ok(())
     } else {
-        Err(failure.trim_end().to_string())
+        Err(failure.trim_end().to_string().into())
     }
 }
 
@@ -300,7 +300,7 @@ fn alike(english: &Entries, joined: &BTreeMap<String, Entries>) -> Vec<String> {
 }
 
 /// Fails on nothing, since a language may rightly use one word for two English ones.
-pub(crate) fn print_alike() -> Result<(), String> {
+pub(crate) fn print_alike() -> Result<(), Error> {
     let parts = read_parts(&mut Vec::new())?;
     let mut joined: BTreeMap<String, Entries> = BTreeMap::new();
     for part in &parts {

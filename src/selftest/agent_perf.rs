@@ -19,12 +19,12 @@ pub(super) fn run(entries: usize, done: impl FnOnce() + 'static) {
     let history = history(entries.min(10_000));
     let tabs: Vec<_> = (0..4)
         .map(|index| {
-            let tab = ide_ui_agent::open_replay_in(
+            let tab = ide_ui_agent::probe::open_replay_in(
                 &workspace.handle(),
                 workspace.base.clone(),
                 &format!("Replay {}", index + 1),
             );
-            tab.probe().feed(&history);
+            ide_ui_agent::probe::tab(&tab).feed(&history);
             begin(&tab);
             tab
         })
@@ -33,9 +33,12 @@ pub(super) fn run(entries: usize, done: impl FnOnce() + 'static) {
         return done();
     };
     visible.select();
-    visible.timeline().scroll_to_end();
-    visible.timeline().settle();
-    let before = hidden.iter().map(|tab| tab.timeline().built()).collect();
+    ide_ui_agent::probe::timeline(visible).scroll_to_end();
+    ide_ui_agent::probe::timeline(visible).settle();
+    let before = hidden
+        .iter()
+        .map(|tab| ide_ui_agent::probe::timeline(tab).built())
+        .collect();
     after_frame(move || sample(tabs, before, Vec::new(), done));
 }
 
@@ -49,9 +52,9 @@ fn sample(tabs: Vec<Rc<AgentTab>>, before: Vec<usize>, mut times: Vec<f64>, done
     }));
     let start = Instant::now();
     for tab in &tabs {
-        tab.probe().feed(&delta);
+        ide_ui_agent::probe::tab(tab).feed(&delta);
     }
-    visible.timeline().settle();
+    ide_ui_agent::probe::timeline(visible).settle();
     times.push(start.elapsed().as_secs_f64() * 1000.0);
     if times.len() < SAMPLES {
         return after_frame(move || sample(tabs, before, times, done));
@@ -59,12 +62,12 @@ fn sample(tabs: Vec<Rc<AgentTab>>, before: Vec<usize>, mut times: Vec<f64>, done
     let extra: usize = hidden
         .iter()
         .zip(before)
-        .map(|(tab, before)| tab.timeline().built().saturating_sub(before))
+        .map(|(tab, before)| ide_ui_agent::probe::timeline(tab).built().saturating_sub(before))
         .sum();
     times.sort_by(f64::total_cmp);
     say!(
         "agentperf: {} rows, {SAMPLES} batches, median {:.2} ms, p95 {:.2} ms, max {:.2} ms, hidden cards built {extra}",
-        visible.timeline().count(),
+        ide_ui_agent::probe::timeline(visible).count(),
         times[SAMPLES / 2],
         times[SAMPLES * 95 / 100 - 1],
         times[SAMPLES - 1],
@@ -73,11 +76,11 @@ fn sample(tabs: Vec<Rc<AgentTab>>, before: Vec<usize>, mut times: Vec<f64>, done
         tab.select();
         let tab = tab.clone();
         after_frame(move || {
-            tab.timeline().settle();
+            ide_ui_agent::probe::timeline(&tab).settle();
             say!(
                 "agentperf: returning to hidden tab, {} rows, follows end {}",
-                tab.timeline().count(),
-                tab.timeline().is_at_bottom()
+                ide_ui_agent::probe::timeline(&tab).count(),
+                ide_ui_agent::probe::timeline(&tab).is_at_bottom()
             );
             done();
         });
@@ -108,10 +111,10 @@ fn frame(event: Value) -> String {
 }
 
 fn begin(tab: &AgentTab) {
-    tab.probe().feed(&frame(
+    ide_ui_agent::probe::tab(tab).feed(&frame(
         json!({"type":"message_start", "message":{"id":"live", "role":"assistant", "usage":{}}}),
     ));
-    tab.probe().feed(&frame(json!({
+    ide_ui_agent::probe::tab(tab).feed(&frame(json!({
         "type":"content_block_start", "index":0, "content_block":{"type":"text", "text":"Start\n\n"}
     })));
 }

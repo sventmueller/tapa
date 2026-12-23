@@ -3,30 +3,27 @@
 
 use std::path::Path;
 
-use crate::root;
+use crate::{Error, files, root};
 
-pub(crate) fn import(source: &Path) -> Result<(), String> {
+pub(crate) fn import(source: &Path) -> Result<(), Error> {
     let target = root().join("resources/themes");
-    std::fs::create_dir_all(&target).map_err(|e| e.to_string())?;
+    crate::files::create_dir_all(&target)?;
     let mut count = 0;
-    for entry in std::fs::read_dir(source)
-        .map_err(|e| format!("{}: {e}", source.display()))?
-        .flatten()
-    {
+    for entry in files::read_dir(source)?.flatten() {
         let path = entry.path();
         if !path.is_file() {
             continue;
         }
-        let text = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
+        let text = crate::files::read_to_string(&path)?;
         if !(text.contains("background") && text.contains("foreground")) {
             continue;
         }
-        std::fs::write(target.join(entry.file_name()), text).map_err(|e| e.to_string())?;
+        crate::files::write(target.join(entry.file_name()), text)?;
         count += 1;
     }
     let license = source.parent().map(|checkout| checkout.join("LICENSE"));
     if let Some(license) = license.filter(|license| license.exists()) {
-        std::fs::copy(license, root().join("resources/themes-LICENSE")).map_err(|e| e.to_string())?;
+        crate::files::copy(license, root().join("resources/themes-LICENSE"))?;
     }
     println!("themes: {count} copied");
     Ok(())

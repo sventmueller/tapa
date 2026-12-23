@@ -1,7 +1,7 @@
-## Agents
-- A Claude tab that is out of view no longer stops commands and agents still running in the background; until now, Tapa could end them after three minutes.
-- What you write while Codex works goes straight into its running turn instead of waiting for it to end, as with Claude Code.
-- Messages that have not gone out yet and the draft in the input survive quitting Tapa and are there again at the next start.
-- Before a session starts again, as for the sandbox switch or a rewind, Tapa asks if commands or agents still run in its background.
-- The send button also works during a dictation: it ends the dictation and sends the text as soon as it is there.
-- Checked against Claude Code 2.1.352, Codex 0.179.0 and OpenCode 2.6.4.
+- With the current iPhone app you press single keys in Tapa’s terminals, paste text and stop programs with Ctrl-C. The picture follows over iCloud with a delay of about a second.
+- Closing a terminal on the iPhone now really closes it, and a restored terminal opens there at once.
+- A damaged settings file no longer resets Tapa to its defaults, and Tapa no longer overwrites settings and lists of its own that it cannot read.
+- Pictures that an agent’s tools return, such as screenshots, appear below their card and open large.
+- Saving no longer overwrites what another program, such as an agent, wrote to the same file at the same moment.
+- Hooks set in a Git configuration no longer run in folders you do not trust.
+- Checked against Claude Code 2.1.357, Codex 0.180.0 and OpenCode 2.6.7.

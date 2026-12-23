@@ -1,3 +1,4 @@
+use ide_ui_common::workspace_host::TabId;
 use objc2::MainThreadMarker;
 use term_config::Action;
 
@@ -32,14 +33,14 @@ fn a_new_tab_opens_after_the_one_in_front_and_takes_the_front(_mtm: MainThreadMa
     let first = window.selected_tab_id().expect("a tab");
     perform(Action::NewTab);
     settle();
-    let tabs: Vec<u64> = window.tabs().iter().map(|tab| tab.id).collect();
+    let tabs: Vec<TabId> = window.tabs().iter().map(|tab| tab.id).collect();
     assert_eq!(tabs.len(), 2);
     assert_eq!(tabs[0], first);
     assert_eq!(window.selected_tab_id(), Some(tabs[1]));
     window.select(first);
     perform(Action::NewTab);
     settle();
-    let tabs: Vec<u64> = window.tabs().iter().map(|tab| tab.id).collect();
+    let tabs: Vec<TabId> = window.tabs().iter().map(|tab| tab.id).collect();
     assert_eq!(tabs.len(), 3);
     assert_eq!(
         window.selected_tab_id(),
@@ -59,7 +60,7 @@ fn the_tab_actions_step_through_the_tabs_and_wrap_around(_mtm: MainThreadMarker)
     perform(Action::NewTab);
     perform(Action::NewTab);
     settle();
-    let tabs: Vec<u64> = window.tabs().iter().map(|tab| tab.id).collect();
+    let tabs: Vec<TabId> = window.tabs().iter().map(|tab| tab.id).collect();
     assert_eq!(tabs.len(), 3);
     perform(Action::Tab1);
     assert_eq!(window.selected_tab_id(), Some(tabs[0]));
