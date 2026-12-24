@@ -1,11 +1,9 @@
 /* Brazilian Portuguese interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 mantém as cores do tema como estão; 4,5 é o limite para texto legível.";
-"Achsen:" = "Eixos:";
 "Agenten" = "Agentes";
 "Aktive Sitzung oder Benutzerordner" = "Sessão ativa ou pasta pessoal";
 "Allgemein" = "Geral";
 "Allgemeine Einstellungen" = "Ajustes Gerais";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Parte da tela, de 0,1 a 1";
 "Arbeitsbereich umbenennen" = "Renomear Espaço de Trabalho";
 "Auch den Verlauf, verschlüsselt" = "Também o histórico, criptografado";
 "Aufnehmen" = "Gravar";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Selecionar Bloco";
 "Block ein-/ausklappen" = "Recolher/Expandir Bloco";
 "Block" = "Bloco";
-"Breite:" = "Largura:";
 "Cursor" = "Cursor";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Usar o próximo atalho pressionado; Escape cancela";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "O arquivo não escreve seus perfis como tabelas [[profile]]; altere-os em um editor de texto.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Digite um atalho como cmd+shift+t ou clique em “Gravar” e pressione-o; separe vários com espaços.";
 "Ein Profil braucht einen Namen." = "Um perfil precisa de um nome.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Uma nova janela começa na pasta do espaço de trabalho, um novo painel na da sessão ativa. Novas abas sempre começam na pasta do seu espaço de trabalho.";
-"Eingabe" = "Entrada";
 "Eingabefeld ein-/ausblenden" = "Mostrar/Ocultar Campo de Entrada";
 "Einstellungen neu laden" = "Recarregar Ajustes";
 "Einstellungen …" = "Ajustes…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Herdado dos ajustes gerais";
 "Geerbt von „{}“" = "Herdado de “{}”";
 "Geerbt: {}" = "Herdado: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Passa cada tecla com seus modificadores para programas como o Neovim.";
 "Größe:" = "Tamanho:";
 "Größer" = "Maior";
 "Hell:" = "Claro:";
 "Im Texteditor öffnen" = "Abrir no Editor de Texto";
 "Kein Kürzel" = "Nenhum atalho";
 "Keine" = "Nenhuma";
-"Kitty-Tastaturprotokoll" = "Protocolo de teclado do Kitty";
 "Kleiner" = "Menor";
 "Lesezeichen setzen/entfernen" = "Adicionar/Remover Marcador";
 "Letzter Tab" = "Última Aba";
@@ -77,7 +71,6 @@
 "Links" = "Esquerda";
 "Login-Shell" = "Shell de login";
 "Löschen" = "Apagar";
-"Mehrere Einträge durch Leerzeichen trennen." = "Separe várias entradas com espaços.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Mostrar antes colagens de várias linhas";
 "Mindestkontrast:" = "Contraste mínimo:";
 "Mit Eingabefeld" = "Com campo de entrada";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Nova Aba";
 "Neues Fenster" = "Nova Janela";
 "Neues Profil" = "Novo Perfil";
-"Nur planen" = "Apenas planejar";
 "Nächsten Arbeitsbereich zeigen" = "Mostrar Próximo Espaço de Trabalho";
 "Nächsten Bereich auswählen" = "Selecionar Próximo Painel";
 "Nächsten Tab zeigen" = "Mostrar Aba Seguinte";
 "Nächster Prompt" = "Próximo Prompt";
 "Nächstes Lesezeichen" = "Próximo Marcador";
 "Oben" = "Em cima";
-"OpenType-Features:" = "Recursos OpenType:";
 "Ordner übernehmen:" = "Herdar pasta:";
 "Ordner:" = "Pasta:";
 "Originalgröße" = "Tamanho Real";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Fechar Aba";
 "Tastatur:" = "Teclado:";
 "Tastenkürzel" = "Atalhos de Teclado";
-"Tiefe:" = "Profundidade:";
 "Trennlinie nach links" = "Mover Divisória para a Esquerda";
 "Trennlinie nach oben" = "Mover Divisória para Cima";
 "Trennlinie nach rechts" = "Mover Divisória para a Direita";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Linhas de histórico:";
 "Vim-Tasten im Eingabefeld" = "Teclas do Vim no campo de entrada";
 "Vor dem Schließen laufender Programme fragen" = "Perguntar antes de fechar programas em execução";
-"Vor Änderungen fragen" = "Perguntar antes de alterar";
 "Vorherigen Arbeitsbereich zeigen" = "Mostrar Espaço de Trabalho Anterior";
 "Vorherigen Bereich auswählen" = "Selecionar Painel Anterior";
 "Vorherigen Tab zeigen" = "Mostrar Aba Anterior";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Buscar Seguinte";
 "Wiederherstellen:" = "Restaurar:";
 "Zeile des Cursors hervorheben" = "Realçar a linha do cursor";
-"Zeilen je Sitzung:" = "Linhas por sessão:";
 "Zeilen" = "linhas";
 "Zeilenhöhe:" = "Altura da linha:";
 "Zum Anfang" = "Ir para o Início";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} agora pertence a “{}” em vez de “{}”.";
 "{} ist mehrfach belegt: {}" = "{} está atribuído mais de uma vez: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "“{}” não é um eixo como wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” não é uma variável como NAME=valor.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” não é um número de {} a {}.";
 "„{}“: {}" = "“{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Ditado";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Esta versão do {} foi compilada sem ditado.";
 "Bereit · {}" = "Pronto · {}";
-"Denkaufwand:" = "Esforço:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "O editor não inicia formatadores nem servidores de linguagem; as cópias de segurança de textos não salvos são criptografadas.";
 "Die Regel ließ sich nicht entfernen." = "Não foi possível remover a regra.";
-"Etwa {}" = "Por exemplo {}";
-"Freigaben:" = "Permissões:";
 "Gespeicherte Regeln von Claude" = "Regras salvas do Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "Em um espaço de trabalho não confiável, os agentes não carregam hooks, servidores MCP nem ajustes do projeto.";
 "Kein Profil" = "Nenhum perfil";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Não encontrado";
 "Regel entfernen" = "Remover regra";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "O que você permitiu ao Claude em um projeto com “Sempre permitir”. Agentes ACP guardam suas regras por conta própria, onde o app não pode vê-las nem apagá-las.";
-"Wie beim Agenten" = "Como no agente";
-"Wie das Modell" = "Como no modelo";
 "Wird gesucht …" = "Procurando …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Com o que as novas sessões começam até você escolher outra coisa na aba. Campos vazios deixam a escolha para os ajustes do agente.";
 "Erscheinungsbild:" = "Aparência:";
 "Wie das System" = "Igual ao Sistema";
 "Hell" = "Clara";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Abrir a lista de sugestões ao digitar";
 "3D-Ansicht wechseln" = "Alternar Visualização 3D";
 "Abgleich:" = "Sincronização:";
-"Extra hoch" = "Extra alta";
-"Hoch" = "Alta";
-"Im Projekt arbeiten" = "Trabalhar no Projeto";
-"Maximal" = "Máxima";
 "Mehrere Konten verwenden" = "Usar Várias Contas";
-"Minimal" = "Mínimo";
 "Mit der iPhone-App verbinden" = "Conectar ao App do iPhone";
-"Mittel" = "Média";
-"Niedrig" = "Baixa";
-"Nur lesen" = "Somente Leitura";
 "Schriftgrößen" = "Tamanhos da fonte";
-"Voller Zugriff" = "Acesso Total";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Escolha uma pasta no iCloud Drive que seus Macs compartilham para a sincronização.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Mostra os espaços de trabalho deste Mac ao app do iPhone pela sua conta do iCloud e aceita os comandos dele. Desativado, este Mac não grava mais nada no iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Mostra na barra de ferramentas um menu de contas com o qual você alterna, no Claude e no Codex, entre seu próprio início de sessão, outras assinaturas e chaves de API. Novos threads são executados com a conta escolhida.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Aceitar Alterações";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sincronizar com meus outros Macs pelo iCloud Drive";
+"Sticky Scroll" = "Rolagem Fixa";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Mantém as linhas de cabeçalho dos blocos ao redor no topo do editor.";

@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "取消暫存變更區塊";
 "Abschnitt {} von {} in {} annehmen" = "驗收變更區塊 {}/{}（位於 {}）";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "變更區塊 {}/{}：舊行自第 {} 行起，新行自第 {} 行起";
-"Achsen:" = "軸：";
 "Adresse" = "網址";
 "Adresse des Links:" = "連結位址：";
 "Adresse für andere Sitzungen" = "供其他工作階段使用的位址";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "為「{}」填入登入資訊";
 "Anmeldung nötig" = "需要登入";
 "Annehmen" = "驗收";
-"Anteil am Bildschirm, von 0,1 bis 1" = "佔螢幕的比例，0.1 至 1";
 "Anthropic-kompatibel" = "相容 Anthropic";
 "Antwort" = "回覆";
 "Antwort kopieren" = "拷貝回答";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "分支和工作樹";
 "Branch wechseln oder anlegen" = "切換或建立分支";
 "Branch wird gewechselt …" = "正在切換分支…";
-"Breite:" = "寬度：";
 "Breite: {}" = "寬度：{}";
 "Browser" = "瀏覽器";
 "Browser: {}" = "瀏覽器：{}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "該對話在 Mac 上已不存在。";
 "Den letzten Zug zurücknehmen?" = "要復原最後一輪嗎？";
 "Den {} Server auf {} hat jemand anderes installiert" = "{} 伺服器是其他人在 {} 上安裝的";
-"Denkaufwand:" = "推理強度：";
 "Denken" = "思考";
 "Denkt …" = "思考中…";
 "Denktiefe" = "思考深度";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "沒有描述檔「{}」。";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "沒有可用來撰寫訊息的變更。";
 "Es gibt schon ein Profil „{}“." = "描述檔「{}」已存在。";
-"Etwa {}" = "例如 {}";
 "Experimentell" = "實驗性";
 "Experimentelle Funktionen" = "實驗性功能";
 "Experimentelle Funktionen ein- und ausschalten" = "開啟或關閉實驗性功能";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "{} 的權限";
 "Freigabemodus" = "權限模式";
 "Freigabemodus nicht gewechselt" = "權限模式未變更";
-"Freigaben:" = "權限：";
 "Freigeben" = "核准";
 "Freigegeben" = "已核准";
 "Fremder Inhalt" = "外部內容";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "在 {} 輸入代碼 {}。「拷貝代碼並打開」會將代碼放到剪貼板並在瀏覽器中打開頁面。";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "在手機上的 Codex 中輸入代碼 {}。有效期限至 {}。";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "請在上方輸入網址或搜尋字詞。";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "將每個按鍵連同變更鍵傳給 Neovim 等程式。";
 "Gilt ab dem nächsten Sitzungsstart" = "從下次啟動工作階段起生效";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "從下次啟動工作階段起生效；ACP 不會回報伺服器的狀態。";
 "Gilt bis zum Ende dieser Sitzung." = "在此工作階段結束前有效。";
@@ -927,6 +920,7 @@
 "Hooks" = "掛鉤";
 "Host oder Benutzer ungültig" = "主機或使用者無效";
 "Host, aus ~/.ssh/config oder eine Adresse" = "~/.ssh/config 中的主機或位址";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "將外圍程式碼區塊的標題行保持在編輯器頂部。";
 "Höre zu …" = "正在聆聽…";
 "Idee" = "想法";
 "Ignorieren" = "忽略";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "沒有最近搜尋";
 "Keine sichere Verbindung" = "無安全連線";
 "Keine Änderungen zum Stashen." = "沒有可儲藏的變更。";
-"Kitty-Tastaturprotokoll" = "Kitty 鍵盤協定";
 "Klammerpaare einfärben" = "為括號配對著色";
 "Kleiner" = "縮小";
 "Kommentar für Claude (optional)" = "給 Claude 的註解（選用）";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "市集";
 "Maximal" = "最高";
 "Mehr als {} Treffer — Suche eingrenzen" = "超過 {} 個結果——請縮小搜尋範圍";
-"Mehrere Einträge durch Leerzeichen trennen." = "多個項目以空格分隔。";
 "Mehrere Konten verwenden" = "使用多個帳號";
 "Mehrzeiliges Einsetzen vorher zeigen" = "先顯示多行貼上";
 "Meine behalten" = "保留我的版本";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "僅詢問";
 "Nur ganze Wörter" = "僅限全字相符";
 "Nur lesen" = "唯讀";
-"Nur planen" = "僅規劃";
 "Nutzung {}:{}{}" = "用量（{}）：{}{}";
 "Nutzungsgrenze erreicht" = "已達用量上限";
 "Nutzungslimit {} erreicht{}" = "已達用量上限（{}）{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "當你永遠允許某個要求時，OpenCode 會儲存一項權限。";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode 在 opencode.json 中管理其外掛模組。";
 "OpenCode: {}" = "OpenCode：{}";
-"OpenType-Features:" = "OpenType 功能：";
 "Ordner" = "資料夾";
 "Ordner auf diesem Mac …" = "此 Mac 上的檔案夾…";
 "Ordner dort (leer: Home-Ordner)" = "該處的檔案夾(留空:個人專屬檔案夾)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "改為輸入：{}";
 "Status" = "狀態";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "在終端機中，控制字元的作用如同按鍵。";
+"Sticky Scroll" = "固定捲動";
 "Stopp" = "停止";
 "Stoppen" = "停止";
 "Strich" = "直線";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "來自 {} 的文字";
 "Textmarker" = "醒目標示";
 "Thread öffnen" = "打開對話";
-"Tiefe:" = "深度：";
 "Tiefgestellt" = "下標";
 "Tipp" = "提示";
 "Titel" = "標題";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "未被任何測試執行；此後檔案已變更";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "要從 {} 登出嗎？所有標籤頁中正在執行的工作階段都會結束。";
 "Vor dem Schließen laufender Programme fragen" = "關閉執行中的程式前先詢問";
-"Vor Änderungen fragen" = "變更前詢問";
 "Voreinstellung" = "預設";
 "Vorgang abbrechen" = "中止操作";
 "Vorgang abbrechen …" = "中止操作…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "工具結果";
 "Wichtig" = "重要";
 "Widerrufen" = "還原";
-"Wie beim Agenten" = "依代理程式設定";
-"Wie das Modell" = "依模型設定";
 "Wie das System" = "跟隨系統";
 "Wie der Anbieter" = "供應商預設值";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "尚不清楚 {} 的網頁結構。若為自架的 GitHub 或 GitLab 伺服器，可在 CI 設定中加入主機規則。";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "作用";
 "Wo arbeitet der neue Arbeitsbereich?" = "新工作區在哪裡工作?";
 "Wochenlimit" = "每週限額";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "在你於標籤頁中另行選擇之前，新工作階段會以此開始。空白欄位由代理程式自身的設定決定。";
 "Worauf soll der Review achten?" = "審查應關注什麼？";
 "Word …" = "Word…";
 "Worktree" = "工作樹";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "請求的第 {} 行";
 "Zeilen" = "列";
 "Zeilen (inklusive Kopfzeile):" = "列數（包含標題列）：";
-"Zeilen je Sitzung:" = "每個工作階段的行數：";
 "Zeilen {}–{}" = "第 {}–{} 行";
 "Zeilenhöhe:" = "行高：";
 "Zeitlimit (s)" = "時間限制（秒）";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "「{}」有未儲存的變更。";
 "„{}“ in den Papierkorb legen?" = "要將「{}」丟到垃圾桶嗎？";
 "„{}“ ist kein gültiger Branch-Name." = "「{}」不是有效的分支名稱。";
-"„{}“ ist keine Achse wie wght=450." = "「{}」不是像 wght=450 這樣的軸。";
 "„{}“ ist keine Variable wie NAME=Wert." = "「{}」不是像 NAME=值 這樣的變數。";
 "„{}“ ist keine Zahl von {} bis {}." = "「{}」不是介於 {} 到 {} 之間的數字。";
 "„{}“ ist keine http- oder https-Adresse." = "「{}」不是 http 或 https 網址。";

@@ -97,6 +97,11 @@ impl ide_ui_editor::SettingsHost for EditorHost {
             vim_clipboard: editor.vim_clipboard,
             show_whitespace: editor.show_whitespace,
             wrap: editor.wrap,
+            sticky_lines: if editor.sticky_scroll {
+                Settings::default().sticky_lines
+            } else {
+                0
+            },
         }
     }
     fn set_vim_mode(&self, on: bool) {

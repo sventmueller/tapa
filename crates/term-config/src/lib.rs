@@ -25,7 +25,7 @@ mod restore;
 mod schema;
 mod watch;
 
-pub use agent::{Agent, Claude, ClaudeMode, Codex, CodexApproval, OpenCode};
+pub use agent::Agent;
 pub use browser::{Browser, SearchEngine};
 pub use dictation::Dictation;
 pub use edit::{

@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Blokk előkészítésének visszavonása";
 "Abschnitt {} von {} in {} annehmen" = "A(z) {}. blokk / {} elfogadása itt: {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "{}. blokk / {}: régi sorok innen: {}, új sorok innen: {}";
-"Achsen:" = "Tengelyek:";
 "Adresse" = "Cím";
 "Adresse des Links:" = "Hivatkozás címe:";
 "Adresse für andere Sitzungen" = "Cím más munkamenetek számára";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Bejelentkezés kitöltése ehhez: „{}”";
 "Anmeldung nötig" = "Bejelentkezés szükséges";
 "Annehmen" = "Elfogadás";
-"Anteil am Bildschirm, von 0,1 bis 1" = "A képernyő aránya, 0,1 és 1 között";
 "Anthropic-kompatibel" = "Anthropic-kompatibilis";
 "Antwort" = "Válasz";
 "Antwort kopieren" = "Válasz másolása";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Ág és munkafák";
 "Branch wechseln oder anlegen" = "Ág váltása vagy létrehozása";
 "Branch wird gewechselt …" = "Ág váltása…";
-"Breite:" = "Szélesség:";
 "Breite: {}" = "Szélesség: {}";
 "Browser" = "Böngésző";
 "Browser: {}" = "Böngésző: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "A szál már nem létezik a Mac gépen.";
 "Den letzten Zug zurücknehmen?" = "Visszavonja az utolsó kört?";
 "Den {} Server auf {} hat jemand anderes installiert" = "A(z) {} szervert a(z) {} gépen valaki más telepítette";
-"Denkaufwand:" = "Ráfordítás:";
 "Denken" = "Gondolkodás";
 "Denkt …" = "Gondolkodik…";
 "Denktiefe" = "Gondolkodási mélység";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Nincs „{}” nevű profil.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Nincsenek módosítások, amelyekről üzenetet lehetne írni.";
 "Es gibt schon ein Profil „{}“." = "Már van „{}” nevű profil.";
-"Etwa {}" = "Például {}";
 "Experimentell" = "Kísérleti";
 "Experimentelle Funktionen" = "Kísérleti funkciók";
 "Experimentelle Funktionen ein- und ausschalten" = "Kísérleti funkciók be- és kikapcsolása";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Engedély ehhez: {}";
 "Freigabemodus" = "Engedélymód";
 "Freigabemodus nicht gewechselt" = "Az engedélymód nem változott";
-"Freigaben:" = "Engedélyek:";
 "Freigeben" = "Jóváhagyás";
 "Freigegeben" = "Jóváhagyva";
 "Fremder Inhalt" = "Külső tartalom";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "A(z) {} oldalon írja be a(z) {} kódot. A „Kód másolása és megnyitás” a vágólapra teszi, és megnyitja az oldalt a böngészőben.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Adja meg a(z) {} kódot a telefonon a Codexben. Eddig érvényes: {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Írjon be fent egy címet vagy keresőszavakat.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Minden billentyűt a módosítóival együtt továbbad az olyan programoknak, mint a Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "A munkamenet következő indításától érvényes";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "A munkamenet következő indításától érvényes; az ACP nem jelzi a szerverek állapotát.";
 "Gilt bis zum Ende dieser Sitzung." = "A munkamenet végéig érvényes.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hookok";
 "Host oder Benutzer ungültig" = "Érvénytelen gazdagép vagy felhasználó";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Gazdagép a ~/.ssh/config fájlból vagy cím";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "A környező blokkok fejlécsorait a szerkesztő tetején tartja.";
 "Höre zu …" = "Figyel…";
 "Idee" = "Ötlet";
 "Ignorieren" = "Mellőzés";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Nincsenek legutóbbi keresések";
 "Keine sichere Verbindung" = "Nincs biztonságos kapcsolat";
 "Keine Änderungen zum Stashen." = "Nincs stashelhető módosítás.";
-"Kitty-Tastaturprotokoll" = "Kitty billentyűzetprotokoll";
 "Klammerpaare einfärben" = "Zárójelpárok színezése";
 "Kleiner" = "Kisebb";
 "Kommentar für Claude (optional)" = "Megjegyzés a Claude-nak (nem kötelező)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Piacterek";
 "Maximal" = "Maximális";
 "Mehr als {} Treffer — Suche eingrenzen" = "Több mint {} találat – szűkítse a keresést";
-"Mehrere Einträge durch Leerzeichen trennen." = "Több bejegyzést szóközzel válasszon el.";
 "Mehrere Konten verwenden" = "Több fiók használata";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Többsoros beillesztés előzetes megjelenítése";
 "Meine behalten" = "Saját megtartása";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Csak kérdések";
 "Nur ganze Wörter" = "Csak teljes szavak";
 "Nur lesen" = "Csak olvasás";
-"Nur planen" = "Csak tervezés";
 "Nutzung {}:{}{}" = "Használat {}:{}{}";
 "Nutzungsgrenze erreicht" = "Használati korlát elérve";
 "Nutzungslimit {} erreicht{}" = "Használati korlát elérve: {}{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "Az OpenCode elment egy engedélyt, ha egy kérést mindig engedélyez.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "Az OpenCode a plug-injeit az opencode.json fájlban kezeli.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType-funkciók:";
 "Ordner" = "Mappa";
 "Ordner auf diesem Mac …" = "Mappa ezen a Macen…";
 "Ordner dort (leer: Home-Ordner)" = "Mappa ott (üres: saját mappa)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Írja be inkább: {}";
 "Status" = "Állapot";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "A vezérlőkarakterek a terminálban billentyűleütésként hatnak.";
+"Sticky Scroll" = "Rögzített görgetés";
 "Stopp" = "Leállítás";
 "Stoppen" = "Leállítás";
 "Strich" = "Függőleges vonal";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Szöveg innen: {}";
 "Textmarker" = "Kiemelés";
 "Thread öffnen" = "Szál megnyitása";
-"Tiefe:" = "Mélység:";
 "Tiefgestellt" = "Alsó index";
 "Tipp" = "Tipp";
 "Titel" = "Cím";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Egyetlen teszt sem futtatta; a fájl azóta megváltozott";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Kijelentkezik innen: {}? A futó munkamenetek minden lapon véget érnek.";
 "Vor dem Schließen laufender Programme fragen" = "Kérdezzen a futó programok bezárása előtt";
-"Vor Änderungen fragen" = "Kérdezzen módosítás előtt";
 "Voreinstellung" = "Alapértelmezett";
 "Vorgang abbrechen" = "Művelet megszakítása";
 "Vorgang abbrechen …" = "Művelet megszakítása…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Eszközeredmények";
 "Wichtig" = "Fontos";
 "Widerrufen" = "Visszavonás";
-"Wie beim Agenten" = "Ahogy az ügynöknél";
-"Wie das Modell" = "Ahogy a modellnél";
 "Wie das System" = "Rendszer szerint";
 "Wie der Anbieter" = "A szolgáltató alapértéke";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Nem ismert, hogyan épülnek fel a(z) {} weboldalai. Saját GitHub- vagy GitLab-szerverhez a CI-beállítások egy hosztszabálya segít.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Hatás";
 "Wo arbeitet der neue Arbeitsbereich?" = "Hol dolgozik az új munkaterület?";
 "Wochenlimit" = "Heti korlát";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Mivel indulnak az új munkamenetek, amíg a lapon mást nem választasz. Az üres mezők az ügynök saját beállításaira bízzák a választást.";
 "Worauf soll der Review achten?" = "Mire figyeljen az ellenőrzés?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "a kérés {}. sora";
 "Zeilen" = "sor";
 "Zeilen (inklusive Kopfzeile):" = "Sorok (a fejléccel együtt):";
-"Zeilen je Sitzung:" = "Sorok munkamenetenként:";
 "Zeilen {}–{}" = "{}–{}. sor";
 "Zeilenhöhe:" = "Sormagasság:";
 "Zeitlimit (s)" = "Időkorlát (mp)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "A(z) „{}” mentetlen módosításokat tartalmaz.";
 "„{}“ in den Papierkorb legen?" = "Áthelyezi a(z) „{}” elemet a kukába?";
 "„{}“ ist kein gültiger Branch-Name." = "A(z) „{}” nem érvényes ágnév.";
-"„{}“ ist keine Achse wie wght=450." = "„{}” nem olyan tengely, mint a wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}” nem olyan változó, mint a NAME=érték.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}” nem {} és {} közötti szám.";
 "„{}“ ist keine http- oder https-Adresse." = "A(z) „{}” nem http- vagy https-cím.";

@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Unstage hunk";
 "Abschnitt {} von {} in {} annehmen" = "Accepteer hunk {} van {} in {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Hunk {} van {}: oude regels vanaf {}, nieuwe regels vanaf {}";
-"Achsen:" = "Assen:";
 "Adresse" = "Adres";
 "Adresse des Links:" = "Adres van de link:";
 "Adresse für andere Sitzungen" = "Adres voor andere sessies";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Vul inloggegevens in voor '{}'";
 "Anmeldung nötig" = "Inloggen vereist";
 "Annehmen" = "Accepteer";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Deel van het scherm, van 0,1 tot 1";
 "Anthropic-kompatibel" = "Compatibel met Anthropic";
 "Antwort" = "Antwoord";
 "Antwort kopieren" = "Kopieer antwoord";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Branch en worktrees";
 "Branch wechseln oder anlegen" = "Wissel of maak een branch";
 "Branch wird gewechselt …" = "Branch wisselen…";
-"Breite:" = "Breedte:";
 "Breite: {}" = "Breedte: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "De thread bestaat op de Mac niet meer.";
 "Den letzten Zug zurücknehmen?" = "Laatste beurt terugdraaien?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Iemand anders heeft de {}-server op {} geïnstalleerd";
-"Denkaufwand:" = "Inspanning:";
 "Denken" = "Denken";
 "Denkt …" = "Denkt na…";
 "Denktiefe" = "Denkdiepte";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Er is geen profiel “{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Er zijn geen wijzigingen om een bericht over te schrijven.";
 "Es gibt schon ein Profil „{}“." = "Er bestaat al een profiel “{}”.";
-"Etwa {}" = "Bijvoorbeeld {}";
 "Experimentell" = "Experimenteel";
 "Experimentelle Funktionen" = "Experimentele functies";
 "Experimentelle Funktionen ein- und ausschalten" = "Schakel experimentele functies in en uit";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Toestemming voor {}";
 "Freigabemodus" = "Toestemmingsmodus";
 "Freigabemodus nicht gewechselt" = "Toestemmingsmodus niet gewijzigd";
-"Freigaben:" = "Toestemmingen:";
 "Freigeben" = "Keur goed";
 "Freigegeben" = "Goedgekeurd";
 "Fremder Inhalt" = "Externe inhoud";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Voer op {} de code {} in. ‘Kopieer code en open’ zet hem op het klembord en opent de pagina in de browser.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Voer de code {} in Codex op je telefoon in. Hij is geldig tot {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Voer hierboven een adres of zoektermen in.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Geeft elke toets met zijn speciale toetsen door aan programma’s zoals Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Geldt vanaf de volgende sessiestart";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Geldt vanaf de volgende sessiestart; ACP meldt geen status van de servers.";
 "Gilt bis zum Ende dieser Sitzung." = "Geldt tot het einde van deze sessie.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hooks";
 "Host oder Benutzer ungültig" = "Ongeldige host of gebruiker";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Host uit ~/.ssh/config of een adres";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Houdt de kopregels van de omringende blokken boven in de editor.";
 "Höre zu …" = "Luisteren…";
 "Idee" = "Idee";
 "Ignorieren" = "Negeer";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Geen recente zoekacties";
 "Keine sichere Verbindung" = "Geen beveiligde verbinding";
 "Keine Änderungen zum Stashen." = "Geen wijzigingen om te stashen.";
-"Kitty-Tastaturprotokoll" = "Kitty-toetsenbordprotocol";
 "Klammerpaare einfärben" = "Kleur haakjesparen";
 "Kleiner" = "Kleiner";
 "Kommentar für Claude (optional)" = "Opmerking voor Claude (optioneel)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Marketplaces";
 "Maximal" = "Maximaal";
 "Mehr als {} Treffer — Suche eingrenzen" = "Meer dan {} resultaten — verfijn de zoekopdracht";
-"Mehrere Einträge durch Leerzeichen trennen." = "Scheid meerdere items met spaties.";
 "Mehrere Konten verwenden" = "Meerdere accounts gebruiken";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Toon plakken van meerdere regels eerst";
 "Meine behalten" = "Behoud de mijne";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Alleen vragen";
 "Nur ganze Wörter" = "Alleen hele woorden";
 "Nur lesen" = "Alleen lezen";
-"Nur planen" = "Alleen plannen";
 "Nutzung {}:{}{}" = "Gebruik {}:{}{}";
 "Nutzungsgrenze erreicht" = "Gebruikslimiet bereikt";
 "Nutzungslimit {} erreicht{}" = "Gebruikslimiet {} bereikt{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode bewaart een toestemming als je een verzoek altijd toestaat.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode beheert zijn plug-ins in opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType-functies:";
 "Ordner" = "Map";
 "Ordner auf diesem Mac …" = "Map op deze Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Map daar (leeg: thuismap)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Typ in plaats daarvan: {}";
 "Status" = "Status";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Stuurtekens werken in de terminal als toetsaanslagen.";
+"Sticky Scroll" = "Vastgezet scrollen";
 "Stopp" = "Stop";
 "Stoppen" = "Stop";
 "Strich" = "Streep";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Tekst van {}";
 "Textmarker" = "Markering";
 "Thread öffnen" = "Open thread";
-"Tiefe:" = "Diepte:";
 "Tiefgestellt" = "Subscript";
 "Tipp" = "Tip";
 "Titel" = "Titel";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Door geen enkele test uitgevoerd; het bestand is sindsdien gewijzigd";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Uitloggen bij {}? Actieve sessies in alle tabbladen worden beëindigd.";
 "Vor dem Schließen laufender Programme fragen" = "Vraag voor het sluiten van actieve programma’s";
-"Vor Änderungen fragen" = "Vragen vóór wijzigingen";
 "Voreinstellung" = "Standaard";
 "Vorgang abbrechen" = "Breek bewerking af";
 "Vorgang abbrechen …" = "Breek bewerking af…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Toolresultaten";
 "Wichtig" = "Belangrijk";
 "Widerrufen" = "Herstel";
-"Wie beim Agenten" = "Zoals bij de agent";
-"Wie das Modell" = "Zoals bij het model";
 "Wie das System" = "Zoals systeem";
 "Wie der Anbieter" = "Standaard van aanbieder";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Hoe de webpagina's van {} zijn opgebouwd, is niet bekend. Voor een eigen GitHub- of GitLab-server helpt een hostregel in de CI-instellingen.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Effect";
 "Wo arbeitet der neue Arbeitsbereich?" = "Waar werkt de nieuwe werkruimte?";
 "Wochenlimit" = "Weeklimiet";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Waarmee nieuwe sessies starten totdat je in het tabblad iets anders kiest. Lege velden laten de keuze aan de instellingen van de agent.";
 "Worauf soll der Review achten?" = "Waar moet de review op letten?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "regel {} van het verzoek";
 "Zeilen" = "rijen";
 "Zeilen (inklusive Kopfzeile):" = "Rijen (inclusief kopregel):";
-"Zeilen je Sitzung:" = "Regels per sessie:";
 "Zeilen {}–{}" = "regels {}–{}";
 "Zeilenhöhe:" = "Regelhoogte:";
 "Zeitlimit (s)" = "Tijdslimiet (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "'{}' heeft niet-bewaarde wijzigingen.";
 "„{}“ in den Papierkorb legen?" = "'{}' naar de prullenmand verplaatsen?";
 "„{}“ ist kein gültiger Branch-Name." = "'{}' is geen geldige branchnaam.";
-"„{}“ ist keine Achse wie wght=450." = "“{}” is geen as zoals wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” is geen variabele zoals NAME=waarde.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” is geen getal van {} tot {}.";
 "„{}“ ist keine http- oder https-Adresse." = "'{}' is geen http- of https-adres.";

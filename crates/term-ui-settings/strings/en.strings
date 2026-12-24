@@ -1,11 +1,9 @@
 /* English interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 leaves the theme’s colors as they are; 4.5 is the threshold for readable text.";
-"Achsen:" = "Axes:";
 "Agenten" = "Agents";
 "Aktive Sitzung oder Benutzerordner" = "Active session or home folder";
 "Allgemein" = "General";
 "Allgemeine Einstellungen" = "General Settings";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Share of the screen, from 0.1 to 1";
 "Arbeitsbereich umbenennen" = "Rename Workspace";
 "Auch den Verlauf, verschlüsselt" = "Also the scrollback, encrypted";
 "Aufnehmen" = "Record";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Select Block";
 "Block ein-/ausklappen" = "Collapse/Expand Block";
 "Block" = "Block";
-"Breite:" = "Width:";
 "Cursor" = "Cursor";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Take the next shortcut pressed; Escape cancels";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "The file does not write its profiles as [[profile]] tables; please change them in a text editor.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Type a shortcut such as cmd+shift+t, or click Record and press it; separate several with spaces.";
 "Ein Profil braucht einen Namen." = "A profile needs a name.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "A new window starts in the workspace’s folder, a new pane in that of the active session. New tabs always start in their workspace’s folder.";
-"Eingabe" = "Input";
 "Eingabefeld ein-/ausblenden" = "Show/Hide Input Field";
 "Einstellungen neu laden" = "Reload Settings";
 "Einstellungen …" = "Settings…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Inherited from the general settings";
 "Geerbt von „{}“" = "Inherited from “{}”";
 "Geerbt: {}" = "Inherited: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Passes every key with its modifiers to programs like Neovim.";
 "Größe:" = "Size:";
 "Größer" = "Bigger";
 "Hell:" = "Light:";
 "Im Texteditor öffnen" = "Open in Text Editor";
 "Kein Kürzel" = "No shortcut";
 "Keine" = "None";
-"Kitty-Tastaturprotokoll" = "Kitty keyboard protocol";
 "Kleiner" = "Smaller";
 "Lesezeichen setzen/entfernen" = "Add/Remove Bookmark";
 "Letzter Tab" = "Last Tab";
@@ -77,7 +71,6 @@
 "Links" = "Left";
 "Login-Shell" = "Login shell";
 "Löschen" = "Delete";
-"Mehrere Einträge durch Leerzeichen trennen." = "Separate several entries with spaces.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Show multi-line pastes first";
 "Mindestkontrast:" = "Minimum contrast:";
 "Mit Eingabefeld" = "With input field";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "New Tab";
 "Neues Fenster" = "New Window";
 "Neues Profil" = "New Profile";
-"Nur planen" = "Plan only";
 "Nächsten Arbeitsbereich zeigen" = "Show Next Workspace";
 "Nächsten Bereich auswählen" = "Select Next Pane";
 "Nächsten Tab zeigen" = "Show Next Tab";
 "Nächster Prompt" = "Next Prompt";
 "Nächstes Lesezeichen" = "Next Bookmark";
 "Oben" = "Top";
-"OpenType-Features:" = "OpenType features:";
 "Ordner übernehmen:" = "Inherit folder:";
 "Ordner:" = "Folder:";
 "Originalgröße" = "Actual Size";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Close Tab";
 "Tastatur:" = "Keyboard:";
 "Tastenkürzel" = "Shortcuts";
-"Tiefe:" = "Depth:";
 "Trennlinie nach links" = "Move Divider Left";
 "Trennlinie nach oben" = "Move Divider Up";
 "Trennlinie nach rechts" = "Move Divider Right";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Scrollback lines:";
 "Vim-Tasten im Eingabefeld" = "Vim keys in the input field";
 "Vor dem Schließen laufender Programme fragen" = "Ask before closing running programs";
-"Vor Änderungen fragen" = "Ask before changes";
 "Vorherigen Arbeitsbereich zeigen" = "Show Previous Workspace";
 "Vorherigen Bereich auswählen" = "Select Previous Pane";
 "Vorherigen Tab zeigen" = "Show Previous Tab";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Find Next";
 "Wiederherstellen:" = "Restore:";
 "Zeile des Cursors hervorheben" = "Highlight the cursor’s line";
-"Zeilen je Sitzung:" = "Lines per session:";
 "Zeilen" = "rows";
 "Zeilenhöhe:" = "Line height:";
 "Zum Anfang" = "Scroll to Top";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} now belongs to “{}” instead of “{}”.";
 "{} ist mehrfach belegt: {}" = "{} is bound more than once: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "“{}” is no axis like wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” is no variable like NAME=value.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” is no number from {} to {}.";
 "„{}“: {}" = "“{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Dictation";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "This build of {} comes without dictation.";
 "Bereit · {}" = "Ready · {}";
-"Denkaufwand:" = "Effort:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "The editor starts no formatter and no language server; backup copies of unsaved text are encrypted.";
 "Die Regel ließ sich nicht entfernen." = "The rule could not be removed.";
-"Etwa {}" = "For example {}";
-"Freigaben:" = "Permissions:";
 "Gespeicherte Regeln von Claude" = "Claude’s saved rules";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "In a workspace you do not trust, agents load none of the project’s hooks, MCP servers or settings.";
 "Kein Profil" = "No profile";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Not found";
 "Regel entfernen" = "Remove Rule";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "What you allowed Claude for a project with “Always allow”. ACP agents keep their rules themselves, where the app can neither see nor delete them.";
-"Wie beim Agenten" = "As the agent has it";
-"Wie das Modell" = "As the model has it";
 "Wird gesucht …" = "Looking …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "What new sessions start with until you choose otherwise in the tab. Empty fields leave the choice to the agent’s own settings.";
 "Erscheinungsbild:" = "Appearance:";
 "Wie das System" = "Same as System";
 "Hell" = "Light";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Open the suggestion list while typing";
 "3D-Ansicht wechseln" = "Cycle 3D View";
 "Abgleich:" = "Sync:";
-"Extra hoch" = "Extra high";
-"Hoch" = "High";
-"Im Projekt arbeiten" = "Work in the project";
-"Maximal" = "Max";
 "Mehrere Konten verwenden" = "Use Several Accounts";
-"Minimal" = "Minimal";
 "Mit der iPhone-App verbinden" = "Connect to the iPhone App";
-"Mittel" = "Medium";
-"Niedrig" = "Low";
-"Nur lesen" = "Read Only";
 "Schriftgrößen" = "Font Sizes";
-"Voller Zugriff" = "Full Access";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Choose a folder in iCloud Drive that your Macs share for the sync.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Shows this Mac's workspaces to the iPhone app through your iCloud account and takes its commands. Off, this Mac writes nothing more to iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Shows an account menu in the toolbar that switches Claude and Codex between your own sign-in, further subscriptions and API keys. New threads run with the chosen account.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Accept Edits";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sync with my other Macs through iCloud Drive";
+"Sticky Scroll" = "Sticky Scroll";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Keeps the header lines of the surrounding blocks at the top of the editor.";

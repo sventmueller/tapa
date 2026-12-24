@@ -1,11 +1,9 @@
 /* Hindi interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 थीम के रंगों को जैसा है वैसा रहने देता है; 4.5 पढ़ने योग्य टेक्स्ट की सीमा है।";
-"Achsen:" = "अक्ष:";
 "Agenten" = "एजेंट";
 "Aktive Sitzung oder Benutzerordner" = "सक्रिय सत्र या होम फ़ोल्डर";
 "Allgemein" = "सामान्य";
 "Allgemeine Einstellungen" = "सामान्य सेटिंग्ज़";
-"Anteil am Bildschirm, von 0,1 bis 1" = "स्क्रीन का हिस्सा, 0.1 से 1 तक";
 "Arbeitsbereich umbenennen" = "वर्कस्पेस का नाम बदलें";
 "Auch den Verlauf, verschlüsselt" = "स्क्रॉलबैक भी, एन्क्रिप्ट करके";
 "Aufnehmen" = "रिकॉर्ड करें";
@@ -24,7 +22,6 @@
 "Block auswählen" = "ब्लॉक चुनें";
 "Block ein-/ausklappen" = "ब्लॉक संक्षिप्त/विस्तृत करें";
 "Block" = "ब्लॉक";
-"Breite:" = "चौड़ाई:";
 "Cursor" = "कर्सर";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "अगला दबाया गया शॉर्टकट लें; Escape रद्द करता है";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "फ़ाइल अपनी प्रोफ़ाइलें [[profile]] तालिकाओं के रूप में नहीं लिखती; कृपया उन्हें टेक्स्ट एडिटर में बदलें।";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "cmd+shift+t जैसा शॉर्टकट टाइप करें, या “रिकॉर्ड करें” क्लिक करके उसे दबाएँ; कई शॉर्टकट रिक्त स्थान से अलग करें।";
 "Ein Profil braucht einen Namen." = "प्रोफ़ाइल को एक नाम चाहिए।";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "नई विंडो वर्कस्पेस के फ़ोल्डर में शुरू होती है, नया पेन सक्रिय सत्र के फ़ोल्डर में। नए टैब हमेशा अपने वर्कस्पेस के फ़ोल्डर में शुरू होते हैं।";
-"Eingabe" = "इनपुट";
 "Eingabefeld ein-/ausblenden" = "इनपुट फ़ील्ड दिखाएँ/छिपाएँ";
 "Einstellungen neu laden" = "सेटिंग्ज़ फिर से लोड करें";
 "Einstellungen …" = "सेटिंग्ज़…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "सामान्य सेटिंग्ज़ से इनहेरिट किया गया";
 "Geerbt von „{}“" = "“{}” से इनहेरिट किया गया";
 "Geerbt: {}" = "इनहेरिट किया गया: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "हर कुंजी को उसकी मॉडिफ़ायर कुंजियों के साथ Neovim जैसे प्रोग्राम तक पहुँचाता है।";
 "Größe:" = "आकार:";
 "Größer" = "बड़ा";
 "Hell:" = "लाइट:";
 "Im Texteditor öffnen" = "टेक्स्ट एडिटर में खोलें";
 "Kein Kürzel" = "कोई शॉर्टकट नहीं";
 "Keine" = "कोई नहीं";
-"Kitty-Tastaturprotokoll" = "Kitty कीबोर्ड प्रोटोकॉल";
 "Kleiner" = "छोटा";
 "Lesezeichen setzen/entfernen" = "बुकमार्क जोड़ें/हटाएँ";
 "Letzter Tab" = "अंतिम टैब";
@@ -77,7 +71,6 @@
 "Links" = "बाएँ";
 "Login-Shell" = "लॉगिन शेल";
 "Löschen" = "डिलीट करें";
-"Mehrere Einträge durch Leerzeichen trennen." = "कई प्रविष्टियों को रिक्त स्थान से अलग करें।";
 "Mehrzeiliges Einsetzen vorher zeigen" = "कई पंक्तियों वाला पेस्ट पहले दिखाएँ";
 "Mindestkontrast:" = "न्यूनतम कंट्रास्ट:";
 "Mit Eingabefeld" = "इनपुट फ़ील्ड के साथ";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "नया टैब";
 "Neues Fenster" = "नई विंडो";
 "Neues Profil" = "नई प्रोफ़ाइल";
-"Nur planen" = "केवल योजना";
 "Nächsten Arbeitsbereich zeigen" = "अगला वर्कस्पेस दिखाएँ";
 "Nächsten Bereich auswählen" = "अगला पेन चुनें";
 "Nächsten Tab zeigen" = "अगला टैब दिखाएँ";
 "Nächster Prompt" = "अगला प्रॉम्प्ट";
 "Nächstes Lesezeichen" = "अगला बुकमार्क";
 "Oben" = "ऊपर";
-"OpenType-Features:" = "OpenType फ़ीचर:";
 "Ordner übernehmen:" = "फ़ोल्डर अपनाएँ:";
 "Ordner:" = "फ़ोल्डर:";
 "Originalgröße" = "वास्तविक आकार";
@@ -136,7 +127,6 @@
 "Tab schließen" = "टैब बंद करें";
 "Tastatur:" = "कीबोर्ड:";
 "Tastenkürzel" = "कीबोर्ड शॉर्टकट";
-"Tiefe:" = "गहराई:";
 "Trennlinie nach links" = "विभाजक बाईं ओर ले जाएँ";
 "Trennlinie nach oben" = "विभाजक ऊपर ले जाएँ";
 "Trennlinie nach rechts" = "विभाजक दाईं ओर ले जाएँ";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "स्क्रॉलबैक पंक्तियाँ:";
 "Vim-Tasten im Eingabefeld" = "इनपुट फ़ील्ड में Vim कुंजियाँ";
 "Vor dem Schließen laufender Programme fragen" = "चल रहे प्रोग्राम बंद करने से पहले पूछें";
-"Vor Änderungen fragen" = "बदलाव से पहले पूछें";
 "Vorherigen Arbeitsbereich zeigen" = "पिछला वर्कस्पेस दिखाएँ";
 "Vorherigen Bereich auswählen" = "पिछला पेन चुनें";
 "Vorherigen Tab zeigen" = "पिछला टैब दिखाएँ";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "अगला ढूँढें";
 "Wiederherstellen:" = "पुनर्स्थापित करें:";
 "Zeile des Cursors hervorheben" = "कर्सर की पंक्ति हाइलाइट करें";
-"Zeilen je Sitzung:" = "प्रति सत्र पंक्तियाँ:";
 "Zeilen" = "पंक्तियाँ";
 "Zeilenhöhe:" = "पंक्ति की ऊँचाई:";
 "Zum Anfang" = "शुरुआत तक स्क्रॉल करें";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} अब “{}” से संबंधित है, “{}” से नहीं।";
 "{} ist mehrfach belegt: {}" = "{} एक से अधिक बार असाइन है: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "“{}” wght=450 जैसा कोई अक्ष नहीं है।";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” NAME=मान जैसा कोई वेरिएबल नहीं है।";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” {} से {} तक की कोई संख्या नहीं है।";
 "„{}“: {}" = "“{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "डिक्टेशन";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "{} का यह बिल्ड डिक्टेशन के बिना है।";
 "Bereit · {}" = "तैयार · {}";
-"Denkaufwand:" = "प्रयास:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "एडिटर कोई फ़ॉर्मेटर या लैंग्वेज सर्वर शुरू नहीं करता; बिना सहेजे टेक्स्ट की बैकअप कॉपियाँ एन्क्रिप्ट की जाती हैं।";
 "Die Regel ließ sich nicht entfernen." = "नियम हटाया नहीं जा सका।";
-"Etwa {}" = "जैसे {}";
-"Freigaben:" = "अनुमतियाँ:";
 "Gespeicherte Regeln von Claude" = "Claude के सहेजे गए नियम";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "अविश्वसनीय वर्कस्पेस में एजेंट प्रोजेक्ट के हुक, MCP सर्वर या सेटिंग्ज़ लोड नहीं करते।";
 "Kein Profil" = "कोई प्रोफ़ाइल नहीं";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "नहीं मिला";
 "Regel entfernen" = "नियम हटाएँ";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "आपने किसी प्रोजेक्ट में “हमेशा अनुमति दें” से Claude को जो अनुमति दी है। ACP एजेंट अपने नियम खुद रखते हैं, जहाँ ऐप उन्हें न देख सकता है न हटा सकता है।";
-"Wie beim Agenten" = "जैसा एजेंट में है";
-"Wie das Modell" = "जैसा मॉडल में है";
 "Wird gesucht …" = "खोज रहा है …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "टैब में कुछ और चुनने तक नए सेशन किसके साथ शुरू होते हैं। खाली फ़ील्ड चुनाव एजेंट की अपनी सेटिंग्ज़ पर छोड़ते हैं।";
 "Erscheinungsbild:" = "रूप:";
 "Wie das System" = "सिस्टम के अनुसार";
 "Hell" = "हल्का";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "टाइप करते समय सुझावों की सूची खोलें";
 "3D-Ansicht wechseln" = "3D दृश्य बदलें";
 "Abgleich:" = "सिंक :";
-"Extra hoch" = "बहुत उच्च";
-"Hoch" = "उच्च";
-"Im Projekt arbeiten" = "प्रोजेक्ट में काम करना";
-"Maximal" = "अधिकतम";
 "Mehrere Konten verwenden" = "कई खाते इस्तेमाल करें";
-"Minimal" = "न्यूनतम";
 "Mit der iPhone-App verbinden" = "iPhone ऐप से जोड़ें";
-"Mittel" = "मध्यम";
-"Niedrig" = "निम्न";
-"Nur lesen" = "केवल पढ़ना";
 "Schriftgrößen" = "फ़ॉन्ट आकार";
-"Voller Zugriff" = "पूर्ण एक्सेस";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "iCloud Drive में एक फ़ोल्डर चुनें, जिसे आपके Mac सिंक के लिए शेयर करते हैं।";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "आपके iCloud खाते के ज़रिए iPhone ऐप को इस Mac के कार्यक्षेत्र दिखाता है और उसके आदेश लेता है। बंद होने पर यह Mac iCloud में कुछ नहीं लिखता।";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "टूलबार में एक खाता मेनू दिखाता है, जिससे आप Claude और Codex के लिए अपने साइन इन, अन्य सब्सक्रिप्शन और API कुंजियों के बीच स्विच करते हैं। नए थ्रेड चुने गए खाते से चलते हैं।";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "बदलाव स्वीकार करें";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "iCloud Drive के ज़रिए मेरे दूसरे Mac के साथ सिंक करें";
+"Sticky Scroll" = "स्टिकी स्क्रॉल";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "आसपास के ब्लॉक की शीर्ष पंक्तियाँ एडिटर में सबसे ऊपर रखता है।";

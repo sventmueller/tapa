@@ -2,6 +2,12 @@
 settings:window
 axtree:window
 expectout:elements
+settings:appearance
+picture:settings-appearance
+settings:terminal
+picture:settings-terminal
+settings:editor
+picture:settings-editor
 settings:keys
 settings:agents
 agentrows:pane

@@ -1,11 +1,9 @@
 /* Italian interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 lascia i colori del tema come sono; 4,5 è la soglia per un testo leggibile.";
-"Achsen:" = "Assi:";
 "Agenten" = "Agenti";
 "Aktive Sitzung oder Benutzerordner" = "Sessione attiva o cartella Inizio";
 "Allgemein" = "Generali";
 "Allgemeine Einstellungen" = "Impostazioni generali";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Porzione dello schermo, da 0,1 a 1";
 "Arbeitsbereich umbenennen" = "Rinomina spazio di lavoro";
 "Auch den Verlauf, verschlüsselt" = "Anche la cronologia, cifrata";
 "Aufnehmen" = "Registra";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Seleziona blocco";
 "Block ein-/ausklappen" = "Comprimi/espandi blocco";
 "Block" = "Blocco";
-"Breite:" = "Larghezza:";
 "Cursor" = "Cursore";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Usa la prossima abbreviazione premuta; Escape annulla";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Il file non scrive i suoi profili come tabelle [[profile]]; modificali in un editor di testo.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Digita un’abbreviazione come cmd+shift+t oppure fai clic su «Registra» e premila; separane più di una con spazi.";
 "Ein Profil braucht einen Namen." = "Un profilo deve avere un nome.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Una nuova finestra inizia nella cartella dello spazio di lavoro, un nuovo riquadro in quella della sessione attiva. I nuovi pannelli iniziano sempre nella cartella del loro spazio di lavoro.";
-"Eingabe" = "Input";
 "Eingabefeld ein-/ausblenden" = "Mostra/nascondi campo di input";
 "Einstellungen neu laden" = "Ricarica impostazioni";
 "Einstellungen …" = "Impostazioni…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Ereditato dalle impostazioni generali";
 "Geerbt von „{}“" = "Ereditato da «{}»";
 "Geerbt: {}" = "Ereditato: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Passa ogni tasto con i suoi modificatori a programmi come Neovim.";
 "Größe:" = "Dimensione:";
 "Größer" = "Più grande";
 "Hell:" = "Chiaro:";
 "Im Texteditor öffnen" = "Apri nell’editor di testo";
 "Kein Kürzel" = "Nessuna abbreviazione";
 "Keine" = "Nessuno";
-"Kitty-Tastaturprotokoll" = "Protocollo tastiera Kitty";
 "Kleiner" = "Più piccolo";
 "Lesezeichen setzen/entfernen" = "Aggiungi/rimuovi segnalibro";
 "Letzter Tab" = "Ultimo pannello";
@@ -77,7 +71,6 @@
 "Links" = "A sinistra";
 "Login-Shell" = "Shell di login";
 "Löschen" = "Elimina";
-"Mehrere Einträge durch Leerzeichen trennen." = "Separa più voci con spazi.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Mostra prima gli incolla su più righe";
 "Mindestkontrast:" = "Contrasto minimo:";
 "Mit Eingabefeld" = "Con campo di input";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Nuovo pannello";
 "Neues Fenster" = "Nuova finestra";
 "Neues Profil" = "Nuovo profilo";
-"Nur planen" = "Solo pianificazione";
 "Nächsten Arbeitsbereich zeigen" = "Mostra spazio di lavoro successivo";
 "Nächsten Bereich auswählen" = "Seleziona riquadro successivo";
 "Nächsten Tab zeigen" = "Mostra pannello successivo";
 "Nächster Prompt" = "Prompt successivo";
 "Nächstes Lesezeichen" = "Segnalibro successivo";
 "Oben" = "In alto";
-"OpenType-Features:" = "Funzioni OpenType:";
 "Ordner übernehmen:" = "Eredita cartella:";
 "Ordner:" = "Cartella:";
 "Originalgröße" = "Dimensioni reali";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Chiudi pannello";
 "Tastatur:" = "Tastiera:";
 "Tastenkürzel" = "Abbreviazioni da tastiera";
-"Tiefe:" = "Profondità:";
 "Trennlinie nach links" = "Sposta divisore a sinistra";
 "Trennlinie nach oben" = "Sposta divisore in alto";
 "Trennlinie nach rechts" = "Sposta divisore a destra";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Righe di cronologia:";
 "Vim-Tasten im Eingabefeld" = "Tasti Vim nel campo di input";
 "Vor dem Schließen laufender Programme fragen" = "Chiedi prima di chiudere programmi in esecuzione";
-"Vor Änderungen fragen" = "Chiedi prima delle modifiche";
 "Vorherigen Arbeitsbereich zeigen" = "Mostra spazio di lavoro precedente";
 "Vorherigen Bereich auswählen" = "Seleziona riquadro precedente";
 "Vorherigen Tab zeigen" = "Mostra pannello precedente";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Trova successivo";
 "Wiederherstellen:" = "Ripristina:";
 "Zeile des Cursors hervorheben" = "Evidenzia la riga del cursore";
-"Zeilen je Sitzung:" = "Righe per sessione:";
 "Zeilen" = "righe";
 "Zeilenhöhe:" = "Altezza riga:";
 "Zum Anfang" = "Vai all’inizio";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} ora appartiene a «{}» invece che a «{}».";
 "{} ist mehrfach belegt: {}" = "{} è assegnato più volte: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "«{}» non è un asse come wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» non è una variabile come NAME=valore.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» non è un numero da {} a {}.";
 "„{}“: {}" = "«{}»: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Dettatura";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Questa build di {} non include la dettatura.";
 "Bereit · {}" = "Pronto · {}";
-"Denkaufwand:" = "Impegno:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "L’editor non avvia formattatori né server di linguaggio; le copie di backup dei testi non salvati sono cifrate.";
 "Die Regel ließ sich nicht entfernen." = "Impossibile rimuovere la regola.";
-"Etwa {}" = "Ad esempio {}";
-"Freigaben:" = "Permessi:";
 "Gespeicherte Regeln von Claude" = "Regole salvate di Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "In uno spazio di lavoro non attendibile gli agenti non caricano gli hook, i server MCP né le impostazioni del progetto.";
 "Kein Profil" = "Nessun profilo";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Non trovato";
 "Regel entfernen" = "Rimuovi regola";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Ciò che hai consentito a Claude in un progetto con «Consenti sempre». Gli agenti ACP conservano da soli le proprie regole, dove l’app non può né vederle né eliminarle.";
-"Wie beim Agenten" = "Come nell’agente";
-"Wie das Modell" = "Come nel modello";
 "Wird gesucht …" = "Ricerca …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Con cosa iniziano le nuove sessioni finché non scegli altro nel pannello. I campi vuoti lasciano la scelta alle impostazioni dell’agente.";
 "Erscheinungsbild:" = "Aspetto:";
 "Wie das System" = "Come il sistema";
 "Hell" = "Chiaro";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Apri l'elenco dei suggerimenti durante la digitazione";
 "3D-Ansicht wechseln" = "Cambia vista 3D";
 "Abgleich:" = "Sincronizzazione:";
-"Extra hoch" = "Molto alta";
-"Hoch" = "Alta";
-"Im Projekt arbeiten" = "Lavora nel progetto";
-"Maximal" = "Massima";
 "Mehrere Konten verwenden" = "Usa più account";
-"Minimal" = "Minimo";
 "Mit der iPhone-App verbinden" = "Collega all'app per iPhone";
-"Mittel" = "Media";
-"Niedrig" = "Bassa";
-"Nur lesen" = "Sola lettura";
 "Schriftgrößen" = "Dimensioni font";
-"Voller Zugriff" = "Accesso completo";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Scegli una cartella di iCloud Drive che i tuoi Mac condividono per la sincronizzazione.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Mostra all'app per iPhone gli spazi di lavoro di questo Mac tramite il tuo account iCloud e ne accetta i comandi. Disattivato, questo Mac non scrive più nulla su iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Mostra nella barra strumenti un menu degli account con cui passi, per Claude e Codex, tra il tuo accesso, altri abbonamenti e chiavi API. I nuovi thread usano l’account scelto.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Accetta modifiche";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sincronizza con gli altri miei Mac tramite iCloud Drive";
+"Sticky Scroll" = "Scorrimento fisso";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Mantiene le righe di intestazione dei blocchi circostanti nella parte alta dell’editor.";

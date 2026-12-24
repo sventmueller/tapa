@@ -1,11 +1,9 @@
 /* Russian interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "При 1 цвета темы остаются без изменений; 4,5 — порог для читаемого текста.";
-"Achsen:" = "Оси:";
 "Agenten" = "Агенты";
 "Aktive Sitzung oder Benutzerordner" = "Активный сеанс или папка пользователя";
 "Allgemein" = "Основные";
 "Allgemeine Einstellungen" = "Общие настройки";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Доля экрана, от 0,1 до 1";
 "Arbeitsbereich umbenennen" = "Переименовать рабочую область";
 "Auch den Verlauf, verschlüsselt" = "Также историю прокрутки, в зашифрованном виде";
 "Aufnehmen" = "Записать";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Выделить блок";
 "Block ein-/ausklappen" = "Свернуть/развернуть блок";
 "Block" = "Блок";
-"Breite:" = "Ширина:";
 "Cursor" = "Курсор";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Записать следующее нажатое сочетание клавиш; Escape — отмена";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Профили в файле записаны не в виде таблиц [[profile]]; измените их в текстовом редакторе.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Введите сочетание, например cmd+shift+t, или нажмите «Записать» и нажмите его; несколько разделяйте пробелами.";
 "Ein Profil braucht einen Namen." = "У профиля должно быть имя.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Новое окно открывается в папке рабочей области, новая панель — в папке активного сеанса. Новые вкладки всегда открываются в папке своей рабочей области.";
-"Eingabe" = "Ввод";
 "Eingabefeld ein-/ausblenden" = "Показать/скрыть поле ввода";
 "Einstellungen neu laden" = "Перезагрузить настройки";
 "Einstellungen …" = "Настройки…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Унаследовано из общих настроек";
 "Geerbt von „{}“" = "Унаследовано от профиля «{}»";
 "Geerbt: {}" = "Унаследовано: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Передаёт каждую клавишу с модификаторами программам вроде Neovim.";
 "Größe:" = "Размер:";
 "Größer" = "Увеличить";
 "Hell:" = "Светлая:";
 "Im Texteditor öffnen" = "Открыть в текстовом редакторе";
 "Kein Kürzel" = "Нет сочетания клавиш";
 "Keine" = "Ни одна";
-"Kitty-Tastaturprotokoll" = "Протокол клавиатуры Kitty";
 "Kleiner" = "Уменьшить";
 "Lesezeichen setzen/entfernen" = "Поставить/снять закладку";
 "Letzter Tab" = "Последняя вкладка";
@@ -77,7 +71,6 @@
 "Links" = "Слева";
 "Login-Shell" = "Оболочка входа";
 "Löschen" = "Удалить";
-"Mehrere Einträge durch Leerzeichen trennen." = "Разделяйте несколько записей пробелами.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Сначала показывать многострочную вставку";
 "Mindestkontrast:" = "Минимальный контраст:";
 "Mit Eingabefeld" = "С полем ввода";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Новая вкладка";
 "Neues Fenster" = "Новое окно";
 "Neues Profil" = "Новый профиль";
-"Nur planen" = "Только планировать";
 "Nächsten Arbeitsbereich zeigen" = "Показать следующую рабочую область";
 "Nächsten Bereich auswählen" = "Выбрать следующую панель";
 "Nächsten Tab zeigen" = "Показать следующую вкладку";
 "Nächster Prompt" = "Следующее приглашение";
 "Nächstes Lesezeichen" = "Следующая закладка";
 "Oben" = "Сверху";
-"OpenType-Features:" = "Функции OpenType:";
 "Ordner übernehmen:" = "Наследовать папку:";
 "Ordner:" = "Папка:";
 "Originalgröße" = "Фактический размер";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Закрыть вкладку";
 "Tastatur:" = "Клавиатура:";
 "Tastenkürzel" = "Сочетания клавиш";
-"Tiefe:" = "Глубина:";
 "Trennlinie nach links" = "Сдвинуть разделитель влево";
 "Trennlinie nach oben" = "Сдвинуть разделитель вверх";
 "Trennlinie nach rechts" = "Сдвинуть разделитель вправо";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Строк в истории прокрутки:";
 "Vim-Tasten im Eingabefeld" = "Клавиши Vim в поле ввода";
 "Vor dem Schließen laufender Programme fragen" = "Спрашивать перед закрытием запущенных программ";
-"Vor Änderungen fragen" = "Спрашивать перед изменениями";
 "Vorherigen Arbeitsbereich zeigen" = "Показать предыдущую рабочую область";
 "Vorherigen Bereich auswählen" = "Выбрать предыдущую панель";
 "Vorherigen Tab zeigen" = "Показать предыдущую вкладку";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Найти далее";
 "Wiederherstellen:" = "Восстановить:";
 "Zeile des Cursors hervorheben" = "Выделять строку курсора";
-"Zeilen je Sitzung:" = "Строк на сеанс:";
 "Zeilen" = "строк";
 "Zeilenhöhe:" = "Высота строки:";
 "Zum Anfang" = "Прокрутить в начало";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} теперь относится к «{}», а не к «{}».";
 "{} ist mehrfach belegt: {}" = "{} назначено несколько раз: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "«{}» — не ось вида wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» — не переменная вида NAME=значение.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» — не число от {} до {}.";
 "„{}“: {}" = "«{}»: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Диктовка";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Эта сборка {} собрана без диктовки.";
 "Bereit · {}" = "Готов · {}";
-"Denkaufwand:" = "Усилие:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Редактор не запускает форматировщики и языковые серверы; резервные копии несохранённых текстов зашифрованы.";
 "Die Regel ließ sich nicht entfernen." = "Не удалось удалить правило.";
-"Etwa {}" = "Например, {}";
-"Freigaben:" = "Разрешения:";
 "Gespeicherte Regeln von Claude" = "Сохранённые правила Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "В недоверенной рабочей области агенты не загружают хуки, серверы MCP и настройки проекта.";
 "Kein Profil" = "Нет профиля";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Не найден";
 "Regel entfernen" = "Удалить правило";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Что вы разрешили Claude в проекте кнопкой «Всегда разрешать». Агенты ACP хранят свои правила сами, там, где приложение не может ни увидеть, ни удалить их.";
-"Wie beim Agenten" = "Как у агента";
-"Wie das Modell" = "Как у модели";
 "Wird gesucht …" = "Поиск …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "С чем начинаются новые сеансы, пока вы не выберете другое во вкладке. Пустые поля оставляют выбор настройкам агента.";
 "Erscheinungsbild:" = "Оформление:";
 "Wie das System" = "Как в системе";
 "Hell" = "Светлое";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Открывать список подсказок при вводе";
 "3D-Ansicht wechseln" = "Переключить 3D-вид";
 "Abgleich:" = "Синхронизация:";
-"Extra hoch" = "Очень высокая";
-"Hoch" = "Высокая";
-"Im Projekt arbeiten" = "Работа в проекте";
-"Maximal" = "Максимальная";
 "Mehrere Konten verwenden" = "Использовать несколько учетных записей";
-"Minimal" = "Минимальный";
 "Mit der iPhone-App verbinden" = "Подключить к приложению для iPhone";
-"Mittel" = "Средняя";
-"Niedrig" = "Низкая";
-"Nur lesen" = "Только чтение";
 "Schriftgrößen" = "Размеры шрифта";
-"Voller Zugriff" = "Полный доступ";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Выберите папку в iCloud Drive, которую Ваши Mac используют для синхронизации.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Показывает приложению для iPhone рабочие области этого Mac через вашу учетную запись iCloud и принимает его команды. Если выключено, этот Mac больше ничего не записывает в iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Показывает на панели инструментов меню учетных записей, в котором Вы переключаете Claude и Codex между собственным входом, другими подписками и ключами API. Новые чаты работают с выбранной учетной записью.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Принимать изменения";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Синхронизировать с другими моими Mac через iCloud Drive";
+"Sticky Scroll" = "Закрепленная прокрутка";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Удерживает строки заголовков окружающих блоков в верхней части редактора.";

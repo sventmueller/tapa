@@ -1,11 +1,9 @@
 /* Hungarian interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "Az 1 változatlanul hagyja a téma színeit; a 4,5 az olvasható szöveg határa.";
-"Achsen:" = "Tengelyek:";
 "Agenten" = "Ügynökök";
 "Aktive Sitzung oder Benutzerordner" = "Aktív munkamenet vagy saját mappa";
 "Allgemein" = "Általános";
 "Allgemeine Einstellungen" = "Általános beállítások";
-"Anteil am Bildschirm, von 0,1 bis 1" = "A képernyő aránya, 0,1 és 1 között";
 "Arbeitsbereich umbenennen" = "Munkaterület átnevezése";
 "Auch den Verlauf, verschlüsselt" = "Az előzményeket is, titkosítva";
 "Aufnehmen" = "Rögzítés";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Blokk kijelölése";
 "Block ein-/ausklappen" = "Blokk összecsukása/kibontása";
 "Block" = "Blokk";
-"Breite:" = "Szélesség:";
 "Cursor" = "Kurzor";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "A következő lenyomott billentyűparancs átvétele; az Escape megszakítja";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "A fájl nem [[profile]] táblákként írja a profiljait; módosítsa őket szövegszerkesztőben.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Írjon be egy billentyűparancsot, például cmd+shift+t, vagy kattintson a „Rögzítés” gombra, és nyomja le; többet szóközzel válasszon el.";
 "Ein Profil braucht einen Namen." = "A profilnak nevet kell adni.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Az új ablak a munkaterület mappájában indul, az új panel az aktív munkamenetében. Az új lapok mindig a munkaterületük mappájában indulnak.";
-"Eingabe" = "Bevitel";
 "Eingabefeld ein-/ausblenden" = "Beviteli mező megjelenítése/elrejtése";
 "Einstellungen neu laden" = "Beállítások újratöltése";
 "Einstellungen …" = "Beállítások…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Örökölve az általános beállításokból";
 "Geerbt von „{}“" = "Örökölve a(z) „{}” profilból";
 "Geerbt: {}" = "Örökölt: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Minden billentyűt a módosítóival együtt továbbad az olyan programoknak, mint a Neovim.";
 "Größe:" = "Méret:";
 "Größer" = "Nagyobb";
 "Hell:" = "Világos:";
 "Im Texteditor öffnen" = "Megnyitás szövegszerkesztőben";
 "Kein Kürzel" = "Nincs billentyűparancs";
 "Keine" = "Egyik sem";
-"Kitty-Tastaturprotokoll" = "Kitty billentyűzetprotokoll";
 "Kleiner" = "Kisebb";
 "Lesezeichen setzen/entfernen" = "Könyvjelző be/ki";
 "Letzter Tab" = "Utolsó lap";
@@ -77,7 +71,6 @@
 "Links" = "Balra";
 "Login-Shell" = "Bejelentkezési shell";
 "Löschen" = "Törlés";
-"Mehrere Einträge durch Leerzeichen trennen." = "Több bejegyzést szóközzel válasszon el.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Többsoros beillesztés előzetes megjelenítése";
 "Mindestkontrast:" = "Minimális kontraszt:";
 "Mit Eingabefeld" = "Beviteli mezővel";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Új lap";
 "Neues Fenster" = "Új ablak";
 "Neues Profil" = "Új profil";
-"Nur planen" = "Csak tervezés";
 "Nächsten Arbeitsbereich zeigen" = "Következő munkaterület megjelenítése";
 "Nächsten Bereich auswählen" = "Következő panel kijelölése";
 "Nächsten Tab zeigen" = "Következő lap megjelenítése";
 "Nächster Prompt" = "Következő prompt";
 "Nächstes Lesezeichen" = "Következő könyvjelző";
 "Oben" = "Fent";
-"OpenType-Features:" = "OpenType-funkciók:";
 "Ordner übernehmen:" = "Mappa átvétele:";
 "Ordner:" = "Mappa:";
 "Originalgröße" = "Tényleges méret";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Lap bezárása";
 "Tastatur:" = "Billentyűzet:";
 "Tastenkürzel" = "Billentyűparancsok";
-"Tiefe:" = "Mélység:";
 "Trennlinie nach links" = "Elválasztó balra";
 "Trennlinie nach oben" = "Elválasztó fel";
 "Trennlinie nach rechts" = "Elválasztó jobbra";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Előzménysorok:";
 "Vim-Tasten im Eingabefeld" = "Vim-billentyűk a beviteli mezőben";
 "Vor dem Schließen laufender Programme fragen" = "Kérdezzen a futó programok bezárása előtt";
-"Vor Änderungen fragen" = "Kérdezzen módosítás előtt";
 "Vorherigen Arbeitsbereich zeigen" = "Előző munkaterület megjelenítése";
 "Vorherigen Bereich auswählen" = "Előző panel kijelölése";
 "Vorherigen Tab zeigen" = "Előző lap megjelenítése";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Következő keresése";
 "Wiederherstellen:" = "Visszaállítás:";
 "Zeile des Cursors hervorheben" = "A kurzor sorának kiemelése";
-"Zeilen je Sitzung:" = "Sorok munkamenetenként:";
 "Zeilen" = "sor";
 "Zeilenhöhe:" = "Sormagasság:";
 "Zum Anfang" = "Ugrás az elejére";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} most a(z) „{}” művelethez tartozik a(z) „{}” helyett.";
 "{} ist mehrfach belegt: {}" = "{} többször is hozzá van rendelve: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "„{}” nem olyan tengely, mint a wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}” nem olyan változó, mint a NAME=érték.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}” nem {} és {} közötti szám.";
 "„{}“: {}" = "„{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Diktálás";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "A(z) {} ezen változata diktálás nélkül készült.";
 "Bereit · {}" = "Kész · {}";
-"Denkaufwand:" = "Ráfordítás:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "A szerkesztő nem indít formázót és nyelvi szervert; a mentetlen szövegek biztonsági másolatai titkosítottak.";
 "Die Regel ließ sich nicht entfernen." = "A szabályt nem sikerült eltávolítani.";
-"Etwa {}" = "Például {}";
-"Freigaben:" = "Engedélyek:";
 "Gespeicherte Regeln von Claude" = "Claude mentett szabályai";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "Nem megbízható munkaterületen az ügynökök nem töltik be a projekt hookjait, MCP-szervereit és beállításait.";
 "Kein Profil" = "Nincs profil";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Nem található";
 "Regel entfernen" = "Szabály eltávolítása";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Amit a „Mindig engedélyez” gombbal engedélyeztél Claude-nak egy projektben. Az ACP-ügynökök maguk tárolják a szabályaikat, ahol az app nem látja és nem törölheti őket.";
-"Wie beim Agenten" = "Ahogy az ügynöknél";
-"Wie das Modell" = "Ahogy a modellnél";
 "Wird gesucht …" = "Keresés …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Mivel indulnak az új munkamenetek, amíg a lapon mást nem választasz. Az üres mezők az ügynök saját beállításaira bízzák a választást.";
 "Erscheinungsbild:" = "Megjelenés:";
 "Wie das System" = "Rendszer szerint";
 "Hell" = "Világos";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Javaslatlista megnyitása gépelés közben";
 "3D-Ansicht wechseln" = "3D nézet váltása";
 "Abgleich:" = "Szinkronizálás:";
-"Extra hoch" = "Extra magas";
-"Hoch" = "Magas";
-"Im Projekt arbeiten" = "Munka a projektben";
-"Maximal" = "Maximális";
 "Mehrere Konten verwenden" = "Több fiók használata";
-"Minimal" = "Minimális";
 "Mit der iPhone-App verbinden" = "Kapcsolódás az iPhone-apphoz";
-"Mittel" = "Közepes";
-"Niedrig" = "Alacsony";
-"Nur lesen" = "Csak olvasás";
 "Schriftgrößen" = "Betűméretek";
-"Voller Zugriff" = "Teljes hozzáférés";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Válasszon ki egy iCloud Drive-mappát, amelyet a Mac gépei a szinkronizáláshoz megosztanak.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Az iCloud-fiókodon keresztül megmutatja az iPhone-appnak ennek a Macnek a munkaterületeit, és fogadja a parancsait. Kikapcsolva ez a Mac semmit sem ír többé az iCloudba.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Fiókmenüt jelenít meg az eszközsoron, amellyel a Claude és a Codex esetében válthat a saját bejelentkezése, további előfizetések és API-kulcsok között. Az új szálak a kiválasztott fiókkal futnak.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Módosítások elfogadása";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Szinkronizálás a többi Mac gépemmel az iCloud Drive-on keresztül";
+"Sticky Scroll" = "Rögzített görgetés";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "A környező blokkok fejlécsorait a szerkesztő tetején tartja.";

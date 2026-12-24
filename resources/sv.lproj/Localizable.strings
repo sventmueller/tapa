@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Unstagea ändringsblock";
 "Abschnitt {} von {} in {} annehmen" = "Acceptera ändringsblock {} av {} i {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Ändringsblock {} av {}: gamla rader från {}, nya rader från {}";
-"Achsen:" = "Axlar:";
 "Adresse" = "Adress";
 "Adresse des Links:" = "Länkens adress:";
 "Adresse für andere Sitzungen" = "Adress för andra sessioner";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Fyll i inloggningsuppgifter för ”{}”";
 "Anmeldung nötig" = "Inloggning krävs";
 "Annehmen" = "Acceptera";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Andel av skärmen, från 0,1 till 1";
 "Anthropic-kompatibel" = "Anthropic-kompatibel";
 "Antwort" = "Svar";
 "Antwort kopieren" = "Kopiera svar";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Gren och arbetsträd";
 "Branch wechseln oder anlegen" = "Byt eller skapa gren";
 "Branch wird gewechselt …" = "Byter gren…";
-"Breite:" = "Bredd:";
 "Breite: {}" = "Bredd: {}";
 "Browser" = "Webbläsare";
 "Browser: {}" = "Webbläsare: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Tråden finns inte längre på Macen.";
 "Den letzten Zug zurücknehmen?" = "Vill du ångra den senaste omgången?";
 "Den {} Server auf {} hat jemand anderes installiert" = "{}-servern på {} installerades av någon annan";
-"Denkaufwand:" = "Ansträngning:";
 "Denken" = "Tänkande";
 "Denkt …" = "Tänker…";
 "Denktiefe" = "Tankedjup";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Det finns ingen profil ”{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Det finns inga ändringar att skriva ett meddelande om.";
 "Es gibt schon ein Profil „{}“." = "Det finns redan en profil ”{}”.";
-"Etwa {}" = "Till exempel {}";
 "Experimentell" = "Experimentell";
 "Experimentelle Funktionen" = "Experimentella funktioner";
 "Experimentelle Funktionen ein- und ausschalten" = "Slå på och av experimentella funktioner";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Behörighet för {}";
 "Freigabemodus" = "Behörighetsläge";
 "Freigabemodus nicht gewechselt" = "Behörighetsläget ändrades inte";
-"Freigaben:" = "Behörigheter:";
 "Freigeben" = "Godkänn";
 "Freigegeben" = "Godkänd";
 "Fremder Inhalt" = "Externt innehåll";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Ange koden på {}: {}. ”Kopiera kod och öppna” lägger den i urklipp och öppnar sidan i webbläsaren.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Ange koden {} i Codex på telefonen. Den gäller till {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Ange en adress eller sökord ovan.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Skickar varje tangent med dess kombinationstangenter vidare till program som Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Gäller från nästa sessionsstart";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Gäller från nästa sessionsstart; ACP rapporterar inte servrarnas status.";
 "Gilt bis zum Ende dieser Sitzung." = "Gäller till slutet av den här sessionen.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hooks";
 "Host oder Benutzer ungültig" = "Ogiltig värd eller användare";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Värd från ~/.ssh/config eller en adress";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Håller de omgivande blockens rubrikrader överst i redigeraren.";
 "Höre zu …" = "Lyssnar…";
 "Idee" = "Idé";
 "Ignorieren" = "Ignorera";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Inga senaste sökningar";
 "Keine sichere Verbindung" = "Ingen säker anslutning";
 "Keine Änderungen zum Stashen." = "Inga ändringar att stasha.";
-"Kitty-Tastaturprotokoll" = "Kittys tangentbordsprotokoll";
 "Klammerpaare einfärben" = "Färglägg parentespar";
 "Kleiner" = "Mindre";
 "Kommentar für Claude (optional)" = "Kommentar till Claude (valfritt)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Marknadsplatser";
 "Maximal" = "Max";
 "Mehr als {} Treffer — Suche eingrenzen" = "Över {} träffar — begränsa sökningen";
-"Mehrere Einträge durch Leerzeichen trennen." = "Skilj flera poster åt med mellanslag.";
 "Mehrere Konten verwenden" = "Använd flera konton";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Visa inklistring av flera rader först";
 "Meine behalten" = "Behåll min";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Bara fråga";
 "Nur ganze Wörter" = "Endast hela ord";
 "Nur lesen" = "Endast läsning";
-"Nur planen" = "Bara planera";
 "Nutzung {}:{}{}" = "Användning {}:{}{}";
 "Nutzungsgrenze erreicht" = "Användningsgränsen har nåtts";
 "Nutzungslimit {} erreicht{}" = "Användningsgränsen för {} har nåtts{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode sparar en behörighet när du alltid tillåter en begäran.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode hanterar sina insticksprogram i opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType-funktioner:";
 "Ordner" = "Mapp";
 "Ordner auf diesem Mac …" = "Mapp på den här datorn…";
 "Ordner dort (leer: Home-Ordner)" = "Mapp där (tomt: hemmapp)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Skriv i stället: {}";
 "Status" = "Status";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Styrtecken fungerar som tangenttryckningar i terminalen.";
+"Sticky Scroll" = "Fäst rullning";
 "Stopp" = "Stoppa";
 "Stoppen" = "Stoppa";
 "Strich" = "Streck";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Text från {}";
 "Textmarker" = "Markera";
 "Thread öffnen" = "Öppna tråd";
-"Tiefe:" = "Djup:";
 "Tiefgestellt" = "Nedsänkt";
 "Tipp" = "Tips";
 "Titel" = "Titel";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Inte körd av något test; filen har ändrats sedan dess";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Vill du logga ut från {}? Pågående sessioner i alla flikar avslutas.";
 "Vor dem Schließen laufender Programme fragen" = "Fråga innan pågående program stängs";
-"Vor Änderungen fragen" = "Fråga före ändringar";
 "Voreinstellung" = "Förval";
 "Vorgang abbrechen" = "Avbryt åtgärden";
 "Vorgang abbrechen …" = "Avbryt åtgärden…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Verktygsresultat";
 "Wichtig" = "Viktigt";
 "Widerrufen" = "Ångra";
-"Wie beim Agenten" = "Som agenten har det";
-"Wie das Modell" = "Som modellen har det";
 "Wie das System" = "Som systemet";
 "Wie der Anbieter" = "Leverantörens förval";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Det är okänt hur webbsidorna på {} är uppbyggda. För en egen GitHub- eller GitLab-server hjälper en värdregel i CI-inställningarna.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Verkan";
 "Wo arbeitet der neue Arbeitsbereich?" = "Var arbetar den nya arbetsytan?";
 "Wochenlimit" = "Veckogräns";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Vad nya sessioner startar med tills du väljer något annat i fliken. Tomma fält lämnar valet åt agentens egna inställningar.";
 "Worauf soll der Review achten?" = "Vad ska granskningen fokusera på?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "rad {} i begäran";
 "Zeilen" = "rader";
 "Zeilen (inklusive Kopfzeile):" = "Rader (inklusive rubrikrad):";
-"Zeilen je Sitzung:" = "Rader per session:";
 "Zeilen {}–{}" = "rader {}–{}";
 "Zeilenhöhe:" = "Radhöjd:";
 "Zeitlimit (s)" = "Tidsgräns (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "”{}” har osparade ändringar.";
 "„{}“ in den Papierkorb legen?" = "Vill du flytta ”{}” till papperskorgen?";
 "„{}“ ist kein gültiger Branch-Name." = "”{}” är inte ett giltigt grennamn.";
-"„{}“ ist keine Achse wie wght=450." = "”{}” är ingen axel som wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "”{}” är ingen variabel som NAME=värde.";
 "„{}“ ist keine Zahl von {} bis {}." = "”{}” är inget tal från {} till {}.";
 "„{}“ ist keine http- oder https-Adresse." = "”{}” är inte en http- eller https-adress.";

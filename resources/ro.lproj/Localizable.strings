@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Anulați pregătirea fragmentului";
 "Abschnitt {} von {} in {} annehmen" = "Acceptați fragmentul {} din {} în {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Fragmentul {} din {}: liniile vechi de la {}, liniile noi de la {}";
-"Achsen:" = "Axe:";
 "Adresse" = "Adresă";
 "Adresse des Links:" = "Adresa linkului:";
 "Adresse für andere Sitzungen" = "Adresă pentru alte sesiuni";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Completați datele de autentificare pentru „{}”";
 "Anmeldung nötig" = "Autentificare necesară";
 "Annehmen" = "Acceptați";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Proporție din ecran, de la 0,1 la 1";
 "Anthropic-kompatibel" = "Compatibil cu Anthropic";
 "Antwort" = "Răspuns";
 "Antwort kopieren" = "Copiați răspunsul";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Ramură și worktree-uri";
 "Branch wechseln oder anlegen" = "Comutați la o ramură sau creați una";
 "Branch wird gewechselt …" = "Se comută ramura…";
-"Breite:" = "Lățime:";
 "Breite: {}" = "Lățime: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Conversația nu mai există pe Mac.";
 "Den letzten Zug zurücknehmen?" = "Anulați ultima rundă?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Serverul {} de pe {} a fost instalat de altcineva";
-"Denkaufwand:" = "Efort:";
 "Denken" = "Gândire";
 "Denkt …" = "Gândește…";
 "Denktiefe" = "Profunzimea gândirii";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Nu există profilul „{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Nu există modificări din care să se poată scrie un mesaj.";
 "Es gibt schon ein Profil „{}“." = "Există deja un profil „{}”.";
-"Etwa {}" = "De exemplu {}";
 "Experimentell" = "Experimental";
 "Experimentelle Funktionen" = "Funcționalități experimentale";
 "Experimentelle Funktionen ein- und ausschalten" = "Activați și dezactivați funcționalitățile experimentale";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Permisiune pentru {}";
 "Freigabemodus" = "Mod de permisiuni";
 "Freigabemodus nicht gewechselt" = "Modul de permisiuni nu a fost schimbat";
-"Freigaben:" = "Permisiuni:";
 "Freigeben" = "Aprobați";
 "Freigegeben" = "Aprobată";
 "Fremder Inhalt" = "Conținut extern";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Pe {}, introduceți codul {}. „Copiază codul și deschide” îl pune în clipboard și deschide pagina în browser.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Introduceți codul {} în Codex pe telefon. Este valabil până la {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Introduceți mai sus o adresă sau termeni de căutare.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Transmite fiecare tastă cu modificatorii ei programelor precum Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Se aplică de la următoarea pornire a sesiunii";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Se aplică de la următoarea pornire a sesiunii; ACP nu raportează starea serverelor.";
 "Gilt bis zum Ende dieser Sitzung." = "Se aplică până la sfârșitul acestei sesiuni.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hookuri";
 "Host oder Benutzer ungültig" = "Gazdă sau utilizator nevalid";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Gazdă din ~/.ssh/config sau o adresă";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Păstrează liniile de antet ale blocurilor înconjurătoare în partea de sus a editorului.";
 "Höre zu …" = "Se ascultă…";
 "Idee" = "Idee";
 "Ignorieren" = "Ignorați";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Nicio căutare recentă";
 "Keine sichere Verbindung" = "Nicio conexiune securizată";
 "Keine Änderungen zum Stashen." = "Nu există modificări de pus în stash.";
-"Kitty-Tastaturprotokoll" = "Protocolul de tastatură Kitty";
 "Klammerpaare einfärben" = "Colorați perechile de paranteze";
 "Kleiner" = "Mai mic";
 "Kommentar für Claude (optional)" = "Comentariu pentru Claude (opțional)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Piețe";
 "Maximal" = "Maximă";
 "Mehr als {} Treffer — Suche eingrenzen" = "Rezultate: peste {} — restrângeți căutarea";
-"Mehrere Einträge durch Leerzeichen trennen." = "Separați mai multe intrări prin spații.";
 "Mehrere Konten verwenden" = "Folosiți mai multe conturi";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Arătați întâi lipirile pe mai multe linii";
 "Meine behalten" = "Păstrați versiunea mea";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Doar întrebări";
 "Nur ganze Wörter" = "Doar cuvinte întregi";
 "Nur lesen" = "Doar citire";
-"Nur planen" = "Doar planificare";
 "Nutzung {}:{}{}" = "Utilizare {}:{}{}";
 "Nutzungsgrenze erreicht" = "Limita de utilizare a fost atinsă";
 "Nutzungslimit {} erreicht{}" = "Limita de utilizare ({}) a fost atinsă{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode salvează o permisiune când permiteți întotdeauna o solicitare.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode își gestionează pluginurile în opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "Funcționalități OpenType:";
 "Ordner" = "Dosar";
 "Ordner auf diesem Mac …" = "Dosar pe acest Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Dosarul de acolo (gol: dosarul de pornire)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Tastați în schimb: {}";
 "Status" = "Stare";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "În terminal, caracterele de control acționează ca apăsări de taste.";
+"Sticky Scroll" = "Derulare fixată";
 "Stopp" = "Opriți";
 "Stoppen" = "Opriți";
 "Strich" = "Bară";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Text de pe {}";
 "Textmarker" = "Evidențiere";
 "Thread öffnen" = "Deschideți conversația";
-"Tiefe:" = "Adâncime:";
 "Tiefgestellt" = "Indice";
 "Tipp" = "Sfat";
 "Titel" = "Titlu";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Nerulat de niciun test; fișierul s-a modificat între timp";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Vă deconectați de la {}? Sesiunile în curs din toate filele se încheie.";
 "Vor dem Schließen laufender Programme fragen" = "Întreabă înainte de a închide programele în execuție";
-"Vor Änderungen fragen" = "Întreabă înainte de modificări";
 "Voreinstellung" = "Implicit";
 "Vorgang abbrechen" = "Abandonați operațiunea";
 "Vorgang abbrechen …" = "Abandonați operațiunea…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Rezultatele instrumentelor";
 "Wichtig" = "Important";
 "Widerrufen" = "Infirmați";
-"Wie beim Agenten" = "Ca la agent";
-"Wie das Modell" = "Ca la model";
 "Wie das System" = "Ca sistemul";
 "Wie der Anbieter" = "Ca la furnizor";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Nu se știe cum sunt structurate paginile web de pe {}. Pentru un server GitHub sau GitLab propriu, ajută o regulă de gazdă în configurările CI.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Efect";
 "Wo arbeitet der neue Arbeitsbereich?" = "Unde lucrează noul spațiu de lucru?";
 "Wochenlimit" = "Limită săptămânală";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Cu ce încep sesiunile noi până când alegeți altceva în filă. Câmpurile goale lasă alegerea pe seama configurărilor agentului.";
 "Worauf soll der Review achten?" = "La ce trebuie să fie atentă evaluarea?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "rândul {} din cerere";
 "Zeilen" = "rânduri";
 "Zeilen (inklusive Kopfzeile):" = "Rânduri (inclusiv antetul):";
-"Zeilen je Sitzung:" = "Linii pe sesiune:";
 "Zeilen {}–{}" = "liniile {}–{}";
 "Zeilenhöhe:" = "Înălțimea liniei:";
 "Zeitlimit (s)" = "Limită de timp (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "„{}” are modificări nesalvate.";
 "„{}“ in den Papierkorb legen?" = "Mutați „{}” în Coș?";
 "„{}“ ist kein gültiger Branch-Name." = "„{}” nu este un nume de ramură valid.";
-"„{}“ ist keine Achse wie wght=450." = "„{}” nu este o axă precum wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}” nu este o variabilă precum NAME=valoare.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}” nu este un număr între {} și {}.";
 "„{}“ ist keine http- oder https-Adresse." = "„{}” nu este o adresă http sau https.";

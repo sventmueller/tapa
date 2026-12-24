@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "ハンクのステージを解除";
 "Abschnitt {} von {} in {} annehmen" = "ハンク{}/{}（{}）を検収";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "ハンク{}/{}: 古い行は{}から、新しい行は{}から";
-"Achsen:" = "軸：";
 "Adresse" = "アドレス";
 "Adresse des Links:" = "リンクのアドレス:";
 "Adresse für andere Sitzungen" = "ほかのセッション用のアドレス";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "“{}”のサインイン情報を入力";
 "Anmeldung nötig" = "サインインが必要です";
 "Annehmen" = "検収";
-"Anteil am Bildschirm, von 0,1 bis 1" = "画面に対する割合（0.1〜1）";
 "Anthropic-kompatibel" = "Anthropic互換";
 "Antwort" = "応答";
 "Antwort kopieren" = "応答をコピー";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "ブランチとワークツリー";
 "Branch wechseln oder anlegen" = "ブランチを切り替えるか作成";
 "Branch wird gewechselt …" = "ブランチを切り替え中…";
-"Breite:" = "幅：";
 "Breite: {}" = "幅: {}";
 "Browser" = "ブラウザ";
 "Browser: {}" = "ブラウザ: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "スレッドはMacにもう存在しません。";
 "Den letzten Zug zurücknehmen?" = "最後のターンを取り消しますか?";
 "Den {} Server auf {} hat jemand anderes installiert" = "{}サーバは{}に別のユーザがインストールしたものです";
-"Denkaufwand:" = "推論の深さ:";
 "Denken" = "思考";
 "Denkt …" = "思考中…";
 "Denktiefe" = "思考の深さ";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "プロファイル「{}」はありません。";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "メッセージを書くための変更がありません。";
 "Es gibt schon ein Profil „{}“." = "プロファイル「{}」はすでに存在します。";
-"Etwa {}" = "例: {}";
 "Experimentell" = "試験的";
 "Experimentelle Funktionen" = "実験的な機能";
 "Experimentelle Funktionen ein- und ausschalten" = "実験的な機能のオン/オフ";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "{}の権限";
 "Freigabemodus" = "権限モード";
 "Freigabemodus nicht gewechselt" = "権限モードは変更されませんでした";
-"Freigaben:" = "許可:";
 "Freigeben" = "承認";
 "Freigegeben" = "承認済み";
 "Fremder Inhalt" = "外部コンテンツ";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "{}でコード{}を入力してください。“コードをコピーして開く”はコードをクリップボードに置き、ブラウザでページを開きます。";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "電話のCodexにコード{}を入力してください。有効期限は{}です。";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "上にアドレスまたは検索語を入力してください。";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "すべてのキーを修飾キーとともに Neovim などのプログラムに渡します。";
 "Gilt ab dem nächsten Sitzungsstart" = "次回のセッション開始時から適用";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "次回のセッション開始時から適用。ACPはサーバの状態を報告しません。";
 "Gilt bis zum Ende dieser Sitzung." = "このセッションの終了まで有効です。";
@@ -927,6 +920,7 @@
 "Hooks" = "フック";
 "Host oder Benutzer ungültig" = "ホストまたはユーザが無効です";
 "Host, aus ~/.ssh/config oder eine Adresse" = "~/.ssh/config のホストまたはアドレス";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "周囲のブロックの見出し行をエディタの上部に表示し続けます。";
 "Höre zu …" = "聞き取り中…";
 "Idee" = "アイデア";
 "Ignorieren" = "無視";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "最近の検索はありません";
 "Keine sichere Verbindung" = "安全な接続がありません";
 "Keine Änderungen zum Stashen." = "スタッシュする変更がありません。";
-"Kitty-Tastaturprotokoll" = "Kittyキーボードプロトコル";
 "Klammerpaare einfärben" = "括弧のペアを色分け";
 "Kleiner" = "小さく";
 "Kommentar für Claude (optional)" = "Claudeへのコメント（オプション）";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "マーケットプレイス";
 "Maximal" = "最大";
 "Mehr als {} Treffer — Suche eingrenzen" = "結果が{}件を超えています — 検索を絞り込んでください";
-"Mehrere Einträge durch Leerzeichen trennen." = "複数の項目はスペースで区切ります。";
 "Mehrere Konten verwenden" = "複数のアカウントを使用";
 "Mehrzeiliges Einsetzen vorher zeigen" = "複数行のペーストを先に表示";
 "Meine behalten" = "自分の方を残す";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "質問のみ";
 "Nur ganze Wörter" = "単語全体のみ";
 "Nur lesen" = "読み取り専用";
-"Nur planen" = "計画のみ";
 "Nutzung {}:{}{}" = "使用状況 {}:{}{}";
 "Nutzungsgrenze erreicht" = "使用量の上限に達しました";
 "Nutzungslimit {} erreicht{}" = "使用量の上限{}に達しました{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCodeは、リクエストを常に許可したときに権限を保存します。";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCodeはプラグインをopencode.jsonで管理します。";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType機能：";
 "Ordner" = "フォルダ";
 "Ordner auf diesem Mac …" = "この Mac 上のフォルダ…";
 "Ordner dort (leer: Home-Ordner)" = "向こうのフォルダ(空欄: ホームフォルダ)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "代わりに入力: {}";
 "Status" = "状況";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "ターミナルでは制御文字がキー操作として働きます。";
+"Sticky Scroll" = "固定スクロール";
 "Stopp" = "停止";
 "Stoppen" = "停止";
 "Strich" = "縦棒";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "{}からのテキスト";
 "Textmarker" = "ハイライト";
 "Thread öffnen" = "スレッドを開く";
-"Tiefe:" = "奥行き：";
 "Tiefgestellt" = "下付き";
 "Tipp" = "ヒント";
 "Titel" = "タイトル";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "どのテストでも実行されていません。その後ファイルが変更されています";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "{}からサインアウトしますか? すべてのタブで実行中のセッションが終了します。";
 "Vor dem Schließen laufender Programme fragen" = "実行中のプログラムを閉じる前に確認";
-"Vor Änderungen fragen" = "変更前に確認";
 "Voreinstellung" = "デフォルト";
 "Vorgang abbrechen" = "操作を中止";
 "Vorgang abbrechen …" = "操作を中止…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "ツールの結果";
 "Wichtig" = "重要";
 "Widerrufen" = "取り消す";
-"Wie beim Agenten" = "エージェントの設定どおり";
-"Wie das Modell" = "モデルの設定どおり";
 "Wie das System" = "システムと同じ";
 "Wie der Anbieter" = "プロバイダのデフォルト";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "{}のWebページの構成は不明です。独自のGitHubまたはGitLabサーバの場合は、CI設定のホストルールが役立ちます。";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "動作";
 "Wo arbeitet der neue Arbeitsbereich?" = "新しいワークスペースの作業場所は?";
 "Wochenlimit" = "週間上限";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "タブで別のものを選ぶまで、新しいセッションが何で始まるか。空欄の項目はエージェント自身の設定に任せます。";
 "Worauf soll der Review achten?" = "レビューでは何に注目しますか?";
 "Word …" = "Word…";
 "Worktree" = "ワークツリー";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "リクエストの{}行目";
 "Zeilen" = "行";
 "Zeilen (inklusive Kopfzeile):" = "行（見出し行を含む）：";
-"Zeilen je Sitzung:" = "セッションごとの行数:";
 "Zeilen {}–{}" = "{}–{}行";
 "Zeilenhöhe:" = "行の高さ：";
 "Zeitlimit (s)" = "制限時間（秒）";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "“{}”には保存されていない変更があります。";
 "„{}“ in den Papierkorb legen?" = "“{}”をゴミ箱に入れますか?";
 "„{}“ ist kein gültiger Branch-Name." = "“{}”は有効なブランチ名ではありません。";
-"„{}“ ist keine Achse wie wght=450." = "「{}」はwght=450のような軸の指定ではありません。";
 "„{}“ ist keine Variable wie NAME=Wert." = "「{}」はNAME=値のような変数ではありません。";
 "„{}“ ist keine Zahl von {} bis {}." = "「{}」は{}から{}までの数値ではありません。";
 "„{}“ ist keine http- oder https-Adresse." = "“{}”はhttpまたはhttpsのアドレスではありません。";

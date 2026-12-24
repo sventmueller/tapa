@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Bỏ stage khối thay đổi";
 "Abschnitt {} von {} in {} annehmen" = "Nghiệm thu khối thay đổi {}/{} trong {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Khối thay đổi {} trong số {}: dòng cũ từ {}, dòng mới từ {}";
-"Achsen:" = "Trục:";
 "Adresse" = "Địa chỉ";
 "Adresse des Links:" = "Địa chỉ liên kết:";
 "Adresse für andere Sitzungen" = "Địa chỉ cho các phiên khác";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Điền thông tin đăng nhập cho “{}”";
 "Anmeldung nötig" = "Cần đăng nhập";
 "Annehmen" = "Nghiệm thu";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Tỷ lệ màn hình, từ 0,1 đến 1";
 "Anthropic-kompatibel" = "Tương thích Anthropic";
 "Antwort" = "Trả lời";
 "Antwort kopieren" = "Sao chép câu trả lời";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Nhánh và worktree";
 "Branch wechseln oder anlegen" = "Chuyển hoặc tạo nhánh";
 "Branch wird gewechselt …" = "Đang chuyển nhánh…";
-"Breite:" = "Chiều rộng:";
 "Breite: {}" = "Độ rộng: {}";
 "Browser" = "Trình duyệt";
 "Browser: {}" = "Trình duyệt: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Luồng không còn trên Mac.";
 "Den letzten Zug zurücknehmen?" = "Hoàn tác lượt gần nhất?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Máy chủ {} trên {} do người khác cài đặt";
-"Denkaufwand:" = "Mức nỗ lực:";
 "Denken" = "Suy nghĩ";
 "Denkt …" = "Đang suy nghĩ…";
 "Denktiefe" = "Mức độ suy nghĩ";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Không có hồ sơ “{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Không có thay đổi nào để viết thông điệp.";
 "Es gibt schon ein Profil „{}“." = "Hồ sơ “{}” đã tồn tại.";
-"Etwa {}" = "Ví dụ {}";
 "Experimentell" = "Thử nghiệm";
 "Experimentelle Funktionen" = "Tính năng thử nghiệm";
 "Experimentelle Funktionen ein- und ausschalten" = "Bật và tắt tính năng thử nghiệm";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Quyền cho {}";
 "Freigabemodus" = "Chế độ quyền";
 "Freigabemodus nicht gewechselt" = "Chưa đổi chế độ quyền";
-"Freigaben:" = "Quyền:";
 "Freigeben" = "Phê duyệt";
 "Freigegeben" = "Đã phê duyệt";
 "Fremder Inhalt" = "Nội dung bên ngoài";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Tại {}, nhập mã {}. “Sao chép mã và mở” đưa mã vào bảng tạm và mở trang trong trình duyệt.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Nhập mã {} trong Codex trên điện thoại. Mã có hiệu lực đến {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Hãy nhập địa chỉ hoặc từ khóa tìm kiếm ở trên.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Chuyển mọi phím cùng phím bổ trợ đến các chương trình như Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Áp dụng từ lần khởi động phiên tiếp theo";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Áp dụng từ lần khởi động phiên tiếp theo; ACP không báo trạng thái của máy chủ.";
 "Gilt bis zum Ende dieser Sitzung." = "Áp dụng đến hết phiên này.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hook";
 "Host oder Benutzer ungültig" = "Máy chủ hoặc người dùng không hợp lệ";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Máy chủ từ ~/.ssh/config hoặc một địa chỉ";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Giữ các dòng đầu của những khối bao quanh ở phía trên trình soạn thảo.";
 "Höre zu …" = "Đang nghe…";
 "Idee" = "Ý tưởng";
 "Ignorieren" = "Bỏ qua";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Không có tìm kiếm gần đây";
 "Keine sichere Verbindung" = "Không có kết nối an toàn";
 "Keine Änderungen zum Stashen." = "Không có thay đổi nào để stash.";
-"Kitty-Tastaturprotokoll" = "Giao thức bàn phím Kitty";
 "Klammerpaare einfärben" = "Tô màu cặp dấu ngoặc";
 "Kleiner" = "Nhỏ hơn";
 "Kommentar für Claude (optional)" = "Nhận xét cho Claude (tùy chọn)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Marketplace";
 "Maximal" = "Tối đa";
 "Mehr als {} Treffer — Suche eingrenzen" = "Hơn {} kết quả — hãy thu hẹp tìm kiếm";
-"Mehrere Einträge durch Leerzeichen trennen." = "Phân tách nhiều mục bằng dấu cách.";
 "Mehrere Konten verwenden" = "Dùng nhiều tài khoản";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Hiển thị trước khi dán nhiều dòng";
 "Meine behalten" = "Giữ bản của tôi";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Chỉ hỏi";
 "Nur ganze Wörter" = "Chỉ toàn bộ từ";
 "Nur lesen" = "Chỉ đọc";
-"Nur planen" = "Chỉ lập kế hoạch";
 "Nutzung {}:{}{}" = "Mức sử dụng {}:{}{}";
 "Nutzungsgrenze erreicht" = "Đã đạt giới hạn sử dụng";
 "Nutzungslimit {} erreicht{}" = "Đã đạt giới hạn sử dụng {}{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode lưu một quyền khi bạn luôn cho phép một yêu cầu.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode quản lý plugin của nó trong opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "Tính năng OpenType:";
 "Ordner" = "Thư mục";
 "Ordner auf diesem Mac …" = "Thư mục trên máy Mac này…";
 "Ordner dort (leer: Home-Ordner)" = "Thư mục ở đó (trống: thư mục nhà)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Thay vào đó, nhập: {}";
 "Status" = "Trạng thái";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Trong terminal, ký tự điều khiển hoạt động như thao tác nhấn phím.";
+"Sticky Scroll" = "Cuộn cố định";
 "Stopp" = "Dừng";
 "Stoppen" = "Dừng";
 "Strich" = "Thanh dọc";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Văn bản từ {}";
 "Textmarker" = "Tô sáng";
 "Thread öffnen" = "Mở luồng";
-"Tiefe:" = "Độ sâu:";
 "Tiefgestellt" = "Chỉ số dưới";
 "Tipp" = "Mẹo";
 "Titel" = "Tiêu đề";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Không được kiểm thử nào chạy; tệp đã thay đổi từ đó";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Đăng xuất khỏi {}? Các phiên đang chạy trong mọi tab sẽ kết thúc.";
 "Vor dem Schließen laufender Programme fragen" = "Hỏi trước khi đóng các chương trình đang chạy";
-"Vor Änderungen fragen" = "Hỏi trước khi thay đổi";
 "Voreinstellung" = "Mặc định";
 "Vorgang abbrechen" = "Hủy thao tác";
 "Vorgang abbrechen …" = "Hủy thao tác…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Kết quả công cụ";
 "Wichtig" = "Quan trọng";
 "Widerrufen" = "Hoàn tác";
-"Wie beim Agenten" = "Như tác nhân đặt";
-"Wie das Modell" = "Như mô hình đặt";
 "Wie das System" = "Giống Hệ thống";
 "Wie der Anbieter" = "Theo nhà cung cấp";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Không rõ cấu trúc các trang web của {}. Với máy chủ GitHub hoặc GitLab của riêng bạn, một quy tắc máy chủ trong cài đặt CI sẽ giúp ích.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Tác dụng";
 "Wo arbeitet der neue Arbeitsbereich?" = "Không gian làm việc mới làm việc ở đâu?";
 "Wochenlimit" = "Giới hạn tuần";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Các phiên mới bắt đầu với gì cho đến khi bạn chọn khác trong tab. Trường trống để lựa chọn cho cài đặt riêng của tác nhân.";
 "Worauf soll der Review achten?" = "Việc xem xét nên chú trọng vào điều gì?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "dòng {} của yêu cầu";
 "Zeilen" = "hàng";
 "Zeilen (inklusive Kopfzeile):" = "Hàng (gồm cả hàng tiêu đề):";
-"Zeilen je Sitzung:" = "Số dòng mỗi phiên:";
 "Zeilen {}–{}" = "dòng {}–{}";
 "Zeilenhöhe:" = "Chiều cao dòng:";
 "Zeitlimit (s)" = "Giới hạn thời gian (giây)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "“{}” có thay đổi chưa lưu.";
 "„{}“ in den Papierkorb legen?" = "Chuyển “{}” vào Thùng rác?";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” không phải là tên nhánh hợp lệ.";
-"„{}“ ist keine Achse wie wght=450." = "“{}” không phải là trục như wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” không phải là biến như NAME=giá trị.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” không phải là số từ {} đến {}.";
 "„{}“ ist keine http- oder https-Adresse." = "“{}” không phải là địa chỉ http hoặc https.";

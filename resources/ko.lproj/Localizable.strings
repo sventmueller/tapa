@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "헝크 스테이징 취소";
 "Abschnitt {} von {} in {} annehmen" = "헝크 {}/{} 검수 완료({})";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "헝크 {}/{}: 이전 줄은 {}부터, 새로운 줄은 {}부터";
-"Achsen:" = "축:";
 "Adresse" = "주소";
 "Adresse des Links:" = "링크 주소:";
 "Adresse für andere Sitzungen" = "다른 세션용 주소";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "‘{}’의 로그인 정보 채우기";
 "Anmeldung nötig" = "로그인 필요";
 "Annehmen" = "검수 완료";
-"Anteil am Bildschirm, von 0,1 bis 1" = "화면 비율, 0.1에서 1까지";
 "Anthropic-kompatibel" = "Anthropic 호환";
 "Antwort" = "응답";
 "Antwort kopieren" = "응답 복사";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "브랜치 및 작업 트리";
 "Branch wechseln oder anlegen" = "브랜치 전환 또는 생성";
 "Branch wird gewechselt …" = "브랜치 전환 중…";
-"Breite:" = "너비:";
 "Breite: {}" = "너비: {}";
 "Browser" = "브라우저";
 "Browser: {}" = "브라우저: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "스레드가 더 이상 Mac에 없습니다.";
 "Den letzten Zug zurücknehmen?" = "마지막 턴을 되돌리겠습니까?";
 "Den {} Server auf {} hat jemand anderes installiert" = "{} 서버는 다른 사람이 {}에 설치했습니다";
-"Denkaufwand:" = "추론 강도:";
 "Denken" = "생각";
 "Denkt …" = "생각 중…";
 "Denktiefe" = "사고 깊이";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "“{}” 프로파일이 없습니다.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "메시지를 작성할 변경 사항이 없습니다.";
 "Es gibt schon ein Profil „{}“." = "“{}” 프로파일이 이미 있습니다.";
-"Etwa {}" = "예: {}";
 "Experimentell" = "실험적";
 "Experimentelle Funktionen" = "실험적 기능";
 "Experimentelle Funktionen ein- und ausschalten" = "실험적 기능 켜기 및 끄기";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "{}에 대한 권한";
 "Freigabemodus" = "권한 모드";
 "Freigabemodus nicht gewechselt" = "권한 모드가 변경되지 않음";
-"Freigaben:" = "권한:";
 "Freigeben" = "승인";
 "Freigegeben" = "승인됨";
 "Fremder Inhalt" = "외부 콘텐츠";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "{}에서 코드 {}을(를) 입력하십시오. ‘코드 복사 후 열기’는 코드를 클립보드에 넣고 브라우저에서 페이지를 엽니다.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "휴대폰의 Codex에 코드 {}을(를) 입력하세요. {}까지 유효합니다.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "위에 주소나 검색어를 입력하십시오.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "모든 키를 보조 키와 함께 Neovim 같은 프로그램에 전달합니다.";
 "Gilt ab dem nächsten Sitzungsstart" = "다음 세션 시작부터 적용";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "다음 세션 시작부터 적용. ACP는 서버 상태를 보고하지 않습니다.";
 "Gilt bis zum Ende dieser Sitzung." = "이 세션이 끝날 때까지 적용됩니다.";
@@ -927,6 +920,7 @@
 "Hooks" = "훅";
 "Host oder Benutzer ungültig" = "호스트 또는 사용자가 잘못됨";
 "Host, aus ~/.ssh/config oder eine Adresse" = "~/.ssh/config의 호스트 또는 주소";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "둘러싼 블록의 머리글 줄을 편집기 맨 위에 유지합니다.";
 "Höre zu …" = "듣는 중…";
 "Idee" = "아이디어";
 "Ignorieren" = "무시";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "최근 검색 없음";
 "Keine sichere Verbindung" = "보안 연결 없음";
 "Keine Änderungen zum Stashen." = "스태시할 변경 사항이 없습니다.";
-"Kitty-Tastaturprotokoll" = "Kitty 키보드 프로토콜";
 "Klammerpaare einfärben" = "괄호 쌍 색상 지정";
 "Kleiner" = "작게";
 "Kommentar für Claude (optional)" = "Claude에게 남길 댓글(선택 사항)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "마켓플레이스";
 "Maximal" = "최대";
 "Mehr als {} Treffer — Suche eingrenzen" = "결과가 {}개를 초과함 — 검색 범위를 좁히십시오";
-"Mehrere Einträge durch Leerzeichen trennen." = "여러 항목은 공백으로 구분합니다.";
 "Mehrere Konten verwenden" = "여러 계정 사용";
 "Mehrzeiliges Einsetzen vorher zeigen" = "여러 줄 붙여넣기를 먼저 표시";
 "Meine behalten" = "내 것 유지";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "질문만";
 "Nur ganze Wörter" = "전체 단어만";
 "Nur lesen" = "읽기 전용";
-"Nur planen" = "계획만";
 "Nutzung {}:{}{}" = "사용량 {}:{}{}";
 "Nutzungsgrenze erreicht" = "사용량 한도 도달";
 "Nutzungslimit {} erreicht{}" = "사용량 한도 {} 도달{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode는 요청을 항상 허용하면 권한을 저장합니다.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode는 opencode.json에서 플러그인을 관리합니다.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType 기능:";
 "Ordner" = "폴더";
 "Ordner auf diesem Mac …" = "이 Mac의 폴더…";
 "Ordner dort (leer: Home-Ordner)" = "해당 위치의 폴더(비우면 홈 폴더)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "대신 입력: {}";
 "Status" = "상태";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "터미널에서 제어 문자는 키 입력처럼 작동합니다.";
+"Sticky Scroll" = "고정 스크롤";
 "Stopp" = "중단";
 "Stoppen" = "중단";
 "Strich" = "막대";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "{}의 텍스트";
 "Textmarker" = "하이라이트";
 "Thread öffnen" = "스레드 열기";
-"Tiefe:" = "깊이:";
 "Tiefgestellt" = "아래 첨자";
 "Tipp" = "팁";
 "Titel" = "제목";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "어떤 테스트도 실행하지 않음. 이후 파일이 변경됨";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "{}에서 로그아웃하겠습니까? 모든 탭에서 실행 중인 세션이 종료됩니다.";
 "Vor dem Schließen laufender Programme fragen" = "실행 중인 프로그램을 닫기 전에 확인";
-"Vor Änderungen fragen" = "변경 전에 묻기";
 "Voreinstellung" = "기본값";
 "Vorgang abbrechen" = "작업 중단";
 "Vorgang abbrechen …" = "작업 중단…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "도구 결과";
 "Wichtig" = "중요";
 "Widerrufen" = "실행 취소";
-"Wie beim Agenten" = "에이전트 설정대로";
-"Wie das Modell" = "모델 설정대로";
 "Wie das System" = "시스템과 동일";
 "Wie der Anbieter" = "제공자 기본값";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "{}의 웹 페이지 구조를 알 수 없습니다. 자체 GitHub 또는 GitLab 서버라면 CI 설정의 호스트 규칙이 도움이 됩니다.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "동작";
 "Wo arbeitet der neue Arbeitsbereich?" = "새로운 작업 공간은 어디에서 작업합니까?";
 "Wochenlimit" = "주간 한도";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "탭에서 다른 것을 선택할 때까지 새 세션이 시작하는 설정입니다. 빈 필드는 에이전트 자체 설정에 맡깁니다.";
 "Worauf soll der Review achten?" = "검토 시 무엇에 주목해야 합니까?";
 "Word …" = "Word…";
 "Worktree" = "워크트리";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "요청의 {}번째 줄";
 "Zeilen" = "행";
 "Zeilen (inklusive Kopfzeile):" = "행(머리말 행 포함):";
-"Zeilen je Sitzung:" = "세션당 줄 수:";
 "Zeilen {}–{}" = "{}–{}행";
 "Zeilenhöhe:" = "줄 높이:";
 "Zeitlimit (s)" = "시간 제한(초)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "‘{}’에 저장되지 않은 변경 사항이 있습니다.";
 "„{}“ in den Papierkorb legen?" = "‘{}’을(를) 휴지통으로 이동하겠습니까?";
 "„{}“ ist kein gültiger Branch-Name." = "‘{}’은(는) 유효한 브랜치 이름이 아닙니다.";
-"„{}“ ist keine Achse wie wght=450." = "“{}”은(는) wght=450과 같은 축이 아닙니다.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}”은(는) NAME=값과 같은 변수가 아닙니다.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}”은(는) {}에서 {} 사이의 숫자가 아닙니다.";
 "„{}“ ist keine http- oder https-Adresse." = "‘{}’은(는) http 또는 https 주소가 아닙니다.";

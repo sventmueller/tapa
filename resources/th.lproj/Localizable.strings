@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Unstage ส่วนที่เปลี่ยนแปลง";
 "Abschnitt {} von {} in {} annehmen" = "ตรวจรับส่วนที่เปลี่ยนแปลง {} จาก {} ใน {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "ส่วนที่เปลี่ยนแปลง {} จาก {}: บรรทัดเดิมตั้งแต่ {} บรรทัดใหม่ตั้งแต่ {}";
-"Achsen:" = "แกน:";
 "Adresse" = "ที่อยู่";
 "Adresse des Links:" = "ที่อยู่ของลิงก์:";
 "Adresse für andere Sitzungen" = "ที่อยู่สำหรับเซสชันอื่น";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "ป้อนข้อมูลการลงชื่อเข้าสำหรับ “{}”";
 "Anmeldung nötig" = "ต้องลงชื่อเข้า";
 "Annehmen" = "ตรวจรับ";
-"Anteil am Bildschirm, von 0,1 bis 1" = "สัดส่วนของหน้าจอ ตั้งแต่ 0.1 ถึง 1";
 "Anthropic-kompatibel" = "เข้ากันได้กับ Anthropic";
 "Antwort" = "ตอบกลับ";
 "Antwort kopieren" = "คัดลอกคำตอบ";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "สาขาและเวิร์กทรี";
 "Branch wechseln oder anlegen" = "สลับหรือสร้าง Branch";
 "Branch wird gewechselt …" = "กำลังสลับ Branch…";
-"Breite:" = "ความกว้าง:";
 "Breite: {}" = "ความกว้าง: {}";
 "Browser" = "เบราว์เซอร์";
 "Browser: {}" = "เบราว์เซอร์: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "ไม่มีเธรดนี้บน Mac แล้ว";
 "Den letzten Zug zurücknehmen?" = "ย้อนรอบล่าสุดหรือไม่";
 "Den {} Server auf {} hat jemand anderes installiert" = "เซิร์ฟเวอร์ {} บน {} ถูกติดตั้งโดยผู้อื่น";
-"Denkaufwand:" = "ระดับความพยายาม:";
 "Denken" = "การคิด";
 "Denkt …" = "กำลังคิด…";
 "Denktiefe" = "ระดับการคิด";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "ไม่มีโปรไฟล์ “{}”";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "ไม่มีการเปลี่ยนแปลงที่จะนำมาเขียนข้อความได้";
 "Es gibt schon ein Profil „{}“." = "มีโปรไฟล์ “{}” อยู่แล้ว";
-"Etwa {}" = "เช่น {}";
 "Experimentell" = "ทดลอง";
 "Experimentelle Funktionen" = "คุณสมบัติทดลอง";
 "Experimentelle Funktionen ein- und ausschalten" = "เปิดและปิดคุณสมบัติทดลอง";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "สิทธิ์สำหรับ {}";
 "Freigabemodus" = "โหมดสิทธิ์";
 "Freigabemodus nicht gewechselt" = "ไม่ได้เปลี่ยนโหมดสิทธิ์";
-"Freigaben:" = "สิทธิ์:";
 "Freigeben" = "อนุมัติ";
 "Freigegeben" = "อนุมัติแล้ว";
 "Fremder Inhalt" = "เนื้อหาจากภายนอก";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "ที่ {} ให้ป้อนรหัส {} “คัดลอกรหัสแล้วเปิด” จะวางรหัสไว้ในคลิปบอร์ดและเปิดหน้าในเบราว์เซอร์";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "ป้อนรหัส {} ใน Codex บนโทรศัพท์ รหัสนี้ใช้ได้ถึง {}";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "ป้อนที่อยู่หรือคำค้นหาด้านบน";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "ส่งทุกปุ่มพร้อมปุ่มปรับแต่งไปยังโปรแกรมอย่าง Neovim";
 "Gilt ab dem nächsten Sitzungsstart" = "มีผลตั้งแต่การเริ่มเซสชันครั้งถัดไป";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "มีผลตั้งแต่การเริ่มเซสชันครั้งถัดไป ACP ไม่ได้รายงานสถานะของเซิร์ฟเวอร์";
 "Gilt bis zum Ende dieser Sitzung." = "มีผลจนกว่าเซสชันนี้จะสิ้นสุด";
@@ -927,6 +920,7 @@
 "Hooks" = "Hook";
 "Host oder Benutzer ungültig" = "โฮสต์หรือผู้ใช้ไม่ถูกต้อง";
 "Host, aus ~/.ssh/config oder eine Adresse" = "โฮสต์จาก ~/.ssh/config หรือที่อยู่";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "คงบรรทัดส่วนหัวของบล็อกที่ล้อมรอบไว้ด้านบนของตัวแก้ไข";
 "Höre zu …" = "กำลังฟัง…";
 "Idee" = "แนวคิด";
 "Ignorieren" = "ละเว้น";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "ไม่มีการค้นหาล่าสุด";
 "Keine sichere Verbindung" = "ไม่มีการเชื่อมต่อที่ปลอดภัย";
 "Keine Änderungen zum Stashen." = "ไม่มีการเปลี่ยนแปลงให้ Stash";
-"Kitty-Tastaturprotokoll" = "โปรโตคอลแป้นพิมพ์ Kitty";
 "Klammerpaare einfärben" = "ระบายสีคู่วงเล็บ";
 "Kleiner" = "เล็กลง";
 "Kommentar für Claude (optional)" = "ความคิดเห็นสำหรับ Claude (ไม่บังคับ)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "มาร์เก็ตเพลส";
 "Maximal" = "สูงสุด";
 "Mehr als {} Treffer — Suche eingrenzen" = "ผลการค้นหามากกว่า {} รายการ — จำกัดการค้นหาให้แคบลง";
-"Mehrere Einträge durch Leerzeichen trennen." = "แยกหลายรายการด้วยการเว้นวรรค";
 "Mehrere Konten verwenden" = "ใช้หลายบัญชี";
 "Mehrzeiliges Einsetzen vorher zeigen" = "แสดงการวางหลายบรรทัดก่อน";
 "Meine behalten" = "เก็บของฉันไว้";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "ถามเท่านั้น";
 "Nur ganze Wörter" = "ทั้งคำเท่านั้น";
 "Nur lesen" = "อ่านอย่างเดียว";
-"Nur planen" = "วางแผนเท่านั้น";
 "Nutzung {}:{}{}" = "การใช้งาน {}:{}{}";
 "Nutzungsgrenze erreicht" = "ถึงขีดจำกัดการใช้งานแล้ว";
 "Nutzungslimit {} erreicht{}" = "ถึงขีดจำกัดการใช้งาน {} แล้ว{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode จะบันทึกสิทธิ์เมื่อคุณอนุญาตคำขอเสมอ";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode จัดการปลั๊กอินของตัวเองใน opencode.json";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "คุณสมบัติ OpenType:";
 "Ordner" = "โฟลเดอร์";
 "Ordner auf diesem Mac …" = "โฟลเดอร์บน Mac เครื่องนี้…";
 "Ordner dort (leer: Home-Ordner)" = "โฟลเดอร์ที่นั่น (ว่าง: โฟลเดอร์หลัก)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "พิมพ์แทน: {}";
 "Status" = "สถานะ";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "อักขระควบคุมทำงานเหมือนการกดแป้นในเทอร์มินัล";
+"Sticky Scroll" = "การเลื่อนแบบตรึง";
 "Stopp" = "หยุด";
 "Stoppen" = "หยุด";
 "Strich" = "แถบตั้ง";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "ข้อความจาก {}";
 "Textmarker" = "ไฮไลท์";
 "Thread öffnen" = "เปิดเธรด";
-"Tiefe:" = "ความลึก:";
 "Tiefgestellt" = "ตัวห้อย";
 "Tipp" = "เคล็ดลับ";
 "Titel" = "ชื่อเรื่อง";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "ไม่มีการทดสอบใดเรียกใช้ ไฟล์มีการเปลี่ยนแปลงหลังจากนั้น";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "ลงชื่อออกจาก {} หรือไม่ เซสชันที่ทำงานอยู่ในทุกแถบจะสิ้นสุดลง";
 "Vor dem Schließen laufender Programme fragen" = "ถามก่อนปิดโปรแกรมที่กำลังทำงานอยู่";
-"Vor Änderungen fragen" = "ถามก่อนเปลี่ยนแปลง";
 "Voreinstellung" = "ค่าเริ่มต้น";
 "Vorgang abbrechen" = "ยกเลิกการดำเนินการ";
 "Vorgang abbrechen …" = "ยกเลิกการดำเนินการ…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "ผลลัพธ์ของเครื่องมือ";
 "Wichtig" = "สำคัญ";
 "Widerrufen" = "เลิกทำ";
-"Wie beim Agenten" = "ตามที่เอเจนต์กำหนด";
-"Wie das Modell" = "ตามที่โมเดลกำหนด";
 "Wie das System" = "ตามระบบ";
 "Wie der Anbieter" = "ค่าเริ่มต้นของผู้ให้บริการ";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "ไม่ทราบว่าหน้าเว็บของ {} มีโครงสร้างอย่างไร สำหรับเซิร์ฟเวอร์ GitHub หรือ GitLab ของคุณเอง กฎโฮสต์ในการตั้งค่า CI จะช่วยได้";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "ผล";
 "Wo arbeitet der neue Arbeitsbereich?" = "พื้นที่ทำงานใหม่ทำงานที่ไหน";
 "Wochenlimit" = "ขีดจำกัดรายสัปดาห์";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "เซสชันใหม่จะเริ่มด้วยค่าใดจนกว่าคุณจะเลือกอย่างอื่นในแถบ ช่องว่างจะปล่อยให้การตั้งค่าของเอเจนต์เป็นผู้เลือก";
 "Worauf soll der Review achten?" = "การตรวจทานควรเน้นที่อะไร";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "บรรทัด {} ของคำขอ";
 "Zeilen" = "แถว";
 "Zeilen (inklusive Kopfzeile):" = "แถว (รวมแถวหัวตาราง):";
-"Zeilen je Sitzung:" = "บรรทัดต่อเซสชัน:";
 "Zeilen {}–{}" = "บรรทัด {}–{}";
 "Zeilenhöhe:" = "ความสูงบรรทัด:";
 "Zeitlimit (s)" = "จำกัดเวลา (วินาที)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "“{}” มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก";
 "„{}“ in den Papierkorb legen?" = "ย้าย “{}” ไปที่ถังขยะหรือไม่";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” ไม่ใช่ชื่อ Branch ที่ถูกต้อง";
-"„{}“ ist keine Achse wie wght=450." = "“{}” ไม่ใช่แกนในรูปแบบ wght=450";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” ไม่ใช่ตัวแปรในรูปแบบ NAME=ค่า";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” ไม่ใช่ตัวเลขตั้งแต่ {} ถึง {}";
 "„{}“ ist keine http- oder https-Adresse." = "“{}” ไม่ใช่ที่อยู่ http หรือ https";

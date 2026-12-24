@@ -1,4 +1,4 @@
-//! The panes whose controls each edit one setting: window, font, colours, cursor, terminal and input.
+//! The panes whose controls each edit one setting: window, appearance and terminal.
 
 use std::rc::Rc;
 
@@ -13,7 +13,7 @@ use objc2_app_kit::{NSButton, NSStackView, NSView};
 use objc2_foundation::NSArray;
 use splat_i18n::{t, tf};
 use term_config::key::{self, Key, Range};
-use term_config::{Config, CursorStyle, OptionAsMeta, QuickPosition, number, strings};
+use term_config::{Config, CursorStyle, OptionAsMeta, QuickPosition, number};
 
 use super::form::{Fields, Form, Items, Read, Shown, Write};
 
@@ -290,21 +290,6 @@ fn quick_and_restore(fields: &Fields, form: &mut Form) {
         edges,
         word(edge, key::QUICK_TERMINAL_POSITION),
     );
-    text_row(
-        fields,
-        form,
-        t("Tiefe:"),
-        60.0,
-        amount(|c| c.quick_terminal.size, key::QUICK_TERMINAL_SIZE),
-    );
-    text_row(
-        fields,
-        form,
-        t("Breite:"),
-        60.0,
-        amount(|c| c.quick_terminal.span, key::QUICK_TERMINAL_SPAN),
-    );
-    form.hint(t("Anteil am Bildschirm, von 0,1 bis 1"));
     form.gap();
     check_row(
         fields,
@@ -320,19 +305,19 @@ fn quick_and_restore(fields: &Fields, form: &mut Form) {
         t("Auch den Verlauf, verschlüsselt"),
         flag(|c| c.restore.scrollback, key::RESTORE_SCROLLBACK),
     );
-    #[expect(clippy::cast_precision_loss, reason = "a line count far below 2^52")]
-    let lines = |c: &Config| c.restore.scrollback_lines as f64;
-    text_row(
-        fields,
-        form,
-        t("Zeilen je Sitzung:"),
-        70.0,
-        amount(lines, key::RESTORE_SCROLLBACK_LINES),
-    );
 }
 
-pub(super) fn font(fields: &Fields) -> Retained<NSView> {
+/// The face, the colours and the cursor of the terminals.
+pub(super) fn appearance(fields: &Fields) -> Retained<NSView> {
     let mut form = Form::new(fields.mtm());
+    font_rows(fields, &mut form);
+    theme_rows(fields, &mut form);
+    cursor_rows(fields, &mut form);
+    Retained::into_super(form.build())
+}
+
+fn font_rows(fields: &Fields, form: &mut Form) {
+    form.heading(t("Schrift"));
     let families: Items = Box::new(|_| {
         super::fonts::monospaced()
             .into_iter()
@@ -341,76 +326,25 @@ pub(super) fn font(fields: &Fields) -> Retained<NSView> {
     });
     popup_row(
         fields,
-        &mut form,
+        form,
         t("Schrift:"),
         families,
         word(|c| c.font.family.clone(), key::FONT_FAMILY),
     );
     text_row(
         fields,
-        &mut form,
+        form,
         t("Zeilenhöhe:"),
         60.0,
         amount(|c| c.font.line_height, key::FONT_LINE_HEIGHT),
     );
     check_row(
         fields,
-        &mut form,
+        form,
         "",
         t("Ligaturen"),
         flag(|c| c.font.ligatures, key::FONT_LIGATURES),
     );
-    let features: Write = Rc::new(|doc, shown| {
-        let list: Vec<&str> = shown.text().split_whitespace().collect();
-        if list.is_empty() {
-            doc.remove(key::FONT_FEATURES);
-        } else {
-            doc.set(key::FONT_FEATURES, strings(list));
-        }
-        Ok(true)
-    });
-    form.gap();
-    let (field, _) = fields.text(260.0, Box::new(|c| Shown::Text(c.font.features.join(" "))), features);
-    field.setPlaceholderString(Some(&ns("ss01 -calt cv05=2")));
-    form.row(t("OpenType-Features:"), &field);
-    let (field, _) = fields.text(
-        260.0,
-        Box::new(|c| Shown::Text(variations_text(c))),
-        Rc::new(write_variations),
-    );
-    field.setPlaceholderString(Some(&ns("wght=450")));
-    form.row(t("Achsen:"), &field);
-    form.hint(t("Mehrere Einträge durch Leerzeichen trennen."));
-    Retained::into_super(form.build())
-}
-
-fn variations_text(config: &Config) -> String {
-    config
-        .font
-        .variations
-        .iter()
-        .map(|(tag, value)| format!("{tag}={}", format_number(*value)))
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-
-fn write_variations(doc: &mut term_config::Document, shown: &Shown) -> Result<bool, Explained> {
-    let mut table = toml_edit::InlineTable::new();
-    for entry in shown.text().split_whitespace() {
-        let parsed = entry
-            .split_once('=')
-            .and_then(|(tag, value)| Some((tag.trim(), value.trim().replace(',', ".").parse::<f64>().ok()?)));
-        let Some((tag, value)) = parsed.filter(|(tag, _)| tag.len() == 4) else {
-            return Err(Explained(tf("„{}“ ist keine Achse wie wght=450.", &[entry])));
-        };
-        table.insert(tag, number(value));
-    }
-    if table.is_empty() {
-        doc.remove(key::FONT_VARIATIONS);
-    } else {
-        doc.set(key::FONT_VARIATIONS, toml_edit::Value::InlineTable(table));
-    }
-    Ok(true)
 }
 
 pub(super) fn themes(dark: bool) -> Items {
@@ -432,25 +366,25 @@ pub(super) fn themes(dark: bool) -> Items {
     })
 }
 
-pub(super) fn theme(fields: &Fields) -> Retained<NSView> {
-    let mut form = Form::new(fields.mtm());
+fn theme_rows(fields: &Fields, form: &mut Form) {
+    form.heading(t("Farben"));
     popup_row(
         fields,
-        &mut form,
+        form,
         t("Hell:"),
         themes(false),
         word(|c| c.theme.light.clone(), key::THEME_LIGHT),
     );
     popup_row(
         fields,
-        &mut form,
+        form,
         t("Dunkel:"),
         themes(true),
         word(|c| c.theme.dark.clone(), key::THEME_DARK),
     );
     text_row(
         fields,
-        &mut form,
+        form,
         t("Mindestkontrast:"),
         60.0,
         amount(|c| c.theme.minimum_contrast, key::THEME_MINIMUM_CONTRAST),
@@ -458,11 +392,10 @@ pub(super) fn theme(fields: &Fields) -> Retained<NSView> {
     form.hint(t(
         "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text.",
     ));
-    Retained::into_super(form.build())
 }
 
-pub(super) fn cursor(fields: &Fields) -> Retained<NSView> {
-    let mut form = Form::new(fields.mtm());
+fn cursor_rows(fields: &Fields, form: &mut Form) {
+    form.heading(t("Cursor"));
     let styles = fixed(vec![
         (t("Block"), "block"),
         (t("Strich"), "bar"),
@@ -476,22 +409,21 @@ pub(super) fn cursor(fields: &Fields) -> Retained<NSView> {
         }
         .to_string()
     };
-    popup_row(fields, &mut form, t("Form:"), styles, word(style, key::CURSOR_STYLE));
+    popup_row(fields, form, t("Form:"), styles, word(style, key::CURSOR_STYLE));
     check_row(
         fields,
-        &mut form,
+        form,
         "",
         t("Blinken"),
         flag(|c| c.cursor.blink, key::CURSOR_BLINK),
     );
     check_row(
         fields,
-        &mut form,
+        form,
         "",
         t("Zeile des Cursors hervorheben"),
         flag(|c| c.cursor.guide, key::CURSOR_GUIDE),
     );
-    Retained::into_super(form.build())
 }
 
 pub(super) fn terminal(fields: &Fields) -> Retained<NSView> {
@@ -551,18 +483,9 @@ pub(super) fn terminal(fields: &Fields) -> Retained<NSView> {
         flag(|c| c.terminal.paste_protection, key::TERMINAL_PASTE_PROTECTION),
     );
     form.gap();
-    check_row(
-        fields,
-        &mut form,
-        t("Tastatur:"),
-        t("Kitty-Tastaturprotokoll"),
-        flag(|c| c.terminal.kitty_keyboard, key::TERMINAL_KITTY_KEYBOARD),
-    );
-    form.hint(t(
-        "Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter.",
-    ));
-    form.gap();
     integration_rows(fields, &mut form);
+    form.gap();
+    input_rows(fields, &mut form);
     Retained::into_super(form.build())
 }
 
@@ -593,51 +516,49 @@ fn integration_rows(fields: &Fields, form: &mut Form) {
     );
 }
 
-pub(super) fn input(fields: &Fields) -> Retained<NSView> {
-    let mut form = Form::new(fields.mtm());
+fn input_rows(fields: &Fields, form: &mut Form) {
     check_row(
         fields,
-        &mut form,
+        form,
         t("Neue Sitzungen:"),
         t("Mit Eingabefeld"),
         flag(|c| c.input.field, key::INPUT_FIELD),
     );
     check_row(
         fields,
-        &mut form,
+        form,
         "",
         t("Vim-Tasten im Eingabefeld"),
         flag(|c| c.input.vim, key::INPUT_VIM),
     );
     check_row(
         fields,
-        &mut form,
+        form,
         "",
         t("Vorschläge beim Tippen"),
         flag(|c| c.input.suggestions, key::INPUT_SUGGESTIONS),
     );
     check_row(
         fields,
-        &mut form,
+        form,
         "",
         t("Vorschlagsliste beim Tippen öffnen"),
         flag(|c| c.input.menu_as_you_type, key::INPUT_MENU_AS_YOU_TYPE),
     );
     check_row(
         fields,
-        &mut form,
+        form,
         "",
         t("Befehle einfärben"),
         flag(|c| c.input.highlighting, key::INPUT_HIGHLIGHTING),
     );
     check_row(
         fields,
-        &mut form,
+        form,
         "",
         t("Unbekannte Befehle unterstreichen"),
         flag(|c| c.input.underline_errors, key::INPUT_UNDERLINE_ERRORS),
     );
-    Retained::into_super(form.build())
 }
 
 #[cfg(test)]

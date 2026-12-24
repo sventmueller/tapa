@@ -40,7 +40,7 @@ const GROUP: &str = "settings.group";
 
 /// A section's heading.
 pub(crate) fn heading(mtm: MainThreadMarker, text: &str) -> Retained<NSView> {
-    let heading = label(mtm, &plain(text));
+    let heading = label(mtm, plain(text));
     heading.setFont(Some(&NSFont::boldSystemFontOfSize(NSFont::systemFontSize())));
     heading.setIdentifier(Some(&ns(HEADING)));
     heading.into_super().into_super()
@@ -48,13 +48,12 @@ pub(crate) fn heading(mtm: MainThreadMarker, text: &str) -> Retained<NSView> {
 
 /// `text` without the colon a title ended in: macOS's settings title their rows and sections without one, and the
 /// translations keep the colon the same keys have elsewhere.
-pub(crate) fn plain(text: &str) -> String {
+pub(crate) fn plain(text: &str) -> &str {
     let text = text.trim_end();
-    let text = text
-        .strip_suffix(':')
+    text.strip_suffix(':')
         .or_else(|| text.strip_suffix('：'))
-        .unwrap_or(text);
-    text.trim_end().to_string()
+        .unwrap_or(text)
+        .trim_end()
 }
 
 /// The small grey text that explains a section or a control, wrapped at `width`.
@@ -80,7 +79,7 @@ pub(crate) struct Row {
 impl Row {
     /// `control` titled `title`, which VoiceOver also reads as the control's name when it is a control.
     pub(crate) fn new(mtm: MainThreadMarker, title: &str, control: &NSView) -> Row {
-        let caption = NSTextField::wrappingLabelWithString(&ns(&plain(title)), mtm);
+        let caption = NSTextField::wrappingLabelWithString(&ns(plain(title)), mtm);
         if let Some(control) = control.downcast_ref::<objc2_app_kit::NSControl>()
             && control
                 .downcast_ref::<NSTextField>()

@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Убрать фрагмент из индекса";
 "Abschnitt {} von {} in {} annehmen" = "Принять фрагмент {} из {} в {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Фрагмент {} из {}: старые строки с {}, новые строки с {}";
-"Achsen:" = "Оси:";
 "Adresse" = "Адрес";
 "Adresse des Links:" = "Адрес ссылки:";
 "Adresse für andere Sitzungen" = "Адрес для других сеансов";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Заполнить данные для входа на «{}»";
 "Anmeldung nötig" = "Требуется вход";
 "Annehmen" = "Принять";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Доля экрана, от 0,1 до 1";
 "Anthropic-kompatibel" = "Совместимый с Anthropic";
 "Antwort" = "Ответ";
 "Antwort kopieren" = "Скопировать ответ";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Ветка и рабочие деревья";
 "Branch wechseln oder anlegen" = "Переключить или создать ветку";
 "Branch wird gewechselt …" = "Переключение ветки…";
-"Breite:" = "Ширина:";
 "Breite: {}" = "Ширина: {}";
 "Browser" = "Браузер";
 "Browser: {}" = "Браузер: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Этого чата больше нет на Mac.";
 "Den letzten Zug zurücknehmen?" = "Отменить последний запрос?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Сервер {} на {} установил кто-то другой";
-"Denkaufwand:" = "Усилие:";
 "Denken" = "Рассуждения";
 "Denkt …" = "Думает…";
 "Denktiefe" = "Глубина рассуждений";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Профиля «{}» не существует.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Нет изменений, из которых можно составить сообщение.";
 "Es gibt schon ein Profil „{}“." = "Профиль «{}» уже существует.";
-"Etwa {}" = "Например, {}";
 "Experimentell" = "Экспериментально";
 "Experimentelle Funktionen" = "Экспериментальные функции";
 "Experimentelle Funktionen ein- und ausschalten" = "Включение и выключение экспериментальных функций";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Разрешение для {}";
 "Freigabemodus" = "Режим разрешений";
 "Freigabemodus nicht gewechselt" = "Режим разрешений не изменён";
-"Freigaben:" = "Разрешения:";
 "Freigeben" = "Утвердить";
 "Freigegeben" = "Утверждено";
 "Fremder Inhalt" = "Внешнее содержимое";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "На странице {} введите код {}. «Скопировать код и открыть» помещает его в буфер обмена и открывает страницу в браузере.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Введите код {} в Codex на телефоне. Он действителен до {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Введите адрес или поисковый запрос выше.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Передаёт каждую клавишу с модификаторами программам вроде Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Действует со следующего запуска сеанса";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Действует со следующего запуска сеанса; ACP не сообщает состояние серверов.";
 "Gilt bis zum Ende dieser Sitzung." = "Действует до конца этого сеанса.";
@@ -927,6 +920,7 @@
 "Hooks" = "Хуки";
 "Host oder Benutzer ungültig" = "Недопустимый хост или пользователь";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Хост из ~/.ssh/config или адрес";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Удерживает строки заголовков окружающих блоков в верхней части редактора.";
 "Höre zu …" = "Слушаю…";
 "Idee" = "Идея";
 "Ignorieren" = "Игнорировать";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Нет недавних поисков";
 "Keine sichere Verbindung" = "Нет защищенного соединения";
 "Keine Änderungen zum Stashen." = "Нет изменений для сохранения в stash.";
-"Kitty-Tastaturprotokoll" = "Протокол клавиатуры Kitty";
 "Klammerpaare einfärben" = "Раскрашивать пары скобок";
 "Kleiner" = "Уменьшить";
 "Kommentar für Claude (optional)" = "Комментарий для Claude (необязательно)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Маркетплейсы";
 "Maximal" = "Максимальная";
 "Mehr als {} Treffer — Suche eingrenzen" = "Результатов: более {} — уточните поиск";
-"Mehrere Einträge durch Leerzeichen trennen." = "Разделяйте несколько записей пробелами.";
 "Mehrere Konten verwenden" = "Использовать несколько учетных записей";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Сначала показывать многострочную вставку";
 "Meine behalten" = "Оставить мою версию";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Только вопросы";
 "Nur ganze Wörter" = "Только слова целиком";
 "Nur lesen" = "Только чтение";
-"Nur planen" = "Только планировать";
 "Nutzung {}:{}{}" = "Использование за {}:{}{}";
 "Nutzungsgrenze erreicht" = "Достигнут лимит использования";
 "Nutzungslimit {} erreicht{}" = "Достигнут лимит использования за {}{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode сохраняет разрешение, когда Вы всегда разрешаете запрос.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode управляет своими плагинами в opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "Функции OpenType:";
 "Ordner" = "Папка";
 "Ordner auf diesem Mac …" = "Папка на этом Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Папка там (пусто: домашняя папка)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Вместо этого ввести: {}";
 "Status" = "Статус";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "В терминале управляющие символы действуют как нажатия клавиш.";
+"Sticky Scroll" = "Закрепленная прокрутка";
 "Stopp" = "Остановить";
 "Stoppen" = "Остановить";
 "Strich" = "Вертикальная черта";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Текст с {}";
 "Textmarker" = "Выделить";
 "Thread öffnen" = "Открыть чат";
-"Tiefe:" = "Глубина:";
 "Tiefgestellt" = "Подстрочный";
 "Tipp" = "Совет";
 "Titel" = "Название";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Не выполнено ни одним тестом; файл с тех пор изменился";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Выйти из {}? Работающие сеансы во всех вкладках завершатся.";
 "Vor dem Schließen laufender Programme fragen" = "Спрашивать перед закрытием запущенных программ";
-"Vor Änderungen fragen" = "Спрашивать перед изменениями";
 "Voreinstellung" = "По умолчанию";
 "Vorgang abbrechen" = "Прервать операцию";
 "Vorgang abbrechen …" = "Прервать операцию…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Результаты инструментов";
 "Wichtig" = "Важно";
 "Widerrufen" = "Отменить";
-"Wie beim Agenten" = "Как у агента";
-"Wie das Modell" = "Как у модели";
 "Wie das System" = "Как в системе";
 "Wie der Anbieter" = "Как у провайдера";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Неизвестно, как устроены веб-страницы {}. Для собственного сервера GitHub или GitLab поможет правило хоста в настройках CI.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Действие";
 "Wo arbeitet der neue Arbeitsbereich?" = "Где работает новая рабочая область?";
 "Wochenlimit" = "Недельный лимит";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "С чем начинаются новые сеансы, пока вы не выберете другое во вкладке. Пустые поля оставляют выбор настройкам агента.";
 "Worauf soll der Review achten?" = "На что должна обратить внимание проверка?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "строка {} запроса";
 "Zeilen" = "строк";
 "Zeilen (inklusive Kopfzeile):" = "Строки (включая заголовок):";
-"Zeilen je Sitzung:" = "Строк на сеанс:";
 "Zeilen {}–{}" = "строки {}–{}";
 "Zeilenhöhe:" = "Высота строки:";
 "Zeitlimit (s)" = "Лимит времени (с)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "В «{}» есть несохраненные изменения.";
 "„{}“ in den Papierkorb legen?" = "Переместить «{}» в Корзину?";
 "„{}“ ist kein gültiger Branch-Name." = "«{}» — недопустимое имя ветки.";
-"„{}“ ist keine Achse wie wght=450." = "«{}» — не ось вида wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» — не переменная вида NAME=значение.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» — не число от {} до {}.";
 "„{}“ ist keine http- oder https-Adresse." = "«{}» не является адресом http или https.";

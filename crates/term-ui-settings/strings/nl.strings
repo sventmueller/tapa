@@ -1,11 +1,9 @@
 /* Dutch interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 laat de kleuren van het thema zoals ze zijn; 4,5 is de grens voor leesbare tekst.";
-"Achsen:" = "Assen:";
 "Agenten" = "Agents";
 "Aktive Sitzung oder Benutzerordner" = "Actieve sessie of thuismap";
 "Allgemein" = "Algemeen";
 "Allgemeine Einstellungen" = "Algemene instellingen";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Deel van het scherm, van 0,1 tot 1";
 "Arbeitsbereich umbenennen" = "Wijzig naam van werkruimte";
 "Auch den Verlauf, verschlüsselt" = "Ook de geschiedenis, versleuteld";
 "Aufnehmen" = "Neem op";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Selecteer blok";
 "Block ein-/ausklappen" = "Klap blok in/uit";
 "Block" = "Blok";
-"Breite:" = "Breedte:";
 "Cursor" = "Cursor";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Neem de volgende ingedrukte toetscombinatie over; Escape annuleert";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Het bestand schrijft zijn profielen niet als [[profile]]-tabellen; wijzig ze in een teksteditor.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Typ een toetscombinatie zoals cmd+shift+t of klik op ‘Neem op’ en druk erop; scheid er meerdere met spaties.";
 "Ein Profil braucht einen Namen." = "Een profiel heeft een naam nodig.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Een nieuw venster begint in de map van de werkruimte, een nieuw paneel in die van de actieve sessie. Nieuwe tabbladen beginnen altijd in de map van hun werkruimte.";
-"Eingabe" = "Invoer";
 "Eingabefeld ein-/ausblenden" = "Toon/verberg invoerveld";
 "Einstellungen neu laden" = "Laad instellingen opnieuw";
 "Einstellungen …" = "Instellingen…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Geërfd van de algemene instellingen";
 "Geerbt von „{}“" = "Geërfd van “{}”";
 "Geerbt: {}" = "Geërfd: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Geeft elke toets met zijn speciale toetsen door aan programma’s zoals Neovim.";
 "Größe:" = "Grootte:";
 "Größer" = "Groter";
 "Hell:" = "Licht:";
 "Im Texteditor öffnen" = "Open in teksteditor";
 "Kein Kürzel" = "Geen toetscombinatie";
 "Keine" = "Geen";
-"Kitty-Tastaturprotokoll" = "Kitty-toetsenbordprotocol";
 "Kleiner" = "Kleiner";
 "Lesezeichen setzen/entfernen" = "Zet/verwijder bladwijzer";
 "Letzter Tab" = "Laatste tabblad";
@@ -77,7 +71,6 @@
 "Links" = "Links";
 "Login-Shell" = "Login-shell";
 "Löschen" = "Verwijder";
-"Mehrere Einträge durch Leerzeichen trennen." = "Scheid meerdere items met spaties.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Toon plakken van meerdere regels eerst";
 "Mindestkontrast:" = "Minimumcontrast:";
 "Mit Eingabefeld" = "Met invoerveld";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Nieuw tabblad";
 "Neues Fenster" = "Nieuw venster";
 "Neues Profil" = "Nieuw profiel";
-"Nur planen" = "Alleen plannen";
 "Nächsten Arbeitsbereich zeigen" = "Toon volgende werkruimte";
 "Nächsten Bereich auswählen" = "Selecteer volgend paneel";
 "Nächsten Tab zeigen" = "Toon volgende tabblad";
 "Nächster Prompt" = "Volgende prompt";
 "Nächstes Lesezeichen" = "Volgende bladwijzer";
 "Oben" = "Boven";
-"OpenType-Features:" = "OpenType-functies:";
 "Ordner übernehmen:" = "Map overnemen:";
 "Ordner:" = "Map:";
 "Originalgröße" = "Ware grootte";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Sluit tabblad";
 "Tastatur:" = "Toetsenbord:";
 "Tastenkürzel" = "Toetscombinaties";
-"Tiefe:" = "Diepte:";
 "Trennlinie nach links" = "Verplaats scheidingslijn naar links";
 "Trennlinie nach oben" = "Verplaats scheidingslijn omhoog";
 "Trennlinie nach rechts" = "Verplaats scheidingslijn naar rechts";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Regels in geschiedenis:";
 "Vim-Tasten im Eingabefeld" = "Vim-toetsen in het invoerveld";
 "Vor dem Schließen laufender Programme fragen" = "Vraag voor het sluiten van actieve programma’s";
-"Vor Änderungen fragen" = "Vragen vóór wijzigingen";
 "Vorherigen Arbeitsbereich zeigen" = "Toon vorige werkruimte";
 "Vorherigen Bereich auswählen" = "Selecteer vorig paneel";
 "Vorherigen Tab zeigen" = "Toon vorige tabblad";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Zoek volgende";
 "Wiederherstellen:" = "Herstel:";
 "Zeile des Cursors hervorheben" = "Markeer de regel van de cursor";
-"Zeilen je Sitzung:" = "Regels per sessie:";
 "Zeilen" = "rijen";
 "Zeilenhöhe:" = "Regelhoogte:";
 "Zum Anfang" = "Scrol naar begin";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} hoort nu bij “{}” in plaats van bij “{}”.";
 "{} ist mehrfach belegt: {}" = "{} is meer dan eens toegewezen: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "“{}” is geen as zoals wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” is geen variabele zoals NAME=waarde.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” is geen getal van {} tot {}.";
 "„{}“: {}" = "“{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Dicteerfunctie";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Deze versie van {} is gebouwd zonder dicteren.";
 "Bereit · {}" = "Gereed · {}";
-"Denkaufwand:" = "Inspanning:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "De editor start geen formatter en geen taalserver; reservekopieën van niet-bewaarde tekst zijn versleuteld.";
 "Die Regel ließ sich nicht entfernen." = "De regel kon niet worden verwijderd.";
-"Etwa {}" = "Bijvoorbeeld {}";
-"Freigaben:" = "Toestemmingen:";
 "Gespeicherte Regeln von Claude" = "Opgeslagen regels van Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "In een werkruimte die je niet vertrouwt, laden agents geen hooks, MCP-servers of instellingen van het project.";
 "Kein Profil" = "Geen profiel";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Niet gevonden";
 "Regel entfernen" = "Verwijder regel";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Wat je Claude in een project hebt toegestaan met ‘Altijd toestaan’. ACP-agents bewaren hun regels zelf, waar de app ze niet kan zien of verwijderen.";
-"Wie beim Agenten" = "Zoals bij de agent";
-"Wie das Modell" = "Zoals bij het model";
 "Wird gesucht …" = "Zoeken …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Waarmee nieuwe sessies starten totdat je in het tabblad iets anders kiest. Lege velden laten de keuze aan de instellingen van de agent.";
 "Erscheinungsbild:" = "Weergave:";
 "Wie das System" = "Zoals systeem";
 "Hell" = "Licht";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Open de lijst met suggesties tijdens het typen";
 "3D-Ansicht wechseln" = "3D-weergave wisselen";
 "Abgleich:" = "Synchronisatie:";
-"Extra hoch" = "Extra hoog";
-"Hoch" = "Hoog";
-"Im Projekt arbeiten" = "Werk in het project";
-"Maximal" = "Maximaal";
 "Mehrere Konten verwenden" = "Meerdere accounts gebruiken";
-"Minimal" = "Minimaal";
 "Mit der iPhone-App verbinden" = "Verbinden met de iPhone-app";
-"Mittel" = "Gemiddeld";
-"Niedrig" = "Laag";
-"Nur lesen" = "Alleen lezen";
 "Schriftgrößen" = "Lettergroottes";
-"Voller Zugriff" = "Volledige toegang";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Kies een map in iCloud Drive die je Macs delen voor de synchronisatie.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Toont de werkruimtes van deze Mac aan de iPhone-app via je iCloud-account en neemt de opdrachten ervan aan. Uitgeschakeld schrijft deze Mac niets meer naar iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Toont in de knoppenbalk een accountmenu waarmee je voor Claude en Codex wisselt tussen je eigen login, andere abonnementen en API-sleutels. Nieuwe threads draaien met het gekozen account.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Accepteer wijzigingen";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synchroniseer met mijn andere Macs via iCloud Drive";
+"Sticky Scroll" = "Vastgezet scrollen";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Houdt de kopregels van de omringende blokken boven in de editor.";

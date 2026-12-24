@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Prekliči pripravo odseka";
 "Abschnitt {} von {} in {} annehmen" = "Sprejmi odsek {} od {} v {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Odsek {} od {}: stare vrstice od {}, nove vrstice od {}";
-"Achsen:" = "Osi:";
 "Adresse" = "Naslov";
 "Adresse des Links:" = "Naslov povezave:";
 "Adresse für andere Sitzungen" = "Naslov za druge seje";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Izpolni podatke za vpis v »{}«";
 "Anmeldung nötig" = "Potreben je vpis";
 "Annehmen" = "Sprejmi";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Delež zaslona, od 0,1 do 1";
 "Anthropic-kompatibel" = "Združljivo z Anthropic";
 "Antwort" = "Odgovor";
 "Antwort kopieren" = "Kopiraj odgovor";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Veja in delovna drevesa";
 "Branch wechseln oder anlegen" = "Preklopi ali ustvari vejo";
 "Branch wird gewechselt …" = "Preklapljanje veje …";
-"Breite:" = "Širina:";
 "Breite: {}" = "Širina: {}";
 "Browser" = "Brskalnik";
 "Browser: {}" = "Brskalnik: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Niti na Macu ni več.";
 "Den letzten Zug zurücknehmen?" = "Želite razveljaviti zadnji krog?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Strežnik {} na {} je namestil nekdo drug";
-"Denkaufwand:" = "Trud:";
 "Denken" = "Razmišljanje";
 "Denkt …" = "Razmišlja …";
 "Denktiefe" = "Globina razmisleka";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Profil „{}“ ne obstaja.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Ni sprememb, o katerih bi lahko nastalo sporočilo.";
 "Es gibt schon ein Profil „{}“." = "Profil „{}“ že obstaja.";
-"Etwa {}" = "Na primer {}";
 "Experimentell" = "Poskusno";
 "Experimentelle Funktionen" = "Preizkusne funkcije";
 "Experimentelle Funktionen ein- und ausschalten" = "Vklop in izklop preizkusnih funkcij";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Dovoljenje za {}";
 "Freigabemodus" = "Način dovoljenj";
 "Freigabemodus nicht gewechselt" = "Način dovoljenj ni bil spremenjen";
-"Freigaben:" = "Dovoljenja:";
 "Freigeben" = "Odobri";
 "Freigegeben" = "Odobreno";
 "Fremder Inhalt" = "Zunanja vsebina";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Na {} vnesite kodo {}. »Kopiraj kodo in odpri« jo postavi v odložišče in odpre stran v brskalniku.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Vnesite kodo {} v Codex v telefonu. Velja do {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Zgoraj vnesite naslov ali iskalne izraze.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Vsako tipko z njenimi spremenilkami posreduje programom, kot je Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Velja od naslednjega zagona seje";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Velja od naslednjega zagona seje; ACP ne sporoča stanja strežnikov.";
 "Gilt bis zum Ende dieser Sitzung." = "Velja do konca te seje.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hooki";
 "Host oder Benutzer ungültig" = "Neveljaven gostitelj ali uporabnik";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Gostitelj iz ~/.ssh/config ali naslov";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Ohranja vrstice glav okoliških blokov na vrhu urejevalnika.";
 "Höre zu …" = "Poslušanje …";
 "Idee" = "Ideja";
 "Ignorieren" = "Prezri";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Ni nedavnih iskanj";
 "Keine sichere Verbindung" = "Ni varne povezave";
 "Keine Änderungen zum Stashen." = "Ni sprememb za pospravljanje v stash.";
-"Kitty-Tastaturprotokoll" = "Protokol tipkovnice Kitty";
 "Klammerpaare einfärben" = "Obarvaj pare oklepajev";
 "Kleiner" = "Manjše";
 "Kommentar für Claude (optional)" = "Komentar za Claude (neobvezno)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Tržnice";
 "Maximal" = "Največja";
 "Mehr als {} Treffer — Suche eingrenzen" = "Rezultati: več kot {} – zožite iskanje";
-"Mehrere Einträge durch Leerzeichen trennen." = "Več vnosov ločite s presledki.";
 "Mehrere Konten verwenden" = "Uporabi več računov";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Najprej prikaži lepljenje več vrstic";
 "Meine behalten" = "Obdrži mojo";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Samo vprašanja";
 "Nur ganze Wörter" = "Samo cele besede";
 "Nur lesen" = "Samo branje";
-"Nur planen" = "Samo načrtuj";
 "Nutzung {}:{}{}" = "Poraba ({}):{}{}";
 "Nutzungsgrenze erreicht" = "Omejitev porabe je dosežena";
 "Nutzungslimit {} erreicht{}" = "Omejitev porabe ({}) je dosežena{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode shrani dovoljenje, ko zahtevo vedno dovolite.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode upravlja svoje vtičnike v datoteki opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "Funkcije OpenType:";
 "Ordner" = "Mapa";
 "Ordner auf diesem Mac …" = "Mapa na tem Macu…";
 "Ordner dort (leer: Home-Ordner)" = "Mapa tam (prazno: domača mapa)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Namesto tega vnesite: {}";
 "Status" = "Stanje";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Kontrolni znaki v terminalu delujejo kot pritiski tipk.";
+"Sticky Scroll" = "Pripeto drsenje";
 "Stopp" = "Ustavi";
 "Stoppen" = "Ustavi";
 "Strich" = "Navpična črta";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Besedilo s strani {}";
 "Textmarker" = "Označi";
 "Thread öffnen" = "Odpri nit";
-"Tiefe:" = "Globina:";
 "Tiefgestellt" = "Podpisano";
 "Tipp" = "Nasvet";
 "Titel" = "Naslov";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Ni ga izvedel noben test; datoteka se je medtem spremenila";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Želite se izpisati iz {}? Seje, ki tečejo v vseh zavihkih, se končajo.";
 "Vor dem Schließen laufender Programme fragen" = "Pred zapiranjem programov, ki se izvajajo, vprašaj";
-"Vor Änderungen fragen" = "Vprašaj pred spremembami";
 "Voreinstellung" = "Privzeto";
 "Vorgang abbrechen" = "Prekini postopek";
 "Vorgang abbrechen …" = "Prekini postopek …";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Rezultati orodij";
 "Wichtig" = "Pomembno";
 "Widerrufen" = "Razveljavi";
-"Wie beim Agenten" = "Kot pri agentu";
-"Wie das Modell" = "Kot pri modelu";
 "Wie das System" = "Kot sistem";
 "Wie der Anbieter" = "Kot pri ponudniku";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Ni znano, kako so zgrajene spletne strani {}. Za lasten strežnik GitHub ali GitLab pomaga pravilo gostitelja v nastavitvah CI.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Učinek";
 "Wo arbeitet der neue Arbeitsbereich?" = "Kje deluje novi delovni prostor?";
 "Wochenlimit" = "Tedenska omejitev";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "S čim se nove seje začnejo, dokler na zavihku ne izbereš česa drugega. Prazna polja prepustijo izbiro nastavitvam agenta.";
 "Worauf soll der Review achten?" = "Na kaj naj bo pregled pozoren?";
 "Word …" = "Word …";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "vrstica {} zahteve";
 "Zeilen" = "vrstic";
 "Zeilen (inklusive Kopfzeile):" = "Vrstice (vključno z glavo):";
-"Zeilen je Sitzung:" = "Vrstic na sejo:";
 "Zeilen {}–{}" = "vrstice {}–{}";
 "Zeilenhöhe:" = "Višina vrstice:";
 "Zeitlimit (s)" = "Časovna omejitev (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "»{}« ima neshranjene spremembe.";
 "„{}“ in den Papierkorb legen?" = "Želite premakniti »{}« v Koš?";
 "„{}“ ist kein gültiger Branch-Name." = "»{}« ni veljavno ime veje.";
-"„{}“ ist keine Achse wie wght=450." = "„{}“ ni os, kot je wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}“ ni spremenljivka, kot je NAME=vrednost.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}“ ni število od {} do {}.";
 "„{}“ ist keine http- oder https-Adresse." = "»{}« ni naslov http ali https.";

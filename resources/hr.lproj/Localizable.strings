@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Ukloni blok iz pripreme";
 "Abschnitt {} von {} in {} annehmen" = "Prihvati blok {} od {} u {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Blok {} od {}: stari retci od {}, novi retci od {}";
-"Achsen:" = "Osi:";
 "Adresse" = "Adresa";
 "Adresse des Links:" = "Adresa poveznice:";
 "Adresse für andere Sitzungen" = "Adresa za druge sesije";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Ispuni prijavu za “{}”";
 "Anmeldung nötig" = "Potrebna je prijava";
 "Annehmen" = "Prihvati";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Udio zaslona, od 0,1 do 1";
 "Anthropic-kompatibel" = "Kompatibilno s Anthropicom";
 "Antwort" = "Odgovor";
 "Antwort kopieren" = "Kopiraj odgovor";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Grana i radna stabla";
 "Branch wechseln oder anlegen" = "Promijeni ili izradi granu";
 "Branch wird gewechselt …" = "Mijenjanje grane…";
-"Breite:" = "Širina:";
 "Breite: {}" = "Širina: {}";
 "Browser" = "Preglednik";
 "Browser: {}" = "Preglednik: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Nit više ne postoji na Macu.";
 "Den letzten Zug zurücknehmen?" = "Poništiti zadnji krug?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Poslužitelj {} na {} instalirao je netko drugi";
-"Denkaufwand:" = "Trud:";
 "Denken" = "Razmišljanje";
 "Denkt …" = "Razmišlja…";
 "Denktiefe" = "Dubina razmišljanja";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Profil „{}“ ne postoji.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Nema promjena o kojima bi se mogla napisati poruka.";
 "Es gibt schon ein Profil „{}“." = "Profil „{}“ već postoji.";
-"Etwa {}" = "Na primjer {}";
 "Experimentell" = "Eksperimentalno";
 "Experimentelle Funktionen" = "Eksperimentalne značajke";
 "Experimentelle Funktionen ein- und ausschalten" = "Uključivanje i isključivanje eksperimentalnih značajki";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Dozvola za {}";
 "Freigabemodus" = "Način dozvola";
 "Freigabemodus nicht gewechselt" = "Način dozvola nije promijenjen";
-"Freigaben:" = "Dopuštenja:";
 "Freigeben" = "Odobri";
 "Freigegeben" = "Odobreno";
 "Fremder Inhalt" = "Vanjski sadržaj";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Na {} unesite kod {}. „Kopiraj kod i otvori” stavlja ga u međuspremnik i otvara stranicu u pregledniku.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Unesite kod {} u Codex na telefonu. Vrijedi do {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Gore unesite adresu ili pojmove za pretraživanje.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Prosljeđuje svaku tipku s njezinim modifikatorima programima poput Neovima.";
 "Gilt ab dem nächsten Sitzungsstart" = "Vrijedi od sljedećeg pokretanja sesije";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Vrijedi od sljedećeg pokretanja sesije; ACP ne javlja stanje poslužitelja.";
 "Gilt bis zum Ende dieser Sitzung." = "Vrijedi do kraja ove sesije.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hookovi";
 "Host oder Benutzer ungültig" = "Neispravan host ili korisnik";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Host iz ~/.ssh/config ili adresa";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Drži retke zaglavlja okolnih blokova na vrhu uređivača.";
 "Höre zu …" = "Slušanje…";
 "Idee" = "Ideja";
 "Ignorieren" = "Zanemari";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Nema nedavnih pretraživanja";
 "Keine sichere Verbindung" = "Nema sigurne veze";
 "Keine Änderungen zum Stashen." = "Nema promjena za spremanje u stash.";
-"Kitty-Tastaturprotokoll" = "Kitty protokol tipkovnice";
 "Klammerpaare einfärben" = "Oboji parove zagrada";
 "Kleiner" = "Manje";
 "Kommentar für Claude (optional)" = "Komentar za Claude (neobavezno)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Tržišta";
 "Maximal" = "Maksimalna";
 "Mehr als {} Treffer — Suche eingrenzen" = "Rezultati: više od {} — suzite pretragu";
-"Mehrere Einträge durch Leerzeichen trennen." = "Više unosa odvojite razmacima.";
 "Mehrere Konten verwenden" = "Koristi više računa";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Najprije prikaži lijepljenje više redaka";
 "Meine behalten" = "Zadrži moju verziju";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Samo pitanja";
 "Nur ganze Wörter" = "Samo cijele riječi";
 "Nur lesen" = "Samo čitanje";
-"Nur planen" = "Samo planiraj";
 "Nutzung {}:{}{}" = "Korištenje {}:{}{}";
 "Nutzungsgrenze erreicht" = "Dosegnuto ograničenje korištenja";
 "Nutzungslimit {} erreicht{}" = "Dosegnuto ograničenje korištenja ({}){}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode sprema dozvolu kad zahtjev uvijek dopustite.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode upravlja svojim dodacima u datoteci opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType značajke:";
 "Ordner" = "Mapa";
 "Ordner auf diesem Mac …" = "Mapa na ovom Macu…";
 "Ordner dort (leer: Home-Ordner)" = "Mapa tamo (prazno: početna mapa)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Umjesto toga upišite: {}";
 "Status" = "Status";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Kontrolni znakovi u terminalu djeluju kao pritisci tipki.";
+"Sticky Scroll" = "Fiksno pomicanje";
 "Stopp" = "Zaustavi";
 "Stoppen" = "Zaustavi";
 "Strich" = "Okomita crta";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Tekst iz izvora {}";
 "Textmarker" = "Istakni";
 "Thread öffnen" = "Otvori nit";
-"Tiefe:" = "Dubina:";
 "Tiefgestellt" = "Indeks";
 "Tipp" = "Savjet";
 "Titel" = "Naslov";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Nije pokrenuo nijedan test; datoteka se u međuvremenu promijenila";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Odjaviti se iz agenta {}? Pokrenute sesije u svim karticama završit će.";
 "Vor dem Schließen laufender Programme fragen" = "Pitaj prije zatvaranja pokrenutih programa";
-"Vor Änderungen fragen" = "Pitaj prije promjena";
 "Voreinstellung" = "Standardno";
 "Vorgang abbrechen" = "Prekini postupak";
 "Vorgang abbrechen …" = "Prekini postupak…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Rezultati alata";
 "Wichtig" = "Važno";
 "Widerrufen" = "Poništi";
-"Wie beim Agenten" = "Kao kod agenta";
-"Wie das Modell" = "Kao kod modela";
 "Wie das System" = "Kao sustav";
 "Wie der Anbieter" = "Prema pružatelju";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Nije poznato kako su građene web stranice za {}. Za vlastiti GitHub ili GitLab poslužitelj pomaže pravilo hosta u postavkama CI-ja.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Učinak";
 "Wo arbeitet der neue Arbeitsbereich?" = "Gdje radi novi radni prostor?";
 "Wochenlimit" = "Tjedno ograničenje";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "S čime nove sesije počinju dok na kartici ne odabereš nešto drugo. Prazna polja prepuštaju izbor postavkama agenta.";
 "Worauf soll der Review achten?" = "Na što se pregled treba usredotočiti?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "redak {} zahtjeva";
 "Zeilen" = "redaka";
 "Zeilen (inklusive Kopfzeile):" = "Retci (uključujući zaglavlje):";
-"Zeilen je Sitzung:" = "Redaka po sesiji:";
 "Zeilen {}–{}" = "retci {}–{}";
 "Zeilenhöhe:" = "Visina retka:";
 "Zeitlimit (s)" = "Vremensko ograničenje (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "Dokument “{}” ima nespremljene promjene.";
 "„{}“ in den Papierkorb legen?" = "Premjestiti “{}” u Smeće?";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” nije valjan naziv grane.";
-"„{}“ ist keine Achse wie wght=450." = "„{}“ nije os poput wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}“ nije varijabla poput NAME=vrijednost.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}“ nije broj od {} do {}.";
 "„{}“ ist keine http- oder https-Adresse." = "“{}” nije http ili https adresa.";

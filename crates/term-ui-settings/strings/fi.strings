@@ -1,11 +1,9 @@
 /* Finnish interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 jättää teeman värit ennalleen; 4,5 on luettavan tekstin raja.";
-"Achsen:" = "Akselit:";
 "Agenten" = "Agentit";
 "Aktive Sitzung oder Benutzerordner" = "Aktiivinen istunto tai kotikansio";
 "Allgemein" = "Yleiset";
 "Allgemeine Einstellungen" = "Yleiset asetukset";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Osuus näytöstä, 0,1–1";
 "Arbeitsbereich umbenennen" = "Nimeä työtila uudelleen";
 "Auch den Verlauf, verschlüsselt" = "Myös historia, salattuna";
 "Aufnehmen" = "Nauhoita";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Valitse lohko";
 "Block ein-/ausklappen" = "Supista/laajenna lohko";
 "Block" = "Lohko";
-"Breite:" = "Leveys:";
 "Cursor" = "Kohdistin";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Käytä seuraavaksi painettua näppäinyhdistelmää; Escape kumoaa";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Tiedosto ei kirjoita profiilejaan [[profile]]-taulukoina; muuta niitä tekstieditorissa.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Kirjoita oikotie, kuten cmd+shift+t, tai osoita ”Tallenna” ja paina sitä; erota useat välilyönneillä.";
 "Ein Profil braucht einen Namen." = "Profiili tarvitsee nimen.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Uusi ikkuna alkaa työtilan kansiossa, uusi paneeli aktiivisen istunnon kansiossa. Uudet välilehdet alkavat aina työtilansa kansiossa.";
-"Eingabe" = "Syöte";
 "Eingabefeld ein-/ausblenden" = "Näytä/kätke syötekenttä";
 "Einstellungen neu laden" = "Lataa asetukset uudelleen";
 "Einstellungen …" = "Asetukset…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Peritty yleisistä asetuksista";
 "Geerbt von „{}“" = "Peritty profiilista ”{}”";
 "Geerbt: {}" = "Peritty: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Välittää jokaisen näppäimen muuntonäppäimineen ohjelmille, kuten Neovimille.";
 "Größe:" = "Koko:";
 "Größer" = "Suurempi";
 "Hell:" = "Vaalea:";
 "Im Texteditor öffnen" = "Avaa tekstieditorissa";
 "Kein Kürzel" = "Ei näppäinyhdistelmää";
 "Keine" = "Ei kumpikaan";
-"Kitty-Tastaturprotokoll" = "Kittyn näppäimistöprotokolla";
 "Kleiner" = "Pienempi";
 "Lesezeichen setzen/entfernen" = "Lisää/poista kirjanmerkki";
 "Letzter Tab" = "Viimeinen välilehti";
@@ -77,7 +71,6 @@
 "Links" = "Vasemmalla";
 "Login-Shell" = "Kirjautumiskomentotulkki";
 "Löschen" = "Poista";
-"Mehrere Einträge durch Leerzeichen trennen." = "Erota useat merkinnät välilyönneillä.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Näytä monirivinen sijoitus ensin";
 "Mindestkontrast:" = "Vähimmäiskontrasti:";
 "Mit Eingabefeld" = "Syötekentän kanssa";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Uusi välilehti";
 "Neues Fenster" = "Uusi ikkuna";
 "Neues Profil" = "Uusi profiili";
-"Nur planen" = "Vain suunnittelu";
 "Nächsten Arbeitsbereich zeigen" = "Näytä seuraava työtila";
 "Nächsten Bereich auswählen" = "Valitse seuraava paneeli";
 "Nächsten Tab zeigen" = "Näytä seuraava välilehti";
 "Nächster Prompt" = "Seuraava kehote";
 "Nächstes Lesezeichen" = "Seuraava kirjanmerkki";
 "Oben" = "Ylhäällä";
-"OpenType-Features:" = "OpenType-ominaisuudet:";
 "Ordner übernehmen:" = "Peri kansio:";
 "Ordner:" = "Kansio:";
 "Originalgröße" = "Todellinen koko";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Sulje välilehti";
 "Tastatur:" = "Näppäimistö:";
 "Tastenkürzel" = "Näppäinoikotiet";
-"Tiefe:" = "Syvyys:";
 "Trennlinie nach links" = "Siirrä jakajaa vasemmalle";
 "Trennlinie nach oben" = "Siirrä jakajaa ylös";
 "Trennlinie nach rechts" = "Siirrä jakajaa oikealle";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Historian rivit:";
 "Vim-Tasten im Eingabefeld" = "Vim-näppäimet syötekentässä";
 "Vor dem Schließen laufender Programme fragen" = "Kysy ennen käynnissä olevien ohjelmien sulkemista";
-"Vor Änderungen fragen" = "Kysy ennen muutoksia";
 "Vorherigen Arbeitsbereich zeigen" = "Näytä edellinen työtila";
 "Vorherigen Bereich auswählen" = "Valitse edellinen paneeli";
 "Vorherigen Tab zeigen" = "Näytä edellinen välilehti";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Etsi seuraava";
 "Wiederherstellen:" = "Palauta:";
 "Zeile des Cursors hervorheben" = "Korosta kohdistimen rivi";
-"Zeilen je Sitzung:" = "Rivejä istuntoa kohden:";
 "Zeilen" = "riviä";
 "Zeilenhöhe:" = "Rivinkorkeus:";
 "Zum Anfang" = "Vieritä alkuun";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} kuuluu nyt toiminnolle ”{}” eikä toiminnolle ”{}”.";
 "{} ist mehrfach belegt: {}" = "{} on varattu useammin kuin kerran: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "”{}” ei ole akseli kuten wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "”{}” ei ole muuttuja kuten NAME=arvo.";
 "„{}“ ist keine Zahl von {} bis {}." = "”{}” ei ole luku väliltä {}–{}.";
 "„{}“: {}" = "”{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Sanelu";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Tämä {}-versio on koottu ilman sanelua.";
 "Bereit · {}" = "Valmis · {}";
-"Denkaufwand:" = "Panostus:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Editori ei käynnistä muotoilijaa eikä kielipalvelinta; tallentamattomien tekstien varmuuskopiot on salattu.";
 "Die Regel ließ sich nicht entfernen." = "Sääntöä ei voitu poistaa.";
-"Etwa {}" = "Esimerkiksi {}";
-"Freigaben:" = "Luvat:";
 "Gespeicherte Regeln von Claude" = "Clauden tallennetut säännöt";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "Työtilassa, johon et luota, agentit eivät lataa projektin koukkuja, MCP-palvelimia eivätkä asetuksia.";
 "Kein Profil" = "Ei profiilia";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Ei löytynyt";
 "Regel entfernen" = "Poista sääntö";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Mitä olet sallinut Claudelle projektissa valinnalla ”Salli aina”. ACP-agentit tallentavat sääntönsä itse paikkaan, jossa appi ei näe eikä voi poistaa niitä.";
-"Wie beim Agenten" = "Kuten agentilla";
-"Wie das Modell" = "Kuten mallilla";
 "Wird gesucht …" = "Etsitään …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Millä uudet istunnot alkavat, kunnes valitset välilehdellä muuta. Tyhjät kentät jättävät valinnan agentin omiin asetuksiin.";
 "Erscheinungsbild:" = "Ulkoasu:";
 "Wie das System" = "Kuten järjestelmä";
 "Hell" = "Vaalea";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Avaa ehdotusluettelo kirjoitettaessa";
 "3D-Ansicht wechseln" = "Vaihda 3D-näkymää";
 "Abgleich:" = "Synkronointi:";
-"Extra hoch" = "Erittäin korkea";
-"Hoch" = "Korkea";
-"Im Projekt arbeiten" = "Työskentely projektissa";
-"Maximal" = "Maksimi";
 "Mehrere Konten verwenden" = "Käytä useita tilejä";
-"Minimal" = "Minimaalinen";
 "Mit der iPhone-App verbinden" = "Yhdistä iPhone-appiin";
-"Mittel" = "Keskitaso";
-"Niedrig" = "Matala";
-"Nur lesen" = "Vain luku";
 "Schriftgrößen" = "Fonttikoot";
-"Voller Zugriff" = "Täysi pääsy";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Valitse iCloud Driven kansio, jonka Macisi jakavat synkronointia varten.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Näyttää tämän Macin työtilat iPhone-apille iCloud-tilisi kautta ja ottaa vastaan sen komennot. Pois päältä tämä Mac ei enää kirjoita mitään iCloudiin.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Näyttää työkalupalkissa tilivalikon, jolla vaihdat Clauden ja Codexin välillä oman kirjautumisesi, muiden tilausten ja API-avainten kesken. Uudet ketjut käyttävät valittua tiliä.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Hyväksy muutokset";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synkronoi muiden Macieni kanssa iCloud Driven kautta";
+"Sticky Scroll" = "Kiinnitetty vieritys";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Pitää ympäröivien lohkojen otsikkorivit editorin yläreunassa.";

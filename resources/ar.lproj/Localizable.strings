@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "إلغاء تجهيز المقطع";
 "Abschnitt {} von {} in {} annehmen" = "قبول المقطع {} من {} في {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "المقطع {} من {}: الأسطر القديمة من {}، والأسطر الجديدة من {}";
-"Achsen:" = "المحاور:";
 "Adresse" = "العنوان";
 "Adresse des Links:" = "عنوان الرابط:";
 "Adresse für andere Sitzungen" = "عنوان الجلسات الأخرى";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "تعبئة بيانات تسجيل الدخول لـ “{}”";
 "Anmeldung nötig" = "يلزم تسجيل الدخول";
 "Annehmen" = "قبول";
-"Anteil am Bildschirm, von 0,1 bis 1" = "نسبة من الشاشة، من 0.1 إلى 1";
 "Anthropic-kompatibel" = "متوافق مع Anthropic";
 "Antwort" = "رد";
 "Antwort kopieren" = "نسخ الرد";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "الفرع وأشجار العمل";
 "Branch wechseln oder anlegen" = "تبديل فرع أو إنشاؤه";
 "Branch wird gewechselt …" = "جارٍ تبديل الفرع…";
-"Breite:" = "العرض:";
 "Breite: {}" = "العرض: {}";
 "Browser" = "المتصفح";
 "Browser: {}" = "المتصفح: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "لم تعد السلسلة موجودة على Mac.";
 "Den letzten Zug zurücknehmen?" = "هل تريد التراجع عن الدور الأخير؟";
 "Den {} Server auf {} hat jemand anderes installiert" = "ثبّت شخص آخر خادم {} على {}";
-"Denkaufwand:" = "مستوى التفكير:";
 "Denken" = "التفكير";
 "Denkt …" = "يفكر…";
 "Denktiefe" = "عمق التفكير";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "لا يوجد ملف شخصي «{}».";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "لا توجد تغييرات يمكن كتابة رسالة عنها.";
 "Es gibt schon ein Profil „{}“." = "يوجد ملف شخصي «{}» بالفعل.";
-"Etwa {}" = "مثلًا {}";
 "Experimentell" = "تجريبي";
 "Experimentelle Funktionen" = "الميزات التجريبية";
 "Experimentelle Funktionen ein- und ausschalten" = "تشغيل الميزات التجريبية وإيقافها";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "إذن لـ {}";
 "Freigabemodus" = "وضع الأذونات";
 "Freigabemodus nicht gewechselt" = "لم يتغير وضع الأذونات";
-"Freigaben:" = "الأذونات:";
 "Freigeben" = "اعتماد";
 "Freigegeben" = "تم الاعتماد";
 "Fremder Inhalt" = "محتوى خارجي";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "في {} أدخل الرمز {}. يضع «نسخ الرمز وفتح» الرمز في الحافظة ويفتح الصفحة في المتصفح.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "أدخل الرمز {} في Codex على هاتفك. يظل صالحًا حتى {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "أدخل عنوانًا أو كلمات بحث في الأعلى.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "يمرّر كل مفتاح مع مفاتيح التعديل الخاصة به إلى برامج مثل Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "يسري بدءًا من بدء الجلسة التالية";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "يسري بدءًا من بدء الجلسة التالية؛ لا يُبلغ ACP عن حالة الخوادم.";
 "Gilt bis zum Ende dieser Sitzung." = "يسري حتى نهاية هذه الجلسة.";
@@ -927,6 +920,7 @@
 "Hooks" = "الخطافات";
 "Host oder Benutzer ungültig" = "المضيف أو المستخدم غير صالح";
 "Host, aus ~/.ssh/config oder eine Adresse" = "المضيف، من ~/.ssh/config أو عنوان";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "يُبقي أسطر عناوين الكتل المحيطة أعلى المحرر.";
 "Höre zu …" = "جارٍ الاستماع…";
 "Idee" = "فكرة";
 "Ignorieren" = "تجاهل";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "لا توجد عمليات بحث حديثة";
 "Keine sichere Verbindung" = "لا يوجد اتصال آمن";
 "Keine Änderungen zum Stashen." = "لا توجد تغييرات لحفظها في Stash.";
-"Kitty-Tastaturprotokoll" = "بروتوكول لوحة المفاتيح Kitty";
 "Klammerpaare einfärben" = "تلوين أزواج الأقواس";
 "Kleiner" = "أصغر";
 "Kommentar für Claude (optional)" = "تعليق لـ Claude (اختياري)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "الأسواق";
 "Maximal" = "أقصى";
 "Mehr als {} Treffer — Suche eingrenzen" = "أكثر من {} نتيجة — ضيّق نطاق البحث";
-"Mehrere Einträge durch Leerzeichen trennen." = "افصل بين عدة إدخالات بمسافات.";
 "Mehrere Konten verwenden" = "استخدام عدة حسابات";
 "Mehrzeiliges Einsetzen vorher zeigen" = "عرض اللصق متعدد الأسطر أولًا";
 "Meine behalten" = "الاحتفاظ بنسختي";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "أسئلة فقط";
 "Nur ganze Wörter" = "كلمات كاملة فقط";
 "Nur lesen" = "للقراءة فقط";
-"Nur planen" = "التخطيط فقط";
 "Nutzung {}:{}{}" = "الاستخدام {}:{}{}";
 "Nutzungsgrenze erreicht" = "تم بلوغ حد الاستخدام";
 "Nutzungslimit {} erreicht{}" = "تم بلوغ حد الاستخدام {}{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "يحفظ OpenCode إذنًا عندما تسمح بطلب دائمًا.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "يدير OpenCode إضافاته في opencode.json.";
 "OpenCode: {}" = "‏OpenCode: {}";
-"OpenType-Features:" = "ميزات OpenType:";
 "Ordner" = "المجلد";
 "Ordner auf diesem Mac …" = "مجلد على هذا الـ Mac…";
 "Ordner dort (leer: Home-Ordner)" = "المجلد هناك (فارغ: مجلد الصفحة الرئيسية)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "اكتب بدلًا من ذلك: {}";
 "Status" = "الحالة";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "تعمل أحرف التحكم في الطرفية كضغطات مفاتيح.";
+"Sticky Scroll" = "التمرير المثبّت";
 "Stopp" = "إيقاف";
 "Stoppen" = "إيقاف";
 "Strich" = "شريط";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "نص من {}";
 "Textmarker" = "تمييز";
 "Thread öffnen" = "فتح السلسلة";
-"Tiefe:" = "العمق:";
 "Tiefgestellt" = "خط منخفض";
 "Tipp" = "نصيحة";
 "Titel" = "العنوان";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "لم يشغّله أي اختبار؛ وقد تغيّر الملف منذ ذلك الحين";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "هل تريد تسجيل الخروج من {}؟ ستنتهي الجلسات الجارية في كل علامات التبويب.";
 "Vor dem Schließen laufender Programme fragen" = "السؤال قبل إغلاق البرامج قيد التشغيل";
-"Vor Änderungen fragen" = "السؤال قبل التغييرات";
 "Voreinstellung" = "افتراضي";
 "Vorgang abbrechen" = "إلغاء العملية";
 "Vorgang abbrechen …" = "إلغاء العملية…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "نتائج الأدوات";
 "Wichtig" = "مهم";
 "Widerrufen" = "تراجع";
-"Wie beim Agenten" = "كما لدى الوكيل";
-"Wie das Modell" = "كما لدى النموذج";
 "Wie das System" = "مثل النظام";
 "Wie der Anbieter" = "حسب المزوّد";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "بنية صفحات الويب لـ {} غير معروفة. لخادم GitHub أو GitLab خاص بك، تفيد قاعدة مضيف في إعدادات CI.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "التأثير";
 "Wo arbeitet der neue Arbeitsbereich?" = "أين تعمل مساحة العمل الجديدة؟";
 "Wochenlimit" = "الحد الأسبوعي";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "ما تبدأ به الجلسات الجديدة حتى تختار غير ذلك في علامة التبويب. الحقول الفارغة تترك الاختيار لإعدادات الوكيل.";
 "Worauf soll der Review achten?" = "على ماذا يجب أن تركّز المراجعة؟";
 "Word …" = "‏Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "السطر {} من الطلب";
 "Zeilen" = "صف";
 "Zeilen (inklusive Kopfzeile):" = "الصفوف (بما فيها صف العناوين):";
-"Zeilen je Sitzung:" = "الأسطر لكل جلسة:";
 "Zeilen {}–{}" = "الأسطر {}–{}";
 "Zeilenhöhe:" = "ارتفاع السطر:";
 "Zeitlimit (s)" = "المهلة (ث)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "يحتوي “{}” على تغييرات غير محفوظة.";
 "„{}“ in den Papierkorb legen?" = "هل تريد نقل “{}” إلى سلة المهملات؟";
 "„{}“ ist kein gültiger Branch-Name." = "ليس “{}” اسم فرع صالحًا.";
-"„{}“ ist keine Achse wie wght=450." = "«{}» ليس محورًا مثل wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» ليس متغيرًا مثل NAME=قيمة.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» ليس رقمًا من {} إلى {}.";
 "„{}“ ist keine http- oder https-Adresse." = "ليس “{}” عنوان http أو https.";

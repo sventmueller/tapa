@@ -1,11 +1,9 @@
 /* Slovak interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 ponechá farby témy bez zmeny; 4,5 je hranica pre čitateľný text.";
-"Achsen:" = "Osi:";
 "Agenten" = "Agenti";
 "Aktive Sitzung oder Benutzerordner" = "Aktívna relácia alebo domovský priečinok";
 "Allgemein" = "Všeobecné";
 "Allgemeine Einstellungen" = "Všeobecné nastavenia";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Podiel obrazovky, od 0,1 do 1";
 "Arbeitsbereich umbenennen" = "Premenovať pracovný priestor";
 "Auch den Verlauf, verschlüsselt" = "Aj históriu, šifrovane";
 "Aufnehmen" = "Nahrať";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Vybrať blok";
 "Block ein-/ausklappen" = "Zbaliť/rozbaliť blok";
 "Block" = "Blok";
-"Breite:" = "Šírka:";
 "Cursor" = "Kurzor";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Prevziať ďalšiu stlačenú skratku; Escape zruší";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Súbor nezapisuje svoje profily ako tabuľky [[profile]]; zmeňte ich, prosím, v textovom editore.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Zadajte skratku ako cmd+shift+t alebo kliknite na „Nahrať“ a stlačte ju; viac skratiek oddeľte medzerami.";
 "Ein Profil braucht einen Namen." = "Profil potrebuje názov.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Nové okno začína v priečinku pracovného priestoru, nové podokno v priečinku aktívnej relácie. Nové taby vždy začínajú v priečinku svojho pracovného priestoru.";
-"Eingabe" = "Vstup";
 "Eingabefeld ein-/ausblenden" = "Zobraziť/skryť vstupné pole";
 "Einstellungen neu laden" = "Znova načítať nastavenia";
 "Einstellungen …" = "Nastavenia…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Zdedené zo všeobecných nastavení";
 "Geerbt von „{}“" = "Zdedené z profilu „{}“";
 "Geerbt: {}" = "Zdedené: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Odovzdáva programom ako Neovim každý kláves aj s modifikátormi.";
 "Größe:" = "Veľkosť:";
 "Größer" = "Väčšie";
 "Hell:" = "Svetlý:";
 "Im Texteditor öffnen" = "Otvoriť v textovom editore";
 "Kein Kürzel" = "Žiadna skratka";
 "Keine" = "Žiadny";
-"Kitty-Tastaturprotokoll" = "Protokol klávesnice Kitty";
 "Kleiner" = "Menšie";
 "Lesezeichen setzen/entfernen" = "Pridať/odstrániť záložku";
 "Letzter Tab" = "Posledný tab";
@@ -77,7 +71,6 @@
 "Links" = "Vľavo";
 "Login-Shell" = "Prihlasovací shell";
 "Löschen" = "Vymazať";
-"Mehrere Einträge durch Leerzeichen trennen." = "Viac položiek oddeľte medzerami.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Viacriadkové vloženie najprv zobraziť";
 "Mindestkontrast:" = "Minimálny kontrast:";
 "Mit Eingabefeld" = "So vstupným poľom";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Nový tab";
 "Neues Fenster" = "Nové okno";
 "Neues Profil" = "Nový profil";
-"Nur planen" = "Len plánovať";
 "Nächsten Arbeitsbereich zeigen" = "Zobraziť ďalší pracovný priestor";
 "Nächsten Bereich auswählen" = "Vybrať ďalšie podokno";
 "Nächsten Tab zeigen" = "Zobraziť ďalší tab";
 "Nächster Prompt" = "Ďalšia výzva";
 "Nächstes Lesezeichen" = "Ďalšia záložka";
 "Oben" = "Hore";
-"OpenType-Features:" = "Funkcie OpenType:";
 "Ordner übernehmen:" = "Prevziať priečinok:";
 "Ordner:" = "Priečinok:";
 "Originalgröße" = "Skutočná veľkosť";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Zatvoriť tab";
 "Tastatur:" = "Klávesnica:";
 "Tastenkürzel" = "Klávesové skratky";
-"Tiefe:" = "Hĺbka:";
 "Trennlinie nach links" = "Posunúť deliacu čiaru doľava";
 "Trennlinie nach oben" = "Posunúť deliacu čiaru nahor";
 "Trennlinie nach rechts" = "Posunúť deliacu čiaru doprava";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Riadky histórie:";
 "Vim-Tasten im Eingabefeld" = "Klávesy Vim vo vstupnom poli";
 "Vor dem Schließen laufender Programme fragen" = "Pred zatvorením bežiacich programov sa opýtať";
-"Vor Änderungen fragen" = "Pýtať sa pred zmenami";
 "Vorherigen Arbeitsbereich zeigen" = "Zobraziť predchádzajúci pracovný priestor";
 "Vorherigen Bereich auswählen" = "Vybrať predchádzajúce podokno";
 "Vorherigen Tab zeigen" = "Zobraziť predošlý tab";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Hľadať ďalšie";
 "Wiederherstellen:" = "Obnoviť:";
 "Zeile des Cursors hervorheben" = "Zvýrazniť riadok kurzora";
-"Zeilen je Sitzung:" = "Riadkov na reláciu:";
 "Zeilen" = "riadkov";
 "Zeilenhöhe:" = "Výška riadka:";
 "Zum Anfang" = "Na začiatok";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} teraz patrí k akcii „{}“ namiesto „{}“.";
 "{} ist mehrfach belegt: {}" = "{} je priradené viackrát: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "„{}“ nie je os ako wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}“ nie je premenná ako NAME=hodnota.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}“ nie je číslo od {} do {}.";
 "„{}“: {}" = "„{}“: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Diktovanie";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Táto zostava {} je bez diktovania.";
 "Bereit · {}" = "Pripravené · {}";
-"Denkaufwand:" = "Úsilie:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Editor nespúšťa žiadny formátovač ani jazykový server; záložné kópie neuložených textov sú šifrované.";
 "Die Regel ließ sich nicht entfernen." = "Pravidlo sa nepodarilo odstrániť.";
-"Etwa {}" = "Napríklad {}";
-"Freigaben:" = "Povolenia:";
 "Gespeicherte Regeln von Claude" = "Uložené pravidlá Clauda";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "V nedôveryhodnom pracovnom priestore agenti nenačítavajú háčiky, servery MCP ani nastavenia projektu.";
 "Kein Profil" = "Žiadny profil";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Nenájdené";
 "Regel entfernen" = "Odstrániť pravidlo";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Čo si Claudovi v projekte povolil pomocou „Vždy povoliť“. Agenti ACP si svoje pravidlá ukladajú sami, kde ich aplikácia nevidí ani nemôže vymazať.";
-"Wie beim Agenten" = "Ako má agent";
-"Wie das Modell" = "Ako má model";
 "Wird gesucht …" = "Hľadá sa …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "S čím nové relácie začínajú, kým v tabe nezvolíš niečo iné. Prázdne polia nechávajú voľbu na nastaveniach agenta.";
 "Erscheinungsbild:" = "Vzhľad:";
 "Wie das System" = "Podľa systému";
 "Hell" = "Svetlý";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Otvárať zoznam návrhov počas písania";
 "3D-Ansicht wechseln" = "Prepnúť 3D zobrazenie";
 "Abgleich:" = "Synchronizácia:";
-"Extra hoch" = "Extra vysoká";
-"Hoch" = "Vysoká";
-"Im Projekt arbeiten" = "Práca v projekte";
-"Maximal" = "Maximálna";
 "Mehrere Konten verwenden" = "Používať viac účtov";
-"Minimal" = "Minimálne";
 "Mit der iPhone-App verbinden" = "Pripojiť k aplikácii pre iPhone";
-"Mittel" = "Stredná";
-"Niedrig" = "Nízka";
-"Nur lesen" = "Iba na čítanie";
 "Schriftgrößen" = "Veľkosti písma";
-"Voller Zugriff" = "Plný prístup";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Vyberte priečinok na iCloud Drive, ktorý vaše Macy zdieľajú na synchronizáciu.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Ukazuje aplikácii pre iPhone pracovné priestory tohto Macu cez váš účet iCloud a prijíma jej príkazy. Keď je vypnuté, tento Mac už do iCloudu nič nezapisuje.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Zobrazí na paneli s nástrojmi ponuku účtov, ktorou pri Claude a Codexe prepínate medzi vlastným prihlásením, ďalšími predplatnými a kľúčmi API. Nové vlákna bežia so zvoleným účtom.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Prijímať úpravy";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synchronizovať s mojimi ďalšími Macmi cez iCloud Drive";
+"Sticky Scroll" = "Pevné posúvanie";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Drží riadky hlavičiek okolitých blokov hore v editore.";

@@ -11,7 +11,6 @@ use objc2::rc::Retained;
 use objc2_app_kit::NSWindow;
 
 use super::find;
-use crate::state::app;
 use crate::tab::Tab;
 
 /// How many rows of a terminal an agent gets as `@terminal`.
@@ -89,11 +88,11 @@ impl ide_ui_agent::TrustPolicyHost for AgentHost {
 
 impl ide_ui_agent::ChoicesHost for AgentHost {
     fn agent_choice(&self, agent: &str) -> AgentChoice {
-        super::stored::choice(agent, &app().config().agent)
+        super::stored::choice(agent)
     }
 
     fn remember_choice(&self, agent: &str, choice: AgentChoice) {
-        super::stored::remember(agent, choice, &app().config().agent);
+        super::stored::remember(agent, choice);
     }
 
     fn remember_claude_rules(&self, cwd: &Path) {

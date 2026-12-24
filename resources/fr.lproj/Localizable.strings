@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Désindexer le bloc";
 "Abschnitt {} von {} in {} annehmen" = "Accepter le bloc {} sur {} dans {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Bloc {} sur {} : anciennes lignes à partir de {}, nouvelles lignes à partir de {}";
-"Achsen:" = "Axes :";
 "Adresse" = "Adresse";
 "Adresse des Links:" = "Adresse du lien :";
 "Adresse für andere Sitzungen" = "Adresse pour les autres sessions";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Remplir les données de connexion pour « {} »";
 "Anmeldung nötig" = "Connexion requise";
 "Annehmen" = "Accepter";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Part de l’écran, de 0,1 à 1";
 "Anthropic-kompatibel" = "Compatible Anthropic";
 "Antwort" = "Réponse";
 "Antwort kopieren" = "Copier la réponse";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Branche et worktrees";
 "Branch wechseln oder anlegen" = "Changer de branche ou en créer une";
 "Branch wird gewechselt …" = "Changement de branche…";
-"Breite:" = "Largeur :";
 "Breite: {}" = "Largeur : {}";
 "Browser" = "Navigateur";
 "Browser: {}" = "Navigateur : {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Le fil n’existe plus sur le Mac.";
 "Den letzten Zug zurücknehmen?" = "Annuler le dernier tour ?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Le serveur {} sur {} a été installé par quelqu’un d’autre";
-"Denkaufwand:" = "Effort :";
 "Denken" = "Réflexion";
 "Denkt …" = "Réflexion…";
 "Denktiefe" = "Niveau de réflexion";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Il n’existe aucun profil « {} ».";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Aucune modification à partir de laquelle rédiger un message.";
 "Es gibt schon ein Profil „{}“." = "Un profil « {} » existe déjà.";
-"Etwa {}" = "Par exemple {}";
 "Experimentell" = "Expérimental";
 "Experimentelle Funktionen" = "Fonctionnalités expérimentales";
 "Experimentelle Funktionen ein- und ausschalten" = "Activer ou désactiver les fonctionnalités expérimentales";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Autorisation pour {}";
 "Freigabemodus" = "Mode d’autorisation";
 "Freigabemodus nicht gewechselt" = "Mode d’autorisation non modifié";
-"Freigaben:" = "Autorisations :";
 "Freigeben" = "Approuver";
 "Freigegeben" = "Approuvée";
 "Fremder Inhalt" = "Contenu externe";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Sur {}, saisissez le code {}. « Copier le code et ouvrir » le place dans le presse-papiers et ouvre la page dans le navigateur.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Saisissez le code {} dans Codex sur votre téléphone. Il est valable jusqu’à {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Saisissez une adresse ou des termes de recherche ci-dessus.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Transmet chaque touche avec ses modificateurs aux programmes comme Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "S’applique à partir du prochain démarrage de session";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "S’applique à partir du prochain démarrage de session ; ACP ne signale pas l’état des serveurs.";
 "Gilt bis zum Ende dieser Sitzung." = "S’applique jusqu’à la fin de cette session.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hooks";
 "Host oder Benutzer ungültig" = "Hôte ou utilisateur non valide";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Hôte de ~/.ssh/config ou une adresse";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Garde les lignes d’en-tête des blocs englobants en haut de l’éditeur.";
 "Höre zu …" = "Écoute…";
 "Idee" = "Idée";
 "Ignorieren" = "Ignorer";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Aucune recherche récente";
 "Keine sichere Verbindung" = "Connexion non sécurisée";
 "Keine Änderungen zum Stashen." = "Aucune modification à placer dans un stash.";
-"Kitty-Tastaturprotokoll" = "Protocole clavier Kitty";
 "Klammerpaare einfärben" = "Colorer les paires de parenthèses";
 "Kleiner" = "Plus petit";
 "Kommentar für Claude (optional)" = "Commentaire pour Claude (facultatif)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Places de marché";
 "Maximal" = "Maximal";
 "Mehr als {} Treffer — Suche eingrenzen" = "Plus de {} résultats — affinez la recherche";
-"Mehrere Einträge durch Leerzeichen trennen." = "Séparez plusieurs entrées par des espaces.";
 "Mehrere Konten verwenden" = "Utiliser plusieurs comptes";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Afficher d’abord les collages de plusieurs lignes";
 "Meine behalten" = "Conserver la mienne";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Questions uniquement";
 "Nur ganze Wörter" = "Mots entiers uniquement";
 "Nur lesen" = "Lecture seule";
-"Nur planen" = "Planifier seulement";
 "Nutzung {}:{}{}" = "Utilisation ({}) :{}{}";
 "Nutzungsgrenze erreicht" = "Limite d’utilisation atteinte";
 "Nutzungslimit {} erreicht{}" = "Limite d’utilisation ({}) atteinte{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode enregistre une autorisation lorsque vous autorisez toujours une demande.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode gère ses plug-ins dans opencode.json.";
 "OpenCode: {}" = "OpenCode : {}";
-"OpenType-Features:" = "Fonctionnalités OpenType :";
 "Ordner" = "Dossier";
 "Ordner auf diesem Mac …" = "Dossier sur ce Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Dossier là-bas (vide : dossier de départ)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Saisir plutôt : {}";
 "Status" = "État";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Dans le terminal, les caractères de contrôle agissent comme des frappes de touches.";
+"Sticky Scroll" = "Défilement épinglé";
 "Stopp" = "Arrêter";
 "Stoppen" = "Arrêter";
 "Strich" = "Barre";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Texte provenant de {}";
 "Textmarker" = "Surbrillance";
 "Thread öffnen" = "Ouvrir le fil";
-"Tiefe:" = "Profondeur :";
 "Tiefgestellt" = "Indice";
 "Tipp" = "Astuce";
 "Titel" = "Titre";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Exécuté par aucun test ; le fichier a changé depuis";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Se déconnecter de {} ? Les sessions en cours dans tous les onglets prendront fin.";
 "Vor dem Schließen laufender Programme fragen" = "Demander avant de fermer des programmes en cours";
-"Vor Änderungen fragen" = "Demander avant les modifications";
 "Voreinstellung" = "Par défaut";
 "Vorgang abbrechen" = "Interrompre l’opération";
 "Vorgang abbrechen …" = "Interrompre l’opération…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Résultats d’outils";
 "Wichtig" = "Important";
 "Widerrufen" = "Annuler";
-"Wie beim Agenten" = "Comme l’agent";
-"Wie das Modell" = "Comme le modèle";
 "Wie das System" = "Comme le système";
 "Wie der Anbieter" = "Selon le fournisseur";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "La structure des pages web de {} n’est pas connue. Pour votre propre serveur GitHub ou GitLab, une règle d’hôte dans les réglages CI peut aider.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Effet";
 "Wo arbeitet der neue Arbeitsbereich?" = "Où le nouvel espace de travail travaille-t-il ?";
 "Wochenlimit" = "Limite hebdomadaire";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Ce avec quoi les nouvelles sessions démarrent jusqu’à ce que tu choisisses autre chose dans l’onglet. Les champs vides laissent le choix aux réglages de l’agent.";
 "Worauf soll der Review achten?" = "Sur quoi la relecture doit-elle porter ?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "ligne {} de la requête";
 "Zeilen" = "lignes";
 "Zeilen (inklusive Kopfzeile):" = "Lignes (y compris l’en-tête) :";
-"Zeilen je Sitzung:" = "Lignes par session :";
 "Zeilen {}–{}" = "lignes {}–{}";
 "Zeilenhöhe:" = "Hauteur de ligne :";
 "Zeitlimit (s)" = "Délai (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "« {} » contient des modifications non enregistrées.";
 "„{}“ in den Papierkorb legen?" = "Placer « {} » dans la corbeille ?";
 "„{}“ ist kein gültiger Branch-Name." = "« {} » n’est pas un nom de branche valide.";
-"„{}“ ist keine Achse wie wght=450." = "« {} » n’est pas un axe comme wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "« {} » n’est pas une variable comme NAME=valeur.";
 "„{}“ ist keine Zahl von {} bis {}." = "« {} » n’est pas un nombre de {} à {}.";
 "„{}“ ist keine http- oder https-Adresse." = "« {} » n’est pas une adresse http ou https.";

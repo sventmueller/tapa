@@ -1,11 +1,9 @@
 /* Danish interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 lader temaets farver være, som de er; 4,5 er grænsen for læsbar tekst.";
-"Achsen:" = "Akser:";
 "Agenten" = "Agenter";
 "Aktive Sitzung oder Benutzerordner" = "Aktiv session eller hjemmemappe";
 "Allgemein" = "Generelt";
 "Allgemeine Einstellungen" = "Generelle indstillinger";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Andel af skærmen, fra 0,1 til 1";
 "Arbeitsbereich umbenennen" = "Omdøb arbejdsområde";
 "Auch den Verlauf, verschlüsselt" = "Også historikken, krypteret";
 "Aufnehmen" = "Optag";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Marker blok";
 "Block ein-/ausklappen" = "Fold blok sammen/ud";
 "Block" = "Blok";
-"Breite:" = "Bredde:";
 "Cursor" = "Markør";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Brug den næste tastaturgenvej, der trykkes; Escape annullerer";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Filen skriver ikke sine profiler som [[profile]]-tabeller; ret dem i en teksteditor.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Skriv en genvej som cmd+shift+t, eller klik på “Optag”, og tryk på den; adskil flere med mellemrum.";
 "Ein Profil braucht einen Namen." = "En profil skal have et navn.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Et nyt vindue starter i arbejdsområdets mappe, en ny rude i den aktive sessions. Nye faner starter altid i deres arbejdsområdes mappe.";
-"Eingabe" = "Input";
 "Eingabefeld ein-/ausblenden" = "Vis/skjul inputfelt";
 "Einstellungen neu laden" = "Genindlæs indstillinger";
 "Einstellungen …" = "Indstillinger…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Arvet fra de generelle indstillinger";
 "Geerbt von „{}“" = "Arvet fra “{}”";
 "Geerbt: {}" = "Arvet: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Sender hver tast med dens ændringstaster videre til programmer som Neovim.";
 "Größe:" = "Størrelse:";
 "Größer" = "Større";
 "Hell:" = "Lys:";
 "Im Texteditor öffnen" = "Åbn i teksteditor";
 "Kein Kürzel" = "Ingen tastaturgenvej";
 "Keine" = "Ingen";
-"Kitty-Tastaturprotokoll" = "Kitty-tastaturprotokol";
 "Kleiner" = "Mindre";
 "Lesezeichen setzen/entfernen" = "Sæt/fjern bogmærke";
 "Letzter Tab" = "Sidste fane";
@@ -77,7 +71,6 @@
 "Links" = "Venstre";
 "Login-Shell" = "Login-shell";
 "Löschen" = "Slet";
-"Mehrere Einträge durch Leerzeichen trennen." = "Adskil flere poster med mellemrum.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Vis indsættelse af flere linjer først";
 "Mindestkontrast:" = "Mindste kontrast:";
 "Mit Eingabefeld" = "Med inputfelt";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Ny fane";
 "Neues Fenster" = "Nyt vindue";
 "Neues Profil" = "Ny profil";
-"Nur planen" = "Kun planlægning";
 "Nächsten Arbeitsbereich zeigen" = "Vis næste arbejdsområde";
 "Nächsten Bereich auswählen" = "Vælg næste rude";
 "Nächsten Tab zeigen" = "Vis næste fane";
 "Nächster Prompt" = "Næste prompt";
 "Nächstes Lesezeichen" = "Næste bogmærke";
 "Oben" = "Øverst";
-"OpenType-Features:" = "OpenType-funktioner:";
 "Ordner übernehmen:" = "Overtag mappe:";
 "Ordner:" = "Mappe:";
 "Originalgröße" = "Faktisk størrelse";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Luk fane";
 "Tastatur:" = "Tastatur:";
 "Tastenkürzel" = "Tastaturgenveje";
-"Tiefe:" = "Dybde:";
 "Trennlinie nach links" = "Flyt skillelinje til venstre";
 "Trennlinie nach oben" = "Flyt skillelinje op";
 "Trennlinie nach rechts" = "Flyt skillelinje til højre";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Linjer i historikken:";
 "Vim-Tasten im Eingabefeld" = "Vim-taster i inputfeltet";
 "Vor dem Schließen laufender Programme fragen" = "Spørg før kørende programmer lukkes";
-"Vor Änderungen fragen" = "Spørg før ændringer";
 "Vorherigen Arbeitsbereich zeigen" = "Vis forrige arbejdsområde";
 "Vorherigen Bereich auswählen" = "Vælg forrige rude";
 "Vorherigen Tab zeigen" = "Vis forrige fane";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Find næste";
 "Wiederherstellen:" = "Gendan:";
 "Zeile des Cursors hervorheben" = "Fremhæv markørens linje";
-"Zeilen je Sitzung:" = "Linjer pr. session:";
 "Zeilen" = "rækker";
 "Zeilenhöhe:" = "Linjehøjde:";
 "Zum Anfang" = "Rul til start";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} hører nu til “{}” i stedet for “{}”.";
 "{} ist mehrfach belegt: {}" = "{} er tildelt mere end én gang: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "“{}” er ingen akse som wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” er ingen variabel som NAME=værdi.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” er intet tal fra {} til {}.";
 "„{}“: {}" = "“{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Diktering";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Denne udgave af {} er bygget uden diktering.";
 "Bereit · {}" = "Klar · {}";
-"Denkaufwand:" = "Indsats:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Editoren starter ingen formatering og ingen sprogserver; sikkerhedskopier af ikke-gemt tekst er krypteret.";
 "Die Regel ließ sich nicht entfernen." = "Reglen kunne ikke fjernes.";
-"Etwa {}" = "For eksempel {}";
-"Freigaben:" = "Tilladelser:";
 "Gespeicherte Regeln von Claude" = "Claudes gemte regler";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "I et arbejdsområde, du ikke har tillid til, indlæser agenter hverken projektets hooks, MCP-servere eller indstillinger.";
 "Kein Profil" = "Ingen profil";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Ikke fundet";
 "Regel entfernen" = "Fjern regel";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Hvad du har tilladt Claude i et projekt med “Tillad altid”. ACP-agenter gemmer selv deres regler, hvor appen hverken kan se eller slette dem.";
-"Wie beim Agenten" = "Som agenten har det";
-"Wie das Modell" = "Som modellen har det";
 "Wird gesucht …" = "Søger …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Hvad nye sessioner starter med, indtil du vælger noget andet i fanen. Tomme felter overlader valget til agentens egne indstillinger.";
 "Erscheinungsbild:" = "Udseende:";
 "Wie das System" = "Som systemet";
 "Hell" = "Lyst";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Åbn forslagslisten, mens du skriver";
 "3D-Ansicht wechseln" = "Skift 3D-visning";
 "Abgleich:" = "Synkronisering:";
-"Extra hoch" = "Ekstra høj";
-"Hoch" = "Høj";
-"Im Projekt arbeiten" = "Arbejd i projektet";
-"Maximal" = "Maksimal";
 "Mehrere Konten verwenden" = "Brug flere konti";
-"Minimal" = "Minimal";
 "Mit der iPhone-App verbinden" = "Forbind med iPhone-appen";
-"Mittel" = "Mellem";
-"Niedrig" = "Lav";
-"Nur lesen" = "Kun læsning";
 "Schriftgrößen" = "Skriftstørrelser";
-"Voller Zugriff" = "Fuld adgang";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Vælg en mappe på iCloud Drive, som dine Mac-computere deler til synkroniseringen.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Viser denne Macs arbejdsområder i iPhone-appen via din iCloud-konto og modtager dens kommandoer. Slået fra skriver denne Mac ikke længere noget til iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Viser en kontomenu på værktøjslinjen, hvor du for Claude og Codex skifter mellem dit eget login, flere abonnementer og API-nøgler. Nye tråde kører med den valgte konto.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Accepter ændringer";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synkroniser med mine andre Mac-computere via iCloud Drive";
+"Sticky Scroll" = "Fastgjort rulning";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Holder de omgivende blokkes hovedlinjer øverst i editoren.";

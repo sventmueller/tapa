@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "हंक अनस्टेज करें";
 "Abschnitt {} von {} in {} annehmen" = "{} में हंक {} / {} स्वीकार करें";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "हंक {} / {} : पुरानी पंक्तियाँ {} से, नई पंक्तियाँ {} से";
-"Achsen:" = "अक्ष:";
 "Adresse" = "पता";
 "Adresse des Links:" = "लिंक का पता :";
 "Adresse für andere Sitzungen" = "अन्य सेशन के लिए पता";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "“{}” के लिए साइन इन भरें";
 "Anmeldung nötig" = "साइन इन ज़रूरी";
 "Annehmen" = "स्वीकार करें";
-"Anteil am Bildschirm, von 0,1 bis 1" = "स्क्रीन का हिस्सा, 0.1 से 1 तक";
 "Anthropic-kompatibel" = "Anthropic-संगत";
 "Antwort" = "जवाब";
 "Antwort kopieren" = "जवाब कॉपी करें";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "ब्रांच और वर्कट्री";
 "Branch wechseln oder anlegen" = "ब्रांच बदलें या बनाएँ";
 "Branch wird gewechselt …" = "ब्रांच बदली जा रही है…";
-"Breite:" = "चौड़ाई:";
 "Breite: {}" = "चौड़ाई : {}";
 "Browser" = "ब्राउज़र";
 "Browser: {}" = "ब्राउज़र : {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "थ्रेड अब Mac पर मौजूद नहीं है।";
 "Den letzten Zug zurücknehmen?" = "पिछला टर्न वापस लें?";
 "Den {} Server auf {} hat jemand anderes installiert" = "{} सर्वर को {} पर किसी और ने इंस्टॉल किया है";
-"Denkaufwand:" = "प्रयास:";
 "Denken" = "सोच";
 "Denkt …" = "सोच रहा है…";
 "Denktiefe" = "सोच का स्तर";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "कोई प्रोफ़ाइल “{}” नहीं है।";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "ऐसे कोई बदलाव नहीं हैं, जिन पर संदेश लिखा जा सके।";
 "Es gibt schon ein Profil „{}“." = "प्रोफ़ाइल “{}” पहले से मौजूद है।";
-"Etwa {}" = "जैसे {}";
 "Experimentell" = "प्रायोगिक";
 "Experimentelle Funktionen" = "प्रयोगात्मक सुविधाएँ";
 "Experimentelle Funktionen ein- und ausschalten" = "प्रयोगात्मक सुविधाएँ चालू और बंद करें";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "{} के लिए अनुमति";
 "Freigabemodus" = "अनुमति मोड";
 "Freigabemodus nicht gewechselt" = "अनुमति मोड नहीं बदला";
-"Freigaben:" = "अनुमतियाँ:";
 "Freigeben" = "मंज़ूर करें";
 "Freigegeben" = "मंज़ूर किया गया";
 "Fremder Inhalt" = "बाहरी कॉन्टेंट";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "{} पर कोड {} दर्ज करें। “कोड कॉपी करें और खोलें” उसे क्लिपबोर्ड पर रखता है और पेज ब्राउज़र में खोलता है।";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "अपने फ़ोन पर Codex में कोड {} डालें। यह {} तक मान्य है।";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "ऊपर कोई पता या खोज शब्द दर्ज करें।";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "हर कुंजी को उसकी मॉडिफ़ायर कुंजियों के साथ Neovim जैसे प्रोग्राम तक पहुँचाता है।";
 "Gilt ab dem nächsten Sitzungsstart" = "अगली बार सेशन शुरू होने से लागू";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "अगली बार सेशन शुरू होने से लागू; ACP सर्वर की स्थिति नहीं बताता।";
 "Gilt bis zum Ende dieser Sitzung." = "इस सेशन के अंत तक लागू।";
@@ -927,6 +920,7 @@
 "Hooks" = "हुक";
 "Host oder Benutzer ungültig" = "होस्ट या उपयोगकर्ता अमान्य";
 "Host, aus ~/.ssh/config oder eine Adresse" = "~/.ssh/config से होस्ट या कोई पता";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "आसपास के ब्लॉक की शीर्ष पंक्तियाँ एडिटर में सबसे ऊपर रखता है।";
 "Höre zu …" = "सुन रहा है…";
 "Idee" = "आइडिया";
 "Ignorieren" = "अनदेखा करें";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "कोई हाल की खोज नहीं";
 "Keine sichere Verbindung" = "सुरक्षित कनेक्शन नहीं है";
 "Keine Änderungen zum Stashen." = "स्टैश करने के लिए कोई बदलाव नहीं।";
-"Kitty-Tastaturprotokoll" = "Kitty कीबोर्ड प्रोटोकॉल";
 "Klammerpaare einfärben" = "ब्रैकेट जोड़ियों को रंगें";
 "Kleiner" = "छोटा";
 "Kommentar für Claude (optional)" = "Claude के लिए टिप्पणी (वैकल्पिक)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "मार्केटप्लेस";
 "Maximal" = "अधिकतम";
 "Mehr als {} Treffer — Suche eingrenzen" = "{} से अधिक परिणाम — खोज सीमित करें";
-"Mehrere Einträge durch Leerzeichen trennen." = "कई प्रविष्टियों को रिक्त स्थान से अलग करें।";
 "Mehrere Konten verwenden" = "कई खाते इस्तेमाल करें";
 "Mehrzeiliges Einsetzen vorher zeigen" = "कई पंक्तियों वाला पेस्ट पहले दिखाएँ";
 "Meine behalten" = "अपना संस्करण रखें";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "केवल पूछें";
 "Nur ganze Wörter" = "केवल संपूर्ण शब्द";
 "Nur lesen" = "केवल पढ़ना";
-"Nur planen" = "केवल योजना";
 "Nutzung {}:{}{}" = "उपयोग {} :{}{}";
 "Nutzungsgrenze erreicht" = "उपयोग सीमा पूरी हुई";
 "Nutzungslimit {} erreicht{}" = "उपयोग सीमा ({}) पूरी हुई{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "जब आप किसी अनुरोध को हमेशा अनुमति देते हैं, तो OpenCode एक अनुमति सहेजता है।";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode अपने प्लगइन opencode.json में प्रबंधित करता है।";
 "OpenCode: {}" = "OpenCode : {}";
-"OpenType-Features:" = "OpenType फ़ीचर:";
 "Ordner" = "फ़ोल्डर";
 "Ordner auf diesem Mac …" = "इस Mac पर फ़ोल्डर…";
 "Ordner dort (leer: Home-Ordner)" = "वहाँ का फ़ोल्डर (खाली: होम फ़ोल्डर)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "इसके बजाय टाइप करें: {}";
 "Status" = "स्थिति";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "टर्मिनल में नियंत्रण वर्ण कुंजी दबाने की तरह काम करते हैं।";
+"Sticky Scroll" = "स्टिकी स्क्रॉल";
 "Stopp" = "रोकें";
 "Stoppen" = "रोकें";
 "Strich" = "बार";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "{} से टेक्स्ट";
 "Textmarker" = "हाइलाइट";
 "Thread öffnen" = "थ्रेड खोलें";
-"Tiefe:" = "गहराई:";
 "Tiefgestellt" = "सबस्क्रिप्ट";
 "Tipp" = "सुझाव";
 "Titel" = "शीर्षक";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "किसी टेस्ट ने नहीं चलाया; तब से फ़ाइल बदल गई है";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "{} से साइन आउट करें? सभी टैब में चल रहे सेशन समाप्त हो जाएँगे।";
 "Vor dem Schließen laufender Programme fragen" = "चल रहे प्रोग्राम बंद करने से पहले पूछें";
-"Vor Änderungen fragen" = "बदलाव से पहले पूछें";
 "Voreinstellung" = "डिफ़ॉल्ट";
 "Vorgang abbrechen" = "ऑपरेशन रद्द करें";
 "Vorgang abbrechen …" = "ऑपरेशन रद्द करें…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "टूल परिणाम";
 "Wichtig" = "महत्वपूर्ण";
 "Widerrufen" = "पूर्ववत करें";
-"Wie beim Agenten" = "जैसा एजेंट में है";
-"Wie das Modell" = "जैसा मॉडल में है";
 "Wie das System" = "सिस्टम के अनुसार";
 "Wie der Anbieter" = "प्रदाता का डिफ़ॉल्ट";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "{} के वेब पेज कैसे बने हैं, यह पता नहीं है। अपने GitHub या GitLab सर्वर के लिए CI सेटिंग्ज़ में होस्ट नियम मदद करता है।";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "प्रभाव";
 "Wo arbeitet der neue Arbeitsbereich?" = "नया वर्कस्पेस कहाँ काम करेगा?";
 "Wochenlimit" = "साप्ताहिक सीमा";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "टैब में कुछ और चुनने तक नए सेशन किसके साथ शुरू होते हैं। खाली फ़ील्ड चुनाव एजेंट की अपनी सेटिंग्ज़ पर छोड़ते हैं।";
 "Worauf soll der Review achten?" = "समीक्षा में किस बात पर ध्यान देना है?";
 "Word …" = "Word…";
 "Worktree" = "वर्कट्री";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "अनुरोध की पंक्ति {}";
 "Zeilen" = "पंक्तियाँ";
 "Zeilen (inklusive Kopfzeile):" = "पंक्तियाँ (हेडर सहित) :";
-"Zeilen je Sitzung:" = "प्रति सत्र पंक्तियाँ:";
 "Zeilen {}–{}" = "पंक्तियाँ {}–{}";
 "Zeilenhöhe:" = "पंक्ति की ऊँचाई:";
 "Zeitlimit (s)" = "समय सीमा (सेकंड)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "“{}” में बिना सहेजे गए बदलाव हैं।";
 "„{}“ in den Papierkorb legen?" = "“{}” को ट्रैश में ले जाएँ?";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” मान्य ब्रांच नाम नहीं है।";
-"„{}“ ist keine Achse wie wght=450." = "“{}” wght=450 जैसा कोई अक्ष नहीं है।";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” NAME=मान जैसा कोई वेरिएबल नहीं है।";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” {} से {} तक की कोई संख्या नहीं है।";
 "„{}“ ist keine http- oder https-Adresse." = "“{}” http या https पता नहीं है।";

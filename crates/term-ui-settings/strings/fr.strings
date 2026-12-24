@@ -1,11 +1,9 @@
 /* French interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 laisse les couleurs du thème telles quelles ; 4,5 est le seuil pour un texte lisible.";
-"Achsen:" = "Axes :";
 "Agenten" = "Agents";
 "Aktive Sitzung oder Benutzerordner" = "Session active ou dossier personnel";
 "Allgemein" = "Général";
 "Allgemeine Einstellungen" = "Réglages généraux";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Part de l’écran, de 0,1 à 1";
 "Arbeitsbereich umbenennen" = "Renommer l’espace de travail";
 "Auch den Verlauf, verschlüsselt" = "L’historique aussi, chiffré";
 "Aufnehmen" = "Enregistrer";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Sélectionner le bloc";
 "Block ein-/ausklappen" = "Réduire/développer le bloc";
 "Block" = "Bloc";
-"Breite:" = "Largeur :";
 "Cursor" = "Curseur";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Utiliser le prochain raccourci pressé ; Escape annule";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Le fichier n’écrit pas ses profils sous forme de tables [[profile]] ; veuillez les modifier dans un éditeur de texte.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Saisissez un raccourci comme cmd+shift+t, ou cliquez sur « Enregistrer » et appuyez dessus ; séparez-en plusieurs par des espaces.";
 "Ein Profil braucht einen Namen." = "Un profil doit avoir un nom.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Une nouvelle fenêtre démarre dans le dossier de l’espace de travail, une nouvelle sous-fenêtre dans celui de la session active. Les nouveaux onglets démarrent toujours dans le dossier de leur espace de travail.";
-"Eingabe" = "Saisie";
 "Eingabefeld ein-/ausblenden" = "Afficher/masquer le champ de saisie";
 "Einstellungen neu laden" = "Recharger les réglages";
 "Einstellungen …" = "Réglages…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Hérité des réglages généraux";
 "Geerbt von „{}“" = "Hérité de « {} »";
 "Geerbt: {}" = "Hérité : {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Transmet chaque touche avec ses modificateurs aux programmes comme Neovim.";
 "Größe:" = "Taille :";
 "Größer" = "Plus grand";
 "Hell:" = "Clair :";
 "Im Texteditor öffnen" = "Ouvrir dans l’éditeur de texte";
 "Kein Kürzel" = "Aucun raccourci";
 "Keine" = "Aucune";
-"Kitty-Tastaturprotokoll" = "Protocole clavier Kitty";
 "Kleiner" = "Plus petit";
 "Lesezeichen setzen/entfernen" = "Ajouter/supprimer un signet";
 "Letzter Tab" = "Dernier onglet";
@@ -77,7 +71,6 @@
 "Links" = "À gauche";
 "Login-Shell" = "Shell de connexion";
 "Löschen" = "Supprimer";
-"Mehrere Einträge durch Leerzeichen trennen." = "Séparez plusieurs entrées par des espaces.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Afficher d’abord les collages de plusieurs lignes";
 "Mindestkontrast:" = "Contraste minimal :";
 "Mit Eingabefeld" = "Avec champ de saisie";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Nouvel onglet";
 "Neues Fenster" = "Nouvelle fenêtre";
 "Neues Profil" = "Nouveau profil";
-"Nur planen" = "Planifier seulement";
 "Nächsten Arbeitsbereich zeigen" = "Afficher l’espace de travail suivant";
 "Nächsten Bereich auswählen" = "Sélectionner la sous-fenêtre suivante";
 "Nächsten Tab zeigen" = "Afficher l’onglet suivant";
 "Nächster Prompt" = "Invite suivante";
 "Nächstes Lesezeichen" = "Signet suivant";
 "Oben" = "En haut";
-"OpenType-Features:" = "Fonctionnalités OpenType :";
 "Ordner übernehmen:" = "Reprendre le dossier :";
 "Ordner:" = "Dossier :";
 "Originalgröße" = "Taille réelle";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Fermer l’onglet";
 "Tastatur:" = "Clavier :";
 "Tastenkürzel" = "Raccourcis clavier";
-"Tiefe:" = "Profondeur :";
 "Trennlinie nach links" = "Déplacer le séparateur vers la gauche";
 "Trennlinie nach oben" = "Déplacer le séparateur vers le haut";
 "Trennlinie nach rechts" = "Déplacer le séparateur vers la droite";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Lignes d’historique :";
 "Vim-Tasten im Eingabefeld" = "Touches Vim dans le champ de saisie";
 "Vor dem Schließen laufender Programme fragen" = "Demander avant de fermer des programmes en cours";
-"Vor Änderungen fragen" = "Demander avant les modifications";
 "Vorherigen Arbeitsbereich zeigen" = "Afficher l’espace de travail précédent";
 "Vorherigen Bereich auswählen" = "Sélectionner la sous-fenêtre précédente";
 "Vorherigen Tab zeigen" = "Afficher l’onglet précédent";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Rechercher le suivant";
 "Wiederherstellen:" = "Restaurer :";
 "Zeile des Cursors hervorheben" = "Mettre en évidence la ligne du curseur";
-"Zeilen je Sitzung:" = "Lignes par session :";
 "Zeilen" = "lignes";
 "Zeilenhöhe:" = "Hauteur de ligne :";
 "Zum Anfang" = "Aller au début";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} appartient désormais à « {} » au lieu de « {} ».";
 "{} ist mehrfach belegt: {}" = "{} est attribué plusieurs fois : {}";
 "{}: {}" = "{} : {}";
-"„{}“ ist keine Achse wie wght=450." = "« {} » n’est pas un axe comme wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "« {} » n’est pas une variable comme NAME=valeur.";
 "„{}“ ist keine Zahl von {} bis {}." = "« {} » n’est pas un nombre de {} à {}.";
 "„{}“: {}" = "« {} » : {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Dictée";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Cette version de {} est compilée sans dictée.";
 "Bereit · {}" = "Prêt · {}";
-"Denkaufwand:" = "Effort :";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "L’éditeur ne lance aucun outil de formatage ni serveur de langage ; les copies de sauvegarde des textes non enregistrés sont chiffrées.";
 "Die Regel ließ sich nicht entfernen." = "La règle n’a pas pu être supprimée.";
-"Etwa {}" = "Par exemple {}";
-"Freigaben:" = "Autorisations :";
 "Gespeicherte Regeln von Claude" = "Règles enregistrées de Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "Dans un espace de travail non approuvé, les agents ne chargent ni les hooks, ni les serveurs MCP, ni les réglages du projet.";
 "Kein Profil" = "Aucun profil";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Introuvable";
 "Regel entfernen" = "Supprimer la règle";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Ce que tu as autorisé à Claude pour un projet avec « Toujours autoriser ». Les agents ACP gardent eux-mêmes leurs règles, là où l’app ne peut ni les voir ni les supprimer.";
-"Wie beim Agenten" = "Comme l’agent";
-"Wie das Modell" = "Comme le modèle";
 "Wird gesucht …" = "Recherche …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Ce avec quoi les nouvelles sessions démarrent jusqu’à ce que tu choisisses autre chose dans l’onglet. Les champs vides laissent le choix aux réglages de l’agent.";
 "Erscheinungsbild:" = "Apparence :";
 "Wie das System" = "Comme le système";
 "Hell" = "Clair";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Ouvrir la liste des suggestions pendant la saisie";
 "3D-Ansicht wechseln" = "Changer la vue 3D";
 "Abgleich:" = "Synchronisation :";
-"Extra hoch" = "Très élevé";
-"Hoch" = "Élevé";
-"Im Projekt arbeiten" = "Travailler dans le projet";
-"Maximal" = "Maximal";
 "Mehrere Konten verwenden" = "Utiliser plusieurs comptes";
-"Minimal" = "Minimal";
 "Mit der iPhone-App verbinden" = "Se connecter à l'app iPhone";
-"Mittel" = "Moyen";
-"Niedrig" = "Faible";
-"Nur lesen" = "Lecture seule";
 "Schriftgrößen" = "Tailles de police";
-"Voller Zugriff" = "Accès complet";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Choisissez un dossier d’iCloud Drive que vos Mac partagent pour la synchronisation.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Montre les espaces de travail de ce Mac à l'app iPhone via votre compte iCloud et accepte ses commandes. Désactivé, ce Mac n'écrit plus rien dans iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Affiche dans la barre d’outils un menu des comptes qui vous permet de basculer, pour Claude et Codex, entre votre propre connexion, d’autres abonnements et des clés d’API. Les nouveaux fils utilisent le compte choisi.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Accepter les modifications";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synchroniser avec mes autres Mac via iCloud Drive";
+"Sticky Scroll" = "Défilement épinglé";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Garde les lignes d’en-tête des blocs englobants en haut de l’éditeur.";

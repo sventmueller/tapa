@@ -1,11 +1,9 @@
 /* Croatian interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 ostavlja boje teme nepromijenjenima; 4,5 je granica za čitljiv tekst.";
-"Achsen:" = "Osi:";
 "Agenten" = "Agenti";
 "Aktive Sitzung oder Benutzerordner" = "Aktivna sesija ili početna mapa";
 "Allgemein" = "Općenito";
 "Allgemeine Einstellungen" = "Opće postavke";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Udio zaslona, od 0,1 do 1";
 "Arbeitsbereich umbenennen" = "Preimenuj radni prostor";
 "Auch den Verlauf, verschlüsselt" = "I povijest, šifrirano";
 "Aufnehmen" = "Snimi";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Odaberi blok";
 "Block ein-/ausklappen" = "Sažmi/proširi blok";
 "Block" = "Blok";
-"Breite:" = "Širina:";
 "Cursor" = "Kursor";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Preuzmi sljedeći pritisnuti prečac; Escape poništava";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Datoteka ne zapisuje svoje profile kao tablice [[profile]]; promijenite ih u uređivaču teksta.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Upišite prečac poput cmd+shift+t ili kliknite „Snimi” i pritisnite ga; više njih odvojite razmacima.";
 "Ein Profil braucht einen Namen." = "Profil treba naziv.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Novi prozor počinje u mapi radnog prostora, novo okno u mapi aktivne sesije. Nove kartice uvijek počinju u mapi svog radnog prostora.";
-"Eingabe" = "Unos";
 "Eingabefeld ein-/ausblenden" = "Prikaži/sakrij polje za unos";
 "Einstellungen neu laden" = "Ponovno učitaj postavke";
 "Einstellungen …" = "Postavke…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Naslijeđeno iz općih postavki";
 "Geerbt von „{}“" = "Naslijeđeno od profila „{}“";
 "Geerbt: {}" = "Naslijeđeno: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Prosljeđuje svaku tipku s njezinim modifikatorima programima poput Neovima.";
 "Größe:" = "Veličina:";
 "Größer" = "Veće";
 "Hell:" = "Svijetlo:";
 "Im Texteditor öffnen" = "Otvori u uređivaču teksta";
 "Kein Kürzel" = "Nema prečaca";
 "Keine" = "Nijedna";
-"Kitty-Tastaturprotokoll" = "Kitty protokol tipkovnice";
 "Kleiner" = "Manje";
 "Lesezeichen setzen/entfernen" = "Dodaj/ukloni oznaku";
 "Letzter Tab" = "Zadnja kartica";
@@ -77,7 +71,6 @@
 "Links" = "Lijevo";
 "Login-Shell" = "Ljuska za prijavu";
 "Löschen" = "Obriši";
-"Mehrere Einträge durch Leerzeichen trennen." = "Više unosa odvojite razmacima.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Najprije prikaži lijepljenje više redaka";
 "Mindestkontrast:" = "Minimalni kontrast:";
 "Mit Eingabefeld" = "S poljem za unos";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Nova kartica";
 "Neues Fenster" = "Novi prozor";
 "Neues Profil" = "Novi profil";
-"Nur planen" = "Samo planiraj";
 "Nächsten Arbeitsbereich zeigen" = "Prikaži sljedeći radni prostor";
 "Nächsten Bereich auswählen" = "Odaberi sljedeće okno";
 "Nächsten Tab zeigen" = "Prikaži sljedeću karticu";
 "Nächster Prompt" = "Sljedeći odzivnik";
 "Nächstes Lesezeichen" = "Sljedeća oznaka";
 "Oben" = "Gore";
-"OpenType-Features:" = "OpenType značajke:";
 "Ordner übernehmen:" = "Preuzmi mapu:";
 "Ordner:" = "Mapa:";
 "Originalgröße" = "Stvarna veličina";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Zatvori karticu";
 "Tastatur:" = "Tipkovnica:";
 "Tastenkürzel" = "Prečaci tipkovnice";
-"Tiefe:" = "Dubina:";
 "Trennlinie nach links" = "Pomakni razdjelnik lijevo";
 "Trennlinie nach oben" = "Pomakni razdjelnik gore";
 "Trennlinie nach rechts" = "Pomakni razdjelnik desno";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Redci povijesti:";
 "Vim-Tasten im Eingabefeld" = "Vim tipke u polju za unos";
 "Vor dem Schließen laufender Programme fragen" = "Pitaj prije zatvaranja pokrenutih programa";
-"Vor Änderungen fragen" = "Pitaj prije promjena";
 "Vorherigen Arbeitsbereich zeigen" = "Prikaži prethodni radni prostor";
 "Vorherigen Bereich auswählen" = "Odaberi prethodno okno";
 "Vorherigen Tab zeigen" = "Prikaži prethodnu karticu";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Traži sljedeće";
 "Wiederherstellen:" = "Vrati:";
 "Zeile des Cursors hervorheben" = "Istakni redak kursora";
-"Zeilen je Sitzung:" = "Redaka po sesiji:";
 "Zeilen" = "redaka";
 "Zeilenhöhe:" = "Visina retka:";
 "Zum Anfang" = "Na početak";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} sada pripada radnji „{}“ umjesto „{}“.";
 "{} ist mehrfach belegt: {}" = "{} je dodijeljeno više puta: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "„{}“ nije os poput wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}“ nije varijabla poput NAME=vrijednost.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}“ nije broj od {} do {}.";
 "„{}“: {}" = "„{}“: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Diktat";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Ova verzija aplikacije {} izrađena je bez diktiranja.";
 "Bereit · {}" = "Spremno · {}";
-"Denkaufwand:" = "Trud:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Uređivač ne pokreće formatere ni jezični poslužitelj; sigurnosne kopije nespremljenog teksta su šifrirane.";
 "Die Regel ließ sich nicht entfernen." = "Pravilo se nije moglo ukloniti.";
-"Etwa {}" = "Na primjer {}";
-"Freigaben:" = "Dopuštenja:";
 "Gespeicherte Regeln von Claude" = "Claudeova spremljena pravila";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "U radnom prostoru kojem ne vjeruješ agenti ne učitavaju hookove, MCP poslužitelje ni postavke projekta.";
 "Kein Profil" = "Nema profila";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Nije pronađeno";
 "Regel entfernen" = "Ukloni pravilo";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Što si Claudeu dopustio u projektu pomoću „Uvijek dopusti”. ACP agenti sami čuvaju svoja pravila, gdje ih aplikacija ne može ni vidjeti ni izbrisati.";
-"Wie beim Agenten" = "Kao kod agenta";
-"Wie das Modell" = "Kao kod modela";
 "Wird gesucht …" = "Traži se …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "S čime nove sesije počinju dok na kartici ne odabereš nešto drugo. Prazna polja prepuštaju izbor postavkama agenta.";
 "Erscheinungsbild:" = "Izgled:";
 "Wie das System" = "Kao sustav";
 "Hell" = "Svijetli";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Otvori popis prijedloga tijekom tipkanja";
 "3D-Ansicht wechseln" = "Promijeni 3D prikaz";
 "Abgleich:" = "Sinkronizacija:";
-"Extra hoch" = "Vrlo visoka";
-"Hoch" = "Visoka";
-"Im Projekt arbeiten" = "Rad u projektu";
-"Maximal" = "Maksimalna";
 "Mehrere Konten verwenden" = "Koristi više računa";
-"Minimal" = "Minimalno";
 "Mit der iPhone-App verbinden" = "Poveži s aplikacijom za iPhone";
-"Mittel" = "Srednja";
-"Niedrig" = "Niska";
-"Nur lesen" = "Samo čitanje";
 "Schriftgrößen" = "Veličine fonta";
-"Voller Zugriff" = "Potpuni pristup";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Odaberite mapu na iCloud Driveu koju vaša Mac računala dijele za sinkronizaciju.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Prikazuje aplikaciji za iPhone radne prostore ovog Maca putem vašeg iCloud računa i prima njezine naredbe. Kad je isključeno, ovaj Mac više ništa ne zapisuje u iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Prikazuje u alatnoj traci izbornik računa kojim za Claude i Codex mijenjate između vlastite prijave, dodatnih pretplata i API ključeva. Nove niti rade s odabranim računom.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Prihvaćanje izmjena";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sinkroniziraj s mojim drugim Mac računalima putem iCloud Drivea";
+"Sticky Scroll" = "Fiksno pomicanje";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Drži retke zaglavlja okolnih blokova na vrhu uređivača.";

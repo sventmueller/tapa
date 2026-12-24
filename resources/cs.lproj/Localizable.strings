@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Zrušit přípravu bloku";
 "Abschnitt {} von {} in {} annehmen" = "Přijmout blok {} z {} v {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Blok {} z {}: staré řádky od {}, nové řádky od {}";
-"Achsen:" = "Osy:";
 "Adresse" = "Adresa";
 "Adresse des Links:" = "Adresa odkazu:";
 "Adresse für andere Sitzungen" = "Adresa pro jiné relace";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Vyplnit přihlašovací údaje pro „{}“";
 "Anmeldung nötig" = "Je nutné přihlášení";
 "Annehmen" = "Přijmout";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Podíl obrazovky, od 0,1 do 1";
 "Anthropic-kompatibel" = "Kompatibilní s Anthropic";
 "Antwort" = "Odpověď";
 "Antwort kopieren" = "Zkopírovat odpověď";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Větev a pracovní stromy";
 "Branch wechseln oder anlegen" = "Přepnout nebo vytvořit větev";
 "Branch wird gewechselt …" = "Přepínání větve…";
-"Breite:" = "Šířka:";
 "Breite: {}" = "Šířka: {}";
 "Browser" = "Prohlížeč";
 "Browser: {}" = "Prohlížeč: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Vlákno už na Macu neexistuje.";
 "Den letzten Zug zurücknehmen?" = "Vrátit poslední kolo?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Server {} na {} nainstaloval někdo jiný";
-"Denkaufwand:" = "Úsilí:";
 "Denken" = "Uvažování";
 "Denkt …" = "Přemýšlí…";
 "Denktiefe" = "Hloubka uvažování";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Profil „{}“ neexistuje.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Nejsou žádné změny, o kterých by se dala napsat zpráva.";
 "Es gibt schon ein Profil „{}“." = "Profil „{}“ již existuje.";
-"Etwa {}" = "Například {}";
 "Experimentell" = "Experimentální";
 "Experimentelle Funktionen" = "Experimentální funkce";
 "Experimentelle Funktionen ein- und ausschalten" = "Zapínat a vypínat experimentální funkce";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Povolení pro {}";
 "Freigabemodus" = "Režim povolení";
 "Freigabemodus nicht gewechselt" = "Režim povolení nebyl změněn";
-"Freigaben:" = "Oprávnění:";
 "Freigeben" = "Schválit";
 "Freigegeben" = "Schváleno";
 "Fremder Inhalt" = "Cizí obsah";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Na stránce {} zadejte kód {}. „Zkopírovat kód a otevřít“ ho vloží do schránky a otevře stránku v prohlížeči.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Zadejte kód {} v Codexu v telefonu. Platí do {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Nahoře zadejte adresu nebo hledaný výraz.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Předává programům jako Neovim každou klávesu i s modifikátory.";
 "Gilt ab dem nächsten Sitzungsstart" = "Platí od příštího spuštění relace";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Platí od příštího spuštění relace; ACP nehlásí stav serverů.";
 "Gilt bis zum Ende dieser Sitzung." = "Platí do konce této relace.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hooky";
 "Host oder Benutzer ungültig" = "Neplatný hostitel nebo uživatel";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Hostitel z ~/.ssh/config nebo adresa";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Drží řádky záhlaví okolních bloků nahoře v editoru.";
 "Höre zu …" = "Poslouchám…";
 "Idee" = "Nápad";
 "Ignorieren" = "Ignorovat";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Žádná nedávná hledání";
 "Keine sichere Verbindung" = "Připojení není zabezpečené";
 "Keine Änderungen zum Stashen." = "Nejsou žádné změny k uložení do stashe.";
-"Kitty-Tastaturprotokoll" = "Protokol klávesnice Kitty";
 "Klammerpaare einfärben" = "Obarvit páry závorek";
 "Kleiner" = "Menší";
 "Kommentar für Claude (optional)" = "Komentář pro Claude (volitelný)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Tržiště";
 "Maximal" = "Maximální";
 "Mehr als {} Treffer — Suche eingrenzen" = "Výsledky: více než {} — zpřesněte hledání";
-"Mehrere Einträge durch Leerzeichen trennen." = "Více položek oddělte mezerami.";
 "Mehrere Konten verwenden" = "Používat více účtů";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Víceřádkové vložení nejprve zobrazit";
 "Meine behalten" = "Ponechat moji verzi";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Jen dotazy";
 "Nur ganze Wörter" = "Pouze celá slova";
 "Nur lesen" = "Jen pro čtení";
-"Nur planen" = "Jen plánovat";
 "Nutzung {}:{}{}" = "Využití ({}):{}{}";
 "Nutzungsgrenze erreicht" = "Limit využití vyčerpán";
 "Nutzungslimit {} erreicht{}" = "Limit využití ({}) vyčerpán{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode uloží povolení, když požadavek povolíte vždy.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode spravuje své pluginy v opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "Funkce OpenType:";
 "Ordner" = "Složka";
 "Ordner auf diesem Mac …" = "Složka na tomto Macu…";
 "Ordner dort (leer: Home-Ordner)" = "Složka tam (prázdné: domovská složka)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Místo toho napsat: {}";
 "Status" = "Stav";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Řídicí znaky v terminálu působí jako stisky kláves.";
+"Sticky Scroll" = "Pevné posouvání";
 "Stopp" = "Zastavit";
 "Stoppen" = "Zastavit";
 "Strich" = "Svislá čára";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Text ze zdroje {}";
 "Textmarker" = "Zvýraznit";
 "Thread öffnen" = "Otevřít vlákno";
-"Tiefe:" = "Hloubka:";
 "Tiefgestellt" = "Dolní index";
 "Tipp" = "Tip";
 "Titel" = "Název";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Nespuštěno žádným testem; soubor se mezitím změnil";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Odhlásit se z {}? Běžící relace ve všech panelech skončí.";
 "Vor dem Schließen laufender Programme fragen" = "Před zavřením běžících programů se zeptat";
-"Vor Änderungen fragen" = "Ptát se před změnami";
 "Voreinstellung" = "Výchozí";
 "Vorgang abbrechen" = "Přerušit operaci";
 "Vorgang abbrechen …" = "Přerušit operaci…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Výsledky nástrojů";
 "Wichtig" = "Důležité";
 "Widerrufen" = "Odvolat";
-"Wie beim Agenten" = "Jak má agent";
-"Wie das Modell" = "Jak má model";
 "Wie das System" = "Podle systému";
 "Wie der Anbieter" = "Podle poskytovatele";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Není známo, jak jsou uspořádány webové stránky {}. U vlastního serveru GitHub nebo GitLab pomůže pravidlo hostitele v nastavení CI.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Účinek";
 "Wo arbeitet der neue Arbeitsbereich?" = "Kde nový pracovní prostor pracuje?";
 "Wochenlimit" = "Týdenní limit";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "S čím nové relace začínají, dokud v panelu nezvolíš něco jiného. Prázdná pole nechávají volbu na nastavení agenta.";
 "Worauf soll der Review achten?" = "Na co se má revize zaměřit?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "řádek {} požadavku";
 "Zeilen" = "řádků";
 "Zeilen (inklusive Kopfzeile):" = "Řádky (včetně záhlaví):";
-"Zeilen je Sitzung:" = "Řádků na relaci:";
 "Zeilen {}–{}" = "řádky {}–{}";
 "Zeilenhöhe:" = "Výška řádku:";
 "Zeitlimit (s)" = "Časový limit (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "„{}“ obsahuje neuložené změny.";
 "„{}“ in den Papierkorb legen?" = "Přesunout „{}“ do koše?";
 "„{}“ ist kein gültiger Branch-Name." = "„{}“ není platný název větve.";
-"„{}“ ist keine Achse wie wght=450." = "„{}“ není osa jako wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}“ není proměnná jako NAME=hodnota.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}“ není číslo od {} do {}.";
 "„{}“ ist keine http- oder https-Adresse." = "„{}“ není adresa http ani https.";

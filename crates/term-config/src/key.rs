@@ -98,7 +98,6 @@ keys! {
     FONT_SIZE = ["font", "size"] in 6.0..=72.0;
     FONT_LIGATURES = ["font", "ligatures"];
     FONT_FEATURES = ["font", "features"];
-    FONT_VARIATIONS = ["font", "variations"];
     FONT_LINE_HEIGHT = ["font", "line_height"] in 0.5..=3.0;
     THEME_LIGHT = ["theme", "light"];
     THEME_DARK = ["theme", "dark"];
@@ -110,7 +109,6 @@ keys! {
     TERMINAL_OPTION_AS_META = ["terminal", "option_as_meta"];
     TERMINAL_COPY_ON_SELECT = ["terminal", "copy_on_select"];
     TERMINAL_ALLOW_CLIPBOARD_READ = ["terminal", "allow_clipboard_read"];
-    TERMINAL_KITTY_KEYBOARD = ["terminal", "kitty_keyboard"];
     TERMINAL_SHELL_INTEGRATION = ["terminal", "shell_integration"];
     TERMINAL_SSH_INTEGRATION = ["terminal", "ssh_integration"];
     TERMINAL_BLOCKS = ["terminal", "blocks"];
@@ -123,13 +121,6 @@ keys! {
     INPUT_UNDERLINE_ERRORS = ["input", "underline_errors"];
     AGENT_FONT_SIZE = ["agent", "font_size"] in 10.0..=24.0;
     AGENT_ACCOUNTS = ["agent", "accounts"];
-    AGENT_CLAUDE_PERMISSION_MODE = ["agent", "claude", "permission_mode"];
-    AGENT_CLAUDE_MODEL = ["agent", "claude", "model"];
-    AGENT_CLAUDE_EFFORT = ["agent", "claude", "effort"];
-    AGENT_CODEX_APPROVAL = ["agent", "codex", "approval"];
-    AGENT_CODEX_MODEL = ["agent", "codex", "model"];
-    AGENT_CODEX_EFFORT = ["agent", "codex", "effort"];
-    AGENT_OPENCODE_MODEL = ["agent", "opencode", "model"];
     BROWSER_SEARCH_ENGINE = ["browser", "search_engine"];
     EDITOR_FONT_SIZE = ["editor", "font_size"] in 8.0..=36.0;
     EDITOR_VIM = ["editor", "vim"];
@@ -137,6 +128,7 @@ keys! {
     EDITOR_SHOW_WHITESPACE = ["editor", "show_whitespace"];
     EDITOR_WRAP = ["editor", "wrap"];
     EDITOR_BRACKET_COLORS = ["editor", "bracket_colors"];
+    EDITOR_STICKY_SCROLL = ["editor", "sticky_scroll"];
     FILES_SHOW_IGNORED = ["files", "show_ignored"];
     DICTATION_MODE = ["dictation", "mode"];
     DICTATION_LOCAL_MODEL = ["dictation", "local_model"];
@@ -207,7 +199,6 @@ pub(crate) mod tests {
     pub(crate) fn full() -> toml::Value {
         let mut config = Config::default();
         config.font.features = vec!["ss01".into()];
-        config.font.variations.insert("wght".into(), 450.0);
         config.keys.insert("cmd+j".into(), "find".into());
         toml::Value::try_from(config).unwrap()
     }

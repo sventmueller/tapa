@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Parçayı Hazırlıktan Çıkar";
 "Abschnitt {} von {} in {} annehmen" = "Parça {} / {} Kabul Et ({} içinde)";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Parça {} / {}: eski satırlar {}. satırdan, yeni satırlar {}. satırdan itibaren";
-"Achsen:" = "Eksenler:";
 "Adresse" = "Adres";
 "Adresse des Links:" = "Bağlantı adresi:";
 "Adresse für andere Sitzungen" = "Diğer oturumlar için adres";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Giriş Bilgilerini Doldur: “{}”";
 "Anmeldung nötig" = "Giriş Gerekli";
 "Annehmen" = "Kabul Et";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Ekranın oranı, 0,1 ile 1 arası";
 "Anthropic-kompatibel" = "Anthropic uyumlu";
 "Antwort" = "Yanıt";
 "Antwort kopieren" = "Yanıtı Kopyala";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Dal ve Çalışma Ağaçları";
 "Branch wechseln oder anlegen" = "Dal değiştir veya oluştur";
 "Branch wird gewechselt …" = "Dal değiştiriliyor…";
-"Breite:" = "Genişlik:";
 "Breite: {}" = "Genişlik: {}";
 "Browser" = "Tarayıcı";
 "Browser: {}" = "Tarayıcı: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Sohbet artık Mac’te yok.";
 "Den letzten Zug zurücknehmen?" = "Son tur geri alınsın mı?";
 "Den {} Server auf {} hat jemand anderes installiert" = "{} Sunucusu Başkası Tarafından Yüklendi: {}";
-"Denkaufwand:" = "Çaba:";
 "Denken" = "Düşünme";
 "Denkt …" = "Düşünüyor…";
 "Denktiefe" = "Düşünme Derinliği";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "“{}” adlı bir profil yok.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "İleti yazılabilecek bir değişiklik yok.";
 "Es gibt schon ein Profil „{}“." = "“{}” adlı bir profil zaten var.";
-"Etwa {}" = "Örneğin {}";
 "Experimentell" = "Deneysel";
 "Experimentelle Funktionen" = "Deneysel Özellikler";
 "Experimentelle Funktionen ein- und ausschalten" = "Deneysel özellikleri açma ve kapatma";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "{} için izin";
 "Freigabemodus" = "İzin Modu";
 "Freigabemodus nicht gewechselt" = "İzin Modu Değiştirilmedi";
-"Freigaben:" = "İzinler:";
 "Freigeben" = "Onayla";
 "Freigegeben" = "Onaylandı";
 "Fremder Inhalt" = "Dış İçerik";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "{} adresinde şu kodu girin: {}. “Kodu Kopyala ve Aç” kodu panoya koyar ve sayfayı tarayıcıda açar.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "{} kodunu telefonunuzdaki Codex’e girin. Kod {} saatine kadar geçerli.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Yukarıya bir adres veya arama sözcükleri girin.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Her tuşu değiştirici tuşlarıyla birlikte Neovim gibi programlara iletir.";
 "Gilt ab dem nächsten Sitzungsstart" = "Sonraki oturum başlangıcından itibaren geçerli";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Sonraki oturum başlangıcından itibaren geçerli; ACP sunucuların durumunu bildirmez.";
 "Gilt bis zum Ende dieser Sitzung." = "Bu oturumun sonuna kadar geçerlidir.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hook’lar";
 "Host oder Benutzer ungültig" = "Geçersiz sunucu veya kullanıcı";
 "Host, aus ~/.ssh/config oder eine Adresse" = "~/.ssh/config içinden sunucu veya bir adres";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Çevreleyen blokların başlık satırlarını düzenleyicinin üstünde tutar.";
 "Höre zu …" = "Dinleniyor…";
 "Idee" = "Fikir";
 "Ignorieren" = "Yok Say";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Son Arama Yok";
 "Keine sichere Verbindung" = "Güvenli Bağlantı Yok";
 "Keine Änderungen zum Stashen." = "Stash’lenecek değişiklik yok.";
-"Kitty-Tastaturprotokoll" = "Kitty klavye protokolü";
 "Klammerpaare einfärben" = "Ayraç çiftlerini renklendir";
 "Kleiner" = "Daha Küçük";
 "Kommentar für Claude (optional)" = "Claude için yorum (isteğe bağlı)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Pazar Yerleri";
 "Maximal" = "Maksimum";
 "Mehr als {} Treffer — Suche eingrenzen" = "{} sonuçtan fazla — aramayı daraltın";
-"Mehrere Einträge durch Leerzeichen trennen." = "Birden çok girişi boşlukla ayırın.";
 "Mehrere Konten verwenden" = "Birden Fazla Hesap Kullan";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Çok satırlı yapıştırmaları önce göster";
 "Meine behalten" = "Benimkini Koru";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Yalnızca Sor";
 "Nur ganze Wörter" = "Yalnızca Tam Sözcükler";
 "Nur lesen" = "Salt Okunur";
-"Nur planen" = "Yalnızca planla";
 "Nutzung {}:{}{}" = "Kullanım {}:{}{}";
 "Nutzungsgrenze erreicht" = "Kullanım sınırına ulaşıldı";
 "Nutzungslimit {} erreicht{}" = "Kullanım sınırına ulaşıldı: {}{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "Bir isteğe her zaman izin verdiğinizde OpenCode bir izin kaydeder.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode eklentilerini opencode.json dosyasında yönetir.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType özellikleri:";
 "Ordner" = "Klasör";
 "Ordner auf diesem Mac …" = "Bu Mac’teki Klasör…";
 "Ordner dort (leer: Home-Ordner)" = "Oradaki klasör (boş: ana klasör)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Bunun yerine yazın: {}";
 "Status" = "Durum";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Denetim karakterleri terminalde tuş basışı gibi davranır.";
+"Sticky Scroll" = "Yapışkan Kaydırma";
 "Stopp" = "Durdur";
 "Stoppen" = "Durdur";
 "Strich" = "Çubuk";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "{} sitesinden metin";
 "Textmarker" = "Vurgula";
 "Thread öffnen" = "Sohbeti Aç";
-"Tiefe:" = "Derinlik:";
 "Tiefgestellt" = "İndis";
 "Tipp" = "İpucu";
 "Titel" = "Başlık";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Hiçbir test tarafından çalıştırılmadı; dosya o zamandan beri değişti";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Çıkış yapılsın mı: {}? Tüm sekmelerdeki çalışan oturumlar sona erer.";
 "Vor dem Schließen laufender Programme fragen" = "Çalışan programları kapatmadan önce sor";
-"Vor Änderungen fragen" = "Değişikliklerden önce sor";
 "Voreinstellung" = "Saptanmış";
 "Vorgang abbrechen" = "İşlemi Durdur";
 "Vorgang abbrechen …" = "İşlemi Durdur…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Araç sonuçları";
 "Wichtig" = "Önemli";
 "Widerrufen" = "Geri Al";
-"Wie beim Agenten" = "Ajandaki gibi";
-"Wie das Modell" = "Modeldeki gibi";
 "Wie das System" = "Sistemle Aynı";
 "Wie der Anbieter" = "Sağlayıcıya Göre";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Şu sunucunun web sayfalarının yapısı bilinmiyor: {}. Kendi GitHub veya GitLab sunucunuz için CI ayarlarındaki bir ana makine kuralı yardımcı olur.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Etki";
 "Wo arbeitet der neue Arbeitsbereich?" = "Yeni çalışma alanı nerede çalışacak?";
 "Wochenlimit" = "Haftalık sınır";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Sekmede başka bir şey seçene kadar yeni oturumların neyle başladığı. Boş alanlar seçimi ajanın kendi ayarlarına bırakır.";
 "Worauf soll der Review achten?" = "İnceleme neye dikkat etmeli?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "isteğin {}. satırı";
 "Zeilen" = "satır";
 "Zeilen (inklusive Kopfzeile):" = "Satırlar (başlık satırı dahil):";
-"Zeilen je Sitzung:" = "Oturum başına satır:";
 "Zeilen {}–{}" = "satır {}–{}";
 "Zeilenhöhe:" = "Satır yüksekliği:";
 "Zeitlimit (s)" = "Zaman Sınırı (sn)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "“{}” belgesinde kaydedilmemiş değişiklikler var.";
 "„{}“ in den Papierkorb legen?" = "“{}” Çöp Sepeti’ne taşınsın mı?";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” geçerli bir dal adı değil.";
-"„{}“ ist keine Achse wie wght=450." = "“{}”, wght=450 biçiminde bir eksen değil.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}”, NAME=değer biçiminde bir değişken değil.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}”, {} ile {} arasında bir sayı değil.";
 "„{}“ ist keine http- oder https-Adresse." = "“{}” bir http veya https adresi değil.";

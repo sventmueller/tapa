@@ -1,11 +1,9 @@
 /* Japanese interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1ではテーマの色がそのまま使われます。4.5は読みやすいテキストの基準値です。";
-"Achsen:" = "軸：";
 "Agenten" = "エージェント";
 "Aktive Sitzung oder Benutzerordner" = "アクティブなセッションまたはホームフォルダ";
 "Allgemein" = "一般";
 "Allgemeine Einstellungen" = "一般設定";
-"Anteil am Bildschirm, von 0,1 bis 1" = "画面に対する割合（0.1〜1）";
 "Arbeitsbereich umbenennen" = "ワークスペース名を変更";
 "Auch den Verlauf, verschlüsselt" = "スクロールバックも（暗号化）";
 "Aufnehmen" = "記録";
@@ -24,7 +22,6 @@
 "Block auswählen" = "ブロックを選択";
 "Block ein-/ausklappen" = "ブロックを折りたたむ/展開";
 "Block" = "ブロック";
-"Breite:" = "幅：";
 "Cursor" = "カーソル";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "次に押したショートカットを使用します。Escapeでキャンセル";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "このファイルではプロファイルが[[profile]]テーブルとして記述されていません。テキストエディタで変更してください。";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "cmd+shift+t のようにショートカットを入力するか、「記録」をクリックして押します。複数ある場合はスペースで区切ります。";
 "Ein Profil braucht einen Namen." = "プロファイルには名前が必要です。";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "新規ウインドウはワークスペースのフォルダで、新規ペインはアクティブなセッションのフォルダで開始します。新規タブは常にそのワークスペースのフォルダで開始します。";
-"Eingabe" = "入力";
 "Eingabefeld ein-/ausblenden" = "入力フィールドの表示/非表示";
 "Einstellungen neu laden" = "設定を再読み込み";
 "Einstellungen …" = "設定…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "一般設定から継承";
 "Geerbt von „{}“" = "「{}」から継承";
 "Geerbt: {}" = "継承：{}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "すべてのキーを修飾キーとともに Neovim などのプログラムに渡します。";
 "Größe:" = "サイズ：";
 "Größer" = "大きく";
 "Hell:" = "ライト：";
 "Im Texteditor öffnen" = "テキストエディタで開く";
 "Kein Kürzel" = "ショートカットなし";
 "Keine" = "なし";
-"Kitty-Tastaturprotokoll" = "Kittyキーボードプロトコル";
 "Kleiner" = "小さく";
 "Lesezeichen setzen/entfernen" = "ブックマークを設定/解除";
 "Letzter Tab" = "最後のタブ";
@@ -77,7 +71,6 @@
 "Links" = "左";
 "Login-Shell" = "ログインシェル";
 "Löschen" = "削除";
-"Mehrere Einträge durch Leerzeichen trennen." = "複数の項目はスペースで区切ります。";
 "Mehrzeiliges Einsetzen vorher zeigen" = "複数行のペーストを先に表示";
 "Mindestkontrast:" = "最低コントラスト：";
 "Mit Eingabefeld" = "入力フィールドあり";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "新規タブ";
 "Neues Fenster" = "新規ウインドウ";
 "Neues Profil" = "新規プロファイル";
-"Nur planen" = "計画のみ";
 "Nächsten Arbeitsbereich zeigen" = "次のワークスペースを表示";
 "Nächsten Bereich auswählen" = "次のペインを選択";
 "Nächsten Tab zeigen" = "次のタブを表示";
 "Nächster Prompt" = "次のプロンプト";
 "Nächstes Lesezeichen" = "次のブックマーク";
 "Oben" = "上";
-"OpenType-Features:" = "OpenType機能：";
 "Ordner übernehmen:" = "フォルダを引き継ぐ：";
 "Ordner:" = "フォルダ：";
 "Originalgröße" = "実際のサイズ";
@@ -136,7 +127,6 @@
 "Tab schließen" = "タブを閉じる";
 "Tastatur:" = "キーボード：";
 "Tastenkürzel" = "ショートカット";
-"Tiefe:" = "奥行き：";
 "Trennlinie nach links" = "区切り線を左へ移動";
 "Trennlinie nach oben" = "区切り線を上へ移動";
 "Trennlinie nach rechts" = "区切り線を右へ移動";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "スクロールバックの行数：";
 "Vim-Tasten im Eingabefeld" = "入力フィールドでVimのキー操作を使用";
 "Vor dem Schließen laufender Programme fragen" = "実行中のプログラムを閉じる前に確認";
-"Vor Änderungen fragen" = "変更前に確認";
 "Vorherigen Arbeitsbereich zeigen" = "前のワークスペースを表示";
 "Vorherigen Bereich auswählen" = "前のペインを選択";
 "Vorherigen Tab zeigen" = "前のタブを表示";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "次を検索";
 "Wiederherstellen:" = "復元：";
 "Zeile des Cursors hervorheben" = "カーソルのある行をハイライト";
-"Zeilen je Sitzung:" = "セッションごとの行数:";
 "Zeilen" = "行";
 "Zeilenhöhe:" = "行の高さ：";
 "Zum Anfang" = "先頭へスクロール";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{}は「{}」に割り当てられました（以前は「{}」）。";
 "{} ist mehrfach belegt: {}" = "{}が複数に割り当てられています：{}";
 "{}: {}" = "{}：{}";
-"„{}“ ist keine Achse wie wght=450." = "「{}」はwght=450のような軸の指定ではありません。";
 "„{}“ ist keine Variable wie NAME=Wert." = "「{}」はNAME=値のような変数ではありません。";
 "„{}“ ist keine Zahl von {} bis {}." = "「{}」は{}から{}までの数値ではありません。";
 "„{}“: {}" = "「{}」：{}";
@@ -220,11 +207,8 @@
 "Diktat" = "音声入力";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "この {} のビルドには音声入力が含まれていません。";
 "Bereit · {}" = "準備完了 · {}";
-"Denkaufwand:" = "推論の深さ:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "エディタはフォーマッタも言語サーバも起動しません。未保存テキストのバックアップは暗号化されます。";
 "Die Regel ließ sich nicht entfernen." = "ルールを削除できませんでした。";
-"Etwa {}" = "例: {}";
-"Freigaben:" = "許可:";
 "Gespeicherte Regeln von Claude" = "Claude の保存済みルール";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "信頼されていないワークスペースでは、エージェントはプロジェクトのフック、MCP サーバ、設定を読み込みません。";
 "Kein Profil" = "プロファイルなし";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "見つかりません";
 "Regel entfernen" = "ルールを削除";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "プロジェクトで「常に許可」により Claude に許可した内容です。ACP エージェントはルールを自身で保存し、App からは表示も削除もできません。";
-"Wie beim Agenten" = "エージェントの設定どおり";
-"Wie das Modell" = "モデルの設定どおり";
 "Wird gesucht …" = "検索中 …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "タブで別のものを選ぶまで、新しいセッションが何で始まるか。空欄の項目はエージェント自身の設定に任せます。";
 "Erscheinungsbild:" = "外観:";
 "Wie das System" = "システムと同じ";
 "Hell" = "ライト";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "入力中に候補リストを開く";
 "3D-Ansicht wechseln" = "3Dビューを切り替え";
 "Abgleich:" = "同期:";
-"Extra hoch" = "非常に高い";
-"Hoch" = "高";
-"Im Projekt arbeiten" = "プロジェクト内で作業";
-"Maximal" = "最大";
 "Mehrere Konten verwenden" = "複数のアカウントを使用";
-"Minimal" = "最小";
 "Mit der iPhone-App verbinden" = "iPhone アプリと接続";
-"Mittel" = "中";
-"Niedrig" = "低";
-"Nur lesen" = "読み取り専用";
 "Schriftgrößen" = "フォントサイズ";
-"Voller Zugriff" = "フルアクセス";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "お使いのMacが同期用に共有するiCloud Drive内のフォルダを選択してください。";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "iCloud アカウントを通じてこの Mac のワークスペースを iPhone アプリに表示し、そのコマンドを受け付けます。オフにすると、この Mac は iCloud に何も書き込みません。";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "ツールバーにアカウントメニューを表示し、ClaudeとCodexについて自分のサインイン、ほかのサブスクリプション、APIキーを切り替えられるようにします。新しいスレッドは選択したアカウントで実行されます。";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "変更を受け入れる";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "iCloud Driveを使ってほかのMacと同期";
+"Sticky Scroll" = "固定スクロール";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "周囲のブロックの見出し行をエディタの上部に表示し続けます。";

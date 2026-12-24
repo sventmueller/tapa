@@ -47,6 +47,14 @@ pub(super) fn pane(fields: &Fields) -> Retained<NSView> {
         t("Klammerpaare einfärben"),
         flag(|c| c.editor.bracket_colors, key::EDITOR_BRACKET_COLORS),
     );
+    check_row(
+        fields,
+        &mut form,
+        "",
+        t("Sticky Scroll"),
+        flag(|c| c.editor.sticky_scroll, key::EDITOR_STICKY_SCROLL),
+    );
+    form.hint(t("Hält die Kopfzeilen der umgebenden Blöcke oben im Editor."));
     form.gap();
     check_row(
         fields,

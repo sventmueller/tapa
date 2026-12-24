@@ -1,11 +1,9 @@
 /* Polish interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 pozostawia kolory motywu bez zmian; 4,5 to próg czytelności tekstu.";
-"Achsen:" = "Osie:";
 "Agenten" = "Agenty";
 "Aktive Sitzung oder Benutzerordner" = "Aktywna sesja lub folder domowy";
 "Allgemein" = "Ogólne";
 "Allgemeine Einstellungen" = "Ustawienia ogólne";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Część ekranu, od 0,1 do 1";
 "Arbeitsbereich umbenennen" = "Zmień nazwę obszaru roboczego";
 "Auch den Verlauf, verschlüsselt" = "Także historię, zaszyfrowaną";
 "Aufnehmen" = "Nagraj";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Zaznacz blok";
 "Block ein-/ausklappen" = "Zwiń/rozwiń blok";
 "Block" = "Blok";
-"Breite:" = "Szerokość:";
 "Cursor" = "Kursor";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Przejmij następny naciśnięty skrót; Escape anuluje";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Plik nie zapisuje profili jako tabel [[profile]]; zmień je w edytorze tekstu.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Wpisz skrót, np. cmd+shift+t, lub kliknij „Nagraj” i naciśnij go; kilka skrótów oddziel spacjami.";
 "Ein Profil braucht einen Namen." = "Profil musi mieć nazwę.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Nowe okno zaczyna w folderze obszaru roboczego, nowy panel w folderze aktywnej sesji. Nowe karty zawsze zaczynają w folderze swojego obszaru roboczego.";
-"Eingabe" = "Wprowadzanie";
 "Eingabefeld ein-/ausblenden" = "Pokaż/ukryj pole wprowadzania";
 "Einstellungen neu laden" = "Wczytaj ponownie ustawienia";
 "Einstellungen …" = "Ustawienia…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Odziedziczone z ustawień ogólnych";
 "Geerbt von „{}“" = "Odziedziczone z profilu „{}”";
 "Geerbt: {}" = "Odziedziczone: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Przekazuje każdy klawisz wraz z modyfikatorami do programów takich jak Neovim.";
 "Größe:" = "Rozmiar:";
 "Größer" = "Większy";
 "Hell:" = "Jasny:";
 "Im Texteditor öffnen" = "Otwórz w edytorze tekstu";
 "Kein Kürzel" = "Brak skrótu";
 "Keine" = "Żaden";
-"Kitty-Tastaturprotokoll" = "Protokół klawiatury Kitty";
 "Kleiner" = "Mniejszy";
 "Lesezeichen setzen/entfernen" = "Dodaj/usuń zakładkę";
 "Letzter Tab" = "Ostatnia karta";
@@ -77,7 +71,6 @@
 "Links" = "Lewo";
 "Login-Shell" = "Powłoka logowania";
 "Löschen" = "Usuń";
-"Mehrere Einträge durch Leerzeichen trennen." = "Kilka wpisów oddziel spacjami.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Najpierw pokazuj wklejanie wielu wierszy";
 "Mindestkontrast:" = "Minimalny kontrast:";
 "Mit Eingabefeld" = "Z polem wprowadzania";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Nowa karta";
 "Neues Fenster" = "Nowe okno";
 "Neues Profil" = "Nowy profil";
-"Nur planen" = "Tylko planuj";
 "Nächsten Arbeitsbereich zeigen" = "Pokaż następny obszar roboczy";
 "Nächsten Bereich auswählen" = "Zaznacz następny panel";
 "Nächsten Tab zeigen" = "Pokaż następną kartę";
 "Nächster Prompt" = "Następny znak zachęty";
 "Nächstes Lesezeichen" = "Następna zakładka";
 "Oben" = "Góra";
-"OpenType-Features:" = "Funkcje OpenType:";
 "Ordner übernehmen:" = "Przejmij folder:";
 "Ordner:" = "Folder:";
 "Originalgröße" = "Rzeczywisty rozmiar";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Zamknij kartę";
 "Tastatur:" = "Klawiatura:";
 "Tastenkürzel" = "Skróty klawiszowe";
-"Tiefe:" = "Głębokość:";
 "Trennlinie nach links" = "Przesuń separator w lewo";
 "Trennlinie nach oben" = "Przesuń separator w górę";
 "Trennlinie nach rechts" = "Przesuń separator w prawo";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Wiersze historii:";
 "Vim-Tasten im Eingabefeld" = "Klawisze Vim w polu wprowadzania";
 "Vor dem Schließen laufender Programme fragen" = "Pytaj przed zamknięciem działających programów";
-"Vor Änderungen fragen" = "Pytaj przed zmianami";
 "Vorherigen Arbeitsbereich zeigen" = "Pokaż poprzedni obszar roboczy";
 "Vorherigen Bereich auswählen" = "Zaznacz poprzedni panel";
 "Vorherigen Tab zeigen" = "Pokaż poprzednią kartę";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Znajdź następny";
 "Wiederherstellen:" = "Przywróć:";
 "Zeile des Cursors hervorheben" = "Wyróżniaj wiersz kursora";
-"Zeilen je Sitzung:" = "Wierszy na sesję:";
 "Zeilen" = "wierszy";
 "Zeilenhöhe:" = "Wysokość wiersza:";
 "Zum Anfang" = "Przewiń na początek";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} jest teraz przypisany do akcji „{}” zamiast „{}”.";
 "{} ist mehrfach belegt: {}" = "{} jest przypisany wielokrotnie: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "„{}” nie jest osią w rodzaju wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}” nie jest zmienną w rodzaju NAME=wartość.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}” nie jest liczbą od {} do {}.";
 "„{}“: {}" = "„{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Dyktowanie";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Ta wersja {} została zbudowana bez dyktowania.";
 "Bereit · {}" = "Gotowe · {}";
-"Denkaufwand:" = "Wysiłek:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Edytor nie uruchamia żadnego formatera ani serwera języka; kopie zapasowe niezapisanych tekstów są szyfrowane.";
 "Die Regel ließ sich nicht entfernen." = "Nie udało się usunąć reguły.";
-"Etwa {}" = "Na przykład {}";
-"Freigaben:" = "Uprawnienia:";
 "Gespeicherte Regeln von Claude" = "Zapisane reguły Claude’a";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "W niezaufanym obszarze roboczym agenty nie wczytują hooków, serwerów MCP ani ustawień projektu.";
 "Kein Profil" = "Brak profilu";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Nie znaleziono";
 "Regel entfernen" = "Usuń regułę";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Na co pozwoliłeś Claude’owi w projekcie przyciskiem „Zawsze zezwalaj”. Agenty ACP sami przechowują swoje reguły, tam gdzie aplikacja nie może ich ani zobaczyć, ani usunąć.";
-"Wie beim Agenten" = "Jak u agenta";
-"Wie das Modell" = "Jak w modelu";
 "Wird gesucht …" = "Wyszukiwanie …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Od czego zaczynają nowe sesje, dopóki na karcie nie wybierzesz czegoś innego. Puste pola zostawiają wybór ustawieniom agenta.";
 "Erscheinungsbild:" = "Wygląd:";
 "Wie das System" = "Jak system";
 "Hell" = "Jasny";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Otwieraj listę podpowiedzi podczas pisania";
 "3D-Ansicht wechseln" = "Przełącz widok 3D";
 "Abgleich:" = "Synchronizacja:";
-"Extra hoch" = "Bardzo wysoka";
-"Hoch" = "Wysoka";
-"Im Projekt arbeiten" = "Praca w projekcie";
-"Maximal" = "Maksymalna";
 "Mehrere Konten verwenden" = "Używaj wielu kont";
-"Minimal" = "Minimalny";
 "Mit der iPhone-App verbinden" = "Połącz z aplikacją na iPhone'a";
-"Mittel" = "Średnia";
-"Niedrig" = "Niska";
-"Nur lesen" = "Tylko odczyt";
 "Schriftgrößen" = "Rozmiary czcionki";
-"Voller Zugriff" = "Pełny dostęp";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Wybierz folder na iCloud Drive, który twoje Maki udostępniają do synchronizacji.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Pokazuje aplikacji na iPhone'a obszary robocze tego Maca przez Twoje konto iCloud i przyjmuje jej polecenia. Po wyłączeniu ten Mac nie zapisuje już niczego w iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Pokazuje na pasku narzędzi menu kont, w którym przełączasz Claude i Codex między własnym logowaniem, kolejnymi subskrypcjami i kluczami API. Nowe wątki działają na wybranym koncie.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Akceptuj zmiany";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synchronizuj z moimi innymi Macami przez iCloud Drive";
+"Sticky Scroll" = "Przyklejone przewijanie";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Trzyma wiersze nagłówków otaczających bloków u góry edytora.";

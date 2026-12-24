@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Nyahstage Hunk";
 "Abschnitt {} von {} in {} annehmen" = "Terima hunk {} daripada {} dalam {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Hunk {} daripada {}: baris lama dari {}, baris baharu dari {}";
-"Achsen:" = "Paksi:";
 "Adresse" = "Alamat";
 "Adresse des Links:" = "Alamat pautan:";
 "Adresse für andere Sitzungen" = "Alamat untuk sesi lain";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Isi Butiran Daftar Masuk untuk “{}”";
 "Anmeldung nötig" = "Perlu Daftar Masuk";
 "Annehmen" = "Terima";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Bahagian skrin, dari 0.1 hingga 1";
 "Anthropic-kompatibel" = "Serasi dengan Anthropic";
 "Antwort" = "Balasan";
 "Antwort kopieren" = "Salin Jawapan";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Cawangan dan Worktree";
 "Branch wechseln oder anlegen" = "Tukar atau cipta branch";
 "Branch wird gewechselt …" = "Menukar branch…";
-"Breite:" = "Lebar:";
 "Breite: {}" = "Lebar: {}";
 "Browser" = "Pelayar";
 "Browser: {}" = "Pelayar: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Thread itu tidak lagi wujud pada Mac.";
 "Den letzten Zug zurücknehmen?" = "Buat asal giliran terakhir?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Pelayan {} pada {} Dipasang oleh Orang Lain";
-"Denkaufwand:" = "Usaha:";
 "Denken" = "Berfikir";
 "Denkt …" = "Sedang berfikir…";
 "Denktiefe" = "Kedalaman pemikiran";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Tiada profil “{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Tiada perubahan yang boleh dijadikan mesej.";
 "Es gibt schon ein Profil „{}“." = "Profil “{}” sudah wujud.";
-"Etwa {}" = "Contohnya {}";
 "Experimentell" = "Eksperimen";
 "Experimentelle Funktionen" = "Ciri Eksperimen";
 "Experimentelle Funktionen ein- und ausschalten" = "Hidupkan dan matikan ciri eksperimen";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Keizinan untuk {}";
 "Freigabemodus" = "Mod Keizinan";
 "Freigabemodus nicht gewechselt" = "Mod Keizinan Tidak Ditukar";
-"Freigaben:" = "Kebenaran:";
 "Freigeben" = "Luluskan";
 "Freigegeben" = "Diluluskan";
 "Fremder Inhalt" = "Kandungan Luaran";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Di {}, masukkan kod {}. “Salin Kod dan Buka” meletakkannya pada papan keratan dan membuka halaman dalam pelayar.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Masukkan kod {} dalam Codex pada telefon anda. Kod sah sehingga {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Masukkan alamat atau perkataan carian di atas.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Menghantar setiap kekunci bersama pengubah suainya kepada program seperti Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Berkuat kuasa apabila sesi seterusnya bermula";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Berkuat kuasa apabila sesi seterusnya bermula; ACP tidak melaporkan keadaan pelayan.";
 "Gilt bis zum Ende dieser Sitzung." = "Berkuat kuasa sehingga akhir sesi ini.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hook";
 "Host oder Benutzer ungültig" = "Hos atau pengguna tidak sah";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Hos daripada ~/.ssh/config atau alamat";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Mengekalkan baris pengepala blok di sekeliling di bahagian atas editor.";
 "Höre zu …" = "Mendengar…";
 "Idee" = "Idea";
 "Ignorieren" = "Abaikan";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Tiada Carian Terkini";
 "Keine sichere Verbindung" = "Tiada Sambungan Selamat";
 "Keine Änderungen zum Stashen." = "Tiada perubahan untuk di-stash.";
-"Kitty-Tastaturprotokoll" = "Protokol papan kekunci Kitty";
 "Klammerpaare einfärben" = "Warnakan pasangan kurungan";
 "Kleiner" = "Lebih Kecil";
 "Kommentar für Claude (optional)" = "Ulasan untuk Claude (pilihan)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Pasaran";
 "Maximal" = "Maksimum";
 "Mehr als {} Treffer — Suche eingrenzen" = "Lebih daripada {} hasil — kecilkan carian";
-"Mehrere Einträge durch Leerzeichen trennen." = "Asingkan beberapa entri dengan ruang.";
 "Mehrere Konten verwenden" = "Gunakan Beberapa Akaun";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Tunjukkan tampalan berbilang baris dahulu";
 "Meine behalten" = "Kekalkan Milik Saya";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Tanya Sahaja";
 "Nur ganze Wörter" = "Perkataan Penuh Sahaja";
 "Nur lesen" = "Baca Sahaja";
-"Nur planen" = "Rancang sahaja";
 "Nutzung {}:{}{}" = "Penggunaan {}:{}{}";
 "Nutzungsgrenze erreicht" = "Had penggunaan dicapai";
 "Nutzungslimit {} erreicht{}" = "Had penggunaan {} dicapai{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode menyimpan keizinan apabila anda sentiasa membenarkan permintaan.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode mengurus pluginnya dalam opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "Ciri OpenType:";
 "Ordner" = "Folder";
 "Ordner auf diesem Mac …" = "Folder pada Mac Ini…";
 "Ordner dort (leer: Home-Ordner)" = "Folder di sana (kosong: folder rumah)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Taip sebaliknya: {}";
 "Status" = "Status";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Aksara kawalan bertindak seperti tekanan kekunci dalam terminal.";
+"Sticky Scroll" = "Sticky Scroll";
 "Stopp" = "Henti";
 "Stoppen" = "Henti";
 "Strich" = "Bar";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Teks daripada {}";
 "Textmarker" = "Serlahan";
 "Thread öffnen" = "Buka Thread";
-"Tiefe:" = "Kedalaman:";
 "Tiefgestellt" = "Subskrip";
 "Tipp" = "Petua";
 "Titel" = "Tajuk";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Tidak dijalankan oleh mana-mana ujian; fail telah berubah sejak itu";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Daftar keluar daripada {}? Sesi yang berjalan dalam semua tab akan tamat.";
 "Vor dem Schließen laufender Programme fragen" = "Tanya sebelum menutup program yang sedang berjalan";
-"Vor Änderungen fragen" = "Tanya sebelum perubahan";
 "Voreinstellung" = "Lalai";
 "Vorgang abbrechen" = "Batalkan Operasi";
 "Vorgang abbrechen …" = "Batalkan Operasi…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Hasil alat";
 "Wichtig" = "Penting";
 "Widerrufen" = "Buat Asal";
-"Wie beim Agenten" = "Seperti pada ejen";
-"Wie das Modell" = "Seperti pada model";
 "Wie das System" = "Sama seperti Sistem";
 "Wie der Anbieter" = "Lalai Penyedia";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Struktur halaman web {} tidak diketahui. Untuk pelayan GitHub atau GitLab anda sendiri, peraturan hos dalam seting CI boleh membantu.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Kesan";
 "Wo arbeitet der neue Arbeitsbereich?" = "Di manakah ruang kerja baharu bekerja?";
 "Wochenlimit" = "Had mingguan";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Perkara yang digunakan sesi baharu semasa bermula sehingga anda memilih yang lain dalam tab. Medan kosong menyerahkan pilihan kepada tetapan ejen.";
 "Worauf soll der Review achten?" = "Apakah yang perlu diberi perhatian oleh semakan?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "baris {} dalam permintaan";
 "Zeilen" = "baris";
 "Zeilen (inklusive Kopfzeile):" = "Baris (termasuk baris pengepala):";
-"Zeilen je Sitzung:" = "Baris setiap sesi:";
 "Zeilen {}–{}" = "baris {}–{}";
 "Zeilenhöhe:" = "Tinggi baris:";
 "Zeitlimit (s)" = "Had masa (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "“{}” mempunyai perubahan yang belum disimpan.";
 "„{}“ in den Papierkorb legen?" = "Pindahkan “{}” ke Sampah?";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” bukan nama branch yang sah.";
-"„{}“ ist keine Achse wie wght=450." = "“{}” bukan paksi seperti wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” bukan pemboleh ubah seperti NAME=nilai.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” bukan nombor dari {} hingga {}.";
 "„{}“ ist keine http- oder https-Adresse." = "“{}” bukan alamat http atau https.";

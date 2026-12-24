@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Вилучити фрагмент з індексу";
 "Abschnitt {} von {} in {} annehmen" = "Прийняти фрагмент {} з {} у {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Фрагмент {} з {}: старі рядки з {}, нові рядки з {}";
-"Achsen:" = "Осі:";
 "Adresse" = "Адреса";
 "Adresse des Links:" = "Адреса посилання:";
 "Adresse für andere Sitzungen" = "Адреса для інших сеансів";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Заповнити дані для входу на «{}»";
 "Anmeldung nötig" = "Потрібен вхід";
 "Annehmen" = "Прийняти";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Частка екрана, від 0,1 до 1";
 "Anthropic-kompatibel" = "Сумісний з Anthropic";
 "Antwort" = "Відповідь";
 "Antwort kopieren" = "Скопіювати відповідь";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Гілка і робочі дерева";
 "Branch wechseln oder anlegen" = "Перемкнути або створити гілку";
 "Branch wird gewechselt …" = "Перемикання гілки…";
-"Breite:" = "Ширина:";
 "Breite: {}" = "Ширина: {}";
 "Browser" = "Браузер";
 "Browser: {}" = "Браузер: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Чату на Mac більше не існує.";
 "Den letzten Zug zurücknehmen?" = "Скасувати останній хід?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Сервер {} на {} інсталював хтось інший";
-"Denkaufwand:" = "Зусилля:";
 "Denken" = "Міркування";
 "Denkt …" = "Міркує…";
 "Denktiefe" = "Глибина міркувань";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Профілю «{}» не існує.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Немає змін, про які можна написати повідомлення.";
 "Es gibt schon ein Profil „{}“." = "Профіль «{}» уже існує.";
-"Etwa {}" = "Наприклад, {}";
 "Experimentell" = "Експериментально";
 "Experimentelle Funktionen" = "Експериментальні функції";
 "Experimentelle Funktionen ein- und ausschalten" = "Увімкнення і вимкнення експериментальних функцій";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Дозвіл для {}";
 "Freigabemodus" = "Режим дозволів";
 "Freigabemodus nicht gewechselt" = "Режим дозволів не змінено";
-"Freigaben:" = "Дозволи:";
 "Freigeben" = "Затвердити";
 "Freigegeben" = "Затверджено";
 "Fremder Inhalt" = "Зовнішній вміст";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "На сторінці {} введіть код {}. «Скопіювати код і відкрити» кладе його в буфер обміну й відкриває сторінку в браузері.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Введіть код {} у Codex на телефоні. Він дійсний до {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Введіть угорі адресу або пошуковий запит.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Передає кожну клавішу з модифікаторами програмам на кшталт Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Діє з наступного запуску сеансу";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Діє з наступного запуску сеансу; ACP не повідомляє стан серверів.";
 "Gilt bis zum Ende dieser Sitzung." = "Діє до кінця цього сеансу.";
@@ -927,6 +920,7 @@
 "Hooks" = "Хуки";
 "Host oder Benutzer ungültig" = "Недійсний хост або користувач";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Хост із ~/.ssh/config або адреса";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Утримує рядки заголовків навколишніх блоків угорі редактора.";
 "Höre zu …" = "Слухаю…";
 "Idee" = "Ідея";
 "Ignorieren" = "Ігнорувати";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Немає недавніх пошуків";
 "Keine sichere Verbindung" = "Немає захищеного підключення";
 "Keine Änderungen zum Stashen." = "Немає змін для stash.";
-"Kitty-Tastaturprotokoll" = "Протокол клавіатури Kitty";
 "Klammerpaare einfärben" = "Розфарбовувати пари дужок";
 "Kleiner" = "Зменшити";
 "Kommentar für Claude (optional)" = "Коментар для Claude (необовʼязково)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Маркетплейси";
 "Maximal" = "Максимальна";
 "Mehr als {} Treffer — Suche eingrenzen" = "Результатів: понад {} — звузьте пошук";
-"Mehrere Einträge durch Leerzeichen trennen." = "Кілька записів розділяйте пробілами.";
 "Mehrere Konten verwenden" = "Використовувати кілька облікових записів";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Спершу показувати багаторядкове вставлення";
 "Meine behalten" = "Залишити мою";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Лише запитання";
 "Nur ganze Wörter" = "Лише цілі слова";
 "Nur lesen" = "Лише читання";
-"Nur planen" = "Лише планувати";
 "Nutzung {}:{}{}" = "Використання за {}:{}{}";
 "Nutzungsgrenze erreicht" = "Досягнуто ліміту використання";
 "Nutzungslimit {} erreicht{}" = "Досягнуто ліміту використання за {}{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode зберігає дозвіл, коли ви завжди дозволяєте запит.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode керує своїми плагінами в opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "Функції OpenType:";
 "Ordner" = "Папка";
 "Ordner auf diesem Mac …" = "Папка на цьому Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Папка там (порожньо: домашня папка)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Натомість ввести: {}";
 "Status" = "Стан";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "У терміналі керівні символи діють як натискання клавіш.";
+"Sticky Scroll" = "Закріплене прокручування";
 "Stopp" = "Зупинити";
 "Stoppen" = "Зупинити";
 "Strich" = "Вертикальна риска";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Текст із {}";
 "Textmarker" = "Виділення";
 "Thread öffnen" = "Відкрити чат";
-"Tiefe:" = "Глибина:";
 "Tiefgestellt" = "Підрядковий";
 "Tipp" = "Порада";
 "Titel" = "Назва";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Не виконано жодним тестом; відтоді файл змінився";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Вийти з {}? Запущені сеанси в усіх вкладках завершаться.";
 "Vor dem Schließen laufender Programme fragen" = "Запитувати перед закриттям запущених програм";
-"Vor Änderungen fragen" = "Питати перед змінами";
 "Voreinstellung" = "Типове";
 "Vorgang abbrechen" = "Перервати операцію";
 "Vorgang abbrechen …" = "Перервати операцію…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Результати інструментів";
 "Wichtig" = "Важливо";
 "Widerrufen" = "Відмінити";
-"Wie beim Agenten" = "Як в агента";
-"Wie das Modell" = "Як у моделі";
 "Wie das System" = "Як у системі";
 "Wie der Anbieter" = "Як у провайдера";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Невідомо, як побудовано вебсторінки {}. Для власного сервера GitHub або GitLab допоможе правило хоста в параметрах CI.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Дія";
 "Wo arbeitet der neue Arbeitsbereich?" = "Де працює новий робочий простір?";
 "Wochenlimit" = "Тижневий ліміт";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "З чим починаються нові сеанси, доки ви не виберете інше у вкладці. Порожні поля залишають вибір параметрам агента.";
 "Worauf soll der Review achten?" = "На що має звернути увагу перевірка?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "рядок {} запиту";
 "Zeilen" = "рядків";
 "Zeilen (inklusive Kopfzeile):" = "Рядки (разом із заголовком):";
-"Zeilen je Sitzung:" = "Рядків на сеанс:";
 "Zeilen {}–{}" = "рядки {}–{}";
 "Zeilenhöhe:" = "Висота рядка:";
 "Zeitlimit (s)" = "Ліміт часу (с)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "«{}» має незбережені зміни.";
 "„{}“ in den Papierkorb legen?" = "Перемістити «{}» у Смітник?";
 "„{}“ ist kein gültiger Branch-Name." = "«{}» не є допустимою назвою гілки.";
-"„{}“ ist keine Achse wie wght=450." = "«{}» — не вісь на зразок wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» — не змінна на зразок NAME=значення.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» — не число від {} до {}.";
 "„{}“ ist keine http- oder https-Adresse." = "«{}» не є адресою http чи https.";

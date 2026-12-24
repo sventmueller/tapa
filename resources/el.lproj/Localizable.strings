@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Unstage τμήματος";
 "Abschnitt {} von {} in {} annehmen" = "Αποδοχή τμήματος {} από {} στο {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Τμήμα {} από {}: παλιές γραμμές από {}, νέες γραμμές από {}";
-"Achsen:" = "Άξονες:";
 "Adresse" = "Διεύθυνση";
 "Adresse des Links:" = "Διεύθυνση συνδέσμου:";
 "Adresse für andere Sitzungen" = "Διεύθυνση για άλλες συνεδρίες";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Συμπλήρωση στοιχείων σύνδεσης για «{}»";
 "Anmeldung nötig" = "Απαιτείται σύνδεση";
 "Annehmen" = "Αποδοχή";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Τμήμα της οθόνης, από 0,1 έως 1";
 "Anthropic-kompatibel" = "Συμβατό με Anthropic";
 "Antwort" = "Απάντηση";
 "Antwort kopieren" = "Αντιγραφή απάντησης";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Κλάδος και δέντρα εργασίας";
 "Branch wechseln oder anlegen" = "Αλλαγή ή δημιουργία branch";
 "Branch wird gewechselt …" = "Αλλαγή branch…";
-"Breite:" = "Πλάτος:";
 "Breite: {}" = "Πλάτος: {}";
 "Browser" = "Πρόγραμμα περιήγησης";
 "Browser: {}" = "Πρόγραμμα περιήγησης: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Το νήμα δεν υπάρχει πια στο Mac.";
 "Den letzten Zug zurücknehmen?" = "Αναίρεση του τελευταίου γύρου;";
 "Den {} Server auf {} hat jemand anderes installiert" = "Τον διακομιστή {} στο {} τον εγκατέστησε κάποιος άλλος";
-"Denkaufwand:" = "Προσπάθεια:";
 "Denken" = "Σκέψη";
 "Denkt …" = "Σκέφτεται…";
 "Denktiefe" = "Βάθος σκέψης";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Δεν υπάρχει προφίλ «{}».";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Δεν υπάρχουν αλλαγές για τις οποίες να γραφτεί μήνυμα.";
 "Es gibt schon ein Profil „{}“." = "Υπάρχει ήδη προφίλ «{}».";
-"Etwa {}" = "Για παράδειγμα {}";
 "Experimentell" = "Πειραματικό";
 "Experimentelle Funktionen" = "Πειραματικές λειτουργίες";
 "Experimentelle Funktionen ein- und ausschalten" = "Ενεργοποίηση και απενεργοποίηση πειραματικών λειτουργιών";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Άδεια για {}";
 "Freigabemodus" = "Λειτουργία αδειών";
 "Freigabemodus nicht gewechselt" = "Η λειτουργία αδειών δεν άλλαξε";
-"Freigaben:" = "Άδειες:";
 "Freigeben" = "Έγκριση";
 "Freigegeben" = "Εγκρίθηκε";
 "Fremder Inhalt" = "Εξωτερικό περιεχόμενο";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Στο {} εισαγάγετε τον κωδικό {}. Η επιλογή «Αντιγραφή κωδικού και άνοιγμα» τον βάζει στο πρόχειρο και ανοίγει τη σελίδα στο πρόγραμμα περιήγησης.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Εισαγάγετε τον κωδικό {} στο Codex στο τηλέφωνό σας. Ισχύει έως τις {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Εισαγάγετε μια διεύθυνση ή όρους αναζήτησης παραπάνω.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Μεταβιβάζει κάθε πλήκτρο με τους τροποποιητές του σε προγράμματα όπως το Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Ισχύει από την επόμενη έναρξη συνεδρίας";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Ισχύει από την επόμενη έναρξη συνεδρίας· το ACP δεν αναφέρει την κατάσταση των διακομιστών.";
 "Gilt bis zum Ende dieser Sitzung." = "Ισχύει μέχρι το τέλος αυτής της συνεδρίας.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hook";
 "Host oder Benutzer ungültig" = "Μη έγκυρος κεντρικός υπολογιστής ή χρήστης";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Κεντρικός υπολογιστής από το ~/.ssh/config ή διεύθυνση";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Κρατά τις γραμμές κεφαλίδας των γύρω μπλοκ στο πάνω μέρος του επεξεργαστή.";
 "Höre zu …" = "Ακρόαση…";
 "Idee" = "Ιδέα";
 "Ignorieren" = "Παράβλεψη";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Καμία πρόσφατη αναζήτηση";
 "Keine sichere Verbindung" = "Μη ασφαλής σύνδεση";
 "Keine Änderungen zum Stashen." = "Δεν υπάρχουν αλλαγές για stash.";
-"Kitty-Tastaturprotokoll" = "Πρωτόκολλο πληκτρολογίου Kitty";
 "Klammerpaare einfärben" = "Χρωματισμός ζευγών αγκυλών";
 "Kleiner" = "Μικρότερο";
 "Kommentar für Claude (optional)" = "Σχόλιο για το Claude (προαιρετικό)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Αγορές";
 "Maximal" = "Μέγιστο";
 "Mehr als {} Treffer — Suche eingrenzen" = "Περισσότερα από {} αποτελέσματα — περιορίστε την αναζήτηση";
-"Mehrere Einträge durch Leerzeichen trennen." = "Χωρίστε πολλές καταχωρίσεις με κενά.";
 "Mehrere Konten verwenden" = "Χρήση πολλών λογαριασμών";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Εμφάνιση πρώτα των επικολλήσεων πολλών γραμμών";
 "Meine behalten" = "Διατήρηση της δικής μου";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Μόνο ερωτήσεις";
 "Nur ganze Wörter" = "Μόνο ολόκληρες λέξεις";
 "Nur lesen" = "Μόνο ανάγνωση";
-"Nur planen" = "Μόνο σχεδιασμός";
 "Nutzung {}:{}{}" = "Χρήση {}:{}{}";
 "Nutzungsgrenze erreicht" = "Συμπληρώθηκε το όριο χρήσης";
 "Nutzungslimit {} erreicht{}" = "Όριο χρήσης {}: συμπληρώθηκε{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "Το OpenCode αποθηκεύει μια άδεια όταν επιτρέπετε πάντα ένα αίτημα.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "Το OpenCode διαχειρίζεται τα πρόσθετά του στο opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "Δυνατότητες OpenType:";
 "Ordner" = "Φάκελος";
 "Ordner auf diesem Mac …" = "Φάκελος σε αυτό το Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Φάκελος εκεί (κενό: αρχικός φάκελος)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Πληκτρολογήστε αντί γι’ αυτό: {}";
 "Status" = "Κατάσταση";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Οι χαρακτήρες ελέγχου λειτουργούν στο τερματικό σαν πατήματα πλήκτρων.";
+"Sticky Scroll" = "Σταθερή κύλιση";
 "Stopp" = "Διακοπή";
 "Stoppen" = "Διακοπή";
 "Strich" = "Κάθετη γραμμή";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Κείμενο από {}";
 "Textmarker" = "Επισήμανση";
 "Thread öffnen" = "Άνοιγμα νήματος";
-"Tiefe:" = "Βάθος:";
 "Tiefgestellt" = "Δείκτης";
 "Tipp" = "Συμβουλή";
 "Titel" = "Τίτλος";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Δεν εκτελέστηκε από καμία δοκιμή· το αρχείο έχει αλλάξει από τότε";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Αποσύνδεση από {}; Οι συνεδρίες που εκτελούνται σε όλες τις καρτέλες θα τερματιστούν.";
 "Vor dem Schließen laufender Programme fragen" = "Ερώτηση πριν από το κλείσιμο προγραμμάτων που εκτελούνται";
-"Vor Änderungen fragen" = "Ερώτηση πριν από αλλαγές";
 "Voreinstellung" = "Προεπιλογή";
 "Vorgang abbrechen" = "Ματαίωση λειτουργίας";
 "Vorgang abbrechen …" = "Ματαίωση λειτουργίας…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Αποτελέσματα εργαλείων";
 "Wichtig" = "Σημαντικό";
 "Widerrufen" = "Αναίρεση";
-"Wie beim Agenten" = "Όπως στον πράκτορα";
-"Wie das Modell" = "Όπως στο μοντέλο";
 "Wie das System" = "Όπως το σύστημα";
 "Wie der Anbieter" = "Προεπιλογή παρόχου";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Δεν είναι γνωστό πώς είναι δομημένες οι ιστοσελίδες του {}. Για δικό σας διακομιστή GitHub ή GitLab βοηθά ένας κανόνας host στις ρυθμίσεις CI.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Επίδραση";
 "Wo arbeitet der neue Arbeitsbereich?" = "Πού λειτουργεί ο νέος χώρος εργασίας;";
 "Wochenlimit" = "Εβδομαδιαίο όριο";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Με τι ξεκινούν οι νέες συνεδρίες μέχρι να επιλέξεις κάτι άλλο στην καρτέλα. Τα κενά πεδία αφήνουν την επιλογή στις ρυθμίσεις του πράκτορα.";
 "Worauf soll der Review achten?" = "Σε τι πρέπει να εστιάσει η αξιολόγηση;";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "γραμμή {} του αιτήματος";
 "Zeilen" = "γραμμές";
 "Zeilen (inklusive Kopfzeile):" = "Γραμμές (μαζί με την κεφαλίδα):";
-"Zeilen je Sitzung:" = "Γραμμές ανά συνεδρία:";
 "Zeilen {}–{}" = "γραμμές {}–{}";
 "Zeilenhöhe:" = "Ύψος γραμμής:";
 "Zeitlimit (s)" = "Χρονικό όριο (δευτ.)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "Το «{}» έχει μη αποθηκευμένες αλλαγές.";
 "„{}“ in den Papierkorb legen?" = "Μεταφορά του «{}» στον Κάδο;";
 "„{}“ ist kein gültiger Branch-Name." = "Το «{}» δεν είναι έγκυρο όνομα branch.";
-"„{}“ ist keine Achse wie wght=450." = "Το «{}» δεν είναι άξονας όπως wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "Το «{}» δεν είναι μεταβλητή όπως NAME=τιμή.";
 "„{}“ ist keine Zahl von {} bis {}." = "Το «{}» δεν είναι αριθμός από {} έως {}.";
 "„{}“ ist keine http- oder https-Adresse." = "Το «{}» δεν είναι διεύθυνση http ή https.";

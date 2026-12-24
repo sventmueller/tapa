@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "ביטול סימון הקטע";
 "Abschnitt {} von {} in {} annehmen" = "קבלת קטע {} מתוך {} ב-{}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "קטע {} מתוך {}: שורות ישנות מ-{}, שורות חדשות מ-{}";
-"Achsen:" = "צירים:";
 "Adresse" = "כתובת";
 "Adresse des Links:" = "כתובת הקישור:";
 "Adresse für andere Sitzungen" = "כתובת לסשנים אחרים";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "מילוי פרטי התחברות עבור ״{}״";
 "Anmeldung nötig" = "נדרשת התחברות";
 "Annehmen" = "קבלה";
-"Anteil am Bildschirm, von 0,1 bis 1" = "חלק מהמסך, מ־0.1 עד 1";
 "Anthropic-kompatibel" = "תואם Anthropic";
 "Antwort" = "תשובה";
 "Antwort kopieren" = "העתקת התשובה";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "ענף ועצי עבודה";
 "Branch wechseln oder anlegen" = "החלפה או יצירה של Branch";
 "Branch wird gewechselt …" = "מחליף Branch…";
-"Breite:" = "רוחב:";
 "Breite: {}" = "רוחב: {}";
 "Browser" = "דפדפן";
 "Browser: {}" = "דפדפן: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "השרשור כבר אינו קיים ב-Mac.";
 "Den letzten Zug zurücknehmen?" = "לבטל את הסבב האחרון?";
 "Den {} Server auf {} hat jemand anderes installiert" = "את שרת {} ב-{} התקין מישהו אחר";
-"Denkaufwand:" = "מאמץ:";
 "Denken" = "חשיבה";
 "Denkt …" = "חושב…";
 "Denktiefe" = "עומק חשיבה";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "אין פרופיל “{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "אין שינויים שאפשר לכתוב עליהם הודעה.";
 "Es gibt schon ein Profil „{}“." = "כבר קיים פרופיל “{}”.";
-"Etwa {}" = "לדוגמה {}";
 "Experimentell" = "ניסיוני";
 "Experimentelle Funktionen" = "מאפיינים ניסיוניים";
 "Experimentelle Funktionen ein- und ausschalten" = "הפעלה וכיבוי של מאפיינים ניסיוניים";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "הרשאה עבור {}";
 "Freigabemodus" = "מצב הרשאות";
 "Freigabemodus nicht gewechselt" = "מצב ההרשאות לא שונה";
-"Freigaben:" = "הרשאות:";
 "Freigeben" = "אישור";
 "Freigegeben" = "אושר";
 "Fremder Inhalt" = "תוכן חיצוני";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "ב-{} יש להזין את הקוד {}. ״העתקת הקוד ופתיחה״ מעתיק אותו ללוח ופותח את הדף בדפדפן.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "יש להזין את הקוד {} ב‑Codex בטלפון. הוא בתוקף עד {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "יש להזין למעלה כתובת או מילות חיפוש.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "מעביר כל מקש עם מקשי השינוי שלו לתוכניות כמו Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "בתוקף מהפעלת הסשן הבאה";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "בתוקף מהפעלת הסשן הבאה; ACP לא מדווח על מצב השרתים.";
 "Gilt bis zum Ende dieser Sitzung." = "בתוקף עד סוף הסשן הזה.";
@@ -927,6 +920,7 @@
 "Hooks" = "‏Hooks";
 "Host oder Benutzer ungültig" = "מארח או משתמש לא חוקיים";
 "Host, aus ~/.ssh/config oder eine Adresse" = "מארח מ‑~/.ssh/config או כתובת";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "משאיר את שורות הכותרת של הבלוקים המקיפים בראש העורך.";
 "Höre zu …" = "מאזין…";
 "Idee" = "רעיון";
 "Ignorieren" = "התעלמות";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "אין חיפושים אחרונים";
 "Keine sichere Verbindung" = "אין חיבור מאובטח";
 "Keine Änderungen zum Stashen." = "אין שינויים להעברה ל-Stash.";
-"Kitty-Tastaturprotokoll" = "פרוטוקול המקלדת של Kitty";
 "Klammerpaare einfärben" = "צביעת זוגות סוגריים";
 "Kleiner" = "קטן יותר";
 "Kommentar für Claude (optional)" = "הערה עבור Claude (אופציונלי)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "שווקים";
 "Maximal" = "מרבי";
 "Mehr als {} Treffer — Suche eingrenzen" = "יותר מ-{} תוצאות — יש לצמצם את החיפוש";
-"Mehrere Einträge durch Leerzeichen trennen." = "הפרידו בין כמה רשומות ברווחים.";
 "Mehrere Konten verwenden" = "שימוש בכמה חשבונות";
 "Mehrzeiliges Einsetzen vorher zeigen" = "הצגה מראש של הדבקה מרובת שורות";
 "Meine behalten" = "השארת הגירסה שלי";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "שאלות בלבד";
 "Nur ganze Wörter" = "מילים שלמות בלבד";
 "Nur lesen" = "קריאה בלבד";
-"Nur planen" = "תכנון בלבד";
 "Nutzung {}:{}{}" = "שימוש ({}):{}{}";
 "Nutzungsgrenze erreicht" = "הגעת למגבלת השימוש";
 "Nutzungslimit {} erreicht{}" = "הגעת למגבלת השימוש ({}){}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "‏OpenCode שומר הרשאה כשמאשרים בקשה תמיד.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "‏OpenCode מנהל את התוספים שלו בקובץ opencode.json.";
 "OpenCode: {}" = "‏OpenCode: {}";
-"OpenType-Features:" = "תכונות OpenType:";
 "Ordner" = "תיקייה";
 "Ordner auf diesem Mac …" = "תיקייה ב‑Mac זה…";
 "Ordner dort (leer: Home-Ordner)" = "התיקייה שם (ריק: תיקיית הבית)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "הקלדה במקום זאת: {}";
 "Status" = "מצב";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "תווי בקרה פועלים במסוף כמו הקשות על מקשים.";
+"Sticky Scroll" = "גלילה נעוצה";
 "Stopp" = "עצירה";
 "Stoppen" = "עצירה";
 "Strich" = "קו";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "טקסט מתוך {}";
 "Textmarker" = "הדגשה";
 "Thread öffnen" = "פתיחת השרשור";
-"Tiefe:" = "עומק:";
 "Tiefgestellt" = "כתב תחתי";
 "Tipp" = "טיפ";
 "Titel" = "כותרת";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "לא הורץ על ידי אף בדיקה; הקובץ השתנה מאז";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "להתנתק מ-{}? סשנים פעילים בכל הכרטיסיות יסתיימו.";
 "Vor dem Schließen laufender Programme fragen" = "שאל לפני סגירת תוכניות פעילות";
-"Vor Änderungen fragen" = "לשאול לפני שינויים";
 "Voreinstellung" = "ברירת המחדל";
 "Vorgang abbrechen" = "הפסקת הפעולה";
 "Vorgang abbrechen …" = "הפסקת הפעולה…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "תוצאות כלים";
 "Wichtig" = "חשוב";
 "Widerrufen" = "ביטול פעולה";
-"Wie beim Agenten" = "כמו אצל הסוכן";
-"Wie das Modell" = "כמו אצל המודל";
 "Wie das System" = "כמו המערכת";
 "Wie der Anbieter" = "ברירת המחדל של הספק";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "לא ידוע כיצד בנויים דפי האינטרנט של {}. לשרת GitHub או GitLab באירוח עצמי, כלל מארח בהגדרות ה-CI יכול לעזור.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "השפעה";
 "Wo arbeitet der neue Arbeitsbereich?" = "היכן פועלת סביבת העבודה החדשה?";
 "Wochenlimit" = "מגבלה שבועית";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "עם מה מתחילות הפעלות חדשות עד שתבחר אחרת בכרטיסיה. שדות ריקים משאירים את הבחירה להגדרות של הסוכן.";
 "Worauf soll der Review achten?" = "במה הסקירה צריכה להתמקד?";
 "Word …" = "‏Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "שורה {} בבקשה";
 "Zeilen" = "שורות";
 "Zeilen (inklusive Kopfzeile):" = "שורות (כולל שורת הכותרת):";
-"Zeilen je Sitzung:" = "שורות לכל הפעלה:";
 "Zeilen {}–{}" = "שורות {}–{}";
 "Zeilenhöhe:" = "גובה שורה:";
 "Zeitlimit (s)" = "מגבלת זמן (שנ׳)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "ב-״{}״ יש שינויים שלא נשמרו.";
 "„{}“ in den Papierkorb legen?" = "להעביר את ״{}״ לפח?";
 "„{}“ ist kein gültiger Branch-Name." = "״{}״ אינו שם Branch חוקי.";
-"„{}“ ist keine Achse wie wght=450." = "“{}” אינו ציר כמו wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” אינו משתנה כמו NAME=ערך.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” אינו מספר בין {} ל־{}.";
 "„{}“ ist keine http- oder https-Adresse." = "״{}״ אינה כתובת http או https.";

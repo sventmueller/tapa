@@ -191,7 +191,13 @@ pub(crate) fn read(mut table: toml::Table, warnings: &mut Vec<Warning>) -> Confi
         warnings,
     );
     let restore = section(take("restore"), "restore", defaults.restore, warnings);
-    let agent = section(take("agent"), "agent", defaults.agent, warnings);
+    let mut agent = take("agent");
+    if let Some(agent) = agent.as_mut().and_then(toml::Value::as_table_mut) {
+        for former in crate::agent::FORMER {
+            agent.remove(former);
+        }
+    }
+    let agent = section(agent, "agent", defaults.agent, warnings);
     let iphone = section(take("iphone"), "iphone", defaults.iphone, warnings);
     let browser = section(take("browser"), "browser", defaults.browser, warnings);
     let editor = section(take("editor"), "editor", defaults.editor, warnings);

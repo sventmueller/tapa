@@ -1,11 +1,9 @@
 /* Vietnamese interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 giữ nguyên màu của chủ đề; 4,5 là ngưỡng để văn bản dễ đọc.";
-"Achsen:" = "Trục:";
 "Agenten" = "Tác nhân";
 "Aktive Sitzung oder Benutzerordner" = "Phiên đang hoạt động hoặc thư mục người dùng";
 "Allgemein" = "Chung";
 "Allgemeine Einstellungen" = "Cài đặt chung";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Tỷ lệ màn hình, từ 0,1 đến 1";
 "Arbeitsbereich umbenennen" = "Đổi tên không gian làm việc";
 "Auch den Verlauf, verschlüsselt" = "Cả lịch sử cuộn, được mã hóa";
 "Aufnehmen" = "Ghi";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Chọn khối";
 "Block ein-/ausklappen" = "Thu gọn/mở rộng khối";
 "Block" = "Khối";
-"Breite:" = "Chiều rộng:";
 "Cursor" = "Con trỏ";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Dùng phím tắt được nhấn tiếp theo; Escape để hủy";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Tệp không ghi các hồ sơ dưới dạng bảng [[profile]]; vui lòng thay đổi trong trình sửa văn bản.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Nhập phím tắt như cmd+shift+t, hoặc bấm Ghi rồi nhấn phím tắt; phân tách nhiều phím tắt bằng dấu cách.";
 "Ein Profil braucht einen Namen." = "Hồ sơ cần có tên.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Cửa sổ mới bắt đầu trong thư mục của không gian làm việc, khung mới trong thư mục của phiên đang hoạt động. Tab mới luôn bắt đầu trong thư mục của không gian làm việc của nó.";
-"Eingabe" = "Nhập liệu";
 "Eingabefeld ein-/ausblenden" = "Hiện/ẩn trường nhập";
 "Einstellungen neu laden" = "Tải lại cài đặt";
 "Einstellungen …" = "Cài đặt…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Kế thừa từ cài đặt chung";
 "Geerbt von „{}“" = "Kế thừa từ “{}”";
 "Geerbt: {}" = "Kế thừa: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Chuyển mọi phím cùng phím bổ trợ đến các chương trình như Neovim.";
 "Größe:" = "Kích thước:";
 "Größer" = "Lớn hơn";
 "Hell:" = "Sáng:";
 "Im Texteditor öffnen" = "Mở trong trình sửa văn bản";
 "Kein Kürzel" = "Không có phím tắt";
 "Keine" = "Không bên nào";
-"Kitty-Tastaturprotokoll" = "Giao thức bàn phím Kitty";
 "Kleiner" = "Nhỏ hơn";
 "Lesezeichen setzen/entfernen" = "Đặt/bỏ dấu trang";
 "Letzter Tab" = "Tab cuối cùng";
@@ -77,7 +71,6 @@
 "Links" = "Trái";
 "Login-Shell" = "Shell đăng nhập";
 "Löschen" = "Xóa";
-"Mehrere Einträge durch Leerzeichen trennen." = "Phân tách nhiều mục bằng dấu cách.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Hiển thị trước khi dán nhiều dòng";
 "Mindestkontrast:" = "Độ tương phản tối thiểu:";
 "Mit Eingabefeld" = "Có trường nhập";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Tab Mới";
 "Neues Fenster" = "Cửa sổ mới";
 "Neues Profil" = "Hồ sơ mới";
-"Nur planen" = "Chỉ lập kế hoạch";
 "Nächsten Arbeitsbereich zeigen" = "Hiện không gian làm việc tiếp theo";
 "Nächsten Bereich auswählen" = "Chọn khung tiếp theo";
 "Nächsten Tab zeigen" = "Hiển thị Tab Tiếp theo";
 "Nächster Prompt" = "Dấu nhắc tiếp theo";
 "Nächstes Lesezeichen" = "Dấu trang tiếp theo";
 "Oben" = "Trên";
-"OpenType-Features:" = "Tính năng OpenType:";
 "Ordner übernehmen:" = "Kế thừa thư mục:";
 "Ordner:" = "Thư mục:";
 "Originalgröße" = "Kích thước thực";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Đóng Tab";
 "Tastatur:" = "Bàn phím:";
 "Tastenkürzel" = "Phím tắt";
-"Tiefe:" = "Độ sâu:";
 "Trennlinie nach links" = "Di chuyển đường phân cách sang trái";
 "Trennlinie nach oben" = "Di chuyển đường phân cách lên";
 "Trennlinie nach rechts" = "Di chuyển đường phân cách sang phải";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Số dòng cuộn lại:";
 "Vim-Tasten im Eingabefeld" = "Phím Vim trong trường nhập";
 "Vor dem Schließen laufender Programme fragen" = "Hỏi trước khi đóng các chương trình đang chạy";
-"Vor Änderungen fragen" = "Hỏi trước khi thay đổi";
 "Vorherigen Arbeitsbereich zeigen" = "Hiện không gian làm việc trước";
 "Vorherigen Bereich auswählen" = "Chọn khung trước";
 "Vorherigen Tab zeigen" = "Hiển thị Tab Trước";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Tìm tiếp";
 "Wiederherstellen:" = "Khôi phục:";
 "Zeile des Cursors hervorheben" = "Tô sáng dòng có con trỏ";
-"Zeilen je Sitzung:" = "Số dòng mỗi phiên:";
 "Zeilen" = "hàng";
 "Zeilenhöhe:" = "Chiều cao dòng:";
 "Zum Anfang" = "Cuộn lên đầu";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} giờ thuộc về “{}” thay vì “{}”.";
 "{} ist mehrfach belegt: {}" = "{} được gán nhiều lần: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "“{}” không phải là trục như wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” không phải là biến như NAME=giá trị.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” không phải là số từ {} đến {}.";
 "„{}“: {}" = "“{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Đọc chính tả";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Bản dựng {} này không có tính năng đọc chính tả.";
 "Bereit · {}" = "Sẵn sàng · {}";
-"Denkaufwand:" = "Mức nỗ lực:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Trình soạn thảo không khởi chạy trình định dạng hay máy chủ ngôn ngữ; bản sao lưu của văn bản chưa lưu được mã hóa.";
 "Die Regel ließ sich nicht entfernen." = "Không thể xóa quy tắc.";
-"Etwa {}" = "Ví dụ {}";
-"Freigaben:" = "Quyền:";
 "Gespeicherte Regeln von Claude" = "Quy tắc đã lưu của Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "Trong không gian làm việc không đáng tin cậy, tác nhân không tải hook, máy chủ MCP hay cài đặt của dự án.";
 "Kein Profil" = "Không có hồ sơ";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Không tìm thấy";
 "Regel entfernen" = "Xóa quy tắc";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Những gì bạn đã cho phép Claude trong một dự án bằng “Luôn cho phép”. Tác nhân ACP tự lưu quy tắc của chúng, ở nơi ứng dụng không thể xem hay xóa.";
-"Wie beim Agenten" = "Như tác nhân đặt";
-"Wie das Modell" = "Như mô hình đặt";
 "Wird gesucht …" = "Đang tìm …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Các phiên mới bắt đầu với gì cho đến khi bạn chọn khác trong tab. Trường trống để lựa chọn cho cài đặt riêng của tác nhân.";
 "Erscheinungsbild:" = "Giao diện:";
 "Wie das System" = "Giống Hệ thống";
 "Hell" = "Sáng";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Mở danh sách gợi ý khi nhập";
 "3D-Ansicht wechseln" = "Chuyển chế độ xem 3D";
 "Abgleich:" = "Đồng bộ hóa:";
-"Extra hoch" = "Rất cao";
-"Hoch" = "Cao";
-"Im Projekt arbeiten" = "Làm việc trong dự án";
-"Maximal" = "Tối đa";
 "Mehrere Konten verwenden" = "Dùng nhiều tài khoản";
-"Minimal" = "Tối thiểu";
 "Mit der iPhone-App verbinden" = "Kết nối với ứng dụng iPhone";
-"Mittel" = "Trung bình";
-"Niedrig" = "Thấp";
-"Nur lesen" = "Chỉ đọc";
 "Schriftgrößen" = "Cỡ chữ";
-"Voller Zugriff" = "Toàn quyền truy cập";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Chọn một thư mục trong iCloud Drive mà các máy Mac của bạn chia sẻ để đồng bộ hóa.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Hiển thị các không gian làm việc của máy Mac này cho ứng dụng iPhone qua tài khoản iCloud của bạn và nhận lệnh từ ứng dụng. Khi tắt, máy Mac này không ghi gì vào iCloud nữa.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Hiển thị trên thanh công cụ một menu tài khoản để bạn chuyển Claude và Codex giữa thông tin đăng nhập của riêng bạn, các gói đăng ký khác và khóa API. Các luồng mới chạy bằng tài khoản đã chọn.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Chấp nhận chỉnh sửa";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Đồng bộ hóa với các máy Mac khác của tôi qua iCloud Drive";
+"Sticky Scroll" = "Cuộn cố định";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Giữ các dòng đầu của những khối bao quanh ở phía trên trình soạn thảo.";

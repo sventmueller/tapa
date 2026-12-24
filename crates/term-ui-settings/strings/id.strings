@@ -1,11 +1,9 @@
 /* Indonesian interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 membiarkan warna tema apa adanya; 4,5 adalah ambang batas untuk teks yang mudah dibaca.";
-"Achsen:" = "Sumbu:";
 "Agenten" = "Agen";
 "Aktive Sitzung oder Benutzerordner" = "Sesi aktif atau folder rumah";
 "Allgemein" = "Umum";
 "Allgemeine Einstellungen" = "Pengaturan Umum";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Bagian layar, dari 0,1 hingga 1";
 "Arbeitsbereich umbenennen" = "Ganti Nama Ruang Kerja";
 "Auch den Verlauf, verschlüsselt" = "Juga scrollback, terenkripsi";
 "Aufnehmen" = "Rekam";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Pilih Blok";
 "Block ein-/ausklappen" = "Ciutkan/Bentangkan Blok";
 "Block" = "Blok";
-"Breite:" = "Lebar:";
 "Cursor" = "Kursor";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Ambil pintasan berikutnya yang ditekan; Escape membatalkan";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "File tidak menulis profilnya sebagai tabel [[profile]]; ubahlah di editor teks.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Ketik pintasan seperti cmd+shift+t, atau klik Rekam lalu tekan pintasannya; pisahkan beberapa dengan spasi.";
 "Ein Profil braucht einen Namen." = "Profil memerlukan nama.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Jendela baru dimulai di folder ruang kerja, panel baru di folder sesi aktif. Tab baru selalu dimulai di folder ruang kerjanya.";
-"Eingabe" = "Input";
 "Eingabefeld ein-/ausblenden" = "Tampilkan/Sembunyikan Bidang Input";
 "Einstellungen neu laden" = "Muat Ulang Pengaturan";
 "Einstellungen …" = "Pengaturan…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Diwarisi dari pengaturan umum";
 "Geerbt von „{}“" = "Diwarisi dari “{}”";
 "Geerbt: {}" = "Diwarisi: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Meneruskan setiap tombol beserta pengubahnya ke program seperti Neovim.";
 "Größe:" = "Ukuran:";
 "Größer" = "Lebih Besar";
 "Hell:" = "Terang:";
 "Im Texteditor öffnen" = "Buka di Editor Teks";
 "Kein Kürzel" = "Tanpa pintasan";
 "Keine" = "Tidak keduanya";
-"Kitty-Tastaturprotokoll" = "Protokol papan ketik Kitty";
 "Kleiner" = "Lebih Kecil";
 "Lesezeichen setzen/entfernen" = "Tambah/Hapus Markah";
 "Letzter Tab" = "Tab Terakhir";
@@ -77,7 +71,6 @@
 "Links" = "Kiri";
 "Login-Shell" = "Shell login";
 "Löschen" = "Hapus";
-"Mehrere Einträge durch Leerzeichen trennen." = "Pisahkan beberapa entri dengan spasi.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Tampilkan dulu tempelan multibaris";
 "Mindestkontrast:" = "Kontras minimum:";
 "Mit Eingabefeld" = "Dengan bidang input";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Tab Baru";
 "Neues Fenster" = "Jendela Baru";
 "Neues Profil" = "Profil Baru";
-"Nur planen" = "Hanya rencanakan";
 "Nächsten Arbeitsbereich zeigen" = "Tampilkan Ruang Kerja Berikutnya";
 "Nächsten Bereich auswählen" = "Pilih Panel Berikutnya";
 "Nächsten Tab zeigen" = "Tampilkan Tab Berikutnya";
 "Nächster Prompt" = "Prompt Berikutnya";
 "Nächstes Lesezeichen" = "Markah Berikutnya";
 "Oben" = "Atas";
-"OpenType-Features:" = "Fitur OpenType:";
 "Ordner übernehmen:" = "Warisi folder:";
 "Ordner:" = "Folder:";
 "Originalgröße" = "Ukuran Sebenarnya";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Tutup Tab";
 "Tastatur:" = "Papan ketik:";
 "Tastenkürzel" = "Pintasan";
-"Tiefe:" = "Kedalaman:";
 "Trennlinie nach links" = "Geser Pemisah ke Kiri";
 "Trennlinie nach oben" = "Geser Pemisah ke Atas";
 "Trennlinie nach rechts" = "Geser Pemisah ke Kanan";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Baris scrollback:";
 "Vim-Tasten im Eingabefeld" = "Tombol Vim di bidang input";
 "Vor dem Schließen laufender Programme fragen" = "Tanya sebelum menutup program yang sedang berjalan";
-"Vor Änderungen fragen" = "Tanya sebelum perubahan";
 "Vorherigen Arbeitsbereich zeigen" = "Tampilkan Ruang Kerja Sebelumnya";
 "Vorherigen Bereich auswählen" = "Pilih Panel Sebelumnya";
 "Vorherigen Tab zeigen" = "Tampilkan Tab Sebelumnya";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Cari Berikutnya";
 "Wiederherstellen:" = "Pulihkan:";
 "Zeile des Cursors hervorheben" = "Sorot baris kursor";
-"Zeilen je Sitzung:" = "Baris per sesi:";
 "Zeilen" = "baris";
 "Zeilenhöhe:" = "Tinggi baris:";
 "Zum Anfang" = "Gulir ke Atas";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} sekarang milik “{}”, bukan “{}”.";
 "{} ist mehrfach belegt: {}" = "{} ditetapkan lebih dari sekali: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "“{}” bukan sumbu seperti wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” bukan variabel seperti NAME=nilai.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” bukan angka dari {} hingga {}.";
 "„{}“: {}" = "“{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Dikte";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Build {} ini dibuat tanpa dikte.";
 "Bereit · {}" = "Siap · {}";
-"Denkaufwand:" = "Upaya:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Editor tidak menjalankan formatter maupun server bahasa; salinan cadangan teks yang belum disimpan dienkripsi.";
 "Die Regel ließ sich nicht entfernen." = "Aturan tidak dapat dihapus.";
-"Etwa {}" = "Misalnya {}";
-"Freigaben:" = "Izin:";
 "Gespeicherte Regeln von Claude" = "Aturan tersimpan Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "Di ruang kerja yang tidak dipercaya, agen tidak memuat hook, server MCP, maupun pengaturan proyek.";
 "Kein Profil" = "Tidak ada profil";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Tidak ditemukan";
 "Regel entfernen" = "Hapus Aturan";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Apa yang kamu izinkan untuk Claude di sebuah proyek dengan “Selalu izinkan”. Agen ACP menyimpan aturannya sendiri, di tempat yang tidak bisa dilihat atau dihapus oleh aplikasi.";
-"Wie beim Agenten" = "Seperti pada agen";
-"Wie das Modell" = "Seperti pada model";
 "Wird gesucht …" = "Mencari …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Apa yang dipakai sesi baru saat dimulai sampai kamu memilih yang lain di tab. Kolom kosong menyerahkan pilihan ke pengaturan agen sendiri.";
 "Erscheinungsbild:" = "Tampilan:";
 "Wie das System" = "Sama seperti Sistem";
 "Hell" = "Terang";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Buka daftar saran saat mengetik";
 "3D-Ansicht wechseln" = "Ganti Tampilan 3D";
 "Abgleich:" = "Sinkronisasi:";
-"Extra hoch" = "Ekstra tinggi";
-"Hoch" = "Tinggi";
-"Im Projekt arbeiten" = "Bekerja di Proyek";
-"Maximal" = "Maksimal";
 "Mehrere Konten verwenden" = "Gunakan Beberapa Akun";
-"Minimal" = "Minimal";
 "Mit der iPhone-App verbinden" = "Hubungkan ke App iPhone";
-"Mittel" = "Sedang";
-"Niedrig" = "Rendah";
-"Nur lesen" = "Hanya Baca";
 "Schriftgrößen" = "Ukuran Font";
-"Voller Zugriff" = "Akses Penuh";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Pilih folder di iCloud Drive yang dibagikan Mac Anda untuk sinkronisasi.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Menampilkan ruang kerja Mac ini ke app iPhone melalui akun iCloud Anda dan menerima perintahnya. Jika mati, Mac ini tidak lagi menulis apa pun ke iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Menampilkan menu akun di bar alat untuk beralih antara login Anda sendiri, langganan lain, dan kunci API untuk Claude dan Codex. Thread baru berjalan dengan akun yang dipilih.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Terima Perubahan";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sinkronkan dengan Mac saya yang lain melalui iCloud Drive";
+"Sticky Scroll" = "Sticky Scroll";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Menahan baris kepala blok di sekitarnya di bagian atas editor.";

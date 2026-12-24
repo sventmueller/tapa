@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Peru lohkon valmistelu";
 "Abschnitt {} von {} in {} annehmen" = "Ota vastaan lohko {}/{} tiedostossa {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Lohko {}/{}: vanhat rivit riviltä {} alkaen, uudet rivit riviltä {} alkaen";
-"Achsen:" = "Akselit:";
 "Adresse" = "Osoite";
 "Adresse des Links:" = "Linkin osoite:";
 "Adresse für andere Sitzungen" = "Osoite muille istunnoille";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Täytä kirjautumistiedot: ”{}”";
 "Anmeldung nötig" = "Kirjautuminen vaaditaan";
 "Annehmen" = "Ota vastaan";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Osuus näytöstä, 0,1–1";
 "Anthropic-kompatibel" = "Anthropic-yhteensopiva";
 "Antwort" = "Vastaus";
 "Antwort kopieren" = "Kopioi vastaus";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Haara ja työpuut";
 "Branch wechseln oder anlegen" = "Vaihda tai luo haara";
 "Branch wird gewechselt …" = "Vaihdetaan haaraa…";
-"Breite:" = "Leveys:";
 "Breite: {}" = "Leveys: {}";
 "Browser" = "Selain";
 "Browser: {}" = "Selain: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Ketjua ei ole enää Macissa.";
 "Den letzten Zug zurücknehmen?" = "Perutaanko viimeisin vuoro?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Joku muu on asentanut {}-palvelimen kohteeseen {}";
-"Denkaufwand:" = "Panostus:";
 "Denken" = "Ajattelu";
 "Denkt …" = "Ajattelee…";
 "Denktiefe" = "Ajattelun syvyys";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Profiilia ”{}” ei ole.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Ei muutoksia, joista viestin voisi kirjoittaa.";
 "Es gibt schon ein Profil „{}“." = "Profiili ”{}” on jo olemassa.";
-"Etwa {}" = "Esimerkiksi {}";
 "Experimentell" = "Kokeellinen";
 "Experimentelle Funktionen" = "Kokeelliset ominaisuudet";
 "Experimentelle Funktionen ein- und ausschalten" = "Kytke kokeellisia ominaisuuksia päälle ja pois";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Lupa työkalulle {}";
 "Freigabemodus" = "Lupatila";
 "Freigabemodus nicht gewechselt" = "Lupatilaa ei vaihdettu";
-"Freigaben:" = "Luvat:";
 "Freigeben" = "Hyväksy";
 "Freigegeben" = "Hyväksytty";
 "Fremder Inhalt" = "Ulkopuolinen sisältö";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Sivulla {} syötä koodi {}. ”Kopioi koodi ja avaa” vie sen leikepöydälle ja avaa sivun selaimessa.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Syötä koodi {} puhelimen Codexiin. Se on voimassa klo {} asti.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Kirjoita yläreunaan osoite tai hakusanoja.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Välittää jokaisen näppäimen muuntonäppäimineen ohjelmille, kuten Neovimille.";
 "Gilt ab dem nächsten Sitzungsstart" = "Voimassa seuraavasta istunnon käynnistyksestä";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Voimassa seuraavasta istunnon käynnistyksestä; ACP ei ilmoita palvelimien tilaa.";
 "Gilt bis zum Ende dieser Sitzung." = "Voimassa tämän istunnon loppuun asti.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hookit";
 "Host oder Benutzer ungültig" = "Virheellinen palvelin tai käyttäjä";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Palvelin tiedostosta ~/.ssh/config tai osoite";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Pitää ympäröivien lohkojen otsikkorivit editorin yläreunassa.";
 "Höre zu …" = "Kuunnellaan…";
 "Idee" = "Idea";
 "Ignorieren" = "Ohita";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Ei viimeaikaisia hakuja";
 "Keine sichere Verbindung" = "Ei suojattua yhteyttä";
 "Keine Änderungen zum Stashen." = "Ei muutoksia siirrettäväksi stashiin.";
-"Kitty-Tastaturprotokoll" = "Kittyn näppäimistöprotokolla";
 "Klammerpaare einfärben" = "Väritä sulkuparit";
 "Kleiner" = "Pienempi";
 "Kommentar für Claude (optional)" = "Kommentti Claudelle (valinnainen)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Markkinapaikat";
 "Maximal" = "Maksimi";
 "Mehr als {} Treffer — Suche eingrenzen" = "Yli {} tulosta – rajaa hakua";
-"Mehrere Einträge durch Leerzeichen trennen." = "Erota useat merkinnät välilyönneillä.";
 "Mehrere Konten verwenden" = "Käytä useita tilejä";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Näytä monirivinen sijoitus ensin";
 "Meine behalten" = "Säilytä omani";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Vain kysely";
 "Nur ganze Wörter" = "Vain kokonaiset sanat";
 "Nur lesen" = "Vain luku";
-"Nur planen" = "Vain suunnittelu";
 "Nutzung {}:{}{}" = "Käyttö {}:{}{}";
 "Nutzungsgrenze erreicht" = "Käyttöraja saavutettu";
 "Nutzungslimit {} erreicht{}" = "Käyttöraja {} saavutettu{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode tallentaa luvan, kun sallit pyynnön aina.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode hallitsee lisäosiaan opencode.json-tiedostossa.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType-ominaisuudet:";
 "Ordner" = "Kansio";
 "Ordner auf diesem Mac …" = "Kansio tässä Macissa…";
 "Ordner dort (leer: Home-Ordner)" = "Kansio siellä (tyhjä: kotikansio)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Kirjoita sen sijaan: {}";
 "Status" = "Tila";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Ohjausmerkit toimivat päätteessä kuin näppäinpainallukset.";
+"Sticky Scroll" = "Kiinnitetty vieritys";
 "Stopp" = "Pysäytä";
 "Stoppen" = "Pysäytä";
 "Strich" = "Pystyviiva";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Teksti lähteestä {}";
 "Textmarker" = "Korosta";
 "Thread öffnen" = "Avaa ketju";
-"Tiefe:" = "Syvyys:";
 "Tiefgestellt" = "Alaindeksoi";
 "Tipp" = "Vihje";
 "Titel" = "Otsikko";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Yksikään testi ei suorittanut; tiedosto on muuttunut sen jälkeen";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Kirjaudutaanko ulos palvelusta {}? Käynnissä olevat istunnot kaikissa välilehdissä päättyvät.";
 "Vor dem Schließen laufender Programme fragen" = "Kysy ennen käynnissä olevien ohjelmien sulkemista";
-"Vor Änderungen fragen" = "Kysy ennen muutoksia";
 "Voreinstellung" = "Oletus";
 "Vorgang abbrechen" = "Keskeytä toiminto";
 "Vorgang abbrechen …" = "Keskeytä toiminto…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Työkalujen tulokset";
 "Wichtig" = "Tärkeää";
 "Widerrufen" = "Kumoa";
-"Wie beim Agenten" = "Kuten agentilla";
-"Wie das Modell" = "Kuten mallilla";
 "Wie das System" = "Kuten järjestelmä";
 "Wie der Anbieter" = "Palveluntarjoajan oletus";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Palvelimen {} verkkosivujen rakennetta ei tunneta. Omalle GitHub- tai GitLab-palvelimelle auttaa palvelinsääntö CI-asetuksissa.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Vaikutus";
 "Wo arbeitet der neue Arbeitsbereich?" = "Missä uusi työtila toimii?";
 "Wochenlimit" = "Viikkoraja";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Millä uudet istunnot alkavat, kunnes valitset välilehdellä muuta. Tyhjät kentät jättävät valinnan agentin omiin asetuksiin.";
 "Worauf soll der Review achten?" = "Mihin katselmoinnin pitäisi kiinnittää huomiota?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "pyynnön rivi {}";
 "Zeilen" = "riviä";
 "Zeilen (inklusive Kopfzeile):" = "Rivit (otsikkorivi mukaan lukien):";
-"Zeilen je Sitzung:" = "Rivejä istuntoa kohden:";
 "Zeilen {}–{}" = "rivit {}–{}";
 "Zeilenhöhe:" = "Rivinkorkeus:";
 "Zeitlimit (s)" = "Aikaraja (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "Dokumentissa ”{}” on tallentamattomia muutoksia.";
 "„{}“ in den Papierkorb legen?" = "Siirretäänkö ”{}” roskakoriin?";
 "„{}“ ist kein gültiger Branch-Name." = "”{}” ei ole kelvollinen haaran nimi.";
-"„{}“ ist keine Achse wie wght=450." = "”{}” ei ole akseli kuten wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "”{}” ei ole muuttuja kuten NAME=arvo.";
 "„{}“ ist keine Zahl von {} bis {}." = "”{}” ei ole luku väliltä {}–{}.";
 "„{}“ ist keine http- oder https-Adresse." = "”{}” ei ole http- tai https-osoite.";

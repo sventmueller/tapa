@@ -1,11 +1,9 @@
 /* Romanian interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 lasă culorile temei neschimbate; 4,5 este pragul pentru text lizibil.";
-"Achsen:" = "Axe:";
 "Agenten" = "Agenți";
 "Aktive Sitzung oder Benutzerordner" = "Sesiunea activă sau dosarul de pornire";
 "Allgemein" = "General";
 "Allgemeine Einstellungen" = "Configurări generale";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Proporție din ecran, de la 0,1 la 1";
 "Arbeitsbereich umbenennen" = "Redenumiți spațiul de lucru";
 "Auch den Verlauf, verschlüsselt" = "Și istoricul, criptat";
 "Aufnehmen" = "Înregistrați";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Selectați blocul";
 "Block ein-/ausklappen" = "Restrângeți/extindeți blocul";
 "Block" = "Bloc";
-"Breite:" = "Lățime:";
 "Cursor" = "Cursor";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Preia următoarea scurtătură apăsată; Escape anulează";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Fișierul nu își scrie profilurile ca tabele [[profile]]; modificați-le într-un editor de text.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Tastați o scurtătură precum cmd+shift+t sau faceți clic pe „Înregistrați” și apăsați-o; separați mai multe prin spații.";
 "Ein Profil braucht einen Namen." = "Un profil are nevoie de un nume.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "O fereastră nouă începe în dosarul spațiului de lucru, un panou nou în cel al sesiunii active. Filele noi încep mereu în dosarul spațiului lor de lucru.";
-"Eingabe" = "Introducere";
 "Eingabefeld ein-/ausblenden" = "Afișați/ascundeți câmpul de introducere";
 "Einstellungen neu laden" = "Reîncărcați configurările";
 "Einstellungen …" = "Configurări…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Moștenit din configurările generale";
 "Geerbt von „{}“" = "Moștenit de la profilul „{}”";
 "Geerbt: {}" = "Moștenit: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Transmite fiecare tastă cu modificatorii ei programelor precum Neovim.";
 "Größe:" = "Dimensiune:";
 "Größer" = "Mai mare";
 "Hell:" = "Luminos:";
 "Im Texteditor öffnen" = "Deschideți în editorul de text";
 "Kein Kürzel" = "Nicio scurtătură";
 "Keine" = "Niciuna";
-"Kitty-Tastaturprotokoll" = "Protocolul de tastatură Kitty";
 "Kleiner" = "Mai mic";
 "Lesezeichen setzen/entfernen" = "Adăugați/eliminați marcajul";
 "Letzter Tab" = "Ultima filă";
@@ -77,7 +71,6 @@
 "Links" = "Stânga";
 "Login-Shell" = "Shell de autentificare";
 "Löschen" = "Ștergeți";
-"Mehrere Einträge durch Leerzeichen trennen." = "Separați mai multe intrări prin spații.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Arătați întâi lipirile pe mai multe linii";
 "Mindestkontrast:" = "Contrast minim:";
 "Mit Eingabefeld" = "Cu câmp de introducere";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Filă nouă";
 "Neues Fenster" = "Fereastră nouă";
 "Neues Profil" = "Profil nou";
-"Nur planen" = "Doar planificare";
 "Nächsten Arbeitsbereich zeigen" = "Afișați spațiul de lucru următor";
 "Nächsten Bereich auswählen" = "Selectați panoul următor";
 "Nächsten Tab zeigen" = "Afișați fila următoare";
 "Nächster Prompt" = "Promptul următor";
 "Nächstes Lesezeichen" = "Marcajul următor";
 "Oben" = "Sus";
-"OpenType-Features:" = "Funcționalități OpenType:";
 "Ordner übernehmen:" = "Preluați dosarul:";
 "Ordner:" = "Dosar:";
 "Originalgröße" = "Dimensiune reală";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Închideți fila";
 "Tastatur:" = "Tastatură:";
 "Tastenkürzel" = "Scurtături";
-"Tiefe:" = "Adâncime:";
 "Trennlinie nach links" = "Mutați separatorul la stânga";
 "Trennlinie nach oben" = "Mutați separatorul în sus";
 "Trennlinie nach rechts" = "Mutați separatorul la dreapta";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Linii de istoric:";
 "Vim-Tasten im Eingabefeld" = "Taste Vim în câmpul de introducere";
 "Vor dem Schließen laufender Programme fragen" = "Întreabă înainte de a închide programele în execuție";
-"Vor Änderungen fragen" = "Întreabă înainte de modificări";
 "Vorherigen Arbeitsbereich zeigen" = "Afișați spațiul de lucru anterior";
 "Vorherigen Bereich auswählen" = "Selectați panoul anterior";
 "Vorherigen Tab zeigen" = "Afișați fila anterioară";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Găsiți următor";
 "Wiederherstellen:" = "Restaurare:";
 "Zeile des Cursors hervorheben" = "Evidențiați linia cursorului";
-"Zeilen je Sitzung:" = "Linii pe sesiune:";
 "Zeilen" = "rânduri";
 "Zeilenhöhe:" = "Înălțimea liniei:";
 "Zum Anfang" = "La început";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} aparține acum acțiunii „{}” în loc de „{}”.";
 "{} ist mehrfach belegt: {}" = "{} este atribuit de mai multe ori: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "„{}” nu este o axă precum wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}” nu este o variabilă precum NAME=valoare.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}” nu este un număr între {} și {}.";
 "„{}“: {}" = "„{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Dictare";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Această versiune {} este compilată fără dictare.";
 "Bereit · {}" = "Pregătit · {}";
-"Denkaufwand:" = "Efort:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Editorul nu pornește niciun formatator și niciun server de limbaj; copiile de rezervă ale textelor nesalvate sunt criptate.";
 "Die Regel ließ sich nicht entfernen." = "Regula nu a putut fi eliminată.";
-"Etwa {}" = "De exemplu {}";
-"Freigaben:" = "Permisiuni:";
 "Gespeicherte Regeln von Claude" = "Regulile salvate ale lui Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "Într-un spațiu de lucru în care nu aveți încredere, agenții nu încarcă hook-urile, serverele MCP sau configurările proiectului.";
 "Kein Profil" = "Niciun profil";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Nu a fost găsit";
 "Regel entfernen" = "Eliminați regula";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Ce i-ați permis lui Claude într-un proiect cu „Permiteți întotdeauna”. Agenții ACP își păstrează singuri regulile, acolo unde aplicația nu le poate vedea și nici șterge.";
-"Wie beim Agenten" = "Ca la agent";
-"Wie das Modell" = "Ca la model";
 "Wird gesucht …" = "Se caută …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Cu ce încep sesiunile noi până când alegeți altceva în filă. Câmpurile goale lasă alegerea pe seama configurărilor agentului.";
 "Erscheinungsbild:" = "Aspect:";
 "Wie das System" = "Ca sistemul";
 "Hell" = "Luminos";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Deschideți lista de sugestii la tastare";
 "3D-Ansicht wechseln" = "Comută vizualizarea 3D";
 "Abgleich:" = "Sincronizare:";
-"Extra hoch" = "Foarte ridicată";
-"Hoch" = "Ridicată";
-"Im Projekt arbeiten" = "Lucru în proiect";
-"Maximal" = "Maximă";
 "Mehrere Konten verwenden" = "Folosiți mai multe conturi";
-"Minimal" = "Minim";
 "Mit der iPhone-App verbinden" = "Conectați la aplicația pentru iPhone";
-"Mittel" = "Medie";
-"Niedrig" = "Scăzută";
-"Nur lesen" = "Doar citire";
 "Schriftgrößen" = "Dimensiuni font";
-"Voller Zugriff" = "Acces complet";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Alegeți un dosar din iCloud Drive pe care Mac-urile dvs. îl partajează pentru sincronizare.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Arată aplicației pentru iPhone spațiile de lucru ale acestui Mac prin contul dvs. iCloud și preia comenzile ei. Dezactivat, acest Mac nu mai scrie nimic în iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Afișează în bara de instrumente un meniu de conturi cu care comutați, pentru Claude și Codex, între autentificarea proprie, alte abonamente și chei API. Conversațiile noi rulează cu contul ales.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Acceptați modificările";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Sincronizați cu celelalte Mac-uri ale mele prin iCloud Drive";
+"Sticky Scroll" = "Derulare fixată";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Păstrează liniile de antet ale blocurilor înconjurătoare în partea de sus a editorului.";

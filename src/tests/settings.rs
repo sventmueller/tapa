@@ -128,7 +128,7 @@ fn content(window: &NSWindow) -> Retained<NSView> {
 fn the_settings_window_shows_each_pane_from_its_sidebar_and_closes(mtm: MainThreadMarker) {
     let window = open(mtm);
     let ids = pane_ids(&window);
-    assert_eq!(ids.len(), 11, "{ids:?}");
+    assert_eq!(ids.len(), 8, "{ids:?}");
     for id in &ids {
         let title = show_pane(mtm, &window, id);
         assert_eq!(window.title().to_string(), title);
@@ -216,7 +216,7 @@ fn every_pop_up_writes_its_choice_and_takes_it_back(mtm: MainThreadMarker) {
             chosen += 1;
         }
     }
-    assert!(chosen > 10, "only {chosen} pop-ups");
+    assert!(chosen > 7, "only {chosen} pop-ups");
     assert!(*app().config() == *original, "the settings are back as they were");
     close(&window, &before);
 }
@@ -252,7 +252,7 @@ fn collect_labels(view: &NSView, texts: &mut Vec<String>) {
 fn a_number_out_of_range_is_refused_with_a_warning(mtm: MainThreadMarker) {
     let before = config_text();
     let window = open(mtm);
-    show_pane(mtm, &window, "font");
+    show_pane(mtm, &window, "appearance");
     let fields = number_fields(&window);
     assert!(!fields.is_empty());
     let field = &fields[0];
@@ -306,7 +306,7 @@ fn captioned(view: &NSView, caption: &str) -> Option<Retained<NSTextField>> {
 fn a_change_of_the_file_shows_in_the_window(mtm: MainThreadMarker) {
     let before = config_text();
     let window = open(mtm);
-    show_pane(mtm, &window, "cursor");
+    show_pane(mtm, &window, "appearance");
     let blink = || {
         controls::<NSSwitch>(&content(&window))
             .into_iter()

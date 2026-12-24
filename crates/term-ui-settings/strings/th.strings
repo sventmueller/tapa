@@ -1,11 +1,9 @@
 /* Thai interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 คือคงสีของธีมไว้ตามเดิม ส่วน 4.5 คือเกณฑ์สำหรับข้อความที่อ่านได้";
-"Achsen:" = "แกน:";
 "Agenten" = "เอเจนต์";
 "Aktive Sitzung oder Benutzerordner" = "เซสชันที่ใช้งานอยู่หรือโฟลเดอร์บ้าน";
 "Allgemein" = "ทั่วไป";
 "Allgemeine Einstellungen" = "การตั้งค่าทั่วไป";
-"Anteil am Bildschirm, von 0,1 bis 1" = "สัดส่วนของหน้าจอ ตั้งแต่ 0.1 ถึง 1";
 "Arbeitsbereich umbenennen" = "เปลี่ยนชื่อพื้นที่ทำงาน";
 "Auch den Verlauf, verschlüsselt" = "รวมถึงประวัติย้อนหลัง แบบเข้ารหัส";
 "Aufnehmen" = "บันทึก";
@@ -24,7 +22,6 @@
 "Block auswählen" = "เลือกบล็อก";
 "Block ein-/ausklappen" = "ยุบ/ขยายบล็อก";
 "Block" = "บล็อก";
-"Breite:" = "ความกว้าง:";
 "Cursor" = "เคอร์เซอร์";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "ใช้ปุ่มลัดถัดไปที่กด กด Escape เพื่อยกเลิก";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "ไฟล์นี้ไม่ได้เขียนโปรไฟล์เป็นตาราง [[profile]] โปรดแก้ไขในโปรแกรมแก้ไขข้อความ";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "พิมพ์ปุ่มลัด เช่น cmd+shift+t หรือคลิก “บันทึก” แล้วกดปุ่มลัด แยกหลายรายการด้วยการเว้นวรรค";
 "Ein Profil braucht einen Namen." = "โปรไฟล์ต้องมีชื่อ";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "หน้าต่างใหม่เริ่มในโฟลเดอร์ของพื้นที่ทำงาน บานใหม่เริ่มในโฟลเดอร์ของเซสชันที่ใช้งานอยู่ แถบใหม่จะเริ่มในโฟลเดอร์ของพื้นที่ทำงานเสมอ";
-"Eingabe" = "การป้อนข้อมูล";
 "Eingabefeld ein-/ausblenden" = "แสดง/ซ่อนช่องป้อนข้อมูล";
 "Einstellungen neu laden" = "โหลดการตั้งค่าใหม่";
 "Einstellungen …" = "การตั้งค่า…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "สืบทอดจากการตั้งค่าทั่วไป";
 "Geerbt von „{}“" = "สืบทอดจาก “{}”";
 "Geerbt: {}" = "สืบทอด: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "ส่งทุกปุ่มพร้อมปุ่มปรับแต่งไปยังโปรแกรมอย่าง Neovim";
 "Größe:" = "ขนาด:";
 "Größer" = "ใหญ่ขึ้น";
 "Hell:" = "สว่าง:";
 "Im Texteditor öffnen" = "เปิดในโปรแกรมแก้ไขข้อความ";
 "Kein Kürzel" = "ไม่มีปุ่มลัด";
 "Keine" = "ไม่ใช้ทั้งสองด้าน";
-"Kitty-Tastaturprotokoll" = "โปรโตคอลแป้นพิมพ์ Kitty";
 "Kleiner" = "เล็กลง";
 "Lesezeichen setzen/entfernen" = "ตั้ง/เอาบุ๊กมาร์กออก";
 "Letzter Tab" = "แถบสุดท้าย";
@@ -77,7 +71,6 @@
 "Links" = "ซ้าย";
 "Login-Shell" = "เชลล์การเข้าสู่ระบบ";
 "Löschen" = "ลบ";
-"Mehrere Einträge durch Leerzeichen trennen." = "แยกหลายรายการด้วยการเว้นวรรค";
 "Mehrzeiliges Einsetzen vorher zeigen" = "แสดงการวางหลายบรรทัดก่อน";
 "Mindestkontrast:" = "ความต่างระดับสีขั้นต่ำ:";
 "Mit Eingabefeld" = "พร้อมช่องป้อนข้อมูล";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "แถบใหม่";
 "Neues Fenster" = "หน้าต่างใหม่";
 "Neues Profil" = "โปรไฟล์ใหม่";
-"Nur planen" = "วางแผนเท่านั้น";
 "Nächsten Arbeitsbereich zeigen" = "แสดงพื้นที่ทำงานถัดไป";
 "Nächsten Bereich auswählen" = "เลือกบานถัดไป";
 "Nächsten Tab zeigen" = "แสดงแถบถัดไป";
 "Nächster Prompt" = "พรอมต์ถัดไป";
 "Nächstes Lesezeichen" = "บุ๊กมาร์กถัดไป";
 "Oben" = "บน";
-"OpenType-Features:" = "คุณสมบัติ OpenType:";
 "Ordner übernehmen:" = "ใช้โฟลเดอร์เดิม:";
 "Ordner:" = "โฟลเดอร์:";
 "Originalgröße" = "ขนาดจริง";
@@ -136,7 +127,6 @@
 "Tab schließen" = "ปิดแถบ";
 "Tastatur:" = "แป้นพิมพ์:";
 "Tastenkürzel" = "ปุ่มลัด";
-"Tiefe:" = "ความลึก:";
 "Trennlinie nach links" = "ย้ายเส้นแบ่งไปทางซ้าย";
 "Trennlinie nach oben" = "ย้ายเส้นแบ่งขึ้น";
 "Trennlinie nach rechts" = "ย้ายเส้นแบ่งไปทางขวา";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "จำนวนบรรทัดย้อนหลัง:";
 "Vim-Tasten im Eingabefeld" = "ใช้ปุ่มแบบ Vim ในช่องป้อนข้อมูล";
 "Vor dem Schließen laufender Programme fragen" = "ถามก่อนปิดโปรแกรมที่กำลังทำงานอยู่";
-"Vor Änderungen fragen" = "ถามก่อนเปลี่ยนแปลง";
 "Vorherigen Arbeitsbereich zeigen" = "แสดงพื้นที่ทำงานก่อนหน้า";
 "Vorherigen Bereich auswählen" = "เลือกบานก่อนหน้า";
 "Vorherigen Tab zeigen" = "แสดงแถบก่อนหน้า";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "ค้นหาถัดไป";
 "Wiederherstellen:" = "กู้คืน:";
 "Zeile des Cursors hervorheben" = "เน้นบรรทัดของเคอร์เซอร์";
-"Zeilen je Sitzung:" = "บรรทัดต่อเซสชัน:";
 "Zeilen" = "แถว";
 "Zeilenhöhe:" = "ความสูงบรรทัด:";
 "Zum Anfang" = "เลื่อนไปด้านบนสุด";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "ตอนนี้ {} เป็นของ “{}” แทน “{}”";
 "{} ist mehrfach belegt: {}" = "{} ถูกกำหนดไว้มากกว่าหนึ่งครั้ง: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "“{}” ไม่ใช่แกนในรูปแบบ wght=450";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” ไม่ใช่ตัวแปรในรูปแบบ NAME=ค่า";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” ไม่ใช่ตัวเลขตั้งแต่ {} ถึง {}";
 "„{}“: {}" = "“{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "การป้อนตามคำบอก";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "บิลด์ {} นี้สร้างโดยไม่มีการป้อนตามคำบอก";
 "Bereit · {}" = "พร้อม · {}";
-"Denkaufwand:" = "ระดับความพยายาม:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "ตัวแก้ไขไม่เริ่มตัวจัดรูปแบบหรือเซิร์ฟเวอร์ภาษา สำเนาสำรองของข้อความที่ยังไม่บันทึกถูกเข้ารหัส";
 "Die Regel ließ sich nicht entfernen." = "ไม่สามารถลบกฎได้";
-"Etwa {}" = "เช่น {}";
-"Freigaben:" = "สิทธิ์:";
 "Gespeicherte Regeln von Claude" = "กฎที่บันทึกไว้ของ Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "ในพื้นที่ทำงานที่ไม่น่าเชื่อถือ เอเจนต์จะไม่โหลดฮุก เซิร์ฟเวอร์ MCP หรือการตั้งค่าของโปรเจกต์";
 "Kein Profil" = "ไม่มีโปรไฟล์";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "ไม่พบ";
 "Regel entfernen" = "ลบกฎ";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "สิ่งที่คุณอนุญาตให้ Claude ในโปรเจกต์ด้วย “อนุญาตเสมอ” เอเจนต์ ACP เก็บกฎของตัวเองในที่ที่แอปมองไม่เห็นและลบไม่ได้";
-"Wie beim Agenten" = "ตามที่เอเจนต์กำหนด";
-"Wie das Modell" = "ตามที่โมเดลกำหนด";
 "Wird gesucht …" = "กำลังค้นหา …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "เซสชันใหม่จะเริ่มด้วยค่าใดจนกว่าคุณจะเลือกอย่างอื่นในแถบ ช่องว่างจะปล่อยให้การตั้งค่าของเอเจนต์เป็นผู้เลือก";
 "Erscheinungsbild:" = "ลักษณะ:";
 "Wie das System" = "ตามระบบ";
 "Hell" = "สว่าง";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "เปิดรายการคำแนะนำขณะพิมพ์";
 "3D-Ansicht wechseln" = "สลับมุมมอง 3D";
 "Abgleich:" = "การเชื่อมข้อมูล:";
-"Extra hoch" = "สูงพิเศษ";
-"Hoch" = "สูง";
-"Im Projekt arbeiten" = "ทำงานในโปรเจ็กต์";
-"Maximal" = "สูงสุด";
 "Mehrere Konten verwenden" = "ใช้หลายบัญชี";
-"Minimal" = "ต่ำสุด";
 "Mit der iPhone-App verbinden" = "เชื่อมต่อกับแอป iPhone";
-"Mittel" = "ปานกลาง";
-"Niedrig" = "ต่ำ";
-"Nur lesen" = "อ่านอย่างเดียว";
 "Schriftgrößen" = "ขนาดแบบอักษร";
-"Voller Zugriff" = "สิทธิ์เข้าถึงเต็มรูปแบบ";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "เลือกโฟลเดอร์ใน iCloud Drive ที่ Mac ของคุณใช้ร่วมกันสำหรับการเชื่อมข้อมูล";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "แสดงพื้นที่ทำงานของ Mac เครื่องนี้ให้แอป iPhone ผ่านบัญชี iCloud ของคุณและรับคำสั่งจากแอป เมื่อปิด Mac เครื่องนี้จะไม่เขียนสิ่งใดลง iCloud อีก";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "แสดงเมนูบัญชีในแถบเครื่องมือ ซึ่งคุณใช้สลับ Claude และ Codex ระหว่างการลงชื่อเข้าของคุณเอง การสมัครใช้บริการอื่นๆ และคีย์ API เธรดใหม่จะทำงานด้วยบัญชีที่เลือก";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "ยอมรับการแก้ไข";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "เชื่อมข้อมูลกับ Mac เครื่องอื่นของฉันผ่าน iCloud Drive";
+"Sticky Scroll" = "การเลื่อนแบบตรึง";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "คงบรรทัดส่วนหัวของบล็อกที่ล้อมรอบไว้ด้านบนของตัวแก้ไข";

@@ -1,11 +1,9 @@
 /* Arabic interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 يُبقي ألوان السمة كما هي؛ 4.5 هو الحد الأدنى لنص مقروء.";
-"Achsen:" = "المحاور:";
 "Agenten" = "الوكلاء";
 "Aktive Sitzung oder Benutzerordner" = "الجلسة النشطة أو مجلد المستخدم";
 "Allgemein" = "عام";
 "Allgemeine Einstellungen" = "الإعدادات العامة";
-"Anteil am Bildschirm, von 0,1 bis 1" = "نسبة من الشاشة، من 0.1 إلى 1";
 "Arbeitsbereich umbenennen" = "إعادة تسمية مساحة العمل";
 "Auch den Verlauf, verschlüsselt" = "وسجل التمرير أيضًا، مشفّرًا";
 "Aufnehmen" = "تسجيل";
@@ -24,7 +22,6 @@
 "Block auswählen" = "تحديد الكتلة";
 "Block ein-/ausklappen" = "طي/توسيع الكتلة";
 "Block" = "كتلة";
-"Breite:" = "العرض:";
 "Cursor" = "المؤشر";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "اعتماد الاختصار التالي الذي يُضغط؛ Escape للإلغاء";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "لا يكتب الملف ملفاته الشخصية كجداول [[profile]]؛ يُرجى تغييرها في محرر نصوص.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "اكتب اختصارًا مثل cmd+shift+t، أو انقر على «تسجيل» واضغطه؛ افصل بين عدة اختصارات بمسافات.";
 "Ein Profil braucht einen Namen." = "يحتاج الملف الشخصي إلى اسم.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "تبدأ النافذة الجديدة في مجلد مساحة العمل، والجزء الجديد في مجلد الجلسة النشطة. تبدأ علامات التبويب الجديدة دائمًا في مجلد مساحة عملها.";
-"Eingabe" = "الإدخال";
 "Eingabefeld ein-/ausblenden" = "إظهار/إخفاء حقل الإدخال";
 "Einstellungen neu laden" = "إعادة تحميل الإعدادات";
 "Einstellungen …" = "الإعدادات…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "موروث من الإعدادات العامة";
 "Geerbt von „{}“" = "موروث من «{}»";
 "Geerbt: {}" = "موروث: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "يمرّر كل مفتاح مع مفاتيح التعديل الخاصة به إلى برامج مثل Neovim.";
 "Größe:" = "الحجم:";
 "Größer" = "أكبر";
 "Hell:" = "فاتح:";
 "Im Texteditor öffnen" = "فتح في محرر النصوص";
 "Kein Kürzel" = "بلا اختصار";
 "Keine" = "لا شيء";
-"Kitty-Tastaturprotokoll" = "بروتوكول لوحة المفاتيح Kitty";
 "Kleiner" = "أصغر";
 "Lesezeichen setzen/entfernen" = "إضافة/إزالة إشارة مرجعية";
 "Letzter Tab" = "علامة التبويب الأخيرة";
@@ -77,7 +71,6 @@
 "Links" = "يسار";
 "Login-Shell" = "صدفة تسجيل الدخول";
 "Löschen" = "حذف";
-"Mehrere Einträge durch Leerzeichen trennen." = "افصل بين عدة إدخالات بمسافات.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "عرض اللصق متعدد الأسطر أولًا";
 "Mindestkontrast:" = "الحد الأدنى للتباين:";
 "Mit Eingabefeld" = "مع حقل إدخال";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "علامة تبويب جديدة";
 "Neues Fenster" = "نافذة جديدة";
 "Neues Profil" = "ملف شخصي جديد";
-"Nur planen" = "التخطيط فقط";
 "Nächsten Arbeitsbereich zeigen" = "إظهار مساحة العمل التالية";
 "Nächsten Bereich auswählen" = "تحديد الجزء التالي";
 "Nächsten Tab zeigen" = "إظهار علامة التبويب التالية";
 "Nächster Prompt" = "الموجّه التالي";
 "Nächstes Lesezeichen" = "الإشارة المرجعية التالية";
 "Oben" = "أعلى";
-"OpenType-Features:" = "ميزات OpenType:";
 "Ordner übernehmen:" = "توريث المجلد:";
 "Ordner:" = "المجلد:";
 "Originalgröße" = "الحجم الفعلي";
@@ -136,7 +127,6 @@
 "Tab schließen" = "إغلاق علامة التبويب";
 "Tastatur:" = "لوحة المفاتيح:";
 "Tastenkürzel" = "اختصارات لوحة المفاتيح";
-"Tiefe:" = "العمق:";
 "Trennlinie nach links" = "تحريك الفاصل لليسار";
 "Trennlinie nach oben" = "تحريك الفاصل لأعلى";
 "Trennlinie nach rechts" = "تحريك الفاصل لليمين";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "أسطر سجل التمرير:";
 "Vim-Tasten im Eingabefeld" = "مفاتيح Vim في حقل الإدخال";
 "Vor dem Schließen laufender Programme fragen" = "السؤال قبل إغلاق البرامج قيد التشغيل";
-"Vor Änderungen fragen" = "السؤال قبل التغييرات";
 "Vorherigen Arbeitsbereich zeigen" = "إظهار مساحة العمل السابقة";
 "Vorherigen Bereich auswählen" = "تحديد الجزء السابق";
 "Vorherigen Tab zeigen" = "إظهار علامة التبويب السابقة";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "بحث عن التالي";
 "Wiederherstellen:" = "الاستعادة:";
 "Zeile des Cursors hervorheben" = "تمييز سطر المؤشر";
-"Zeilen je Sitzung:" = "الأسطر لكل جلسة:";
 "Zeilen" = "صف";
 "Zeilenhöhe:" = "ارتفاع السطر:";
 "Zum Anfang" = "التمرير إلى الأعلى";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} ينتمي الآن إلى «{}» بدلًا من «{}».";
 "{} ist mehrfach belegt: {}" = "{} مُعيَّن أكثر من مرة: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "«{}» ليس محورًا مثل wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» ليس متغيرًا مثل NAME=قيمة.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» ليس رقمًا من {} إلى {}.";
 "„{}“: {}" = "«{}»: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "الإملاء";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "هذا الإصدار من {} مبني بدون إملاء.";
 "Bereit · {}" = "جاهز · {}";
-"Denkaufwand:" = "مستوى التفكير:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "لا يشغّل المحرر أي منسّق ولا خادم لغة؛ النسخ الاحتياطية للنصوص غير المحفوظة مشفّرة.";
 "Die Regel ließ sich nicht entfernen." = "تعذّرت إزالة القاعدة.";
-"Etwa {}" = "مثلًا {}";
-"Freigaben:" = "الأذونات:";
 "Gespeicherte Regeln von Claude" = "قواعد Claude المحفوظة";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "في مساحة عمل غير موثوقة لا يحمّل الوكلاء خطافات المشروع ولا خوادم MCP ولا إعداداته.";
 "Kein Profil" = "لا ملف تعريف";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "غير موجود";
 "Regel entfernen" = "إزالة القاعدة";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "ما سمحت به لـ Claude في مشروع عبر «السماح دائمًا». يحتفظ وكلاء ACP بقواعدهم بأنفسهم حيث لا يستطيع التطبيق رؤيتها ولا حذفها.";
-"Wie beim Agenten" = "كما لدى الوكيل";
-"Wie das Modell" = "كما لدى النموذج";
 "Wird gesucht …" = "جارٍ البحث …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "ما تبدأ به الجلسات الجديدة حتى تختار غير ذلك في علامة التبويب. الحقول الفارغة تترك الاختيار لإعدادات الوكيل.";
 "Erscheinungsbild:" = "المظهر:";
 "Wie das System" = "مثل النظام";
 "Hell" = "فاتح";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "فتح قائمة الاقتراحات أثناء الكتابة";
 "3D-Ansicht wechseln" = "تبديل العرض ثلاثي الأبعاد";
 "Abgleich:" = "المزامنة:";
-"Extra hoch" = "عالٍ جدًا";
-"Hoch" = "عالٍ";
-"Im Projekt arbeiten" = "العمل في المشروع";
-"Maximal" = "أقصى";
 "Mehrere Konten verwenden" = "استخدام عدة حسابات";
-"Minimal" = "أدنى";
 "Mit der iPhone-App verbinden" = "الاتصال بتطبيق iPhone";
-"Mittel" = "متوسط";
-"Niedrig" = "منخفض";
-"Nur lesen" = "للقراءة فقط";
 "Schriftgrößen" = "أحجام الخط";
-"Voller Zugriff" = "وصول كامل";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "اختر مجلدًا في iCloud Drive تشاركه أجهزة Mac لديك للمزامنة.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "يعرض مساحات العمل على هذا الـMac لتطبيق iPhone عبر حساب iCloud الخاص بك ويستقبل أوامره. عند الإيقاف لا يكتب هذا الـMac شيئًا في iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "يعرض قائمة حسابات في شريط الأدوات تتيح لك التبديل في Claude وCodex بين تسجيل دخولك الخاص والاشتراكات الأخرى ومفاتيح API. تعمل السلاسل الجديدة بالحساب المختار.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "قبول التعديلات";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "المزامنة مع أجهزة Mac الأخرى لدي عبر iCloud Drive";
+"Sticky Scroll" = "التمرير المثبّت";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "يُبقي أسطر عناوين الكتل المحيطة أعلى المحرر.";

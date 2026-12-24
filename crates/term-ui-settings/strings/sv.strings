@@ -1,11 +1,9 @@
 /* Swedish interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1 lämnar temats färger som de är; 4,5 är gränsen för läsbar text.";
-"Achsen:" = "Axlar:";
 "Agenten" = "Agenter";
 "Aktive Sitzung oder Benutzerordner" = "Aktiv session eller hemmapp";
 "Allgemein" = "Allmänt";
 "Allgemeine Einstellungen" = "Allmänna inställningar";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Andel av skärmen, från 0,1 till 1";
 "Arbeitsbereich umbenennen" = "Byt namn på arbetsyta";
 "Auch den Verlauf, verschlüsselt" = "Även historiken, krypterad";
 "Aufnehmen" = "Spela in";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Markera block";
 "Block ein-/ausklappen" = "Fäll ihop/ut block";
 "Block" = "Block";
-"Breite:" = "Bredd:";
 "Cursor" = "Markör";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Använd nästa kortkommando som trycks; Escape avbryter";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Filen skriver inte sina profiler som [[profile]]-tabeller; ändra dem i en textredigerare.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Skriv ett kortkommando som cmd+shift+t, eller klicka på ”Spela in” och tryck på det; skilj flera åt med mellanslag.";
 "Ein Profil braucht einen Namen." = "En profil behöver ett namn.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Ett nytt fönster startar i arbetsytans mapp, en ny panel i den aktiva sessionens. Nya flikar startar alltid i sin arbetsytas mapp.";
-"Eingabe" = "Inmatning";
 "Eingabefeld ein-/ausblenden" = "Visa/göm inmatningsfält";
 "Einstellungen neu laden" = "Läs in inställningar igen";
 "Einstellungen …" = "Inställningar…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Ärvt från de allmänna inställningarna";
 "Geerbt von „{}“" = "Ärvt från ”{}”";
 "Geerbt: {}" = "Ärvt: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Skickar varje tangent med dess kombinationstangenter vidare till program som Neovim.";
 "Größe:" = "Storlek:";
 "Größer" = "Större";
 "Hell:" = "Ljust:";
 "Im Texteditor öffnen" = "Öppna i textredigerare";
 "Kein Kürzel" = "Inget kortkommando";
 "Keine" = "Ingen";
-"Kitty-Tastaturprotokoll" = "Kittys tangentbordsprotokoll";
 "Kleiner" = "Mindre";
 "Lesezeichen setzen/entfernen" = "Lägg till/ta bort bokmärke";
 "Letzter Tab" = "Sista fliken";
@@ -77,7 +71,6 @@
 "Links" = "Vänster";
 "Login-Shell" = "Inloggningsskal";
 "Löschen" = "Radera";
-"Mehrere Einträge durch Leerzeichen trennen." = "Skilj flera poster åt med mellanslag.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Visa inklistring av flera rader först";
 "Mindestkontrast:" = "Minsta kontrast:";
 "Mit Eingabefeld" = "Med inmatningsfält";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Ny flik";
 "Neues Fenster" = "Nytt fönster";
 "Neues Profil" = "Ny profil";
-"Nur planen" = "Bara planera";
 "Nächsten Arbeitsbereich zeigen" = "Visa nästa arbetsyta";
 "Nächsten Bereich auswählen" = "Välj nästa panel";
 "Nächsten Tab zeigen" = "Visa nästa flik";
 "Nächster Prompt" = "Nästa prompt";
 "Nächstes Lesezeichen" = "Nästa bokmärke";
 "Oben" = "Överst";
-"OpenType-Features:" = "OpenType-funktioner:";
 "Ordner übernehmen:" = "Ärv mapp:";
 "Ordner:" = "Mapp:";
 "Originalgröße" = "Verklig storlek";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Stäng flik";
 "Tastatur:" = "Tangentbord:";
 "Tastenkürzel" = "Kortkommandon";
-"Tiefe:" = "Djup:";
 "Trennlinie nach links" = "Flytta avdelare åt vänster";
 "Trennlinie nach oben" = "Flytta avdelare uppåt";
 "Trennlinie nach rechts" = "Flytta avdelare åt höger";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Rader i historiken:";
 "Vim-Tasten im Eingabefeld" = "Vim-tangenter i inmatningsfältet";
 "Vor dem Schließen laufender Programme fragen" = "Fråga innan pågående program stängs";
-"Vor Änderungen fragen" = "Fråga före ändringar";
 "Vorherigen Arbeitsbereich zeigen" = "Visa föregående arbetsyta";
 "Vorherigen Bereich auswählen" = "Välj föregående panel";
 "Vorherigen Tab zeigen" = "Visa föregående flik";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Sök nästa";
 "Wiederherstellen:" = "Återställ:";
 "Zeile des Cursors hervorheben" = "Markera markörens rad";
-"Zeilen je Sitzung:" = "Rader per session:";
 "Zeilen" = "rader";
 "Zeilenhöhe:" = "Radhöjd:";
 "Zum Anfang" = "Rulla till början";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{} tillhör nu ”{}” i stället för ”{}”.";
 "{} ist mehrfach belegt: {}" = "{} är tilldelat mer än en gång: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "”{}” är ingen axel som wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "”{}” är ingen variabel som NAME=värde.";
 "„{}“ ist keine Zahl von {} bis {}." = "”{}” är inget tal från {} till {}.";
 "„{}“: {}" = "”{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Diktering";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Den här versionen av {} är byggd utan diktering.";
 "Bereit · {}" = "Redo · {}";
-"Denkaufwand:" = "Ansträngning:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Redigeraren startar ingen formaterare och ingen språkserver; säkerhetskopior av osparad text är krypterade.";
 "Die Regel ließ sich nicht entfernen." = "Regeln kunde inte tas bort.";
-"Etwa {}" = "Till exempel {}";
-"Freigaben:" = "Behörigheter:";
 "Gespeicherte Regeln von Claude" = "Claudes sparade regler";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "I en arbetsyta du inte litar på läser agenter inte in projektets hooks, MCP-servrar eller inställningar.";
 "Kein Profil" = "Ingen profil";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Hittades inte";
 "Regel entfernen" = "Ta bort regel";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Det du har tillåtit Claude i ett projekt med ”Tillåt alltid”. ACP-agenter sparar sina regler själva, där appen varken kan se eller radera dem.";
-"Wie beim Agenten" = "Som agenten har det";
-"Wie das Modell" = "Som modellen har det";
 "Wird gesucht …" = "Söker …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Vad nya sessioner startar med tills du väljer något annat i fliken. Tomma fält lämnar valet åt agentens egna inställningar.";
 "Erscheinungsbild:" = "Utseende:";
 "Wie das System" = "Som systemet";
 "Hell" = "Ljust";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Öppna förslagslistan medan du skriver";
 "3D-Ansicht wechseln" = "Växla 3D-vy";
 "Abgleich:" = "Synkronisering:";
-"Extra hoch" = "Extra hög";
-"Hoch" = "Hög";
-"Im Projekt arbeiten" = "Arbeta i projektet";
-"Maximal" = "Max";
 "Mehrere Konten verwenden" = "Använd flera konton";
-"Minimal" = "Minimal";
 "Mit der iPhone-App verbinden" = "Anslut till iPhone-appen";
-"Mittel" = "Medel";
-"Niedrig" = "Låg";
-"Nur lesen" = "Endast läsning";
 "Schriftgrößen" = "Teckenstorlekar";
-"Voller Zugriff" = "Full åtkomst";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Välj en mapp på iCloud Drive som dina Mac-datorer delar för synkroniseringen.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Visar den här Macens arbetsytor för iPhone-appen via ditt iCloud-konto och tar emot dess kommandon. Avstängt skriver den här Macen inget mer till iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Visar en kontomeny i verktygsfältet där du för Claude och Codex växlar mellan din egen inloggning, fler abonnemang och API-nycklar. Nya trådar körs med det valda kontot.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Godkänn ändringar";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Synkronisera med mina andra Mac-datorer via iCloud Drive";
+"Sticky Scroll" = "Fäst rullning";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Håller de omgivande blockens rubrikrader överst i redigeraren.";

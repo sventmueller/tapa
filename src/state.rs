@@ -62,7 +62,7 @@ pub(crate) fn start(mtm: MainThreadMarker) {
     for warning in &warnings {
         ide_core::diag::report("settings", warning.text());
     }
-    ide_ui_terminal::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
+    ide_ui_terminal::set_option_as_meta(config.terminal.option_as_meta);
     apply_appearance(mtm, config.window.appearance);
     ide_ui_common::ui_size::set(config.window.interface_font_size);
     let themes = load_themes();
@@ -159,7 +159,7 @@ fn load(always: bool) {
     if !always && *app.config() == config && *app.warnings.borrow() == warnings {
         return;
     }
-    ide_ui_terminal::set_option_as_meta(config.terminal.option_as_meta != term_config::OptionAsMeta::None);
+    ide_ui_terminal::set_option_as_meta(config.terminal.option_as_meta);
     apply_appearance(app.mtm, config.window.appearance);
     ide_ui_common::ui_size::set(config.window.interface_font_size);
     let before = app.config();

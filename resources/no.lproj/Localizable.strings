@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Unstage blokk";
 "Abschnitt {} von {} in {} annehmen" = "Aksepter blokk {} av {} i {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Blokk {} av {}: gamle linjer fra {}, nye linjer fra {}";
-"Achsen:" = "Akser:";
 "Adresse" = "Adresse";
 "Adresse des Links:" = "Lenkeadresse:";
 "Adresse für andere Sitzungen" = "Adresse for andre økter";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Fyll ut pålogging for «{}»";
 "Anmeldung nötig" = "Pålogging kreves";
 "Annehmen" = "Aksepter";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Andel av skjermen, fra 0,1 til 1";
 "Anthropic-kompatibel" = "Anthropic-kompatibel";
 "Antwort" = "Svar";
 "Antwort kopieren" = "Kopier svar";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Gren og arbeidstrær";
 "Branch wechseln oder anlegen" = "Bytt eller opprett branch";
 "Branch wird gewechselt …" = "Bytter branch…";
-"Breite:" = "Bredde:";
 "Breite: {}" = "Bredde: {}";
 "Browser" = "Nettleser";
 "Browser: {}" = "Nettleser: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "Tråden finnes ikke lenger på Macen.";
 "Den letzten Zug zurücknehmen?" = "Vil du angre den siste runden?";
 "Den {} Server auf {} hat jemand anderes installiert" = "{}-tjeneren på {} ble installert av noen andre";
-"Denkaufwand:" = "Innsats:";
 "Denken" = "Tenker";
 "Denkt …" = "Tenker…";
 "Denktiefe" = "Tenkedybde";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "Det finnes ingen profil «{}».";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Det finnes ingen endringer å skrive en melding om.";
 "Es gibt schon ein Profil „{}“." = "Det finnes allerede en profil «{}».";
-"Etwa {}" = "For eksempel {}";
 "Experimentell" = "Eksperimentell";
 "Experimentelle Funktionen" = "Eksperimentelle funksjoner";
 "Experimentelle Funktionen ein- und ausschalten" = "Slå eksperimentelle funksjoner av og på";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Tillatelse for {}";
 "Freigabemodus" = "Tillatelsesmodus";
 "Freigabemodus nicht gewechselt" = "Tillatelsesmodusen ble ikke endret";
-"Freigaben:" = "Tillatelser:";
 "Freigeben" = "Godkjenn";
 "Freigegeben" = "Godkjent";
 "Fremder Inhalt" = "Eksternt innhold";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "Skriv inn koden på {}: {}. «Kopier kode og åpne» legger den på utklippstavlen og åpner siden i nettleseren.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Skriv inn koden {} i Codex på telefonen. Den gjelder til {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Skriv inn en adresse eller søkeord ovenfor.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Sender hver tast med valgtastene sine videre til programmer som Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Gjelder fra neste øktstart";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Gjelder fra neste øktstart; ACP melder ingen status for tjenerne.";
 "Gilt bis zum Ende dieser Sitzung." = "Gjelder til slutten av denne økten.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hooks";
 "Host oder Benutzer ungültig" = "Ugyldig vert eller bruker";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Vert fra ~/.ssh/config eller en adresse";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Holder hodelinjene til de omsluttende blokkene øverst i editoren.";
 "Höre zu …" = "Lytter…";
 "Idee" = "Idé";
 "Ignorieren" = "Ignorer";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "Ingen nylige søk";
 "Keine sichere Verbindung" = "Ingen sikker forbindelse";
 "Keine Änderungen zum Stashen." = "Ingen endringer å stashe.";
-"Kitty-Tastaturprotokoll" = "Kitty-tastaturprotokoll";
 "Klammerpaare einfärben" = "Fargelegg parentespar";
 "Kleiner" = "Mindre";
 "Kommentar für Claude (optional)" = "Kommentar til Claude (valgfritt)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Markedsplasser";
 "Maximal" = "Maksimal";
 "Mehr als {} Treffer — Suche eingrenzen" = "Mer enn {} treff – avgrens søket";
-"Mehrere Einträge durch Leerzeichen trennen." = "Skill flere oppføringer med mellomrom.";
 "Mehrere Konten verwenden" = "Bruk flere kontoer";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Vis innliming av flere linjer først";
 "Meine behalten" = "Behold min";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Bare spørsmål";
 "Nur ganze Wörter" = "Bare hele ord";
 "Nur lesen" = "Bare lesing";
-"Nur planen" = "Bare planlegg";
 "Nutzung {}:{}{}" = "Bruk {}:{}{}";
 "Nutzungsgrenze erreicht" = "Bruksgrensen er nådd";
 "Nutzungslimit {} erreicht{}" = "Bruksgrensen {} er nådd{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode lagrer en tillatelse når du alltid tillater en forespørsel.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode administrerer pluginene sine i opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType-funksjoner:";
 "Ordner" = "Mappe";
 "Ordner auf diesem Mac …" = "Mappe på denne Macen…";
 "Ordner dort (leer: Home-Ordner)" = "Mappe der (tom: hjemmemappe)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Skriv i stedet: {}";
 "Status" = "Status";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Kontrolltegn virker som tastetrykk i terminalen.";
+"Sticky Scroll" = "Festet rulling";
 "Stopp" = "Stopp";
 "Stoppen" = "Stopp";
 "Strich" = "Strek";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Tekst fra {}";
 "Textmarker" = "Uthev";
 "Thread öffnen" = "Åpne tråd";
-"Tiefe:" = "Dybde:";
 "Tiefgestellt" = "Senket tekst";
 "Tipp" = "Tips";
 "Titel" = "Tittel";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Ikke kjørt av noen test; filen er endret siden";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Vil du logge av {}? Kjørende økter i alle faner avsluttes.";
 "Vor dem Schließen laufender Programme fragen" = "Spør før kjørende programmer lukkes";
-"Vor Änderungen fragen" = "Spør før endringer";
 "Voreinstellung" = "Standard";
 "Vorgang abbrechen" = "Avbryt operasjonen";
 "Vorgang abbrechen …" = "Avbryt operasjonen…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Verktøyresultater";
 "Wichtig" = "Viktig";
 "Widerrufen" = "Angre";
-"Wie beim Agenten" = "Som agenten har det";
-"Wie das Modell" = "Som modellen har det";
 "Wie das System" = "Som systemet";
 "Wie der Anbieter" = "Leverandørens standard";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "Det er ikke kjent hvordan nettsidene til {} er bygd opp. For en egen GitHub- eller GitLab-tjener hjelper en vertsregel i CI-innstillingene.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Virkning";
 "Wo arbeitet der neue Arbeitsbereich?" = "Hvor jobber det nye arbeidsområdet?";
 "Wochenlimit" = "Ukesgrense";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Hva nye økter starter med til du velger noe annet i fanen. Tomme felt overlater valget til agentens egne innstillinger.";
 "Worauf soll der Review achten?" = "Hva skal gjennomgangen se etter?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "linje {} i forespørselen";
 "Zeilen" = "rader";
 "Zeilen (inklusive Kopfzeile):" = "Rader (inkludert overskriftsrad):";
-"Zeilen je Sitzung:" = "Linjer per økt:";
 "Zeilen {}–{}" = "linje {}–{}";
 "Zeilenhöhe:" = "Linjehøyde:";
 "Zeitlimit (s)" = "Tidsgrense (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "«{}» har ulagrede endringer.";
 "„{}“ in den Papierkorb legen?" = "Vil du flytte «{}» til papirkurven?";
 "„{}“ ist kein gültiger Branch-Name." = "«{}» er ikke et gyldig branchnavn.";
-"„{}“ ist keine Achse wie wght=450." = "«{}» er ingen akse som wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» er ingen variabel som NAME=verdi.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» er ikke et tall fra {} til {}.";
 "„{}“ ist keine http- oder https-Adresse." = "«{}» er ikke en http- eller https-adresse.";

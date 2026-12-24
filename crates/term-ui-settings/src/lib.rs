@@ -44,11 +44,8 @@ use target::Target;
 #[expect(missing_docs, reason = "each is named after its page")]
 pub enum Pane {
     Window,
-    Font,
-    Theme,
-    Cursor,
+    Appearance,
     Terminal,
-    Input,
     Editor,
     Agents,
     Dictation,
@@ -58,13 +55,10 @@ pub enum Pane {
 
 impl Pane {
     /// All of them, in that order.
-    pub const ALL: [Pane; 11] = [
+    pub const ALL: [Pane; 8] = [
         Pane::Window,
-        Pane::Font,
-        Pane::Theme,
-        Pane::Cursor,
+        Pane::Appearance,
         Pane::Terminal,
-        Pane::Input,
         Pane::Editor,
         Pane::Agents,
         Pane::Dictation,
@@ -76,11 +70,8 @@ impl Pane {
     pub fn id(self) -> &'static str {
         match self {
             Pane::Window => "window",
-            Pane::Font => "font",
-            Pane::Theme => "theme",
-            Pane::Cursor => "cursor",
+            Pane::Appearance => "appearance",
             Pane::Terminal => "terminal",
-            Pane::Input => "input",
             Pane::Editor => "editor",
             Pane::Agents => "agents",
             Pane::Dictation => "dictation",
@@ -92,11 +83,9 @@ impl Pane {
     fn title(self) -> &'static str {
         match self {
             Pane::Window => t("Allgemein"),
-            Pane::Font => t("Schrift"),
-            Pane::Theme => t("Farben"),
-            Pane::Cursor => t("Cursor"),
+            // „Darstellung“ alone is the View menu's name in every other language.
+            Pane::Appearance => layout::plain(t("Darstellung:")),
             Pane::Terminal => t("Terminal"),
-            Pane::Input => t("Eingabe"),
             Pane::Editor => t("Editor"),
             Pane::Agents => t("Agenten"),
             Pane::Dictation => t("Diktat"),
@@ -108,16 +97,22 @@ impl Pane {
     fn symbol(self) -> &'static str {
         match self {
             Pane::Window => "gearshape",
-            Pane::Font => "textformat",
-            Pane::Theme => "paintpalette",
-            Pane::Cursor => "character.cursor.ibeam",
+            Pane::Appearance => "paintpalette",
             Pane::Terminal => "terminal",
-            Pane::Input => "character.textbox",
             Pane::Editor => "doc.text",
             Pane::Agents => "sparkles",
             Pane::Dictation => "mic",
             Pane::Profiles => "person.crop.circle",
             Pane::Keys => "keyboard",
+        }
+    }
+
+    /// The pane a former run remembered as `id`, also by the names of those merged into another since.
+    fn remembered(id: &str) -> Option<Pane> {
+        match id {
+            "font" | "theme" | "cursor" => Some(Pane::Appearance),
+            "input" => Some(Pane::Terminal),
+            _ => Pane::ALL.into_iter().find(|pane| pane.id() == id),
         }
     }
 
@@ -154,7 +149,7 @@ const ESCAPE: u16 = 0x35;
 fn last_pane() -> Pane {
     let saved = NSUserDefaults::standardUserDefaults().stringForKey(&ns(LAST_PANE));
     saved
-        .and_then(|id| Pane::ALL.into_iter().find(|pane| pane.id() == id.to_string()))
+        .and_then(|id| Pane::remembered(&id.to_string()))
         .unwrap_or(Pane::Window)
 }
 
@@ -340,11 +335,8 @@ impl Settings {
         let (window_view, sync) = panes::window(&fields);
         let views = vec![
             window_view,
-            panes::font(&fields),
-            panes::theme(&fields),
-            panes::cursor(&fields),
+            panes::appearance(&fields),
             panes::terminal(&fields),
-            panes::input(&fields),
             editor::pane(&fields),
             agents::pane(&fields, &rules),
             dictation::pane(&fields),
@@ -509,5 +501,15 @@ mod tests {
         let ids: std::collections::HashSet<&str> = Pane::ALL.iter().map(|pane| pane.id()).collect();
         assert_eq!(ids.len(), Pane::ALL.len());
         assert!(Pane::ALL.iter().enumerate().all(|(at, pane)| pane.index() == at));
+    }
+
+    #[test]
+    fn a_remembered_pane_opens_also_where_another_took_it_over() {
+        assert!(Pane::ALL.iter().all(|pane| Pane::remembered(pane.id()) == Some(*pane)));
+        for former in ["font", "theme", "cursor"] {
+            assert_eq!(Pane::remembered(former), Some(Pane::Appearance));
+        }
+        assert_eq!(Pane::remembered("input"), Some(Pane::Terminal));
+        assert_eq!(Pane::remembered("nonsense"), None);
     }
 }

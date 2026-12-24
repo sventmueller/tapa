@@ -1,11 +1,9 @@
 /* Korean interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "1은 테마의 색상을 그대로 유지하며, 4.5는 텍스트를 읽을 수 있는 기준값입니다.";
-"Achsen:" = "축:";
 "Agenten" = "에이전트";
 "Aktive Sitzung oder Benutzerordner" = "활성 세션 또는 홈 폴더";
 "Allgemein" = "일반";
 "Allgemeine Einstellungen" = "일반 설정";
-"Anteil am Bildschirm, von 0,1 bis 1" = "화면 비율, 0.1에서 1까지";
 "Arbeitsbereich umbenennen" = "작업 공간 이름 변경";
 "Auch den Verlauf, verschlüsselt" = "스크롤백도 함께(암호화)";
 "Aufnehmen" = "기록";
@@ -24,7 +22,6 @@
 "Block auswählen" = "블록 선택";
 "Block ein-/ausklappen" = "블록 접기/펼치기";
 "Block" = "블록";
-"Breite:" = "너비:";
 "Cursor" = "커서";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "다음에 누르는 단축키를 사용합니다. Escape를 누르면 취소됩니다";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "이 파일은 프로파일을 [[profile]] 테이블로 작성하지 않습니다. 텍스트 편집기에서 변경하십시오.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "cmd+shift+t 같은 단축키를 입력하거나 ‘녹화’를 클릭하고 누르십시오. 여러 개는 공백으로 구분합니다.";
 "Ein Profil braucht einen Namen." = "프로파일에는 이름이 필요합니다.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "새로운 윈도우는 작업 공간의 폴더에서, 새로운 패널은 활성 세션의 폴더에서 시작합니다. 새로운 탭은 항상 해당 작업 공간의 폴더에서 시작합니다.";
-"Eingabe" = "입력";
 "Eingabefeld ein-/ausblenden" = "입력 필드 보기/가리기";
 "Einstellungen neu laden" = "설정 다시 불러오기";
 "Einstellungen …" = "설정…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "일반 설정에서 상속됨";
 "Geerbt von „{}“" = "“{}”에서 상속됨";
 "Geerbt: {}" = "상속됨: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "모든 키를 보조 키와 함께 Neovim 같은 프로그램에 전달합니다.";
 "Größe:" = "크기:";
 "Größer" = "크게";
 "Hell:" = "라이트:";
 "Im Texteditor öffnen" = "텍스트 편집기에서 열기";
 "Kein Kürzel" = "단축키 없음";
 "Keine" = "없음";
-"Kitty-Tastaturprotokoll" = "Kitty 키보드 프로토콜";
 "Kleiner" = "작게";
 "Lesezeichen setzen/entfernen" = "책갈피 설정/해제";
 "Letzter Tab" = "마지막 탭";
@@ -77,7 +71,6 @@
 "Links" = "왼쪽";
 "Login-Shell" = "로그인 셸";
 "Löschen" = "삭제";
-"Mehrere Einträge durch Leerzeichen trennen." = "여러 항목은 공백으로 구분합니다.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "여러 줄 붙여넣기를 먼저 표시";
 "Mindestkontrast:" = "최소 대비:";
 "Mit Eingabefeld" = "입력 필드 사용";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "새로운 탭";
 "Neues Fenster" = "새로운 윈도우";
 "Neues Profil" = "새로운 프로파일";
-"Nur planen" = "계획만";
 "Nächsten Arbeitsbereich zeigen" = "다음 작업 공간 보기";
 "Nächsten Bereich auswählen" = "다음 패널 선택";
 "Nächsten Tab zeigen" = "다음 탭 보기";
 "Nächster Prompt" = "다음 프롬프트";
 "Nächstes Lesezeichen" = "다음 책갈피";
 "Oben" = "위";
-"OpenType-Features:" = "OpenType 기능:";
 "Ordner übernehmen:" = "폴더 이어받기:";
 "Ordner:" = "폴더:";
 "Originalgröße" = "실제 크기";
@@ -136,7 +127,6 @@
 "Tab schließen" = "탭 닫기";
 "Tastatur:" = "키보드:";
 "Tastenkürzel" = "단축키";
-"Tiefe:" = "깊이:";
 "Trennlinie nach links" = "구분선을 왼쪽으로 이동";
 "Trennlinie nach oben" = "구분선을 위로 이동";
 "Trennlinie nach rechts" = "구분선을 오른쪽으로 이동";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "스크롤백 줄 수:";
 "Vim-Tasten im Eingabefeld" = "입력 필드에서 Vim 키 사용";
 "Vor dem Schließen laufender Programme fragen" = "실행 중인 프로그램을 닫기 전에 확인";
-"Vor Änderungen fragen" = "변경 전에 묻기";
 "Vorherigen Arbeitsbereich zeigen" = "이전 작업 공간 보기";
 "Vorherigen Bereich auswählen" = "이전 패널 선택";
 "Vorherigen Tab zeigen" = "이전 탭 보기";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "다음 찾기";
 "Wiederherstellen:" = "복원:";
 "Zeile des Cursors hervorheben" = "커서가 있는 줄 강조";
-"Zeilen je Sitzung:" = "세션당 줄 수:";
 "Zeilen" = "행";
 "Zeilenhöhe:" = "줄 높이:";
 "Zum Anfang" = "맨 위로 스크롤";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "{}이(가) 이제 “{}”에 지정됩니다(이전: “{}”).";
 "{} ist mehrfach belegt: {}" = "{}이(가) 여러 번 지정됨: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "“{}”은(는) wght=450과 같은 축이 아닙니다.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}”은(는) NAME=값과 같은 변수가 아닙니다.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}”은(는) {}에서 {} 사이의 숫자가 아닙니다.";
 "„{}“: {}" = "“{}”: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "받아쓰기";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "이 {} 빌드에는 받아쓰기가 포함되어 있지 않습니다.";
 "Bereit · {}" = "준비됨 · {}";
-"Denkaufwand:" = "추론 강도:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "편집기는 포매터나 언어 서버를 실행하지 않으며, 저장되지 않은 텍스트의 백업 사본은 암호화됩니다.";
 "Die Regel ließ sich nicht entfernen." = "규칙을 제거할 수 없습니다.";
-"Etwa {}" = "예: {}";
-"Freigaben:" = "권한:";
 "Gespeicherte Regeln von Claude" = "Claude의 저장된 규칙";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "신뢰하지 않는 작업 공간에서 에이전트는 프로젝트의 훅, MCP 서버, 설정을 불러오지 않습니다.";
 "Kein Profil" = "프로필 없음";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "찾을 수 없음";
 "Regel entfernen" = "규칙 제거";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "프로젝트에서 ‘항상 허용’으로 Claude에 허용한 항목입니다. ACP 에이전트는 규칙을 직접 저장하므로 앱에서 보거나 삭제할 수 없습니다.";
-"Wie beim Agenten" = "에이전트 설정대로";
-"Wie das Modell" = "모델 설정대로";
 "Wird gesucht …" = "찾는 중 …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "탭에서 다른 것을 선택할 때까지 새 세션이 시작하는 설정입니다. 빈 필드는 에이전트 자체 설정에 맡깁니다.";
 "Erscheinungsbild:" = "화면 모드:";
 "Wie das System" = "시스템과 동일";
 "Hell" = "라이트";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "입력하는 동안 제안 목록 열기";
 "3D-Ansicht wechseln" = "3D 보기 전환";
 "Abgleich:" = "동기화:";
-"Extra hoch" = "매우 높음";
-"Hoch" = "높음";
-"Im Projekt arbeiten" = "프로젝트에서 작업";
-"Maximal" = "최대";
 "Mehrere Konten verwenden" = "여러 계정 사용";
-"Minimal" = "최소";
 "Mit der iPhone-App verbinden" = "iPhone 앱과 연결";
-"Mittel" = "보통";
-"Niedrig" = "낮음";
-"Nur lesen" = "읽기 전용";
 "Schriftgrößen" = "서체 크기";
-"Voller Zugriff" = "전체 접근";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Mac들이 동기화를 위해 공유하는 iCloud Drive 폴더를 선택하십시오.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "iCloud 계정을 통해 이 Mac의 작업 공간을 iPhone 앱에 보여 주고 앱의 명령을 받습니다. 끄면 이 Mac은 iCloud에 더 이상 아무것도 쓰지 않습니다.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "도구 막대에 계정 메뉴를 표시하여 Claude와 Codex에서 내 로그인, 추가 구독 및 API 키 간에 전환할 수 있습니다. 새 스레드는 선택한 계정으로 실행됩니다.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "변경 사항 수락";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "iCloud Drive를 통해 내 다른 Mac과 동기화";
+"Sticky Scroll" = "고정 스크롤";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "둘러싼 블록의 머리글 줄을 편집기 맨 위에 유지합니다.";

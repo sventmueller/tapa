@@ -1,11 +1,9 @@
 /* Greek interface texts; the keys are the German texts in the code. */
 "1 lässt die Farben des Themes, wie sie sind; 4,5 ist die Grenze für lesbaren Text." = "Με 1 τα χρώματα του θέματος μένουν ως έχουν· το 4,5 είναι το όριο για ευανάγνωστο κείμενο.";
-"Achsen:" = "Άξονες:";
 "Agenten" = "Πράκτορες";
 "Aktive Sitzung oder Benutzerordner" = "Ενεργή συνεδρία ή φάκελος χρήστη";
 "Allgemein" = "Γενικά";
 "Allgemeine Einstellungen" = "Γενικές ρυθμίσεις";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Τμήμα της οθόνης, από 0,1 έως 1";
 "Arbeitsbereich umbenennen" = "Μετονομασία χώρου εργασίας";
 "Auch den Verlauf, verschlüsselt" = "Και το ιστορικό κύλισης, κρυπτογραφημένο";
 "Aufnehmen" = "Εγγραφή";
@@ -24,7 +22,6 @@
 "Block auswählen" = "Επιλογή μπλοκ";
 "Block ein-/ausklappen" = "Σύμπτυξη/ανάπτυξη μπλοκ";
 "Block" = "Μπλοκ";
-"Breite:" = "Πλάτος:";
 "Cursor" = "Δρομέας";
 "Das nächste gedrückte Kürzel übernehmen; Escape bricht ab" = "Καταγραφή της επόμενης συντόμευσης που πατιέται· το Escape ακυρώνει";
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Το αρχείο δεν γράφει τα προφίλ του ως πίνακες [[profile]]· αλλάξτε τα σε επεξεργαστή κειμένου.";
@@ -41,7 +38,6 @@
 "Ein Kürzel wie cmd+shift+t eintippen oder „Aufnehmen“ klicken und es drücken; mehrere durch Leerzeichen trennen." = "Πληκτρολογήστε μια συντόμευση όπως cmd+shift+t ή κάντε κλικ στην «Εγγραφή» και πατήστε την· χωρίστε πολλές με κενά.";
 "Ein Profil braucht einen Namen." = "Ένα προφίλ χρειάζεται όνομα.";
 "Ein neues Fenster startet im Ordner des Arbeitsbereichs, ein neuer Bereich in dem der aktiven Sitzung. Neue Tabs starten immer im Ordner ihres Arbeitsbereichs." = "Ένα νέο παράθυρο ξεκινά στον φάκελο του χώρου εργασίας, ένα νέο τμήμα σε αυτόν της ενεργής συνεδρίας. Οι νέες καρτέλες ξεκινούν πάντα στον φάκελο του χώρου εργασίας τους.";
-"Eingabe" = "Εισαγωγή";
 "Eingabefeld ein-/ausblenden" = "Εμφάνιση/απόκρυψη πεδίου εισαγωγής";
 "Einstellungen neu laden" = "Επαναφόρτωση ρυθμίσεων";
 "Einstellungen …" = "Ρυθμίσεις…";
@@ -61,14 +57,12 @@
 "Geerbt aus den allgemeinen Einstellungen" = "Κληρονομείται από τις γενικές ρυθμίσεις";
 "Geerbt von „{}“" = "Κληρονομείται από το προφίλ «{}»";
 "Geerbt: {}" = "Κληρονομείται: {}";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Μεταβιβάζει κάθε πλήκτρο με τους τροποποιητές του σε προγράμματα όπως το Neovim.";
 "Größe:" = "Μέγεθος:";
 "Größer" = "Μεγαλύτερο";
 "Hell:" = "Φωτεινό:";
 "Im Texteditor öffnen" = "Άνοιγμα σε επεξεργαστή κειμένου";
 "Kein Kürzel" = "Καμία συντόμευση";
 "Keine" = "Κανένα";
-"Kitty-Tastaturprotokoll" = "Πρωτόκολλο πληκτρολογίου Kitty";
 "Kleiner" = "Μικρότερο";
 "Lesezeichen setzen/entfernen" = "Προσθήκη/αφαίρεση σελιδοδείκτη";
 "Letzter Tab" = "Τελευταία καρτέλα";
@@ -77,7 +71,6 @@
 "Links" = "Αριστερά";
 "Login-Shell" = "Κέλυφος σύνδεσης";
 "Löschen" = "Διαγραφή";
-"Mehrere Einträge durch Leerzeichen trennen." = "Χωρίστε πολλές καταχωρίσεις με κενά.";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Εμφάνιση πρώτα των επικολλήσεων πολλών γραμμών";
 "Mindestkontrast:" = "Ελάχιστη αντίθεση:";
 "Mit Eingabefeld" = "Με πεδίο εισαγωγής";
@@ -93,14 +86,12 @@
 "Neuer Tab" = "Νέα καρτέλα";
 "Neues Fenster" = "Νέο παράθυρο";
 "Neues Profil" = "Νέο προφίλ";
-"Nur planen" = "Μόνο σχεδιασμός";
 "Nächsten Arbeitsbereich zeigen" = "Εμφάνιση επόμενου χώρου εργασίας";
 "Nächsten Bereich auswählen" = "Επιλογή επόμενου τμήματος";
 "Nächsten Tab zeigen" = "Εμφάνιση επόμενης καρτέλας";
 "Nächster Prompt" = "Επόμενη προτροπή";
 "Nächstes Lesezeichen" = "Επόμενος σελιδοδείκτης";
 "Oben" = "Πάνω";
-"OpenType-Features:" = "Δυνατότητες OpenType:";
 "Ordner übernehmen:" = "Μεταφορά φακέλου:";
 "Ordner:" = "Φάκελος:";
 "Originalgröße" = "Πραγματικό μέγεθος";
@@ -136,7 +127,6 @@
 "Tab schließen" = "Κλείσιμο καρτέλας";
 "Tastatur:" = "Πληκτρολόγιο:";
 "Tastenkürzel" = "Συντομεύσεις";
-"Tiefe:" = "Βάθος:";
 "Trennlinie nach links" = "Μετακίνηση διαχωριστικού αριστερά";
 "Trennlinie nach oben" = "Μετακίνηση διαχωριστικού πάνω";
 "Trennlinie nach rechts" = "Μετακίνηση διαχωριστικού δεξιά";
@@ -147,7 +137,6 @@
 "Verlauf in Zeilen:" = "Γραμμές ιστορικού κύλισης:";
 "Vim-Tasten im Eingabefeld" = "Πλήκτρα Vim στο πεδίο εισαγωγής";
 "Vor dem Schließen laufender Programme fragen" = "Ερώτηση πριν από το κλείσιμο προγραμμάτων που εκτελούνται";
-"Vor Änderungen fragen" = "Ερώτηση πριν από αλλαγές";
 "Vorherigen Arbeitsbereich zeigen" = "Εμφάνιση προηγούμενου χώρου εργασίας";
 "Vorherigen Bereich auswählen" = "Επιλογή προηγούμενου τμήματος";
 "Vorherigen Tab zeigen" = "Εμφάνιση προηγούμενης καρτέλας";
@@ -159,7 +148,6 @@
 "Weitersuchen" = "Εύρεση επόμενου";
 "Wiederherstellen:" = "Επαναφορά:";
 "Zeile des Cursors hervorheben" = "Επισήμανση της γραμμής του δρομέα";
-"Zeilen je Sitzung:" = "Γραμμές ανά συνεδρία:";
 "Zeilen" = "γραμμές";
 "Zeilenhöhe:" = "Ύψος γραμμής:";
 "Zum Anfang" = "Κύλιση στην αρχή";
@@ -169,7 +157,6 @@
 "{} gehört jetzt zu „{}“ statt zu „{}“." = "Το {} ανήκει τώρα στο «{}» αντί για το «{}».";
 "{} ist mehrfach belegt: {}" = "Το {} έχει αντιστοιχιστεί περισσότερες από μία φορές: {}";
 "{}: {}" = "{}: {}";
-"„{}“ ist keine Achse wie wght=450." = "Το «{}» δεν είναι άξονας όπως wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "Το «{}» δεν είναι μεταβλητή όπως NAME=τιμή.";
 "„{}“ ist keine Zahl von {} bis {}." = "Το «{}» δεν είναι αριθμός από {} έως {}.";
 "„{}“: {}" = "«{}»: {}";
@@ -220,11 +207,8 @@
 "Diktat" = "Υπαγόρευση";
 "Diese Ausgabe von {} ist ohne Diktat gebaut." = "Αυτή η έκδοση του {} δεν περιλαμβάνει υπαγόρευση.";
 "Bereit · {}" = "Έτοιμο · {}";
-"Denkaufwand:" = "Προσπάθεια:";
 "Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Ο επεξεργαστής δεν εκκινεί μορφοποιητή ούτε διακομιστή γλώσσας· τα αντίγραφα ασφαλείας μη αποθηκευμένων κειμένων είναι κρυπτογραφημένα.";
 "Die Regel ließ sich nicht entfernen." = "Ο κανόνας δεν αφαιρέθηκε.";
-"Etwa {}" = "Για παράδειγμα {}";
-"Freigaben:" = "Άδειες:";
 "Gespeicherte Regeln von Claude" = "Αποθηκευμένοι κανόνες του Claude";
 "In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "Σε χώρο εργασίας που δεν εμπιστεύεσαι, οι πράκτορες δεν φορτώνουν hooks, διακομιστές MCP ή ρυθμίσεις του έργου.";
 "Kein Profil" = "Κανένα προφίλ";
@@ -234,10 +218,7 @@
 "Nicht gefunden" = "Δεν βρέθηκε";
 "Regel entfernen" = "Αφαίρεση κανόνα";
 "Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Ό,τι επέτρεψες στο Claude για ένα έργο με «Να επιτρέπεται πάντα». Οι πράκτορες ACP κρατούν μόνοι τους τους κανόνες τους, όπου η εφαρμογή δεν μπορεί ούτε να τους δει ούτε να τους διαγράψει.";
-"Wie beim Agenten" = "Όπως στον πράκτορα";
-"Wie das Modell" = "Όπως στο μοντέλο";
 "Wird gesucht …" = "Αναζήτηση …";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "Με τι ξεκινούν οι νέες συνεδρίες μέχρι να επιλέξεις κάτι άλλο στην καρτέλα. Τα κενά πεδία αφήνουν την επιλογή στις ρυθμίσεις του πράκτορα.";
 "Erscheinungsbild:" = "Εμφάνιση:";
 "Wie das System" = "Όπως το σύστημα";
 "Hell" = "Ανοιχτόχρωμη";
@@ -272,21 +253,13 @@
 "Vorschlagsliste beim Tippen öffnen" = "Άνοιγμα της λίστας προτάσεων κατά την πληκτρολόγηση";
 "3D-Ansicht wechseln" = "Εναλλαγή προβολής 3D";
 "Abgleich:" = "Συγχρονισμός:";
-"Extra hoch" = "Πολύ υψηλό";
-"Hoch" = "Υψηλό";
-"Im Projekt arbeiten" = "Εργασία στο έργο";
-"Maximal" = "Μέγιστο";
 "Mehrere Konten verwenden" = "Χρήση πολλών λογαριασμών";
-"Minimal" = "Ελάχιστο";
 "Mit der iPhone-App verbinden" = "Σύνδεση με την εφαρμογή iPhone";
-"Mittel" = "Μεσαίο";
-"Niedrig" = "Χαμηλό";
-"Nur lesen" = "Μόνο ανάγνωση";
 "Schriftgrößen" = "Μεγέθη γραμματοσειράς";
-"Voller Zugriff" = "Πλήρης πρόσβαση";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Επιλέξτε έναν φάκελο στο iCloud Drive τον οποίο μοιράζονται τα Mac σας για τον συγχρονισμό.";
 "Zeigt der iPhone-App über deinen iCloud-Account die Arbeitsbereiche dieses Macs und nimmt ihre Befehle an. Ausgeschaltet schreibt dieser Mac nichts mehr in iCloud." = "Δείχνει στην εφαρμογή iPhone τους χώρους εργασίας αυτού του Mac μέσω του λογαριασμού σας iCloud και δέχεται τις εντολές της. Όταν είναι απενεργοποιημένο, αυτό το Mac δεν γράφει πλέον τίποτα στο iCloud.";
 "Zeigt in der Symbolleiste ein Kontomenü, mit dem du für Claude und Codex zwischen dem eigenen Login, weiteren Abos und API-Schlüsseln wechselst. Neue Threads laufen mit dem gewählten Konto." = "Εμφανίζει στη γραμμή εργαλείων ένα μενού λογαριασμών, με το οποίο εναλλάσσετε για το Claude και το Codex μεταξύ της δικής σας σύνδεσης, άλλων συνδρομών και κλειδιών API. Τα νέα νήματα εκτελούνται με τον επιλεγμένο λογαριασμό.";
 "iPhone" = "iPhone";
-"Änderungen annehmen" = "Αποδοχή αλλαγών";
 "Über iCloud Drive mit meinen anderen Macs abgleichen" = "Συγχρονισμός με τα άλλα Mac μου μέσω iCloud Drive";
+"Sticky Scroll" = "Σταθερή κύλιση";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Κρατά τις γραμμές κεφαλίδας των γύρω μπλοκ στο πάνω μέρος του επεξεργαστή.";

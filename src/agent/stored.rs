@@ -36,33 +36,15 @@ fn update_in(path: &Path, change: impl FnOnce(&mut Stored) -> bool) {
     let _ = crate::kept::update(path, WHAT, change);
 }
 
-pub(crate) fn choice(agent: &str, config: &term_config::Agent) -> AgentChoice {
+/// What the user picked last for `agent`; before the first pick Claude asks before changes and Codex works in the
+/// project.
+pub(crate) fn choice(agent: &str) -> AgentChoice {
     let mut choice = load().choices.remove(agent).unwrap_or_default();
-    let defaults = defaults(agent, config);
-    for (slot, default) in [
-        (&mut choice.mode, defaults.mode),
-        (&mut choice.model, defaults.model),
-        (&mut choice.effort, defaults.effort),
-    ] {
-        if slot.is_none() {
-            *slot = default;
-        }
-    }
+    choice.mode = choice.mode.or_else(|| first_mode(agent).map(str::to_string));
     choice
 }
 
-/// What the settings give anyway stays theirs, so that changing the settings still reaches it.
-pub(crate) fn remember(agent: &str, mut choice: AgentChoice, config: &term_config::Agent) {
-    let defaults = defaults(agent, config);
-    for (slot, default) in [
-        (&mut choice.mode, defaults.mode),
-        (&mut choice.model, defaults.model),
-        (&mut choice.effort, defaults.effort),
-    ] {
-        if *slot == default {
-            *slot = None;
-        }
-    }
+pub(crate) fn remember(agent: &str, choice: AgentChoice) {
     update(|stored| {
         stored.choices.insert(agent.to_string(), choice);
         true
@@ -83,30 +65,14 @@ pub(crate) fn remember_rule_folder(folder: PathBuf) {
     });
 }
 
-fn defaults(agent: &str, config: &term_config::Agent) -> AgentChoice {
+fn first_mode(agent: &str) -> Option<&'static str> {
     use ide_ui_agent::Agent;
-    let given = |text: &str| (!text.trim().is_empty()).then(|| text.trim().to_string());
     if agent == Agent::Claude.id() {
-        AgentChoice {
-            mode: Some(config.claude.permission_mode.id().to_string()),
-            model: given(&config.claude.model),
-            effort: given(&config.claude.effort),
-            ..AgentChoice::default()
-        }
+        Some("default")
     } else if agent == Agent::Codex.id() {
-        AgentChoice {
-            mode: Some(config.codex.approval.id().to_string()),
-            model: given(&config.codex.model),
-            effort: given(&config.codex.effort),
-            ..AgentChoice::default()
-        }
-    } else if agent == Agent::OpenCode.id() {
-        AgentChoice {
-            model: given(&config.opencode.model),
-            ..AgentChoice::default()
-        }
+        Some("auto")
     } else {
-        AgentChoice::default()
+        None
     }
 }
 
@@ -115,27 +81,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_settings_give_mode_model_and_effort_until_the_user_picks_them() {
-        let mut config = term_config::Agent::default();
-        config.codex.approval = term_config::CodexApproval::ReadOnly;
-        config.claude.model = " opus ".into();
-        config.opencode.model = "anthropic/claude".into();
-        let (claude, codex, opencode) = (
-            ide_ui_agent::Agent::Claude,
-            ide_ui_agent::Agent::Codex,
-            ide_ui_agent::Agent::OpenCode,
-        );
-        let given = defaults(claude.id(), &config);
-        assert_eq!(given.mode.as_deref(), Some("default"));
-        assert_eq!(given.model.as_deref(), Some("opus"));
-        assert_eq!(given.effort, None);
-        assert_eq!(defaults(codex.id(), &config).mode.as_deref(), Some("read-only"));
-        assert_eq!(defaults(codex.id(), &config).model, None);
-        assert_eq!(
-            defaults(opencode.id(), &config).model.as_deref(),
-            Some("anthropic/claude")
-        );
-        assert_eq!(defaults("gemini", &config), AgentChoice::default());
+    fn claude_and_codex_start_in_a_mode_that_asks() {
+        assert_eq!(first_mode(ide_ui_agent::Agent::Claude.id()), Some("default"));
+        assert_eq!(first_mode(ide_ui_agent::Agent::Codex.id()), Some("auto"));
+        assert_eq!(first_mode(ide_ui_agent::Agent::OpenCode.id()), None);
     }
 
     #[test]

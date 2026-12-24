@@ -50,7 +50,6 @@
 "Abschnitt zurücknehmen" = "Unstage Hunk";
 "Abschnitt {} von {} in {} annehmen" = "Accept hunk {} of {} in {}";
 "Abschnitt {} von {}: alte Zeilen ab {}, neue Zeilen ab {}" = "Hunk {} of {}: old lines from {}, new lines from {}";
-"Achsen:" = "Axes:";
 "Adresse" = "Address";
 "Adresse des Links:" = "Link address:";
 "Adresse für andere Sitzungen" = "Address for other sessions";
@@ -112,7 +111,6 @@
 "Anmeldung für „{}“ ausfüllen" = "Fill In Sign-In for “{}”";
 "Anmeldung nötig" = "Sign-in Required";
 "Annehmen" = "Accept";
-"Anteil am Bildschirm, von 0,1 bis 1" = "Share of the screen, from 0.1 to 1";
 "Anthropic-kompatibel" = "Anthropic-compatible";
 "Antwort" = "Answer";
 "Antwort kopieren" = "Copy Answer";
@@ -258,7 +256,6 @@
 "Branch und Worktrees" = "Branch and Worktrees";
 "Branch wechseln oder anlegen" = "Switch or create a branch";
 "Branch wird gewechselt …" = "Switching branch…";
-"Breite:" = "Width:";
 "Breite: {}" = "Width: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
@@ -391,7 +388,6 @@
 "Den Thread gibt es auf dem Mac nicht mehr." = "The thread no longer exists on the Mac.";
 "Den letzten Zug zurücknehmen?" = "Undo the last turn?";
 "Den {} Server auf {} hat jemand anderes installiert" = "Someone else installed the {} Server on {}";
-"Denkaufwand:" = "Effort:";
 "Denken" = "Thinking";
 "Denkt …" = "Thinking…";
 "Denktiefe" = "Effort";
@@ -777,7 +773,6 @@
 "Es gibt kein Profil „{}“." = "There is no profile “{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "There are no changes to write a message about.";
 "Es gibt schon ein Profil „{}“." = "A profile “{}” exists already.";
-"Etwa {}" = "For example {}";
 "Experimentell" = "Experimental";
 "Experimentelle Funktionen" = "Experimental Features";
 "Experimentelle Funktionen ein- und ausschalten" = "Turn experimental features on and off";
@@ -828,7 +823,6 @@
 "Freigabe für {}" = "Permission for {}";
 "Freigabemodus" = "Permission Mode";
 "Freigabemodus nicht gewechselt" = "Permission Mode Not Changed";
-"Freigaben:" = "Permissions:";
 "Freigeben" = "Approve";
 "Freigegeben" = "Approved";
 "Fremder Inhalt" = "External Content";
@@ -866,7 +860,6 @@
 "Gib auf {} den Code {} ein. „Code kopieren und öffnen“ legt ihn in die Zwischenablage und öffnet die Seite im Browser." = "At {}, enter the code {}. “Copy Code and Open” puts it on the clipboard and opens the page in the browser.";
 "Gib den Code {} in Codex auf dem Handy ein. Er gilt bis {}." = "Enter the code {} in Codex on your phone. It is valid until {}.";
 "Gib oben eine Adresse oder Suchbegriffe ein." = "Enter an address or search words above.";
-"Gibt Programmen wie Neovim jede Taste mit ihren Sondertasten weiter." = "Passes every key with its modifiers to programs like Neovim.";
 "Gilt ab dem nächsten Sitzungsstart" = "Applies from the next session start";
 "Gilt ab dem nächsten Sitzungsstart; ACP meldet keinen Zustand der Server." = "Applies from the next session start; ACP reports no server state.";
 "Gilt bis zum Ende dieser Sitzung." = "Applies until the end of this session.";
@@ -927,6 +920,7 @@
 "Hooks" = "Hooks";
 "Host oder Benutzer ungültig" = "Invalid host or user";
 "Host, aus ~/.ssh/config oder eine Adresse" = "Host from ~/.ssh/config or an address";
+"Hält die Kopfzeilen der umgebenden Blöcke oben im Editor." = "Keeps the header lines of the surrounding blocks at the top of the editor.";
 "Höre zu …" = "Listening…";
 "Idee" = "Idea";
 "Ignorieren" = "Ignore";
@@ -1020,7 +1014,6 @@
 "Keine letzten Suchen" = "No Recent Searches";
 "Keine sichere Verbindung" = "No Secure Connection";
 "Keine Änderungen zum Stashen." = "No changes to stash.";
-"Kitty-Tastaturprotokoll" = "Kitty keyboard protocol";
 "Klammerpaare einfärben" = "Colorize bracket pairs";
 "Kleiner" = "Smaller";
 "Kommentar für Claude (optional)" = "Comment for Claude (optional)";
@@ -1126,7 +1119,6 @@
 "Marktplätze" = "Marketplaces";
 "Maximal" = "Max";
 "Mehr als {} Treffer — Suche eingrenzen" = "More than {} matches — narrow the search";
-"Mehrere Einträge durch Leerzeichen trennen." = "Separate several entries with spaces.";
 "Mehrere Konten verwenden" = "Use Several Accounts";
 "Mehrzeiliges Einsetzen vorher zeigen" = "Show multi-line pastes first";
 "Meine behalten" = "Keep Mine";
@@ -1260,7 +1252,6 @@
 "Nur fragen" = "Ask Only";
 "Nur ganze Wörter" = "Whole Words Only";
 "Nur lesen" = "Read Only";
-"Nur planen" = "Plan only";
 "Nutzung {}:{}{}" = "Usage {}:{}{}";
 "Nutzungsgrenze erreicht" = "Usage limit reached";
 "Nutzungslimit {} erreicht{}" = "Usage limit {} reached{}";
@@ -1294,7 +1285,6 @@
 "OpenCode speichert eine Freigabe, wenn du eine Anfrage immer erlaubst." = "OpenCode saves a permission when you always allow a request.";
 "OpenCode verwaltet seine Plugins in opencode.json." = "OpenCode manages its plugins in opencode.json.";
 "OpenCode: {}" = "OpenCode: {}";
-"OpenType-Features:" = "OpenType features:";
 "Ordner" = "Folder";
 "Ordner auf diesem Mac …" = "Folder on This Mac…";
 "Ordner dort (leer: Home-Ordner)" = "Folder there (empty: home folder)";
@@ -1524,6 +1514,7 @@
 "Stattdessen eintippen: {}" = "Type instead: {}";
 "Status" = "Status";
 "Steuerzeichen wirken im Terminal wie Tastendrücke." = "Control characters act as key presses in the terminal.";
+"Sticky Scroll" = "Sticky Scroll";
 "Stopp" = "Stop";
 "Stoppen" = "Stop";
 "Strich" = "Bar";
@@ -1572,7 +1563,6 @@
 "Text von {}" = "Text from {}";
 "Textmarker" = "Highlight";
 "Thread öffnen" = "Open Thread";
-"Tiefe:" = "Depth:";
 "Tiefgestellt" = "Subscript";
 "Tipp" = "Tip";
 "Titel" = "Title";
@@ -1696,7 +1686,6 @@
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Not run by any test; the file has changed since";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Sign out of {}? Running sessions in all tabs end.";
 "Vor dem Schließen laufender Programme fragen" = "Ask before closing running programs";
-"Vor Änderungen fragen" = "Ask before changes";
 "Voreinstellung" = "Default";
 "Vorgang abbrechen" = "Abort";
 "Vorgang abbrechen …" = "Abort…";
@@ -1766,8 +1755,6 @@
 "Werkzeugergebnisse" = "Tool results";
 "Wichtig" = "Important";
 "Widerrufen" = "Undo";
-"Wie beim Agenten" = "As the agent has it";
-"Wie das Modell" = "As the model has it";
 "Wie das System" = "Same as System";
 "Wie der Anbieter" = "Provider's Default";
 "Wie die Webseiten von {} aufgebaut sind, ist nicht bekannt. Für einen eigenen GitHub- oder GitLab-Server hilft eine Host-Regel in den CI-Einstellungen." = "How the web pages of {} are laid out is not known. For a GitHub or GitLab server of your own, a host rule in the CI settings helps.";
@@ -1785,7 +1772,6 @@
 "Wirkung" = "Effect";
 "Wo arbeitet der neue Arbeitsbereich?" = "Where does the new workspace work?";
 "Wochenlimit" = "Weekly limit";
-"Womit neue Sitzungen starten, bis du im Tab etwas anderes wählst. Leere Felder überlassen die Wahl den Einstellungen des Agenten." = "What new sessions start with until you choose otherwise in the tab. Empty fields leave the choice to the agent’s own settings.";
 "Worauf soll der Review achten?" = "What should the review focus on?";
 "Word …" = "Word…";
 "Worktree" = "Worktree";
@@ -1810,7 +1796,6 @@
 "Zeile {} der Anfrage" = "line {} of the request";
 "Zeilen" = "rows";
 "Zeilen (inklusive Kopfzeile):" = "Rows (including the header):";
-"Zeilen je Sitzung:" = "Lines per session:";
 "Zeilen {}–{}" = "lines {}–{}";
 "Zeilenhöhe:" = "Line height:";
 "Zeitlimit (s)" = "Time limit (s)";
@@ -2131,7 +2116,6 @@
 "„{}“ hat ungesicherte Änderungen." = "“{}” has unsaved changes.";
 "„{}“ in den Papierkorb legen?" = "Move “{}” to the Trash?";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” is not a valid branch name.";
-"„{}“ ist keine Achse wie wght=450." = "“{}” is no axis like wght=450.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” is no variable like NAME=value.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” is no number from {} to {}.";
 "„{}“ ist keine http- oder https-Adresse." = "“{}” is not an http or https address.";
