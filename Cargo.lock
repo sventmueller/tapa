@@ -4833,7 +4833,7 @@ dependencies = [
 
 [[package]]
 name = "tapa"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "block2",
  "dispatch2",
@@ -4898,7 +4898,7 @@ dependencies = [
 
 [[package]]
 name = "term-config"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "ide-browser",
  "ide-core",
@@ -4912,7 +4912,7 @@ dependencies = [
 
 [[package]]
 name = "term-config-sync"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "block2",
  "ide-core",
@@ -4929,14 +4929,14 @@ dependencies = [
 
 [[package]]
 name = "term-product"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "term-workspace-hack",
 ]
 
 [[package]]
 name = "term-seal"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "ide-core",
  "objc2-core-foundation",
@@ -4946,7 +4946,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-panes"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "ide-core",
  "ide-layout",
@@ -4958,7 +4958,7 @@ dependencies = [
 
 [[package]]
 name = "term-ui-settings"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "block2",
  "ide-acp",
@@ -4985,7 +4985,7 @@ dependencies = [
 
 [[package]]
 name = "term-window-state"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "ide-core",
  "ide-restore",
@@ -4996,7 +4996,7 @@ dependencies = [
 
 [[package]]
 name = "term-workspace-hack"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "objc2-security",
 ]
@@ -5807,7 +5807,7 @@ source = "git+https://github.com/LaurenzV/xmp-writer?rev=a7be4a596d1c43f032b27ca
 
 [[package]]
 name = "xtask"
-version = "1.0.35"
+version = "1.0.36"
 dependencies = [
  "roxmltree",
  "serde",
