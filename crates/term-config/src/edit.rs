@@ -283,4 +283,25 @@ mod tests {
     fn a_broken_file_is_not_taken() {
         assert!(Document::parse("font = [").is_err());
     }
+
+    #[test]
+    fn tables_replace_what_stood_at_a_path_whose_parents_are_made() {
+        let mut doc = Document::parse("version = 1\nouter = 3\n").unwrap();
+        let mut entry = Table::new();
+        entry.insert("name", toml_edit::value("one"));
+        let mut tables = ArrayOfTables::new();
+        tables.push(entry);
+        doc.set_tables_unchecked(&[], tables.clone());
+        assert_eq!(doc.text(), "version = 1\nouter = 3\n");
+        doc.set_tables_unchecked(&["outer", "inner"], tables);
+        let read: toml::Table = doc.text().parse().unwrap();
+        assert_eq!(read["outer"]["inner"][0]["name"].as_str(), Some("one"));
+    }
+
+    #[test]
+    fn the_reason_a_file_is_not_taken_names_the_line() {
+        let error = Document::parse("version = 1\nfont = [\n").unwrap_err();
+        assert!(matches!(error, DocumentError::Syntax(_)));
+        assert!(error.to_string().contains("line "), "{error}");
+    }
 }

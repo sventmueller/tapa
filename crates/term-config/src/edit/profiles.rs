@@ -323,4 +323,31 @@ mod tests {
         assert_eq!(doc.add_profile("B"), Err(EditError::Layout));
         assert_eq!(doc.text(), "profile = [{ name = \"A\" }]\n");
     }
+
+    #[test]
+    fn a_refused_change_says_why_and_leaves_the_file_alone() {
+        let text = "version = 1\n[[profile]]\nname = \"A\"\n[[profile]]\nname = \"B\"\n";
+        let mut doc = Document::parse(text).unwrap();
+        let empty = doc.add_profile("  ").unwrap_err();
+        assert_eq!(empty.to_string(), "a profile needs a name");
+        assert_eq!(doc.rename_profile("A", " "), Err(EditError::Empty));
+        let taken = doc.rename_profile("A", "B").unwrap_err();
+        assert_eq!(taken.to_string(), "a profile `B` exists already");
+        assert_eq!(doc.add_profile("B"), Err(taken));
+        let missing = doc.rename_profile("C", "D").unwrap_err();
+        assert_eq!(missing.to_string(), "no profile `C`");
+        assert_eq!(doc.delete_profile("C"), Err(missing));
+        assert_eq!(doc.rename_profile("A", "A"), Ok(()));
+        assert_eq!(doc.text(), text);
+        let layout = EditError::Layout.to_string();
+        assert!(layout.contains("[[profile]]"), "{layout}");
+    }
+
+    #[test]
+    fn deleting_the_last_profile_takes_its_default_along() {
+        let text = "version = 1\ndefault_profile = \"A\"\n[[profile]]\nname = \"A\"\n";
+        let mut doc = Document::parse(text).unwrap();
+        doc.delete_profile("A").unwrap();
+        assert_eq!(doc.text(), "version = 1\n");
+    }
 }

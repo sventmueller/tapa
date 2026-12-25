@@ -326,3 +326,35 @@ pub(crate) fn ranges(config: &mut Config, warnings: &mut Vec<Warning>) {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use crate::Config;
+
+    #[test]
+    fn a_section_that_is_no_table_costs_only_itself() {
+        let (config, warnings) = Config::parse("version = 1\nfont = 3\n[cursor]\nstyle = \"bar\"\n");
+        assert_eq!(config.font, Config::default().font);
+        assert_eq!(config.cursor.style, crate::CursorStyle::Bar);
+        assert_eq!(warnings.len(), 1, "{warnings:?}");
+    }
+
+    #[test]
+    fn whole_numbers_beyond_their_range_are_brought_into_it() {
+        let text = "version = 1\n[window]\ncolumns = 60000\n[look]\ncontent_transparency = 200\n";
+        let (config, warnings) = Config::parse(text);
+        let most = crate::key::WINDOW_COLUMNS.range().unwrap().high;
+        assert_eq!(f64::from(config.window.columns), most);
+        assert_eq!(config.look.content_transparency, ide_theme::MOST_TRANSPARENT);
+        assert_eq!(warnings.len(), 2, "{warnings:?}");
+    }
+
+    #[test]
+    fn a_wrong_value_in_a_profile_costs_only_that_value() {
+        let text = "version = 1\n[[profile]]\nname = \"A\"\n[profile.font]\nsize = 900\nline_height = 90\n[profile.theme]\nminimum_contrast = 90\n";
+        let (config, warnings) = Config::parse(text);
+        let font = config.profiles[0].font.as_ref().unwrap();
+        assert_eq!(font.size, crate::key::FONT_SIZE.range().unwrap().high);
+        assert_eq!(warnings.len(), 3, "{warnings:?}");
+    }
+}
