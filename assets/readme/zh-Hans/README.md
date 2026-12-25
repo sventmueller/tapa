@@ -295,7 +295,7 @@ Tapa 遵循 **系统设置 › 通用 › 语言与地区** 中的语言顺序�
 | `make lint` | 格式检查、将警告视为错误的 clippy、文件结构以及界面文本 |
 | `make check` | 先 `lint`，再运行所有测试；不需要窗口，也不需要网络 |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | 驱动 App，并在 `target/selftest/` 中留下窗口截图 |
-| `make esctest`、`make vttest` | 针对 App 中的两个内核运行 esctest 和 vttest |
+| `make esctest` | 在 App 中运行 esctest |
 | `make perf` | 与固定版本的 Ghostty 对比的基准测试；只有在空闲的 Mac 上才有意义 |
 | `make fuzz` | 使用 cargo-fuzz 的模糊测试目标 |
 | `make release` | 发布的试运行：在 `target/release-dry-run` 中为两种处理器生成带听写功能的 App 及其磁盘映像，以及更新源和 Cask；不向任何地方发送任何内容 |

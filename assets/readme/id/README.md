@@ -295,7 +295,7 @@ Anda memerlukan macOS 14 atau yang lebih baru dengan Xcode Command Line Tools, R
 | `make lint` | pemformatan, clippy dengan peringatan sebagai error, bentuk file, dan teks antarmuka |
 | `make check` | `lint`, lalu semua tes; tidak memerlukan jendela maupun jaringan |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | mengendalikan app dan meninggalkan gambar jendela di `target/selftest/` |
-| `make esctest`, `make vttest` | menjalankan esctest dan vttest terhadap kedua inti di dalam app |
+| `make esctest` | menjalankan esctest di dalam app |
 | `make perf` | benchmark terhadap Ghostty berversi patok; hanya bermakna di Mac yang sedang menganggur |
 | `make fuzz` | target fuzzing dengan cargo-fuzz |
 | `make release` | uji coba rilis: app untuk kedua prosesor dengan dikte, image disk masing-masing, feed pembaruan, dan cask di `target/release-dry-run`; tidak mengirim apa pun ke mana pun |

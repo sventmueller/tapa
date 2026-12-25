@@ -295,7 +295,7 @@ Potrebujete macOS 14 ali novejši z Xcode Command Line Tools, Rust, kot ga dolo�
 | `make lint` | oblikovanje, clippy z opozorili kot napakami, oblika datotek in besedila vmesnika |
 | `make check` | `lint`, nato vsi preizkusi; ne potrebuje okna ne omrežja |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | upravlja aplikacijo in pusti slike oken v `target/selftest/` |
-| `make esctest`, `make vttest` | zažene esctest in vttest za obe jedri v aplikaciji |
+| `make esctest` | zažene esctest v aplikaciji |
 | `make perf` | primerjalni preizkus s fiksno različico Ghostty; smiseln le na nedejavnem Macu |
 | `make fuzz` | cilji fuzzinga s cargo-fuzz |
 | `make release` | poskusni zagon izdaje: aplikaciji z narekovanjem za oba procesorja, njuni sliki diska, vir posodobitev in cask v `target/release-dry-run`; ničesar nikamor ne pošlje |

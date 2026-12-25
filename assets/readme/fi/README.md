@@ -295,7 +295,7 @@ Tarvitset macOS 14:n tai uudemman Xcode Command Line Toolsin kanssa, Rustin sell
 | `make lint` | muotoilu, clippy varoitukset virheinä, tiedostojen rakenne ja käyttöliittymän tekstit |
 | `make check` | `lint`, sitten kaikki testit; ei tarvitse ikkunaa eikä verkkoa |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | ohjaa appia ja jättää ikkunakuvat kansioon `target/selftest/` |
-| `make esctest`, `make vttest` | ajaa esctestin ja vttestin molempia ytimiä vasten apissa |
+| `make esctest` | ajaa esctestin apissa |
 | `make perf` | suorituskykytesti kiinnitettyä Ghostty-versiota vasten; mielekäs vain joutilaalla Macilla |
 | `make fuzz` | fuzz-kohteet cargo-fuzzilla |
 | `make release` | julkaisun kuivaharjoitus: apit saneluineen molemmille suorittimille, niiden levykuvat, päivityssyöte ja cask kansiossa `target/release-dry-run`; ei lähetä mitään minnekään |

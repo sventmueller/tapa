@@ -69,7 +69,6 @@ fn main() -> ExitCode {
         Some("size-accept") => size::accept(),
         Some("selftest") => selftest::main(&args[1..]),
         Some("selftest-suite") => selftest::suite(&args[1..]),
-        Some("selftest-docs") => selftest_docs::main(&args[1..]),
         Some("esctest") => esctest::main(&args[1..]),
         Some("icon") => icon::build(),
         Some("structure") => structure::check(),
@@ -94,7 +93,7 @@ fn main() -> ExitCode {
         Some("tap") => tap::main(),
         Some("seed") => seed::seed(&args[1..]),
         Some("sweep") => sweep::sweep(&args[1..]),
-        _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps>|--list | selftest-suite [<name>] | selftest-docs [--check] | esctest … | icon | structure | toolchain | coverage [--check] [--raise] | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major|--again] [--skip-checks] [--background] | tap | seed <worktree>|--hook | size [--app <bundle>] [--dsyms <folder>] | size-accept | sweep [--dry-run]".into()),
+        _ => Err("usage: cargo xtask bundle|run [--release] | selftest <steps>|--list | selftest-suite [<name>] | esctest … | icon | structure | toolchain | coverage [--check] [--raise] | strings [alike] | themes <folder> | perf … | release [--notarize] [--layout] | deploy [--minor|--major|--again] [--skip-checks] [--background] | tap | seed <worktree>|--hook | size [--app <bundle>] [--dsyms <folder>] | size-accept | sweep [--dry-run]".into()),
     };
     // Notify a local cache manager without making the build depend on it.
     if matches!(

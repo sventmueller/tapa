@@ -295,7 +295,7 @@ Tapa עוקב אחרי סדר השפות ב-**הגדרות המערכת › כל
 | `make lint` | עיצוב קוד, clippy עם אזהרות כשגיאות, מבנה הקבצים וטקסטי הממשק |
 | `make check` | `lint`, ואחר כך כל הבדיקות; לא דורשת חלון ולא רשת |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | מפעילה את היישום ומשאירה תמונות של החלון ב-`target/selftest/` |
-| `make esctest`, `make vttest` | מריצה את esctest ואת vttest מול שתי הליבות ביישום |
+| `make esctest` | מריצה את esctest ביישום |
 | `make perf` | מדד הביצועים מול Ghostty בגירסה מקובעת; משמעותי רק ב-Mac במצב סרק |
 | `make fuzz` | יעדי ה-fuzzing עם cargo-fuzz |
 | `make release` | הרצת ניסיון של השחרור: היישומים לשני המעבדים עם הכתבה, תמונות הדיסק שלהם, פיד העדכונים וה-cask ב-`target/release-dry-run`; לא שולחת דבר לשום מקום |

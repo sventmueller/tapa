@@ -295,7 +295,7 @@ brew install --cask sventmueller/tap/tapa
 | `make lint` | التنسيق، وclippy مع اعتبار التحذيرات أخطاء، وشكل الملفات، ونصوص الواجهة |
 | `make check` | `lint` ثم كل الاختبارات؛ لا يحتاج إلى نافذة ولا إلى شبكة |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | يقود التطبيق ويترك صور النوافذ في `target/selftest/` |
-| `make esctest`، `make vttest` | يشغّل esctest وvttest على النواتين في التطبيق |
+| `make esctest` | يشغّل esctest في التطبيق |
 | `make perf` | قياس الأداء مقابل إصدار مثبَّت من Ghostty؛ ذو معنى فقط على جهاز Mac خامل |
 | `make fuzz` | أهداف التشويش مع cargo-fuzz |
 | `make release` | تشغيل تجريبي للإصدار: تطبيقا المعالجَين مع الإملاء، وصورتا القرص الخاصتان بهما، وملف تغذية التحديثات وحزمة cask في `target/release-dry-run`؛ لا يرسل شيئًا إلى أي مكان |

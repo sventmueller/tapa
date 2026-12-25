@@ -1,4 +1,4 @@
-//! The self-test's steps, listed in `table.rs`, which `cargo xtask selftest-docs` reads to write them into CLAUDE.md.
+//! The self-test's steps, listed in `table.rs`, which `cargo xtask selftest --list` prints.
 
 use std::cell::RefCell;
 
@@ -24,7 +24,7 @@ pub(super) enum Run {
     Check(fn(&str, Done)),
 }
 
-/// Its group and help are only for `cargo xtask selftest-docs`.
+/// Its group and help are only for `cargo xtask selftest --list`.
 pub(super) struct Step {
     pub(super) usage: &'static str,
     pub(super) run: Run,

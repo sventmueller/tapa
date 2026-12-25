@@ -295,7 +295,7 @@ Anda memerlukan macOS 14 atau lebih baharu dengan Xcode Command Line Tools, Rust
 | `make lint` | pemformatan, clippy dengan amaran sebagai ralat, bentuk fail dan teks antara muka |
 | `make check` | `lint`, kemudian semua ujian; tidak memerlukan tetingkap atau rangkaian |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | mengendalikan app dan meninggalkan gambar tetingkap dalam `target/selftest/` |
-| `make esctest`, `make vttest` | menjalankan esctest dan vttest terhadap kedua-dua teras dalam app |
+| `make esctest` | menjalankan esctest dalam app |
 | `make perf` | penanda aras berbanding Ghostty berversi tetap; hanya bermakna pada Mac yang melahu |
 | `make fuzz` | sasaran fuzzing dengan cargo-fuzz |
 | `make release` | larian percubaan keluaran: app untuk kedua-dua pemproses dengan perencanaan, imej cakera masing-masing, suapan kemas kini dan cask dalam `target/release-dry-run`; tidak menghantar apa-apa ke mana-mana |

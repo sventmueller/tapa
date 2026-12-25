@@ -295,7 +295,7 @@ Tapa **सिस्टम सेटिंग › सामान्य › भ�
 | `make lint` | फ़ॉर्मैटिंग, चेतावनियों को त्रुटि मानने वाला clippy, फ़ाइलों का आकार और इंटरफ़ेस टेक्स्ट |
 | `make check` | `lint`, फिर सभी परीक्षण; न विंडो चाहिए, न नेटवर्क |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | ऐप को चलाता है और विंडो के चित्र `target/selftest/` में छोड़ता है |
-| `make esctest`, `make vttest` | ऐप में दोनों कोर पर esctest और vttest चलाता है |
+| `make esctest` | ऐप में esctest चलाता है |
 | `make perf` | पिन किए गए Ghostty के मुक़ाबले बेंचमार्क; सिर्फ़ खाली बैठे Mac पर सार्थक |
 | `make fuzz` | cargo-fuzz के साथ फ़ज़ टार्गेट |
 | `make release` | रिलीज़ का एक ड्राई रन: दोनों प्रोसेसर के लिए डिक्टेशन वाले ऐप, उनकी डिस्क इमेज, अपडेट फ़ीड और cask `target/release-dry-run` में; कहीं कुछ नहीं भेजता |

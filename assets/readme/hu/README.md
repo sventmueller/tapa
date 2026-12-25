@@ -295,7 +295,7 @@ Szükség van macOS 14-re vagy újabbra az Xcode Command Line Tools csomaggal, a
 | `make lint` | formázás, clippy hibaként kezelt figyelmeztetésekkel, a fájlok szerkezete és a felület szövegei |
 | `make check` | `lint`, majd az összes teszt; nem kell hozzá ablak és hálózat |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | vezérli az appot, és ablakképeket hagy a `target/selftest/` mappában |
-| `make esctest`, `make vttest` | az esctestet és a vttestet futtatja mindkét magon az appban |
+| `make esctest` | az esctestet futtatja az appban |
 | `make perf` | a benchmark egy rögzített Ghostty-verzióval szemben; csak tétlen Macen van értelme |
 | `make fuzz` | a fuzzcélok a cargo-fuzzal |
 | `make release` | a kiadás próbafuttatása: a két processzorhoz készült appok diktálással, a lemezképeik, a frissítési feed és a cask a `target/release-dry-run` mappában; semmit sem küld el sehová |

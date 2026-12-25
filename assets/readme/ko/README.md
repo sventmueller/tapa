@@ -295,7 +295,7 @@ Xcode Command Line Tools가 설치된 macOS 14 이상, `rust-toolchain.toml`이 
 | `make lint` | 포맷, 경고를 오류로 처리하는 clippy, 파일의 형태, 인터페이스 텍스트 |
 | `make check` | `lint` 다음에 모든 테스트. 윈도우와 네트워크가 필요 없습니다 |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | 앱을 조작하고 `target/selftest/`에 윈도우 이미지를 남깁니다 |
-| `make esctest`, `make vttest` | 앱 안의 두 코어 모두에 대해 esctest와 vttest를 실행합니다 |
+| `make esctest` | 앱 안에서 esctest를 실행합니다 |
 | `make perf` | 버전이 고정된 Ghostty와 비교하는 벤치마크. 유휴 상태의 Mac에서만 의미가 있습니다 |
 | `make fuzz` | cargo-fuzz를 사용한 퍼징 타깃 |
 | `make release` | 릴리스 시험 실행: 두 프로세서용 받아쓰기 포함 앱과 각각의 디스크 이미지, 업데이트 피드, cask를 `target/release-dry-run`에 만듭니다. 아무 데도 아무것도 보내지 않습니다 |

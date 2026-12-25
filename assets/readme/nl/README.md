@@ -295,7 +295,7 @@ Je hebt macOS 14 of nieuwer nodig met de Xcode Command Line Tools, Rust zoals `r
 | `make lint` | opmaak, clippy met waarschuwingen als fouten, de vorm van de bestanden en de interfaceteksten |
 | `make check` | `lint`, daarna alle tests; heeft geen venster en geen netwerk nodig |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | bestuurt de app en laat afbeeldingen van vensters achter in `target/selftest/` |
-| `make esctest`, `make vttest` | voert esctest en vttest uit tegen beide kernen in de app |
+| `make esctest` | voert esctest uit in de app |
 | `make perf` | de benchmark tegen een vastgezette Ghostty; alleen zinvol op een Mac die verder niets doet |
 | `make fuzz` | de fuzz-targets met cargo-fuzz |
 | `make release` | een proefrun van de release: de apps voor beide processors met dicteren, hun schijfkopieën, de updatefeed en de cask in `target/release-dry-run`; verstuurt niets |

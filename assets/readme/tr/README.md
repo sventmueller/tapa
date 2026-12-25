@@ -295,7 +295,7 @@ Xcode Command Line Tools ile macOS 14 veya üstüne, `rust-toolchain.toml` dosya
 | `make lint` | biçimlendirme, uyarıları hata sayan clippy, dosyaların biçimi ve arayüz metinleri |
 | `make check` | `lint`, ardından tüm testler; pencere ve ağ gerektirmez |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | uygulamayı yönetir ve pencere resimlerini `target/selftest/` içinde bırakır |
-| `make esctest`, `make vttest` | uygulamada esctest ve vttest’i iki çekirdeğe karşı çalıştırır |
+| `make esctest` | uygulamada esctest’i çalıştırır |
 | `make perf` | sabitlenmiş bir Ghostty’ye karşı kıyaslama; yalnızca boştaki bir Mac’te anlamlıdır |
 | `make fuzz` | cargo-fuzz ile fuzz hedefleri |
 | `make release` | sürümün deneme çalıştırması: her iki işlemci için dikte destekli uygulamalar, disk görüntüleri, güncelleme akışı ve cask `target/release-dry-run` içinde; hiçbir yere hiçbir şey göndermez |

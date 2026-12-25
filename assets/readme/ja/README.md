@@ -295,7 +295,7 @@ Tapaは、**システム設定 › 一般 › 言語と地域**の言語の順�
 | `make lint` | フォーマット、警告をエラーとして扱うclippy、ファイルの形、インターフェイスのテキストを確認します |
 | `make check` | `lint`の後にすべてのテストを実行します。ウインドウもネットワークも不要です |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | アプリを操作し、ウインドウの画像を`target/selftest/`に残します |
-| `make esctest`、`make vttest` | アプリ内の両方のコアに対して、esctestとvttestを実行します |
+| `make esctest` | アプリ内でesctestを実行します |
 | `make perf` | 固定バージョンのGhosttyとのベンチマーク。アイドル状態のMacでだけ意味があります |
 | `make fuzz` | cargo-fuzzによるファズターゲット |
 | `make release` | リリースのドライラン：両方のプロセッサ用の音声入力付きアプリ、それぞれのディスクイメージ、アップデートフィード、Caskを`target/release-dry-run`に作成します。どこにも何も送信しません |

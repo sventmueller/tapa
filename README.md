@@ -303,7 +303,7 @@ You need macOS 14 or later with the Xcode Command Line Tools, Rust as `rust-tool
 | `make lint` | formatting, clippy with warnings as errors, the shape of the files and the interface texts |
 | `make check` | `lint`, then all tests; needs no window and no network |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | drives the app and leaves window pictures in `target/selftest/` |
-| `make esctest`, `make vttest` | runs esctest and vttest against both cores in the app |
+| `make esctest` | runs esctest in the app |
 | `make perf` | the benchmark against a pinned Ghostty; meaningful only on an idle Mac |
 | `make fuzz` | the fuzz targets with cargo-fuzz |
 | `make release` | a dry run of the release: the apps for both processors with dictation, their disk images, the update feed and the cask in `target/release-dry-run`; sends nothing anywhere |

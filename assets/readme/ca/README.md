@@ -295,7 +295,7 @@ Necessites macOS 14 o posterior amb les Command Line Tools de Xcode, Rust tal co
 | `make lint` | format, clippy amb els avisos com a errors, la forma dels fitxers i els textos de la interfície |
 | `make check` | `lint` i després totes les proves; no necessita finestra ni xarxa |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | controla l’app i deixa imatges de finestra a `target/selftest/` |
-| `make esctest`, `make vttest` | executa esctest i vttest amb els dos nuclis a l’app |
+| `make esctest` | executa esctest a l’app |
 | `make perf` | la prova de rendiment amb una versió fixada del Ghostty; només té sentit en un Mac en repòs |
 | `make fuzz` | els objectius de fuzzing amb cargo-fuzz |
 | `make release` | un assaig de la publicació: les apps per als dos processadors amb dictat, les seves imatges de disc, el canal d’actualitzacions i el cask a `target/release-dry-run`; no envia res enlloc |

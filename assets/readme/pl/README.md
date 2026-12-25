@@ -295,7 +295,7 @@ Potrzebujesz macOS 14 lub nowszego z Xcode Command Line Tools, Rusta w wersji ws
 | `make lint` | formatowanie, clippy z ostrzeżeniami jako błędami, kształt plików i teksty interfejsu |
 | `make check` | `lint`, potem wszystkie testy; nie wymaga okna ani sieci |
 | `make selftest STEPS="split_right,type:ls\n,shot:x"` | steruje aplikacją i zostawia obrazy okien w `target/selftest/` |
-| `make esctest`, `make vttest` | uruchamia esctest i vttest względem obu rdzeni w aplikacji |
+| `make esctest` | uruchamia esctest w aplikacji |
 | `make perf` | benchmark względem przypiętej wersji Ghostty; miarodajny tylko na bezczynnym Macu |
 | `make fuzz` | cele fuzzingu z cargo-fuzz |
 | `make release` | przebieg próbny wydania: aplikacje z dyktowaniem dla obu procesorów, ich obrazy dysku, kanał uaktualnień i cask w `target/release-dry-run`; niczego nigdzie nie wysyła |
