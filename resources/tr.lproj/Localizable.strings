@@ -2011,7 +2011,6 @@
 "{}  (nicht installiert)  →" = "{}  (yüklü değil)  →";
 "{} % Kontext" = "%{} bağlam";
 "{} % erledigt" = "%{} tamamlandı";
-"{} % – Abbrechen" = "%{} – Vazgeç";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (Temel ↔ Bizimki, Onlarınki)";
 "{} (Platte ↔ Editor)" = "{} (Disk ↔ Düzenleyici)";

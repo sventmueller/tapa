@@ -1,12 +1,13 @@
 //! The object AppKit talks to in the settings window; each call hands over to the open window's state.
 
 use ide_core::guarded;
+use ide_ui_common::panel::{PanelRow, tint_symbols};
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2::{MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_app_kit::{
-    NSControl, NSControlTextEditingDelegate, NSTableColumn, NSTableView, NSTableViewDataSource, NSTableViewDelegate,
-    NSView, NSWindowDelegate,
+    NSControl, NSControlTextEditingDelegate, NSTableColumn, NSTableRowView, NSTableView, NSTableViewDataSource,
+    NSTableViewDelegate, NSView, NSWindowDelegate,
 };
 use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol};
 
@@ -46,9 +47,22 @@ define_class!(
             })
         }
 
+        #[unsafe(method_id(tableView:rowViewForRow:))]
+        fn row_view(&self, table: &NSTableView, _row: isize) -> Option<Retained<NSTableRowView>> {
+            guarded(None, || Some(PanelRow::kept(table)))
+        }
+
+        #[unsafe(method(tableView:didAddRowView:forRow:))]
+        fn row_added(&self, table: &NSTableView, _view: &NSTableRowView, _row: isize) {
+            guarded((), || tint_symbols(table));
+        }
+
         #[unsafe(method(tableViewSelectionDidChange:))]
-        fn selection_changed(&self, _notification: &NSNotification) {
+        fn selection_changed(&self, notification: &NSNotification) {
             guarded((), || {
+                if let Some(table) = notification.object().and_then(|table| table.downcast::<NSTableView>().ok()) {
+                    tint_symbols(&table);
+                }
                 with_open(|settings| settings.follow_sidebar());
             });
         }

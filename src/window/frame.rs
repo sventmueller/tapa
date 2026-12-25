@@ -174,7 +174,7 @@ impl TabWindow {
         sidebar_item.setCanCollapse(true);
         let body = NSView::new(mtm);
         super::fill(&body, content);
-        ground::lay_above(&body, content, Part::Window);
+        ground::lay_above(&body, content, Part::Documents);
         ground::lay(&sidebar_view, Part::Sidebar);
         let content_controller = NSViewController::new(mtm);
         content_controller.setView(&body);

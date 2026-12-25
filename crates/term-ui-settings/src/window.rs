@@ -2,7 +2,7 @@
 //! when it is taller than the window; the window's title names the page for the Window menu and VoiceOver but does
 //! not show.
 
-use objc2::rc::Retained;
+use objc2::rc::{Retained, Weak};
 use objc2::runtime::{AnyObject, ProtocolObject};
 use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
@@ -19,6 +19,8 @@ use super::Pane;
 use super::layout::{self, MARGIN, WIDTH};
 use super::target::Target;
 use ide_ui_common::ground::{self, Part};
+use ide_ui_common::panel::tint_symbols;
+use ide_ui_common::theme;
 use ide_ui_common::ui_size::{self, Aspect};
 use ide_ui_common::util::{Observation, activate, fixed_size, label, ns};
 
@@ -44,7 +46,7 @@ pub(super) struct Parts {
     pub(super) table: Retained<NSTableView>,
     pub(super) list: Retained<NSScrollView>,
     pub(super) _split: Retained<NSSplitViewController>,
-    /// Keep what the pages build later at the interface size.
+    /// Keep what the pages build later at the interface size, and the sidebar's symbols in the theme's colours.
     _watches: Vec<Observation>,
 }
 
@@ -53,12 +55,18 @@ pub(super) fn build(mtm: MainThreadMarker, target: &Target, views: &[Retained<NS
     let tabs = NSTabViewController::new(mtm);
     tabs.setTabStyle(NSTabViewControllerTabStyle::Unspecified);
     tabs.setTransitionOptions(NSViewControllerTransitionOptions::None);
-    let watches = Pane::ALL
+    let mut watches: Vec<Observation> = Pane::ALL
         .iter()
         .zip(views)
         .map(|(pane, view)| add_page(&tabs, *pane, view))
         .collect();
     let (table, list) = sidebar(mtm, target);
+    let symbols = Weak::from_retained(&table);
+    watches.push(theme::on_change(mtm, move || {
+        if let Some(table) = symbols.load() {
+            tint_symbols(&table);
+        }
+    }));
     let split = NSSplitViewController::new(mtm);
     let side_controller = NSViewController::new(mtm);
     side_controller.setView(&holding(mtm, &list));

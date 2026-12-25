@@ -2011,7 +2011,6 @@
 "{}  (nicht installiert)  →" = "{}  (není nainstalováno)  →";
 "{} % Kontext" = "Kontext: {} %";
 "{} % erledigt" = "{} % hotovo";
-"{} % – Abbrechen" = "{} % – Zrušit";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (základ ↔ naše, jejich)";
 "{} (Platte ↔ Editor)" = "{} (disk ↔ editor)";
