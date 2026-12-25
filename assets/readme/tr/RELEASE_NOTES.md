@@ -1,7 +1,6 @@
-- Zed’in uzantı galerisindeki temalar Tapa’nın tamamını renklendiriyor: pencere, kenar çubuğu, terminal, ajanlar ve kod. Temaları ayarlardaki yeni “Uzantılar” sayfasından yüklersiniz. Tek bir tema hem açık hem koyu görünüm için geçerli olabilir ya da bir tema çifti macOS ile birlikte değişir.
-- Dosya simgeleri de galeriden yüklenebiliyor. Dango’nun daha önce indirdikleri, ikinci bir indirme olmadan Tapa’da hazır bulunuyor ve her uygulama kendi seçimini koruyor.
-- Kenar çubuğu ve içerik, arkadaki masaüstünü gösterebiliyor; her birinin yüzde birlik adımlarla ayarlanan kendi sürgüsü var.
-- Ayarlar daha düzenli: nadiren kullanılan değerler artık yalnızca config.toml dosyasında yer alıyor.
-- Yeni AI sekmeleri, en son seçtiğiniz model, düşünme derinliği ve izinlerle başlıyor.
-- Düzenleyicideki yapışkan kaydırmanın artık bir anahtarı var ve terminal, hangi taraftaki Option tuşunu seçtiğinizi dikkate alıyor.
-- Claude Code 2.1.358, Codex 0.180.0 ve OpenCode 2.6.7 ile denetlendi.
+- Tapa artık Apple Silicon ve Intel için ayrı ayrı sunuluyor; her birinin indirmesi daha küçük. Güncellemeler doğru sürümü kendiliğinden seçer.
+- Tüm metinler ve simgeler, ayarlanan yazı tipi boyutunu aynı oranda izler.
+- Yüklü her uzantının kendi anahtarı var ve bir çubuk uzantı ekleyip kaldırmanızı sağlıyor.
+- iPhone, programı yanıt bekleyen bir terminali bekliyor olarak gösterir ve program bittikten sonra artık çalışıyor olarak göstermez.
+- Ayarların eşzamanlanması iCloud Drive açılır açılmaz başlar ve hızlı terminal, gizlenirken kestirmesine bastığınızda geri gelir.
+- Bir ajan bypass modunda çalışırken Tapa yalnızca yıkıcı Git komutlarından önce sorar.

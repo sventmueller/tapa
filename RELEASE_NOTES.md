@@ -1,7 +1,6 @@
-- Themes from Zed's extension gallery colour all of Tapa: window, sidebar, terminal, agents and code. You install them on the new Extensions page of the settings. One theme can stand for both light and dark, or a pair changes with macOS.
-- File icons can be installed from the gallery too. What Dango already downloaded is there for Tapa without a second download, and each app keeps its own choice.
-- The sidebar and the content can let the desktop shine through, each with its own slider in steps of one percent.
-- The settings are tidier: rarely used values now stay in config.toml only.
-- New AI tabs start with the model, effort and approvals you chose last.
-- Sticky scroll in the editor has a switch, and the terminal honours which side's Option key you chose.
-- Checked against Claude Code 2.1.358, Codex 0.180.0 and OpenCode 2.6.7.
+- Tapa now comes separately for Apple Silicon and Intel, with a smaller download for each. Updates pick the right one by themselves.
+- Every text and symbol follows its font size setting in the same proportion.
+- Each installed extension has its own switch, and a bar adds or removes extensions.
+- The iPhone shows a terminal whose program waits for an answer as waiting, and no longer as running once the program has ended.
+- The settings sync starts as soon as iCloud Drive is turned on, and the quick terminal comes back when you press its shortcut while it slides away.
+- When an agent works in bypass mode, Tapa asks only before destructive Git commands.

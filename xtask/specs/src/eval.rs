@@ -258,10 +258,8 @@ impl<'a> Modules<'a> {
                         out.extend(more);
                     }
                 }
+                ObjectPropertyKind::MethodProperty(_) => {}
                 ObjectPropertyKind::ObjectProperty(property) => {
-                    if property.method {
-                        continue;
-                    }
                     let Some(key) = property.key.literal_name().and_then(|n| n.as_str().map(str::to_string)) else {
                         continue;
                     };

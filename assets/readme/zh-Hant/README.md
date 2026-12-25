@@ -314,7 +314,7 @@ Tapa 會依照 **系統設定 › 一般 › 語言與地區** 中的語言順�
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | 建議中的指令說明 | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) 與 SQLite | 指令歷史記錄 | MIT、公有領域 |
 | [Simple Icons](https://simpleicons.org) | 語言和程式的標誌 | CC0，部分標誌適用其各自的條款 |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | 正式版本的更新 | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | 正式版本的更新 | MIT |
 
 ## 授權條款
 

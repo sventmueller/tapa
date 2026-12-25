@@ -2011,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (ikke installert)  →";
 "{} % Kontext" = "{} % kontekst";
 "{} % erledigt" = "{} % ferdig";
+"{} % – Abbrechen" = "{} % – Avbryt";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (base ↔ vår, deres)";
 "{} (Platte ↔ Editor)" = "{} (disk ↔ editor)";

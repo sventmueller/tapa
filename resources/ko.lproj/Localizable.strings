@@ -2011,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (설치되지 않음)  →";
 "{} % Kontext" = "컨텍스트 {}%";
 "{} % erledigt" = "{} % 완료";
+"{} % – Abbrechen" = "{}% – 취소";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{}(기준 ↔ 우리 쪽, 상대 쪽)";
 "{} (Platte ↔ Editor)" = "{}(디스크 ↔ 편집기)";

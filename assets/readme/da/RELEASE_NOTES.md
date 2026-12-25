@@ -1,7 +1,6 @@
-- Temaer fra Zeds udvidelsesgalleri farver hele Tapa: vindue, indholdsoversigt, terminal, agenter og kode. Du installerer dem på den nye side “Udvidelser” i indstillingerne. Ét tema kan gælde for både lyst og mørkt, eller et par skifter med macOS.
-- Filsymboler kan også installeres fra galleriet. Det, Dango allerede har hentet, er klar i Tapa uden at skulle hentes igen, og hver app beholder sit eget valg.
-- Indholdsoversigten og indholdet kan lade skrivebordet skinne igennem, hver med sin egen skyder i trin på én procent.
-- Indstillingerne er mere overskuelige: Værdier, der sjældent bruges, findes nu kun i config.toml.
-- Nye AI-faner starter med den model, tænkedybde og de tilladelser, du valgte sidst.
-- Fastgjort rulning i editoren har en kontakt, og terminalen respekterer, hvilken side af Alternativ-tasten du har valgt.
-- Kontrolleret med Claude Code 2.1.358, Codex 0.180.0 og OpenCode 2.6.7.
+- Tapa fås nu separat til Apple Silicon og Intel med en mindre download til hver. Opdateringer vælger selv den rigtige.
+- Alle tekster og symboler følger deres indstillede skriftstørrelse i samme forhold.
+- Hver installeret udvidelse har sin egen kontakt, og en bjælke tilføjer eller fjerner udvidelser.
+- iPhone viser en terminal, hvis program venter på et svar, som ventende og ikke længere som kørende, når programmet er afsluttet.
+- Synkroniseringen af indstillinger starter, så snart iCloud Drive er slået til, og hurtigterminalen kommer tilbage, når du trykker på dens genvej, mens den glider væk.
+- Når en agent arbejder i bypass-tilstand, spørger Tapa kun før destruktive Git-kommandoer.

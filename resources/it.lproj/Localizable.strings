@@ -2011,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (non installato)  →";
 "{} % Kontext" = "{}% di contesto";
 "{} % erledigt" = "{} % completato";
+"{} % – Abbrechen" = "{}% – Annulla";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (base ↔ nostra, loro)";
 "{} (Platte ↔ Editor)" = "{} (disco ↔ editor)";

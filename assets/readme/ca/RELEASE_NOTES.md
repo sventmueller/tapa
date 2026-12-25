@@ -1,7 +1,6 @@
-- Els temes de la galeria d’extensions de Zed acoloreixen tot Tapa: finestra, barra lateral, terminal, agents i codi. Els instal·les a la nova pàgina «Extensions» de la configuració. Un sol tema pot servir alhora per al mode clar i el fosc, o bé un parell alterna amb macOS.
-- Les icones de fitxer també es poden instal·lar des de la galeria. El que Dango ja ha baixat és disponible a Tapa sense una segona baixada, i cada app conserva la seva pròpia tria.
-- La barra lateral i el contingut poden deixar veure l’escriptori al darrere, cadascun amb el seu propi regulador en passos d’un per cent.
-- La configuració està més endreçada: els valors que s’utilitzen poc ara només són a config.toml.
-- Les pestanyes d’IA noves comencen amb el model, el raonament i els permisos que vas triar l’última vegada.
-- El desplaçament fix de l’editor té un interruptor, i el terminal respecta quin costat de la tecla Opció has triat.
-- Comprovat amb Claude Code 2.1.358, Codex 0.180.0 i OpenCode 2.6.7.
+- Tapa ara es distribueix per separat per a Apple Silicon i Intel, amb una baixada més petita per a cadascun. Les actualitzacions trien soles la versió correcta.
+- Tots els textos i símbols segueixen la mida de lletra configurada en la mateixa proporció.
+- Cada extensió instal·lada té el seu propi interruptor, i una barra permet afegir o eliminar extensions.
+- L’iPhone mostra com a en espera un terminal el programa del qual espera una resposta, i ja no el mostra en execució quan el programa ha acabat.
+- La sincronització de la configuració comença tan bon punt s’activa iCloud Drive, i el terminal ràpid torna si en prems la drecera mentre s’amaga.
+- Quan un agent treballa en mode bypass, Tapa només pregunta abans d’ordres de Git destructives.

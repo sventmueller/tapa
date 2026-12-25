@@ -314,7 +314,7 @@ Cara berkontribusi ada di [CONTRIBUTING.md](../../../CONTRIBUTING.md). Setiap te
 | [Spesifikasi pelengkapan otomatis Fig](https://github.com/withfig/autocomplete) | deskripsi perintah pada saran | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) dengan SQLite | riwayat perintah | MIT, domain publik |
 | [Simple Icons](https://simpleicons.org) | logo bahasa dan program | CC0, beberapa logo dengan ketentuannya sendiri |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | pembaruan build rilis | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | pembaruan build rilis | MIT |
 
 ## Lisensi
 

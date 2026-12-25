@@ -1,7 +1,6 @@
-- Themes aus der Erweiterungsgalerie von Zed färben ganz Tapa: Fenster, Seitenleiste, Terminal, Agenten und Code. Du installierst sie in den Einstellungen auf der neuen Seite „Erweiterungen“. Ein Theme kann für Hell und Dunkel zugleich gelten, oder ein Paar wechselt mit macOS.
-- Auch Dateisymbole lassen sich aus der Galerie installieren. Was Dango schon geladen hat, steht in Tapa ohne zweiten Download bereit, und jede App behält ihre eigene Auswahl.
-- Seitenleiste und Inhalt können den Schreibtisch durchscheinen lassen, jeweils mit eigenem Regler in Schritten von einem Prozent.
-- Die Einstellungen sind aufgeräumter: Selten genutzte Werte stehen jetzt nur noch in der config.toml.
-- Neue KI-Tabs beginnen mit dem Modell, dem Aufwand und den Freigaben, die du zuletzt gewählt hast.
-- Sticky Scroll im Editor hat einen Schalter, und das Terminal beachtet, welche Seite der Wahltaste du gewählt hast.
-- Geprüft mit Claude Code 2.1.358, Codex 0.180.0 und OpenCode 2.6.7.
+- Tapa gibt es jetzt getrennt für Apple Silicon und Intel, jeweils mit kleinerem Download. Updates wählen von selbst die richtige Fassung.
+- Alle Texte und Symbole folgen ihrer eingestellten Schriftgröße im selben Verhältnis.
+- Jede installierte Erweiterung hat einen eigenen Schalter, und über eine Leiste fügst du Erweiterungen hinzu oder entfernst sie.
+- Das iPhone zeigt ein Terminal, dessen Programm auf eine Antwort wartet, als wartend und nach dem Ende des Programms nicht mehr als laufend.
+- Der Abgleich der Einstellungen beginnt, sobald iCloud Drive eingeschaltet ist, und das Schnellterminal kommt zurück, wenn du sein Tastenkürzel während des Ausblendens drückst.
+- Arbeitet ein Agent im Bypass-Modus, fragt Tapa nur noch vor zerstörerischen Git-Befehlen nach.

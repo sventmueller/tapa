@@ -314,7 +314,7 @@ brew install --cask sventmueller/tap/tapa
 | [Προδιαγραφές αυτόματης συμπλήρωσης του Fig](https://github.com/withfig/autocomplete) | οι περιγραφές εντολών των προτάσεων | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) με SQLite | το ιστορικό εντολών | MIT, κοινό κτήμα |
 | [Simple Icons](https://simpleicons.org) | λογότυπα γλωσσών και προγραμμάτων | CC0, ορισμένα λογότυπα με δικούς τους όρους |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | ενημερώσεις της έκδοσης διανομής | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | ενημερώσεις της έκδοσης διανομής | MIT |
 
 ## Άδεια χρήσης
 

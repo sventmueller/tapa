@@ -1,7 +1,6 @@
-- Les thèmes de la galerie d’extensions de Zed colorent tout Tapa : fenêtre, barre latérale, terminal, agents et code. Vous les installez sur la nouvelle page « Extensions » des réglages. Un même thème peut servir en clair et en sombre, ou une paire alterne avec macOS.
-- Les icônes de fichiers s’installent aussi depuis la galerie. Ce que Dango a déjà téléchargé est disponible dans Tapa sans second téléchargement, et chaque app garde son propre choix.
-- La barre latérale et le contenu peuvent laisser transparaître le bureau, chacun avec son propre curseur par pas d’un pour cent.
-- Les réglages sont mieux rangés : les valeurs rarement utilisées ne se trouvent plus que dans config.toml.
-- Les nouveaux onglets IA démarrent avec le modèle, le niveau de réflexion et les autorisations que vous avez choisis en dernier.
-- Le défilement épinglé de l’éditeur a un interrupteur, et le terminal respecte le côté de la touche Option que vous avez choisi.
-- Vérifié avec Claude Code 2.1.358, Codex 0.180.0 et OpenCode 2.6.7.
+- Tapa est désormais proposé séparément pour Apple Silicon et Intel, avec un téléchargement plus léger pour chacun. Les mises à jour choisissent d’elles-mêmes la bonne version.
+- Tous les textes et symboles suivent leur taille de police réglée, dans la même proportion.
+- Chaque extension installée a son propre interrupteur, et une barre permet d’ajouter ou de supprimer des extensions.
+- L’iPhone affiche en attente un terminal dont le programme attend une réponse, et ne l’affiche plus en cours d’exécution une fois le programme terminé.
+- La synchronisation des réglages commence dès qu’iCloud Drive est activé, et le terminal rapide revient si vous appuyez sur son raccourci pendant qu’il se masque.
+- Lorsqu’un agent travaille en mode bypass, Tapa ne demande plus confirmation qu’avant les commandes Git destructrices.

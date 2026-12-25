@@ -314,7 +314,7 @@ Tapa следует порядку языков в **Системные наст
 | [Спецификации автодополнения Fig](https://github.com/withfig/autocomplete) | описания команд в подсказках | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) с SQLite | история команд | MIT, общественное достояние |
 | [Simple Icons](https://simpleicons.org) | логотипы языков и программ | CC0, некоторые логотипы на собственных условиях |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | обновления выпускной сборки | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | обновления выпускной сборки | MIT |
 
 ## Лицензия
 

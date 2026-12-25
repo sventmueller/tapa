@@ -314,7 +314,7 @@ brew install --cask sventmueller/tap/tapa
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | أوصاف الأوامر في الاقتراحات | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) مع SQLite | سجل الأوامر | MIT، ملكية عامة |
 | [Simple Icons](https://simpleicons.org) | شعارات اللغات والبرامج | CC0، وبعض الشعارات بشروطها الخاصة |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | تحديثات نسخة الإصدار | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | تحديثات نسخة الإصدار | MIT |
 
 ## الترخيص
 

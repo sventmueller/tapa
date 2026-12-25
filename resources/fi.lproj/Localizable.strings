@@ -2011,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (ei asennettu)  →";
 "{} % Kontext" = "{} % kontekstista";
 "{} % erledigt" = "{} % valmis";
+"{} % – Abbrechen" = "{} % – Kumoa";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (pohja ↔ meidän, heidän)";
 "{} (Platte ↔ Editor)" = "{} (levy ↔ editori)";

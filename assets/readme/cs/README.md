@@ -314,7 +314,7 @@ Postup pro přispívání je v [CONTRIBUTING.md](../../../CONTRIBUTING.md). Klí
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | popisy příkazů v návrzích | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) se SQLite | historie příkazů | MIT, volné dílo |
 | [Simple Icons](https://simpleicons.org) | loga jazyků a programů | CC0, některá loga podle vlastních podmínek |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | aktualizace sestavení pro vydání | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | aktualizace sestavení pro vydání | MIT |
 
 ## Licence
 

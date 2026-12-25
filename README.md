@@ -322,7 +322,7 @@ How to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md). Every interface text
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | the command descriptions of the suggestions | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) with SQLite | the command history | MIT, public domain |
 | [Simple Icons](https://simpleicons.org) | logos of languages and programs | CC0, some logos under their own terms |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | updates of the release build | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | updates of the release build | MIT |
 
 ## License
 

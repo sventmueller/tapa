@@ -1,7 +1,6 @@
-- Các chủ đề từ thư viện tiện ích mở rộng của Zed tô màu cho toàn bộ Tapa: cửa sổ, thanh bên, terminal, tác nhân và mã. Bạn cài đặt chúng trên trang “Tiện ích mở rộng” mới trong phần cài đặt. Một chủ đề có thể dùng cho cả giao diện sáng và tối, hoặc một cặp chủ đề sẽ chuyển đổi theo macOS.
-- Biểu tượng tệp cũng có thể được cài đặt từ thư viện. Những gì Dango đã tải về có sẵn trong Tapa mà không cần tải lại, và mỗi ứng dụng giữ lựa chọn riêng của mình.
-- Thanh bên và nội dung có thể để màn hình nền hiện xuyên qua, mỗi phần có thanh trượt riêng với từng bước một phần trăm.
-- Phần cài đặt gọn gàng hơn: các giá trị ít dùng giờ chỉ còn nằm trong config.toml.
-- Các tab AI mới bắt đầu với mô hình, mức độ suy nghĩ và quyền mà bạn đã chọn lần gần nhất.
-- Tính năng cuộn cố định trong trình soạn thảo đã có công tắc, và terminal tuân theo phím Option ở bên mà bạn đã chọn.
-- Đã kiểm tra với Claude Code 2.1.358, Codex 0.180.0 và OpenCode 2.6.7.
+- Tapa nay có bản riêng cho Apple Silicon và Intel, mỗi bản tải về nhỏ hơn. Các bản cập nhật tự chọn đúng phiên bản.
+- Mọi văn bản và biểu tượng đều theo cỡ chữ đã đặt với cùng một tỷ lệ.
+- Mỗi tiện ích mở rộng đã cài có công tắc riêng, và một thanh cho phép thêm hoặc gỡ tiện ích mở rộng.
+- iPhone hiển thị terminal có chương trình đang đợi trả lời là đang chờ, và không còn hiển thị là đang chạy khi chương trình đã kết thúc.
+- Việc đồng bộ cài đặt bắt đầu ngay khi iCloud Drive được bật, và terminal nhanh quay lại khi bạn nhấn phím tắt của nó trong lúc đang ẩn đi.
+- Khi một tác nhân làm việc ở chế độ bypass, Tapa chỉ hỏi trước các lệnh Git mang tính phá hủy.

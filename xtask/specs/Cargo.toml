@@ -10,8 +10,8 @@ publish = false
 [workspace]
 
 [dependencies]
-oxc_allocator = "0.160"
-oxc_ast = "0.160"
-oxc_parser = "0.160"
-oxc_span = "0.160"
+oxc_allocator = "0.164"
+oxc_ast = "0.164"
+oxc_parser = "0.164"
+oxc_span = "0.164"
 serde_json = { version = "1", features = ["preserve_order"] }

@@ -314,7 +314,7 @@ Tapaは、**システム設定 › 一般 › 言語と地域**の言語の順�
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | 候補に表示するコマンドの説明 | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite)とSQLite | コマンド履歴 | MIT、パブリックドメイン |
 | [Simple Icons](https://simpleicons.org) | 言語とプログラムのロゴ | CC0、一部のロゴはそれぞれの条件による |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | リリースビルドのアップデート | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | リリースビルドのアップデート | MIT |
 
 ## ライセンス
 

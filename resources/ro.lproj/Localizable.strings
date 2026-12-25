@@ -2011,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (neinstalat)  →";
 "{} % Kontext" = "{} % din context";
 "{} % erledigt" = "{} % finalizat";
+"{} % – Abbrechen" = "{} % – Anulați";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (bază ↔ a noastră, a lor)";
 "{} (Platte ↔ Editor)" = "{} (disc ↔ editor)";

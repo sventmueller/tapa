@@ -1,7 +1,6 @@
-- Thema’s uit de extensiegalerie van Zed kleuren heel Tapa: venster, navigatiekolom, terminal, agents en code. Je installeert ze op de nieuwe pagina ‘Extensies’ in de instellingen. Eén thema kan voor zowel licht als donker gelden, of een paar wisselt mee met macOS.
-- Ook bestandssymbolen kun je uit de galerie installeren. Wat Dango al heeft gedownload, staat in Tapa klaar zonder tweede download, en elke app houdt zijn eigen keuze.
-- De navigatiekolom en de inhoud kunnen het bureaublad laten doorschijnen, elk met een eigen schuifregelaar in stappen van één procent.
-- De instellingen zijn overzichtelijker: zelden gebruikte waarden staan nu alleen nog in config.toml.
-- Nieuwe AI-tabbladen beginnen met het model, de denkdiepte en de toestemmingen die je het laatst hebt gekozen.
-- Vastgezet scrollen in de editor heeft een schakelaar, en de terminal houdt rekening met de kant van de Option-toets die je hebt gekozen.
-- Gecontroleerd met Claude Code 2.1.358, Codex 0.180.0 en OpenCode 2.6.7.
+- Tapa is er nu apart voor Apple Silicon en Intel, elk met een kleinere download. Updates kiezen vanzelf de juiste versie.
+- Alle teksten en symbolen volgen hun ingestelde lettergrootte in dezelfde verhouding.
+- Elke geïnstalleerde extensie heeft een eigen schakelaar, en met een balk voeg je extensies toe of verwijder je ze.
+- De iPhone toont een terminal waarvan het programma op antwoord wacht als wachtend, en niet langer als actief zodra het programma is beëindigd.
+- De synchronisatie van de instellingen begint zodra iCloud Drive is ingeschakeld, en de snelle terminal komt terug als je op de sneltoets drukt terwijl hij wegschuift.
+- Als een agent in de bypass-modus werkt, vraagt Tapa alleen nog om bevestiging vóór destructieve Git-opdrachten.

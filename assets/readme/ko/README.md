@@ -314,7 +314,7 @@ Xcode Command Line Tools가 설치된 macOS 14 이상, `rust-toolchain.toml`이 
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | 제안에 표시되는 명령 설명 | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) 및 SQLite | 명령 기록 | MIT, 퍼블릭 도메인 |
 | [Simple Icons](https://simpleicons.org) | 언어와 프로그램의 로고 | CC0, 일부 로고는 자체 조건을 따름 |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | 릴리스 빌드의 업데이트 | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | 릴리스 빌드의 업데이트 | MIT |
 
 ## 라이선스
 

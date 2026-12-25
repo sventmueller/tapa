@@ -1,7 +1,6 @@
-- Motívy z galérie rozšírení editora Zed zafarbia celú aplikáciu Tapa: okno, bočný panel, terminál, agentov aj kód. Nainštalujete ich v nastaveniach na novej stránke „Rozšírenia“. Jeden motív môže platiť pre svetlý aj tmavý vzhľad, alebo sa dvojica motívov prepína spolu s macOS.
-- Z galérie možno nainštalovať aj ikony súborov. Čo už stiahla aplikácia Dango, je v aplikácii Tapa k dispozícii bez druhého sťahovania a každá aplikácia si zachováva vlastný výber.
-- Cez bočný panel a obsah môže presvitať plocha, pričom každý z nich má vlastný posuvník s krokom jedno percento.
-- Nastavenia sú prehľadnejšie: zriedka používané hodnoty sú teraz už len v súbore config.toml.
-- Nové AI taby sa začínajú s modelom, hĺbkou uvažovania a povoleniami, ktoré ste si vybrali naposledy.
-- Pevné posúvanie v editore má prepínač a terminál rešpektuje, ktorý kláves Option (ľavý alebo pravý) ste si zvolili.
-- Overené s Claude Code 2.1.358, Codex 0.180.0 a OpenCode 2.6.7.
+- Tapa je teraz k dispozícii samostatne pre Apple Silicon a Intel, zakaždým s menším sťahovaním. Aktualizácie si samy vyberú správnu verziu.
+- Všetky texty a symboly sa riadia nastavenou veľkosťou písma v rovnakom pomere.
+- Každé nainštalované rozšírenie má vlastný prepínač a lišta umožňuje rozšírenia pridávať a odstraňovať.
+- iPhone zobrazuje terminál, ktorého program čaká na odpoveď, ako čakajúci a po skončení programu už nie ako spustený.
+- Synchronizácia nastavení sa začne hneď po zapnutí iCloud Drive a rýchly terminál sa vráti, keď stlačíte jeho skratku počas skrývania.
+- Keď agent pracuje v režime bypass, Tapa sa pýta už len pred deštruktívnymi príkazmi Gitu.

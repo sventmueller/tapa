@@ -2011,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (nincs telepítve)  →";
 "{} % Kontext" = "{}% kontextus";
 "{} % erledigt" = "{} % kész";
+"{} % – Abbrechen" = "{}% – Mégsem";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (alap ↔ mienk, övék)";
 "{} (Platte ↔ Editor)" = "{} (lemez ↔ szerkesztő)";

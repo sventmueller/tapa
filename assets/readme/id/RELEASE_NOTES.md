@@ -1,7 +1,6 @@
-- Tema dari galeri ekstensi Zed mewarnai seluruh Tapa: jendela, bar samping, terminal, agen, dan kode. Anda menginstalnya di halaman “Ekstensi” yang baru di pengaturan. Satu tema dapat berlaku untuk mode terang sekaligus gelap, atau sepasang tema berganti mengikuti macOS.
-- Ikon file juga dapat diinstal dari galeri. Apa yang sudah diunduh Dango tersedia di Tapa tanpa pengunduhan kedua, dan setiap app mempertahankan pilihannya sendiri.
-- Bar samping dan konten dapat dibuat tembus pandang sehingga desktop terlihat di baliknya, masing-masing dengan penggesernya sendiri dalam langkah satu persen.
-- Pengaturan kini lebih rapi: nilai yang jarang digunakan sekarang hanya ada di config.toml.
-- Tab AI baru dimulai dengan model, kedalaman berpikir, dan izin yang terakhir Anda pilih.
-- Sticky Scroll di editor kini memiliki sakelar, dan terminal mematuhi tombol Option sisi mana yang Anda pilih.
-- Diperiksa dengan Claude Code 2.1.358, Codex 0.180.0, dan OpenCode 2.6.7.
+- Tapa kini tersedia terpisah untuk Apple Silicon dan Intel, masing-masing dengan unduhan yang lebih kecil. Pembaruan memilih versi yang tepat dengan sendirinya.
+- Semua teks dan simbol mengikuti pengaturan ukuran font dengan perbandingan yang sama.
+- Setiap ekstensi yang terpasang memiliki sakelar sendiri, dan sebuah bilah dapat menambah atau menghapus ekstensi.
+- iPhone menampilkan terminal yang programnya menunggu jawaban sebagai menunggu, dan tidak lagi sebagai berjalan setelah program berakhir.
+- Sinkronisasi pengaturan dimulai begitu iCloud Drive diaktifkan, dan terminal cepat kembali saat Anda menekan pintasannya ketika sedang menghilang.
+- Saat agen bekerja dalam mode bypass, Tapa hanya bertanya sebelum perintah Git yang merusak.

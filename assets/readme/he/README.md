@@ -314,7 +314,7 @@ Tapa עוקב אחרי סדר השפות ב-**הגדרות המערכת › כל
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | תיאורי הפקודות בהצעות | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) עם SQLite | היסטוריית הפקודות | MIT, נחלת הכלל |
 | [Simple Icons](https://simpleicons.org) | לוגואים של שפות ותוכניות | CC0, חלק מהלוגואים בתנאים משלהם |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | עדכונים של גירסת ה-release | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | עדכונים של גירסת ה-release | MIT |
 
 ## רישיון
 

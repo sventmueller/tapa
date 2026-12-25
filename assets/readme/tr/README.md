@@ -314,7 +314,7 @@ Nasıl katkıda bulunulacağı [CONTRIBUTING.md](../../../CONTRIBUTING.md) dosya
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | önerilerin komut açıklamaları | MIT |
 | SQLite ile [rusqlite](https://github.com/rusqlite/rusqlite) | komut geçmişi | MIT, kamu malı |
 | [Simple Icons](https://simpleicons.org) | dillerin ve programların logoları | CC0, bazı logolar kendi koşullarıyla |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | yayım derlemesinin güncellemeleri | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | yayım derlemesinin güncellemeleri | MIT |
 
 ## Lisans
 

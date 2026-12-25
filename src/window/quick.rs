@@ -50,6 +50,12 @@ pub(super) struct Quick {
     _delegate: Retained<Delegate>,
 }
 
+/// The window of the quick terminal together with its panel.
+pub(crate) struct QuickTerminal<'a> {
+    window: &'a Window,
+    quick: &'a Quick,
+}
+
 impl Quick {
     fn new(mtm: MainThreadMarker, window: WindowId, content: Option<Retained<NSView>>) -> Quick {
         let style =
@@ -202,24 +208,28 @@ impl Window {
         self.quick.get().is_some()
     }
 
-    pub(crate) fn quick_in_front(&self) -> bool {
-        self.quick.get().is_some_and(Quick::in_front)
+    pub(crate) fn quick_terminal(&self) -> Option<QuickTerminal<'_>> {
+        let quick = self.quick.get()?;
+        Some(QuickTerminal { window: self, quick })
     }
 
     pub(crate) fn is_shown(&self) -> bool {
         self.quick.get().is_none_or(Quick::shown)
     }
+}
+
+impl QuickTerminal<'_> {
+    pub(crate) fn in_front(&self) -> bool {
+        self.quick.in_front()
+    }
 
     pub(crate) fn slide_in(&self) {
-        let Some(quick) = self.quick.get() else { return };
-        quick.slide_in(self.mtm);
-        self.focus_active();
+        self.quick.slide_in(self.window.mtm);
+        self.window.focus_active();
     }
 
     pub(crate) fn slide_out(&self) {
-        if let Some(quick) = self.quick.get() {
-            quick.slide_out(self.mtm, self.id());
-        }
+        self.quick.slide_out(self.window.mtm, self.window.id());
     }
 }
 

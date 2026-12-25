@@ -1,7 +1,6 @@
-- Teme iz galerije razširitev urejevalnika Zed obarvajo celotno aplikacijo Tapa: okno, stransko vrstico, terminal, agente in kodo. Namestite jih v nastavitvah na novi strani »Razširitve«. Ena tema lahko velja za svetel in temen videz hkrati, lahko pa se par tem preklaplja skupaj z macOS.
-- Iz galerije je mogoče namestiti tudi ikone datotek. Kar je Dango že prenesel, je v aplikaciji Tapa na voljo brez ponovnega prenosa, vsaka aplikacija pa ohrani svojo izbiro.
-- Skozi stransko vrstico in vsebino lahko preseva namizje, vsaka od njiju pa ima svoj drsnik s korakom enega odstotka.
-- Nastavitve so preglednejše: redko uporabljene vrednosti so zdaj samo še v datoteki config.toml.
-- Novi zavihki AI se začnejo z modelom, globino razmisleka in dovoljenji, ki ste jih nazadnje izbrali.
-- Pripeto drsenje v urejevalniku ima stikalo, terminal pa upošteva, katero tipko Option (levo ali desno) ste izbrali.
-- Preverjeno s Claude Code 2.1.358, Codex 0.180.0 in OpenCode 2.6.7.
+- Tapa je zdaj na voljo ločeno za Apple Silicon in Intel, z manjšim prenosom za vsakega. Posodobitve same izberejo pravo različico.
+- Vsa besedila in simboli sledijo nastavljeni velikosti pisave v enakem razmerju.
+- Vsaka nameščena razširitev ima svoje stikalo, vrstica pa omogoča dodajanje ali odstranjevanje razširitev.
+- iPhone prikaže terminal, katerega program čaka na odgovor, kot čakajoč, po koncu programa pa ne več kot delujoč.
+- Sinhronizacija nastavitev se začne takoj, ko je iCloud Drive vklopljen, hitri terminal pa se vrne, če med skrivanjem pritisnete njegovo bližnjico.
+- Ko agent dela v načinu bypass, Tapa vpraša le pred uničevalnimi ukazi Git.

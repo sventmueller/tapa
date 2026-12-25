@@ -314,7 +314,7 @@ Como contribuir está em [CONTRIBUTING.md](../../../CONTRIBUTING.md). Todo texto
 | [Especificações de autocompletar do Fig](https://github.com/withfig/autocomplete) | as descrições de comandos das sugestões | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) com SQLite | o histórico de comandos | MIT, domínio público |
 | [Simple Icons](https://simpleicons.org) | logotipos de linguagens e programas | CC0, alguns logotipos sob termos próprios |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | atualizações da versão de lançamento | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | atualizações da versão de lançamento | MIT |
 
 ## Licença
 

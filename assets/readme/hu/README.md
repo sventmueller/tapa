@@ -314,7 +314,7 @@ A közreműködés módja a [CONTRIBUTING.md](../../../CONTRIBUTING.md) fájlban
 | [Fig automatikus kiegészítési leírásai](https://github.com/withfig/autocomplete) | a javaslatok parancsleírásai | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) SQLite-tal | a parancselőzmények | MIT, közkincs |
 | [Simple Icons](https://simpleicons.org) | nyelvek és programok logói | CC0, egyes logók saját feltételekkel |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | a kiadási build frissítései | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | a kiadási build frissítései | MIT |
 
 ## Licenc
 

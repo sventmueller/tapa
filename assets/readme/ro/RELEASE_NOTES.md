@@ -1,7 +1,6 @@
-- Temele din galeria de extensii a editorului Zed colorează întreaga aplicație Tapa: fereastra, bara laterală, terminalul, agenții și codul. Le instalezi din configurări, pe noua pagină „Extensii”. O singură temă poate fi folosită atât pentru aspectul luminos, cât și pentru cel întunecat, sau o pereche de teme se schimbă odată cu macOS.
-- Și pictogramele de fișiere pot fi instalate din galerie. Ce a descărcat deja Dango este disponibil în Tapa fără o a doua descărcare, iar fiecare aplicație își păstrează propria alegere.
-- Bara laterală și conținutul pot lăsa desktopul să se vadă prin ele, fiecare cu propriul glisor, în pași de un procent.
-- Configurările sunt mai ordonate: valorile folosite rar se află acum doar în config.toml.
-- Filele AI noi pornesc cu modelul, profunzimea gândirii și permisiunile pe care le-ai ales ultima dată.
-- Derularea fixată din editor are un comutator, iar terminalul ține cont de tasta Opțiune pe care ai ales-o (cea din stânga sau cea din dreapta).
-- Verificat cu Claude Code 2.1.358, Codex 0.180.0 și OpenCode 2.6.7.
+- Tapa este acum disponibilă separat pentru Apple Silicon și Intel, cu o descărcare mai mică pentru fiecare. Actualizările aleg singure versiunea potrivită.
+- Toate textele și simbolurile urmează dimensiunea de font setată, în aceeași proporție.
+- Fiecare extensie instalată are propriul comutator, iar o bară adaugă sau elimină extensii.
+- iPhone-ul afișează în așteptare un terminal al cărui program așteaptă un răspuns și nu îl mai afișează ca activ după ce programul s-a încheiat.
+- Sincronizarea configurărilor începe imediat ce iCloud Drive este activat, iar terminalul rapid revine dacă apeși scurtătura în timp ce dispare.
+- Când un agent lucrează în modul bypass, Tapa întreabă doar înaintea comenzilor Git distructive.

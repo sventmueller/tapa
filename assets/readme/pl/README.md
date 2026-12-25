@@ -314,7 +314,7 @@ Sposób współtworzenia opisuje [CONTRIBUTING.md](../../../CONTRIBUTING.md). Kl
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | opisy poleceń w podpowiedziach | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) z SQLite | historia poleceń | MIT, domena publiczna |
 | [Simple Icons](https://simpleicons.org) | logotypy języków i programów | CC0, niektóre logotypy na własnych warunkach |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | uaktualnienia kompilacji wydania | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | uaktualnienia kompilacji wydania | MIT |
 
 ## Licencja
 

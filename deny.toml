@@ -9,10 +9,6 @@ all-features = true
 # cargo-deny skips unmaintained crates that only path dependencies such as vendor/modalkit and ../splat pull in
 # unless this is spelled out.
 unmaintained = "all"
-ignore = [
-    { id = "RUSTSEC-2026-0206", reason = "rustybuzz is unmaintained; krilla-svg in ../splat pins usvg 0.47, which still needs it, until krilla PR #448 ships" },
-    { id = "RUSTSEC-2026-0192", reason = "ttf-parser is unmaintained; krilla-svg in ../splat pins usvg 0.47 and fontdb 0.23, which still need it, until krilla PR #448 ships" },
-]
 
 [licenses]
 # Permissive licenses only, each one the graph uses; a crate under any other needs a decision, not an entry here.
@@ -38,3 +34,11 @@ multiple-versions = "warn"
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
+required-git-spec = "rev"
+# Splat takes krilla from a commit that no release has yet, and krilla its own three crates in the same way.
+allow-git = [
+    "https://github.com/LaurenzV/krilla",
+    "https://github.com/LaurenzV/xmp-writer",
+    "https://github.com/typst/pdf-writer",
+    "https://github.com/typst/subsetter",
+]

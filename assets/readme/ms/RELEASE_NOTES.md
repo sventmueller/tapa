@@ -1,7 +1,6 @@
-- Tema daripada galeri sambungan Zed mewarnai seluruh Tapa: tetingkap, bar sisi, terminal, ejen dan kod. Anda memasangnya pada halaman “Sambungan” yang baharu dalam seting. Satu tema boleh digunakan untuk mod cerah dan gelap sekali gus, atau sepasang tema bertukar mengikut macOS.
-- Ikon fail juga boleh dipasang daripada galeri. Apa yang telah dimuat turun oleh Dango tersedia dalam Tapa tanpa muat turun kedua, dan setiap app mengekalkan pilihannya sendiri.
-- Bar sisi dan kandungan boleh dibuat lut sinar supaya desktop kelihatan di sebaliknya, masing-masing dengan gelangsar sendiri dalam langkah satu peratus.
-- Seting kini lebih kemas: nilai yang jarang digunakan kini hanya terdapat dalam config.toml.
-- Tab AI baharu bermula dengan model, kedalaman pemikiran dan keizinan yang terakhir anda pilih.
-- Sticky Scroll dalam editor kini mempunyai suis, dan terminal mematuhi kekunci Option sebelah mana yang anda pilih.
-- Diperiksa dengan Claude Code 2.1.358, Codex 0.180.0 dan OpenCode 2.6.7.
+- Tapa kini disediakan secara berasingan untuk Apple Silicon dan Intel, dengan muat turun yang lebih kecil bagi setiap satu. Kemas kini memilih versi yang betul dengan sendirinya.
+- Semua teks dan simbol mengikut tetapan saiz fon pada kadar yang sama.
+- Setiap sambungan yang dipasang mempunyai suis sendiri, dan sebuah bar boleh menambah atau membuang sambungan.
+- iPhone memaparkan terminal yang programnya menunggu jawapan sebagai menunggu, dan tidak lagi sebagai berjalan selepas program tamat.
+- Penyegerakan tetapan bermula sebaik sahaja iCloud Drive dihidupkan, dan terminal pantas kembali apabila anda menekan pintasannya semasa ia menghilang.
+- Apabila ejen bekerja dalam mod bypass, Tapa hanya bertanya sebelum perintah Git yang memusnahkan.

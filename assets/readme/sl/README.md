@@ -314,7 +314,7 @@ Način prispevanja je opisan v [CONTRIBUTING.md](../../../CONTRIBUTING.md). Klju
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | opisi ukazov v predlogih | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) s SQLite | zgodovina ukazov | MIT, javna domena |
 | [Simple Icons](https://simpleicons.org) | logotipi jezikov in programov | CC0, nekateri logotipi pod lastnimi pogoji |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | posodobitve izdajne zgradbe | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | posodobitve izdajne zgradbe | MIT |
 
 ## Licenca
 

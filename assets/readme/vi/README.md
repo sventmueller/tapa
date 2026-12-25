@@ -314,7 +314,7 @@ Cách đóng góp nằm trong [CONTRIBUTING.md](../../../CONTRIBUTING.md). Mọi
 | [Đặc tả tự hoàn thành của Fig](https://github.com/withfig/autocomplete) | mô tả lệnh trong các gợi ý | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) với SQLite | lịch sử lệnh | MIT, phạm vi công cộng |
 | [Simple Icons](https://simpleicons.org) | logo của ngôn ngữ và chương trình | CC0, một số logo theo điều khoản riêng |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | cập nhật cho bản phát hành | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | cập nhật cho bản phát hành | MIT |
 
 ## Giấy phép
 

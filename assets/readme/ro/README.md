@@ -314,7 +314,7 @@ Modul de a contribui se află în [CONTRIBUTING.md](../../../CONTRIBUTING.md). F
 | [Specificațiile de completare automată Fig](https://github.com/withfig/autocomplete) | descrierile comenzilor din sugestii | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) cu SQLite | istoricul comenzilor | MIT, domeniu public |
 | [Simple Icons](https://simpleicons.org) | logourile limbajelor și programelor | CC0, unele logouri în condiții proprii |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | actualizările versiunii de distribuție | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | actualizările versiunii de distribuție | MIT |
 
 ## Licență
 

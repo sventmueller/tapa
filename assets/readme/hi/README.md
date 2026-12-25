@@ -314,7 +314,7 @@ Tapa **सिस्टम सेटिंग › सामान्य › भ�
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | सुझावों के कमांड विवरण | MIT |
 | SQLite के साथ [rusqlite](https://github.com/rusqlite/rusqlite) | कमांड हिस्ट्री | MIT, सार्वजनिक डोमेन |
 | [Simple Icons](https://simpleicons.org) | भाषाओं और प्रोग्रामों के लोगो | CC0, कुछ लोगो अपनी शर्तों के अंतर्गत |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | रिलीज़ बिल्ड के अपडेट | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | रिलीज़ बिल्ड के अपडेट | MIT |
 
 ## लाइसेंस
 

@@ -314,7 +314,7 @@ Hoe je kunt bijdragen staat in [CONTRIBUTING.md](../../../CONTRIBUTING.md). Elke
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | de opdrachtbeschrijvingen van de suggesties | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) met SQLite | de opdrachtgeschiedenis | MIT, publiek domein |
 | [Simple Icons](https://simpleicons.org) | logo's van talen en programma's | CC0, sommige logo's onder eigen voorwaarden |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | updates van de releasebuild | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | updates van de releasebuild | MIT |
 
 ## Licentie
 

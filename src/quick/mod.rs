@@ -27,14 +27,16 @@ pub(crate) fn install() {
 
 pub(crate) fn toggle() {
     let app = app();
-    match WINDOW.get().and_then(|id| app.window(id)) {
-        Some(window) if window.quick_in_front() => window.slide_out(),
-        Some(window) => window.slide_in(),
-        None => {
-            let window = Window::open_quick();
-            WINDOW.set(Some(window.id()));
-            window.slide_in();
-        }
+    let window = WINDOW.get().and_then(|id| app.window(id)).unwrap_or_else(|| {
+        let window = Window::open_quick();
+        WINDOW.set(Some(window.id()));
+        window
+    });
+    let Some(quick) = window.quick_terminal() else { return };
+    if quick.in_front() {
+        quick.slide_out();
+    } else {
+        quick.slide_in();
     }
 }
 
@@ -42,7 +44,7 @@ pub(crate) fn in_front() -> bool {
     WINDOW
         .get()
         .and_then(|id| app().window(id))
-        .is_some_and(|window| window.quick_in_front())
+        .is_some_and(|window| window.quick_terminal().is_some_and(|quick| quick.in_front()))
 }
 
 /// Where the quick terminal is meant to be, which AppKit's window tells only once a slide is over.

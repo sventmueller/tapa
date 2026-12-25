@@ -164,7 +164,7 @@ fn the_quick_terminal_slides_in_with_its_own_tab_and_away(_mtm: MainThreadMarker
         !crate::menu::validate(&menu_item(Action::NewTab))
             || app().front().is_some_and(|front| front.id() != quick.id())
     );
-    quick.slide_out();
+    quick.quick_terminal().expect("the quick terminal").slide_out();
     until("the panel to slide away", || !panel.isVisible());
     assert!(!quick.is_shown());
     assert_eq!(

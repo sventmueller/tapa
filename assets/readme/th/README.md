@@ -314,7 +314,7 @@ Tapa ทำตามลำดับภาษาใน **การตั้งค
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | คำอธิบายคำสั่งในคำแนะนำ | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) พร้อม SQLite | ประวัติคำสั่ง | MIT, สาธารณสมบัติ |
 | [Simple Icons](https://simpleicons.org) | โลโก้ของภาษาและโปรแกรม | CC0 โลโก้บางส่วนอยู่ภายใต้เงื่อนไขของตัวเอง |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | การอัปเดตของบิลด์รุ่นเผยแพร่ | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | การอัปเดตของบิลด์รุ่นเผยแพร่ | MIT |
 
 ## สัญญาอนุญาต
 

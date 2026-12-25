@@ -314,7 +314,7 @@ Hur du kan bidra står i [CONTRIBUTING.md](../../../CONTRIBUTING.md). Varje grä
 | [Fig autocomplete specs](https://github.com/withfig/autocomplete) | förslagens kommandobeskrivningar | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) med SQLite | kommandohistoriken | MIT, allmän egendom |
 | [Simple Icons](https://simpleicons.org) | logotyper för språk och program | CC0, vissa logotyper under egna villkor |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | uppdateringar av release-builden | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | uppdateringar av release-builden | MIT |
 
 ## Licens
 

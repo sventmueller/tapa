@@ -1,7 +1,6 @@
-- Motywy z galerii rozszerzeń Zed nadają kolory całej aplikacji Tapa: oknu, paskowi bocznemu, terminalowi, agentom i kodowi. Instalujesz je na nowej stronie „Rozszerzenia” w ustawieniach. Jeden motyw może służyć zarówno w trybie jasnym, jak i ciemnym, albo para motywów zmienia się wraz z macOS.
-- Z galerii można też instalować ikony plików. To, co zostało już pobrane przez Dango, jest dostępne w Tapa bez ponownego pobierania, a każda aplikacja zachowuje własny wybór.
-- Przez pasek boczny i zawartość może prześwitywać biurko; oba te obszary mają własny suwak z krokiem co jeden procent.
-- Ustawienia są bardziej uporządkowane: rzadko używane wartości znajdują się teraz tylko w config.toml.
-- Nowe karty AI otwierają się z ostatnio wybranym modelem, głębokością myślenia i uprawnieniami.
-- Przyklejone przewijanie w edytorze ma przełącznik, a terminal uwzględnia, czy wybrano lewy, czy prawy klawisz Opcja.
-- Sprawdzono z Claude Code 2.1.358, Codex 0.180.0 i OpenCode 2.6.7.
+- Tapa jest teraz dostępna osobno dla Apple Silicon i Intel, z mniejszym plikiem do pobrania dla każdego. Aktualizacje same wybierają właściwą wersję.
+- Wszystkie teksty i symbole zmieniają się w tej samej proporcji zgodnie z ustawionym rozmiarem czcionki.
+- Każde zainstalowane rozszerzenie ma własny przełącznik, a pasek pozwala dodawać i usuwać rozszerzenia.
+- iPhone pokazuje terminal, którego program czeka na odpowiedź, jako oczekujący, a po zakończeniu programu już nie jako działający.
+- Synchronizacja ustawień zaczyna się od razu po włączeniu iCloud Drive, a szybki terminal wraca, gdy naciśniesz jego skrót podczas chowania.
+- Gdy agent pracuje w trybie bypass, Tapa pyta tylko przed niszczącymi poleceniami Git.

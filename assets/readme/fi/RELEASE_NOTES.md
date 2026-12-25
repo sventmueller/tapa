@@ -1,7 +1,6 @@
-- Zedin laajennusgallerian teemat värittävät koko Tapan: ikkunan, sivupalkin, päätteen, agentit ja koodin. Asennat ne asetusten uudella Laajennukset-sivulla. Yksi teema voi olla käytössä sekä vaaleassa että tummassa ulkoasussa, tai teemapari vaihtuu macOS:n mukana.
-- Myös tiedostokuvakkeita voi asentaa galleriasta. Dangon jo lataamat sisällöt ovat Tapan käytössä ilman toista latausta, ja kumpikin appi säilyttää oman valintansa.
-- Sivupalkki ja sisältö voivat antaa työpöydän kuultaa läpi, ja kummallakin on oma liukusäädin, joka liikkuu yhden prosentin askelin.
-- Asetukset ovat selkeämmät: harvoin käytetyt arvot ovat nyt vain config.toml-tiedostossa.
-- Uudet tekoälyvälilehdet alkavat mallilla, ajattelun syvyydellä ja luvilla, jotka valitsit viimeksi.
-- Editorin kiinnitetyllä vierityksellä on kytkin, ja pääte ottaa huomioon, kumman puolen Optio-näppäimen olet valinnut.
-- Tarkistettu Claude Code 2.1.358:n, Codex 0.180.0:n ja OpenCode 2.6.7:n kanssa.
+- Tapa on nyt saatavana erikseen Apple Siliconille ja Intelille, ja kummankin lataus on pienempi. Päivitykset valitsevat oikean version itse.
+- Kaikki tekstit ja symbolit noudattavat asetettua fonttikokoa samassa suhteessa.
+- Jokaisella asennetulla laajennuksella on oma kytkin, ja palkista voi lisätä tai poistaa laajennuksia.
+- iPhone näyttää päätteen, jonka ohjelma odottaa vastausta, odottavana eikä enää käynnissä olevana ohjelman päätyttyä.
+- Asetusten synkronointi alkaa heti, kun iCloud Drive otetaan käyttöön, ja pikapääte palaa, kun painat sen pikanäppäintä sen liukuessa pois.
+- Kun agentti toimii bypass-tilassa, Tapa kysyy enää vain ennen tuhoavia Git-komentoja.

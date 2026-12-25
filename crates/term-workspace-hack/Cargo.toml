@@ -15,10 +15,8 @@ workspace = true
 ### BEGIN HAKARI SECTION
 [dependencies]
 objc2-security = { version = "0.3", default-features = false, features = ["Authorization", "SecBase", "SecItem", "SecTrust", "objc2", "std"] }
-once_cell = { version = "1" }
 
 [build-dependencies]
 objc2-security = { version = "0.3", default-features = false, features = ["Authorization", "SecBase", "SecItem", "SecTrust", "objc2", "std"] }
-once_cell = { version = "1" }
 
 ### END HAKARI SECTION

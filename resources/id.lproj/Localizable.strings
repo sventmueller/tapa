@@ -2011,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (tidak terinstal)  →";
 "{} % Kontext" = "{}% konteks";
 "{} % erledigt" = "{} % selesai";
+"{} % – Abbrechen" = "{}% – Batalkan";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (Dasar ↔ Milik Kita, Milik Mereka)";
 "{} (Platte ↔ Editor)" = "{} (Disk ↔ Editor)";

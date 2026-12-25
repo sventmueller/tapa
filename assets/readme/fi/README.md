@@ -314,7 +314,7 @@ Ohjeet osallistumiseen ovat tiedostossa [CONTRIBUTING.md](../../../CONTRIBUTING.
 | [Figin automaattisen täydennyksen kuvaukset](https://github.com/withfig/autocomplete) | ehdotusten komentokuvaukset | MIT |
 | [rusqlite](https://github.com/rusqlite/rusqlite) ja SQLite | komentohistoria | MIT, vapaa (public domain) |
 | [Simple Icons](https://simpleicons.org) | kielten ja ohjelmien logot | CC0, osa logoista omilla ehdoillaan |
-| [Sparkle](https://sparkle-project.org) 2.10.1 | julkaisuversion päivitykset | MIT |
+| [Sparkle](https://sparkle-project.org) 2.11.1 | julkaisuversion päivitykset | MIT |
 
 ## Lisenssi
 

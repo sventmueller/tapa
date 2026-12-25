@@ -2011,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (未安装)  →";
 "{} % Kontext" = "上下文 {}%";
 "{} % erledigt" = "已完成 {} %";
+"{} % – Abbrechen" = "{}% – 取消";
 "{} (+{})" = "{}（+{}）";
 "{} (Basis ↔ Unsere, Ihre)" = "{}（基准 ↔ 我方、对方）";
 "{} (Platte ↔ Editor)" = "{}（磁盘 ↔ 编辑器）";

@@ -1,7 +1,6 @@
-- A Zed bővítménygalériájából származó témák az egész Tapát átszínezik: az ablakot, az oldalsávot, a terminált, az ügynököket és a kódot. A beállítások új „Bővítmények” oldalán telepítheti őket. Egyetlen téma is szolgálhat világos és sötét módban egyaránt, vagy egy témapár vált a macOS-szel együtt.
-- A galériából már fájlikonok is telepíthetők. Amit a Dango már letöltött, az a Tapában második letöltés nélkül is elérhető, és mindkét app megőrzi a saját választását.
-- Az oldalsávon és a tartalmon áttűnhet az íróasztal, mindkettőnél saját csúszkával, egyszázalékos lépésekben.
-- A beállítások áttekinthetőbbek: a ritkán használt értékek mostantól csak a config.toml fájlban találhatók.
-- Az új AI-lapok a legutóbb választott modellel, gondolkodási mélységgel és engedélyekkel indulnak.
-- A szerkesztő rögzített görgetése kapcsolóval be- és kikapcsolható, a terminál pedig figyelembe veszi, hogy melyik oldali Option billentyűt választotta.
-- Ellenőrizve a Claude Code 2.1.358, a Codex 0.180.0 és az OpenCode 2.6.7 verzióval.
+- A Tapa mostantól külön érhető el Apple Silicon és Intel gépekre, mindkettőhöz kisebb letöltéssel. A frissítések maguktól a megfelelőt választják.
+- Minden szöveg és szimbólum azonos arányban követi a beállított betűméretet.
+- Minden telepített bővítménynek saját kapcsolója van, és egy sávon lehet bővítményeket hozzáadni vagy eltávolítani.
+- Az iPhone várakozónak mutatja azt a terminált, amelynek programja válaszra vár, és a program befejeződése után már nem mutatja futónak.
+- A beállítások szinkronizálása elindul, amint az iCloud Drive be van kapcsolva, a gyorsterminál pedig visszatér, ha elrejtés közben megnyomja a billentyűparancsát.
+- Ha egy ügynök bypass módban dolgozik, a Tapa már csak a romboló Git-parancsok előtt kérdez.
