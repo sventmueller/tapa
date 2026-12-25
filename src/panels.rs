@@ -11,72 +11,52 @@ use splat_i18n::tf;
 
 use crate::state::try_app;
 
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub(crate) struct State {
-    pub(crate) open: bool,
-}
-
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub(crate) struct Panels {
-    pub(crate) files: State,
-    pub(crate) git: State,
-}
+/// The panel a workspace shows, if any.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub(crate) struct Panels(Option<Panel>);
 
 impl From<ide_restore::SavedPanels> for Panels {
+    /// The file list where an older restore left both open.
     fn from(saved: ide_restore::SavedPanels) -> Panels {
-        Panels {
-            files: State { open: saved.files.open },
-            git: State { open: saved.git.open },
-        }
+        Panels(if saved.files.open {
+            Some(Panel::Files)
+        } else {
+            saved.git.open.then_some(Panel::Git)
+        })
     }
 }
 
 impl From<Panels> for ide_restore::SavedPanels {
     fn from(panels: Panels) -> ide_restore::SavedPanels {
+        let saved = |panel| ide_restore::SavedPanel {
+            open: panels.is_open(panel),
+        };
         ide_restore::SavedPanels {
-            files: ide_restore::SavedPanel {
-                open: panels.files.open,
-            },
-            git: ide_restore::SavedPanel { open: panels.git.open },
+            files: saved(Panel::Files),
+            git: saved(Panel::Git),
         }
     }
 }
 
 impl Panels {
-    fn state(&mut self, panel: Panel) -> &mut State {
-        match panel {
-            Panel::Files => &mut self.files,
-            Panel::Git => &mut self.git,
-        }
+    pub(crate) fn shown(self) -> Option<Panel> {
+        self.0
     }
 
-    fn get(&self, panel: Panel) -> State {
-        match panel {
-            Panel::Files => self.files,
-            Panel::Git => self.git,
-        }
+    pub(crate) fn open(self) -> Vec<Panel> {
+        self.0.into_iter().collect()
     }
 
-    /// The file list where an older restore left both open.
-    pub(crate) fn shown(&self) -> Option<Panel> {
-        Panel::ALL.into_iter().find(|panel| self.get(*panel).open)
-    }
-
-    pub(crate) fn open(&self) -> Vec<Panel> {
-        self.shown().into_iter().collect()
-    }
-
-    pub(crate) fn is_open(&self, panel: Panel) -> bool {
-        self.shown() == Some(panel)
+    pub(crate) fn is_open(self, panel: Panel) -> bool {
+        self.0 == Some(panel)
     }
 
     pub(crate) fn set_open(&mut self, panel: Panel, open: bool) {
         if open {
-            for other in Panel::ALL {
-                self.state(other).open = false;
-            }
+            self.0 = Some(panel);
+        } else if self.is_open(panel) {
+            self.0 = None;
         }
-        self.state(panel).open = open;
     }
 }
 
@@ -263,8 +243,23 @@ mod tests {
             "the file list takes the Git panel's place"
         );
         assert!(!panels.is_open(Panel::Git));
+        panels.set_open(Panel::Git, false);
+        assert_eq!(panels.shown(), Some(Panel::Files), "the other one was not open");
         panels.set_open(Panel::Files, false);
         assert_eq!(panels.shown(), None);
+    }
+
+    #[test]
+    fn the_panel_shown_comes_back_from_what_was_stored() {
+        use ide_restore::{SavedPanel, SavedPanels};
+        for shown in [None, Some(Panel::Files), Some(Panel::Git)] {
+            assert_eq!(Panels::from(SavedPanels::from(Panels(shown))).shown(), shown);
+        }
+        let both = SavedPanels {
+            files: SavedPanel { open: true },
+            git: SavedPanel { open: true },
+        };
+        assert_eq!(Panels::from(both).shown(), Some(Panel::Files));
     }
 
     #[test]

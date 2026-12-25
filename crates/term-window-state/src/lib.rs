@@ -2,11 +2,11 @@
 //! Neither the launch nor a quit waits for the keychain longer than a few seconds.
 
 mod arrival;
+mod storing;
 
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Condvar, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
@@ -16,6 +16,7 @@ use ide_restore::store::{self, Refused, Sealer};
 use ide_restore::{Saved, SavedWindow};
 
 use self::arrival::{Arrival, NotNow, Stored, Waited};
+use self::storing::{Due, SETTLE, Storing};
 
 /// What the app does for the restore.
 #[derive(Debug, Clone, Copy)]
@@ -66,15 +67,11 @@ const MAX_SESSION_BYTES: usize = 512 * 1024;
 const MAX_TOTAL_BYTES: usize = 16 * 1024 * 1024;
 const FILE: &str = "restore.sealed";
 const UNREADABLE_KEPT: usize = 3;
-/// Also the most of them a crash loses.
-const SETTLE: Duration = Duration::from_secs(30);
 /// Stored windows that come later still open.
 const LAUNCH_WAIT: Duration = Duration::from_secs(2);
 const QUIT_WAIT: Duration = Duration::from_secs(2);
 
 static ARRIVAL: Arrival = Arrival::new();
-/// Set while the stored windows are not back, so that nothing is stored over them.
-static HELD: AtomicBool = AtomicBool::new(false);
 
 /// How much of the terminals' history a save may still store.
 pub struct Budget(usize);
@@ -101,7 +98,11 @@ impl Budget {
 
 thread_local! {
     static ROWS: RefCell<HashMap<u64, Vec<String>>> = RefCell::new(HashMap::new());
-    static CHANGED: Cell<Option<Instant>> = const { Cell::new(None) };
+    static STORING: RefCell<Storing> = const { RefCell::new(Storing::new()) };
+}
+
+fn storing<R>(f: impl FnOnce(&mut Storing) -> R) -> R {
+    STORING.with(|storing| f(&mut storing.borrow_mut()))
 }
 
 /// Keeps the stored history of terminal `view` until its shell starts.
@@ -176,43 +177,27 @@ pub fn when_key(then: impl FnOnce() + Send + 'static) {
 
 /// What the windows hold changed, so they are stored once things settle.
 pub fn changed() {
-    if CHANGED.with(|changed| changed.replace(Some(Instant::now()))).is_none() {
+    if storing(|storing| storing.changed(Instant::now())) {
         settle(SETTLE);
     }
 }
 
 fn settle(delay: Duration) {
-    ide_core::main_after(delay, || match due(CHANGED.with(Cell::get), Instant::now()) {
+    ide_core::main_after(delay, || match storing(|storing| storing.due(Instant::now())) {
         Due::Nothing => {}
         Due::In(left) => settle(left),
         Due::Now => save(),
     });
 }
 
-#[derive(Debug, PartialEq, Eq)]
-enum Due {
-    Nothing,
-    In(Duration),
-    Now,
-}
-
-fn due(changed: Option<Instant>, now: Instant) -> Due {
-    let Some(at) = changed else { return Due::Nothing };
-    match SETTLE.checked_sub(now.saturating_duration_since(at)) {
-        Some(left) if !left.is_zero() => Due::In(left),
-        _ => Due::Now,
-    }
-}
-
 /// Stores the windows now, on a thread of its own.
 pub fn save() {
-    CHANGED.with(|changed| changed.set(None));
     let Some(host) = HOST.get().filter(|host| !(host.left)()) else {
         return;
     };
     // Collected also while nothing is stored, as the app keeps more than the windows then.
     let collected = (host.collect)();
-    if HELD.load(Ordering::Relaxed) {
+    if !storing(|storing| storing.saves(!matches!(collected, Collected::NotNow))) {
         return;
     }
     let saved = match collected {
@@ -240,38 +225,36 @@ pub fn save_at_quit() {
     }
 }
 
-fn written(saves: &(Mutex<Saves>, Condvar), limit: Duration) -> bool {
+fn written(saves: &(Mutex<Writer>, Condvar), limit: Duration) -> bool {
     let state = saves.0.lock_ignoring_poison();
     let (state, _) = saves
         .1
-        .wait_timeout_while(state, limit, |state| state.running)
+        .wait_timeout_while(state, limit, |state| *state != Writer::Idle)
         .ignoring_poison();
-    !state.running
+    *state == Writer::Idle
 }
 
+#[derive(PartialEq)]
 struct Save {
     folder: PathBuf,
     saved: Option<Saved>,
 }
 
-struct Saves {
-    pending: Option<Save>,
-    running: bool,
+#[derive(PartialEq)]
+enum Writer {
+    Idle,
+    /// Its thread runs and writes `next` once it is done with the save it is at.
+    Writing {
+        next: Option<Save>,
+    },
 }
 
-static SAVE: (Mutex<Saves>, Condvar) = (
-    Mutex::new(Saves {
-        pending: None,
-        running: false,
-    }),
-    Condvar::new(),
-);
+static SAVE: (Mutex<Writer>, Condvar) = (Mutex::new(Writer::Idle), Condvar::new());
 
 fn queue_save(save: Save) {
     let start = {
         let mut state = SAVE.0.lock_ignoring_poison();
-        state.pending = Some(save);
-        !std::mem::replace(&mut state.running, true)
+        std::mem::replace(&mut *state, Writer::Writing { next: Some(save) }) == Writer::Idle
     };
     if start
         && let Err(unstarted) = ide_core::thread::detach("tapa-restore", || {
@@ -288,8 +271,12 @@ fn save_pending() {
     loop {
         let job = {
             let mut state = SAVE.0.lock_ignoring_poison();
-            let Some(job) = state.pending.take() else {
-                state.running = false;
+            let next = match &mut *state {
+                Writer::Writing { next } => next.take(),
+                Writer::Idle => None,
+            };
+            let Some(job) = next else {
+                *state = Writer::Idle;
                 SAVE.1.notify_all();
                 return;
             };
@@ -365,7 +352,7 @@ pub fn reopen() -> bool {
             load_from(&folder, || key(&folder, Some(LAUNCH_WAIT)))
         }
         Waited::Late => {
-            HELD.store(true, Ordering::Relaxed);
+            storing(Storing::hold);
             ide_core::diag::report(
                 "restoring the windows",
                 format!("not read within {LAUNCH_WAIT:?}; they open once the keychain answers"),
@@ -388,11 +375,13 @@ fn reopen_late(stored: Stored) {
 fn open(stored: Stored) -> bool {
     let saved = match stored {
         Ok(saved) => {
-            HELD.store(false, Ordering::Relaxed);
+            if storing(Storing::release) {
+                changed();
+            }
             saved
         }
         Err(NotNow) => {
-            HELD.store(true, Ordering::Relaxed);
+            storing(Storing::hold);
             ide_core::diag::report(
                 "restoring the windows",
                 "the keychain did not answer; they stay stored for the next start",
@@ -476,43 +465,18 @@ mod tests {
 
     #[test]
     fn a_quit_waits_for_the_writer_only_so_long() {
-        let saves = std::sync::Arc::new((
-            Mutex::new(Saves {
-                pending: None,
-                running: true,
-            }),
-            Condvar::new(),
-        ));
+        let saves = std::sync::Arc::new((Mutex::new(Writer::Writing { next: None }), Condvar::new()));
         let writer = std::sync::Arc::clone(&saves);
         let (release, released) = std::sync::mpsc::channel::<()>();
         let finished = std::thread::spawn(move || {
             released.recv().unwrap();
-            writer.0.lock_ignoring_poison().running = false;
+            *writer.0.lock_ignoring_poison() = Writer::Idle;
             writer.1.notify_all();
         });
         assert!(!written(&saves, Duration::from_millis(50)));
         release.send(()).unwrap();
         assert!(written(&saves, Duration::from_secs(60)));
         finished.join().unwrap();
-    }
-
-    #[test]
-    fn a_save_waits_until_tabs_and_panes_settle() {
-        let start = Instant::now();
-        let seconds = Duration::from_secs;
-        assert_eq!(
-            due(None, start + SETTLE),
-            Due::Nothing,
-            "a save stored the change already"
-        );
-        assert_eq!(due(Some(start), start + seconds(10)), Due::In(SETTLE - seconds(10)));
-        assert_eq!(due(Some(start), start + SETTLE), Due::Now);
-        assert_eq!(due(Some(start), start + SETTLE + seconds(5)), Due::Now);
-        assert_eq!(
-            due(Some(start + seconds(25)), start + SETTLE),
-            Due::In(seconds(25)),
-            "a later change puts it off"
-        );
     }
 
     #[test]

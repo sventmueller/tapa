@@ -3,18 +3,19 @@
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::PathBuf;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use ide_terminal::Foreground;
-use ide_terminal::event::{Notification, Progress};
+use ide_terminal::event::Notification;
 use ide_ui_common::workspace_host::TabId;
 use ide_ui_terminal::{Change, TerminalView};
-use ide_ui_workspaces::{Entry, Status};
+use ide_ui_workspaces::Entry;
 use objc2::Message;
 use objc2::rc::Retained;
 use objc2_app_kit::NSView;
 use term_ui_panes::Panes;
 
+use crate::activity::Activity;
 use crate::hosted::Hosted;
 
 #[derive(Debug, Clone, Default)]
@@ -24,17 +25,11 @@ pub(crate) struct Session {
     /// The folder the shell reported last from the other end of ssh, until it reports one on this Mac again.
     pub(crate) elsewhere: Option<PathBuf>,
     pub(crate) branch: Option<String>,
-    pub(crate) running: Option<(String, Instant)>,
     pub(crate) last: Option<(String, Duration)>,
-    pub(crate) status: Status,
+    pub(crate) activity: Activity,
     /// For the history (E8).
-    pub(crate) running_line: Option<String>,
     pub(crate) previous_line: Option<String>,
     pub(crate) previous_exit: Option<i32>,
-    pub(crate) progress: Option<Progress>,
-    pub(crate) notice: Option<String>,
-    /// A program reports its status (OSC 7501), from which `status`, `progress` and `notice` come.
-    pub(crate) reports: bool,
     /// Asked again only once a command starts or ends, a prompt or a title comes, or the program ends.
     pub(crate) foreground: Option<Foreground>,
 }
@@ -274,23 +269,14 @@ impl Session {
                 self.elsewhere = Some(folder.clone());
             }
             Change::Prompt => {
-                if self.status == Status::Running {
-                    self.status = Status::Idle;
-                }
-                self.progress = None;
+                self.activity.prompted();
             }
             Change::Input | Change::Focused | Change::Field => return shows(false),
             // A banner for every `vite` would be noise in a terminal; Dango opens them in its browser tab.
             Change::DevServer(_) | Change::NotificationClose(_) | Change::NotificationsAlive(_) => return shows(false),
-            Change::ProgramStatus(records) => crate::program_status::apply(self, records),
+            Change::ProgramStatus(records) => self.activity.reported(records),
             Change::CommandStarted(command) => {
-                let line = command
-                    .as_deref()
-                    .map(ide_ui_workspaces::model::short_command)
-                    .unwrap_or_default();
-                self.running = Some((line, Instant::now()));
-                self.running_line.clone_from(command);
-                self.status = Status::Running;
+                self.activity.started(command.clone());
             }
             Change::CommandFinished(code) => {
                 return Taken {
@@ -299,17 +285,13 @@ impl Session {
                 };
             }
             Change::Progress(progress) => {
-                if self.progress == *progress {
-                    return shows(false);
-                }
-                self.progress = *progress;
+                return shows(self.activity.progressed(*progress));
             }
             Change::Notification(notification) => {
                 if in_front {
                     return shows(false);
                 }
-                self.status = Status::Attention;
-                self.notice = Some(crate::notify::summary(notification));
+                self.activity.asked(Some(crate::notify::summary(notification)));
                 let heading = self
                     .title
                     .clone()
@@ -327,11 +309,10 @@ impl Session {
                 if in_front {
                     return shows(false);
                 }
-                self.status = Status::Attention;
+                self.activity.asked(None);
             }
             Change::Exited(_) => {
-                self.status = Status::Ended;
-                self.progress = None;
+                self.activity.ended();
             }
         }
         shows(true)
@@ -340,31 +321,22 @@ impl Session {
 
 impl Session {
     fn finished(&mut self, code: Option<i32>) -> Option<ide_suggest::Entry> {
-        let mut recorded = None;
-        if let Some(line) = self.running_line.take() {
-            let line = line.trim().to_string();
-            recorded = Some(ide_suggest::Entry {
-                line: line.clone(),
-                folder: self.folder.clone(),
-                branch: self.branch.clone(),
-                previous: self.previous_line.clone(),
-                exit_code: code,
-                started: std::time::SystemTime::now()
-                    .duration_since(std::time::UNIX_EPOCH)
-                    .map_or(0, |d| d.as_secs()),
-            });
-            self.previous_line = Some(line);
-            self.previous_exit = code;
-        }
-        if let Some((line, started)) = self.running.take() {
-            self.last = (!line.is_empty()).then(|| (line, started.elapsed()));
-        }
-        self.status = match code {
-            Some(0) | None => Status::Succeeded,
-            Some(_) => Status::Failed,
+        let finished = self.activity.finished(code)?;
+        let shown = crate::activity::short(finished.line.as_deref());
+        self.last = (!shown.is_empty()).then_some((shown, finished.took));
+        let line = finished.line?.trim().to_string();
+        let recorded = ide_suggest::Entry {
+            line: line.clone(),
+            folder: self.folder.clone(),
+            branch: self.branch.clone(),
+            previous: self.previous_line.replace(line),
+            exit_code: code,
+            started: std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(0, |d| d.as_secs()),
         };
-        self.progress = None;
-        recorded
+        self.previous_exit = code;
+        Some(recorded)
     }
 }
 
@@ -409,8 +381,8 @@ impl Terminal {
         let Some(session) = self.focused().and_then(|id| self.session(id)) else {
             return String::new();
         };
-        match &session.running {
-            Some((line, _)) if !line.is_empty() => line.clone(),
+        match session.activity.running() {
+            Some((line, _)) if !line.is_empty() => line,
             _ if session
                 .title
                 .as_deref()
@@ -479,10 +451,7 @@ impl Terminal {
 
     fn seen(&self) {
         for session in self.sessions.borrow_mut().values_mut() {
-            if session.status == Status::Attention {
-                session.status = Status::Idle;
-            }
-            session.notice = None;
+            session.activity.seen();
         }
     }
 
@@ -500,19 +469,21 @@ fn summary(id: u64, focused: Option<u64>, sessions: &HashMap<u64, Session>) -> E
     let main = focused.and_then(|id| sessions.get(&id)).cloned().unwrap_or_default();
     let status = sessions
         .values()
-        .map(|session| session.status)
+        .map(|session| session.activity.status())
         .max_by_key(|status| status.urgency())
         .unwrap_or_default();
     let progress = main
-        .progress
-        .or_else(|| sessions.values().find_map(|session| session.progress));
+        .activity
+        .progress()
+        .or_else(|| sessions.values().find_map(|session| session.activity.progress()));
     let notice = main
-        .notice
-        .clone()
-        .or_else(|| sessions.values().find_map(|session| session.notice.clone()));
-    let reports = sessions.values().any(|session| session.reports);
-    let last_command = match &main.running {
-        Some((line, started)) if !line.is_empty() => Some((line.clone(), started.elapsed())),
+        .activity
+        .notice()
+        .or_else(|| sessions.values().find_map(|session| session.activity.notice()))
+        .map(str::to_string);
+    let reports = sessions.values().any(|session| session.activity.reports());
+    let last_command = match main.activity.running() {
+        Some((line, started)) if !line.is_empty() => Some((line, started.elapsed())),
         _ => main.last.clone(),
     };
     Entry {
@@ -577,6 +548,9 @@ pub(crate) fn worth_showing(title: &str, folder: &std::path::Path) -> bool {
 
 #[cfg(test)]
 mod tests {
+    use ide_terminal::event::Progress;
+    use ide_ui_workspaces::Status;
+
     use super::*;
 
     #[test]
@@ -650,9 +624,9 @@ mod tests {
             ..Session::default()
         };
         assert!(session_take(&mut session, &Change::CommandStarted(Some("  cargo test ".into()))).shows);
-        assert_eq!(session.status, Status::Running);
+        assert_eq!(session.activity.status(), Status::Running);
         assert_eq!(
-            session.running.as_ref().map(|(line, _)| line.as_str()),
+            session.activity.running().as_ref().map(|(line, _)| line.as_str()),
             Some("cargo test")
         );
         let taken = session_take(&mut session, &Change::CommandFinished(Some(101)));
@@ -664,18 +638,18 @@ mod tests {
             ("cargo test", Some(101), None)
         );
         assert_eq!(entry.folder, folder("/nowhere/tapa"));
-        assert_eq!(session.status, Status::Failed);
+        assert_eq!(session.activity.status(), Status::Failed);
         assert_eq!(session.last.as_ref().map(|(line, _)| line.as_str()), Some("cargo test"));
         session_take(&mut session, &Change::CommandStarted(Some("ls".into())));
         let Some(Effect::Record(entry)) = session_take(&mut session, &Change::CommandFinished(Some(0))).effect else {
             panic!("no history entry");
         };
         assert_eq!(entry.previous.as_deref(), Some("cargo test"));
-        assert_eq!(session.status, Status::Succeeded);
+        assert_eq!(session.activity.status(), Status::Succeeded);
         assert_eq!(session.previous_exit, Some(0));
         let again = session_take(&mut session, &Change::CommandFinished(None));
         assert_eq!(again.effect, None, "an end without a command line records nothing");
-        assert_eq!(session.status, Status::Succeeded);
+        assert_eq!(session.activity.status(), Status::Succeeded);
     }
 
     #[test]
@@ -695,7 +669,7 @@ mod tests {
             std::path::Path::new("/"),
         );
         assert_eq!(in_front, Taken::default(), "the tab in front shows it already");
-        assert_eq!(session.status, Status::Idle);
+        assert_eq!(session.activity.status(), Status::Idle);
         let taken = session_take(&mut session, &Change::Notification(notification.clone()));
         assert!(taken.shows);
         assert_eq!(
@@ -705,8 +679,8 @@ mod tests {
                 heading: "/nowhere/tapa".into()
             })
         );
-        assert_eq!(session.status, Status::Attention);
-        assert_eq!(session.notice.as_deref(), Some("Build done"));
+        assert_eq!(session.activity.status(), Status::Attention);
+        assert_eq!(session.activity.notice(), Some("Build done"));
         session.title = Some("✳ Fixing the parser".into());
         let Some(Effect::Notify { heading, .. }) =
             session_take(&mut session, &Change::Notification(Notification::default())).effect
@@ -721,7 +695,7 @@ mod tests {
         let mut session = Session::default();
         assert!(!session.take(&Change::Bell, true, std::path::Path::new("/")).shows);
         assert!(session_take(&mut session, &Change::Bell).shows);
-        assert_eq!(session.status, Status::Attention);
+        assert_eq!(session.activity.status(), Status::Attention);
         let progress = Some(Progress {
             state: ide_terminal::event::ProgressState::Normal,
             percent: Some(40),
@@ -732,15 +706,16 @@ mod tests {
             "the same progress shows nothing new"
         );
         assert!(session_take(&mut session, &Change::Exited(ide_core::Ending::Code(0))).shows);
-        assert_eq!((session.status, session.progress), (Status::Ended, None));
+        assert_eq!(
+            (session.activity.status(), session.activity.progress()),
+            (Status::Ended, None)
+        );
     }
 
     #[test]
     fn a_folder_over_ssh_shows_until_the_shell_reports_one_here_again() {
-        let mut session = Session {
-            status: Status::Running,
-            ..Session::default()
-        };
+        let mut session = Session::default();
+        session_take(&mut session, &Change::CommandStarted(None));
         assert!(session_take(&mut session, &Change::Elsewhere(folder("/srv/app"))).shows);
         assert!(!session_take(&mut session, &Change::Elsewhere(folder("/srv/app"))).shows);
         assert!(session_take(&mut session, &Change::Directory(folder("/nowhere/here"))).shows);
@@ -749,7 +724,7 @@ mod tests {
             (None, folder("/nowhere/here"))
         );
         assert!(session_take(&mut session, &Change::Prompt).shows);
-        assert_eq!(session.status, Status::Idle, "a prompt ends what ran");
+        assert_eq!(session.activity.status(), Status::Idle, "a prompt ends what ran");
         for quiet in [Change::Focused, Change::Field, Change::DevServer(Default::default())] {
             assert!(!session_take(&mut session, &quiet).shows);
         }
@@ -757,17 +732,25 @@ mod tests {
 
     #[test]
     fn the_tab_sums_up_its_sessions_with_the_focused_one_first() {
-        let session = |status, notice: Option<&str>, title: Option<&str>| Session {
-            status,
-            notice: notice.map(str::to_string),
-            title: title.map(str::to_string),
-            folder: folder("/nowhere/tapa"),
-            ..Session::default()
+        let session = |changes: &[Change], title: Option<&str>| {
+            let mut session = Session {
+                title: title.map(str::to_string),
+                folder: folder("/nowhere/tapa"),
+                ..Session::default()
+            };
+            for change in changes {
+                session_take(&mut session, change);
+            }
+            session
+        };
+        let failed = Notification {
+            body: "Tests failed".into(),
+            ..Notification::default()
         };
         let sessions: HashMap<u64, Session> = [
-            (1, session(Status::Running, None, Some("✳ Agent at work"))),
-            (2, session(Status::Attention, Some("Tests failed"), None)),
-            (3, session(Status::Failed, None, None)),
+            (1, session(&[Change::CommandStarted(None)], Some("✳ Agent at work"))),
+            (2, session(&[Change::Notification(failed)], None)),
+            (3, session(&[Change::CommandFinished(Some(1))], None)),
         ]
         .into_iter()
         .collect();

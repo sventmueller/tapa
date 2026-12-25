@@ -17,7 +17,7 @@ use objc2_foundation::{NSRect, NSSize};
 
 use super::delegate::Delegate;
 use super::{Window, session};
-use crate::quick::{Edge, frames};
+use crate::quick::{Edge, Slides, frames};
 use crate::state::app;
 use crate::tab::TabContent;
 
@@ -46,6 +46,7 @@ define_class!(
 
 pub(super) struct Quick {
     panel: Retained<NSWindow>,
+    slides: Slides,
     _delegate: Retained<Delegate>,
 }
 
@@ -85,6 +86,7 @@ impl Quick {
         ide_ui_common::ground::prepare(&panel);
         Quick {
             panel,
+            slides: Slides::default(),
             _delegate: delegate,
         }
     }
@@ -102,7 +104,7 @@ impl Quick {
     }
 
     fn in_front(&self) -> bool {
-        self.panel.isVisible() && self.panel.isKeyWindow()
+        self.slides.is_here() && self.panel.isVisible() && self.panel.isKeyWindow()
     }
 
     pub(super) fn show_title(&self, title: &str) {
@@ -114,7 +116,7 @@ impl Quick {
     }
 
     fn slide_in(&self, mtm: MainThreadMarker) {
-        crate::quick::next_slide();
+        self.slides.come();
         let (shown, hidden) = place(mtm);
         if !self.panel.isVisible() {
             self.panel
@@ -125,31 +127,32 @@ impl Quick {
     }
 
     fn slide_out(&self, mtm: MainThreadMarker, window: WindowId) {
-        if !self.panel.isVisible() {
-            return;
+        let Some(slide) = self.slides.leave() else { return };
+        // macOS finishes no window animation while the screen is locked, so its completion would not come.
+        if !self.panel.isVisible() || !self.panel.occlusionState().contains(NSWindowOcclusionState::Visible) {
+            return self.left(slide);
         }
         let (_, hidden) = place_on(mtm, self.panel.screen());
-        let slide = crate::quick::next_slide();
-        // macOS finishes no window animation while the screen is locked, so its completion would not come.
-        if !self.panel.occlusionState().contains(NSWindowOcclusionState::Visible) {
-            self.panel.orderOut(None);
-            return;
-        }
         let done = RcBlock::new(move || {
             ide_core::guarded((), || {
-                if crate::quick::slide() == slide
-                    && let Some(window) = crate::window::by_id(window)
+                if let Some(window) = crate::window::by_id(window)
                     && let Some(quick) = window.quick.get()
                 {
-                    quick.panel.orderOut(None);
+                    quick.left(slide);
                 }
             });
         });
         animate(&self.panel, hidden, mtm, Some(&done));
     }
 
+    fn left(&self, slide: u64) {
+        if self.slides.left(slide) {
+            self.panel.orderOut(None);
+        }
+    }
+
     pub(super) fn follow_config(&self, mtm: MainThreadMarker) {
-        if self.panel.isVisible() {
+        if self.slides.is_here() && self.panel.isVisible() {
             self.panel.setFrame_display(place_on(mtm, self.panel.screen()).0, true);
         }
     }

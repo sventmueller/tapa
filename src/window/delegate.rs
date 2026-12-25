@@ -3,18 +3,28 @@
 
 use std::cell::Cell;
 
+use dispatch2::MainThreadBound;
 use ide_core::guarded;
 use ide_ui_common::workspace_host::{TabId, WindowId};
 use objc2::rc::Retained;
-use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
+use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send};
 use objc2_app_kit::{NSWindow, NSWindowDelegate};
 use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSUndoManager};
+
+/// Whether the user agreed to close the window. AppKit may ask `windowShouldClose:` twice for one closing, but a
+/// window that stays open after all has to ask again the next time.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+enum Consent {
+    #[default]
+    Missing,
+    /// For the current turn of the main loop.
+    Given,
+}
 
 pub(crate) struct Ivars {
     pub(crate) window: WindowId,
     pub(crate) tab: Option<TabId>,
-    /// Set once the user agreed to close, so the second `windowShouldClose:` does not ask again.
-    pub(crate) agreed: Cell<bool>,
+    consent: Cell<Consent>,
     undo: Retained<NSUndoManager>,
 }
 
@@ -85,7 +95,7 @@ impl Delegate {
         let this = Self::alloc(mtm).set_ivars(Ivars {
             window,
             tab,
-            agreed: Cell::new(false),
+            consent: Cell::new(Consent::default()),
             undo: NSUndoManager::new(mtm),
         });
         // SAFETY: NSObject's designated initializer, called once on the newly allocated object.
@@ -93,7 +103,7 @@ impl Delegate {
     }
 
     fn may_close(&self) -> bool {
-        if self.ivars().agreed.get() {
+        if self.ivars().consent.get() == Consent::Given {
             return true;
         }
         let Some(window) = crate::window::by_id(self.ivars().window) else {
@@ -103,7 +113,15 @@ impl Delegate {
             Some(tab) => window.may_close_tab(tab),
             None => window.may_close_window(),
         };
-        self.ivars().agreed.set(agreed);
+        if agreed {
+            self.ivars().consent.set(Consent::Given);
+            let this = MainThreadBound::new(self.retain(), self.mtm());
+            ide_core::main_soon(move || {
+                if let Some(mtm) = MainThreadMarker::new() {
+                    this.get(mtm).ivars().consent.set(Consent::default());
+                }
+            });
+        }
         agreed
     }
 

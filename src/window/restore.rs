@@ -6,12 +6,11 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use ide_layout::panes::layout::{Layout, Node, WindowTab};
-use ide_ui_common::util::FlagGuard;
 use ide_ui_common::workspace_host::{TabId, WindowId, WorkspaceId};
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use term_ui_panes::Panes;
 
-use super::flags::Lowers;
+use super::flags::{During, Stage};
 use super::frame::Look;
 use super::frames::{Frames, RestoredFrame, numbers};
 use super::{Window, geometry, session};
@@ -79,7 +78,7 @@ impl Window {
 
     pub(crate) fn reopen(saved: &SavedWindow) -> Rc<Window> {
         let window = Window::empty();
-        let restoring = FlagGuard::raise(&window.restoring);
+        let restoring = During::new(&window.stage, Stage::Restoring, Stage::Open);
         let scratch = window.add_scratch();
         let look = Look {
             collapsed: saved.sidebar_hidden,
@@ -140,16 +139,15 @@ impl Window {
         window.show_workspace(selected, None);
         window.focus_active();
         if !later.is_empty() {
-            window.hosting_later.set(true);
+            window.stage.set(Stage::Hosting);
             let next = Rc::clone(&window);
             ide_core::main_thread::after_frame(move || host_later(next, later, look));
         }
         window
     }
 
-    /// Nothing is stored before they came back.
-    pub(crate) fn hosting_later(&self) -> bool {
-        self.hosting_later.get()
+    pub(crate) fn hosts_later(&self) -> bool {
+        self.stage.get() == Stage::Hosting
     }
 
     /// A restored tab taking the keyboard starts before the next key can arrive.
@@ -326,13 +324,12 @@ impl Reopen<'_> {
     }
 }
 
-/// Nothing is stored until all are back, so that a quit before keeps them.
 fn host_later(window: Rc<Window>, mut later: VecDeque<(Rc<Workspace>, SavedWorkspace)>, look: Look) {
     if crate::quit::left() {
         return;
     }
-    let hosting = Lowers::new(&window.hosting_later);
-    let next = later.pop_front().filter(|_| !window.closing.get());
+    let hosting = During::new(&window.stage, Stage::Hosting, Stage::Open);
+    let next = later.pop_front().filter(|_| !window.is_closing());
     let Some((workspace, stored)) = next else {
         drop(hosting);
         crate::restore::changed();
@@ -343,7 +340,7 @@ fn host_later(window: Rc<Window>, mut later: VecDeque<(Rc<Workspace>, SavedWorks
         let front = workspace.tabs.borrow().selected_id();
         // A workspace that shows by now takes its tabs into its group on screen, the others keep them off screen.
         let on_screen = shown == Some(workspace.id);
-        let restoring = (!on_screen).then(|| FlagGuard::raise(&window.restoring));
+        let restoring = (!on_screen).then(|| During::new(&window.stage, Stage::Restoring, Stage::Hosting));
         let reopen = Reopen {
             window: &window,
             look,

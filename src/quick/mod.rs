@@ -12,8 +12,6 @@ use crate::window::Window;
 
 thread_local! {
     static WINDOW: Cell<Option<WindowId>> = const { Cell::new(None) };
-    /// Counts the slides, so a slide out that finishes after a slide in began does not hide the window.
-    static SLIDE: Cell<u64> = const { Cell::new(0) };
 }
 
 /// Again after the settings changed.
@@ -47,14 +45,50 @@ pub(crate) fn in_front() -> bool {
         .is_some_and(|window| window.quick_in_front())
 }
 
-pub(crate) fn next_slide() -> u64 {
-    let next = SLIDE.get() + 1;
-    SLIDE.set(next);
-    next
+/// Where the quick terminal is meant to be, which AppKit's window tells only once a slide is over.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub(crate) enum Place {
+    #[default]
+    Away,
+    /// Shown, or on its way in.
+    Here,
+    /// On its way out with the slide of this number.
+    Leaving(u64),
 }
 
-pub(crate) fn slide() -> u64 {
-    SLIDE.get()
+#[derive(Debug, Default)]
+pub(crate) struct Slides {
+    place: Cell<Place>,
+    count: Cell<u64>,
+}
+
+impl Slides {
+    pub(crate) fn is_here(&self) -> bool {
+        self.place.get() == Place::Here
+    }
+
+    pub(crate) fn come(&self) {
+        self.place.set(Place::Here);
+    }
+
+    /// The number of the slide out to start; none where it is away or leaving already.
+    pub(crate) fn leave(&self) -> Option<u64> {
+        if !self.is_here() {
+            return None;
+        }
+        self.count.set(self.count.get() + 1);
+        self.place.set(Place::Leaving(self.count.get()));
+        Some(self.count.get())
+    }
+
+    /// Slide out `number` is over; whether the window goes now, as it does not where it was called back.
+    pub(crate) fn left(&self, number: u64) -> bool {
+        let goes = self.place.get() == Place::Leaving(number);
+        if goes {
+            self.place.set(Place::Away);
+        }
+        goes
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -109,6 +143,24 @@ mod tests {
     const FULL: [f64; 4] = [0.0, 0.0, 1440.0, 900.0];
     /// Below a 25 point menu bar, beside a 60 point Dock at the bottom.
     const VISIBLE: [f64; 4] = [0.0, 60.0, 1440.0, 815.0];
+
+    #[test]
+    fn a_call_during_the_slide_out_brings_it_back() {
+        let slides = Slides::default();
+        assert_eq!(slides.leave(), None, "it is away");
+        slides.come();
+        let first = slides.leave().expect("a slide out");
+        assert!(!slides.is_here(), "the next press of the hotkey calls it back");
+        assert_eq!(slides.leave(), None, "it leaves already");
+        slides.come();
+        assert!(!slides.left(first), "the slide it was called back from hides nothing");
+        assert!(slides.is_here());
+        let second = slides.leave().expect("a slide out");
+        assert!(!slides.left(first));
+        assert!(slides.left(second));
+        assert!(!slides.left(second));
+        assert!(!slides.is_here());
+    }
 
     #[test]
     fn from_the_top_it_hangs_below_the_menu_bar_and_waits_above_the_screen() {

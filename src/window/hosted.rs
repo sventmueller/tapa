@@ -8,6 +8,7 @@ use objc2::rc::Retained;
 use objc2_app_kit::{NSColor, NSView};
 
 use super::Window;
+use super::flags::Stage;
 use crate::hosted::Hosted;
 use crate::state::app;
 use crate::tab::Tab;
@@ -40,7 +41,7 @@ impl Window {
         if !in_front {
             // A workspace off screen takes the tab into its tab group only when it comes back.
             workspace.select_tab(tab.id);
-        } else if !self.restoring.get() {
+        } else if self.stage.get() != Stage::Restoring {
             self.select(tab.id);
         }
         self.tabs_changed();

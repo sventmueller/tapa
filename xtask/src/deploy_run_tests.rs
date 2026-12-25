@@ -15,6 +15,8 @@ struct GitHub {
     assets: BTreeMap<String, BTreeMap<String, String>>,
     /// How many uploads fail before one succeeds.
     failing_uploads: usize,
+    /// How many publications go through while `gh` reports a failure, as after a lost answer.
+    unanswered_publications: usize,
     /// GitHub names another checksum for the feed than the one uploaded.
     tampered: bool,
     failing_check: bool,
@@ -60,6 +62,10 @@ impl GitHub {
             "view" => return (0, self.view(&tag, call)),
             "edit" if call.has(&["--draft=false"]) => {
                 self.drafts.insert(tag, false);
+                if self.unanswered_publications > 0 {
+                    self.unanswered_publications -= 1;
+                    return (1, String::new());
+                }
             }
             "edit" if call.has(&["--draft=true"]) => {
                 self.drafts.insert(tag, true);
@@ -361,6 +367,27 @@ fn an_interrupted_upload_resumes_without_a_second_notarization_or_version_bump()
     assert_eq!(scene.release_commits("0.1.1"), 1);
     assert_eq!(github.borrow().drafts.get("v0.1.1"), Some(&false));
     assert!(scene.origin().contains("refs/tags/v0.1.1"));
+}
+
+#[test]
+fn a_deploy_whose_publication_went_through_unheard_finishes_without_publishing_again() {
+    let scene = Scene::new("deploy-run-unheard");
+    let github = RefCell::new(GitHub {
+        unanswered_publications: 1,
+        ..GitHub::default()
+    });
+    let mut sh = Fake::new(|cmd: &Command, call: &Call| answer(&github, cmd, call));
+    let mut notarize = |sh: &mut dyn Shell, version: &str| notarized_release(sh, &scene.dist, version);
+    assert!(scene.deploy(&mut sh, &mut notarize, Options::default()).is_err());
+    assert_eq!(github.borrow().drafts.get("v0.1.1"), Some(&false));
+    assert!(scene.dist.join(MANIFEST).is_file());
+
+    scene.deploy(&mut sh, &mut notarize, Options::default()).unwrap();
+    assert_eq!(sh.count(is_publication), 1);
+    assert_eq!(sh.count(is_push), 1);
+    assert_eq!(sh.count(|c| c.is("gh", &["release", "upload"])), 1);
+    assert_eq!(sh.count(|c| c.is("brew", &["style"])), 1, "the tap still gets the Cask");
+    assert!(!scene.dist.join(MANIFEST).exists());
 }
 
 #[test]

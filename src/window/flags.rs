@@ -1,28 +1,48 @@
-//! Guards that end a window's state set for longer than one call, also when a panic caught by `guarded` unwinds past
-//! the step that set it.
+//! What a window goes through from opening to closing, and guards that end a step of it, also when a panic caught by
+//! `guarded` unwinds past the step.
 
 use std::cell::Cell;
 
 use ide_ui_common::workspace_host::WindowId;
 
-#[must_use = "the flag is lowered as soon as this drops"]
-pub(super) struct Lowers<'a>(Option<&'a Cell<bool>>);
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Stage {
+    Open,
+    /// Tabs come back from what was stored and stay off screen until all are there.
+    Restoring,
+    /// It shows, but workspaces behind still wait for their agents, files and pages. Nothing is stored before they came
+    /// back, so that a quit before keeps them.
+    Hosting,
+    /// For good, so that tabs closing with the window do not close it again.
+    Closing,
+}
 
-impl<'a> Lowers<'a> {
-    pub(super) fn new(flag: &'a Cell<bool>) -> Self {
-        Self(Some(flag))
+/// Has a window in one stage until this drops, and in another from then on. A window that closes stays closing.
+#[must_use = "the stage ends as soon as this drops"]
+pub(super) struct During<'a> {
+    stage: &'a Cell<Stage>,
+    own: Stage,
+    then: Stage,
+}
+
+impl<'a> During<'a> {
+    pub(super) fn new(stage: &'a Cell<Stage>, own: Stage, then: Stage) -> Self {
+        if stage.get() != Stage::Closing {
+            stage.set(own);
+        }
+        Self { stage, own, then }
     }
 
-    /// Leaves the flag raised, as a later step lowers it.
+    /// Leaves the stage as it is, as a later step ends it.
     pub(super) fn keep(mut self) {
-        self.0 = None;
+        self.then = self.own;
     }
 }
 
-impl Drop for Lowers<'_> {
+impl Drop for During<'_> {
     fn drop(&mut self) {
-        if let Some(flag) = self.0 {
-            flag.set(false);
+        if self.stage.get() == self.own {
+            self.stage.set(self.then);
         }
     }
 }
@@ -45,21 +65,35 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_flag_is_lowered_when_dropped_also_by_a_panic_and_stays_when_kept() {
-        let flag = Cell::new(true);
-        drop(Lowers::new(&flag));
-        assert!(!flag.get());
-        flag.set(true);
-        Lowers::new(&flag).keep();
-        assert!(flag.get());
+    fn a_stage_ends_when_dropped_also_by_a_panic_and_stays_when_kept() {
+        let stage = Cell::new(Stage::Open);
+        let restoring = During::new(&stage, Stage::Restoring, Stage::Open);
+        assert_eq!(stage.get(), Stage::Restoring);
+        drop(restoring);
+        assert_eq!(stage.get(), Stage::Open);
+        During::new(&stage, Stage::Hosting, Stage::Open).keep();
+        assert_eq!(stage.get(), Stage::Hosting);
         let unwound = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let _lowers = Lowers::new(&flag);
+            let _hosting = During::new(&stage, Stage::Hosting, Stage::Open);
+            let _restoring = During::new(&stage, Stage::Restoring, Stage::Hosting);
             panic!("a step failed");
         }));
         assert!(unwound.is_err());
-        assert!(
-            !flag.get(),
-            "a panic leaves nothing raised that would stop the windows being stored"
+        assert_eq!(
+            stage.get(),
+            Stage::Open,
+            "a panic leaves nothing behind that would stop the windows being stored"
         );
+    }
+
+    #[test]
+    fn a_window_that_closes_stays_closing() {
+        let stage = Cell::new(Stage::Open);
+        let hosting = During::new(&stage, Stage::Hosting, Stage::Open);
+        stage.set(Stage::Closing);
+        drop(hosting);
+        assert_eq!(stage.get(), Stage::Closing);
+        drop(During::new(&stage, Stage::Restoring, Stage::Open));
+        assert_eq!(stage.get(), Stage::Closing);
     }
 }

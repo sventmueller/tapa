@@ -3,26 +3,31 @@
 use ide_terminal::event::{ProgramState, Progress, ProgressState, Record};
 use ide_ui_workspaces::Status;
 
-use crate::tab::Session;
+/// The most pressing of the statuses a session's programs report.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Report {
+    pub(crate) status: Status,
+    pub(crate) progress: Option<Progress>,
+    pub(crate) notice: Option<String>,
+}
 
-pub(crate) fn apply(session: &mut Session, records: &[Record]) {
-    let Some(record) = records.iter().rev().max_by_key(|record| pressing(record.state)) else {
-        if std::mem::take(&mut session.reports) {
-            session.status = Status::Idle;
-            session.progress = None;
-            session.notice = None;
-        }
-        return;
-    };
-    session.reports = true;
-    session.status = match record.state {
+impl Report {
+    /// Whether the program works or waits, which it can only while it runs.
+    pub(crate) fn is_at_work(&self) -> bool {
+        matches!(self.status, Status::Running | Status::Waiting)
+    }
+}
+
+pub(crate) fn pressing(records: &[Record]) -> Option<Report> {
+    let record = records.iter().rev().max_by_key(|record| rank(record.state))?;
+    let status = match record.state {
         ProgramState::Idle => Status::Idle,
         ProgramState::Working => Status::Running,
         ProgramState::Done => Status::Succeeded,
         ProgramState::Blocked => Status::Waiting,
         ProgramState::Error => Status::Failed,
     };
-    session.progress = matches!(record.state, ProgramState::Working | ProgramState::Blocked).then(|| Progress {
+    let progress = matches!(record.state, ProgramState::Working | ProgramState::Blocked).then(|| Progress {
         state: if record.progress.is_some() {
             ProgressState::Normal
         } else {
@@ -30,15 +35,20 @@ pub(crate) fn apply(session: &mut Session, records: &[Record]) {
         },
         percent: record.progress,
     });
-    session.notice = record
+    let notice = record
         .msg
         .as_deref()
         .or(record.title.as_deref())
         .map(disarmed)
         .filter(|text| !text.is_empty());
+    Some(Report {
+        status,
+        progress,
+        notice,
+    })
 }
 
-fn pressing(state: ProgramState) -> u8 {
+fn rank(state: ProgramState) -> u8 {
     match state {
         ProgramState::Blocked => 4,
         ProgramState::Error => 3,
@@ -74,28 +84,21 @@ mod tests {
     }
 
     #[test]
-    fn the_most_pressing_record_decides_and_an_empty_set_returns_to_rest() {
-        let mut session = Session::default();
-        apply(
-            &mut session,
-            &[
-                record("", ProgramState::Working, Some(40), Some("Compiling")),
-                record("deploy", ProgramState::Blocked, None, Some("Approve \u{202e}apply?")),
-            ],
-        );
-        assert_eq!(session.status, Status::Waiting);
-        assert_eq!(session.notice.as_deref(), Some("Approve apply?"));
-        assert_eq!(session.progress.map(|p| p.state), Some(ProgressState::Indeterminate));
-        assert!(session.reports);
-        apply(&mut session, &[record("", ProgramState::Working, Some(40), None)]);
+    fn the_most_pressing_record_decides_and_an_empty_set_reports_nothing() {
+        let report = pressing(&[
+            record("", ProgramState::Working, Some(40), Some("Compiling")),
+            record("deploy", ProgramState::Blocked, None, Some("Approve \u{202e}apply?")),
+        ])
+        .expect("a report");
+        assert_eq!(report.status, Status::Waiting);
+        assert_eq!(report.notice.as_deref(), Some("Approve apply?"));
+        assert_eq!(report.progress.map(|p| p.state), Some(ProgressState::Indeterminate));
+        assert!(report.is_at_work());
+        let report = pressing(&[record("", ProgramState::Working, Some(40), None)]).expect("a report");
         assert_eq!(
-            (session.status, session.progress.and_then(|p| p.percent)),
+            (report.status, report.progress.and_then(|p| p.percent)),
             (Status::Running, Some(40))
         );
-        apply(&mut session, &[]);
-        assert_eq!(
-            (session.status, session.progress, session.reports),
-            (Status::Idle, None, false)
-        );
+        assert_eq!(pressing(&[]), None);
     }
 }

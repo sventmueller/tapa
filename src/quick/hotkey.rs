@@ -104,7 +104,7 @@ pub(super) fn register(chords: &[Chord]) {
 }
 
 fn install_handler() {
-    if INSTALLED.replace(true) {
+    if INSTALLED.get() {
         return;
     }
     let spec = EventTypeSpec {
@@ -122,6 +122,7 @@ fn install_handler() {
             std::ptr::null_mut(),
         )
     };
+    INSTALLED.set(status == NO_ERR);
     if status != NO_ERR {
         ide_core::diag::report("the quick terminal's hotkey", format!("no handler (status {status})"));
     }

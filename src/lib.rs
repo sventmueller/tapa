@@ -1,6 +1,7 @@
 //! The app as a library, which `main.rs` starts and the AppKit tests drive: windows, menus and agents over the crates.
 
 mod about;
+mod activity;
 mod agent;
 mod app;
 mod branches;

@@ -60,6 +60,17 @@ enum KeyState {
     Missing,
 }
 
+/// What the row of the local model says, with the model's name.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum ModelState {
+    /// The model is there, or none is needed.
+    Settled,
+    /// How much of it came.
+    Loading(&'static str, f64),
+    Failed(&'static str),
+    Missing(&'static str),
+}
+
 define_class!(
     // SAFETY: NSObject has no subclassing requirements and `DictationActions` does not implement Drop.
     #[unsafe(super(NSObject))]
@@ -459,19 +470,30 @@ fn vocabulary_write() -> Write {
 fn show(views: &Views, config: &Config) {
     let texts = dictation::lowspeak_texts();
     hide_row(&views.offer, !host().offers_lowspeak(&dictation::lowspeak_choices()));
-    show_download(views, texts, &chosen(config));
+    show_download(views, texts, model_of(&chosen(config)));
     show_keys(views);
     show_fn(views);
 }
 
-fn show_download(views: &Views, texts: &Texts, current: &Choices) {
+fn model_of(current: &Choices) -> ModelState {
     let chosen = current.settings.local_model;
-    let running = dictation::downloading();
-    let missing = current.settings.mode == TranscriptionMode::Local && !dictation::installed(chosen);
-    hide_row(&views.download_row, running.is_none() && !missing);
-    views.progress.setHidden(running.is_none());
-    match running {
-        Some((model, fraction)) => {
+    if let Some((model, fraction)) = dictation::downloading() {
+        ModelState::Loading(model.spec().name, fraction)
+    } else if current.settings.mode != TranscriptionMode::Local || dictation::installed(chosen) {
+        ModelState::Settled
+    } else if dictation::download_failed() == Some(chosen) {
+        ModelState::Failed(chosen.spec().name)
+    } else {
+        ModelState::Missing(chosen.spec().name)
+    }
+}
+
+fn show_download(views: &Views, texts: &Texts, model: ModelState) {
+    hide_row(&views.download_row, model == ModelState::Settled);
+    views.progress.setHidden(!matches!(model, ModelState::Loading(..)));
+    match model {
+        ModelState::Settled => {}
+        ModelState::Loading(name, fraction) => {
             views.progress.setDoubleValue(fraction);
             let formatter = NSNumberFormatter::new();
             formatter.setNumberStyle(NSNumberFormatterStyle::PercentStyle);
@@ -481,12 +503,11 @@ fn show_download(views: &Views, texts: &Texts, current: &Choices) {
                 .unwrap_or_default();
             views
                 .model
-                .setStringValue(&ns(&tf("{} wird geladen: {}", &[model.spec().name, &percent])));
+                .setStringValue(&ns(&tf("{} wird geladen: {}", &[name, &percent])));
             views.download.setTitle(&ns(t("Abbrechen")));
         }
-        None => {
-            let name = chosen.spec().name;
-            let line = if dictation::download_failed() == Some(chosen) {
+        ModelState::Failed(name) | ModelState::Missing(name) => {
+            let line = if matches!(model, ModelState::Failed(_)) {
                 (texts.download_failed_info)(name)
             } else {
                 (texts.not_installed)(name)

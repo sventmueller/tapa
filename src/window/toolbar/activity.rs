@@ -69,10 +69,11 @@ fn append_commands(lines: &mut Vec<Line>, tab: &Tab, number: usize, home: &Path)
         let Some(session) = terminal.session(pane) else {
             continue;
         };
-        if session.status == ide_ui_workspaces::Status::Ended {
+        if session.activity.status() == ide_ui_workspaces::Status::Ended {
             continue;
         }
-        let title = if let Some((line, _)) = session.running.as_ref().filter(|(line, _)| !line.is_empty()) {
+        let running = session.activity.running();
+        let title = if let Some((line, _)) = running.as_ref().filter(|(line, _)| !line.is_empty()) {
             line.clone()
         } else {
             match crate::programs::running(switcher::foreground(pane)) {
@@ -87,7 +88,7 @@ fn append_commands(lines: &mut Vec<Line>, tab: &Tab, number: usize, home: &Path)
         };
         let position = tf("Tab {}", &[&position]);
         let mut detail = format!("{position} · {}", session.short_folder(home));
-        if let Some((_, start)) = session.running {
+        if let Some((_, start)) = running {
             detail = format!("{} · {detail}", duration(start.elapsed().as_secs()));
         }
         let show = Action::new(format!("show-pane:{pane}"), move || switcher::bring_forward(pane));

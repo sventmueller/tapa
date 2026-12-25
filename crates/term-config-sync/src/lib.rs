@@ -6,12 +6,13 @@
 
 mod folder;
 mod round;
+mod rounds;
 mod values;
 
 #[cfg(test)]
 mod round_tests;
 
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::{OnceLock, mpsc};
@@ -31,6 +32,7 @@ use term_config::Document;
 
 use folder::{icloud_folder, icloud_on};
 use round::Decision;
+use rounds::Rounds;
 
 /// A change of the settings file, which says whether it changed anything.
 pub type Change<'a> = Box<dyn FnOnce(&mut Document) -> Result<bool, Explained> + 'a>;
@@ -65,7 +67,7 @@ pub enum Status {
     /// Turned off.
     #[default]
     Off,
-    /// iCloud Drive is off on this Mac.
+    /// iCloud Drive is off on this Mac; the sync begins once it is on.
     NoICloud,
     /// It runs.
     Running,
@@ -79,9 +81,7 @@ pub enum Status {
 struct State {
     status: RefCell<Status>,
     presenter: RefCell<Option<Retained<Presenter>>>,
-    /// Counts the requests for a round, so that a burst of changes makes one.
-    asked: Cell<u64>,
-    running: Cell<bool>,
+    rounds: RefCell<Rounds>,
     listeners: RefCell<Vec<Rc<dyn Fn()>>>,
 }
 
@@ -131,14 +131,11 @@ fn folder() -> PathBuf {
 
 /// The sync's status now.
 pub fn status() -> Status {
-    if !enabled() {
-        return Status::Off;
+    if enabled() {
+        STATE.with(|state| state.status.borrow().clone())
+    } else {
+        Status::Off
     }
-    let status = STATE.with(|state| state.status.borrow().clone());
-    if status == Status::Off && picked_folder().is_none() && !icloud_on() {
-        return Status::NoICloud;
-    }
-    status
 }
 
 /// Whether the sync can be turned on: iCloud Drive is on, or the user picked a folder.
@@ -159,10 +156,8 @@ pub fn set_enabled(on: bool) {
     if on {
         start();
     } else {
-        if let Some(presenter) = STATE.with(|state| state.presenter.borrow_mut().take()) {
-            NSFileCoordinator::removeFilePresenter(ProtocolObject::from_ref(&*presenter));
-        }
-        STATE.with(|state| state.asked.set(state.asked.get() + 1));
+        unwatch();
+        STATE.with(|state| state.rounds.borrow_mut().stop());
         set_status(Status::Off);
     }
     changed_now();
@@ -172,32 +167,51 @@ pub fn set_enabled(on: bool) {
 pub fn use_folder(picked: &Path) {
     // SAFETY: A string is a property-list object, which is what the defaults store.
     unsafe { defaults().setObject_forKey(Some(&ns(&picked.to_string_lossy())), &ns(FOLDER)) };
-    if let Some(presenter) = STATE.with(|state| state.presenter.borrow_mut().take()) {
-        NSFileCoordinator::removeFilePresenter(ProtocolObject::from_ref(&*presenter));
-    }
+    unwatch();
     if enabled() {
         start();
     }
     changed_now();
 }
 
-/// Watches the sync's folder and asks for a round.
+/// The app came to the front, perhaps from the System Settings, where the user turned iCloud Drive on.
+pub fn activated() {
+    if status() == Status::NoICloud && available() {
+        start();
+    }
+}
+
 fn start() {
-    if picked_folder().is_none() && !icloud_on() {
-        return set_status(Status::Off);
-    }
-    if STATE.with(|state| state.presenter.borrow().is_none()) {
-        let folder = folder();
-        if let Err(error) = std::fs::create_dir_all(&folder) {
-            set_status(Status::Failed(error.explain()));
-            return;
+    match watch() {
+        Ok(()) => {
+            set_status(Status::Running);
+            request();
         }
-        let presenter = Presenter::new(&folder);
-        NSFileCoordinator::addFilePresenter(ProtocolObject::from_ref(&*presenter));
-        STATE.with(|state| *state.presenter.borrow_mut() = Some(presenter));
+        Err(why) => set_status(why),
     }
-    set_status(Status::Running);
-    request();
+}
+
+/// Watches the sync's folder unless it does already, or says why it cannot.
+fn watch() -> Result<(), Status> {
+    if !available() {
+        unwatch();
+        return Err(Status::NoICloud);
+    }
+    if STATE.with(|state| state.presenter.borrow().is_some()) {
+        return Ok(());
+    }
+    let folder = folder();
+    std::fs::create_dir_all(&folder).map_err(|error| Status::Failed(error.explain()))?;
+    let presenter = Presenter::new(&folder);
+    NSFileCoordinator::addFilePresenter(ProtocolObject::from_ref(&*presenter));
+    STATE.with(|state| *state.presenter.borrow_mut() = Some(presenter));
+    Ok(())
+}
+
+fn unwatch() {
+    if let Some(presenter) = STATE.with(|state| state.presenter.borrow_mut().take()) {
+        NSFileCoordinator::removeFilePresenter(ProtocolObject::from_ref(&*presenter));
+    }
 }
 
 /// The settings file changed; its changes go out once things rest.
@@ -210,25 +224,25 @@ fn request() {
     if !enabled() {
         return;
     }
-    let asked = STATE.with(|state| {
-        let asked = state.asked.get() + 1;
-        state.asked.set(asked);
-        asked
-    });
-    main_after(SETTLE, move || {
-        let current = STATE.with(|state| state.asked.get() == asked);
-        if !current || !enabled() {
-            return;
+    if let Some(timer) = STATE.with(|state| state.rounds.borrow_mut().request()) {
+        main_after(SETTLE, move || due(timer));
+    }
+}
+
+fn due(timer: u64) {
+    if !STATE.with(|state| state.rounds.borrow_mut().begin(timer)) {
+        return;
+    }
+    let Some(config) = HOST.get().and_then(|host| (host.config_path)()) else {
+        return ended();
+    };
+    match watch() {
+        Ok(()) => run_round(folder(), config),
+        Err(why) => {
+            ended();
+            set_status(why);
         }
-        if STATE.with(|state| state.running.replace(true)) {
-            return main_after(SETTLE, request);
-        }
-        let Some(config) = HOST.get().and_then(|host| (host.config_path)()) else {
-            STATE.with(|state| state.running.set(false));
-            return;
-        };
-        run_round(folder(), config);
-    });
+    }
 }
 
 /// Runs `work` on a worker thread and `then` with what came of it on the main thread; after `LIMIT` without an answer
@@ -314,7 +328,9 @@ impl Explain for SyncError {
 }
 
 fn ended() {
-    STATE.with(|state| state.running.set(false));
+    if STATE.with(|state| state.rounds.borrow_mut().end()) {
+        request();
+    }
 }
 
 /// Applies what a round decided through the settings' writer, which reloads the app, then has this Mac's file say so.
@@ -333,8 +349,8 @@ fn decided(outcome: Result<Decision, SyncError>) {
         Some(host) => (host.apply)(change),
         None => Ok(()),
     });
-    set_status(status);
-    on_worker(move || round::keep(&decision), Late::WaitOn, kept);
+    set_status(status.clone());
+    on_worker(move || round::keep(&decision).map(|()| status), Late::WaitOn, kept);
 }
 
 /// What could not be applied leaves this Mac's file again, so that the next round applies it instead of announcing the
@@ -366,16 +382,11 @@ fn apply(decision: &mut Decision, writer: impl FnOnce(Change<'_>) -> Result<(), 
     }
 }
 
-fn kept(outcome: Result<(), SyncError>) {
+/// Shows again what the round came to, in case the write was late and showed as failed.
+fn kept(outcome: Result<Status, SyncError>) {
     ended();
-    if !enabled() {
-        return;
-    }
-    match outcome {
-        Err(why) => set_status(Status::Failed(why.explain())),
-        // The write that was late came through.
-        Ok(()) if status() == Status::Failed(SyncError::TimedOut.explain()) => set_status(Status::Running),
-        Ok(()) => {}
+    if enabled() {
+        set_status(outcome.unwrap_or_else(|why| Status::Failed(why.explain())));
     }
 }
 

@@ -53,7 +53,8 @@ impl Last {
 struct Kept {
     read: bool,
     last: Option<Last>,
-    changed: bool,
+    /// `last` is not in the file yet.
+    unwritten: bool,
 }
 
 thread_local! {
@@ -78,12 +79,12 @@ impl Kept {
     fn remember(&mut self, last: Last) {
         if self.last != Some(last) {
             self.last = Some(last);
-            self.changed = true;
+            self.unwritten = true;
         }
     }
 
-    fn take_changed(&mut self) -> Option<Last> {
-        self.last.filter(|_| std::mem::take(&mut self.changed))
+    fn to_write(&self) -> Option<Last> {
+        self.last.filter(|_| self.unwritten)
     }
 }
 
@@ -118,10 +119,12 @@ pub(crate) fn store() {
     {
         remember(&front, front.look());
     }
-    let Some(last) = with(Kept::take_changed) else {
+    let Some(last) = with(|kept| kept.to_write()) else {
         return;
     };
-    let _ = crate::kept::write(&crate::restore::folder().join(FILE), &Some(last), WHAT);
+    if crate::kept::write(&crate::restore::folder().join(FILE), &Some(last), WHAT) {
+        with(|kept| kept.unwritten = false);
+    }
 }
 
 pub(super) fn frame(config: &Config) -> Option<NSRect> {
@@ -181,18 +184,19 @@ mod tests {
     #[test]
     fn a_size_is_written_once_after_each_change() {
         let mut kept = Kept::default();
-        assert_eq!(kept.take_changed(), None);
+        assert_eq!(kept.to_write(), None);
         kept.remember(last());
-        assert_eq!(kept.take_changed(), Some(last()));
-        assert_eq!(kept.take_changed(), None, "written already");
+        assert_eq!(kept.to_write(), Some(last()));
+        assert_eq!(kept.to_write(), Some(last()), "a write that failed is tried again");
+        kept.unwritten = false;
         kept.remember(last());
-        assert_eq!(kept.take_changed(), None, "the same size again is no change");
+        assert_eq!(kept.to_write(), None, "the same size again is no change");
         let moved = Last {
             frame: [0.0, 0.0, 800.0, 600.0],
             ..last()
         };
         kept.remember(moved);
-        assert_eq!(kept.take_changed(), Some(moved));
+        assert_eq!(kept.to_write(), Some(moved));
     }
 
     #[test]

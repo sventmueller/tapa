@@ -134,28 +134,28 @@ impl Remembered {
         let kept = Arc::clone(&self.0);
         let job = {
             let (account, secret) = (account.clone(), secret.clone());
-            move || {
-                let written = match &secret {
-                    Some(secret) => kept.store.set(&account, secret),
-                    None => kept.store.delete(&account),
-                };
-                if written.is_ok() {
-                    kept.remember(&account, Ok(secret));
-                }
-                written
+            move || match &secret {
+                Some(secret) => kept.store.set(&account, secret),
+                None => kept.store.delete(&account),
             }
         };
         match self.0.lane.ask_within(limit, job) {
-            Ok(Answer::Now(written)) => Some(written.unwrap_or(Err(SecretError::Broken))),
+            Ok(Answer::Now(written)) => {
+                let written = written.unwrap_or(Err(SecretError::Broken));
+                if written.is_ok() {
+                    self.0.remember(&account, Ok(secret));
+                }
+                Some(written)
+            }
             Ok(Answer::Later(pending)) => {
-                self.0.remember(&account, Ok(secret));
+                let assumed = self.0.remember(&account, Ok(secret));
                 let kept = Arc::clone(&self.0);
                 pending.then(move |written| {
                     if let Some(Ok(())) = written {
                         return;
                     }
                     ide_core::diag::report("writing to the keychain", format!("{account}: {written:?}"));
-                    kept.reads.lock_ignoring_poison().remove(&account);
+                    kept.forget(&account, &assumed);
                 });
                 None
             }
@@ -187,10 +187,20 @@ impl Kept {
         Arc::clone(read)
     }
 
-    fn remember(&self, account: &str, read: Read) {
+    fn remember(&self, account: &str, read: Read) -> Arc<Once<Read>> {
+        let answered = Once::answered(self.lane, read);
         self.reads
             .lock_ignoring_poison()
-            .insert(account.to_string(), Once::answered(self.lane, read));
+            .insert(account.to_string(), Arc::clone(&answered));
+        answered
+    }
+
+    /// Has the secret read again unless a later write took the place of `assumed`.
+    fn forget(&self, account: &str, assumed: &Arc<Once<Read>>) {
+        let mut reads = self.reads.lock_ignoring_poison();
+        if reads.get(account).is_some_and(|read| Arc::ptr_eq(read, assumed)) {
+            reads.remove(account);
+        }
     }
 }
 

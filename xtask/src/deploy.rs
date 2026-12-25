@@ -352,6 +352,10 @@ fn notarized(host: &mut Host, fp: &str, head: &str, version: &str, raise: bool) 
 fn ship(host: &mut Host, deployment: &mut Deployment) -> Result<(), Error> {
     let (sh, git, dist) = (&mut *host.sh, &host.git, host.dist.as_path());
     let tag = format!("v{}", deployment.version);
+    if is_out(sh, git, dist, deployment)? {
+        println!("{tag} was published already; only what follows the release is left");
+        return finish(sh, git, dist, deployment);
+    }
     if deployment.again() {
         git.output(sh, &["tag", "--force", &tag, &deployment.commit])?;
     } else {
@@ -371,6 +375,22 @@ fn ship(host: &mut Host, deployment: &mut Deployment) -> Result<(), Error> {
     }
     source::push(sh, git, &tag, deployment.again())?;
     publish(sh, git, dist, deployment)?;
+    finish(sh, git, dist, deployment)
+}
+
+/// Whether an earlier run published this very deployment and broke off before it forgot it.
+fn is_out(sh: &mut dyn Shell, git: &Git, dist: &Path, deployment: &Deployment) -> Result<bool, Error> {
+    let tag = format!("v{}", deployment.version);
+    // Without its commit the deployment cannot have been pushed.
+    if deployment.commit.is_empty() || release_state(sh, &tag)?.as_deref() != Some("false") {
+        return Ok(false);
+    }
+    let holds = Uploaded::read(sh, &tag)?.files == expected(sh, dist, deployment)?;
+    Ok(holds && origin_main(sh, git)?.as_deref() == Some(deployment.commit.as_str()))
+}
+
+fn finish(sh: &mut dyn Shell, git: &Git, dist: &Path, deployment: &Deployment) -> Result<(), Error> {
+    let tag = format!("v{}", deployment.version);
     files::remove_file(dist.join(MANIFEST))?;
     println!("published https://github.com/{REPOSITORY}/releases/tag/{tag}");
     crate::tap::update(sh, &git.sibling(crate::tap::TAP), dist, &deployment.version).with_context(|| {
@@ -606,13 +626,13 @@ fn drop_stale_assets(sh: &mut dyn Shell, tag: &str, deployment: &Deployment) -> 
     Ok(())
 }
 
-/// Only once origin's main is the release commit, so latest never moves backwards.
-fn publish(sh: &mut dyn Shell, git: &Git, dist: &Path, deployment: &Deployment) -> Result<(), Error> {
-    let tag = format!("v{}", deployment.version);
+fn origin_main(sh: &mut dyn Shell, git: &Git) -> Result<Option<String>, Error> {
     let main = git.output(sh, &["ls-remote", "origin", "refs/heads/main"])?;
-    if main.split_whitespace().next() != Some(deployment.commit.as_str()) {
-        return Err(format!("origin's main is not the release commit; {tag} stays a draft").into());
-    }
+    Ok(main.split_whitespace().next().map(str::to_string))
+}
+
+/// The files a release of `deployment` holds, with their digests as GitHub names them.
+fn expected(sh: &mut dyn Shell, dist: &Path, deployment: &Deployment) -> Result<BTreeMap<String, String>, Error> {
     let mut expected: BTreeMap<String, String> = deployment
         .files
         .iter()
@@ -620,26 +640,50 @@ fn publish(sh: &mut dyn Shell, git: &Git, dist: &Path, deployment: &Deployment) 
         .collect();
     let manifest = updates::sha256(sh, &dist.join(MANIFEST))?;
     expected.insert(MANIFEST.into(), format!("sha256:{manifest}"));
-    let listed = sh.stdout(&mut gh(&[
-        "release",
-        "view",
-        &tag,
-        "--repo",
-        REPOSITORY,
-        "--json",
-        "isDraft,assets",
-        "--jq",
-        r#"(.isDraft | tostring), (.assets[] | "\(.digest) \(.name)")"#,
-    ]))?;
-    let mut lines = listed.lines();
-    if lines.next() != Some("true") {
+    Ok(expected)
+}
+
+/// What GitHub holds of a release.
+struct Uploaded {
+    draft: bool,
+    files: BTreeMap<String, String>,
+}
+
+impl Uploaded {
+    fn read(sh: &mut dyn Shell, tag: &str) -> Result<Uploaded, Error> {
+        let listed = sh.stdout(&mut gh(&[
+            "release",
+            "view",
+            tag,
+            "--repo",
+            REPOSITORY,
+            "--json",
+            "isDraft,assets",
+            "--jq",
+            r#"(.isDraft | tostring), (.assets[] | "\(.digest) \(.name)")"#,
+        ]))?;
+        let mut lines = listed.lines();
+        Ok(Uploaded {
+            draft: lines.next() == Some("true"),
+            files: lines
+                .filter_map(|line| line.split_once(' '))
+                .map(|(digest, file)| (file.into(), digest.into()))
+                .collect(),
+        })
+    }
+}
+
+/// Only once origin's main is the release commit, so latest never moves backwards.
+fn publish(sh: &mut dyn Shell, git: &Git, dist: &Path, deployment: &Deployment) -> Result<(), Error> {
+    let tag = format!("v{}", deployment.version);
+    if origin_main(sh, git)?.as_deref() != Some(deployment.commit.as_str()) {
+        return Err(format!("origin's main is not the release commit; {tag} stays a draft").into());
+    }
+    let uploaded = Uploaded::read(sh, &tag)?;
+    if !uploaded.draft {
         return Err(format!("{tag} is no longer a draft; refusing to publish it again").into());
     }
-    let uploaded: BTreeMap<String, String> = lines
-        .filter_map(|line| line.split_once(' '))
-        .map(|(digest, file)| (file.into(), digest.into()))
-        .collect();
-    if uploaded != expected {
+    if uploaded.files != expected(sh, dist, deployment)? {
         return Err(format!("the draft's files differ from the notarized ones; {tag} stays a draft").into());
     }
     sh.run(&mut gh(&[

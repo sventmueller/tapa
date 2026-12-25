@@ -55,6 +55,7 @@ use objc2_foundation::NSArray;
 use crate::state::app;
 use crate::tab::{Effect, Tab, TabContent};
 use crate::workspace::Workspace;
+use flags::Stage;
 use frame::TabWindow;
 use frames::Frames;
 use ide_ui_workspaces::reports;
@@ -70,11 +71,7 @@ pub(crate) struct Window {
     /// Kept off screen while another workspace shows.
     frames: Frames,
     quick: OnceCell<Quick>,
-    /// Set while the window closes, so that tabs closing with it do not close it again.
-    closing: Cell<bool>,
-    /// Set while the window opens again from what was stored, so that tabs coming back stay off screen until all are.
-    restoring: Cell<bool>,
-    hosting_later: Cell<bool>,
+    stage: Cell<Stage>,
     /// So that reading the settings again changes the sidebar only when this setting changed.
     sidebar_setting: Cell<bool>,
     /// Session events may arrive in bursts, each asking for the same window and sidebar update.
@@ -118,7 +115,11 @@ impl Window {
 
     /// All its tabs were closed, while it keeps its workspaces.
     pub(crate) fn is_asleep(&self) -> bool {
-        !self.is_quick() && self.frames.is_empty() && !self.closing.get()
+        !self.is_quick() && self.frames.is_empty() && !self.is_closing()
+    }
+
+    fn is_closing(&self) -> bool {
+        self.stage.get() == Stage::Closing
     }
 
     fn empty() -> Rc<Window> {
@@ -130,9 +131,7 @@ impl Window {
             workspaces: Workspaces::new(),
             frames: Frames::new(app.mtm, id),
             quick: OnceCell::new(),
-            closing: Cell::new(false),
-            restoring: Cell::new(false),
-            hosting_later: Cell::new(false),
+            stage: Cell::new(Stage::Open),
             refresh_queued: Cell::new(false),
             away: RefCell::new(Departures::default()),
             sidebar_setting: Cell::new(app.config().window.sidebar),
@@ -218,7 +217,7 @@ impl Window {
     }
 
     fn tabs_changed(&self) {
-        if !self.restoring.get() && !self.is_quick() {
+        if self.stage.get() != Stage::Restoring && !self.is_quick() {
             crate::restore::changed();
         }
     }
@@ -504,6 +503,7 @@ pub(crate) fn follow_agent_buttons() {
 /// Files and repositories may have changed while no watcher ran.
 pub(crate) fn app_activated() {
     ide_ui_editor::check_disk();
+    term_config_sync::activated();
     let Some(app) = crate::state::try_app() else { return };
     for window in app.windows() {
         for workspace in window.workspaces() {

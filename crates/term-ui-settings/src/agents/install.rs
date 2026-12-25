@@ -1,7 +1,7 @@
 //! The Agents pane's installing, updating and rolling back of agents, and the ACP registry, fetched only on request (E21).
 //! Claude has no installer here, as it brings its own.
 
-use std::cell::{OnceCell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -54,6 +54,8 @@ pub(crate) struct Ivars {
     register: RefCell<Option<RegisterLine>>,
     /// By agent id; the registry's fetch sits under the empty id.
     progress: RefCell<BTreeMap<String, String>>,
+    /// The newest reading of the lines' states; an older one that comes in later is dropped.
+    reading: Cell<u64>,
     entries: RefCell<Vec<String>>,
 }
 
@@ -332,6 +334,8 @@ impl Target {
             .map(|line| line.agent.clone())
             .collect();
         let progress = self.ivars().progress.borrow().clone();
+        let reading = self.ivars().reading.get() + 1;
+        self.ivars().reading.set(reading);
         ide_core::thread::detach_or_run("agent programs", move || {
             let env = ide_ui_common::workspace_host::environment(ENVIRONMENT);
             let installs = ide_session::install::installs();
@@ -346,7 +350,9 @@ impl Target {
                 })
                 .collect();
             ide_core::main_soon(move || {
-                if let Some(target) = existing() {
+                if let Some(target) = existing()
+                    && target.ivars().reading.get() == reading
+                {
                     target.show_states(&states);
                 }
             });

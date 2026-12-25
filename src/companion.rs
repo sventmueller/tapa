@@ -147,17 +147,14 @@ impl ide_ui_companion::TerminalsHost for CompanionHost {
             .into_iter()
             .filter_map(|tab| {
                 let session = tab.terminal()?.session(tab.focused()?)?;
-                let (status, detail) = match &session.running {
-                    Some((command, _)) => (Status::Running, command.clone()),
-                    None => (
-                        status_of(session.status),
-                        session.place().unwrap_or_else(|| shown(&session.folder)),
-                    ),
+                let detail = match session.activity.running() {
+                    Some((command, _)) => command,
+                    None => session.place().unwrap_or_else(|| shown(&session.folder)),
                 };
                 Some(Terminal {
                     tab: tab.id,
                     title: tab.title(),
-                    status,
+                    status: status_of(session.activity.status()),
                     detail,
                 })
             })
@@ -172,7 +169,7 @@ impl ide_ui_companion::TerminalsHost for CompanionHost {
     fn running(&self, workspace: Handle, tab: TabId) -> Option<String> {
         let tab = tab_of(workspace, tab)?;
         let session = tab.terminal()?.session(tab.focused()?)?;
-        session.running.map(|(command, _)| command)
+        session.activity.running().map(|(command, _)| command)
     }
     fn open_terminal(&self, workspace: Handle, cwd: &Path, command: Option<String>) -> Option<TabId> {
         let (window, _) = find(workspace)?;

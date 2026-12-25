@@ -79,7 +79,8 @@ thread_local! {
     static SHOWN: RefCell<Shown> = RefCell::new(Shown::default());
     /// The categories registered so far, as registering replaces all of them.
     static CATEGORIES: RefCell<Vec<Retained<UNNotificationCategory>>> = const { RefCell::new(Vec::new()) };
-    static ANONYMOUS: Cell<u64> = const { Cell::new(0) };
+    /// Counts the notifications posted, which numbers those a program gave no id too.
+    static POSTED: Cell<u64> = const { Cell::new(0) };
     static ALLOWANCES: RefCell<HashMap<u64, Allowance>> = RefCell::new(HashMap::new());
 }
 
@@ -158,6 +159,8 @@ fn admitted(view: u64, now: Instant) -> bool {
 
 #[derive(Debug, Clone)]
 struct Asked {
+    /// Tells it from the one that replaces it under the same identifier.
+    number: u64,
     view: u64,
     /// `0` where the program gave none, as answers carry it.
     id: String,
@@ -193,15 +196,16 @@ pub(crate) fn post(view: u64, notification: &Notification, heading: &str) {
     }
     let (title, body) = parts(notification, heading);
     let kitty = notification.id.is_some() || notification.report || !notification.buttons.is_empty();
+    let number = POSTED.with(|n| n.replace(n.get() + 1));
     let identifier = match &notification.id {
         Some(id) => format!("{PREFIX}{view}:{id}"),
         None if kitty || notification.report_close || notification.expire_ms.is_some() => {
-            let number = ANONYMOUS.with(|n| n.replace(n.get() + 1));
             format!("{PREFIX}{view}:#{number}")
         }
         None => format!("{PREFIX}{view}"),
     };
     let asked = Asked {
+        number,
         view,
         id: notification.id.clone().unwrap_or_else(|| "0".into()),
         focus: notification.focus,
@@ -214,12 +218,25 @@ pub(crate) fn post(view: u64, notification: &Notification, heading: &str) {
         urgency: notification.urgency,
         category: category.as_deref(),
     };
-    show(&identifier, &title, &body, &look);
+    show(&identifier, number, &title, &body, &look);
     SHOWN.with(|shown| shown.borrow_mut().insert(identifier.clone(), asked));
     if let Some(ms) = notification.expire_ms {
         ide_core::main_after(Duration::from_millis(u64::from(ms)), move || {
-            guarded((), || close_shown(&identifier));
+            guarded((), || close_posted(&identifier, number));
         });
+    }
+}
+
+/// Closes notification `number` unless another took its place under `identifier` since.
+fn close_posted(identifier: &str, number: u64) {
+    let replaced = SHOWN.with(|shown| {
+        shown
+            .borrow()
+            .get(identifier)
+            .is_some_and(|asked| asked.number != number)
+    });
+    if !replaced {
+        close_shown(identifier);
     }
 }
 
@@ -383,11 +400,18 @@ pub(crate) fn post_agent(workspace: WorkspaceId, key: &str, title: &str, body: &
         urgency: Urgency::Normal,
         category: None,
     };
-    show(&format!("{AGENT_PREFIX}{}-{key}", workspace.get()), title, body, &look);
+    let number = POSTED.with(|n| n.replace(n.get() + 1));
+    show(
+        &format!("{AGENT_PREFIX}{}-{key}", workspace.get()),
+        number,
+        title,
+        body,
+        &look,
+    );
 }
 
 /// A new notification replaces the one shown under the same identifier.
-fn show(identifier: &str, title: &str, body: &str, look: &Look<'_>) {
+fn show(identifier: &str, number: u64, title: &str, body: &str, look: &Look<'_>) {
     let Some(center) = center() else { return };
     if !ASKED.replace(true) {
         let answered = RcBlock::new(|granted: Bool, _error: *mut NSError| {
@@ -423,7 +447,7 @@ fn show(identifier: &str, title: &str, body: &str, look: &Look<'_>) {
         if let Some(error) = unsafe { error.as_ref() } {
             ide_core::diag::report("showing a notification", error.localizedDescription());
             let identifier = refused.clone();
-            ide_core::main_soon(move || guarded((), || close_shown(&identifier)));
+            ide_core::main_soon(move || guarded((), || close_posted(&identifier, number)));
         }
     });
     center.addNotificationRequest_withCompletionHandler(&request, Some(&added));
@@ -438,7 +462,7 @@ fn show(identifier: &str, title: &str, body: &str, look: &Look<'_>) {
                 "macOS does not allow notifications for this app",
             );
             let identifier = dropped.clone();
-            ide_core::main_soon(move || guarded((), || close_shown(&identifier)));
+            ide_core::main_soon(move || guarded((), || close_posted(&identifier, number)));
         }
     });
     center.getNotificationSettingsWithCompletionHandler(&checked);
@@ -520,6 +544,7 @@ mod tests {
     #[test]
     fn alive_answers_from_the_notifications_shown() {
         let asked = |view| Asked {
+            number: 0,
             view,
             id: "0".into(),
             focus: false,
@@ -537,6 +562,7 @@ mod tests {
     #[test]
     fn too_many_notifications_drop_the_oldest_answer_only() {
         let asked = |id: usize| Asked {
+            number: 0,
             view: 1,
             id: id.to_string(),
             focus: false,
@@ -587,6 +613,25 @@ mod tests {
             shown(&format!("{PREFIX}{view}")),
             "one without an id replaces the session's last"
         );
+    }
+
+    #[test]
+    fn a_notification_that_expires_leaves_the_one_that_replaced_it() {
+        let view = 9_000_103;
+        let named = Notification {
+            id: Some("build".into()),
+            ..notification(Some("cargo"), "running")
+        };
+        let identifier = format!("{PREFIX}{view}:build");
+        let number = || SHOWN.with(|shown| shown.borrow().get(&identifier).map(|asked| asked.number));
+        post(view, &named, "~/Repos/tapa");
+        let first = number().expect("the first");
+        post(view, &named, "~/Repos/tapa");
+        let second = number().expect("the second");
+        close_posted(&identifier, first);
+        assert_eq!(number(), Some(second));
+        close_posted(&identifier, second);
+        assert_eq!(number(), None);
     }
 
     #[test]

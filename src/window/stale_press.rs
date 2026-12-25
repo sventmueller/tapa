@@ -4,7 +4,7 @@
 //! where the view tracking the press in front never sees it and would take the release of the next click instead, such
 //! as on a tab's close button; so the press gets its release in front at once and the late one is dropped.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::ptr::NonNull;
 
 use block2::RcBlock;
@@ -16,6 +16,8 @@ use objc2_app_kit::{NSApplication, NSEvent, NSEventMask, NSEventType};
 
 thread_local! {
     static MONITOR: RefCell<Option<Retained<AnyObject>>> = const { RefCell::new(None) };
+    /// The window behind whose press went to the tab in front, until the release addressed to it comes.
+    static LATE_RELEASE: Cell<Option<isize>> = const { Cell::new(None) };
 }
 
 /// Starts watching the app's mouse presses; once.
@@ -27,14 +29,15 @@ pub(crate) fn install() {
         guarded(event.as_ptr(), || {
             // SAFETY: AppKit passes a live event for the call.
             let given = unsafe { event.as_ref() };
-            let moved = retargeted(given);
             if given.r#type() == NSEventType::LeftMouseUp {
-                return if moved.is_some() {
+                return if is_late(given.windowNumber()) {
                     std::ptr::null_mut()
                 } else {
                     event.as_ptr()
                 };
             }
+            let moved = retargeted(given);
+            LATE_RELEASE.set(moved.is_some().then(|| given.windowNumber()));
             let release = moved.as_deref().and_then(release_of);
             if let (Some(release), Some(mtm)) = (release, MainThreadMarker::new()) {
                 NSApplication::sharedApplication(mtm).postEvent_atStart(&release, false);
@@ -51,6 +54,15 @@ pub(crate) fn install() {
         )
     };
     MONITOR.with(|slot| *slot.borrow_mut() = monitor);
+}
+
+/// Whether a release addressed to `window` is the late one of a press that went to the tab in front; once.
+fn is_late(window: isize) -> bool {
+    let late = LATE_RELEASE.get() == Some(window);
+    if late {
+        LATE_RELEASE.set(None);
+    }
+    late
 }
 
 /// `event` addressed to the tab in front of its window's group; none for a press on the window that shows.
@@ -124,4 +136,18 @@ pub(crate) fn press_behind_front(front: &objc2_app_kit::NSWindow) -> Option<(isi
         moved.map(|event| event.windowNumber()),
         retargeted(&on_front).is_none(),
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_the_release_of_a_press_sent_elsewhere_is_dropped_once() {
+        assert!(!is_late(7), "its press went where it was addressed");
+        LATE_RELEASE.set(Some(7));
+        assert!(!is_late(8), "the release made for the tab in front goes through");
+        assert!(is_late(7));
+        assert!(!is_late(7));
+    }
 }

@@ -47,7 +47,7 @@ fn collect() -> Collected {
     let Some(app) = try_app() else { return Collected::NotNow };
     crate::window::store_last_window();
     // Defaults in place of a settings file that cannot be read would store what the user turned off.
-    if !app.knows_config() || app.windows().iter().any(|window| window.hosting_later()) {
+    if !app.knows_config() || app.windows().iter().any(|window| window.hosts_later()) {
         return Collected::NotNow;
     }
     let config = app.config();

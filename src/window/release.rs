@@ -24,7 +24,7 @@ impl Window {
 
     fn release_if_away(&self, id: WorkspaceId, departure: u64) {
         let selected = self.workspaces.selected_id() == Some(id);
-        let kept = selected || self.closing.get() || self.is_quick() || crate::quit::left();
+        let kept = selected || self.is_closing() || self.is_quick() || crate::quit::left();
         if !self.away.borrow_mut().due(id.get(), departure, kept) {
             return;
         }
@@ -42,7 +42,7 @@ impl Window {
 
 /// Lets go of the windows of every workspace off screen now, without waiting for their timers.
 fn release_all_away(window: &Window) {
-    if window.closing.get() || window.is_quick() || crate::quit::left() {
+    if window.is_closing() || window.is_quick() || crate::quit::left() {
         return;
     }
     let selected = window.workspaces.selected_id();

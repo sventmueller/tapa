@@ -8,7 +8,7 @@ use objc2::MainThreadMarker;
 use splat_i18n::{t, tf};
 
 use super::Window;
-use super::flags::Forgets;
+use super::flags::{Forgets, Stage};
 use super::frame::TabWindow;
 use crate::state::app;
 use crate::tab::{Tab, TabContent};
@@ -194,7 +194,7 @@ impl Window {
     }
 
     fn close_all(&self) {
-        self.closing.set(true);
+        self.stage.set(Stage::Closing);
         let _forget = Forgets(self.id());
         for workspace in self.workspaces.all() {
             for tab in workspace.tabs() {
@@ -210,13 +210,13 @@ impl Window {
     }
 
     pub(crate) fn closed(&self) {
-        if !self.closing.get() {
+        if !self.is_closing() {
             self.close_all();
         }
     }
 
     pub(super) fn tab_window_closed(self: &Rc<Self>, id: TabId) {
-        if self.closing.get() || self.frames.of(id).is_none() {
+        if self.is_closing() || self.frames.of(id).is_none() {
             return;
         }
         if let Some(tab) = self.workspaces.tab(id) {

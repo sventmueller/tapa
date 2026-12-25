@@ -50,21 +50,32 @@ struct Catalog {
     entries: Vec<Candidate>,
 }
 
-struct Index {
-    catalogs: Vec<Option<Arc<Catalog>>>,
-    remaining: usize,
+#[derive(Clone)]
+enum Files {
+    Reading,
+    Read(Arc<Catalog>),
+    /// The folder could not be listed.
+    Missing,
+}
+
+#[derive(Default)]
+enum Ranking {
+    #[default]
+    Idle,
+    /// A worker ranks and goes on with `next`, a query and its revision, once it is done.
+    Working { next: Option<(u64, String)> },
 }
 
 #[derive(Default)]
 struct Requests {
     query: String,
-    latest: Option<(u64, String)>,
-    working: bool,
+    ranking: Ranking,
 }
 
 struct Search {
     cancel: Cancel,
-    index: Mutex<Index>,
+    /// Of each root.
+    index: Mutex<Vec<Files>>,
     requests: Mutex<Requests>,
     revision: AtomicU64,
     refresh_queued: AtomicBool,
@@ -87,10 +98,7 @@ pub(super) fn toggle(window: &NSWindow) {
     let roots = roots();
     let search = Arc::new(Search {
         cancel: Cancel::new(),
-        index: Mutex::new(Index {
-            catalogs: vec![None; roots.len()],
-            remaining: roots.len(),
-        }),
+        index: Mutex::new(vec![Files::Reading; roots.len()]),
         requests: Mutex::new(Requests::default()),
         revision: AtomicU64::new(0),
         refresh_queued: AtomicBool::new(false),
@@ -106,7 +114,7 @@ pub(super) fn toggle(window: &NSWindow) {
     if !roots.is_empty() {
         let worker = search.clone();
         if ide_core::thread::detach("workspace file index", move || worker.index(roots)).is_err() {
-            search.index.lock_ignoring_poison().remaining = 0;
+            search.index.lock_ignoring_poison().fill(Files::Missing);
             search.refresh();
         }
     }
@@ -212,17 +220,13 @@ impl Search {
             if self.cancel.is_cancelled() {
                 return;
             }
-            let catalog = entries.map(|entries| {
-                Arc::new(Catalog {
+            let files = entries.map_or(Files::Missing, |entries| {
+                Files::Read(Arc::new(Catalog {
                     title: Some(root.name),
                     entries,
-                })
+                }))
             });
-            {
-                let mut index = self.index.lock_ignoring_poison();
-                index.catalogs[position] = catalog;
-                index.remaining -= 1;
-            }
+            self.index.lock_ignoring_poison()[position] = files;
             self.refresh();
         }
     }
@@ -247,15 +251,15 @@ impl Search {
                 requests.query.clone_from(&query);
                 self.revision.fetch_add(1, Ordering::Release);
             }
-            if query.trim().is_empty() {
-                requests.latest = None;
+            let wanted = (!query.trim().is_empty()).then(|| (self.revision.load(Ordering::Relaxed), query.clone()));
+            if let Ranking::Working { next } = &mut requests.ranking {
+                *next = wanted;
                 return;
             }
-            requests.latest = Some((self.revision.load(Ordering::Relaxed), query.clone()));
-            if requests.working {
+            if wanted.is_none() {
                 return;
             }
-            requests.working = true;
+            requests.ranking = Ranking::Working { next: wanted };
         }
         let worker = self.clone();
         if ide_core::thread::detach("quick open matches", move || {
@@ -264,10 +268,7 @@ impl Search {
         })
         .is_err()
         {
-            let mut requests = self.requests.lock_ignoring_poison();
-            requests.working = false;
-            requests.latest = None;
-            drop(requests);
+            self.requests.lock_ignoring_poison().ranking = Ranking::Idle;
             if let Some((groups, destinations)) = results([&self.tabs], &query, || false) {
                 present(&self.cancel, &query, groups, destinations, false);
             }
@@ -278,17 +279,23 @@ impl Search {
         while !self.cancel.is_cancelled() {
             let (revision, query) = {
                 let mut requests = self.requests.lock_ignoring_poison();
-                let Some(query) = requests.latest.take() else {
-                    requests.working = false;
+                let next = match &mut requests.ranking {
+                    Ranking::Working { next } => next.take(),
+                    Ranking::Idle => None,
+                };
+                let Some(next) = next else {
+                    requests.ranking = Ranking::Idle;
                     return;
                 };
-                query
+                next
             };
-            let (index, loading) = {
-                let index = self.index.lock_ignoring_poison();
-                (index.catalogs.clone(), index.remaining != 0)
-            };
-            let catalogs = index.iter().flatten().map(Arc::as_ref).chain([&self.tabs]);
+            let index = self.index.lock_ignoring_poison().clone();
+            let loading = index.iter().any(|files| matches!(files, Files::Reading));
+            let read = index.iter().filter_map(|files| match files {
+                Files::Read(catalog) => Some(catalog.as_ref()),
+                Files::Reading | Files::Missing => None,
+            });
+            let catalogs = read.chain([&self.tabs]);
             if let Some((groups, destinations)) = results(catalogs, &query, || self.superseded(revision)) {
                 let search = self.clone();
                 main_soon(move || {

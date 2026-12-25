@@ -139,7 +139,9 @@ fn load(always: bool) {
         // The settings in force stay, as defaults in their place would undo what the user turned off.
         Err(error) => return warn(&app, Warning::new(error.to_string())),
     };
-    app.config_known.set(true);
+    if !app.config_known.replace(true) {
+        crate::restore::changed();
+    }
     if !always && *app.config() == config && *app.warnings.borrow() == warnings {
         return;
     }
