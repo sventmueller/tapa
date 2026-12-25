@@ -51,7 +51,7 @@ check: sweep lint ## sweep and lint, then all tests; needs no window and no netw
 audit: ## The RustSec advisories of every dependency with cargo-deny; needs the network
 	cargo deny check --hide-inclusion-graph advisories
 
-size: ## The distribution bundle's parts and each crate's code against perf/size.json (make release builds the bundle); size-accept takes the measurement as the new baseline
+size: ## The distribution bundle's parts and each crate's code against perf/size-<arch>.json, for each processor (make release builds the bundles); size-accept takes the measurements as the new baselines
 	cargo xtask size
 
 coverage: ## Line coverage of the tests per crate into target/coverage/summary.md, with rustup's pinned toolchain; ARGS=--check fails below xtask/coverage-floors.toml, ARGS=--raise lifts the floors
@@ -70,7 +70,7 @@ perf-suite: ## The r/CLI comparison (E26) of the release app, the pinned Ghostty
 	$(if $(APPS),,cargo xtask bundle --release)
 	cargo xtask perf suite --runs $(or $(RUNS),20) $(if $(GATE),--gate) $(if $(BASELINE),--baseline) $(or $(APPS),tapa ghostty alacritty)
 
-release: ## Dry run of the release with dictation: universal app, disk image, delta updates from the images in dist/, update feed and Cask in target/release-dry-run; sends nothing anywhere
+release: ## Dry run of the release with dictation: an app and a disk image for each processor, delta updates from the images in dist/, update feed and Cask in target/release-dry-run; sends nothing anywhere
 	cargo xtask release
 
 release-notarized: check audit ## The current version: Developer ID, notarized by Apple, into dist/; the version unchanged; also checks the advisories and the coverage floors

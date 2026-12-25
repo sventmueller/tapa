@@ -6,13 +6,13 @@
 
 Tapaは何よりもまずターミナルです。独自のVTコアとMetalレンダラ、macOS標準のタブと分割、ショートカット1つでスライドして現れるクイックターミナル、コマンドブロック付きのシェル統合、そしてWarp風の候補を表示するオプションの入力フィールドを備えています。その周りに、Tapaは[Dango](https://github.com/sventmueller/dango)の妹分へと育ちました。プロジェクトフォルダごとに1つのワークスペースが並ぶサイドバーがあり、それぞれにターミナル、Claude、Codex、OpenCode、Antigravityなど各種ACPエージェントのエージェントタブ、ブラウザタブ、ファイルリストとGitパネルを備えたエディタ、そして数式と図に対応した[Splat](https://github.com/sventmueller/splat)によるMarkdownプレビューがあります。プロジェクトフォルダが設定するものは、そのワークスペースを信頼するまで何も実行されません。TapaはRustでmacOS標準のAppKitコントロール上に作られ、35の言語に対応し、アカウントは不要で、テレメトリはありません。
 
-[![macOS用のTapaをダウンロード](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![macOS用のTapaをダウンロード (Apple Silicon)](https://img.shields.io/badge/Tapa%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![macOS用のTapaをダウンロード (Intel)](https://img.shields.io/badge/Tapa%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Tapa.dmgをダウンロード](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**：署名され、Appleによって公証されたディスクイメージです。Apple SiliconとIntelのmacOS 14以降に対応します。
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): 署名され、Appleによって公証されたディスクイメージです。Apple SiliconとIntelのmacOS 14以降に対応します。
 
 **バグを見つけましたか？** [Issueを作成](https://github.com/sventmueller/tapa/issues/new/choose)して、どのシェル、どのエージェント、どのプログラムで起きたかを書いてください。Tapaがお役に立ったら、[GitHubのスター](https://github.com/sventmueller/tapa)が、ほかの人がTapaを見つける助けになります。
 
-[![Rust 2024エディション](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14以降](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![ユニバーサル：Apple SiliconとIntel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![objc2経由のAppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metalレンダラ](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35のインターフェイス言語](https://img.shields.io/badge/languages-35-4C9A2A) ![テレメトリなし](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtimeで署名済み](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![ライセンス：MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#ライセンス)
+[![Rust 2024エディション](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14以降](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple SiliconとIntel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![objc2経由のAppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metalレンダラ](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35のインターフェイス言語](https://img.shields.io/badge/languages-35-4C9A2A) ![テレメトリなし](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtimeで署名済み](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![ライセンス：MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#ライセンス)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · **日本語** · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapaは何よりもまずターミナルです。独自のVTコアとMetalレン
 
 ## インストール
 
-**ディスクイメージから。** 各リリースはディスクイメージ`Tapa-<version>.dmg`で、Apple SiliconとIntelの両方に対応したユニバーサルアプリが1つ入っており、Developer IDで署名され、Appleによって公証されています。開いて、Tapaをアプリケーションフォルダにドラッグしてください。
+**ディスクイメージから。** 各リリースにはディスクイメージが2つあります。Apple Silicon用の`Tapa-<version>-arm64.dmg`とIntel用の`Tapa-<version>-x86_64.dmg`で、どちらもDeveloper IDで署名され、Appleによって公証されています。お使いのMacに合うほうを開いて、Tapaをアプリケーションフォルダにドラッグしてください。
 
-**Homebrewで。** 専用のtapにあるCaskが、同じディスクイメージをインストールします。
+**Homebrewで。** 専用のtapにあるCaskが、お使いのMacのプロセッサに合うディスクイメージをインストールします。
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Tapaは、**システム設定 › 一般 › 言語と地域**の言語の順�
 
 ## 開発者向け
 
-必要なのは、macOS 14以降とXcode Command Line Tools、`rust-toolchain.toml`が指定するRust（ユニバーサルビルドには、両方のMacターゲットを入れたrustup）、このリポジトリの隣にチェックアウトした[splat](https://github.com/sventmueller/splat)と[lowspeak](https://github.com/sventmueller/lowspeak)（`../splat`、`../lowspeak`）、そして音声入力付きのビルドにはcmakeです。さらに、このリポジトリの隣に[dango](https://github.com/sventmueller/dango)のチェックアウト（`../dango`）も必要です。TapaがDangoと共有するクレートはそこにあります。
+必要なのは、macOS 14以降とXcode Command Line Tools、`rust-toolchain.toml`が指定するRust（リリースビルドには、両方のMacターゲットを入れたrustup）、このリポジトリの隣にチェックアウトした[splat](https://github.com/sventmueller/splat)と[lowspeak](https://github.com/sventmueller/lowspeak)（`../splat`、`../lowspeak`）、そして音声入力付きのビルドにはcmakeです。さらに、このリポジトリの隣に[dango](https://github.com/sventmueller/dango)のチェックアウト（`../dango`）も必要です。TapaがDangoと共有するクレートはそこにあります。
 
 | コマンド | 内容 |
 |---|---|
@@ -298,7 +298,7 @@ Tapaは、**システム設定 › 一般 › 言語と地域**の言語の順�
 | `make esctest`、`make vttest` | アプリ内の両方のコアに対して、esctestとvttestを実行します |
 | `make perf` | 固定バージョンのGhosttyとのベンチマーク。アイドル状態のMacでだけ意味があります |
 | `make fuzz` | cargo-fuzzによるファズターゲット |
-| `make release` | リリースのドライラン：音声入力付きのユニバーサルアプリ、そのディスクイメージ、アップデートフィード、Caskを`target/release-dry-run`に作成します。どこにも何も送信しません |
+| `make release` | リリースのドライラン：両方のプロセッサ用の音声入力付きアプリ、それぞれのディスクイメージ、アップデートフィード、Caskを`target/release-dry-run`に作成します。どこにも何も送信しません |
 | `make release-notarized` | 現在のバージョンをDeveloper IDで署名し、Appleによる公証とステープルを済ませて`dist/`に作成します。`Cargo.toml`は変わりません |
 | `make deploy` | 次のバージョンを公証し、`Cargo.toml`をコミットし、下書きリリースをアップロードし、`main`とタグをプッシュしてから、リリースを公開します。[docs/development.md](../../../docs/development.md#deploy)を参照してください |
 

@@ -99,8 +99,13 @@ fn a_version_tag_is_reused_only_for_the_same_commit() {
     files::remove_dir_all(&dir).unwrap();
 }
 
-fn deltas() -> Vec<String> {
-    vec!["0.1.1".into(), "0.1.2".into()]
+const ARM: Processor = Processor::AppleSilicon;
+
+fn deltas() -> Vec<(Processor, String)> {
+    Processor::ALL
+        .into_iter()
+        .flat_map(|processor| ["0.1.1", "0.1.2"].map(|from| (processor, from.to_string())))
+        .collect()
 }
 
 fn deployment() -> Deployment {
@@ -170,13 +175,13 @@ fn changed_or_missing_assets_stop_a_resumed_deploy() {
             .contains("changed after notarization")
     );
     let mut incomplete = deployment();
-    incomplete.files.remove(&updates::latest_image_name());
+    incomplete.files.remove(&updates::latest_image_name(Processor::Intel));
     assert!(incomplete.verify(&mut sh, Path::new("/dist")).is_err());
     let mut foreign = deployment();
     foreign.files.insert("notes.txt".into(), "digest".into());
     assert!(foreign.verify(&mut sh, Path::new("/dist")).is_err());
     let mut fewer = deployment();
-    fewer.files.remove(&updates::delta_name("0.1.1", "0.1.3"));
+    fewer.files.remove(&updates::delta_name("0.1.1", "0.1.3", ARM));
     assert!(
         fewer.verify(&mut sh, Path::new("/dist")).is_ok(),
         "the feed check sees a delta missing"
@@ -225,8 +230,8 @@ fn a_published_release_is_never_overwritten_and_a_failed_upload_stops() {
 
 #[test]
 fn a_draft_keeps_only_the_files_the_deploy_uploads() {
-    let stale = updates::delta_name("0.1.0", "0.1.3");
-    let held = format!("{}\n{MANIFEST}\n{stale}\n", updates::image_name("0.1.3"));
+    let stale = updates::delta_name("0.1.0", "0.1.3", ARM);
+    let held = format!("{}\n{MANIFEST}\n{stale}\n", updates::image_name("0.1.3", ARM));
     let mut sh = Fake::new(move |_: &Command, call: &Call| {
         if call.is("gh", &["release", "view"]) {
             (0, held.clone())
@@ -302,39 +307,53 @@ fn publishing_needs_the_release_commit_on_origin_and_every_notarized_file_in_the
     }
 }
 
-/// A feed for 0.1.3 as `appcast` writes it, with the image of `length` bytes and deltas of 7 bytes from `deltas`.
+/// A feed for 0.1.3 as `appcast` writes it, with images of `length` bytes and deltas of 7 bytes from `deltas`.
 fn feed(version: &str, signature: &str, length: u64, deltas: &[&str]) -> String {
     let releases = term_product::RELEASES;
-    let entries: Vec<updates::DeltaEntry> = deltas
-        .iter()
-        .map(|from| updates::DeltaEntry {
-            from,
-            url: updates::delta_url(releases, from, "0.1.3"),
-            signature: "sparkle:edSignature=\"ZGVs\" length=\"7\"",
-        })
-        .collect();
     let signature = format!("sparkle:edSignature=\"{signature}\" length=\"{length}\"");
     updates::appcast(&updates::Entry {
         version,
-        url: &updates::image_url(releases, "0.1.3"),
-        signature: &signature,
         date: "Sat, 07 Nov 2026 12:00:00 +0000",
         notes: &[("en".into(), "- New.\n".into())],
-        deltas: &entries,
+        downloads: &Processor::ALL.map(|processor| updates::Download {
+            processor,
+            url: updates::image_url(releases, "0.1.3", processor),
+            signature: &signature,
+            deltas: deltas
+                .iter()
+                .map(|from| updates::DeltaEntry {
+                    from,
+                    url: updates::delta_url(releases, from, "0.1.3", processor),
+                    signature: "sparkle:edSignature=\"ZGVs\" length=\"7\"",
+                })
+                .collect(),
+        }),
     })
     .unwrap()
 }
 
 #[test]
-fn only_a_feed_that_offers_the_signed_image_and_deltas_of_the_version_passes() {
+fn only_a_feed_that_offers_the_signed_images_and_deltas_of_the_version_passes() {
     let dir = scratch("deploy-feed");
-    files::write(dir.join(updates::latest_image_name()), [0u8; 42]).unwrap();
-    for from in deltas() {
-        files::write(dir.join(updates::delta_name(&from, "0.1.3")), [0u8; 7]).unwrap();
+    for processor in Processor::ALL {
+        files::write(dir.join(updates::image_name("0.1.3", processor)), [0u8; 42]).unwrap();
     }
-    files::write(dir.join(updates::FEED), feed("0.1.3", "c2ln", 42, &["0.1.2", "0.1.1"])).unwrap();
+    for (processor, from) in deltas() {
+        files::write(dir.join(updates::delta_name(&from, "0.1.3", processor)), [0u8; 7]).unwrap();
+    }
+    let right = feed("0.1.3", "c2ln", 42, &["0.1.2", "0.1.1"]);
+    files::write(dir.join(updates::FEED), &right).unwrap();
     deployment().check_feed(&dir).unwrap();
+    let start = right.find("    <item>").unwrap();
+    let middle = right.rfind("    <item>").unwrap();
+    let end = right.find("  </channel>").unwrap();
+    let (arm, intel) = (&right[start..middle], &right[middle..end]);
+    let around = |items: &str| format!("{}{items}{}", &right[..start], &right[end..]);
+    assert_eq!(around(&[arm, intel].concat()), right);
     for wrong in [
+        around(arm),
+        around(&[intel, arm].concat()),
+        right.replace("hardwareRequirements>arm64<", "hardwareRequirements>x86_64<"),
         feed("0.1.2", "c2ln", 42, &["0.1.1", "0.1.2"]),
         feed("0.1.3", "DRY-RUN-NOT-SIGNED", 42, &["0.1.1", "0.1.2"]),
         feed("0.1.3", "c2ln", 41, &["0.1.1", "0.1.2"]),
@@ -344,7 +363,7 @@ fn only_a_feed_that_offers_the_signed_image_and_deltas_of_the_version_passes() {
         files::write(dir.join(updates::FEED), wrong).unwrap();
         assert!(deployment().check_feed(&dir).is_err());
     }
-    files::write(dir.join(updates::delta_name("0.1.1", "0.1.3")), [0u8; 8]).unwrap();
+    files::write(dir.join(updates::delta_name("0.1.1", "0.1.3", ARM)), [0u8; 8]).unwrap();
     files::write(dir.join(updates::FEED), feed("0.1.3", "c2ln", 42, &["0.1.1", "0.1.2"])).unwrap();
     assert!(deployment().check_feed(&dir).is_err(), "a delta of another length");
     files::remove_dir_all(&dir).unwrap();
@@ -353,17 +372,23 @@ fn only_a_feed_that_offers_the_signed_image_and_deltas_of_the_version_passes() {
 #[test]
 fn the_manifest_lists_the_deltas_the_feed_offers() {
     let dist = scratch("deploy-prepare");
-    files::write(dist.join(updates::image_name("0.1.3")), "image").unwrap();
+    for processor in Processor::ALL {
+        files::write(dist.join(updates::image_name("0.1.3", processor)), "image").unwrap();
+    }
+    let from = Processor::ALL.map(|processor| (processor, "0.1.2".to_string()));
     files::write(dist.join(updates::FEED), feed("0.1.3", "c2ln", 5, &["0.1.2"])).unwrap();
     let mut sh = Fake::new(|_: &Command, _: &Call| (0, "digest  file\n".into()));
     let prepared = prepare(&mut sh, &dist, "0.1.3", "source", "", "green".into(), BTreeMap::new()).unwrap();
     assert_eq!(prepared.files.keys().cloned().collect::<Vec<_>>(), {
-        let mut listed = assets("0.1.3", &["0.1.2".into()]);
+        let mut listed = assets("0.1.3", &from);
         listed.sort();
         listed
     });
-    assert_eq!(prepared.deltas(), ["0.1.2"]);
-    assert!(dist.join(MANIFEST).is_file() && dist.join(updates::latest_image_name()).is_file());
+    assert_eq!(prepared.deltas(), from);
+    assert!(dist.join(MANIFEST).is_file());
+    for processor in Processor::ALL {
+        assert!(dist.join(updates::latest_image_name(processor)).is_file());
+    }
     files::remove_dir_all(&dist).unwrap();
 }
 
@@ -371,17 +396,19 @@ fn the_manifest_lists_the_deltas_the_feed_offers() {
 fn the_repository_is_the_products_and_the_assets_carry_its_name() {
     assert_eq!(term_product::REPOSITORY, format!("https://github.com/{REPOSITORY}"));
     assert_eq!(
-        assets("0.1.3", &["0.1.2".into()]),
+        assets("0.1.3", &[(ARM, "0.1.2".into())]),
         [
-            format!("{NAME}-0.1.3.dmg"),
-            format!("{NAME}.dmg"),
             format!("{NAME}-0.1.3.md"),
             "appcast.xml".to_string(),
             format!("{}.rb", term_product::CASK),
-            format!("{NAME}-0.1.2-0.1.3.delta"),
+            format!("{NAME}-0.1.3-arm64.dmg"),
+            format!("{NAME}-arm64.dmg"),
+            format!("{NAME}-0.1.3-x86_64.dmg"),
+            format!("{NAME}-x86_64.dmg"),
+            format!("{NAME}-0.1.2-0.1.3-arm64.delta"),
         ]
     );
-    assert_eq!(assets("0.1.3", &[]).len(), 5);
+    assert_eq!(assets("0.1.3", &[]).len(), 7);
 }
 
 #[test]

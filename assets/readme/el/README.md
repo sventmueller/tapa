@@ -6,13 +6,13 @@
 
 Το Tapa είναι πρώτα απ’ όλα τερματικό: δικός του πυρήνας VT και μηχανή απόδοσης σε Metal, εγγενείς καρτέλες και διαιρέσεις του macOS, ένα γρήγορο τερματικό που γλιστρά στην οθόνη με μία συντόμευση, ενσωμάτωση κελύφους με μπλοκ εντολών και ένα προαιρετικό πεδίο εισαγωγής με προτάσεις στο ύφος του Warp. Γύρω από αυτό, το Tapa εξελίχθηκε στη μικρή αδελφή του [Dango](https://github.com/sventmueller/dango): μια πλαϊνή στήλη με χώρους εργασίας, έναν για κάθε φάκελο έργου, ο καθένας με τα τερματικά του, καρτέλες πρακτόρων για Claude, Codex, OpenCode, Antigravity και άλλους πράκτορες ACP, καρτέλες προγράμματος περιήγησης, έναν επεξεργαστή με λίστα αρχείων και πλαίσιο Git, και μια προεπισκόπηση Markdown από το [Splat](https://github.com/sventmueller/splat) με τύπους και διαγράμματα. Τίποτα από όσα ρυθμίζει ένας φάκελος έργου δεν εκτελείται μέχρι να εμπιστευτείτε τον χώρο εργασίας του. Το Tapa είναι γραμμένο σε Rust με γνήσια στοιχεία ελέγχου AppKit, μιλά 35 γλώσσες, δεν χρειάζεται λογαριασμό και δεν έχει τηλεμετρία.
 
-[![Λήψη του Tapa για macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Λήψη του Tapa για macOS (Apple Silicon)](https://img.shields.io/badge/%CE%9B%CE%AE%CF%88%CE%B7_%CF%84%CE%BF%CF%85_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Λήψη του Tapa για macOS (Intel)](https://img.shields.io/badge/%CE%9B%CE%AE%CF%88%CE%B7_%CF%84%CE%BF%CF%85_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Λήψη του Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: υπογεγραμμένο και πιστοποιημένο (notarized) από την Apple, για macOS 14 ή νεότερο σε Apple Silicon και Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): υπογεγραμμένα και πιστοποιημένα (notarized) από την Apple, για macOS 14 ή νεότερο σε Apple Silicon και Intel.
 
 **Βρήκατε κάποιο σφάλμα;** [Ανοίξτε ένα issue](https://github.com/sventmueller/tapa/issues/new/choose) και πείτε με ποιο κέλυφος, ποιον πράκτορα ή ποιο πρόγραμμα συνέβη. Αν το Tapa σας είναι χρήσιμο, ένα [αστέρι στο GitHub](https://github.com/sventmueller/tapa) βοηθά και άλλους να το βρουν.
 
-[![Rust, έκδοση 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 ή νεότερο](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon και Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit μέσω objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Μηχανή απόδοσης Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 γλώσσες διεπαφής](https://img.shields.io/badge/languages-35-4C9A2A) ![Χωρίς τηλεμετρία](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Υπογεγραμμένο με Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Άδεια: MIT ή Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#άδεια-χρήσης)
+[![Rust, έκδοση 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 ή νεότερο](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon και Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit μέσω objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Μηχανή απόδοσης Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 γλώσσες διεπαφής](https://img.shields.io/badge/languages-35-4C9A2A) ![Χωρίς τηλεμετρία](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Υπογεγραμμένο με Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Άδεια: MIT ή Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#άδεια-χρήσης)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · **Ελληνικά** · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@
 
 ## Εγκατάσταση
 
-**Από την εικόνα δίσκου.** Κάθε έκδοση είναι μια εικόνα δίσκου, `Tapa-<version>.dmg`, με μία universal εφαρμογή για Apple Silicon και Intel, υπογεγραμμένη με Developer ID και πιστοποιημένη (notarized) από την Apple. Ανοίξτε την και σύρετε το Tapa στον φάκελο Εφαρμογές.
+**Από την εικόνα δίσκου.** Κάθε έκδοση έχει δύο εικόνες δίσκου, `Tapa-<version>-arm64.dmg` για Apple Silicon και `Tapa-<version>-x86_64.dmg` για Intel, και τις δύο υπογεγραμμένες με Developer ID και πιστοποιημένες (notarized) από την Apple. Ανοίξτε αυτήν που ταιριάζει στο Mac σας και σύρετε το Tapa στον φάκελο Εφαρμογές.
 
-**Με το Homebrew.** Το cask, σε δικό του tap, εγκαθιστά την ίδια εικόνα δίσκου:
+**Με το Homebrew.** Το cask, σε δικό του tap, εγκαθιστά την εικόνα δίσκου για τον επεξεργαστή του Mac σας:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ brew install --cask sventmueller/tap/tapa
 
 ## Για προγραμματιστές
 
-Χρειάζεστε macOS 14 ή νεότερο με τα Xcode Command Line Tools, Rust όπως το ορίζει το `rust-toolchain.toml` (rustup με τους δύο στόχους Mac για τη universal έκδοση), αντίγραφα εργασίας των [splat](https://github.com/sventmueller/splat) και [lowspeak](https://github.com/sventmueller/lowspeak) δίπλα σε αυτό (`../splat`, `../lowspeak`), και cmake για εκδόσεις με υπαγόρευση. Το Tapa χρειάζεται επίσης ένα checkout του [dango](https://github.com/sventmueller/dango) δίπλα σε αυτό (`../dango`), όπου βρίσκονται τα crates που μοιράζεται με το Dango.
+Χρειάζεστε macOS 14 ή νεότερο με τα Xcode Command Line Tools, Rust όπως το ορίζει το `rust-toolchain.toml` (rustup με τους δύο στόχους Mac για τη δόμηση της έκδοσης), αντίγραφα εργασίας των [splat](https://github.com/sventmueller/splat) και [lowspeak](https://github.com/sventmueller/lowspeak) δίπλα σε αυτό (`../splat`, `../lowspeak`), και cmake για εκδόσεις με υπαγόρευση. Το Tapa χρειάζεται επίσης ένα checkout του [dango](https://github.com/sventmueller/dango) δίπλα σε αυτό (`../dango`), όπου βρίσκονται τα crates που μοιράζεται με το Dango.
 
 | Εντολή | Τι κάνει |
 |---|---|
@@ -298,7 +298,7 @@ brew install --cask sventmueller/tap/tapa
 | `make esctest`, `make vttest` | εκτελεί τα esctest και vttest απέναντι και στους δύο πυρήνες μέσα στην εφαρμογή |
 | `make perf` | η μέτρηση επιδόσεων απέναντι σε μια καθορισμένη έκδοση του Ghostty· έχει νόημα μόνο σε αδρανές Mac |
 | `make fuzz` | οι στόχοι fuzzing με cargo-fuzz |
-| `make release` | μια δοκιμαστική εκτέλεση της έκδοσης: η universal εφαρμογή με υπαγόρευση, η εικόνα δίσκου της, η ροή ενημερώσεων και το cask στο `target/release-dry-run`· δεν στέλνει τίποτα πουθενά |
+| `make release` | μια δοκιμαστική εκτέλεση της έκδοσης: οι εφαρμογές με υπαγόρευση για τους δύο επεξεργαστές, οι εικόνες δίσκου τους, η ροή ενημερώσεων και το cask στο `target/release-dry-run`· δεν στέλνει τίποτα πουθενά |
 | `make release-notarized` | η τρέχουσα έκδοση υπογεγραμμένη με το Developer ID, πιστοποιημένη από την Apple και με συρραμμένο εισιτήριο (stapled), στο `dist/`· το `Cargo.toml` μένει αμετάβλητο |
 | `make deploy` | πιστοποιεί την επόμενη έκδοση, κάνει commit το `Cargo.toml`, ανεβάζει ένα πρόχειρο release, κάνει push το `main` και την ετικέτα και μετά δημοσιεύει την έκδοση· δείτε [docs/development.md](../../../docs/development.md#deploy) |
 

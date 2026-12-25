@@ -6,13 +6,13 @@
 
 Tapa طرفية أولًا: نواة VT خاصة بها ومُصيِّر Metal، وعلامات تبويب وتقسيمات macOS أصلية، وطرفية سريعة تنزلق إلى الشاشة باختصار واحد، وتكامل مع الصدفة بكتل الأوامر، وحقل إدخال اختياري باقتراحات على طريقة Warp. ومن حول ذلك نما Tapa ليصبح الأخ الأصغر لـ [Dango](https://github.com/sventmueller/dango): شريط جانبي لمساحات العمل، مساحة لكل مجلد مشروع، لكلٍّ منها طرفياتها، وعلامات تبويب للوكلاء Claude وCodex وOpenCode وAntigravity وغيرهم من وكلاء ACP، وعلامات تبويب للمتصفح، ومحرر بقائمة ملفات ولوحة Git، ومعاينة Markdown من [Splat](https://github.com/sventmueller/splat) بالصيغ والمخططات. لا يعمل أي شيء يضبطه مجلد مشروع حتى تثق بمساحة العمل الخاصة به. كُتب Tapa بلغة Rust على عناصر تحكم AppKit الأصلية، ويدعم 35 لغة، ولا يحتاج إلى حساب، وليس فيه أي قياس عن بُعد.
 
-[![تنزيل Tapa لنظام macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![تنزيل Tapa لنظام macOS (Apple Silicon)](https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![تنزيل Tapa لنظام macOS (Intel)](https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[تنزيل Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: موقّع ومعتمد من Apple، لنظام macOS 14 أو أحدث على Apple Silicon وIntel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): موقّعتان ومعتمدتان من Apple، لنظام macOS 14 أو أحدث على Apple Silicon وIntel.
 
 **هل وجدت خطأ؟** [افتح بلاغًا](https://github.com/sventmueller/tapa/issues/new/choose) واذكر الصدفة أو الوكيل أو البرنامج الذي حدث معه. وإذا كان Tapa مفيدًا لك، فإن [نجمة على GitHub](https://github.com/sventmueller/tapa) تساعد الآخرين على العثور عليه.
 
-[![إصدار Rust 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 أو أحدث](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![شامل: Apple Silicon وIntel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit عبر objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![مُصيِّر Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 لغة للواجهة](https://img.shields.io/badge/languages-35-4C9A2A) ![بلا قياس عن بُعد](https://img.shields.io/badge/telemetry-none-4C9A2A) ![موقّع مع Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![الترخيص: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#الترخيص)
+[![إصدار Rust 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 أو أحدث](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon وIntel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit عبر objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![مُصيِّر Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 لغة للواجهة](https://img.shields.io/badge/languages-35-4C9A2A) ![بلا قياس عن بُعد](https://img.shields.io/badge/telemetry-none-4C9A2A) ![موقّع مع Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![الترخيص: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#الترخيص)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · **العربية**‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa طرفية أولًا: نواة VT خاصة بها ومُصيِّر Metal،
 
 ## التثبيت
 
-**من صورة القرص.** كل إصدار هو صورة قرص، `Tapa-<version>.dmg`، فيها تطبيق شامل واحد لـ Apple Silicon وIntel، موقّع بشهادة Developer ID ومعتمد من Apple. افتحها واسحب Tapa إلى مجلد التطبيقات.
+**من صورة القرص.** لكل إصدار صورتا قرص، `Tapa-<version>-arm64.dmg` لـ Apple Silicon و`Tapa-<version>-x86_64.dmg` لـ Intel، وكلتاهما موقّعة بشهادة Developer ID ومعتمدة من Apple. افتح الصورة المناسبة لجهاز Mac لديك واسحب Tapa إلى مجلد التطبيقات.
 
-**عبر Homebrew.** تثبّت حزمة cask الموجودة في tap خاص بها صورة القرص نفسها:
+**عبر Homebrew.** تثبّت حزمة cask الموجودة في tap خاص بها صورة القرص المناسبة لمعالج جهاز Mac لديك:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ brew install --cask sventmueller/tap/tapa
 
 ## للمطورين
 
-تحتاج إلى macOS 14 أو أحدث مع Xcode Command Line Tools، وRust كما يحدده `rust-toolchain.toml` (‏rustup مع هدفَي Mac كليهما للبناء الشامل)، ونسختين من [splat](https://github.com/sventmueller/splat) و[lowspeak](https://github.com/sventmueller/lowspeak) بجوار هذا المستودع (`../splat` و`../lowspeak`)، وcmake للبناء مع الإملاء. ويحتاج Tapa أيضًا إلى نسخة من [dango](https://github.com/sventmueller/dango) بجوار هذا المستودع (`../dango`)، ففيها الحزم التي يتشاركها مع Dango.
+تحتاج إلى macOS 14 أو أحدث مع Xcode Command Line Tools، وRust كما يحدده `rust-toolchain.toml` (‏rustup مع هدفَي Mac كليهما لبناء الإصدار)، ونسختين من [splat](https://github.com/sventmueller/splat) و[lowspeak](https://github.com/sventmueller/lowspeak) بجوار هذا المستودع (`../splat` و`../lowspeak`)، وcmake للبناء مع الإملاء. ويحتاج Tapa أيضًا إلى نسخة من [dango](https://github.com/sventmueller/dango) بجوار هذا المستودع (`../dango`)، ففيها الحزم التي يتشاركها مع Dango.
 
 | الأمر | ما يفعله |
 |---|---|
@@ -298,7 +298,7 @@ brew install --cask sventmueller/tap/tapa
 | `make esctest`، `make vttest` | يشغّل esctest وvttest على النواتين في التطبيق |
 | `make perf` | قياس الأداء مقابل إصدار مثبَّت من Ghostty؛ ذو معنى فقط على جهاز Mac خامل |
 | `make fuzz` | أهداف التشويش مع cargo-fuzz |
-| `make release` | تشغيل تجريبي للإصدار: التطبيق الشامل مع الإملاء، وصورة القرص الخاصة به، وملف تغذية التحديثات وحزمة cask في `target/release-dry-run`؛ لا يرسل شيئًا إلى أي مكان |
+| `make release` | تشغيل تجريبي للإصدار: تطبيقا المعالجَين مع الإملاء، وصورتا القرص الخاصتان بهما، وملف تغذية التحديثات وحزمة cask في `target/release-dry-run`؛ لا يرسل شيئًا إلى أي مكان |
 | `make release-notarized` | الإصدار الحالي موقّعًا بشهادة Developer ID ومعتمدًا من Apple ومدبَّسًا، في `dist/`؛ دون تغيير `Cargo.toml` |
 | `make deploy` | يرسل الإصدار التالي إلى Apple لاعتماده، ويودِع `Cargo.toml`، ويرفع مسودة إصدار، ويدفع (push) `main` والوسم، ثم ينشر الإصدار؛ راجع [docs/development.md](../../../docs/development.md#deploy) |
 

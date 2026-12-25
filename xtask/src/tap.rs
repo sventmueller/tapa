@@ -8,7 +8,7 @@ use term_product::NAME;
 use crate::deploy::{REPOSITORY, gh};
 use crate::error::report_cleanup;
 use crate::source::Git;
-use crate::{Error, Shell, System, cask, files, root, updates, version};
+use crate::{Error, Processor, Shell, System, cask, files, root, updates, version};
 
 pub(crate) const TAP: &str = "homebrew-tap";
 
@@ -25,28 +25,30 @@ pub(crate) fn main() -> Result<(), Error> {
 pub(crate) fn update(sh: &mut dyn Shell, tap: &Git, dist: &Path, version: &str) -> Result<(), Error> {
     let name = cask::file_name();
     let text = files::read_to_string(dist.join(&name))?;
-    let (named, sha256) = fields(&text).ok_or_else(|| format!("{name} names no version or checksum"))?;
+    let (named, checksums) = fields(&text).ok_or_else(|| format!("{name} names no version or checksum"))?;
     if named != version {
         return Err(format!("{name} is for {named}, not {version}").into());
     }
-    let image = updates::image_name(version);
-    let served = sh.stdout(&mut gh(&[
-        "release",
-        "view",
-        &format!("v{version}"),
-        "--repo",
-        REPOSITORY,
-        "--json",
-        "assets",
-        "--jq",
-        &format!(".assets[] | select(.name == \"{image}\") | .digest"),
-    ]))?;
-    if served.trim() != format!("sha256:{sha256}") {
-        return Err(format!(
-            "{name} names the checksum {sha256}, GitHub serves {} for {image}",
-            served.trim()
-        )
-        .into());
+    for (processor, sha256) in Processor::ALL.into_iter().zip(checksums) {
+        let image = updates::image_name(version, processor);
+        let served = sh.stdout(&mut gh(&[
+            "release",
+            "view",
+            &format!("v{version}"),
+            "--repo",
+            REPOSITORY,
+            "--json",
+            "assets",
+            "--jq",
+            &format!(".assets[] | select(.name == \"{image}\") | .digest"),
+        ]))?;
+        if served.trim() != format!("sha256:{sha256}") {
+            return Err(format!(
+                "{name} names the checksum {sha256}, GitHub serves {} for {image}",
+                served.trim()
+            )
+            .into());
+        }
     }
     let origin = tap.output(sh, &["remote", "get-url", "origin"])?;
     if !TAP_ORIGINS.contains(&origin.trim()) {
@@ -81,14 +83,18 @@ pub(crate) fn update(sh: &mut dyn Shell, tap: &Git, dist: &Path, version: &str) 
     Ok(())
 }
 
-fn fields(text: &str) -> Option<(String, String)> {
+/// The version a Cask names and its checksums in the order of `Processor::ALL`.
+fn fields(text: &str) -> Option<(String, [String; 2])> {
     let quoted = |key: &str| {
         text.lines()
             .map(str::trim)
-            .find_map(|line| line.strip_prefix(key)?.trim().strip_prefix('"')?.strip_suffix('"'))
+            .find_map(|line| {
+                let value = line.strip_prefix(key)?.trim().trim_end_matches(',');
+                value.strip_prefix('"')?.strip_suffix('"')
+            })
             .map(str::to_string)
     };
-    Some((quoted("version ")?, quoted("sha256 ")?))
+    Some((quoted("version ")?, [quoted("sha256 arm: ")?, quoted("intel: ")?]))
 }
 
 #[cfg(test)]

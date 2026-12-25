@@ -6,13 +6,13 @@
 
 Tapa pertama-tama adalah terminal: inti VT sendiri dan perender Metal, tab dan pisahan native macOS, terminal cepat yang meluncur masuk dengan satu pintasan, integrasi shell dengan blok perintah, dan bidang input opsional dengan saran bergaya Warp. Di sekelilingnya, Tapa tumbuh menjadi adik dari [Dango](https://github.com/sventmueller/dango): bilah samping berisi ruang kerja, satu per folder proyek, masing-masing dengan terminalnya, tab agen untuk Claude, Codex, OpenCode, Antigravity, dan agen ACP lainnya, tab browser, editor dengan daftar file dan panel Git, serta pratinjau Markdown dari [Splat](https://github.com/sventmueller/splat) dengan rumus dan diagram. Tidak ada yang dikonfigurasi oleh folder proyek yang berjalan sebelum Anda memercayai ruang kerjanya. Tapa ditulis dalam Rust dengan kontrol AppKit asli, tersedia dalam 35 bahasa, tidak memerlukan akun, dan tidak punya telemetri.
 
-[![Unduh Tapa untuk macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Unduh Tapa untuk macOS (Apple Silicon)](https://img.shields.io/badge/Unduh_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Unduh Tapa untuk macOS (Intel)](https://img.shields.io/badge/Unduh_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Unduh Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: ditandatangani dan dinotarisasi oleh Apple, untuk macOS 14 atau yang lebih baru di Apple Silicon dan Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): ditandatangani dan dinotarisasi oleh Apple, untuk macOS 14 atau lebih baru di Apple Silicon dan Intel.
 
 **Menemukan bug?** [Buka issue](https://github.com/sventmueller/tapa/issues/new/choose) dan sebutkan dengan shell, agen, atau program apa hal itu terjadi. Jika Tapa berguna bagi Anda, [bintang di GitHub](https://github.com/sventmueller/tapa) membantu orang lain menemukannya.
 
-[![Rust edisi 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 atau yang lebih baru](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon dan Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit via objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Perender Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 bahasa antarmuka](https://img.shields.io/badge/languages-35-4C9A2A) ![Tanpa telemetri](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Ditandatangani dengan Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Lisensi: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#lisensi)
+[![Rust edisi 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 atau yang lebih baru](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon dan Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit via objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Perender Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 bahasa antarmuka](https://img.shields.io/badge/languages-35-4C9A2A) ![Tanpa telemetri](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Ditandatangani dengan Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Lisensi: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#lisensi)
 
 **Bahasa Indonesia** · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa pertama-tama adalah terminal: inti VT sendiri dan perender Metal, tab dan p
 
 ## Instalasi
 
-**Dari image disk.** Setiap rilis adalah image disk, `Tapa-<version>.dmg`, berisi satu app universal untuk Apple Silicon dan Intel, ditandatangani dengan Developer ID dan dinotarisasi oleh Apple. Buka, lalu seret Tapa ke folder Aplikasi.
+**Dari image disk.** Setiap rilis memiliki dua image disk, `Tapa-<version>-arm64.dmg` untuk Apple Silicon dan `Tapa-<version>-x86_64.dmg` untuk Intel, keduanya ditandatangani dengan Developer ID dan dinotarisasi oleh Apple. Buka yang sesuai dengan Mac Anda, lalu seret Tapa ke folder Aplikasi.
 
-**Dengan Homebrew.** Cask di tap tersendiri memasang image disk yang sama:
+**Dengan Homebrew.** Cask di tap tersendiri memasang image disk untuk prosesor Mac Anda:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Masalah keamanan dilaporkan secara privat, lihat [SECURITY.md](../../../SECURITY
 
 ## Untuk pengembang
 
-Anda memerlukan macOS 14 atau yang lebih baru dengan Xcode Command Line Tools, Rust sesuai yang disebut `rust-toolchain.toml` (rustup dengan kedua target Mac untuk build universal), checkout [splat](https://github.com/sventmueller/splat) dan [lowspeak](https://github.com/sventmueller/lowspeak) di sebelah repositori ini (`../splat`, `../lowspeak`), dan cmake untuk build dengan dikte. Tapa juga memerlukan checkout [dango](https://github.com/sventmueller/dango) di sebelah repositori ini (`../dango`), tempat crate yang dibagikannya dengan Dango berada.
+Anda memerlukan macOS 14 atau yang lebih baru dengan Xcode Command Line Tools, Rust sesuai yang disebut `rust-toolchain.toml` (rustup dengan kedua target Mac untuk build rilis), checkout [splat](https://github.com/sventmueller/splat) dan [lowspeak](https://github.com/sventmueller/lowspeak) di sebelah repositori ini (`../splat`, `../lowspeak`), dan cmake untuk build dengan dikte. Tapa juga memerlukan checkout [dango](https://github.com/sventmueller/dango) di sebelah repositori ini (`../dango`), tempat crate yang dibagikannya dengan Dango berada.
 
 | Perintah | Fungsinya |
 |---|---|
@@ -298,7 +298,7 @@ Anda memerlukan macOS 14 atau yang lebih baru dengan Xcode Command Line Tools, R
 | `make esctest`, `make vttest` | menjalankan esctest dan vttest terhadap kedua inti di dalam app |
 | `make perf` | benchmark terhadap Ghostty berversi patok; hanya bermakna di Mac yang sedang menganggur |
 | `make fuzz` | target fuzzing dengan cargo-fuzz |
-| `make release` | uji coba rilis: app universal dengan dikte, image disk-nya, feed pembaruan, dan cask di `target/release-dry-run`; tidak mengirim apa pun ke mana pun |
+| `make release` | uji coba rilis: app untuk kedua prosesor dengan dikte, image disk masing-masing, feed pembaruan, dan cask di `target/release-dry-run`; tidak mengirim apa pun ke mana pun |
 | `make release-notarized` | versi saat ini yang ditandatangani dengan Developer ID, dinotarisasi oleh Apple, dan di-staple, ke `dist/`; `Cargo.toml` tidak berubah |
 | `make deploy` | menotarisasi versi berikutnya, meng-commit `Cargo.toml`, mengunggah draf rilis, mem-push `main` dan tag-nya, lalu menerbitkan rilis; lihat [docs/development.md](../../../docs/development.md#deploy) |
 

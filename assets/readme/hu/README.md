@@ -6,13 +6,13 @@
 
 A Tapa elsősorban terminál: saját VT-mag és Metal-alapú megjelenítő, natív macOS-lapok és -felosztások, egy gyors terminál, amely egyetlen billentyűparanccsal becsúszik, shell-integráció parancsblokkokkal, és egy opcionális beviteli mező Warp-stílusú javaslatokkal. Ekörül a Tapa a [Dango](https://github.com/sventmueller/dango) kistestvérévé nőtte ki magát: oldalsáv munkaterületekkel, projektmappánként eggyel, mindegyikben a saját termináljaival, ügynöklapok a Claude, a Codex, az OpenCode, az Antigravity és más ACP-ügynökök számára, böngészőlapok, egy szerkesztő fájllistával és Git-panellel, valamint a [Splat](https://github.com/sventmueller/splat) Markdown-előnézete képletekkel és diagramokkal. Semmi, amit egy projektmappa beállít, nem fut el addig, amíg meg nem bízik a munkaterületében. A Tapa Rustban készült, valódi AppKit-vezérlőkre épül, 35 nyelven beszél, nem kell hozzá fiók, és nincs benne telemetria.
 
-[![Tapa letöltése macOSre](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Tapa letöltése macOSre (Apple Silicon)](https://img.shields.io/badge/Tapa_let%C3%B6lt%C3%A9se-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Tapa letöltése macOSre (Intel)](https://img.shields.io/badge/Tapa_let%C3%B6lt%C3%A9se-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Tapa.dmg letöltése](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: aláírva és az Apple által hitelesítve, macOS 14 vagy újabb rendszerhez, Apple Silicon és Intel gépekre.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): aláírva és az Apple által hitelesítve, macOS 14 vagy újabb rendszerhez, Apple Silicon és Intel gépekre.
 
 **Hibát talált?** [Nyisson egy issue-t](https://github.com/sventmueller/tapa/issues/new/choose), és írja meg, melyik shell-lel, melyik ügynökkel vagy melyik programmal történt. Ha hasznosnak találja a Tapát, egy [csillag a GitHubon](https://github.com/sventmueller/tapa) segít másoknak megtalálni.
 
-[![Rust 2024-es kiadás](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 vagy újabb](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Univerzális: Apple Silicon és Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit az objc2-n keresztül](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal-alapú megjelenítő](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 felületi nyelv](https://img.shields.io/badge/languages-35-4C9A2A) ![Nincs telemetria](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtime-mal aláírva](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licenc: MIT vagy Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licenc)
+[![Rust 2024-es kiadás](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 vagy újabb](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon és Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit az objc2-n keresztül](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal-alapú megjelenítő](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 felületi nyelv](https://img.shields.io/badge/languages-35-4C9A2A) ![Nincs telemetria](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtime-mal aláírva](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licenc: MIT vagy Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licenc)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · **Magyar** · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ A Tapa elsősorban terminál: saját VT-mag és Metal-alapú megjelenítő, nat�
 
 ## Telepítés
 
-**A lemezképről.** Minden kiadás egy lemezkép, `Tapa-<version>.dmg`, egyetlen univerzális appal Apple Silicon és Intel gépekre, Developer ID-val aláírva és az Apple által hitelesítve. Nyissa meg, és húzza a Tapát az Alkalmazások mappára.
+**A lemezképről.** Minden kiadáshoz két lemezkép tartozik, `Tapa-<version>-arm64.dmg` Apple Silicon és `Tapa-<version>-x86_64.dmg` Intel gépekre, mindkettő Developer ID-val aláírva és az Apple által hitelesítve. Nyissa meg a saját Macjéhez valót, és húzza a Tapát az Alkalmazások mappára.
 
-**Homebrew-val.** A saját tapben lévő cask ugyanezt a lemezképet telepíti:
+**Homebrew-val.** A saját tapben lévő cask a Mac processzorához való lemezképet telepíti:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ A biztonsági problémákat bizalmasan jelentse, lásd: [SECURITY.md](../../../S
 
 ## Fejlesztőknek
 
-Szükség van macOS 14-re vagy újabbra az Xcode Command Line Tools csomaggal, a `rust-toolchain.toml` által megadott Rustra (rustup mindkét Mac-céllal az univerzális buildhez), a [splat](https://github.com/sventmueller/splat) és a [lowspeak](https://github.com/sventmueller/lowspeak) e mellé kicsekkolt példányára (`../splat`, `../lowspeak`), valamint a diktálással készülő buildekhez cmake-re. A Tapának emellett szüksége van a [dango](https://github.com/sventmueller/dango) egy checkoutjára is e mellett (`../dango`), mert ott vannak azok a crate-ek, amelyeken a Dangóval osztozik.
+Szükség van macOS 14-re vagy újabbra az Xcode Command Line Tools csomaggal, a `rust-toolchain.toml` által megadott Rustra (rustup mindkét Mac-céllal a kiadási buildhez), a [splat](https://github.com/sventmueller/splat) és a [lowspeak](https://github.com/sventmueller/lowspeak) e mellé kicsekkolt példányára (`../splat`, `../lowspeak`), valamint a diktálással készülő buildekhez cmake-re. A Tapának emellett szüksége van a [dango](https://github.com/sventmueller/dango) egy checkoutjára is e mellett (`../dango`), mert ott vannak azok a crate-ek, amelyeken a Dangóval osztozik.
 
 | Parancs | Mit csinál |
 |---|---|
@@ -298,7 +298,7 @@ Szükség van macOS 14-re vagy újabbra az Xcode Command Line Tools csomaggal, a
 | `make esctest`, `make vttest` | az esctestet és a vttestet futtatja mindkét magon az appban |
 | `make perf` | a benchmark egy rögzített Ghostty-verzióval szemben; csak tétlen Macen van értelme |
 | `make fuzz` | a fuzzcélok a cargo-fuzzal |
-| `make release` | a kiadás próbafuttatása: az univerzális app diktálással, a lemezképe, a frissítési feedje és a caskja a `target/release-dry-run` mappában; semmit sem küld el sehová |
+| `make release` | a kiadás próbafuttatása: a két processzorhoz készült appok diktálással, a lemezképeik, a frissítési feed és a cask a `target/release-dry-run` mappában; semmit sem küld el sehová |
 | `make release-notarized` | a jelenlegi verzió a Developer ID-val aláírva, az Apple által hitelesítve és stapled jeggyel ellátva a `dist/` mappába; a `Cargo.toml` változatlan marad |
 | `make deploy` | hitelesíti a következő verziót, commitolja a `Cargo.toml` fájlt, feltölt egy kiadástervezetet, pusholja a `main` ágat és a címkét, majd közzéteszi a kiadást; lásd [docs/development.md](../../../docs/development.md#deploy) |
 

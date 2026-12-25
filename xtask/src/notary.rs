@@ -57,7 +57,7 @@ fn only_key(keys: &Path) -> Option<String> {
     ids.next().is_none().then_some(id)
 }
 
-/// Checked before the universal build, which takes many minutes.
+/// Checked before the build for both processors, which takes many minutes.
 pub(crate) fn check_login(sh: &mut dyn Shell, login: &Login) -> Result<(), Error> {
     sh.run(
         Command::new("xcrun")

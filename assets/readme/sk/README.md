@@ -6,13 +6,13 @@
 
 Tapa je predovšetkým terminál: vlastné jadro VT a renderer Metal, natívne taby a rozdelenia macOS, rýchly terminál, ktorý sa vysunie jedinou skratkou, integrácia so shellom s blokmi príkazov a voliteľné vstupné pole s návrhmi v štýle Warpu. Okolo toho Tapa vyrástla na mladšiu sestru aplikácie [Dango](https://github.com/sventmueller/dango): bočný panel s pracovnými priestormi, jedným pre každý priečinok projektu, každý s vlastnými terminálmi, taby agentov pre Claude, Codex, OpenCode, Antigravity a ďalších agentov ACP, taby prehliadača, editor so zoznamom súborov a panelom Git a náhľad Markdownu zo [Splatu](https://github.com/sventmueller/splat) so vzorcami a diagramami. Nič, čo nastavuje priečinok projektu, sa nespustí, kým jeho pracovnému priestoru nedôverujete. Tapa je napísaná v Ruste na skutočných ovládacích prvkoch AppKit, hovorí 35 jazykmi, nepotrebuje účet a nemá telemetriu.
 
-[![Stiahnuť Tapu pre macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Stiahnuť Tapu pre macOS (Apple Silicon)](https://img.shields.io/badge/Stiahnu%C5%A5_Tapu-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Stiahnuť Tapu pre macOS (Intel)](https://img.shields.io/badge/Stiahnu%C5%A5_Tapu-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Stiahnuť Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: podpísaný a overený spoločnosťou Apple (notarizovaný), pre macOS 14 alebo novší na Apple Silicon aj Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): podpísané a overené spoločnosťou Apple (notarizované), pre macOS 14 alebo novší na Apple Silicon aj Intel.
 
 **Našli ste chybu?** [Založte issue](https://github.com/sventmueller/tapa/issues/new/choose) a uveďte, s akým shellom, akým agentom alebo akým programom sa to stalo. Ak je pre vás Tapa užitočná, [hviezdička na GitHube](https://github.com/sventmueller/tapa) pomôže ostatným nájsť ju.
 
-[![Rust edícia 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 alebo novší](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Univerzálna: Apple Silicon a Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit cez objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Renderer Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 jazykov rozhrania](https://img.shields.io/badge/languages-35-4C9A2A) ![Bez telemetrie](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Podpísaná s Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licencia: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licencia)
+[![Rust edícia 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 alebo novší](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon a Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit cez objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Renderer Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 jazykov rozhrania](https://img.shields.io/badge/languages-35-4C9A2A) ![Bez telemetrie](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Podpísaná s Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licencia: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licencia)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · **Slovenčina** · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa je predovšetkým terminál: vlastné jadro VT a renderer Metal, natívne t
 
 ## Inštalácia
 
-**Z obrazu disku.** Každé vydanie je obraz disku, `Tapa-<version>.dmg`, s jedinou univerzálnou aplikáciou pre Apple Silicon aj Intel, podpísanou certifikátom Developer ID a overenou spoločnosťou Apple (notarizovanou). Otvorte ho a pretiahnite Tapu do priečinka Aplikácie.
+**Z obrazu disku.** Každé vydanie má dva obrazy disku, `Tapa-<version>-arm64.dmg` pre Apple Silicon a `Tapa-<version>-x86_64.dmg` pre Intel, oba podpísané certifikátom Developer ID a overené spoločnosťou Apple (notarizované). Otvorte ten pre svoj Mac a pretiahnite Tapu do priečinka Aplikácie.
 
-**Cez Homebrew.** Cask vo vlastnom tape nainštaluje ten istý obraz disku:
+**Cez Homebrew.** Cask vo vlastnom tape nainštaluje obraz disku pre procesor vášho Macu:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Bezpečnostné problémy sa hlásia súkromne, pozrite [SECURITY.md](../../../SE
 
 ## Pre vývojárov
 
-Potrebujete macOS 14 alebo novší s Xcode Command Line Tools, Rust podľa `rust-toolchain.toml` (rustup s oboma cieľmi pre Mac kvôli univerzálnemu zostaveniu), klony [splat](https://github.com/sventmueller/splat) a [lowspeak](https://github.com/sventmueller/lowspeak) vedľa tohto repozitára (`../splat`, `../lowspeak`) a cmake na zostavenie s diktovaním. Tapa navyše potrebuje vedľa tohto repozitára checkout [dango](https://github.com/sventmueller/dango) (`../dango`), kde sú crates, ktoré zdieľa s Dango.
+Potrebujete macOS 14 alebo novší s Xcode Command Line Tools, Rust podľa `rust-toolchain.toml` (rustup s oboma cieľmi pre Mac kvôli zostaveniu vydania), klony [splat](https://github.com/sventmueller/splat) a [lowspeak](https://github.com/sventmueller/lowspeak) vedľa tohto repozitára (`../splat`, `../lowspeak`) a cmake na zostavenie s diktovaním. Tapa navyše potrebuje vedľa tohto repozitára checkout [dango](https://github.com/sventmueller/dango) (`../dango`), kde sú crates, ktoré zdieľa s Dango.
 
 | Príkaz | Čo robí |
 |---|---|
@@ -298,7 +298,7 @@ Potrebujete macOS 14 alebo novší s Xcode Command Line Tools, Rust podľa `rust
 | `make esctest`, `make vttest` | spustí esctest a vttest voči obom jadrám v aplikácii |
 | `make perf` | benchmark voči pevne stanovenej verzii Ghostty; zmysluplný iba na nečinnom Macu |
 | `make fuzz` | fuzzovacie ciele s cargo-fuzz |
-| `make release` | skúšobný beh vydania: univerzálna aplikácia s diktovaním, jej obraz disku, kanál aktualizácií a cask v `target/release-dry-run`; nikam nič neposiela |
+| `make release` | skúšobný beh vydania: aplikácie s diktovaním pre oba procesory, ich obrazy disku, kanál aktualizácií a cask v `target/release-dry-run`; nikam nič neposiela |
 | `make release-notarized` | aktuálna verzia podpísaná certifikátom Developer ID, notarizovaná spoločnosťou Apple a s pripojeným lístkom notarizácie, do `dist/`; `Cargo.toml` sa nemení |
 | `make deploy` | notarizuje ďalšiu verziu, commitne `Cargo.toml`, nahrá koncept vydania, pushne `main` a tag a potom vydanie zverejní; pozri [docs/development.md](../../../docs/development.md#deploy) |
 

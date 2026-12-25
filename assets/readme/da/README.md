@@ -6,13 +6,13 @@
 
 Tapa er først og fremmest en terminal: en egen VT-kerne og en Metal-renderer, native macOS-faner og -opdelinger, en hurtig terminal, der glider ind med én genvej, shell-integration med kommandoblokke og et valgfrit inputfelt med forslag i Warps stil. Omkring det er Tapa vokset til lillesøster til [Dango](https://github.com/sventmueller/dango): en indholdsoversigt med arbejdsområder, ét pr. projektmappe, hvert med sine terminaler, agentfaner til Claude, Codex, OpenCode, Antigravity og andre ACP-agenter, browserfaner, en editor med en filliste og et Git-panel samt et Markdown-eksempel fra [Splat](https://github.com/sventmueller/splat) med formler og diagrammer. Intet, som en projektmappe konfigurerer, kører, før du har tillid til dens arbejdsområde. Tapa er skrevet i Rust med ægte AppKit-kontroller, findes på 35 sprog, kræver ingen konto og har ingen telemetri.
 
-[![Hent Tapa til macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Hent Tapa til macOS (Apple Silicon)](https://img.shields.io/badge/Hent_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Hent Tapa til macOS (Intel)](https://img.shields.io/badge/Hent_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Hent Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: signeret og notariseret af Apple, til macOS 14 eller nyere på Apple Silicon og Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): signeret og notariseret af Apple, til macOS 14 eller nyere på Apple Silicon og Intel.
 
 **Har du fundet en fejl?** [Opret et issue](https://github.com/sventmueller/tapa/issues/new/choose), og skriv, hvilken shell, hvilken agent eller hvilket program det skete med. Hvis du har glæde af Tapa, hjælper en [stjerne på GitHub](https://github.com/sventmueller/tapa) andre med at finde det.
 
-[![Rust 2024 edition](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 eller nyere](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon og Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit via objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 sprog i brugerfladen](https://img.shields.io/badge/languages-35-4C9A2A) ![Ingen telemetri](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Signeret med Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licens: MIT eller Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licens)
+[![Rust 2024 edition](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 eller nyere](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon og Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit via objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 sprog i brugerfladen](https://img.shields.io/badge/languages-35-4C9A2A) ![Ingen telemetri](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Signeret med Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licens: MIT eller Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licens)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · **Dansk** · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa er først og fremmest en terminal: en egen VT-kerne og en Metal-renderer, n
 
 ## Installation
 
-**Fra diskbilledet.** Hver udgivelse er et diskbillede, `Tapa-<version>.dmg`, med én universel app til Apple Silicon og Intel, signeret med et Developer ID og notariseret af Apple. Åbn det, og træk Tapa til mappen Programmer.
+**Fra diskbilledet.** Hver udgivelse har to diskbilleder, `Tapa-<version>-arm64.dmg` til Apple Silicon og `Tapa-<version>-x86_64.dmg` til Intel, begge signeret med et Developer ID og notariseret af Apple. Åbn det, der passer til din Mac, og træk Tapa til mappen Programmer.
 
-**Med Homebrew.** Cask'en i et eget tap installerer det samme diskbillede:
+**Med Homebrew.** Cask'en i et eget tap installerer diskbilledet til din Macs processor:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Sikkerhedsproblemer rapporteres fortroligt, se [SECURITY.md](../../../SECURITY.m
 
 ## Til udviklere
 
-Du skal bruge macOS 14 eller nyere med Xcode Command Line Tools, Rust, som `rust-toolchain.toml` angiver det (rustup med begge Mac-targets til det universelle build), checkouts af [splat](https://github.com/sventmueller/splat) og [lowspeak](https://github.com/sventmueller/lowspeak) ved siden af dette (`../splat`, `../lowspeak`) og cmake til builds med diktering. Tapa skal også bruge en checkout af [dango](https://github.com/sventmueller/dango) ved siden af denne (`../dango`), hvor de crates, den deler med Dango, ligger.
+Du skal bruge macOS 14 eller nyere med Xcode Command Line Tools, Rust, som `rust-toolchain.toml` angiver det (rustup med begge Mac-targets til udgivelsesbuildet), checkouts af [splat](https://github.com/sventmueller/splat) og [lowspeak](https://github.com/sventmueller/lowspeak) ved siden af dette (`../splat`, `../lowspeak`) og cmake til builds med diktering. Tapa skal også bruge en checkout af [dango](https://github.com/sventmueller/dango) ved siden af denne (`../dango`), hvor de crates, den deler med Dango, ligger.
 
 | Kommando | Hvad den gør |
 |---|---|
@@ -298,7 +298,7 @@ Du skal bruge macOS 14 eller nyere med Xcode Command Line Tools, Rust, som `rust
 | `make esctest`, `make vttest` | kører esctest og vttest mod begge kerner i appen |
 | `make perf` | benchmarken mod en fastlåst Ghostty; kun meningsfuld på en Mac, der ellers ikke laver noget |
 | `make fuzz` | fuzz-targets med cargo-fuzz |
-| `make release` | en prøvekørsel af udgivelsen: den universelle app med diktering, dens diskbillede, opdateringsfeed og cask i `target/release-dry-run`; sender intet nogen steder hen |
+| `make release` | en prøvekørsel af udgivelsen: apps med diktering til begge processorer, deres diskbilleder, opdateringsfeedet og casken i `target/release-dry-run`; sender intet nogen steder hen |
 | `make release-notarized` | den aktuelle version, signeret med Developer ID, notariseret af Apple og med vedhæftet billet, i `dist/`; `Cargo.toml` uændret |
 | `make deploy` | notariserer den næste version, committer `Cargo.toml`, uploader en kladde til udgivelsen, pusher `main` og tagget og udgiver derefter udgivelsen; se [docs/development.md](../../../docs/development.md#deploy) |
 

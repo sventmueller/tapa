@@ -116,6 +116,7 @@ fn broken_links(readme: &Path) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::Processor;
 
     #[test]
     fn there_is_a_readme_for_every_interface_language() {
@@ -128,15 +129,19 @@ mod tests {
     }
 
     #[test]
-    fn every_readme_downloads_the_image_of_the_latest_release_and_takes_issues() {
-        let download = format!(
-            "{}/latest/download/{}",
-            term_product::RELEASES,
-            crate::updates::latest_image_name()
-        );
+    fn every_readme_downloads_the_images_of_the_latest_release_and_takes_issues() {
+        let releases = term_product::RELEASES;
+        let downloads = Processor::ALL.map(|processor| {
+            format!(
+                "{releases}/latest/download/{}",
+                crate::updates::latest_image_name(processor)
+            )
+        });
         for readme in readmes() {
             let text = fs::read_to_string(&readme).unwrap();
-            assert_eq!(text.matches(&download).count(), 2, "{}", readme.display());
+            for download in &downloads {
+                assert_eq!(text.matches(download).count(), 2, "{download} in {}", readme.display());
+            }
             assert!(text.contains(ISSUES) && !text.contains(".zip"), "{}", readme.display());
         }
     }

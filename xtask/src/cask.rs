@@ -2,9 +2,8 @@
 
 use term_product::{BUNDLE_ID, CASK, NAME};
 
-use crate::Error;
-
 use crate::services::SERVICES;
+use crate::{Error, Processor};
 
 const DRY_RUN_HOMEPAGE: &str = "https://example.invalid/";
 
@@ -29,7 +28,10 @@ pub(crate) fn file_name() -> String {
 
 pub(crate) struct Release<'a> {
     pub(crate) version: &'a str,
-    pub(crate) sha256: &'a str,
+    /// The SHA-256 checksum of the disk image for Apple Silicon.
+    pub(crate) arm: &'a str,
+    /// The SHA-256 checksum of the disk image for Intel.
+    pub(crate) intel: &'a str,
     pub(crate) releases: &'a str,
     pub(crate) homepage: &'a str,
 }
@@ -38,17 +40,22 @@ pub(crate) struct Release<'a> {
 pub(crate) fn cask(release: &Release) -> String {
     let Release {
         version,
-        sha256,
+        arm,
+        intel,
         releases,
         homepage,
     } = release;
-    let image = crate::updates::image_name("#{version}");
+    let image = crate::updates::image_file("#{version}", "#{arch}");
+    let [arm_arch, intel_arch] = Processor::ALL.map(Processor::arch);
     let feed = crate::updates::feed_url(releases);
     let zap: String = zap().iter().map(|path| format!("    \"{path}\",\n")).collect();
     format!(
         r#"cask "{CASK}" do
+  arch arm: "{arm_arch}", intel: "{intel_arch}"
+
   version "{version}"
-  sha256 "{sha256}"
+  sha256 arm:   "{arm}",
+         intel: "{intel}"
 
   url "{releases}/download/v#{{version}}/{image}"
   name "{NAME}"
@@ -102,22 +109,30 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_cask_downloads_the_image_of_its_version_and_lets_sparkle_update() {
+    fn the_cask_downloads_the_image_for_the_macs_processor_and_lets_sparkle_update() {
         let cask = cask(&Release {
             version: "1.2.3",
-            sha256: "ab12",
+            arm: "ab12",
+            intel: "cd34",
             releases: "https://h.example/releases",
             homepage: "https://h.example/",
         });
-        assert!(cask.starts_with(&format!("cask \"{CASK}\" do\n  version \"1.2.3\"\n  sha256 \"ab12\"\n")));
+        assert!(cask.starts_with(&format!(
+            "cask \"{CASK}\" do\n  arch arm: \"arm64\", intel: \"x86_64\"\n\n  version \"1.2.3\"\n  \
+             sha256 arm:   \"ab12\",\n         intel: \"cd34\"\n"
+        )));
         assert!(cask.contains(&format!(
             "  url \"https://h.example/releases/download/v#{{version}}/{}\"\n",
-            crate::updates::image_name("#{version}")
+            crate::updates::image_file("#{version}", "#{arch}")
         )));
-        assert!(
-            cask.replace("#{version}", "1.2.3")
-                .contains(&crate::updates::image_url("https://h.example/releases", "1.2.3"))
-        );
+        for processor in Processor::ALL {
+            let url = crate::updates::image_url("https://h.example/releases", "1.2.3", processor);
+            assert!(
+                cask.replace("#{version}", "1.2.3")
+                    .replace("#{arch}", processor.arch())
+                    .contains(&url)
+            );
+        }
         assert!(
             cask.contains(
                 "    url \"https://h.example/releases/latest/download/appcast.xml\"\n    strategy :sparkle\n"

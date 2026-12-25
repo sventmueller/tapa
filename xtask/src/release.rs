@@ -1,19 +1,19 @@
-//! The release (F75): the universal app, signed and notarized, in a disk image with a link to /Applications, with the
-//! update feed, delta updates and the Homebrew Cask.
+//! The release (F75): the app for Apple Silicon and the one for Intel, each signed and notarized, in a disk image of
+//! its own with a link to /Applications, with the update feed, delta updates and the Homebrew Cask for both.
 //!
 //! A dry run, the default, stays on this Mac and writes into `target/release-dry-run/`; `--notarize` writes the release
 //! into `dist/`. Only deploy raises the version and uploads the release.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::sync::{Mutex, PoisonError};
 
 use term_product::NAME;
 
-use crate::bundle::{developer_id, languages, local_signer};
+use crate::bundle::{developer_id, languages, local_signer, program_names};
 use crate::error::report_cleanup;
-use crate::services::SERVICES;
-use crate::universal::{check_universal, universal_dsym};
-use crate::updates::{Entry, appcast, image_name, image_url};
+use crate::mac_programs::{check_processor, mac_dsym};
+use crate::updates::{Download, Entry, appcast, image_name, image_url};
 use crate::*;
 
 pub(crate) struct Options {
@@ -70,58 +70,55 @@ pub(crate) fn release_version(sh: &mut dyn Shell, options: Options, version: &st
         notary::check_login(sh, &login)?;
     }
     check_translations(sh)?;
-    let deltas_work = target_dir().join("release-deltas");
-    let sources = delta::sources(sh, version, dry_run, &root().join("dist"), &deltas_work)?;
+    let dist = root().join("dist");
+    let sources = Processor::ALL
+        .into_iter()
+        .map(|processor| delta::sources(sh, version, dry_run, processor, (&dist, &deltas_work(processor))))
+        .collect::<Result<Vec<_>, Error>>()?;
     let feed = updates::feed_url(releases);
-    let app = bundle::distribution(sh, version, &updates::Feed { url: &feed, key })?;
-    crate::size::check(&app, None)?;
+    let apps = bundle::distribution(sh, version, &updates::Feed { url: &feed, key })?;
+    crate::size::check(apps.iter().map(|(_, app)| app.as_path()), None)?;
     println!("signing {version} with {name}");
     let sparkle = updates::sparkle(sh)?;
-    let (image, signature) = package(
-        sh,
-        &app,
-        &Signing {
-            identity: &identity,
-            notarize: options.notarize,
-            layout: options.layout,
-            login: &login,
-            sparkle: &sparkle,
-            mount: &target_dir().join("release-dry-run-mount"),
-        },
-    )?;
-    let made = delta::Made {
-        version,
+    let finder = Mutex::new(());
+    let signing = Signing {
+        identity: &identity,
+        notarize: options.notarize,
+        layout: options.layout.then_some(&finder),
+        login: &login,
         sparkle: &sparkle,
-        sign: options.notarize,
-        work: &deltas_work,
     };
-    let deltas = delta::create(sh, &image, &sources, &made)?;
+    let packed = package_all(version, &apps, &sources, &signing)?;
     publish(
         sh,
         &out,
         dry_run,
         &Published {
             version,
-            image: &image,
-            signature: signature.trim(),
+            packed: &packed,
             releases,
             homepage,
             notes: &notes,
-            deltas: &deltas,
         },
     )?;
-    let symbols = keep_dsyms(sh, &out, version)?;
-    println!("debug symbols in {}", symbols.display());
+    for processor in Processor::ALL {
+        let symbols = keep_dsyms(sh, &out, version, processor)?;
+        println!("debug symbols in {}", symbols.display());
+    }
     Ok(out)
 }
 
+fn deltas_work(processor: Processor) -> PathBuf {
+    target_dir().join("release-deltas").join(processor.arch())
+}
+
 /// Kept outside the image, for symbolicating this version's crash reports.
-fn keep_dsyms(sh: &mut dyn Shell, out: &Path, version: &str) -> Result<PathBuf, Error> {
-    let kept = out.join(format!("{NAME}-{version}-dSYMs"));
-    for name in std::iter::once(PROGRAM).chain(SERVICES.iter().map(|service| service.program)) {
+fn keep_dsyms(sh: &mut dyn Shell, out: &Path, version: &str, processor: Processor) -> Result<PathBuf, Error> {
+    let kept = out.join(format!("{NAME}-{version}-{}-dSYMs", processor.arch()));
+    for name in program_names() {
         sh.run(
             Command::new("ditto")
-                .arg(universal_dsym(name))
+                .arg(mac_dsym(processor, name))
                 .arg(kept.join(format!("{name}.dSYM"))),
         )?;
     }
@@ -131,14 +128,73 @@ fn keep_dsyms(sh: &mut dyn Shell, out: &Path, version: &str) -> Result<PathBuf, 
 struct Signing<'a> {
     identity: &'a str,
     notarize: bool,
-    layout: bool,
+    /// Held while an image is laid out, since both volumes have the name Finder knows them by.
+    layout: Option<&'a Mutex<()>>,
     login: &'a notary::Login,
     sparkle: &'a Path,
-    mount: &'a Path,
 }
 
-fn package(sh: &mut dyn Shell, app: &Path, signing: &Signing) -> Result<(PathBuf, String), Error> {
-    check_universal(sh, app)?;
+#[derive(Debug)]
+struct Packed {
+    processor: Processor,
+    image: PathBuf,
+    /// The feed attributes with the image's signature and length.
+    signature: String,
+    deltas: Vec<delta::Delta>,
+}
+
+/// Both apps at the same time, since most of the work is waiting for Apple.
+fn package_all(
+    version: &str,
+    apps: &[(Processor, PathBuf)],
+    sources: &[Vec<delta::Source>],
+    signing: &Signing,
+) -> Result<Vec<Packed>, Error> {
+    let pack = |processor: Processor, app: &Path, sources: &[delta::Source]| -> Result<Packed, Error> {
+        let (image, signature) = package(&mut System, app, processor, signing)?;
+        let made = delta::Made {
+            version,
+            processor,
+            sparkle: signing.sparkle,
+            sign: signing.notarize,
+            work: &deltas_work(processor),
+        };
+        let deltas = delta::create(&mut System, &image, sources, &made)?;
+        Ok(Packed {
+            processor,
+            image,
+            signature: signature.trim().to_string(),
+            deltas,
+        })
+    };
+    std::thread::scope(|scope| {
+        let running: Vec<_> = apps
+            .iter()
+            .zip(sources)
+            .map(|((processor, app), sources)| {
+                let packing = scope.spawn(move || pack(*processor, app, sources));
+                (processor.arch(), packing)
+            })
+            .collect();
+        running
+            .into_iter()
+            .map(|(arch, packing)| {
+                packing
+                    .join()
+                    .unwrap_or_else(|_| Err("packing the disk image panicked".into()))
+                    .context(arch)
+            })
+            .collect()
+    })
+}
+
+fn package(
+    sh: &mut dyn Shell,
+    app: &Path,
+    processor: Processor,
+    signing: &Signing,
+) -> Result<(PathBuf, String), Error> {
+    check_processor(sh, app, processor)?;
     bundle::sign(sh, app, signing.identity, signing.notarize)?;
     if signing.notarize {
         notary::notarize_app(sh, signing.login, app)?;
@@ -154,7 +210,7 @@ fn package(sh: &mut dyn Shell, app: &Path, signing: &Signing) -> Result<(PathBuf
             })
             .arg(&image),
     )?;
-    check_image(sh, &image, signing.mount)?;
+    check_image(sh, &image, &app.with_extension("mount"), processor)?;
     if !signing.notarize {
         // Sparkle's tool would need the private key from the keychain.
         let signature = updates::unsigned(&image)?;
@@ -318,7 +374,7 @@ fn assess(sh: &mut dyn Shell, image: &Path) -> Result<(), Error> {
     )
 }
 
-fn check_image(sh: &mut dyn Shell, image: &Path, mount: &Path) -> Result<(), Error> {
+fn check_image(sh: &mut dyn Shell, image: &Path, mount: &Path, processor: Processor) -> Result<(), Error> {
     sh.run(Command::new("hdiutil").arg("verify").arg(image).stdout(Stdio::null()))?;
     if crate::delta::is_mount_point(mount) {
         report_cleanup(
@@ -353,7 +409,7 @@ fn check_image(sh: &mut dyn Shell, image: &Path, mount: &Path) -> Result<(), Err
                 .args(["--verify", "--deep", "--strict"])
                 .arg(&app),
         )?;
-        check_universal(sh, &app)?;
+        check_processor(sh, &app, processor)?;
         let link = files::read_link(mount.join("Applications"))?;
         if link != Path::new("/Applications") {
             return Err(format!("the Applications link leads to {}", link.display()).into());
@@ -371,12 +427,11 @@ fn check_image(sh: &mut dyn Shell, image: &Path, mount: &Path) -> Result<(), Err
 
 struct Published<'a> {
     version: &'a str,
-    image: &'a Path,
-    signature: &'a str,
+    /// In the order of `Processor::ALL`.
+    packed: &'a [Packed],
     releases: &'a str,
     homepage: &'a str,
     notes: &'a [(String, String)],
-    deltas: &'a [delta::Delta],
 }
 
 fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -> Result<(), Error> {
@@ -389,20 +444,19 @@ fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -
             files::remove_file(entry.path())?;
         }
     }
-    let image = out.join(image_name(release.version));
-    // Copied rather than renamed: target/ may be a link to another volume.
-    files::copy(release.image, &image)?;
-    files::remove_file(release.image)?;
-    let mut deltas = Vec::new();
-    for delta in release.deltas {
-        files::copy(&delta.file, out.join(updates::delta_name(&delta.from, release.version)))?;
-        files::remove_file(&delta.file)?;
-        deltas.push(updates::DeltaEntry {
-            from: &delta.from,
-            url: updates::delta_url(release.releases, &delta.from, release.version),
-            signature: &delta.signature,
-        });
+    let mut downloads = Vec::new();
+    let mut checksums = Vec::new();
+    for packed in release.packed {
+        let image = out.join(image_name(release.version, packed.processor));
+        // Copied rather than renamed: target/ may be a link to another volume.
+        files::copy(&packed.image, &image)?;
+        files::remove_file(&packed.image)?;
+        checksums.push(updates::sha256(sh, &image)?);
+        downloads.push(download(out, release, packed)?);
     }
+    let [arm, intel] = checksums.as_slice() else {
+        return Err("a release needs one disk image for each processor".into());
+    };
     let english = release.notes.first().map_or("", |(_, text)| text.as_str());
     files::write(out.join(notes_name(release.version)), english)?;
     let date = sh.stdout(
@@ -410,14 +464,11 @@ fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -
             .env("LC_ALL", "C")
             .args(["-u", "+%a, %d %b %Y %H:%M:%S +0000"]),
     )?;
-    let url = image_url(release.releases, release.version);
     let feed = appcast(&Entry {
         version: release.version,
-        url: &url,
-        signature: release.signature,
         date: date.trim(),
         notes: release.notes,
-        deltas: &deltas,
+        downloads: &downloads,
     })?;
     let feed_file = out.join(updates::FEED);
     files::write(&feed_file, feed)?;
@@ -427,7 +478,8 @@ fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -
         &cask_file,
         cask::cask(&cask::Release {
             version: release.version,
-            sha256: &updates::sha256(sh, &image)?,
+            arm,
+            intel,
             releases: release.releases,
             homepage: release.homepage,
         }),
@@ -435,11 +487,35 @@ fn publish(sh: &mut dyn Shell, out: &Path, dry_run: bool, release: &Published) -
     sh.run(Command::new("ruby").arg("-c").arg(&cask_file).stdout(Stdio::null()))
 }
 
+/// The feed's entry of `packed`, whose deltas go into `out`.
+fn download<'a>(out: &Path, release: &Published, packed: &'a Packed) -> Result<Download<'a>, Error> {
+    let (version, processor) = (release.version, packed.processor);
+    let mut deltas = Vec::new();
+    for delta in &packed.deltas {
+        files::copy(
+            &delta.file,
+            out.join(updates::delta_name(&delta.from, version, processor)),
+        )?;
+        files::remove_file(&delta.file)?;
+        deltas.push(updates::DeltaEntry {
+            from: &delta.from,
+            url: updates::delta_url(release.releases, &delta.from, version, processor),
+            signature: &delta.signature,
+        });
+    }
+    Ok(Download {
+        processor,
+        url: image_url(release.releases, version, processor),
+        signature: &packed.signature,
+        deltas,
+    })
+}
+
 pub(crate) fn notes_name(version: &str) -> String {
     format!("{}-{version}.md", NAME.replace(' ', "-"))
 }
 
-fn disk_image(sh: &mut dyn Shell, app: &Path, layout: bool) -> Result<PathBuf, Error> {
+fn disk_image(sh: &mut dyn Shell, app: &Path, layout: Option<&Mutex<()>>) -> Result<PathBuf, Error> {
     let out = app.parent().ok_or("the app has no parent folder")?;
     let staging = out.join("dmg-staging");
     let writable = out.join(format!("{NAME}-writable.dmg"));
@@ -455,6 +531,8 @@ fn disk_image(sh: &mut dyn Shell, app: &Path, layout: bool) -> Result<PathBuf, E
     files::create_dir_all(&staging)?;
     sh.run(Command::new("ditto").arg(app).arg(staging.join(format!("{NAME}.app"))))?;
     files::symlink("/Applications", staging.join("Applications"))?;
+    // From here on, since hdiutil mounts the volume while it fills the image too.
+    let alone = layout.map(|finder| finder.lock().unwrap_or_else(PoisonError::into_inner));
     sh.run(
         Command::new("hdiutil")
             .args(["create", "-volname", NAME, "-format", "UDRW", "-ov", "-srcfolder"])
@@ -462,9 +540,10 @@ fn disk_image(sh: &mut dyn Shell, app: &Path, layout: bool) -> Result<PathBuf, E
             .arg(&writable)
             .stdout(Stdio::null()),
     )?;
-    if layout {
+    if alone.is_some() {
         lay_out_image(sh, &writable)?;
     }
+    drop(alone);
     // ULMO (LZMA) opens on macOS 10.15 and later, so on every Mac the app runs on, and is a quarter smaller than UDZO.
     sh.run(
         Command::new("hdiutil")
@@ -629,11 +708,14 @@ mod tests {
         );
         let feed = appcast(&Entry {
             version: "1.0.3",
-            url: "https://h.example/T-1.0.3.dmg",
-            signature: "sparkle:edSignature=\"c2ln\" length=\"5\"",
             date: "Sat, 07 Nov 2026 12:00:00 +0000",
             notes: &[("en".into(), "- Old.\n".into()), ("de".into(), "- Alt.\n".into())],
-            deltas: &[],
+            downloads: &Processor::ALL.map(|processor| Download {
+                processor,
+                url: image_url("https://h.example", "1.0.3", processor),
+                signature: "sparkle:edSignature=\"c2ln\" length=\"5\"",
+                deltas: Vec::new(),
+            }),
         })
         .unwrap();
         files::write(out.join(updates::FEED), feed).unwrap();

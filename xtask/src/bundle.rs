@@ -5,8 +5,8 @@ use std::process::Command;
 
 use term_product::{BUNDLE_ID, NAME, URL_SCHEME};
 
+use crate::mac_programs::{build_mac_programs, mac_program};
 use crate::services::SERVICES;
-use crate::universal::universal_programs;
 use crate::*;
 
 /// Assumption A2.
@@ -276,7 +276,14 @@ fn bundle_with(sh: &mut dyn Shell, release: bool) -> Result<PathBuf, Error> {
         url,
         key: term_product::UPDATE_PUBLIC_KEY,
     });
-    lay_out(sh, &app, &programs, &identity, &version()?, feed.as_ref())?;
+    lay_out(
+        sh,
+        &app,
+        &programs,
+        &identity,
+        &version()?,
+        feed.as_ref().map(|feed| (feed, None)),
+    )?;
     if std::env::args().any(|arg| arg == "--icloud") {
         return sign_for_icloud(sh, &app, &identity, release);
     }
@@ -285,7 +292,7 @@ fn bundle_with(sh: &mut dyn Shell, release: bool) -> Result<PathBuf, Error> {
         sh.run(
             Command::new("codesign")
                 .args(["--force", "--sign", &signer, "--timestamp=none", "--entitlements"])
-                .arg(service.write_entitlements()?)
+                .arg(service.write_entitlements(&target_dir())?)
                 .arg(service.bundle(&app)),
         )?;
     }
@@ -319,7 +326,7 @@ fn sign_for_icloud(sh: &mut dyn Shell, app: &Path, identity: &Identity, release:
         sh.run(
             Command::new("codesign")
                 .args(["--force", "--sign", &signer, "--timestamp=none", "--entitlements"])
-                .arg(service.write_entitlements()?)
+                .arg(service.write_entitlements(&target_dir())?)
                 .arg(service.bundle(app)),
         )?;
     }
@@ -349,29 +356,44 @@ fn sign_for_icloud(sh: &mut dyn Shell, app: &Path, identity: &Identity, release:
     Ok(app.to_path_buf())
 }
 
-pub(crate) fn distribution(sh: &mut dyn Shell, version: &str, feed: &updates::Feed) -> Result<PathBuf, Error> {
-    let programs = universal_programs(sh, &program_names(), &["dictation"])?;
+pub(crate) fn distribution(
+    sh: &mut dyn Shell,
+    version: &str,
+    feed: &updates::Feed,
+) -> Result<Vec<(Processor, PathBuf)>, Error> {
+    build_mac_programs(sh, &program_names(), &["dictation"])?;
     let identity = Identity::of(true);
-    let app = distribution_app();
-    lay_out(sh, &app, &programs, &identity, version, Some(feed))?;
-    Ok(app)
+    Processor::ALL
+        .into_iter()
+        .map(|processor| {
+            let app = distribution_app(processor);
+            let programs: Vec<PathBuf> = program_names()
+                .into_iter()
+                .map(|name| mac_program(processor, name))
+                .collect();
+            lay_out(sh, &app, &programs, &identity, version, Some((feed, Some(processor))))?;
+            Ok((processor, app))
+        })
+        .collect()
 }
 
-/// Where `distribution` lays out the universal app.
-pub(crate) fn distribution_app() -> PathBuf {
+/// Where `distribution` lays out the app for `processor`.
+pub(crate) fn distribution_app(processor: Processor) -> PathBuf {
     target_dir()
         .join("distribution")
+        .join(processor.arch())
         .join(format!("{}.app", Identity::of(true).name))
 }
 
-/// `programs` holds the app's first, then its services' as `SERVICES` lists them.
+/// `programs` holds the app's first, then its services' as `SERVICES` lists them; the feed comes with the processor
+/// whose code alone Sparkle keeps.
 fn lay_out(
     sh: &mut dyn Shell,
     app: &Path,
     programs: &[PathBuf],
     identity: &Identity,
     version: &str,
-    feed: Option<&updates::Feed>,
+    feed: Option<(&updates::Feed, Option<Processor>)>,
 ) -> Result<(), Error> {
     let contents = app.join("Contents");
     if app.exists() {
@@ -380,7 +402,13 @@ fn lay_out(
     for dir in ["MacOS", "Resources"] {
         files::create_dir_all(contents.join(dir))?;
     }
-    let plist = info_plist(&identity.bundle_id, &identity.name, version, &identity.scheme, feed);
+    let plist = info_plist(
+        &identity.bundle_id,
+        &identity.name,
+        version,
+        &identity.scheme,
+        feed.map(|(feed, _)| feed),
+    );
     files::write(contents.join("Info.plist"), plist)?;
     files::copy(&programs[0], executable(app))?;
     for (service, program) in SERVICES.iter().zip(&programs[1..]) {
@@ -389,9 +417,9 @@ fn lay_out(
     copy_tree(&root().join("resources"), &contents.join("Resources"))?;
     copy_specs(&root(), &contents.join("Resources"))?;
     crate::render_page::copy(&root().join("../splat/resources"), &contents.join("Resources"))?;
-    if feed.is_some() {
+    if let Some((_, processor)) = feed {
         let sparkle = updates::sparkle(sh)?;
-        updates::embed_sparkle(sh, app, &sparkle)?;
+        updates::embed_sparkle(sh, app, &sparkle, processor)?;
     }
     Ok(())
 }
@@ -442,7 +470,9 @@ pub(crate) fn entitlements() -> String {
 /// Inside out as Sparkle's documentation prescribes instead of `--deep`; notarization needs the secure timestamp, a
 /// request to Apple that a dry run skips.
 pub(crate) fn sign(sh: &mut dyn Shell, app: &Path, identity: &str, timestamp: bool) -> Result<(), Error> {
-    let claims = target_dir().join(format!("{BUNDLE_ID}.entitlements"));
+    // Beside the app, since the apps for both processors are signed at the same time.
+    let folder = app.parent().ok_or("the app has no parent folder")?;
+    let claims = folder.join(format!("{BUNDLE_ID}.entitlements"));
     match crate::icloud::Grant::of(true) {
         Some(grant) => {
             grant.embed(app)?;
@@ -452,7 +482,7 @@ pub(crate) fn sign(sh: &mut dyn Shell, app: &Path, identity: &str, timestamp: bo
     }
     let mut parts: Vec<(PathBuf, Option<PathBuf>)> = Vec::new();
     for service in SERVICES {
-        parts.push((service.bundle(app), Some(service.write_entitlements()?)));
+        parts.push((service.bundle(app), Some(service.write_entitlements(folder)?)));
     }
     parts.extend(updates::nested_code(app).into_iter().map(|part| (part, None)));
     parts.push((app.to_path_buf(), Some(claims)));

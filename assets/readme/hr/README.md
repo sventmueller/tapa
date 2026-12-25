@@ -6,13 +6,13 @@
 
 Tapa je prije svega terminal: vlastita VT jezgra i Metal renderer, izvorne kartice i podjele macOS-a, brzi terminal koji jednim prečacem klizne na zaslon, integracija s ljuskom s blokovima naredbi i neobavezno polje za unos s prijedlozima u stilu Warpa. Oko toga Tapa je izrasla u mlađu sestru aplikacije [Dango](https://github.com/sventmueller/dango): bočna traka s radnim prostorima, po jednim za svaku mapu projekta, svaki sa svojim terminalima, kartice agenata za Claude, Codex, OpenCode, Antigravity i druge ACP agente, kartice preglednika, uređivač s popisom datoteka i panelom Git te Markdown pregled iz [Splata](https://github.com/sventmueller/splat) s formulama i dijagramima. Ništa što konfigurira mapa projekta ne pokreće se dok ne vjerujete njezinom radnom prostoru. Tapa je napisana u Rustu na pravim AppKit kontrolama, govori 35 jezika, ne treba račun i nema telemetriju.
 
-[![Preuzmite Tapu za macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Preuzmite Tapu za macOS (Apple Silicon)](https://img.shields.io/badge/Preuzmi_Tapu-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Preuzmite Tapu za macOS (Intel)](https://img.shields.io/badge/Preuzmi_Tapu-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Preuzmite Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: potpisan i ovjeren (notariziran) od Applea, za macOS 14 ili noviji na Apple Siliconu i Intelu.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): potpisani i ovjereni (notarizirani) od Applea, za macOS 14 ili noviji na Apple Siliconu i Intelu.
 
 **Pronašli ste grešku?** [Otvorite issue](https://github.com/sventmueller/tapa/issues/new/choose) i navedite s kojom ljuskom, kojim agentom ili kojim programom se dogodila. Ako vam je Tapa korisna, [zvjezdica na GitHubu](https://github.com/sventmueller/tapa) pomaže drugima da je pronađu.
 
-[![Rust, izdanje 2024.](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 ili noviji](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Univerzalno: Apple Silicon i Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit preko objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal renderer](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 jezika sučelja](https://img.shields.io/badge/languages-35-4C9A2A) ![Bez telemetrije](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Potpisano s Hardened Runtimeom](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licenca: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licenca)
+[![Rust, izdanje 2024.](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 ili noviji](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon i Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit preko objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal renderer](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 jezika sučelja](https://img.shields.io/badge/languages-35-4C9A2A) ![Bez telemetrije](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Potpisano s Hardened Runtimeom](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licenca: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licenca)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · **Hrvatski** · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa je prije svega terminal: vlastita VT jezgra i Metal renderer, izvorne karti
 
 ## Instalacija
 
-**Sa slike diska.** Svako izdanje je slika diska, `Tapa-<version>.dmg`, s jednom univerzalnom aplikacijom za Apple Silicon i Intel, potpisanom certifikatom Developer ID i ovjerenom (notariziranom) od Applea. Otvorite je i povucite Tapu u mapu Aplikacije.
+**Sa slike diska.** Svako izdanje ima dvije slike diska, `Tapa-<version>-arm64.dmg` za Apple Silicon i `Tapa-<version>-x86_64.dmg` za Intel, obje potpisane certifikatom Developer ID i ovjerene (notarizirane) od Applea. Otvorite onu za svoj Mac i povucite Tapu u mapu Aplikacije.
 
-**S Homebrewom.** Cask u vlastitom tapu instalira istu sliku diska:
+**S Homebrewom.** Cask u vlastitom tapu instalira sliku diska za procesor vašeg Maca:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Sigurnosni problemi prijavljuju se privatno, pogledajte [SECURITY.md](../../../S
 
 ## Za programere
 
-Trebate macOS 14 ili noviji s Xcode Command Line Tools, Rust kako ga navodi `rust-toolchain.toml` (rustup s oba Mac cilja za univerzalnu izgradnju), klonove [splat](https://github.com/sventmueller/splat) i [lowspeak](https://github.com/sventmueller/lowspeak) pokraj ovoga (`../splat`, `../lowspeak`) te cmake za izgradnje s diktatom. Tapa treba i checkout [dango](https://github.com/sventmueller/dango) pokraj ovoga (`../dango`), gdje se nalaze crateovi koje dijeli s Dangom.
+Trebate macOS 14 ili noviji s Xcode Command Line Tools, Rust kako ga navodi `rust-toolchain.toml` (rustup s oba Mac cilja za izgradnju izdanja), klonove [splat](https://github.com/sventmueller/splat) i [lowspeak](https://github.com/sventmueller/lowspeak) pokraj ovoga (`../splat`, `../lowspeak`) te cmake za izgradnje s diktatom. Tapa treba i checkout [dango](https://github.com/sventmueller/dango) pokraj ovoga (`../dango`), gdje se nalaze crateovi koje dijeli s Dangom.
 
 | Naredba | Što radi |
 |---|---|
@@ -298,7 +298,7 @@ Trebate macOS 14 ili noviji s Xcode Command Line Tools, Rust kako ga navodi `rus
 | `make esctest`, `make vttest` | pokreće esctest i vttest prema obje jezgre u aplikaciji |
 | `make perf` | mjerilo izvedbe prema fiksnoj verziji Ghosttyja; smisleno samo na neopterećenom Macu |
 | `make fuzz` | ciljevi fuzzinga s cargo-fuzz |
-| `make release` | probni prolaz izdanja: univerzalna aplikacija s diktatom, njezina slika diska, kanal ažuriranja i cask u `target/release-dry-run`; ništa nikamo ne šalje |
+| `make release` | probni prolaz izdanja: aplikacije s diktatom za oba procesora, njihove slike diska, kanal ažuriranja i cask u `target/release-dry-run`; ništa nikamo ne šalje |
 | `make release-notarized` | trenutna verzija potpisana certifikatom Developer ID, notarizirana od Applea i s pričvršćenom potvrdom notarizacije, u `dist/`; `Cargo.toml` ostaje nepromijenjen |
 | `make deploy` | notarizira sljedeću verziju, commita `Cargo.toml`, prenosi skicu izdanja, gura `main` i oznaku pa objavljuje izdanje; vidi [docs/development.md](../../../docs/development.md#deploy) |
 

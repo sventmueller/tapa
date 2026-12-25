@@ -216,23 +216,36 @@ impl Drop for Scene {
 
 fn notarized_release(sh: &mut dyn Shell, dist: &Path, version: &str) -> Result<(), Error> {
     sh.run(Command::new("xcrun").args(["notarytool", "submit", "stand-in"]))?;
-    let image = dist.join(updates::image_name(version));
-    files::write(&image, format!("image of {version}"))?;
+    let images = Processor::ALL.map(|processor| dist.join(updates::image_name(version, processor)));
+    for (image, processor) in images.iter().zip(Processor::ALL) {
+        files::write(image, format!("image of {version} for {}", processor.arch()))?;
+    }
     files::write(dist.join(release::notes_name(version)), "- New.\n")?;
-    let length = std::fs::metadata(&image).unwrap().len();
+    let signatures = images.each_ref().map(|image| {
+        let length = std::fs::metadata(image).unwrap().len();
+        format!("sparkle:edSignature=\"c2ln\" length=\"{length}\"")
+    });
+    let downloads: Vec<updates::Download> = Processor::ALL
+        .into_iter()
+        .zip(&signatures)
+        .map(|(processor, signature)| updates::Download {
+            processor,
+            url: updates::image_url(term_product::RELEASES, version, processor),
+            signature,
+            deltas: Vec::new(),
+        })
+        .collect();
     let feed = updates::appcast(&updates::Entry {
         version,
-        url: &updates::image_url(term_product::RELEASES, version),
-        signature: &format!("sparkle:edSignature=\"c2ln\" length=\"{length}\""),
         date: "Sun, 06 Dec 2026 12:00:00 +0000",
         notes: &[("en".into(), "- New.\n".into())],
-        deltas: &[],
+        downloads: &downloads,
     })?;
     files::write(dist.join(updates::FEED), feed)?;
-    let sha256 = updates::sha256(sh, &image)?;
     let cask = cask::cask(&cask::Release {
         version,
-        sha256: &sha256,
+        arm: &updates::sha256(sh, &images[0])?,
+        intel: &updates::sha256(sh, &images[1])?,
         releases: term_product::RELEASES,
         homepage: term_product::HOMEPAGE,
     });

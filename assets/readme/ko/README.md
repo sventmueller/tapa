@@ -6,13 +6,13 @@
 
 Tapa는 무엇보다 터미널입니다. 자체 VT 코어와 Metal 렌더러, macOS 고유의 탭과 분할, 단축키 하나로 미끄러져 나오는 빠른 터미널, 명령 블록을 갖춘 셸 통합, 그리고 Warp 스타일의 제안을 보여 주는 선택 사항인 입력 필드를 갖추고 있습니다. 그 둘레로 Tapa는 [Dango](https://github.com/sventmueller/dango)의 여동생으로 자라났습니다. 프로젝트 폴더마다 작업 공간이 하나씩 놓이는 사이드바가 있고, 각 작업 공간에는 터미널, Claude, Codex, OpenCode, Antigravity 및 기타 ACP 에이전트를 위한 에이전트 탭, 브라우저 탭, 파일 목록과 Git 패널을 갖춘 편집기, 그리고 수식과 다이어그램을 지원하는 [Splat](https://github.com/sventmueller/splat)의 Markdown 미리보기가 있습니다. 프로젝트 폴더가 구성하는 것은 사용자가 그 작업 공간을 신뢰하기 전까지 아무것도 실행되지 않습니다. Tapa는 진짜 AppKit 컨트롤 위에서 Rust로 작성되었고, 35개 언어를 지원하며, 계정이 필요 없고, 원격 측정이 없습니다.
 
-[![macOS용 Tapa 다운로드](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![macOS용 Tapa 다운로드 (Apple Silicon)](https://img.shields.io/badge/Tapa_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![macOS용 Tapa 다운로드 (Intel)](https://img.shields.io/badge/Tapa_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Tapa.dmg 다운로드](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: 서명되고 Apple의 공증을 받은 디스크 이미지로, Apple Silicon 및 Intel 기반의 macOS 14 이상을 지원합니다.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): 서명되고 Apple의 공증을 받은 디스크 이미지로, Apple Silicon 및 Intel 기반의 macOS 14 이상을 지원합니다.
 
 **버그를 발견하셨나요?** [이슈를 열고](https://github.com/sventmueller/tapa/issues/new/choose) 어떤 셸, 어떤 에이전트, 어떤 프로그램에서 발생했는지 알려 주세요. Tapa가 유용하다면 [GitHub 스타](https://github.com/sventmueller/tapa)가 다른 사람들이 Tapa를 찾는 데 도움이 됩니다.
 
-[![Rust 2024 에디션](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 이상](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![유니버설: Apple Silicon 및 Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![objc2를 통한 AppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal 렌더러](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35개 인터페이스 언어](https://img.shields.io/badge/languages-35-4C9A2A) ![원격 측정 없음](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtime으로 서명됨](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![라이선스: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#라이선스)
+[![Rust 2024 에디션](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 이상](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon 및 Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![objc2를 통한 AppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal 렌더러](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35개 인터페이스 언어](https://img.shields.io/badge/languages-35-4C9A2A) ![원격 측정 없음](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtime으로 서명됨](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![라이선스: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#라이선스)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · **한국어** · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa는 무엇보다 터미널입니다. 자체 VT 코어와 Metal 렌더러, ma
 
 ## 설치
 
-**디스크 이미지로 설치.** 각 릴리스는 디스크 이미지 `Tapa-<version>.dmg`이며, Apple Silicon과 Intel용 유니버설 앱 하나가 들어 있고, Developer ID로 서명되고 Apple의 공증을 거쳤습니다. 이미지를 열고 Tapa를 응용 프로그램 폴더로 드래그하십시오.
+**디스크 이미지로 설치.** 각 릴리스에는 디스크 이미지가 두 개 있습니다. Apple Silicon용 `Tapa-<version>-arm64.dmg`와 Intel용 `Tapa-<version>-x86_64.dmg`이며, 둘 다 Developer ID로 서명되고 Apple의 공증을 거쳤습니다. 사용 중인 Mac에 맞는 이미지를 열고 Tapa를 응용 프로그램 폴더로 드래그하십시오.
 
-**Homebrew로 설치.** 전용 tap에 있는 cask가 같은 디스크 이미지를 설치합니다.
+**Homebrew로 설치.** 전용 tap에 있는 cask가 사용 중인 Mac의 프로세서에 맞는 디스크 이미지를 설치합니다.
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Tapa는 **시스템 설정 › 일반 › 언어 및 지역**의 언어 순서�
 
 ## 개발자용
 
-Xcode Command Line Tools가 설치된 macOS 14 이상, `rust-toolchain.toml`이 지정하는 Rust(유니버설 빌드에는 두 가지 Mac 타깃이 모두 설치된 rustup), 이 저장소 옆에 체크아웃한 [splat](https://github.com/sventmueller/splat)과 [lowspeak](https://github.com/sventmueller/lowspeak)(`../splat`, `../lowspeak`), 그리고 받아쓰기를 포함한 빌드에는 cmake가 필요합니다. 또한 이 저장소 옆에 [dango](https://github.com/sventmueller/dango) 체크아웃(`../dango`)이 필요합니다. Tapa가 Dango와 공유하는 크레이트가 그곳에 있습니다.
+Xcode Command Line Tools가 설치된 macOS 14 이상, `rust-toolchain.toml`이 지정하는 Rust(릴리스 빌드에는 두 가지 Mac 타깃이 모두 설치된 rustup), 이 저장소 옆에 체크아웃한 [splat](https://github.com/sventmueller/splat)과 [lowspeak](https://github.com/sventmueller/lowspeak)(`../splat`, `../lowspeak`), 그리고 받아쓰기를 포함한 빌드에는 cmake가 필요합니다. 또한 이 저장소 옆에 [dango](https://github.com/sventmueller/dango) 체크아웃(`../dango`)이 필요합니다. Tapa가 Dango와 공유하는 크레이트가 그곳에 있습니다.
 
 | 명령 | 하는 일 |
 |---|---|
@@ -298,7 +298,7 @@ Xcode Command Line Tools가 설치된 macOS 14 이상, `rust-toolchain.toml`이 
 | `make esctest`, `make vttest` | 앱 안의 두 코어 모두에 대해 esctest와 vttest를 실행합니다 |
 | `make perf` | 버전이 고정된 Ghostty와 비교하는 벤치마크. 유휴 상태의 Mac에서만 의미가 있습니다 |
 | `make fuzz` | cargo-fuzz를 사용한 퍼징 타깃 |
-| `make release` | 릴리스 시험 실행: 받아쓰기가 포함된 유니버설 앱과 그 디스크 이미지, 업데이트 피드, cask를 `target/release-dry-run`에 만듭니다. 아무 데도 아무것도 보내지 않습니다 |
+| `make release` | 릴리스 시험 실행: 두 프로세서용 받아쓰기 포함 앱과 각각의 디스크 이미지, 업데이트 피드, cask를 `target/release-dry-run`에 만듭니다. 아무 데도 아무것도 보내지 않습니다 |
 | `make release-notarized` | 현재 버전을 Developer ID로 서명하고 Apple의 공증과 스테이플링을 마쳐 `dist/`에 만듭니다. `Cargo.toml`은 바뀌지 않습니다 |
 | `make deploy` | 다음 버전을 공증하고, `Cargo.toml`을 커밋하고, 초안 릴리스를 업로드하고, `main`과 태그를 푸시한 다음 릴리스를 게시합니다. [docs/development.md](../../../docs/development.md#deploy)를 참고하십시오 |
 

@@ -1,7 +1,7 @@
-//! The size of the distribution as a ratchet: `cargo xtask size` measures a universal bundle and the dSYMs of its
-//! programs into `target/size/size.json` and holds it against the checked-in `perf/size.json`, the release does so
-//! right after building the bundle, and `size-accept` takes the last measurement as the new baseline. See
-//! docs/development.md, "Size budget".
+//! The size of the distribution as a ratchet: `cargo xtask size` measures the bundle for each processor and the dSYMs
+//! of its programs into `target/size/size-<arch>.json` and holds it against the checked-in `perf/size-<arch>.json`, the
+//! release does so right after building the bundles, and `size-accept` takes the last measurements as the new
+//! baselines. See docs/development.md, "Size budget".
 
 use std::collections::{BTreeMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -9,9 +9,10 @@ use std::process::Command;
 
 use serde::{Deserialize, Serialize};
 
+use crate::bundle::{distribution_app, program_names};
+use crate::mac_programs::mac_dsym;
 use crate::services::SERVICES;
-use crate::universal::universal_dsym;
-use crate::{Error, PROGRAM, files, root, target_dir};
+use crate::{Error, Processor, files, root, target_dir};
 
 /// How much a part of the bundle may grow over its baseline before it fails: 3 %.
 const PART_TOLERANCE: f64 = 1.03;
@@ -27,9 +28,6 @@ const REPORTED_CHANGE: u64 = 16 * 1024;
 
 /// How many of the largest crates a measurement without a baseline of crates lists.
 const LISTED_CRATES: usize = 20;
-
-/// The architecture whose code the crates are measured in; the other one's split is much the same.
-const CRATE_ARCH: &str = "aarch64";
 
 const USAGE: &str = "usage: cargo xtask size [--app <bundle>] [--dsyms <folder>]";
 
@@ -52,16 +50,17 @@ fn dir() -> PathBuf {
     target_dir().join("size")
 }
 
-fn measured_file() -> PathBuf {
-    dir().join("size.json")
+fn baselines() -> PathBuf {
+    root().join("perf")
 }
 
-fn baseline_file() -> PathBuf {
-    root().join("perf/size.json")
+/// The file name of a measurement and of its baseline.
+fn file_name(processor: Processor) -> String {
+    format!("size-{}.json", processor.arch())
 }
 
-/// `cargo xtask size [--app <bundle>] [--dsyms <folder>]`: the distribution bundle and the dSYMs of the last universal
-/// build unless named otherwise, such as a release's `dist/<name>-<version>-dSYMs`.
+/// `cargo xtask size [--app <bundle>] [--dsyms <folder>]`: the distribution's bundle for each processor and the dSYMs
+/// of its last build unless one is named, such as a release's `dist/<name>-<version>-<arch>-dSYMs`.
 pub(crate) fn size(args: &[String]) -> Result<(), Error> {
     let (mut app, mut dsyms) = (None, None);
     let mut rest = args.iter();
@@ -75,17 +74,36 @@ pub(crate) fn size(args: &[String]) -> Result<(), Error> {
             rest.next().ok_or_else(|| format!("{arg} needs a path\n{USAGE}"))?,
         ));
     }
-    let app = app.unwrap_or_else(crate::bundle::distribution_app);
-    check(&app, dsyms.as_deref())
+    if dsyms.is_some() && app.is_none() {
+        return Err(format!("--dsyms needs the --app they are of\n{USAGE}").into());
+    }
+    let apps = app.map_or_else(|| Processor::ALL.map(distribution_app).into(), |app| vec![app]);
+    check(apps.iter().map(PathBuf::as_path), dsyms.as_deref())
 }
 
-/// Measures `app` with the dSYMs in `dsyms` (else the universal build's), writes the measurement to `target/size/` and
-/// fails for a part or crate that grew past its tolerance.
-pub(crate) fn check(app: &Path, dsyms: Option<&Path>) -> Result<(), Error> {
-    let sizes = measure(app, dsyms)?;
-    files::create_dir_all(dir())?;
-    write(&measured_file(), &sizes)?;
-    let file = baseline_file();
+/// Measures `apps` with the dSYMs in `dsyms` (else those of their last build), writes the measurements to
+/// `target/size/` and fails, once all are measured, for a part or crate that grew past its tolerance.
+pub(crate) fn check<'a>(apps: impl Iterator<Item = &'a Path>, dsyms: Option<&Path>) -> Result<(), Error> {
+    let mut grown = Vec::new();
+    for app in apps {
+        if let Err(why) = check_against(app, dsyms, &dir(), &baselines()) {
+            grown.push(why.to_string());
+        }
+    }
+    if grown.is_empty() {
+        Ok(())
+    } else {
+        Err(grown.join("\n").into())
+    }
+}
+
+/// `check` of one app with the measurement written into `dir` and held against the baseline in `baselines`.
+fn check_against(app: &Path, dsyms: Option<&Path>, dir: &Path, baselines: &Path) -> Result<(), Error> {
+    let (processor, sizes) = measure(app, dsyms)?;
+    files::create_dir_all(dir)?;
+    let measured = dir.join(file_name(processor));
+    let file = baselines.join(file_name(processor));
+    write(&measured, &sizes)?;
     let baseline = if file.exists() { read(&file)? } else { Sizes::default() };
     let (lines, grown) = comparison(&sizes, &baseline);
     for line in lines {
@@ -98,17 +116,24 @@ pub(crate) fn check(app: &Path, dsyms: Option<&Path>) -> Result<(), Error> {
             "larger than {} allows: {}; if that is meant, cargo xtask size-accept takes {} as the new baseline",
             file.display(),
             grown.join(", "),
-            measured_file().display()
+            measured.display()
         )
         .into())
     }
 }
 
-/// Takes the last measurement in `target/size/` as `perf/size.json`.
+/// Takes the last measurements in `target/size/` as the baselines in `perf/`.
 pub(crate) fn accept() -> Result<(), Error> {
-    let sizes = read(&measured_file()).map_err(|e| format!("{e}; cargo xtask size or a release measures it"))?;
-    let file = baseline_file();
-    write(&file, &sizes)?;
+    for processor in Processor::ALL {
+        let name = file_name(processor);
+        accept_into(&dir().join(&name), &baselines().join(&name))?;
+    }
+    Ok(())
+}
+
+fn accept_into(measured: &Path, file: &Path) -> Result<(), Error> {
+    let sizes = read(measured).map_err(|e| format!("{e}; cargo xtask size or a release measures it"))?;
+    write(file, &sizes)?;
     println!(
         "{}: {} parts and {} crates of {}",
         file.display(),
@@ -137,7 +162,8 @@ fn write(file: &Path, sizes: &Sizes) -> Result<(), Error> {
     files::write(file, text)
 }
 
-fn measure(app: &Path, dsyms: Option<&Path>) -> Result<Sizes, Error> {
+/// The sizes of `app` and the processor its program is for.
+fn measure(app: &Path, dsyms: Option<&Path>) -> Result<(Processor, Sizes), Error> {
     if !app.is_dir() {
         return Err(format!("no bundle at {}; make release builds one", app.display()).into());
     }
@@ -154,12 +180,18 @@ fn measure(app: &Path, dsyms: Option<&Path>) -> Result<Sizes, Error> {
         bytes: folder_bytes(app)?,
     }];
     let program = crate::bundle::executable(app);
-    for (arch, bytes) in slices(&files::read(&program)?)? {
-        parts.push(Entry {
-            name: format!("program {arch}"),
-            bytes,
-        });
+    let (processor, bytes) = match slices(&files::read(&program)?)?.as_slice() {
+        [(arch, bytes)] => Processor::ALL
+            .into_iter()
+            .find(|processor| processor.arch() == *arch)
+            .map(|processor| (processor, *bytes)),
+        _ => None,
     }
+    .ok_or_else(|| format!("{} is not built for one processor alone", program.display()))?;
+    parts.push(Entry {
+        name: "program".into(),
+        bytes,
+    });
     for service in SERVICES {
         parts.push(Entry {
             name: format!("service {}", service.name),
@@ -177,9 +209,9 @@ fn measure(app: &Path, dsyms: Option<&Path>) -> Result<Sizes, Error> {
         });
     }
     let mut crates = Vec::new();
-    for name in std::iter::once(PROGRAM).chain(SERVICES.iter().map(|service| service.program)) {
-        let dsym = dsyms.map_or_else(|| universal_dsym(name), |dir| dir.join(format!("{name}.dSYM")));
-        let file = relocations(&dsym, name);
+    for name in program_names() {
+        let dsym = dsyms.map_or_else(|| mac_dsym(processor, name), |dir| dir.join(format!("{name}.dSYM")));
+        let file = relocations(&dsym, processor, name);
         if !file.exists() {
             println!("size: no {}, so no crates of {name}", file.display());
             continue;
@@ -195,14 +227,16 @@ fn measure(app: &Path, dsyms: Option<&Path>) -> Result<Sizes, Error> {
         );
     }
     crates.sort_by(|a, b| b.bytes.cmp(&a.bytes).then_with(|| a.name.cmp(&b.name)));
-    Ok(Sizes { version, parts, crates })
+    Ok((processor, Sizes { version, parts, crates }))
 }
 
 /// The relocation map dsymutil writes into a dSYM, with the address and size of every function of the program.
-fn relocations(dsym: &Path, program: &str) -> PathBuf {
+fn relocations(dsym: &Path, processor: Processor, program: &str) -> PathBuf {
+    // dsymutil names the folder after the architecture as LLVM does, the first part of cargo's target.
+    let arch = processor.target().split('-').next().unwrap_or_default();
     // rustc names the object after the crate, whose name has underscores where the program's has hyphens.
     dsym.join("Contents/Resources/Relocations")
-        .join(CRATE_ARCH)
+        .join(arch)
         .join(format!("{}.yml", program.replace('-', "_")))
 }
 

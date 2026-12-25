@@ -6,13 +6,13 @@
 
 Tapa ialah terminal terlebih dahulu: teras VT sendiri dan pemapar Metal, tab dan pisahan asli macOS, terminal pantas yang meluncur masuk dengan satu pintasan, integrasi shell dengan blok arahan, dan medan input pilihan dengan cadangan gaya Warp. Di sekelilingnya, Tapa berkembang menjadi adik kepada [Dango](https://github.com/sventmueller/dango): bar sisi ruang kerja, satu bagi setiap folder projek, masing-masing dengan terminalnya, tab ejen untuk Claude, Codex, OpenCode, Antigravity dan ejen ACP lain, tab pelayar, penyunting dengan senarai fail dan panel Git, serta pratonton Markdown daripada [Splat](https://github.com/sventmueller/splat) dengan formula dan rajah. Tiada apa-apa yang dikonfigurasikan oleh folder projek akan berjalan sehingga anda mempercayai ruang kerjanya. Tapa ditulis dalam Rust di atas kawalan AppKit tulen, menyokong 35 bahasa, tidak memerlukan akaun dan tidak mempunyai telemetri.
 
-[![Muat turun Tapa untuk macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Muat turun Tapa untuk macOS (Apple Silicon)](https://img.shields.io/badge/Muat_turun_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Muat turun Tapa untuk macOS (Intel)](https://img.shields.io/badge/Muat_turun_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Muat turun Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: ditandatangani dan dinotarisasi oleh Apple, untuk macOS 14 atau lebih baharu pada Apple Silicon dan Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): ditandatangani dan dinotarisasi oleh Apple, untuk macOS 14 atau lebih baharu pada Apple Silicon dan Intel.
 
 **Jumpa pepijat?** [Buka isu](https://github.com/sventmueller/tapa/issues/new/choose) dan nyatakan dengan shell, ejen atau program mana ia berlaku. Jika Tapa berguna kepada anda, [bintang di GitHub](https://github.com/sventmueller/tapa) membantu orang lain menemuinya.
 
-[![Edisi Rust 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 atau lebih baharu](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon dan Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit melalui objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Pemapar Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 bahasa antara muka](https://img.shields.io/badge/languages-35-4C9A2A) ![Tiada telemetri](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Ditandatangani dengan Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Lesen: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#lesen)
+[![Edisi Rust 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 atau lebih baharu](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon dan Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit melalui objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Pemapar Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 bahasa antara muka](https://img.shields.io/badge/languages-35-4C9A2A) ![Tiada telemetri](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Ditandatangani dengan Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Lesen: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#lesen)
 
 [Bahasa Indonesia](../id/README.md) · **Bahasa Melayu** · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa ialah terminal terlebih dahulu: teras VT sendiri dan pemapar Metal, tab dan
 
 ## Pemasangan
 
-**Daripada imej cakera.** Setiap keluaran ialah imej cakera, `Tapa-<version>.dmg`, dengan satu app universal untuk Apple Silicon dan Intel, ditandatangani dengan Developer ID dan dinotarisasi oleh Apple. Bukanya dan seret Tapa ke folder Aplikasi.
+**Daripada imej cakera.** Setiap keluaran mempunyai dua imej cakera, `Tapa-<version>-arm64.dmg` untuk Apple Silicon dan `Tapa-<version>-x86_64.dmg` untuk Intel, kedua-duanya ditandatangani dengan Developer ID dan dinotarisasi oleh Apple. Buka yang sesuai untuk Mac anda dan seret Tapa ke folder Aplikasi.
 
-**Dengan Homebrew.** Cask dalam tap tersendiri memasang imej cakera yang sama:
+**Dengan Homebrew.** Cask dalam tap tersendiri memasang imej cakera untuk pemproses Mac anda:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Masalah keselamatan dilaporkan secara peribadi, lihat [SECURITY.md](../../../SEC
 
 ## Untuk pembangun
 
-Anda memerlukan macOS 14 atau lebih baharu dengan Xcode Command Line Tools, Rust seperti yang dinamakan oleh `rust-toolchain.toml` (rustup dengan kedua-dua sasaran Mac untuk binaan universal), salinan checkout [splat](https://github.com/sventmueller/splat) dan [lowspeak](https://github.com/sventmueller/lowspeak) di sebelah repositori ini (`../splat`, `../lowspeak`), dan cmake untuk binaan dengan perencanaan. Tapa juga memerlukan checkout [dango](https://github.com/sventmueller/dango) di sebelah repositori ini (`../dango`), tempat crate yang dikongsinya dengan Dango berada.
+Anda memerlukan macOS 14 atau lebih baharu dengan Xcode Command Line Tools, Rust seperti yang dinamakan oleh `rust-toolchain.toml` (rustup dengan kedua-dua sasaran Mac untuk binaan keluaran), salinan checkout [splat](https://github.com/sventmueller/splat) dan [lowspeak](https://github.com/sventmueller/lowspeak) di sebelah repositori ini (`../splat`, `../lowspeak`), dan cmake untuk binaan dengan perencanaan. Tapa juga memerlukan checkout [dango](https://github.com/sventmueller/dango) di sebelah repositori ini (`../dango`), tempat crate yang dikongsinya dengan Dango berada.
 
 | Arahan | Fungsinya |
 |---|---|
@@ -298,7 +298,7 @@ Anda memerlukan macOS 14 atau lebih baharu dengan Xcode Command Line Tools, Rust
 | `make esctest`, `make vttest` | menjalankan esctest dan vttest terhadap kedua-dua teras dalam app |
 | `make perf` | penanda aras berbanding Ghostty berversi tetap; hanya bermakna pada Mac yang melahu |
 | `make fuzz` | sasaran fuzzing dengan cargo-fuzz |
-| `make release` | larian percubaan keluaran: app universal dengan perencanaan, imej cakeranya, suapan kemas kini dan cask dalam `target/release-dry-run`; tidak menghantar apa-apa ke mana-mana |
+| `make release` | larian percubaan keluaran: app untuk kedua-dua pemproses dengan perencanaan, imej cakera masing-masing, suapan kemas kini dan cask dalam `target/release-dry-run`; tidak menghantar apa-apa ke mana-mana |
 | `make release-notarized` | versi semasa yang ditandatangani dengan Developer ID, dinotarisasi oleh Apple dan di-staple, ke dalam `dist/`; `Cargo.toml` tidak berubah |
 | `make deploy` | menotarisasi versi seterusnya, meng-commit `Cargo.toml`, memuat naik draf keluaran, mem-push `main` dan tag, kemudian menerbitkan keluaran itu; lihat [docs/development.md](../../../docs/development.md#deploy) |
 

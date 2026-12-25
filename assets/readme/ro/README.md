@@ -6,13 +6,13 @@
 
 Tapa este în primul rând un terminal: propriul nucleu VT și un motor de randare Metal, file și împărțiri native macOS, un terminal rapid care apare cu o singură scurtătură, integrare cu shell-ul cu blocuri de comenzi și, dacă doriți, un câmp de introducere cu sugestii în stilul Warp. În jurul acestora, Tapa a devenit sora mai mică a lui [Dango](https://github.com/sventmueller/dango): o bară laterală cu spații de lucru, câte unul pentru fiecare dosar de proiect, fiecare cu terminalele sale, file de agent pentru Claude, Codex, OpenCode, Antigravity și alți agenți ACP, file de browser, un editor cu o listă de fișiere și un panou Git, precum și o previzualizare Markdown de la [Splat](https://github.com/sventmueller/splat), cu formule și diagrame. Nimic din ce configurează un dosar de proiect nu rulează până nu acordați încredere spațiului său de lucru. Tapa este scris în Rust pe controale AppKit autentice, vorbește 35 de limbi, nu cere niciun cont și nu are telemetrie.
 
-[![Descărcați Tapa pentru macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Descărcați Tapa pentru macOS (Apple Silicon)](https://img.shields.io/badge/Desc%C4%83rca%C8%9Bi_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Descărcați Tapa pentru macOS (Intel)](https://img.shields.io/badge/Desc%C4%83rca%C8%9Bi_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Descărcați Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: semnat și notarizat de Apple, pentru macOS 14 sau mai nou, pe Apple Silicon și Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): semnate și notarizate de Apple, pentru macOS 14 sau o versiune ulterioară pe Apple Silicon și Intel.
 
 **Ați găsit o eroare?** [Deschideți un issue](https://github.com/sventmueller/tapa/issues/new/choose) și spuneți cu ce shell, cu ce agent sau cu ce program s-a întâmplat. Dacă Tapa vă este util, o [stea pe GitHub](https://github.com/sventmueller/tapa) îi ajută pe alții să îl găsească.
 
-[![Rust, ediția 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 sau mai nou](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon și Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit prin objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Motor de randare Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 de limbi de interfață](https://img.shields.io/badge/languages-35-4C9A2A) ![Fără telemetrie](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Semnat cu Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licență: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licență)
+[![Rust, ediția 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 sau mai nou](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon și Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit prin objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Motor de randare Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 de limbi de interfață](https://img.shields.io/badge/languages-35-4C9A2A) ![Fără telemetrie](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Semnat cu Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Licență: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#licență)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · **Română** · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa este în primul rând un terminal: propriul nucleu VT și un motor de randa
 
 ## Instalare
 
-**Din imaginea de disc.** Fiecare versiune este o imagine de disc, `Tapa-<version>.dmg`, cu o singură aplicație universală pentru Apple Silicon și Intel, semnată cu un Developer ID și notarizată de Apple. Deschideți-o și trageți Tapa în dosarul Aplicații.
+**Din imaginea de disc.** Fiecare versiune are două imagini de disc, `Tapa-<version>-arm64.dmg` pentru Apple Silicon și `Tapa-<version>-x86_64.dmg` pentru Intel, ambele semnate cu un Developer ID și notarizate de Apple. Deschideți-o pe cea pentru Mac-ul dvs. și trageți Tapa în dosarul Aplicații.
 
-**Cu Homebrew.** Cask-ul dintr-un tap propriu instalează aceeași imagine de disc:
+**Cu Homebrew.** Cask-ul dintr-un tap propriu instalează imaginea de disc pentru procesorul Mac-ului dvs.:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Problemele de securitate se raportează în privat, vedeți [SECURITY.md](../../
 
 ## Pentru dezvoltatori
 
-Aveți nevoie de macOS 14 sau mai nou cu Command Line Tools pentru Xcode, Rust așa cum îl indică `rust-toolchain.toml` (rustup cu ambele ținte Mac pentru compilarea universală), copii ale [splat](https://github.com/sventmueller/splat) și [lowspeak](https://github.com/sventmueller/lowspeak) alături de aceasta (`../splat`, `../lowspeak`) și cmake pentru compilările cu dictare. Tapa are nevoie și de o copie a [dango](https://github.com/sventmueller/dango) lângă aceasta (`../dango`), unde se află crate-urile pe care le împarte cu Dango.
+Aveți nevoie de macOS 14 sau mai nou cu Command Line Tools pentru Xcode, Rust așa cum îl indică `rust-toolchain.toml` (rustup cu ambele ținte Mac pentru compilarea de lansare), copii ale [splat](https://github.com/sventmueller/splat) și [lowspeak](https://github.com/sventmueller/lowspeak) alături de aceasta (`../splat`, `../lowspeak`) și cmake pentru compilările cu dictare. Tapa are nevoie și de o copie a [dango](https://github.com/sventmueller/dango) lângă aceasta (`../dango`), unde se află crate-urile pe care le împarte cu Dango.
 
 | Comandă | Ce face |
 |---|---|
@@ -298,7 +298,7 @@ Aveți nevoie de macOS 14 sau mai nou cu Command Line Tools pentru Xcode, Rust a
 | `make esctest`, `make vttest` | rulează esctest și vttest pe ambele nuclee din aplicație |
 | `make perf` | testul de performanță față de o versiune fixată a Ghostty; relevant doar pe un Mac inactiv |
 | `make fuzz` | țintele de fuzzing cu cargo-fuzz |
-| `make release` | o rulare de probă a lansării: aplicația universală cu dictare, imaginea ei de disc, fluxul de actualizări și cask-ul în `target/release-dry-run`; nu trimite nimic nicăieri |
+| `make release` | o rulare de probă a lansării: aplicațiile cu dictare pentru ambele procesoare, imaginile lor de disc, fluxul de actualizări și cask-ul în `target/release-dry-run`; nu trimite nimic nicăieri |
 | `make release-notarized` | versiunea curentă semnată cu Developer ID, notarizată de Apple și cu tichetul atașat (staple), în `dist/`; `Cargo.toml` rămâne neschimbat |
 | `make deploy` | notarizează versiunea următoare, face commit pentru `Cargo.toml`, încarcă lansarea ca ciornă, face push pentru `main` și pentru etichetă, apoi publică lansarea; vedeți [docs/development.md](../../../docs/development.md#deploy) |
 

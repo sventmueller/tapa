@@ -2036,6 +2036,7 @@ dependencies = [
  "ide-agent",
  "ide-agent-host",
  "ide-core",
+ "ide-process",
  "ide-remote",
  "ide-session",
  "ide-thread",

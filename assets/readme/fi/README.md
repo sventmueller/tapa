@@ -6,13 +6,13 @@
 
 Tapa on ennen kaikkea pääte: oma VT-ydin ja Metal-renderöijä, natiivit macOS-välilehdet ja -jaot, pikapääte, joka liukuu esiin yhdellä näppäinoikotiellä, komentotulkki-integraatio komentolohkoineen ja valinnainen syötekenttä Warpin tyylisine ehdotuksineen. Sen ympärille Tapa on kasvanut [Dangon](https://github.com/sventmueller/dango) pikkusiskoksi: sivupalkki täynnä työtiloja, yksi kutakin projektikansiota kohden, jokaisessa omat päätteensä, agenttivälilehdet Claudelle, Codexille, OpenCodelle, Antigravitylle ja muille ACP-agenteille, selainvälilehdet, editori tiedostoluetteloineen ja Git-paneeleineen sekä [Splatin](https://github.com/sventmueller/splat) Markdown-esikatselu kaavoineen ja kaavioineen. Mitään, minkä projektikansio määrittää, ei suoriteta ennen kuin luotat sen työtilaan. Tapa on kirjoitettu Rustilla aidoilla AppKit-säätimillä, puhuu 35 kieltä, ei tarvitse tiliä eikä sisällä telemetriaa.
 
-[![Lataa Tapa macOS:lle](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Lataa Tapa macOS:lle (Apple Silicon)](https://img.shields.io/badge/Lataa_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Lataa Tapa macOS:lle (Intel)](https://img.shields.io/badge/Lataa_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Lataa Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: allekirjoitettu ja Applen notarisoima, macOS 14:lle tai uudemmalle Apple Silicon- ja Intel-Maceissa.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): allekirjoitetut ja Applen notarisoimat, macOS 14:lle tai uudemmalle Apple Silicon- ja Intel-Maceissa.
 
 **Löysitkö virheen?** [Avaa issue](https://github.com/sventmueller/tapa/issues/new/choose) ja kerro, millä komentotulkilla, millä agentilla tai millä ohjelmalla se tapahtui. Jos Tapa on sinulle hyödyllinen, [tähti GitHubissa](https://github.com/sventmueller/tapa) auttaa muita löytämään sen.
 
-[![Rust 2024 -versio](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 tai uudempi](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon ja Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit objc2:n kautta](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal-renderöijä](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 käyttöliittymäkieltä](https://img.shields.io/badge/languages-35-4C9A2A) ![Ei telemetriaa](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Allekirjoitettu Hardened Runtimella](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Lisenssi: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#lisenssi)
+[![Rust 2024 -versio](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 tai uudempi](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon ja Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit objc2:n kautta](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal-renderöijä](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 käyttöliittymäkieltä](https://img.shields.io/badge/languages-35-4C9A2A) ![Ei telemetriaa](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Allekirjoitettu Hardened Runtimella](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Lisenssi: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#lisenssi)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · **Suomi** · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa on ennen kaikkea pääte: oma VT-ydin ja Metal-renderöijä, natiivit macOS
 
 ## Asennus
 
-**Levykuvasta.** Jokainen julkaisu on levykuva, `Tapa-<version>.dmg`, jossa on yksi universal-appi Apple Siliconille ja Intelille, allekirjoitettu Developer ID:llä ja Applen notarisoima. Avaa se ja vedä Tapa Ohjelmat-kansioon.
+**Levykuvasta.** Jokaisessa julkaisussa on kaksi levykuvaa, `Tapa-<version>-arm64.dmg` Apple Siliconille ja `Tapa-<version>-x86_64.dmg` Intelille, molemmat Developer ID:llä allekirjoitettuja ja Applen notarisoimia. Avaa omalle Macillesi sopiva ja vedä Tapa Ohjelmat-kansioon.
 
-**Homebrew'lla.** Oman tapin cask asentaa saman levykuvan:
+**Homebrew'lla.** Oman tapin cask asentaa Macisi suorittimelle sopivan levykuvan:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Tietoturvaongelmat ilmoitetaan yksityisesti, katso [SECURITY.md](../../../SECURI
 
 ## Kehittäjille
 
-Tarvitset macOS 14:n tai uudemman Xcode Command Line Toolsin kanssa, Rustin sellaisena kuin `rust-toolchain.toml` sen nimeää (rustup molemmilla Mac-kohteilla universal-käännöstä varten), [splatin](https://github.com/sventmueller/splat) ja [lowspeakin](https://github.com/sventmueller/lowspeak) työkopiot tämän viereen (`../splat`, `../lowspeak`) ja cmaken sanelun sisältäviä käännöksiä varten. Tapa tarvitsee lisäksi checkoutin repositoriosta [dango](https://github.com/sventmueller/dango) tämän viereen (`../dango`), sillä siellä ovat cratet, jotka se jakaa Dangon kanssa.
+Tarvitset macOS 14:n tai uudemman Xcode Command Line Toolsin kanssa, Rustin sellaisena kuin `rust-toolchain.toml` sen nimeää (rustup molemmilla Mac-kohteilla julkaisukäännöstä varten), [splatin](https://github.com/sventmueller/splat) ja [lowspeakin](https://github.com/sventmueller/lowspeak) työkopiot tämän viereen (`../splat`, `../lowspeak`) ja cmaken sanelun sisältäviä käännöksiä varten. Tapa tarvitsee lisäksi checkoutin repositoriosta [dango](https://github.com/sventmueller/dango) tämän viereen (`../dango`), sillä siellä ovat cratet, jotka se jakaa Dangon kanssa.
 
 | Komento | Mitä se tekee |
 |---|---|
@@ -298,7 +298,7 @@ Tarvitset macOS 14:n tai uudemman Xcode Command Line Toolsin kanssa, Rustin sell
 | `make esctest`, `make vttest` | ajaa esctestin ja vttestin molempia ytimiä vasten apissa |
 | `make perf` | suorituskykytesti kiinnitettyä Ghostty-versiota vasten; mielekäs vain joutilaalla Macilla |
 | `make fuzz` | fuzz-kohteet cargo-fuzzilla |
-| `make release` | julkaisun kuivaharjoitus: universal-appi saneluineen, sen levykuva, päivityssyöte ja cask kansiossa `target/release-dry-run`; ei lähetä mitään minnekään |
+| `make release` | julkaisun kuivaharjoitus: apit saneluineen molemmille suorittimille, niiden levykuvat, päivityssyöte ja cask kansiossa `target/release-dry-run`; ei lähetä mitään minnekään |
 | `make release-notarized` | nykyinen versio Developer ID:llä allekirjoitettuna, Applen notarisoimana ja staplattuna kansioon `dist/`; `Cargo.toml` ei muutu |
 | `make deploy` | notarisoi seuraavan version, committaa `Cargo.toml`in, lataa julkaisuluonnoksen, pushaa `main`-haaran ja tagin ja julkaisee sitten julkaisun; katso [docs/development.md](../../../docs/development.md#deploy) |
 

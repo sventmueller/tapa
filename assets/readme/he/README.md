@@ -6,13 +6,13 @@
 
 Tapa הוא קודם כול מסוף: ליבת VT משלו ומנוע רינדור Metal, כרטיסיות ופיצולים מקוריים של macOS, מסוף מהיר שמחליק פנימה בקיצור אחד, שילוב מעטפת עם בלוקים של פקודות, ושדה קלט אופציונלי עם הצעות בסגנון Warp. סביב כל זה Tapa צמח לאחיו הקטן של [Dango](https://github.com/sventmueller/dango): סרגל צד של סביבות עבודה, אחת לכל תיקיית פרויקט, ולכל אחת המסופים שלה, כרטיסיות סוכנים ל-Claude, ל-Codex, ל-OpenCode, ל-Antigravity ולסוכני ACP אחרים, כרטיסיות דפדפן, עורך עם רשימת קבצים וחלונית Git, ותצוגה מקדימה של Markdown מבית [Splat](https://github.com/sventmueller/splat) עם נוסחאות ותרשימים. שום דבר שתיקיית פרויקט מגדירה לא רץ עד שאתם נותנים אמון בסביבת העבודה שלה. Tapa כתוב ב-Rust על רכיבי AppKit אמיתיים, זמין ב-35 שפות, לא דורש חשבון ואין בו טלמטריה.
 
-[![הורדת Tapa ל-macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![הורדת Tapa ל-macOS (Apple Silicon)](https://img.shields.io/badge/%D7%94%D7%95%D7%A8%D7%93%D7%AA_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![הורדת Tapa ל-macOS (Intel)](https://img.shields.io/badge/%D7%94%D7%95%D7%A8%D7%93%D7%AA_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[הורדת Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: חתום ומאושר (notarized) על ידי Apple, ל-macOS 14 ואילך, ב-Apple Silicon וב-Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): חתומים ומאושרים (notarized) על ידי Apple, ל-macOS 14 ואילך ב-Apple Silicon וב-Intel.
 
 **מצאתם באג?** אפשר [לפתוח issue](https://github.com/sventmueller/tapa/issues/new/choose) ולציין באיזו מעטפת, באיזה סוכן או באיזו תוכנית זה קרה. אם Tapa מועיל לכם, [כוכב ב-GitHub](https://github.com/sventmueller/tapa) עוזר לאחרים למצוא אותו.
 
-[![מהדורת Rust 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 ואילך](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![אוניברסלי: Apple Silicon ו-Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit דרך objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![מנוע רינדור Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 שפות ממשק](https://img.shields.io/badge/languages-35-4C9A2A) ![ללא טלמטריה](https://img.shields.io/badge/telemetry-none-4C9A2A) ![חתום עם Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![רישיון: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#רישיון)
+[![מהדורת Rust 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 ואילך](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon ו-Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit דרך objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![מנוע רינדור Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 שפות ממשק](https://img.shields.io/badge/languages-35-4C9A2A) ![ללא טלמטריה](https://img.shields.io/badge/telemetry-none-4C9A2A) ![חתום עם Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![רישיון: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#רישיון)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · **עברית**‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa הוא קודם כול מסוף: ליבת VT משלו ומנוע רינדו
 
 ## התקנה
 
-**מתמונת הדיסק.** כל גירסה היא תמונת דיסק, `Tapa-<version>.dmg`, עם יישום אוניברסלי אחד ל-Apple Silicon ול-Intel, חתום עם Developer ID ומאושר (notarized) על ידי Apple. יש לפתוח אותה ולגרור את Tapa אל תיקיית היישומים (Applications).
+**מתמונת הדיסק.** לכל גירסה שתי תמונות דיסק, `Tapa-<version>-arm64.dmg` ל-Apple Silicon ו-`Tapa-<version>-x86_64.dmg` ל-Intel, שתיהן חתומות עם Developer ID ומאושרות (notarized) על ידי Apple. יש לפתוח את זו שמתאימה ל-Mac שלך ולגרור את Tapa אל תיקיית היישומים (Applications).
 
-**עם Homebrew.** ה-cask, שנמצא ב-tap נפרד, מתקין את אותה תמונת דיסק:
+**עם Homebrew.** ה-cask, שנמצא ב-tap נפרד, מתקין את תמונת הדיסק המתאימה למעבד של ה-Mac שלך:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Tapa עוקב אחרי סדר השפות ב-**הגדרות המערכת › כל
 
 ## למפתחים
 
-נדרשים macOS 14 ואילך עם Xcode Command Line Tools, ‏Rust כפי ש-`rust-toolchain.toml` מציין (rustup עם שני יעדי ה-Mac לבנייה האוניברסלית), עותקים של [splat](https://github.com/sventmueller/splat) ושל [lowspeak](https://github.com/sventmueller/lowspeak) לצד המאגר הזה (`../splat`, `../lowspeak`), ו-cmake לבנייה עם הכתבה. Tapa צריך גם עותק של [dango](https://github.com/sventmueller/dango) לצד זה (`../dango`), שם נמצאים ה-crates שהוא חולק עם Dango.
+נדרשים macOS 14 ואילך עם Xcode Command Line Tools, ‏Rust כפי ש-`rust-toolchain.toml` מציין (rustup עם שני יעדי ה-Mac לבניית השחרור), עותקים של [splat](https://github.com/sventmueller/splat) ושל [lowspeak](https://github.com/sventmueller/lowspeak) לצד המאגר הזה (`../splat`, `../lowspeak`), ו-cmake לבנייה עם הכתבה. Tapa צריך גם עותק של [dango](https://github.com/sventmueller/dango) לצד זה (`../dango`), שם נמצאים ה-crates שהוא חולק עם Dango.
 
 | פקודה | מה היא עושה |
 |---|---|
@@ -298,7 +298,7 @@ Tapa עוקב אחרי סדר השפות ב-**הגדרות המערכת › כל
 | `make esctest`, `make vttest` | מריצה את esctest ואת vttest מול שתי הליבות ביישום |
 | `make perf` | מדד הביצועים מול Ghostty בגירסה מקובעת; משמעותי רק ב-Mac במצב סרק |
 | `make fuzz` | יעדי ה-fuzzing עם cargo-fuzz |
-| `make release` | הרצת ניסיון של השחרור: היישום האוניברסלי עם הכתבה, תמונת הדיסק שלו, פיד העדכונים וה-cask ב-`target/release-dry-run`; לא שולחת דבר לשום מקום |
+| `make release` | הרצת ניסיון של השחרור: היישומים לשני המעבדים עם הכתבה, תמונות הדיסק שלהם, פיד העדכונים וה-cask ב-`target/release-dry-run`; לא שולחת דבר לשום מקום |
 | `make release-notarized` | הגירסה הנוכחית, חתומה עם Developer ID, מאושרת (notarized) על ידי Apple ומוצמדת (stapled), אל `dist/`; הקובץ `Cargo.toml` לא משתנה |
 | `make deploy` | מאשרת (notarize) את הגירסה הבאה, מבצעת commit ל-`Cargo.toml`, מעלה טיוטת שחרור, דוחפת את `main` ואת התג ואז מפרסמת את השחרור; ראו [docs/development.md](../../../docs/development.md#deploy) |
 

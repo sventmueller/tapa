@@ -6,13 +6,13 @@
 
 Tapa เป็นเทอร์มินัลก่อนสิ่งอื่น: มีแกน VT ของตัวเองและตัวเรนเดอร์ Metal มีแถบและการแบ่งบานแบบเนทีฟของ macOS มีเทอร์มินัลด่วนที่เลื่อนเข้ามาด้วยปุ่มลัดเดียว มีการผสานรวมเชลล์พร้อมบล็อกคำสั่ง และมีช่องป้อนข้อมูลที่เลือกใช้ได้พร้อมคำแนะนำในสไตล์ Warp รอบๆ สิ่งเหล่านี้ Tapa เติบโตจนเป็นน้องของ [Dango](https://github.com/sventmueller/dango): แถบด้านข้างของพื้นที่ทำงาน หนึ่งแห่งต่อหนึ่งโฟลเดอร์โปรเจกต์ แต่ละแห่งมีเทอร์มินัลของตัวเอง แถบเอเจนต์สำหรับ Claude, Codex, OpenCode, Antigravity และเอเจนต์ ACP อื่นๆ แถบเบราว์เซอร์ ตัวแก้ไขพร้อมรายการไฟล์และแผง Git และการแสดงตัวอย่าง Markdown จาก [Splat](https://github.com/sventmueller/splat) พร้อมสูตรและแผนภาพ สิ่งที่โฟลเดอร์โปรเจกต์กำหนดค่าไว้จะไม่ทำงานจนกว่าคุณจะเชื่อถือพื้นที่ทำงานของโฟลเดอร์นั้น Tapa เขียนด้วย Rust บนตัวควบคุม AppKit แท้ รองรับ 35 ภาษา ไม่ต้องใช้บัญชี และไม่มีการเก็บข้อมูลการใช้งาน
 
-[![ดาวน์โหลด Tapa สำหรับ macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![ดาวน์โหลด Tapa สำหรับ macOS (Apple Silicon)](https://img.shields.io/badge/%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B9%82%E0%B8%AB%E0%B8%A5%E0%B8%94_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![ดาวน์โหลด Tapa สำหรับ macOS (Intel)](https://img.shields.io/badge/%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B9%82%E0%B8%AB%E0%B8%A5%E0%B8%94_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[ดาวน์โหลด Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: ลงนามและผ่านการรับรองโดย Apple สำหรับ macOS 14 ขึ้นไป บน Apple Silicon และ Intel
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): ลงนามและผ่านการรับรองโดย Apple สำหรับ macOS 14 ขึ้นไป บน Apple Silicon และ Intel
 
 **พบข้อบกพร่องหรือไม่** โปรด[เปิด issue](https://github.com/sventmueller/tapa/issues/new/choose) และบอกว่าเกิดขึ้นกับเชลล์ใด เอเจนต์ใด หรือโปรแกรมใด หาก Tapa มีประโยชน์กับคุณ [การกดดาวบน GitHub](https://github.com/sventmueller/tapa) จะช่วยให้ผู้อื่นพบ Tapa
 
-[![Rust รุ่น 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 ขึ้นไป](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon และ Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit ผ่าน objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![ตัวเรนเดอร์ Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![อินเทอร์เฟซ 35 ภาษา](https://img.shields.io/badge/languages-35-4C9A2A) ![ไม่มีการเก็บข้อมูลการใช้งาน](https://img.shields.io/badge/telemetry-none-4C9A2A) ![ลงนามพร้อม Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![สัญญาอนุญาต: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#สัญญาอนุญาต)
+[![Rust รุ่น 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 ขึ้นไป](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon และ Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit ผ่าน objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![ตัวเรนเดอร์ Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![อินเทอร์เฟซ 35 ภาษา](https://img.shields.io/badge/languages-35-4C9A2A) ![ไม่มีการเก็บข้อมูลการใช้งาน](https://img.shields.io/badge/telemetry-none-4C9A2A) ![ลงนามพร้อม Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![สัญญาอนุญาต: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#สัญญาอนุญาต)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · **ไทย** · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa เป็นเทอร์มินัลก่อนสิ่งอื่
 
 ## การติดตั้ง
 
-**จากดิสก์อิมเมจ** แต่ละรุ่นเผยแพร่เป็นดิสก์อิมเมจ `Tapa-<version>.dmg` ที่มีแอป Universal หนึ่งตัวสำหรับ Apple Silicon และ Intel ลงนามด้วย Developer ID และผ่านการรับรองโดย Apple เปิดไฟล์แล้วลาก Tapa ไปวางบนโฟลเดอร์แอปพลิเคชัน
+**จากดิสก์อิมเมจ** แต่ละรุ่นมีดิสก์อิมเมจสองไฟล์ คือ `Tapa-<version>-arm64.dmg` สำหรับ Apple Silicon และ `Tapa-<version>-x86_64.dmg` สำหรับ Intel ทั้งสองไฟล์ลงนามด้วย Developer ID และผ่านการรับรองโดย Apple เปิดไฟล์ที่ตรงกับ Mac ของคุณแล้วลาก Tapa ไปวางบนโฟลเดอร์แอปพลิเคชัน
 
-**ผ่าน Homebrew** cask ที่อยู่ใน tap ของตัวเองจะติดตั้งดิสก์อิมเมจเดียวกันนี้:
+**ผ่าน Homebrew** cask ที่อยู่ใน tap ของตัวเองจะติดตั้งดิสก์อิมเมจที่ตรงกับโปรเซสเซอร์ของ Mac ของคุณ:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Tapa ทำตามลำดับภาษาใน **การตั้งค
 
 ## สำหรับนักพัฒนา
 
-คุณต้องมี macOS 14 ขึ้นไปพร้อม Xcode Command Line Tools, Rust ตามที่ `rust-toolchain.toml` ระบุ (rustup พร้อมเป้าหมาย Mac ทั้งสองแบบสำหรับบิลด์ Universal) สำเนาของ [splat](https://github.com/sventmueller/splat) และ [lowspeak](https://github.com/sventmueller/lowspeak) ที่อยู่ข้างที่เก็บนี้ (`../splat`, `../lowspeak`) และ cmake สำหรับบิลด์ที่มีการป้อนตามคำบอก Tapa ยังต้องมี checkout ของ [dango](https://github.com/sventmueller/dango) อยู่ข้างกัน (`../dango`) ด้วย เพราะ crate ที่ใช้ร่วมกับ Dango อยู่ที่นั่น
+คุณต้องมี macOS 14 ขึ้นไปพร้อม Xcode Command Line Tools, Rust ตามที่ `rust-toolchain.toml` ระบุ (rustup พร้อมเป้าหมาย Mac ทั้งสองแบบสำหรับบิลด์สำหรับเผยแพร่) สำเนาของ [splat](https://github.com/sventmueller/splat) และ [lowspeak](https://github.com/sventmueller/lowspeak) ที่อยู่ข้างที่เก็บนี้ (`../splat`, `../lowspeak`) และ cmake สำหรับบิลด์ที่มีการป้อนตามคำบอก Tapa ยังต้องมี checkout ของ [dango](https://github.com/sventmueller/dango) อยู่ข้างกัน (`../dango`) ด้วย เพราะ crate ที่ใช้ร่วมกับ Dango อยู่ที่นั่น
 
 | คำสั่ง | ทำอะไร |
 |---|---|
@@ -298,7 +298,7 @@ Tapa ทำตามลำดับภาษาใน **การตั้งค
 | `make esctest`, `make vttest` | รัน esctest และ vttest กับทั้งสองแกนในแอป |
 | `make perf` | การวัดประสิทธิภาพเทียบกับ Ghostty รุ่นที่ตรึงไว้ มีความหมายเฉพาะบน Mac ที่ว่างอยู่ |
 | `make fuzz` | เป้าหมาย fuzz ด้วย cargo-fuzz |
-| `make release` | การทดลองเผยแพร่แบบไม่ส่งจริง: แอป Universal พร้อมการป้อนตามคำบอก ดิสก์อิมเมจ ฟีดอัปเดต และ cask ใน `target/release-dry-run` โดยไม่ส่งสิ่งใดออกไปที่ใดเลย |
+| `make release` | การทดลองเผยแพร่แบบไม่ส่งจริง: แอปสำหรับโปรเซสเซอร์ทั้งสองแบบพร้อมการป้อนตามคำบอก ดิสก์อิมเมจของแต่ละแอป ฟีดอัปเดต และ cask ใน `target/release-dry-run` โดยไม่ส่งสิ่งใดออกไปที่ใดเลย |
 | `make release-notarized` | รุ่นปัจจุบันที่ลงนามด้วย Developer ID ผ่านการรับรองโดย Apple และ staple แล้ว ไว้ใน `dist/` โดยไม่เปลี่ยน `Cargo.toml` |
 | `make deploy` | ส่งรุ่นถัดไปให้ Apple รับรอง commit ไฟล์ `Cargo.toml` อัปโหลดรุ่นเผยแพร่ฉบับร่าง push `main` และแท็ก แล้วจึงเผยแพร่รุ่นนั้น ดู [docs/development.md](../../../docs/development.md#deploy) |
 

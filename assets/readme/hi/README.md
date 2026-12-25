@@ -6,13 +6,13 @@
 
 Tapa सबसे पहले एक टर्मिनल है: अपना VT कोर और Metal रेंडरर, macOS के नेटिव टैब और विभाजन, एक शॉर्टकट से स्लाइड होकर आने वाला क्विक टर्मिनल, कमांड ब्लॉक के साथ शेल इंटीग्रेशन, और Warp की शैली में सुझावों वाला एक वैकल्पिक इनपुट फ़ील्ड। इसके इर्द-गिर्द Tapa बढ़कर [Dango](https://github.com/sventmueller/dango) की छोटी बहन बन गया: वर्कस्पेस का एक साइडबार, हर प्रोजेक्ट फ़ोल्डर के लिए एक, और हर वर्कस्पेस में उसके टर्मिनल, Claude, Codex, OpenCode, Antigravity और दूसरे ACP एजेंट के लिए एजेंट टैब, ब्राउज़र टैब, फ़ाइल सूची और Git पैनल वाला एडिटर, और [Splat](https://github.com/sventmueller/splat) का Markdown प्रीव्यू, सूत्रों और डायग्राम के साथ। कोई प्रोजेक्ट फ़ोल्डर जो कुछ भी कॉन्फ़िगर करता है, वह तब तक नहीं चलता जब तक आप उसके वर्कस्पेस पर भरोसा नहीं करते। Tapa Rust में, असली AppKit कंट्रोल पर लिखा गया है, 35 भाषाएँ बोलता है, उसे किसी खाते की ज़रूरत नहीं है और उसमें कोई टेलीमेट्री नहीं है।
 
-[![macOS के लिए Tapa डाउनलोड करें](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![macOS के लिए Tapa डाउनलोड करें (Apple Silicon)](https://img.shields.io/badge/Tapa_%E0%A4%A1%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A4%B2%E0%A5%8B%E0%A4%A1_%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![macOS के लिए Tapa डाउनलोड करें (Intel)](https://img.shields.io/badge/Tapa_%E0%A4%A1%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A4%B2%E0%A5%8B%E0%A4%A1_%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Tapa.dmg डाउनलोड करें](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: साइन की गई और Apple द्वारा नोटराइज़ की गई डिस्क इमेज, Apple Silicon और Intel पर macOS 14 या उसके बाद के लिए।
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): साइन की गई और Apple द्वारा नोटराइज़ की गई डिस्क इमेज, Apple Silicon और Intel पर macOS 14 या उसके बाद के लिए।
 
 **कोई बग मिला?** [एक issue खोलिए](https://github.com/sventmueller/tapa/issues/new/choose) और बताइए कि यह किस शेल, किस एजेंट या किस प्रोग्राम के साथ हुआ। अगर Tapa आपके काम का है, तो [GitHub पर एक स्टार](https://github.com/sventmueller/tapa) दूसरों को इसे ढूँढने में मदद करता है।
 
-[![Rust 2024 एडिशन](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 या उसके बाद](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![यूनिवर्सल: Apple Silicon और Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![objc2 के ज़रिए AppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal रेंडरर](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 इंटरफ़ेस भाषाएँ](https://img.shields.io/badge/languages-35-4C9A2A) ![कोई टेलीमेट्री नहीं](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtime के साथ साइन किया हुआ](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![लाइसेंस: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#लाइसेंस)
+[![Rust 2024 एडिशन](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 या उसके बाद](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon और Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![objc2 के ज़रिए AppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal रेंडरर](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 इंटरफ़ेस भाषाएँ](https://img.shields.io/badge/languages-35-4C9A2A) ![कोई टेलीमेट्री नहीं](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtime के साथ साइन किया हुआ](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![लाइसेंस: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#लाइसेंस)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · **हिन्दी** · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa सबसे पहले एक टर्मिनल है: अपना
 
 ## इंस्टॉलेशन
 
-**डिस्क इमेज से।** हर रिलीज़ एक डिस्क इमेज है, `Tapa-<version>.dmg`, जिसमें Apple Silicon और Intel के लिए एक यूनिवर्सल ऐप है, Developer ID से साइन किया हुआ और Apple द्वारा नोटराइज़ किया हुआ। इसे खोलिए और Tapa को ऐप्लिकेशन फ़ोल्डर पर ड्रैग कीजिए।
+**डिस्क इमेज से।** हर रिलीज़ में दो डिस्क इमेज होती हैं, Apple Silicon के लिए `Tapa-<version>-arm64.dmg` और Intel के लिए `Tapa-<version>-x86_64.dmg`, दोनों Developer ID से साइन की हुई और Apple द्वारा नोटराइज़ की हुई। अपने Mac वाली इमेज खोलिए और Tapa को ऐप्लिकेशन फ़ोल्डर पर ड्रैग कीजिए।
 
-**Homebrew से।** अपने अलग tap में रखा cask वही डिस्क इमेज इंस्टॉल करता है:
+**Homebrew से।** अपने अलग tap में रखा cask आपके Mac के प्रोसेसर वाली डिस्क इमेज इंस्टॉल करता है:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Tapa **सिस्टम सेटिंग › सामान्य › भ�
 
 ## डेवलपर्स के लिए
 
-आपको Xcode Command Line Tools के साथ macOS 14 या उसके बाद, `rust-toolchain.toml` में बताया गया Rust (यूनिवर्सल बिल्ड के लिए दोनों Mac टार्गेट के साथ rustup), इस रिपॉज़िटरी के बगल में [splat](https://github.com/sventmueller/splat) और [lowspeak](https://github.com/sventmueller/lowspeak) की कॉपियाँ (`../splat`, `../lowspeak`), और डिक्टेशन वाले बिल्ड के लिए cmake चाहिए। Tapa को इसके बगल में [dango](https://github.com/sventmueller/dango) का एक checkout (`../dango`) भी चाहिए, क्योंकि Dango के साथ साझा किए जाने वाले crates वहीं रहते हैं।
+आपको Xcode Command Line Tools के साथ macOS 14 या उसके बाद, `rust-toolchain.toml` में बताया गया Rust (रिलीज़ बिल्ड के लिए दोनों Mac टार्गेट के साथ rustup), इस रिपॉज़िटरी के बगल में [splat](https://github.com/sventmueller/splat) और [lowspeak](https://github.com/sventmueller/lowspeak) की कॉपियाँ (`../splat`, `../lowspeak`), और डिक्टेशन वाले बिल्ड के लिए cmake चाहिए। Tapa को इसके बगल में [dango](https://github.com/sventmueller/dango) का एक checkout (`../dango`) भी चाहिए, क्योंकि Dango के साथ साझा किए जाने वाले crates वहीं रहते हैं।
 
 | कमांड | क्या करता है |
 |---|---|
@@ -298,7 +298,7 @@ Tapa **सिस्टम सेटिंग › सामान्य › भ�
 | `make esctest`, `make vttest` | ऐप में दोनों कोर पर esctest और vttest चलाता है |
 | `make perf` | पिन किए गए Ghostty के मुक़ाबले बेंचमार्क; सिर्फ़ खाली बैठे Mac पर सार्थक |
 | `make fuzz` | cargo-fuzz के साथ फ़ज़ टार्गेट |
-| `make release` | रिलीज़ का एक ड्राई रन: डिक्टेशन वाला यूनिवर्सल ऐप, उसकी डिस्क इमेज, अपडेट फ़ीड और cask `target/release-dry-run` में; कहीं कुछ नहीं भेजता |
+| `make release` | रिलीज़ का एक ड्राई रन: दोनों प्रोसेसर के लिए डिक्टेशन वाले ऐप, उनकी डिस्क इमेज, अपडेट फ़ीड और cask `target/release-dry-run` में; कहीं कुछ नहीं भेजता |
 | `make release-notarized` | मौजूदा संस्करण, Developer ID से साइन, Apple द्वारा नोटराइज़ और स्टेपल किया हुआ, `dist/` में; `Cargo.toml` नहीं बदलता |
 | `make deploy` | अगला संस्करण नोटराइज़ करता है, `Cargo.toml` कमिट करता है, एक ड्राफ़्ट रिलीज़ अपलोड करता है, `main` और टैग पुश करता है, फिर रिलीज़ प्रकाशित करता है; देखिए [docs/development.md](../../../docs/development.md#deploy) |
 

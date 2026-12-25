@@ -6,13 +6,13 @@
 
 Tapa — прежде всего терминал: собственное ядро VT и рендерер на Metal, нативные вкладки и разделение окна macOS, быстрый терминал, который выезжает по одному сочетанию клавиш, интеграция с оболочкой с блоками команд и необязательное поле ввода с подсказками в стиле Warp. Вокруг этого Tapa превратился в младшую сестру [Dango](https://github.com/sventmueller/dango): боковая панель с рабочими областями, по одной на папку проекта, и в каждой — свои терминалы, вкладки агентов для Claude, Codex, OpenCode, Antigravity и других агентов ACP, вкладки браузера, редактор со списком файлов и панелью Git, а также предварительный просмотр Markdown от [Splat](https://github.com/sventmueller/splat) с формулами и диаграммами. Ничто из того, что настраивает папка проекта, не запускается, пока вы не доверитесь её рабочей области. Tapa написан на Rust с настоящими элементами AppKit, переведён на 35 языков, не требует учётной записи и не содержит телеметрии.
 
-[![Скачать Tapa для macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Скачать Tapa для macOS (Apple Silicon)](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Скачать Tapa для macOS (Intel)](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Скачать Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: подписанный и заверенный Apple образ диска для macOS 14 и новее на Apple Silicon и Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): подписанные и заверенные Apple образы диска для macOS 14 и новее на Apple Silicon и Intel.
 
 **Нашли ошибку?** [Откройте issue](https://github.com/sventmueller/tapa/issues/new/choose) и укажите, в какой оболочке, с каким агентом или с какой программой она возникла. Если Tapa вам полезен, [звезда на GitHub](https://github.com/sventmueller/tapa) поможет другим его найти.
 
-[![Rust, редакция 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 и новее](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon и Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit через objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Рендерер Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 языков интерфейса](https://img.shields.io/badge/languages-35-4C9A2A) ![Без телеметрии](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Подписан с Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Лицензия: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#лицензия)
+[![Rust, редакция 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 и новее](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon и Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit через objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Рендерер Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 языков интерфейса](https://img.shields.io/badge/languages-35-4C9A2A) ![Без телеметрии](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Подписан с Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Лицензия: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#лицензия)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · **Русский** · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa — прежде всего терминал: собственное ядр
 
 ## Установка
 
-**Из образа диска.** Каждый выпуск — это образ диска `Tapa-<version>.dmg` с одним универсальным приложением для Apple Silicon и Intel, подписанным сертификатом Developer ID и заверенным Apple. Откройте его и перетащите Tapa в папку «Программы».
+**Из образа диска.** У каждого выпуска два образа диска: `Tapa-<version>-arm64.dmg` для Apple Silicon и `Tapa-<version>-x86_64.dmg` для Intel; оба подписаны сертификатом Developer ID и заверены Apple. Откройте образ для своего Mac и перетащите Tapa в папку «Программы».
 
-**Через Homebrew.** Cask в собственном tap устанавливает тот же образ диска:
+**Через Homebrew.** Cask в собственном tap устанавливает образ диска для процессора вашего Mac:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Tapa следует порядку языков в **Системные наст
 
 ## Для разработчиков
 
-Нужны macOS 14 или новее с Xcode Command Line Tools, Rust в версии, указанной в `rust-toolchain.toml` (rustup с обеими целями Mac для универсальной сборки), рабочие копии [splat](https://github.com/sventmueller/splat) и [lowspeak](https://github.com/sventmueller/lowspeak) рядом с этой (`../splat`, `../lowspeak`) и cmake для сборок с диктовкой. Tapa также нужна копия [dango](https://github.com/sventmueller/dango) рядом с этой (`../dango`): там лежат крейты, общие с Dango.
+Нужны macOS 14 или новее с Xcode Command Line Tools, Rust в версии, указанной в `rust-toolchain.toml` (rustup с обеими целями Mac для сборки выпуска), рабочие копии [splat](https://github.com/sventmueller/splat) и [lowspeak](https://github.com/sventmueller/lowspeak) рядом с этой (`../splat`, `../lowspeak`) и cmake для сборок с диктовкой. Tapa также нужна копия [dango](https://github.com/sventmueller/dango) рядом с этой (`../dango`): там лежат крейты, общие с Dango.
 
 | Команда | Что делает |
 |---|---|
@@ -298,7 +298,7 @@ Tapa следует порядку языков в **Системные наст
 | `make esctest`, `make vttest` | запускает esctest и vttest против обоих ядер в приложении |
 | `make perf` | бенчмарк против зафиксированной версии Ghostty; имеет смысл только на простаивающем Mac |
 | `make fuzz` | цели фаззинга с cargo-fuzz |
-| `make release` | пробный прогон выпуска: универсальное приложение с диктовкой, его образ диска, лента обновлений и cask в `target/release-dry-run`; ничего никуда не отправляет |
+| `make release` | пробный прогон выпуска: приложения с диктовкой для обоих процессоров, их образы дисков, лента обновлений и cask в `target/release-dry-run`; ничего никуда не отправляет |
 | `make release-notarized` | текущая версия, подписанная Developer ID, заверенная Apple и со скреплённым билетом, в `dist/`; `Cargo.toml` не меняется |
 | `make deploy` | заверяет следующую версию, коммитит `Cargo.toml`, загружает черновик выпуска, отправляет `main` и тег, затем публикует выпуск; см. [docs/development.md](../../../docs/development.md#deploy) |
 

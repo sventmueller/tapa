@@ -6,13 +6,13 @@
 
 El Tapa és, abans de res, un terminal: el seu propi nucli VT i un renderitzador Metal, pestanyes i divisions natives de macOS, un terminal ràpid que apareix amb una sola drecera, integració amb el shell amb blocs d’ordres i, si vols, un camp d’entrada amb suggeriments a l’estil del Warp. Al seu voltant, el Tapa s’ha convertit en la germana petita del [Dango](https://github.com/sventmueller/dango): una barra lateral d’espais de treball, un per carpeta de projecte, cadascun amb els seus terminals, pestanyes d’agent per a Claude, Codex, OpenCode, Antigravity i altres agents ACP, pestanyes de navegador, un editor amb una llista de fitxers i un panell de Git, i una previsualització de Markdown del [Splat](https://github.com/sventmueller/splat) amb fórmules i diagrames. Res del que configura una carpeta de projecte s’executa fins que confies en el seu espai de treball. El Tapa està escrit en Rust sobre controls AppKit autèntics, parla 35 idiomes, no necessita cap compte i no té telemetria.
 
-[![Descarrega el Tapa per a macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Descarrega el Tapa per a macOS (Apple Silicon)](https://img.shields.io/badge/Descarrega_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Descarrega el Tapa per a macOS (Intel)](https://img.shields.io/badge/Descarrega_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Descarrega Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: signat i notaritzat per Apple, per a macOS 14 o posterior, amb Apple Silicon i Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): signats i notaritzats per Apple, per a macOS 14 o posterior en Apple Silicon i Intel.
 
 **Has trobat un error?** [Obre una incidència](https://github.com/sventmueller/tapa/issues/new/choose) i indica amb quin shell, quin agent o quin programa ha passat. Si el Tapa et resulta útil, una [estrella a GitHub](https://github.com/sventmueller/tapa) ajuda altres persones a trobar-lo.
 
-[![Rust edició 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 o posterior](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon i Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit mitjançant objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Renderitzador Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 idiomes d’interfície](https://img.shields.io/badge/languages-35-4C9A2A) ![Sense telemetria](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Signat amb Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Llicència: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#llicència)
+[![Rust edició 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 o posterior](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon i Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit mitjançant objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Renderitzador Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 idiomes d’interfície](https://img.shields.io/badge/languages-35-4C9A2A) ![Sense telemetria](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Signat amb Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Llicència: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#llicència)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · **Català** · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ El Tapa és, abans de res, un terminal: el seu propi nucli VT i un renderitzador
 
 ## Instal·lació
 
-**Des de la imatge de disc.** Cada versió és una imatge de disc, `Tapa-<version>.dmg`, amb una app universal per a Apple Silicon i Intel, signada amb un Developer ID i notaritzada per Apple. Obre-la i arrossega el Tapa a la carpeta Aplicacions.
+**Des de la imatge de disc.** Cada versió té dues imatges de disc, `Tapa-<version>-arm64.dmg` per a Apple Silicon i `Tapa-<version>-x86_64.dmg` per a Intel, totes dues signades amb un Developer ID i notaritzades per Apple. Obre la del teu Mac i arrossega el Tapa a la carpeta Aplicacions.
 
-**Amb Homebrew.** El cask, en un tap propi, instal·la la mateixa imatge de disc:
+**Amb Homebrew.** El cask, en un tap propi, instal·la la imatge de disc per al processador del teu Mac:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Els problemes de seguretat es comuniquen en privat; mira [SECURITY.md](../../../
 
 ## Per a desenvolupadors
 
-Necessites macOS 14 o posterior amb les Command Line Tools de Xcode, Rust tal com l’indica `rust-toolchain.toml` (rustup amb els dos destins de Mac per a la compilació universal), còpies de [splat](https://github.com/sventmueller/splat) i [lowspeak](https://github.com/sventmueller/lowspeak) al costat d’aquesta (`../splat`, `../lowspeak`), i cmake per a les compilacions amb dictat. Tapa també necessita una còpia de [dango](https://github.com/sventmueller/dango) al costat d’aquesta (`../dango`), on viuen els crates que comparteix amb Dango.
+Necessites macOS 14 o posterior amb les Command Line Tools de Xcode, Rust tal com l’indica `rust-toolchain.toml` (rustup amb els dos destins de Mac per a la compilació de publicació), còpies de [splat](https://github.com/sventmueller/splat) i [lowspeak](https://github.com/sventmueller/lowspeak) al costat d’aquesta (`../splat`, `../lowspeak`), i cmake per a les compilacions amb dictat. Tapa també necessita una còpia de [dango](https://github.com/sventmueller/dango) al costat d’aquesta (`../dango`), on viuen els crates que comparteix amb Dango.
 
 | Ordre | Què fa |
 |---|---|
@@ -298,7 +298,7 @@ Necessites macOS 14 o posterior amb les Command Line Tools de Xcode, Rust tal co
 | `make esctest`, `make vttest` | executa esctest i vttest amb els dos nuclis a l’app |
 | `make perf` | la prova de rendiment amb una versió fixada del Ghostty; només té sentit en un Mac en repòs |
 | `make fuzz` | els objectius de fuzzing amb cargo-fuzz |
-| `make release` | un assaig de la publicació: l’app universal amb dictat, la seva imatge de disc, el seu canal d’actualitzacions i el seu cask a `target/release-dry-run`; no envia res enlloc |
+| `make release` | un assaig de la publicació: les apps per als dos processadors amb dictat, les seves imatges de disc, el canal d’actualitzacions i el cask a `target/release-dry-run`; no envia res enlloc |
 | `make release-notarized` | la versió actual signada amb el Developer ID, notaritzada per Apple i grapada, a `dist/`; `Cargo.toml` no canvia |
 | `make deploy` | notaritza la versió següent, fa commit de `Cargo.toml`, puja un esborrany de la publicació, fa push de `main` i de l’etiqueta i després publica la versió; consulta [docs/development.md](../../../docs/development.md#deploy) |
 

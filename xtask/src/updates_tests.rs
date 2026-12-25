@@ -8,130 +8,134 @@ fn notes() -> Vec<(String, String)> {
     vec![("en".into(), "- New.\n".into()), ("de".into(), "- Neu.\n".into())]
 }
 
-#[test]
-fn the_feed_offers_the_signed_image_with_its_notes_in_each_language() {
-    let signature = "sparkle:edSignature=\"c2ln\" length=\"42\"";
-    let url = image_url("https://h.example/releases", "1.0.4");
-    let notes = notes();
-    let entry = Entry {
-        version: "1.0.4",
-        url: &url,
-        signature,
+const RELEASES_PAGE: &str = "https://h.example/releases";
+
+fn download(processor: Processor, deltas: Vec<DeltaEntry<'static>>) -> Download<'static> {
+    Download {
+        processor,
+        url: image_url(RELEASES_PAGE, "1.0.11", processor),
+        signature: "sparkle:edSignature=\"c2ln\" length=\"42\"",
+        deltas,
+    }
+}
+
+fn feed(notes: &[(String, String)], downloads: &[Download]) -> Result<String, Error> {
+    appcast(&Entry {
+        version: "1.0.11",
         date: "Sat, 07 Nov 2026 12:00:00 +0000",
-        notes: &notes,
-        deltas: &[],
-    };
-    let feed = appcast(&entry).unwrap();
-    assert!(!feed.contains("sparkle:deltas"));
-    assert!(feed.contains(&format!(
-        "<enclosure url=\"https://h.example/releases/download/v1.0.4/{}\" \
-         sparkle:edSignature=\"c2ln\" length=\"42\" type=\"application/octet-stream\"/>",
-        image_name("1.0.4")
-    )));
-    assert!(feed.contains("<sparkle:version>1.0.4</sparkle:version>"));
-    assert!(feed.contains("<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>"));
-    assert!(feed.contains(
+        notes,
+        downloads,
+    })
+}
+
+#[test]
+fn the_feed_offers_each_processor_its_signed_image_with_the_notes_in_each_language() {
+    let both = || Processor::ALL.map(|processor| download(processor, Vec::new()));
+    let written = feed(&notes(), &both()).unwrap();
+    assert!(!written.contains("sparkle:deltas"));
+    for arch in ["arm64", "x86_64"] {
+        assert!(written.contains(&format!(
+            "<enclosure url=\"{RELEASES_PAGE}/download/v1.0.11/{NAME}-1.0.11-{arch}.dmg\" \
+             sparkle:edSignature=\"c2ln\" length=\"42\" type=\"application/octet-stream\"/>"
+        )));
+    }
+    for part in [
+        "<sparkle:version>1.0.11</sparkle:version>",
+        "<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>",
         "      <description sparkle:format=\"markdown\" xml:lang=\"en\"><![CDATA[- New.]]></description>\n\
-         \x20     <description sparkle:format=\"markdown\" xml:lang=\"de\"><![CDATA[- Neu.]]></description>\n"
-    ));
-    assert!(
-        appcast(&Entry {
-            signature: "ERROR: no key",
-            ..entry
-        })
-        .is_err()
+         \x20     <description sparkle:format=\"markdown\" xml:lang=\"de\"><![CDATA[- Neu.]]></description>\n",
+    ] {
+        assert_eq!(written.matches(part).count(), 2, "{part}");
+    }
+    let mut unsigned = both();
+    unsigned[1].signature = "ERROR: no key";
+    assert!(feed(&notes(), &unsigned).is_err());
+    assert!(feed(&[("en".to_string(), "a ]]> b".to_string())], &both()).is_err());
+}
+
+#[test]
+fn the_item_for_apple_silicon_comes_first_and_alone_requires_it() {
+    let swapped = [Processor::Intel, Processor::AppleSilicon].map(|processor| download(processor, Vec::new()));
+    let written = feed(&notes(), &swapped).unwrap();
+    assert_eq!(
+        written
+            .matches("      <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>\n")
+            .count(),
+        1
     );
-    let broken = vec![("en".to_string(), "a ]]> b".to_string())];
+    let release = offered(&written).unwrap();
+    let items: Vec<(Option<&str>, &str)> = release
+        .items
+        .iter()
+        .map(|item| (item.hardware.as_deref(), item.enclosures[0].url.as_str()))
+        .collect();
+    let [arm, intel] = Processor::ALL.map(|processor| image_url(RELEASES_PAGE, "1.0.11", processor));
+    assert_eq!(items, [(Some("arm64"), arm.as_str()), (None, intel.as_str())]);
     assert!(
-        appcast(&Entry {
-            notes: &broken,
-            ..entry
-        })
-        .is_err()
+        feed(&notes(), &swapped[..1]).is_err(),
+        "a processor without a download would get none or the other's"
     );
 }
 
 #[test]
 fn the_feed_offers_each_signed_delta_from_the_version_it_patches() {
-    let releases = "https://h.example/releases";
-    let url = image_url(releases, "1.0.11");
-    let notes = notes();
-    let deltas = [
-        DeltaEntry {
-            from: "1.0.10",
-            url: delta_url(releases, "1.0.10", "1.0.11"),
-            signature: "sparkle:edSignature=\"ZGVsdGE=\" length=\"2110406\"",
-        },
-        DeltaEntry {
-            from: "1.0.9",
-            url: delta_url(releases, "1.0.9", "1.0.11"),
-            signature: "sparkle:edSignature=\"ZA==\" length=\"3300000\"",
-        },
-    ];
-    let entry = Entry {
-        version: "1.0.11",
-        url: &url,
-        signature: "sparkle:edSignature=\"c2ln\" length=\"42\"",
-        date: "Sun, 29 Nov 2026 08:48:53 +0000",
-        notes: &notes,
-        deltas: &deltas,
+    let deltas = |processor: Processor, signature: &'static str| -> Vec<DeltaEntry<'static>> {
+        ["1.0.10", "1.0.9"]
+            .map(|from| DeltaEntry {
+                from,
+                url: delta_url(RELEASES_PAGE, from, "1.0.11", processor),
+                signature,
+            })
+            .into()
     };
-    let feed = appcast(&entry).unwrap();
+    let signed = "sparkle:edSignature=\"ZGVsdGE=\" length=\"2110406\"";
+    let written = feed(&notes(), &Processor::ALL.map(|p| download(p, deltas(p, signed)))).unwrap();
     assert!(
-        feed.contains(&format!(
+        written.contains(&format!(
             "type=\"application/octet-stream\"/>\n      <sparkle:deltas>\n        <enclosure \
-             url=\"{releases}/download/v1.0.11/{NAME}-1.0.10-1.0.11.delta\" sparkle:deltaFrom=\"1.0.10\" \
-             sparkle:edSignature=\"ZGVsdGE=\" length=\"2110406\" type=\"application/octet-stream\"/>\n"
+             url=\"{RELEASES_PAGE}/download/v1.0.11/{NAME}-1.0.10-1.0.11-arm64.delta\" \
+             sparkle:deltaFrom=\"1.0.10\" {signed} type=\"application/octet-stream\"/>\n"
         )),
-        "{feed}"
+        "{written}"
     );
-    assert!(feed.contains("</sparkle:deltas>\n    </item>"), "{feed}");
-    let release = offered(&feed).unwrap();
+    assert!(written.contains("</sparkle:deltas>\n    </item>"), "{written}");
+    let release = offered(&written).unwrap();
     assert_eq!(release.version, "1.0.11");
-    let offered = release.enclosures;
-    assert_eq!(
-        offered,
-        [
-            Enclosure {
-                url: url.clone(),
-                length: "42".into(),
-                signature: "c2ln".into(),
-                delta_from: None
-            },
-            Enclosure {
-                url: delta_url(releases, "1.0.10", "1.0.11"),
-                length: "2110406".into(),
-                signature: "ZGVsdGE=".into(),
-                delta_from: Some("1.0.10".into())
-            },
-            Enclosure {
-                url: delta_url(releases, "1.0.9", "1.0.11"),
-                length: "3300000".into(),
-                signature: "ZA==".into(),
-                delta_from: Some("1.0.9".into())
-            },
-        ]
-    );
-    let unsigned = [DeltaEntry {
-        signature: "ERROR",
-        ..deltas[0].clone()
-    }];
-    assert!(
-        appcast(&Entry {
-            deltas: &unsigned,
-            ..entry
-        })
-        .is_err()
-    );
+    assert_eq!(release.items.len(), 2);
+    for (processor, item) in Processor::ALL.into_iter().zip(release.items) {
+        let delta = |from: &str| Enclosure {
+            url: delta_url(RELEASES_PAGE, from, "1.0.11", processor),
+            length: "2110406".into(),
+            signature: "ZGVsdGE=".into(),
+            delta_from: Some(from.into()),
+        };
+        assert_eq!(
+            item.enclosures,
+            [
+                Enclosure {
+                    url: image_url(RELEASES_PAGE, "1.0.11", processor),
+                    length: "42".into(),
+                    signature: "c2ln".into(),
+                    delta_from: None
+                },
+                delta("1.0.10"),
+                delta("1.0.9"),
+            ]
+        );
+    }
+    assert!(feed(&notes(), &Processor::ALL.map(|p| download(p, deltas(p, "ERROR")))).is_err());
 }
 
 #[test]
-fn a_delta_is_named_after_both_versions_and_only_such_a_name_reads_as_one() {
-    assert_eq!(delta_name("1.0.10", "1.0.11"), format!("{NAME}-1.0.10-1.0.11.delta"));
-    assert_eq!(delta_source(&delta_name("1.0.10", "1.0.11"), "1.0.11"), Some("1.0.10"));
-    assert_eq!(delta_source(&delta_name("1.0.10", "1.0.11"), "1.0.12"), None);
-    assert_eq!(delta_source(&image_name("1.0.11"), "1.0.11"), None);
-    assert_eq!(delta_source(&format!("{NAME}-x-1.0.11.delta"), "1.0.11"), None);
+fn a_delta_is_named_after_both_versions_and_its_processor_and_only_such_a_name_reads_as_one() {
+    for processor in Processor::ALL {
+        let name = delta_name("1.0.10", "1.0.11", processor);
+        assert_eq!(name, format!("{NAME}-1.0.10-1.0.11-{}.delta", processor.arch()));
+        assert_eq!(delta_source(&name, "1.0.11"), Some((processor, "1.0.10")));
+        assert_eq!(delta_source(&name, "1.0.12"), None);
+        assert_eq!(delta_source(&image_name("1.0.11", processor), "1.0.11"), None);
+        assert_eq!(delta_source(&delta_name("x", "1.0.11", processor), "1.0.11"), None);
+    }
     let dir = scratch("updates-unsigned");
     std::fs::write(dir.join("d.delta"), [0u8; 9]).unwrap();
     assert_eq!(
@@ -176,7 +180,7 @@ fn the_updater_is_on_only_with_a_feed() {
 }
 
 /// curl, shasum and tar as they behave for Sparkle's archive whose checksum is `checksum`.
-fn download(checksum: &'static str) -> impl FnMut(&Command, &Call) -> (i32, String) {
+fn serving(checksum: &'static str) -> impl FnMut(&Command, &Call) -> (i32, String) {
     move |cmd: &Command, call: &Call| match call.program.as_str() {
         "curl" => {
             std::fs::write(arg(cmd, Some("-o")), "archive").unwrap();
@@ -194,7 +198,7 @@ fn download(checksum: &'static str) -> impl FnMut(&Command, &Call) -> (i32, Stri
 #[test]
 fn sparkle_is_downloaded_once_checked_against_its_checksum_and_unpacked() {
     let target = scratch("sparkle-download");
-    let mut sh = Fake::new(download(SPARKLE_SHA256));
+    let mut sh = Fake::new(serving(SPARKLE_SHA256));
     let dir = sparkle_in(&mut sh, &target).unwrap();
     assert_eq!(dir, target.join(format!("sparkle-{SPARKLE_VERSION}")));
     assert!(dir.join("Sparkle.framework").is_dir());
@@ -216,7 +220,7 @@ fn sparkle_is_downloaded_once_checked_against_its_checksum_and_unpacked() {
     std::fs::remove_dir_all(target).unwrap();
 
     let target = scratch("sparkle-tampered");
-    let mut sh = Fake::new(download("0bad"));
+    let mut sh = Fake::new(serving("0bad"));
     let failed = sparkle_in(&mut sh, &target).unwrap_err().to_string();
     assert!(
         failed.ends_with(&format!("has checksum 0bad, expected {SPARKLE_SHA256}")),
@@ -234,29 +238,46 @@ fn the_embedded_framework_leaves_out_the_xpc_services_of_sandboxed_apps() {
     std::fs::create_dir_all(app.join("Contents/Resources")).unwrap();
     std::fs::create_dir_all(dir.join("sparkle")).unwrap();
     std::fs::write(dir.join("sparkle/LICENSE"), "MIT").unwrap();
-    let mut sh = Fake::new(|cmd: &Command, _: &Call| {
+    let mut sh = Fake::new(|cmd: &Command, call: &Call| {
+        if call.runs("lipo") {
+            return (0, String::new());
+        }
         let framework = arg(cmd, None);
         std::fs::create_dir_all(framework.join("Versions/B/XPCServices/Installer.xpc")).unwrap();
         std::fs::create_dir_all(framework.join("Versions/B/Autoupdate")).unwrap();
         std::fs::write(framework.join("XPCServices"), "link").unwrap();
         (0, String::new())
     });
-    embed_sparkle(&mut sh, &app, &dir.join("sparkle")).unwrap();
+    embed_sparkle(&mut sh, &app, &dir.join("sparkle"), Some(Processor::Intel)).unwrap();
     let framework = framework(&app);
     assert_eq!(
-        sh.commands,
-        [format!(
+        sh.commands[0],
+        format!(
             "ditto {} {}",
             dir.join("sparkle/Sparkle.framework").display(),
             framework.display()
-        )]
+        )
     );
+    let thinned: Vec<String> = sparkle_programs(&app)
+        .iter()
+        .map(|program| program.display())
+        .map(|program| format!("lipo {program} -thin x86_64 -output {program}"))
+        .collect();
+    assert_eq!(sh.commands[1..], thinned);
     assert!(framework.join("Versions/B/Autoupdate").exists());
     assert!(!framework.join("Versions/B/XPCServices").exists() && !framework.join("XPCServices").exists());
     assert!(app.join("Contents/Resources/LICENSE-sparkle").is_file());
     assert_eq!(sparkle_programs(&app)[0], framework.join("Versions/B/Sparkle"));
     assert_eq!(nested_code(&app).last(), Some(&framework));
     assert!(nested_code(&dir.join("B.app")).is_empty());
+    let mut both = Fake::new(|_: &Command, _: &Call| (0, String::new()));
+    std::fs::create_dir_all(framework.join("Versions/B/XPCServices")).unwrap();
+    std::fs::write(framework.join("XPCServices"), "link").unwrap();
+    embed_sparkle(&mut both, &app, &dir.join("sparkle"), None).unwrap();
+    assert!(
+        both.of("lipo").is_empty(),
+        "a build for this Mac keeps both processors' code"
+    );
     std::fs::remove_dir_all(dir).unwrap();
 }
 
@@ -344,12 +365,16 @@ fn a_release_is_built_for_real_only_once_its_address_is_known() {
         term_product::feed_url().as_deref(),
         Some(feed_url(term_product::RELEASES).as_str())
     );
-    assert!(image_name("1.2.3").ends_with("-1.2.3.dmg") && !image_name("1.2.3").contains(' '));
-    assert_eq!(latest_image_name(), format!("{NAME}.dmg"));
+    assert_eq!(universal_image_name("1.2.3"), format!("{}-1.2.3.dmg", file_stem()));
+    assert!(!file_stem().contains(' '));
+    assert_eq!(
+        Processor::ALL.map(latest_image_name),
+        ["arm64", "x86_64"].map(|arch| format!("{}-{arch}.dmg", file_stem()))
+    );
 }
 
 #[test]
-fn a_feed_is_read_as_xml_and_anything_but_one_release_with_its_downloads_is_refused() {
+fn a_feed_is_read_as_xml_even_with_one_item_for_both_processors_and_a_broken_one_is_refused() {
     let feed = r#"<?xml version="1.0"?>
 <rss xmlns:s="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><item>
   <s:version> 1.0.4 </s:version>
@@ -363,18 +388,23 @@ fn a_feed_is_read_as_xml_and_anything_but_one_release_with_its_downloads_is_refu
     );
     assert_eq!(release.notes, [("de".to_string(), "- Neu & \"besser\".".to_string())]);
     assert_eq!(
-        release.enclosures,
-        [Enclosure {
-            url: "https://h.example/T-1.0.4.dmg".into(),
-            length: "9".into(),
-            signature: "c2ln".into(),
-            delta_from: None,
+        release.items,
+        [Item {
+            hardware: None,
+            enclosures: vec![Enclosure {
+                url: "https://h.example/T-1.0.4.dmg".into(),
+                length: "9".into(),
+                signature: "c2ln".into(),
+                delta_from: None,
+            }],
         }]
     );
+    let item = &feed[feed.find("<item>").unwrap()..feed.find("</channel>").unwrap()];
+    let two_versions = feed.replace("</channel>", &format!("{}</channel>", item.replace("1.0.4", "1.0.5")));
     for (broken, refusal) in [
         ("<rss><channel><item>", "the update feed: "),
-        ("<rss><channel></channel></rss>", "offers 0 releases"),
-        ("<rss><channel><item/><item/></channel></rss>", "offers 2 releases"),
+        ("<rss><channel></channel></rss>", "offers no release"),
+        (&two_versions, "offers 1.0.4 and 1.0.5"),
         (
             "<rss><channel><item><enclosure url=\"u\" length=\"1\"/></item></channel></rss>",
             "no sparkle:version",

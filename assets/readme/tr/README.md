@@ -6,13 +6,13 @@
 
 Tapa her şeyden önce bir terminaldir: kendi VT çekirdeği ve bir Metal oluşturucusu, yerel macOS sekmeleri ve bölmeleri, tek bir kısayolla kayarak gelen hızlı bir terminal, komut bloklarıyla kabuk entegrasyonu ve Warp tarzında önerilerle isteğe bağlı bir giriş alanı. Bunun çevresinde Tapa, [Dango](https://github.com/sventmueller/dango)’nun küçük kardeşine dönüştü: her proje klasörü için bir çalışma alanı içeren bir kenar çubuğu; her çalışma alanında terminaller, Claude, Codex, OpenCode, Antigravity ve diğer ACP ajanları için ajan sekmeleri, tarayıcı sekmeleri, dosya listesi ve Git paneli olan bir düzenleyici ile formüller ve diyagramlar içeren, [Splat](https://github.com/sventmueller/splat)’ten gelen bir Markdown önizlemesi. Bir proje klasörünün yapılandırdığı hiçbir şey, siz o klasörün çalışma alanına güvenene kadar çalışmaz. Tapa, Rust ile gerçek AppKit denetimleri üzerine yazılmıştır, 35 dilde kullanılabilir, hesap gerektirmez ve telemetri içermez.
 
-[![Tapa’yı macOS için indirin](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Tapa’yı macOS için indirin (Apple Silicon)](https://img.shields.io/badge/Tapa_indir-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Tapa’yı macOS için indirin (Intel)](https://img.shields.io/badge/Tapa_indir-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Tapa.dmg’yi indirin](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: imzalanmış ve Apple tarafından notarize edilmiş disk görüntüsü; Apple Silicon ve Intel üzerinde macOS 14 veya üstü için.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): imzalanmış ve Apple tarafından notarize edilmiş disk görüntüleri; Apple Silicon ve Intel üzerinde macOS 14 veya üstü için.
 
 **Bir hata mı buldunuz?** [Bir issue açın](https://github.com/sventmueller/tapa/issues/new/choose) ve hatanın hangi kabukta, hangi ajanda ya da hangi programda ortaya çıktığını belirtin. Tapa işinize yarıyorsa [GitHub’da bir yıldız](https://github.com/sventmueller/tapa) başkalarının da onu bulmasına yardımcı olur.
 
-[![Rust 2024 sürümü](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 veya üstü](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon ve Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![objc2 üzerinden AppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 arayüz dili](https://img.shields.io/badge/languages-35-4C9A2A) ![Telemetri yok](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtime ile imzalı](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Lisans: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#lisans)
+[![Rust 2024 sürümü](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 veya üstü](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon ve Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![objc2 üzerinden AppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 arayüz dili](https://img.shields.io/badge/languages-35-4C9A2A) ![Telemetri yok](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Hardened Runtime ile imzalı](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Lisans: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#lisans)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · **Türkçe** · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa her şeyden önce bir terminaldir: kendi VT çekirdeği ve bir Metal oluşt
 
 ## Kurulum
 
-**Disk görüntüsünden.** Her sürüm, Apple Silicon ve Intel için tek bir evrensel uygulama içeren, Developer ID ile imzalanmış ve Apple tarafından notarize edilmiş bir disk görüntüsüdür: `Tapa-<version>.dmg`. Görüntüyü açın ve Tapa’yı Applications klasörüne sürükleyin.
+**Disk görüntüsünden.** Her sürümün iki disk görüntüsü vardır: Apple Silicon için `Tapa-<version>-arm64.dmg` ve Intel için `Tapa-<version>-x86_64.dmg`; ikisi de Developer ID ile imzalanmış ve Apple tarafından notarize edilmiştir. Mac’inize uygun olanı açın ve Tapa’yı Applications klasörüne sürükleyin.
 
-**Homebrew ile.** Kendi tap’indeki cask aynı disk görüntüsünü kurar:
+**Homebrew ile.** Kendi tap’indeki cask Mac’inizin işlemcisine uygun disk görüntüsünü kurar:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Güvenlik sorunları gizli olarak bildirilir; bkz. [SECURITY.md](../../../SECURI
 
 ## Geliştiriciler için
 
-Xcode Command Line Tools ile macOS 14 veya üstüne, `rust-toolchain.toml` dosyasının belirttiği Rust’a (evrensel derleme için her iki Mac hedefiyle rustup), bu deponun yanında [splat](https://github.com/sventmueller/splat) ve [lowspeak](https://github.com/sventmueller/lowspeak) kopyalarına (`../splat`, `../lowspeak`) ve dikte içeren derlemeler için cmake’e ihtiyacınız var. Tapa ayrıca bunun yanında bir [dango](https://github.com/sventmueller/dango) checkout’una (`../dango`) ihtiyaç duyar; Dango ile paylaştığı crate’ler oradadır.
+Xcode Command Line Tools ile macOS 14 veya üstüne, `rust-toolchain.toml` dosyasının belirttiği Rust’a (sürüm derlemesi için her iki Mac hedefiyle rustup), bu deponun yanında [splat](https://github.com/sventmueller/splat) ve [lowspeak](https://github.com/sventmueller/lowspeak) kopyalarına (`../splat`, `../lowspeak`) ve dikte içeren derlemeler için cmake’e ihtiyacınız var. Tapa ayrıca bunun yanında bir [dango](https://github.com/sventmueller/dango) checkout’una (`../dango`) ihtiyaç duyar; Dango ile paylaştığı crate’ler oradadır.
 
 | Komut | Ne yapar |
 |---|---|
@@ -298,7 +298,7 @@ Xcode Command Line Tools ile macOS 14 veya üstüne, `rust-toolchain.toml` dosya
 | `make esctest`, `make vttest` | uygulamada esctest ve vttest’i iki çekirdeğe karşı çalıştırır |
 | `make perf` | sabitlenmiş bir Ghostty’ye karşı kıyaslama; yalnızca boştaki bir Mac’te anlamlıdır |
 | `make fuzz` | cargo-fuzz ile fuzz hedefleri |
-| `make release` | sürümün deneme çalıştırması: dikte destekli evrensel uygulama, disk görüntüsü, güncelleme akışı ve cask’ı `target/release-dry-run` içinde; hiçbir yere hiçbir şey göndermez |
+| `make release` | sürümün deneme çalıştırması: her iki işlemci için dikte destekli uygulamalar, disk görüntüleri, güncelleme akışı ve cask `target/release-dry-run` içinde; hiçbir yere hiçbir şey göndermez |
 | `make release-notarized` | geçerli sürüm, Developer ID ile imzalanmış, Apple tarafından notarize edilmiş ve zımbalanmış (stapled) olarak `dist/` içine; `Cargo.toml` değişmez |
 | `make deploy` | sonraki sürümü notarize eder, `Cargo.toml`’ı commit eder, bir taslak sürüm yükler, `main` dalını ve etiketi push eder, ardından sürümü yayımlar; bkz. [docs/development.md](../../../docs/development.md#deploy) |
 

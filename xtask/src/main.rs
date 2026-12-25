@@ -15,12 +15,14 @@ mod host_duties;
 mod icloud;
 mod icon;
 mod job_build;
+mod mac_programs;
 mod notary;
 mod packing;
 mod perf;
 mod perf_probe;
 mod perf_suite;
 mod perf_terminal;
+mod processor;
 #[cfg(test)]
 mod readme;
 mod release;
@@ -41,7 +43,6 @@ mod sweep;
 mod tap;
 mod themes;
 mod toolchain;
-mod universal;
 mod updates;
 mod version;
 
@@ -49,6 +50,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
 pub(crate) use error::{Context, Error};
+pub(crate) use processor::Processor;
 pub(crate) use selftest::selftest;
 pub(crate) use shell::{Shell, System};
 

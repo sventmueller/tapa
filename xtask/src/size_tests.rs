@@ -148,11 +148,11 @@ fn a_folder_counts_its_files_without_signatures() {
 #[test]
 fn a_part_fails_beyond_three_percent_and_a_crate_beyond_its_bytes() {
     let baseline = sizes(
-        &[("bundle", 100_000_000), ("program arm64", 40_000_000)],
+        &[("bundle", 100_000_000), ("program", 40_000_000)],
         &[("ide: serde_json", 1_000_000), ("ide: similar", 400_000)],
     );
     let within = sizes(
-        &[("bundle", 102_900_000), ("program arm64", 39_000_000)],
+        &[("bundle", 102_900_000), ("program", 39_000_000)],
         &[("ide: serde_json", 1_090_000), ("ide: rustfft", 90_000)],
     );
     let (lines, grown) = comparison(&within, &baseline);
@@ -163,11 +163,7 @@ fn a_part_fails_beyond_three_percent_and_a_crate_beyond_its_bytes() {
     );
 
     let larger = sizes(
-        &[
-            ("bundle", 103_100_000),
-            ("program arm64", 40_000_000),
-            ("frameworks", 1),
-        ],
+        &[("bundle", 103_100_000), ("program", 40_000_000), ("frameworks", 1)],
         &[
             ("ide: serde_json", 1_110_000),
             ("ide: similar", 400_000),
@@ -199,9 +195,52 @@ fn the_size_task_takes_only_its_options_with_their_paths() {
     let args = |list: &[&str]| list.iter().map(ToString::to_string).collect::<Vec<_>>();
     assert!(size(&args(&["--app"])).unwrap_err().contains("--app needs a path"));
     assert!(
+        size(&args(&["--dsyms", "/d"]))
+            .unwrap_err()
+            .contains("--dsyms needs the --app")
+    );
+    assert!(
         size(&args(&["--fast"]))
             .unwrap_err()
             .to_string()
             .starts_with("unknown argument --fast")
     );
+}
+
+#[test]
+fn a_bundle_is_held_against_the_baseline_of_its_own_processor() {
+    let dir = scratch("size-processors");
+    let (out, baselines) = (dir.join("out"), dir.join("perf"));
+    files::create_dir_all(&baselines).unwrap();
+    let app = dir.join("T.app");
+    let program = crate::bundle::executable(&app);
+    files::create_dir_all(program.parent().unwrap()).unwrap();
+    let (arm, intel) = (macho(0x0100_000C, 2000, Some(1500)), macho(0x0100_0007, 1000, None));
+    files::write(&program, &arm).unwrap();
+    check_against(&app, Some(&dir), &out, &baselines).unwrap();
+    let measured = read(&out.join("size-arm64.json")).unwrap();
+    assert!(measured.parts.contains(&entry("program", 1500)), "{measured:?}");
+
+    let baseline = baselines.join("size-arm64.json");
+    write(&baseline, &sizes(&[("program", 1000)], &[])).unwrap();
+    let larger = check_against(&app, Some(&dir), &out, &baselines).unwrap_err();
+    assert!(larger.contains("size-arm64.json allows: program"), "{larger}");
+    accept_into(&out.join("size-arm64.json"), &baseline).unwrap();
+    check_against(&app, Some(&dir), &out, &baselines).unwrap();
+
+    files::write(&program, &intel).unwrap();
+    check_against(&app, Some(&dir), &out, &baselines).unwrap();
+    assert!(out.join("size-x86_64.json").is_file());
+
+    files::write(&program, fat(&[(0x0100_000C, &arm), (0x0100_0007, &intel)])).unwrap();
+    let both = check_against(&app, Some(&dir), &out, &baselines).unwrap_err();
+    assert!(both.contains("is not built for one processor alone"), "{both}");
+    files::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn the_crates_are_read_from_the_map_of_the_programs_processor() {
+    let map = |processor| relocations(Path::new("/d"), processor, "term-decoder");
+    assert!(map(Processor::AppleSilicon).ends_with("Relocations/aarch64/term_decoder.yml"));
+    assert!(map(Processor::Intel).ends_with("Relocations/x86_64/term_decoder.yml"));
 }

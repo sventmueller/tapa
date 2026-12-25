@@ -62,11 +62,11 @@ impl Deployment {
         files::write(dist.join(MANIFEST), json)
     }
 
-    fn deltas(&self) -> Vec<String> {
+    fn deltas(&self) -> Vec<(Processor, String)> {
         self.files
             .keys()
             .filter_map(|file| updates::delta_source(file, &self.version))
-            .map(str::to_string)
+            .map(|(processor, from)| (processor, from.to_string()))
             .collect()
     }
 
@@ -84,7 +84,23 @@ impl Deployment {
     }
 
     fn check_feed(&self, dist: &Path) -> Result<(), Error> {
-        let feed = files::read_to_string(dist.join(updates::FEED))?;
+        let release = updates::offered(&files::read_to_string(dist.join(updates::FEED))?)?;
+        let mut complete = release.version == self.version && release.items.len() == Processor::ALL.len();
+        for (item, processor) in release.items.into_iter().zip(Processor::ALL) {
+            complete = complete && self.offers(dist, item, processor)?;
+        }
+        if !complete {
+            return Err(format!(
+                "the update feed does not offer the notarized images and deltas of {}",
+                self.version
+            )
+            .into());
+        }
+        Ok(())
+    }
+
+    /// Whether the feed's `item` offers the Macs with `processor`, and no others where it can say so, exactly its files.
+    fn offers(&self, dist: &Path, item: updates::Item, processor: Processor) -> Result<bool, Error> {
         let version = &self.version;
         let length = |file: &str| {
             let path = dist.join(file);
@@ -92,16 +108,19 @@ impl Deployment {
         };
         let releases = term_product::RELEASES;
         let mut expected = vec![(
-            updates::image_url(releases, version),
-            length(&updates::latest_image_name())?,
+            updates::image_url(releases, version, processor),
+            length(&updates::image_name(version, processor))?,
             None,
         )];
-        for from in self.deltas() {
-            let file = updates::delta_name(&from, version);
-            expected.push((updates::delta_url(releases, &from, version), length(&file)?, Some(from)));
+        for (_, from) in self.deltas().into_iter().filter(|(of, _)| *of == processor) {
+            let file = updates::delta_name(&from, version, processor);
+            expected.push((
+                updates::delta_url(releases, &from, version, processor),
+                length(&file)?,
+                Some(from),
+            ));
         }
-        let release = updates::offered(&feed)?;
-        let mut offered: Vec<_> = release
+        let mut offered: Vec<_> = item
             .enclosures
             .into_iter()
             .filter(|offer| !offer.signature.is_empty() && !offer.signature.starts_with("DRY-RUN"))
@@ -109,22 +128,22 @@ impl Deployment {
             .collect();
         expected.sort();
         offered.sort();
-        if release.version != *version || offered != expected {
-            return Err(format!("the update feed does not offer the notarized image and deltas of {version}").into());
-        }
-        Ok(())
+        let hardware = (processor == Processor::AppleSilicon).then_some(updates::APPLE_SILICON_ONLY);
+        Ok(offered == expected && item.hardware.as_deref() == hardware)
     }
 }
 
-fn assets(version: &str, deltas: &[String]) -> Vec<String> {
-    let mut assets = vec![
-        updates::image_name(version),
-        updates::latest_image_name(),
-        release::notes_name(version),
-        updates::FEED.into(),
-        cask::file_name(),
-    ];
-    assets.extend(deltas.iter().map(|from| updates::delta_name(from, version)));
+fn assets(version: &str, deltas: &[(Processor, String)]) -> Vec<String> {
+    let mut assets = vec![release::notes_name(version), updates::FEED.into(), cask::file_name()];
+    for processor in Processor::ALL {
+        assets.push(updates::image_name(version, processor));
+        assets.push(updates::latest_image_name(processor));
+    }
+    assets.extend(
+        deltas
+            .iter()
+            .map(|(processor, from)| updates::delta_name(from, version, *processor)),
+    );
     assets
 }
 
@@ -368,15 +387,20 @@ fn prepare(
     fingerprint: String,
     siblings: BTreeMap<String, String>,
 ) -> Result<Deployment, Error> {
-    files::copy(
-        dist.join(updates::image_name(version)),
-        dist.join(updates::latest_image_name()),
-    )?;
+    for processor in Processor::ALL {
+        files::copy(
+            dist.join(updates::image_name(version, processor)),
+            dist.join(updates::latest_image_name(processor)),
+        )?;
+    }
     let feed = files::read_to_string(dist.join(updates::FEED))?;
-    let deltas: Vec<String> = updates::offered(&feed)?
-        .enclosures
+    let deltas: Vec<(Processor, String)> = Processor::ALL
         .into_iter()
-        .filter_map(|offer| offer.delta_from)
+        .zip(updates::offered(&feed)?.items)
+        .flat_map(|(processor, item)| {
+            let from = item.enclosures.into_iter().filter_map(|offer| offer.delta_from);
+            from.map(move |from| (processor, from))
+        })
         .collect();
     let mut hashes = BTreeMap::new();
     for file in assets(version, &deltas) {

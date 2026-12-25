@@ -6,13 +6,13 @@
 
 Trước hết, Tapa là một terminal: lõi VT riêng và bộ kết xuất Metal, tab và khung chia chính gốc của macOS, một terminal nhanh trượt vào chỉ bằng một phím tắt, tích hợp shell với các khối lệnh, và một trường nhập tùy chọn với gợi ý theo phong cách Warp. Xung quanh đó, Tapa trở thành em gái của [Dango](https://github.com/sventmueller/dango): một thanh bên chứa các không gian làm việc, mỗi thư mục dự án một không gian, mỗi không gian có các terminal của nó, tab tác nhân cho Claude, Codex, OpenCode, Antigravity và các tác nhân ACP khác, tab trình duyệt, trình soạn thảo kèm danh sách tệp và bảng Git, cùng bản xem trước Markdown của [Splat](https://github.com/sventmueller/splat) có công thức và sơ đồ. Không gì do một thư mục dự án cấu hình được chạy cho đến khi bạn tin cậy không gian làm việc của nó. Tapa được viết bằng Rust trên các điều khiển AppKit chính gốc, có 35 ngôn ngữ, không cần tài khoản và không có telemetry.
 
-[![Tải Tapa cho macOS](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![Tải Tapa cho macOS (Apple Silicon)](https://img.shields.io/badge/T%E1%BA%A3i_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![Tải Tapa cho macOS (Intel)](https://img.shields.io/badge/T%E1%BA%A3i_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[Tải Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**: được ký và được Apple công chứng, dành cho macOS 14 trở lên trên Apple Silicon và Intel.
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): được ký và được Apple công chứng, dành cho macOS 14 trở lên trên Apple Silicon và Intel.
 
 **Bạn phát hiện lỗi?** Hãy [mở một issue](https://github.com/sventmueller/tapa/issues/new/choose) và cho biết lỗi xảy ra với shell nào, tác nhân nào hoặc chương trình nào. Nếu Tapa hữu ích với bạn, một [sao trên GitHub](https://github.com/sventmueller/tapa) sẽ giúp người khác tìm thấy nó.
 
-[![Rust phiên bản 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 trở lên](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Universal: Apple Silicon và Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit qua objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Bộ kết xuất Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 ngôn ngữ giao diện](https://img.shields.io/badge/languages-35-4C9A2A) ![Không có telemetry](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Được ký với Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Giấy phép: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#giấy-phép)
+[![Rust phiên bản 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 trở lên](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple Silicon và Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![AppKit qua objc2](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Bộ kết xuất Metal](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 ngôn ngữ giao diện](https://img.shields.io/badge/languages-35-4C9A2A) ![Không có telemetry](https://img.shields.io/badge/telemetry-none-4C9A2A) ![Được ký với Hardened Runtime](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![Giấy phép: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#giấy-phép)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · **Tiếng Việt** · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Trước hết, Tapa là một terminal: lõi VT riêng và bộ kết xuất Me
 
 ## Cài đặt
 
-**Từ ảnh đĩa.** Mỗi bản phát hành là một ảnh đĩa, `Tapa-<version>.dmg`, chứa một ứng dụng universal duy nhất cho Apple Silicon và Intel, được ký bằng Developer ID và được Apple công chứng. Mở ảnh đĩa và kéo Tapa vào thư mục Ứng dụng.
+**Từ ảnh đĩa.** Mỗi bản phát hành có hai ảnh đĩa, `Tapa-<version>-arm64.dmg` cho Apple Silicon và `Tapa-<version>-x86_64.dmg` cho Intel, cả hai đều được ký bằng Developer ID và được Apple công chứng. Mở ảnh đĩa dành cho máy Mac của bạn và kéo Tapa vào thư mục Ứng dụng.
 
-**Với Homebrew.** Cask trong một tap riêng cài đúng ảnh đĩa đó:
+**Với Homebrew.** Cask trong một tap riêng cài ảnh đĩa dành cho bộ xử lý của máy Mac của bạn:
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Các vấn đề bảo mật được báo cáo riêng tư, xem [SECURITY.md](..
 
 ## Dành cho nhà phát triển
 
-Bạn cần macOS 14 trở lên với Xcode Command Line Tools, Rust theo phiên bản mà `rust-toolchain.toml` ghi (rustup với cả hai target Mac cho bản build universal), bản checkout của [splat](https://github.com/sventmueller/splat) và [lowspeak](https://github.com/sventmueller/lowspeak) nằm cạnh kho này (`../splat`, `../lowspeak`), và cmake cho các bản build có đọc chính tả. Tapa cũng cần một bản checkout của [dango](https://github.com/sventmueller/dango) bên cạnh bản này (`../dango`), nơi chứa các crate mà nó dùng chung với Dango.
+Bạn cần macOS 14 trở lên với Xcode Command Line Tools, Rust theo phiên bản mà `rust-toolchain.toml` ghi (rustup với cả hai target Mac cho bản build phát hành), bản checkout của [splat](https://github.com/sventmueller/splat) và [lowspeak](https://github.com/sventmueller/lowspeak) nằm cạnh kho này (`../splat`, `../lowspeak`), và cmake cho các bản build có đọc chính tả. Tapa cũng cần một bản checkout của [dango](https://github.com/sventmueller/dango) bên cạnh bản này (`../dango`), nơi chứa các crate mà nó dùng chung với Dango.
 
 | Lệnh | Tác dụng |
 |---|---|
@@ -298,7 +298,7 @@ Bạn cần macOS 14 trở lên với Xcode Command Line Tools, Rust theo phiên
 | `make esctest`, `make vttest` | chạy esctest và vttest với cả hai lõi trong ứng dụng |
 | `make perf` | phép đo hiệu năng so với một bản Ghostty cố định phiên bản; chỉ có ý nghĩa trên máy Mac đang rảnh |
 | `make fuzz` | các target fuzzing với cargo-fuzz |
-| `make release` | chạy thử bản phát hành: ứng dụng universal có đọc chính tả, ảnh đĩa của nó, nguồn cấp cập nhật và cask trong `target/release-dry-run`; không gửi gì đi đâu cả |
+| `make release` | chạy thử bản phát hành: ứng dụng có đọc chính tả cho cả hai bộ xử lý, ảnh đĩa của từng ứng dụng, nguồn cấp cập nhật và cask trong `target/release-dry-run`; không gửi gì đi đâu cả |
 | `make release-notarized` | phiên bản hiện tại được ký bằng Developer ID, được Apple công chứng và đính kèm vé công chứng, vào `dist/`; `Cargo.toml` không đổi |
 | `make deploy` | công chứng phiên bản tiếp theo, commit `Cargo.toml`, tải lên một bản phát hành nháp, push `main` và tag, rồi phát hành bản đó; xem [docs/development.md](../../../docs/development.md#deploy) |
 

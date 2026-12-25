@@ -80,8 +80,8 @@ impl Service {
         format!("{PLIST_HEAD}<dict>\n{keys}</dict>\n</plist>\n")
     }
 
-    pub(crate) fn write_entitlements(&self) -> Result<PathBuf, Error> {
-        let file = crate::target_dir().join(format!("{}.entitlements", self.program));
+    pub(crate) fn write_entitlements(&self, folder: &Path) -> Result<PathBuf, Error> {
+        let file = folder.join(format!("{}.entitlements", self.program));
         crate::files::write(&file, self.entitlements_plist())?;
         Ok(file)
     }

@@ -6,13 +6,13 @@
 
 Tapa 首先是一个终端：自有的 VT 内核和 Metal 渲染器，原生的 macOS 标签页和拆分，一个快捷键就能滑入的快速终端，带命令块的 Shell 集成，以及可选的、带 Warp 风格建议的输入栏。在此基础上，Tapa 成长为 [Dango](https://github.com/sventmueller/dango) 的小妹妹：边栏中按项目文件夹列出工作区，每个工作区都有自己的终端、用于 Claude、Codex、OpenCode、Antigravity 及其他 ACP 智能体的智能体标签页、浏览器标签页、带文件列表和 Git 面板的编辑器，以及由 [Splat](https://github.com/sventmueller/splat) 提供、支持公式和图表的 Markdown 预览。项目文件夹所配置的任何东西，在你信任其工作区之前都不会运行。Tapa 用 Rust 编写，基于原生 AppKit 控件，支持 35 种语言，无需账户，没有遥测功能。
 
-[![下载适用于 macOS 的 Tapa](https://img.shields.io/badge/Download-Tapa_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)
+[![下载适用于 macOS 的 Tapa (Apple Silicon)](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD_Tapa-Apple_Silicon-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg) [![下载适用于 macOS 的 Tapa (Intel)](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD_Tapa-Intel-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)
 
-**[下载 Tapa.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa.dmg)**：已签名并经 Apple 公证的磁盘映像，适用于 Apple 芯片和 Intel 处理器上的 macOS 14 或更高版本。
+**[Tapa-arm64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-arm64.dmg)** (Apple Silicon), **[Tapa-x86_64.dmg](https://github.com/sventmueller/tapa/releases/latest/download/Tapa-x86_64.dmg)** (Intel): 已签名并经 Apple 公证的磁盘映像，适用于 Apple 芯片和 Intel 处理器上的 macOS 14 或更高版本。
 
 **发现 Bug 了？** 请[提交 Issue](https://github.com/sventmueller/tapa/issues/new/choose)，并说明问题出现在哪个 Shell、哪个智能体或哪个程序中。如果 Tapa 对你有用，在 [GitHub 上点个 Star](https://github.com/sventmueller/tapa) 能帮助更多人找到它。
 
-[![Rust 2024 版](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 或更高版本](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![通用：Apple 芯片和 Intel](https://img.shields.io/badge/Universal-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![通过 objc2 使用 AppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal 渲染器](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 种界面语言](https://img.shields.io/badge/languages-35-4C9A2A) ![无遥测](https://img.shields.io/badge/telemetry-none-4C9A2A) ![已使用 Hardened Runtime 签名](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![许可证：MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#许可证)
+[![Rust 2024 版](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org) [![macOS 14 或更高版本](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/) ![Apple 芯片和 Intel](https://img.shields.io/badge/Mac-Apple_Silicon_%7C_Intel-333333?logo=apple&logoColor=white) [![通过 objc2 使用 AppKit](https://img.shields.io/badge/AppKit-objc2_0.6-147EFB?logo=apple&logoColor=white)](https://github.com/madsmtm/objc2) [![Metal 渲染器](https://img.shields.io/badge/Metal-renderer-000000?logo=apple&logoColor=white)](https://developer.apple.com/metal/) [![Agent Client Protocol](https://img.shields.io/badge/ACP-Agent_Client_Protocol-6E56CF)](https://agentclientprotocol.com) ![35 种界面语言](https://img.shields.io/badge/languages-35-4C9A2A) ![无遥测](https://img.shields.io/badge/telemetry-none-4C9A2A) ![已使用 Hardened Runtime 签名](https://img.shields.io/badge/Hardened_Runtime-signed-4C9A2A) [![许可证：MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C9A2A)](#许可证)
 
 [Bahasa Indonesia](../id/README.md) · [Bahasa Melayu](../ms/README.md) · [Català](../ca/README.md) · [Čeština](../cs/README.md) · [Dansk](../da/README.md) · [Deutsch](../de/README.md) · [English](../../../README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Hrvatski](../hr/README.md) · [Italiano](../it/README.md) · [Magyar](../hu/README.md) · [Nederlands](../nl/README.md) · [Norsk](../no/README.md) · [Polski](../pl/README.md) · [Português (Brasil)](../pt_BR/README.md) · [Português (Portugal)](../pt_PT/README.md) · [Română](../ro/README.md) · [Slovenčina](../sk/README.md) · [Slovenščina](../sl/README.md) · [Suomi](../fi/README.md) · [Svenska](../sv/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Ελληνικά](../el/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [עברית](../he/README.md)‎ · [العربية](../ar/README.md)‎ · [हिन्दी](../hi/README.md) · [ไทย](../th/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · **简体中文** · [繁體中文](../zh-Hant/README.md)
 
@@ -66,9 +66,9 @@ Tapa 首先是一个终端：自有的 VT 内核和 Metal 渲染器，原生的 
 
 ## 安装
 
-**通过磁盘映像。** 每个版本都是一个磁盘映像 `Tapa-<version>.dmg`，内含一个同时支持 Apple 芯片和 Intel 的通用 App，已使用 Developer ID 签名并经 Apple 公证。打开它，将 Tapa 拖到“应用程序”文件夹。
+**通过磁盘映像。** 每个版本都有两个磁盘映像：`Tapa-<version>-arm64.dmg` 适用于 Apple 芯片，`Tapa-<version>-x86_64.dmg` 适用于 Intel 处理器，两者均已使用 Developer ID 签名并经 Apple 公证。打开适合你的 Mac 的那一个，将 Tapa 拖到“应用程序”文件夹。
 
-**通过 Homebrew。** 专属 tap 中的 Cask 安装的是同一个磁盘映像：
+**通过 Homebrew。** 专属 tap 中的 Cask 会安装适合你的 Mac 处理器的磁盘映像：
 
 ```sh
 brew install --cask sventmueller/tap/tapa
@@ -285,7 +285,7 @@ Tapa 遵循 **系统设置 › 通用 › 语言与地区** 中的语言顺序�
 
 ## 开发者须知
 
-你需要 macOS 14 或更高版本以及 Xcode Command Line Tools，`rust-toolchain.toml` 所指定的 Rust（通用构建需要装有两个 Mac 目标的 rustup），在本仓库旁边检出的 [splat](https://github.com/sventmueller/splat) 和 [lowspeak](https://github.com/sventmueller/lowspeak)（`../splat`、`../lowspeak`），以及用于带听写构建的 cmake。Tapa 还需要在本仓库旁边检出 [dango](https://github.com/sventmueller/dango)（`../dango`），它与 Dango 共享的 crate 都在那里。
+你需要 macOS 14 或更高版本以及 Xcode Command Line Tools，`rust-toolchain.toml` 所指定的 Rust（发布构建需要装有两个 Mac 目标的 rustup），在本仓库旁边检出的 [splat](https://github.com/sventmueller/splat) 和 [lowspeak](https://github.com/sventmueller/lowspeak)（`../splat`、`../lowspeak`），以及用于带听写构建的 cmake。Tapa 还需要在本仓库旁边检出 [dango](https://github.com/sventmueller/dango)（`../dango`），它与 Dango 共享的 crate 都在那里。
 
 | 命令 | 作用 |
 |---|---|
@@ -298,7 +298,7 @@ Tapa 遵循 **系统设置 › 通用 › 语言与地区** 中的语言顺序�
 | `make esctest`、`make vttest` | 针对 App 中的两个内核运行 esctest 和 vttest |
 | `make perf` | 与固定版本的 Ghostty 对比的基准测试；只有在空闲的 Mac 上才有意义 |
 | `make fuzz` | 使用 cargo-fuzz 的模糊测试目标 |
-| `make release` | 发布的试运行：在 `target/release-dry-run` 中生成带听写功能的通用 App 及其磁盘映像、更新源和 Cask；不向任何地方发送任何内容 |
+| `make release` | 发布的试运行：在 `target/release-dry-run` 中为两种处理器生成带听写功能的 App 及其磁盘映像，以及更新源和 Cask；不向任何地方发送任何内容 |
 | `make release-notarized` | 将当前版本使用 Developer ID 签名、经 Apple 公证并装订票据，生成到 `dist/`；`Cargo.toml` 保持不变 |
 | `make deploy` | 公证下一个版本，提交 `Cargo.toml`，上传草稿发布，推送 `main` 和标签，然后发布该版本；参见 [docs/development.md](../../../docs/development.md#deploy) |
 

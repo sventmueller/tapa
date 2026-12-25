@@ -3,19 +3,15 @@
   "parts": [
     {
       "name": "bundle",
-      "bytes": 93538056
+      "bytes": 50705976
     },
     {
-      "name": "program x86_64",
-      "bytes": 37245080
-    },
-    {
-      "name": "program arm64",
+      "name": "program",
       "bytes": 33108016
     },
     {
       "name": "service Decoder",
-      "bytes": 8830809
+      "bytes": 4169505
     },
     {
       "name": "resources",
@@ -27,7 +23,7 @@
     },
     {
       "name": "frameworks",
-      "bytes": 2277924
+      "bytes": 1352228
     }
   ],
   "crates": [
@@ -245,7 +241,7 @@
     },
     {
       "name": "tapa: ide_ui_common",
-      "bytes": 128928
+      "bytes": 129784
     },
     {
       "name": "term-decoder: krilla",
@@ -620,12 +616,12 @@
       "bytes": 13168
     },
     {
-      "name": "tapa: ide_base",
-      "bytes": 12816
-    },
-    {
       "name": "tapa: unicode_segmentation",
       "bytes": 12280
+    },
+    {
+      "name": "tapa: ide_base",
+      "bytes": 11960
     },
     {
       "name": "term-decoder: xmp_writer",
