@@ -66,7 +66,9 @@
 "Aktivität" = "Aktivita";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Aktualizujte aplikaci v iPhonu, abyste mohli odpovídat na požadavky.";
 "Aktualisieren" = "Obnovit";
+"Aktualisiert wird nur, wenn du es auslöst." = "Aktualizuje se jen tehdy, když to spustíte.";
 "Alle Fenster zusammenführen" = "Sloučit všechna okna";
+"Alle Inhalte" = "Veškerý obsah";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Všechny konflikty jsou vyřešené. Tlačítkem „Hotovo“ dokončíte použití stashe.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Všechny konflikty jsou vyřešeny. Volba „Pokračovat“ operaci dokončí.";
 "Alle Tabs einblenden" = "Zobrazit všechny panely";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Spustit na serveru";
 "Auf dem Server ausführen …" = "Spustit na serveru…";
 "Auf dem Server ausführen?" = "Spustit na serveru?";
+"Auf diesem Mac fehlt Git." = "Na tomto Macu chybí Git.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "Na této adrese neodpovídá žádný server. Běží vývojový server?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Na této stránce není žádný přihlašovací formulář, nebo se mezitím změnila.";
 "Auf {}" = "Na větvi {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Hloubka uvažování";
 "Aufzählung" = "Seznam s odrážkami";
 "Aus" = "Vypnuto";
+"Aus Git-Adresse installieren" = "Instalovat z adresy Git";
+"Aus Git-Adresse installieren …" = "Instalovat z adresy Git…";
+"Aus Ordner installieren …" = "Instalovat ze složky…";
 "Aus dem Archiv holen" = "Obnovit z archivu";
+"Aus der Galerie" = "Z galerie";
 "Aus der Warteschlange nehmen" = "Odebrat z fronty";
+"Aus {}" = "Z: {}";
 "Aus {} Unterhaltungen gelernt." = "Naučeno z {} konverzací.";
+"Aus {}, Stand {}" = "Z: {}, stav {}";
 "Ausblenden, wenn es den Fokus verliert" = "Skrýt při ztrátě fokusu";
 "Ausfüllen" = "Vyplnit";
 "Ausgabe ausklappen" = "Rozbalit výstup";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Když je vypnuto, řádek nezobrazuje tužku a přejmenovat lze jen z místní nabídky řádku.";
 "Ausschneiden" = "Vyjmout";
 "Ausschnitt schließen" = "Zavřít výňatek";
+"Aussehen:" = "Styl:";
 "Auswahl" = "Vzor";
 "Auswahl anhängen" = "Připojit výběr";
 "Auswahl mit der Tastatur" = "Výběr klávesnicí";
 "Auswahl sofort kopieren" = "Výběr ihned kopírovat";
 "Auswahl: {}" = "Výběr: {}";
 "Auto" = "Automaticky";
+"Automatisch" = "Automaticky";
 "Automatische Prüfung" = "Automatická kontrola";
 "Automatisches Gedächtnis" = "Automatická paměť";
+"Autor unbekannt" = "Neznámý autor";
 "Basis" = "Základ";
 "Basis zeigen" = "Zobrazit základ";
 "Basis-Branch" = "Základní větev";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Zjištění recenzenta";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Zahájí novou relaci v novém panelu";
 "Bei GitHub anmelden" = "Přihlásit se ke GitHubu";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "U tohoto motivu se projeví nejvýše {} %, jinak by byl text špatně čitelný.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "U vývojového serveru můžete certifikátu důvěřovat až do ukončení aplikace.";
 "Bei {} angemeldet." = "Přihlášeno k {}.";
 "Beide" = "Obě";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Připraveno · {}";
 "Bericht senden?" = "Odeslat hlášení?";
 "Beschreibung" = "Popis";
+"Beschädigt" = "Poškozené";
 "Bild" = "Obrázek";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Vyberte obrázek, který se vloží do dokumentu.";
 "Bild einfügen" = "Vložit obrázek";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Obrázek: {}";
 "Bilder aus dem Netz laden" = "Načíst obrázky z webu";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Binární soubor: rozdíly nelze zobrazit jako text.";
+"Bis dahin gelten die eigenen Symbole." = "Do té doby se používají vlastní ikony aplikace.";
+"Bis dahin gilt „Nativ“." = "Do té doby se používá „Nativní“.";
 "Bisher" = "Současný text";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame na konci řádku";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Větev a pracovní stromy";
 "Branch wechseln oder anlegen" = "Přepnout nebo vytvořit větev";
 "Branch wird gewechselt …" = "Přepínání větve…";
+"Braucht neuere App" = "Vyžaduje novější aplikaci";
 "Breite: {}" = "Šířka: {}";
 "Browser" = "Prohlížeč";
 "Browser: {}" = "Prohlížeč: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Vrátit kód do stavu před touto zprávou";
 "Code kopieren und öffnen" = "Zkopírovat kód a otevřít";
 "Code zurückgespult" = "Kód přetočen zpět";
+"Code, Chat und Terminal" = "Kód, chat a terminál";
 "Codeblock" = "Blok kódu";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex vyžaduje přihlášení. Přihlaste se v terminálu příkazem „codex login“.";
 "Codex hat keine Ausgabestile mehr." = "Codex už nemá styly výstupu.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} nemá předplatné Copilot";
 "Cursor" = "Kurzor";
 "Dafür fehlt die Berechtigung." = "K tomu chybí oprávnění.";
+"Dafür gibt es keine Erweiterung." = "Pro to žádné rozšíření není.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Aby běžel dál, spusťte tam jednou „loginctl enable-linger“.";
 "Daneben öffnen" = "Otevřít vedle";
 "Darstellung" = "Zobrazení";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "Model odmítl odpovědět ({}).";
 "Das Modell hat die Antwort verweigert." = "Model odmítl odpovědět.";
 "Das Modell hat keine Nachricht geschrieben." = "Model nenapsal žádnou zprávu.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Balíček byl z bezpečnostních důvodů odmítnut: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Program se ukončil při spouštění: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Program se ukončil bez zprávy.";
 "Das Programm ist nicht installiert." = "Program není nainstalován.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certifikát serveru {} je neplatný nebo nedůvěryhodný, proto se stránka nenačte.";
 "Das ist ein Ordner, keine Datei." = "Toto je složka, ne soubor.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Toto není klíč od OpenAI (sk-…) ani Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Toto není adresa Git, ze které lze stahovat.";
 "Das kann der Vim-Modus nicht" = "Režim Vim tohle neumí";
 "Das kann diese App auf dem Mac nicht." = "Tohle tato aplikace na Macu neumí.";
 "Das kann eine Weile dauern." = "Může to chvíli trvat.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Soubory: {}";
 "Dateiliste:" = "Seznam souborů:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Názvy souborů, které tento Mac nerozlišuje";
+"Dateisymbole" = "Ikony souborů";
 "Debug-Adapter" = "Ladicí adaptér";
 "Debuggen" = "Ladit";
+"Debugger" = "Ladicí programy";
 "Deine Nachricht: {}" = "Vaše zpráva: {}";
 "Deine Änderungen behalten" = "Ponechat vaše změny";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Složce na Macu ještě nedůvěřujete.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "Server už tuto relaci nespouští.";
 "Der Server hat zu lange nicht geantwortet." = "Server příliš dlouho neodpovídal.";
 "Der Server ist nicht erreichbar." = "Server není dostupný.";
+"Der Server ist nicht erreichbar: {}" = "Server není dostupný: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Server tento příkaz nezná. Aktualizujte server.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Server používá jinou verzi protokolu než tato aplikace.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Stav se na Macu změnil. Načtěte znovu.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Práce z větve {} se přenese do {}. Co vlákno necommitnulo, aplikace předtím commitne na jeho větvi. Konflikty pak vyřešíte jako při každém sloučení.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Nahrávka dosáhla maximální délky.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Výstup se nepodařilo uložit: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "Popis rozšíření nelze přečíst: {}";
 "Die Beschreibung ist leer." = "Popis je prázdný.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "aplikace ChatGPT nebo jiný klient Codexu už na tomto Macu používá Remote Control";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Aplikace ChatGPT nebo jiný klient Codexu používá na tomto Macu Remote Control a OpenAI povoluje jen jedno připojení na Mac. Ukončete aplikaci ChatGPT nebo v ní Remote Control vypněte; Codex se pak připojí sám.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Soubor nezapisuje své profily jako tabulky [[profile]]; změňte je prosím v textovém editoru.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "Soubor pochází z novější verze a zůstane beze změny.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Soubor byl mezitím změněn jinde.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "Soubory byly po instalaci změněny. Odeberte rozšíření a nainstalujte ho znovu.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Vstup od modelu nebyl platný JSON.";
 "Die Einstellung ließ sich nicht sichern." = "Nastavení se nepodařilo uložit.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Soubor nastavení není platný TOML a zůstává beze změny: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kódování souboru je neznámé; soubor se nikdy neuloží.";
 "Die Kopie von {} hält an" = "Kopie {} je pozastavena";
 "Die Liste ist unvollständig oder veraltet. {}" = "Seznam je neúplný nebo zastaralý. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "Seznam pochází ze serveru {} a ukazuje {} nejoblíbenějších. Hledáním najdete další.";
+"Die Liste kommt von {}." = "Seznam pochází ze serveru {}.";
+"Die Liste wird geladen …" = "Načítání seznamu…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Limit délky odpovědi vstup uřízl; nic se nespustilo.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Zprávu se na tomto Macu nepodařilo uložit, proto nebyla odeslána. Zkontrolujte volné místo a odešlete ji znovu.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline selhala.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tento soubor má velmi dlouhé řádky, a proto je otevřen jen pro čtení, bez zvýraznění syntaxe, sbalování a jazykového serveru.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tento soubor je velmi velký, a proto je otevřen jen pro čtení, bez zvýraznění syntaxe, sbalování a jazykového serveru.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Tyto soubory se liší jen velikostí písmen nebo tvarem Unicode, a proto v kopii chybí: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Toto rozšíření vyžaduje novější verzi aplikace.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Toto rozšíření neobsahuje nic, co by se tu dalo použít.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Toto rozšíření obsahuje jen obsah, který se tu nepoužívá: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Toto rozšíření už není nainstalované.";
 "Diese OpenCode-Version kann das nicht." = "Tato verze OpenCode to neumí.";
 "Diese Programme laufen noch und werden beendet: {}" = "Tyto programy stále běží a budou ukončeny: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Tento zdroj obsahuje jen zdrojový kód. Nainstalujte rozšíření z galerie.";
 "Diese Regel lässt sich hier nicht ändern." = "Toto pravidlo tady nelze změnit.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Tato relace zatím nespustila žádné procesy na pozadí";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Tato relace zatím nespustila žádné subagenty";
@@ -656,6 +690,7 @@
 "Diktat" = "Diktování";
 "Diktat beenden" = "Ukončit diktování";
 "Diktat starten" = "Spustit diktování";
+"Dokumentation" = "Dokumentace";
 "Doppelklick zum Umbenennen" = "Dvojitým kliknutím přejmenujete";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Tam chybí {} souborů; kopie je smaže, až to potvrdíte.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Tam není žádný koš; smazání nelze vrátit zpět.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "Od té doby jste ručně změnili {} souborů. Obnovte na Macu, abyste je zachovali nebo přepsali.";
 "Dunkel" = "Tmavý";
 "Dunkel:" = "Tmavý:";
+"Dunkles Theme:" = "Tmavý motiv:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Textem „{}“. V otevřených souborech to ⌘Z vrátí, ostatní se hned uloží.";
 "Durchgesehen" = "Prohlédnuto";
 "Durchgestrichen" = "Přeškrtnuté";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Vlastní agenti";
 "Eigene Anweisungen" = "Vlastní instrukce";
 "Eigene Farben" = "Vlastní barvy";
+"Eigene Lizenz, siehe {}" = "Vlastní licence, viz {}";
 "Eigene Nachrichten" = "Vaše zprávy";
 "Eigene Schrift" = "Vlastní písmo";
 "Eigener Agent" = "Vlastní agent";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Verze vzniká při každém uložení a předtím, než soubor změní jiný program.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Vedlejší otázka, která se do konverzace nedostane";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Vedlejší otázka: agent odpoví tady a otázka ani odpověď se do konverzace nedostanou.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Rozšíření právě mění jiná aplikace. Zkuste to za chvíli znovu.";
 "Eine neuere Version ist da." = "Je k dispozici novější verze.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Nahlásit chybu nebo nápad společnosti Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Nahlásit chybu nebo nápad společnosti OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "Sbalit";
 "Einmal erlauben" = "Povolit jednou";
 "Einrückung für diese Datei ändern" = "Změnit odsazení tohoto souboru";
+"Einschalten" = "Zapnout";
 "Einsetzen" = "Vložit";
 "Einstellungen" = "Nastavení";
 "Einstellungen des Agenten" = "Nastavení agenta";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Soubory nastavení";
 "Einstellungsquellen" = "Zdroje nastavení";
 "Ende" = "Konec";
+"Entdecken" = "Objevovat";
 "Entfernen" = "Odstranit";
 "Entfernen …" = "Odstranit…";
 "Entfernter Arbeitsbereich" = "Vzdálený pracovní prostor";
 "Entfernter Rechner …" = "Vzdálený počítač…";
+"Enthält: {}" = "Obsahuje: {}";
 "Entscheidung" = "Rozhodnutí";
 "Entschieden" = "Rozhodnuto";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Vychází z commitu {} a Git na ni hned přepne.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Dědí z:";
 "Ereignis" = "Událost";
 "Erlauben" = "Povolit";
+"Erlaubnis widerrufen" = "Odvolat povolení";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Povoluje změny a bezpečné příkazy a ptá se před nevratnými akcemi.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Umožňuje skoky mezi výzvami, bloky příkazů a složku nových relací.";
+"Erneut fragen" = "Zeptat se znovu";
 "Erneut versuchen" = "Zkusit znovu";
 "Erreicht" = "Dosaženo";
 "Erscheinungsbild:" = "Vzhled:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Nahradí se textem – před povolením lze upravit";
 "Erst wenn der Agent fertig ist." = "Až agent dokončí práci.";
 "Erst wenn {} fertig ist" = "Dostupné, až {} dokončí práci";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Očekává se adresa jako https://github.com/name/projekt.";
+"Erweiterungen" = "Rozšíření";
+"Erweiterungen suchen" = "Hledat rozšíření";
 "Es gibt dort schon eine Datei dieses Namens." = "Soubor s tímto názvem tam již existuje.";
 "Es gibt kein Profil „{}“." = "Profil „{}“ neexistuje.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Nejsou žádné změny, o kterých by se dala napsat zpráva.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Zděděno z profilu „{}“";
 "Geerbt: {}" = "Zděděno: {}";
 "Gehe zu Zeile" = "Přejít na řádek";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Stahuje se nejnovější stav projektu. Balíček bez ověřeného zdroje může obsahovat vlastní kód.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "Bylo doručeno {} místo {}. Nic nebylo nainstalováno.";
 "Gelöscht und vorgemerkt" = "Smazáno a připraveno";
 "Gelöscht, nicht vorgemerkt" = "Smazáno, nepřipraveno";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Právě teď není možný přístup k souborům. Vaše změny nejsou uložené a zůstávají v editoru.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Platí do konce této relace.";
 "Gilt für" = "Platí pro";
 "Gilt für {}" = "Platí pro: {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Platí se stylem „Nativní“; motiv má vlastní barvy terminálu.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Zobrazit/skrýt Git";
 "Git fehlt" = "Chybí Git";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git repozitář odmítá, protože patří jinému uživateli (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Git pak poběží na serveru s konfigurací a hooky projektu tam. Povolte to jen pro server a složku, kterým důvěřujete; jiný se zeptá znovu.";
 "Git meldet einen Fehler" = "Git hlásí chybu";
+"Git meldet: {}" = "Git hlásí: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git se spustí, až této složce budete důvěřovat.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git obnoví stav před použitím; vaše dosavadní řešení konfliktů se ztratí. Stash zůstane zachován.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git obnoví předchozí stav; dosavadní řešení konfliktů budou ztracena.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Spárovat telefon";
 "Handy koppeln …" = "Spárovat telefon…";
 "Header" = "Hlavičky";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Zvýrazní bledý text a ikony tak, aby byly dobře čitelné.";
 "Hell" = "Světlý";
 "Hell:" = "Světlý:";
+"Helles Theme:" = "Světlý motiv:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Zde se zobrazují relace agentů v této složce.";
+"Hier ist noch keine Erweiterung installiert." = "Zatím tu není nainstalované žádné rozšíření.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Tady žádné rozšíření není: chybí soubor „extension.toml“.";
 "Hilfe" = "Nápověda";
 "Hintergrund" = "Na pozadí";
 "Hintergrundprozesse dieser Sitzung" = "Procesy na pozadí této relace";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Ignorovat";
 "Ignorierte und versteckte Dateien zeigen" = "Zobrazit ignorované a skryté soubory";
 "Ihre" = "Jejich";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Jeho motivy, ikony a další obsah pak už nebudou k dispozici.";
 "Im Bereich {}: {}" = "V oblasti {}: {}";
 "Im Browser öffnen" = "Otevřít v prohlížeči";
 "Im Browser-Tab öffnen" = "Otevřít v panelu prohlížeče";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Otevřít v aplikaci Splat";
 "In Standardbrowser öffnen" = "Otevřít ve výchozím prohlížeči";
 "In UTF-8 umwandeln (bisher {})" = "Převést do UTF-8 (nyní {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "V nastavení Zpřístupnění v macOS je zapnutá volba „Zvýšit kontrast“, proto vše zůstává neprůhledné.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "V nastavení Zpřístupnění v macOS je zapnutá volba „Snížit průhlednost“, proto vše zůstává neprůhledné.";
 "In den Papierkorb legen" = "Přesunout do koše";
 "In der Software Factory zeigen" = "Zobrazit v Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Vloží příkaz do vstupu bez spuštění";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Obsah";
 "Inlay-Hinweise" = "Vložené nápovědy";
 "Inlay-Hinweise für {}" = "Vložené nápovědy pro {}";
+"Installation abbrechen" = "Zrušit instalaci";
 "Installation fehlgeschlagen: {}" = "Instalace se nezdařila: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Nainstalujte Claude Code CLI, například pomocí „curl -fsSL https://claude.ai/install.sh | bash“, a pak to zkuste znovu.";
 "Installiere …" = "Instalace…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Chybí klíč API pro {}. Zadejte ho v Nastavení v části Diktování.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Obrázek nevložen: „{}“ běží na jiném počítači, který cestu nezná.";
 "Kein Git-Repository" = "Žádný repozitář Git";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Žádný obsah rozšíření nelze přečíst: {}";
 "Kein Kürzel" = "Žádná zkratka";
 "Kein Link kopiert" = "Žádný odkaz nezkopírován";
 "Kein Modell" = "Žádný model";
@@ -1079,6 +1138,7 @@
 "Links" = "Vlevo";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "Terminál neotevírá odkazy typu „{}:“.";
 "Liste" = "Seznam";
+"Lizenz unbekannt" = "Neznámá licence";
 "Lizenz: MIT oder Apache 2.0" = "Licence: MIT nebo Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Odvolat výjimky sandboxu pro toto vlákno";
 "Login-Shell" = "Přihlašovací shell";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Připojit k aplikaci pro iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Diktovat klávesou fn, když Lowspeak neběží";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Díky němu terminály a agenti na počítači běží dál, i když skončí připojení nebo aplikace, a iPhone se k němu dostane i bez Macu. Program se uloží do vaší domovské složky na tomto počítači (~/.local/state) a v případě potřeby se spustí sám.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Přepínat mezi světlým a tmavým režimem spolu s macOS";
 "Mit nicht versionierten Dateien" = "Včetně nesledovaných souborů";
 "Mittel" = "Střední";
 "Modell" = "Model";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Název předplatného ChatGPT";
 "Name des Claude-Abos" = "Název předplatného Claude";
 "Name:" = "Název:";
+"Nativ" = "Nativní";
 "Navigation" = "Navigace";
 "Nein" = "Ne";
 "Neu" = "Nový";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Projekt (.mcp.json)";
 "Projekt bearbeiten" = "Upravovat projekt";
 "Projektplan" = "Plán projektu";
+"Projektseite öffnen" = "Otevřít stránku projektu";
 "Prompts und Lesezeichen" = "Výzvy a záložky";
 "Protokoll" = "Protokol";
 "Prozesse" = "Procesy";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Písmo:";
 "Schriftgröße:" = "Velikost písma:";
 "Schriftgrößen" = "Velikosti písma";
+"Schwache Farben des Themes anheben" = "Zvýraznit slabé barvy motivu";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Jeho změny budou ztraceny. Tuto akci nelze odvolat.";
 "Seit dem letzten Commit gelöscht" = "Smazáno od posledního commitu";
 "Seit dem letzten Commit geändert" = "Změněno od posledního commitu";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Zobrazit/skrýt boční panel";
 "Seitenleiste einblenden" = "Zobrazit boční panel";
 "Seitenleiste in neuen Fenstern zeigen" = "Zobrazovat boční panel v nových oknech";
+"Seitenleisten und Leisten" = "Boční panely a lišty";
 "Selbst eingeben …" = "Zadat ručně…";
 "Senden" = "Odeslat";
 "Senden …" = "Odeslat…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "ID relace";
 "Skills" = "Dovednosti";
 "Skills ein- und ausschalten" = "Zapínat a vypínat dovednosti";
+"Slash-Befehle" = "Příkazy s lomítkem";
+"Snippets" = "Fragmenty kódu";
 "Software Factory" = "Software Factory";
 "Spalten" = "sloupců";
 "Spalten:" = "Sloupce:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Specifikace ke schválení";
 "Sprache" = "Jazyk";
 "Sprache:" = "Jazyk:";
+"Sprachen" = "Jazyky";
 "Sprachserver" = "Jazykový server";
 "Stabil" = "Stabilní";
 "Stand" = "Stav";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Hledat nebo zadat adresu";
 "Suchen …" = "Najít…";
 "Suchmaschine:" = "Vyhledávač:";
+"Symbole:" = "Ikony:";
 "Systemprompt" = "Systémový prompt";
 "Systemwerkzeuge" = "Systémové nástroje";
 "Systemwerkzeuge bei Bedarf" = "Systémové nástroje na vyžádání";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminál";
 "Terminal leeren" = "Vymazat terminál";
 "Terminal: {}" = "Terminál: {}";
+"Terminalfarben" = "Barvy terminálu";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminály a agenti běží na počítači, ke kterému se ssh takto připojí; soubory čte kopie na tomto Macu. Git a další programy projektu tam poběží, jakmile to povolíte.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminály a agenti, kteří tam běží na serveru, skončí. Jeho data na počítači se smažou, včetně spárování s iCloud.";
 "Test" = "Test";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Text z webové stránky";
 "Text von {}" = "Text ze zdroje {}";
 "Textmarker" = "Zvýraznit";
+"Theme" = "Motiv";
+"Theme:" = "Motiv:";
+"Themes" = "Motivy";
+"Themes aus der Galerie" = "Motivy z galerie";
 "Thread öffnen" = "Otevřít vlákno";
 "Tiefgestellt" = "Dolní index";
 "Tipp" = "Tip";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "V Nastavení v části „Agent“ zadejte poskytovatele s klíčem a vyberte model, nebo nastavte Ollama či LM Studio.";
 "Transkribiere …" = "Přepisuji…";
 "Transkription:" = "Přepis:";
+"Transparenz" = "Průhlednost";
 "Trennen" = "Odpojit";
 "Trennlinie" = "Oddělovač";
 "Trennlinie nach links" = "Posunout dělicí čáru doleva";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "Zastaralé";
 "Verbieten" = "Zamítnout";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Připojte server v prohlížeči a potom zde klikněte na „Znovu připojit“.";
 "Verbinde mit {} …" = "Připojování k {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Verze";
 "Version von der Platte laden" = "Načíst verzi z disku";
 "Version {}" = "Verze {}";
+"Version {} braucht eine neuere App" = "Verze {} vyžaduje novější aplikaci";
+"Version {} verfügbar" = "K dispozici je verze {}";
 "Version {} · {}" = "Verze {} · {}";
 "Vertrauen" = "Důvěřovat";
 "Vertrauen entziehen" = "Odebrat důvěru";
 "Vertrauen vom iPhone entziehen" = "Odebrat důvěru udělenou z iPhonu";
 "Vertraut" = "Důvěryhodné";
 "Verwaltet" = "Spravováno";
+"Verwenden" = "Použít";
 "Verwerfen" = "Zahodit";
 "Verwerfen fehlgeschlagen" = "Zahození se nezdařilo";
 "Verwerfen rückgängig" = "Odvolat zahození";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Zamítnuto uživatelem.";
 "Von keinem Test ausgeführt" = "Nespuštěno žádným testem";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Nespuštěno žádným testem; soubor se mezitím změnil";
+"Von {}" = "Autor: {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Odhlásit se z {}? Běžící relace ve všech panelech skončí.";
 "Vor dem Schließen laufender Programme fragen" = "Před zavřením běžících programů se zeptat";
 "Voreinstellung" = "Výchozí";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Další prvky";
 "Weitere Ordner" = "Další složky";
 "Weitere anzeigen ({})" = "Zobrazit další ({})";
+"Weitere laden …" = "Stáhnout další…";
 "Weitere {} Zeilen zeigen" = "Zobrazit další řádky ({})";
 "Weitersuchen" = "Najít další";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Není jasné, od kterého poskytovatele se odhlásit. Odhlaste se příkazem „opencode auth logout“ v Terminálu.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Běží…";
 "Wird fortgesetzt …" = "Pokračování…";
 "Wird gesucht …" = "Hledá se …";
+"Wird nicht verwendet: {}" = "Nepoužívá se: {}";
 "Wirkung" = "Účinek";
 "Wo arbeitet der neue Arbeitsbereich?" = "Kde nový pracovní prostor pracuje?";
 "Wochenlimit" = "Týdenní limit";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Pracovní stromy";
 "Wort des Vorschlags übernehmen" = "Přijmout slovo návrhu";
 "Wählbar in der config.toml" = "Volitelné v config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Vyberte složku rozšíření. Obsahuje soubor „extension.toml“.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Vyberte složku na iCloud Drive, kterou vaše Macy sdílejí pro synchronizaci.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Vyberte v poli přihlašovací údaje z aplikace Hesla; vyplní se do formuláře stránky a aplikace si je neponechá.";
 "Zeichensatz laut .editorconfig: {}" = "Znaková sada podle .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "všechny projekty";
 "angehalten" = "pozastaveno";
 "angehalten bei {} %" = "pozastaveno při {} %";
+"auch in {}" = "také v aplikaci {}";
 "auf der Platte" = "na disku";
 "automatisch" = "automaticky";
 "außerhalb" = "mimo";
 "bearbeitet" = "upraveno";
 "beendet" = "ukončeno";
+"beschädigt" = "poškozené";
 "braucht Aufmerksamkeit" = "vyžaduje pozornost";
 "claude hat ohne Antwort aufgehört." = "claude skončil bez odpovědi.";
 "claude im Terminal anmelden" = "Přihlásit se přes claude v terminálu";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "Klávesa fn potřebuje povolení pro zpřístupnění; macOS o něj požádá po prvním diktování.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Podržte fn a mluvte; po dvojitém stisknutí diktujete bez držení klávesy.";
 "fn-Taste:" = "Klávesa fn:";
+"führt Code aus" = "spouští kód";
 "gelöscht" = "smazáno";
 "gerade eben" = "právě teď";
 "geschlossen" = "zavřeno";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (není nainstalováno)  →";
 "{} % Kontext" = "Kontext: {} %";
 "{} % erledigt" = "{} % hotovo";
+"{} % – Abbrechen" = "{} % – Zrušit";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (základ ↔ naše, jejich)";
 "{} (Platte ↔ Editor)" = "{} (disk ↔ editor)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "Změněné soubory: {}.";
 "{} Dateien haben ungesicherte Änderungen." = "Soubory s neuloženými změnami: {}.";
 "{} Dateien wiederhergestellt, {} entfernt." = "Obnovené soubory: {}, odstraněné: {}.";
+"{} Downloads" = "Stažení: {}";
 "{} Installationen" = "Instalace: {}";
 "{} Kommentare sind noch nicht gesendet." = "Počet neodeslaných komentářů: {}.";
 "{} Konflikte sind noch offen." = "Nevyřešené konflikty: {}.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} dokončil práci.";
 "{} ist leer." = "Soubor {} je prázdný.";
 "{} ist mehrfach belegt: {}" = "{} je přiřazeno vícekrát: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{} není dostupný. Toto je naposledy načtený seznam.";
 "{} ist nicht gestartet" = "{} se nespustil";
 "{} ist nicht installiert" = "{} není nainstalován";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nelze přečíst a zůstává beze změny, aby se neztratila žádná nainstalovaná verze.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} se spouští jen ve složkách, kterým důvěřujete. Této složce nelze důvěřovat jako celku, protože obsahuje mnohem víc než jeden projekt; otevřete přímo složku projektu.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} se spouští jen ve složkách, kterým důvěřujete: agenti spouštějí příkazy a čtou pravidla projektu.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} se spustí jen v důvěryhodném pracovním prostoru.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} ho stále používá, takže tam zůstane.";
 "{} von {}" = "{} z {}";
 "{} von {} Tokens" = "{} z {} tokenů";
 "{} von {} Tokens · {}" = "{} z {} tokenů · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "„codex“ je ve schránce.";
 "„{}“" = "„{}“";
 "„{}“ auf dem Server löschen?" = "Smazat „{}“ na serveru?";
+"„{}“ entfernen?" = "Odstranit „{}“?";
 "„{}“ enthält noch Konfliktmarken." = "„{}“ stále obsahuje značky konfliktů.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "„{}“ k instalaci spustí tento příkaz. Povolit?";
 "„{}“ geladen" = "Staženo: „{}“";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "Z „{}“ zatím nepřišel žádný výstup.";
 "„{}“ hat ungesicherte Änderungen." = "„{}“ obsahuje neuložené změny.";
 "„{}“ in den Papierkorb legen?" = "Přesunout „{}“ do koše?";
+"„{}“ ist auf diesem Mac nicht installiert." = "„{}“ není na tomto Macu nainstalováno.";
 "„{}“ ist kein gültiger Branch-Name." = "„{}“ není platný název větve.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}“ není proměnná jako NAME=hodnota.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}“ není číslo od {} do {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "Soubor „{}“ byl mezitím změněn jinde.";
 "„{}“ wurde nicht angelegt." = "„{}“ se nepodařilo vytvořit.";
 "„{}“ wurde nicht gelöscht." = "„{}“ se nepodařilo smazat.";
+"„{}“ wurde nicht installiert. {}" = "„{}“ nebylo nainstalováno. {}";
 "„{}“ wurde nicht umbenannt." = "„{}“ se nepodařilo přejmenovat.";
 "„{}“ übernehmen?" = "Převzít „{}“?";
 "„{}“: alle Git-Konflikte entschieden" = "„{}“ – všechny konflikty Git rozhodnuty";

@@ -1,7 +1,7 @@
-- S trenutačnom aplikacijom za iPhone u terminalima aplikacije Tapa možete pritiskati pojedinačne tipke, lijepiti tekst i prekidati programe pomoću Ctrl-C. Slika stiže putem iClouda s kašnjenjem od otprilike jedne sekunde.
-- Zatvaranje terminala na iPhoneu sada ga doista zatvara, a vraćeni terminal ondje se odmah otvara.
-- Oštećena datoteka postavki više ne vraća aplikaciju Tapa na zadane vrijednosti, a Tapa više ne prepisuje vlastite postavke i popise koje ne može pročitati.
-- Slike koje vraćaju alati agenta, primjerice snimke zaslona, prikazuju se ispod svoje kartice i otvaraju u velikom prikazu.
-- Spremanje više ne prepisuje ono što je drugi program, primjerice agent, u istom trenutku zapisao u istu datoteku.
-- Hookovi postavljeni u konfiguraciji Gita više se ne pokreću u mapama kojima ne vjerujete.
-- Provjereno s Claude Code 2.1.357, Codex 0.180.0 i OpenCode 2.6.7.
+- Teme iz Zedove galerije proširenja boje cijelu aplikaciju Tapa: prozor, bočnu traku, terminal, agente i kod. Instalirate ih na novoj stranici “Proširenja” u postavkama. Jedna tema može vrijediti i za svijetli i za tamni izgled, ili se par tema izmjenjuje zajedno s macOS-om.
+- Iz galerije se mogu instalirati i ikone datoteka. Ono što je Dango već preuzeo dostupno je u aplikaciji Tapa bez ponovnog preuzimanja, a svaka aplikacija zadržava vlastiti odabir.
+- Kroz bočnu traku i sadržaj može se nazirati radna površina, a svako od njih ima vlastiti kliznik s koracima od jedan posto.
+- Postavke su preglednije: rijetko korištene vrijednosti sada su samo u datoteci config.toml.
+- Nove AI kartice počinju s modelom, dubinom razmišljanja i dozvolama koje ste posljednje odabrali.
+- Fiksno pomicanje u uređivaču ima prekidač, a terminal poštuje koju ste stranu tipke Option odabrali.
+- Provjereno s Claude Code 2.1.358, Codex 0.180.0 i OpenCode 2.6.7.

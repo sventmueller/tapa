@@ -82,6 +82,7 @@ impl Quick {
         if let Some(content) = content {
             super::fill(&body, &content);
         }
+        ide_ui_common::ground::prepare(&panel);
         Quick {
             panel,
             _delegate: delegate,

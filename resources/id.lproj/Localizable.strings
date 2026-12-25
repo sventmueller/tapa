@@ -66,7 +66,9 @@
 "Aktivität" = "Aktivitas";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Perbarui app di iPhone untuk menjawab permintaan.";
 "Aktualisieren" = "Segarkan";
+"Aktualisiert wird nur, wenn du es auslöst." = "Pembaruan hanya dilakukan saat Anda memintanya.";
 "Alle Fenster zusammenführen" = "Gabungkan Semua Jendela";
+"Alle Inhalte" = "Semua Konten";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Semua konflik telah diselesaikan. “Selesai” akan menuntaskan penerapan stash.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Semua konflik diselesaikan. Lanjutkan akan menyelesaikan operasi.";
 "Alle Tabs einblenden" = "Tampilkan Semua Tab";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Jalankan di Server";
 "Auf dem Server ausführen …" = "Jalankan di Server…";
 "Auf dem Server ausführen?" = "Jalankan di server?";
+"Auf diesem Mac fehlt Git." = "Git tidak ada di Mac ini.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "Tidak ada server yang menjawab di alamat ini. Apakah server pengembangan berjalan?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Halaman ini tidak memiliki formulir masuk, atau halaman telah berubah sementara itu.";
 "Auf {}" = "Di {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Kedalaman berpikir";
 "Aufzählung" = "Daftar Berpoin";
 "Aus" = "Nonaktif";
+"Aus Git-Adresse installieren" = "Instal dari Alamat Git";
+"Aus Git-Adresse installieren …" = "Instal dari Alamat Git…";
+"Aus Ordner installieren …" = "Instal dari Folder…";
 "Aus dem Archiv holen" = "Keluarkan dari Arsip";
+"Aus der Galerie" = "Dari galeri";
 "Aus der Warteschlange nehmen" = "Hapus dari Antrean";
+"Aus {}" = "Dari {}";
 "Aus {} Unterhaltungen gelernt." = "Belajar dari {} percakapan.";
+"Aus {}, Stand {}" = "Dari {}, revisi {}";
 "Ausblenden, wenn es den Fokus verliert" = "Sembunyikan saat kehilangan fokus";
 "Ausfüllen" = "Isi";
 "Ausgabe ausklappen" = "Bentangkan Output";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Jika dimatikan, baris tidak menampilkan pensil, dan nama hanya dapat diganti dari menu pintasan baris.";
 "Ausschneiden" = "Potong";
 "Ausschnitt schließen" = "Tutup Cuplikan";
+"Aussehen:" = "Gaya:";
 "Auswahl" = "Filter";
 "Auswahl anhängen" = "Lampirkan Pilihan";
 "Auswahl mit der Tastatur" = "Pilih dengan Papan Ketik";
 "Auswahl sofort kopieren" = "Salin pilihan segera";
 "Auswahl: {}" = "Pilihan: {}";
 "Auto" = "Otomatis";
+"Automatisch" = "Otomatis";
 "Automatische Prüfung" = "Tinjauan Otomatis";
 "Automatisches Gedächtnis" = "Memori otomatis";
+"Autor unbekannt" = "Pembuat tidak diketahui";
 "Basis" = "Dasar";
 "Basis zeigen" = "Tampilkan Dasar";
 "Basis-Branch" = "Branch Dasar";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Temuan peninjau";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Memulai sesi baru di tab baru";
 "Bei GitHub anmelden" = "Masuk ke GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Pada tema ini paling banyak {}% yang berlaku, jika tidak teks akan sulit dibaca.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Untuk server pengembangan, Anda dapat memercayai sertifikat sampai aplikasi ditutup.";
 "Bei {} angemeldet." = "Masuk ke {}.";
 "Beide" = "Keduanya";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Siap · {}";
 "Bericht senden?" = "Kirim laporan?";
 "Beschreibung" = "Deskripsi";
+"Beschädigt" = "Rusak";
 "Bild" = "Gambar";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Pilih gambar untuk disisipkan ke dalam dokumen.";
 "Bild einfügen" = "Sisipkan Gambar";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Gambar: {}";
 "Bilder aus dem Netz laden" = "Muat Gambar dari Web";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "File biner: perbedaannya tidak dapat ditampilkan sebagai teks.";
+"Bis dahin gelten die eigenen Symbole." = "Sampai saat itu, ikon bawaan aplikasi yang ditampilkan.";
+"Bis dahin gilt „Nativ“." = "Sampai saat itu, gaya “Asli” yang digunakan.";
 "Bisher" = "Teks saat ini";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame di Akhir Baris";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Cabang dan Worktree";
 "Branch wechseln oder anlegen" = "Beralih atau buat branch";
 "Branch wird gewechselt …" = "Beralih branch…";
+"Braucht neuere App" = "Perlu Aplikasi Lebih Baru";
 "Breite: {}" = "Lebar: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Kembalikan Kode ke Sebelum Pesan Ini";
 "Code kopieren und öffnen" = "Salin Kode dan Buka";
 "Code zurückgespult" = "Kode Diputar Balik";
+"Code, Chat und Terminal" = "Kode, obrolan, dan terminal";
 "Codeblock" = "Blok Kode";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex memerlukan proses masuk. Masuk di terminal dengan “codex login”.";
 "Codex hat keine Ausgabestile mehr." = "Codex tidak lagi memiliki gaya keluaran.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} tidak punya langganan Copilot";
 "Cursor" = "Kursor";
 "Dafür fehlt die Berechtigung." = "Izin untuk ini tidak ada.";
+"Dafür gibt es keine Erweiterung." = "Tidak ada ekstensi untuk itu.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Agar tetap berjalan, jalankan “loginctl enable-linger” di sana satu kali.";
 "Daneben öffnen" = "Buka di Samping";
 "Darstellung" = "Tampilan";
@@ -338,10 +357,11 @@
 "Das Modell hat die Antwort verweigert ({})." = "Model menolak untuk menjawab ({}).";
 "Das Modell hat die Antwort verweigert." = "Model menolak untuk menjawab.";
 "Das Modell hat keine Nachricht geschrieben." = "Model tidak menulis pesan.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Paket ditolak karena alasan keamanan: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Program berhenti saat dimulai: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Program berhenti tanpa pesan.";
 "Das Programm ist nicht installiert." = "Program tidak terpasang.";
-"Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "App hanya memuat registri saat kamu memintanya; app memasang hanya setelah kamu mengonfirmasi, diperiksa terhadap checksum versinya.";
+"Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "App hanya memuat registri saat Anda memintanya; app memasang hanya setelah Anda mengonfirmasi, diperiksa terhadap checksum versinya.";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "Registri tidak menyebutkan checksum; unduhan tidak diverifikasi.";
 "Das Register wurde nicht geladen" = "Registri tidak dimuat";
 "Das Repository hat kein Remote." = "Repositori tidak memiliki remote.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Sertifikat {} tidak valid atau tidak tepercaya, sehingga halaman tidak dimuat.";
 "Das ist ein Ordner, keine Datei." = "Ini adalah folder, bukan file.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Ini bukan kunci dari OpenAI (sk-…) atau Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Ini bukan alamat Git yang dapat diunduh.";
 "Das kann der Vim-Modus nicht" = "Mode Vim tidak dapat melakukannya";
 "Das kann diese App auf dem Mac nicht." = "App ini di Mac tidak dapat melakukannya.";
 "Das kann eine Weile dauern." = "Ini mungkin perlu waktu.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "File: {}";
 "Dateiliste:" = "Daftar file:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Nama file yang tidak dibedakan oleh Mac ini";
+"Dateisymbole" = "Ikon File";
 "Debug-Adapter" = "Adaptor debug";
 "Debuggen" = "Debug";
+"Debugger" = "Debugger";
 "Deine Nachricht: {}" = "Pesan Anda: {}";
 "Deine Änderungen behalten" = "Pertahankan Perubahan Anda";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Folder ini belum dipercayai di Mac.";
@@ -444,7 +467,7 @@
 "Der Datenträger ist voll." = "Volume penuh.";
 "Der Download ist fehlgeschlagen: {}" = "Unduhan gagal: {}";
 "Der Download stimmt nicht mit seiner Prüfsumme überein und wurde verworfen" = "Unduhan tidak cocok dengan checksum-nya dan telah dibuang";
-"Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Editor tidak menjalankan formatter maupun server bahasa; salinan cadangan teks yang belum disimpan dienkripsi.";
+"Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "Editor tidak menjalankan pemformat maupun server bahasa; salinan cadangan teks yang belum disimpan dienkripsi.";
 "Der Eingabe fehlt das Feld „{}“." = "Input tidak memiliki kolom “{}”.";
 "Der Hook braucht einen Befehl." = "Hook memerlukan perintah.";
 "Der Hook „{}“ hat abgelehnt." = "Hook “{}” menolak.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "Server tidak lagi menjalankan sesi ini.";
 "Der Server hat zu lange nicht geantwortet." = "Server terlalu lama tidak merespons.";
 "Der Server ist nicht erreichbar." = "Server tidak dapat dijangkau.";
+"Der Server ist nicht erreichbar: {}" = "Server tidak dapat dijangkau: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Server tidak mengenal perintah ini. Perbarui server.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Server menggunakan versi protokol yang berbeda dari app ini.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Keadaan berubah di Mac. Silakan muat ulang.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Pekerjaan {} masuk ke {}. Apa yang belum di-commit thread akan di-commit aplikasi terlebih dahulu di branch-nya. Anda menyelesaikan konflik setelahnya seperti pada merge lainnya.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Rekaman mencapai durasi maksimumnya.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Output tidak dapat disimpan: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "Deskripsi ekstensi tidak dapat dibaca: {}";
 "Die Beschreibung ist leer." = "Deskripsi kosong.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "app ChatGPT atau klien Codex lain sudah memakai Remote Control di Mac ini";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "App ChatGPT atau klien Codex lain sedang memakai Remote Control di Mac ini, dan OpenAI hanya mengizinkan satu koneksi per Mac. Tutup app ChatGPT atau matikan Remote Control di sana; setelah itu Codex tersambung sendiri.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "File tidak menulis profilnya sebagai tabel [[profile]]; ubahlah di editor teks.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "File berasal dari versi yang lebih baru dan tidak akan diubah.";
 "Die Datei wurde inzwischen außerhalb geändert." = "File sementara itu telah diubah di tempat lain.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "File diubah setelah penginstalan. Hapus ekstensi lalu instal lagi.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Input model bukan JSON yang valid.";
 "Die Einstellung ließ sich nicht sichern." = "Pengaturan tidak dapat disimpan.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "File pengaturan bukan TOML yang valid dan dibiarkan apa adanya: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Enkode file tidak diketahui; file tidak pernah disimpan.";
 "Die Kopie von {} hält an" = "Salinan {} dijeda";
 "Die Liste ist unvollständig oder veraltet. {}" = "Daftar tidak lengkap atau usang. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "Daftar berasal dari {} dan menampilkan {} yang paling populer. Pencarian menemukan lebih banyak.";
+"Die Liste kommt von {}." = "Daftar berasal dari {}.";
+"Die Liste wird geladen …" = "Memuat daftar…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Batas panjang jawaban memotong input; tidak ada yang dijalankan.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Pesan tidak dapat disimpan di Mac ini, jadi tidak dikirim. Periksa ruang kosong dan kirim lagi pesannya.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline gagal.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "File ini memiliki baris yang sangat panjang, jadi dibuka hanya-baca, tanpa penyorotan sintaks, penciutan, dan server bahasa.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "File ini sangat besar, jadi dibuka hanya-baca, tanpa penyorotan sintaks, penciutan, dan server bahasa.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "File-file ini hanya berbeda dalam huruf besar dan kecil atau bentuk Unicode, sehingga tidak ada dalam salinan: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Ekstensi ini memerlukan versi aplikasi yang lebih baru.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Ekstensi ini tidak berisi apa pun yang dapat digunakan di sini.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Ekstensi ini hanya berisi konten yang tidak digunakan di sini: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Ekstensi ini tidak lagi terinstal.";
 "Diese OpenCode-Version kann das nicht." = "Versi OpenCode ini tidak dapat melakukannya.";
 "Diese Programme laufen noch und werden beendet: {}" = "Program ini masih berjalan dan akan dihentikan: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Sumber ini hanya berisi kode sumber. Instal ekstensi dari galeri.";
 "Diese Regel lässt sich hier nicht ändern." = "Aturan ini tidak dapat diubah di sini.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Sesi ini belum memulai proses latar belakang apa pun";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Sesi ini belum memulai subagen apa pun";
@@ -656,6 +690,7 @@
 "Diktat" = "Dikte";
 "Diktat beenden" = "Hentikan Dikte";
 "Diktat starten" = "Mulai Dikte";
+"Dokumentation" = "Dokumentasi";
 "Doppelklick zum Umbenennen" = "Klik dua kali untuk mengubah nama";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Di sana {} file hilang; salinan baru menghapusnya setelah Anda mengonfirmasi.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Di sana tidak ada Tong Sampah; penghapusan tidak dapat diurungkan.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "Sejak itu Anda mengubah {} file sendiri. Pulihkan di Mac untuk mempertahankan atau menimpanya.";
 "Dunkel" = "Gelap";
 "Dunkel:" = "Gelap:";
+"Dunkles Theme:" = "Tema gelap:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Dengan “{}”. Di file yang terbuka, ⌘Z mengurungkannya; file lainnya langsung disimpan.";
 "Durchgesehen" = "Dilihat";
 "Durchgestrichen" = "Coret";
@@ -684,12 +720,13 @@
 "Eigene Agenten" = "Agen kustom";
 "Eigene Anweisungen" = "Instruksi Kustom";
 "Eigene Farben" = "Warna sendiri";
+"Eigene Lizenz, siehe {}" = "Lisensi sendiri, lihat {}";
 "Eigene Nachrichten" = "Pesan Anda";
 "Eigene Schrift" = "Font sendiri";
 "Eigener Agent" = "Agen Bawaan";
 "Eigenes Claude-Konto" = "Akun Claude Saya";
 "Eigenes Codex-Konto" = "Akun Codex Saya";
-"Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agen dimulai dari PATH shell login, tidak pernah dari ruang kerja, atau jika tidak dari versi yang dipasang app atas permintaanmu. Masing-masing memakai proses masuknya sendiri.";
+"Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "Agen dimulai dari PATH shell login, tidak pernah dari ruang kerja, atau jika tidak dari versi yang dipasang app atas permintaan Anda. Masing-masing memakai proses masuknya sendiri.";
 "Ein Bild des Prompts kam nicht an." = "Salah satu gambar prompt tidak sampai.";
 "Ein Commit" = "Satu Commit";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook menjalankan perintahnya dengan izin agen.";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Versi dibuat setiap kali file disimpan dan sebelum program lain mengubah file.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Pertanyaan sampingan yang tidak masuk ke percakapan";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Pertanyaan sampingan: agen menjawab di sini, dan pertanyaan maupun jawabannya tidak masuk ke percakapan.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Aplikasi lain sedang mengubah ekstensi. Coba lagi sebentar lagi.";
 "Eine neuere Version ist da." = "Versi yang lebih baru tersedia.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Laporkan kesalahan atau ide ke Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Laporkan kesalahan atau ide ke OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "Ciutkan";
 "Einmal erlauben" = "Izinkan Sekali";
 "Einrückung für diese Datei ändern" = "Ubah indentasi file ini";
+"Einschalten" = "Aktifkan";
 "Einsetzen" = "Tempel";
 "Einstellungen" = "Pengaturan";
 "Einstellungen des Agenten" = "Pengaturan Agen";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "File pengaturan";
 "Einstellungsquellen" = "Sumber pengaturan";
 "Ende" = "Selesai";
+"Entdecken" = "Jelajahi";
 "Entfernen" = "Hapus";
 "Entfernen …" = "Hapus…";
 "Entfernter Arbeitsbereich" = "Ruang Kerja Jarak Jauh";
 "Entfernter Rechner …" = "Komputer Jarak Jauh…";
+"Enthält: {}" = "Berisi: {}";
 "Entscheidung" = "Keputusan";
 "Entschieden" = "Diputuskan";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Branch dimulai dari commit {}, dan Git langsung beralih ke branch tersebut.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Mewarisi dari:";
 "Ereignis" = "Peristiwa";
 "Erlauben" = "Izinkan";
+"Erlaubnis widerrufen" = "Cabut Izin";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Mengizinkan perubahan dan perintah yang aman serta bertanya sebelum tindakan yang tidak dapat dibatalkan.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Memungkinkan lompatan prompt, blok perintah, dan folder sesi baru.";
+"Erneut fragen" = "Tanya Lagi";
 "Erneut versuchen" = "Coba Lagi";
 "Erreicht" = "Tercapai";
 "Erscheinungsbild:" = "Tampilan:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Diganti dengan – dapat diubah sebelum Anda mengizinkan";
 "Erst wenn der Agent fertig ist." = "Hanya setelah agen selesai.";
 "Erst wenn {} fertig ist" = "Hanya setelah {} selesai";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Diharapkan alamat seperti https://github.com/name/project.";
+"Erweiterungen" = "Ekstensi";
+"Erweiterungen suchen" = "Cari ekstensi";
 "Es gibt dort schon eine Datei dieses Namens." = "Sudah ada file dengan nama ini di sana.";
 "Es gibt kein Profil „{}“." = "Tidak ada profil “{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Tidak ada perubahan yang dapat dijadikan pesan.";
@@ -842,13 +888,15 @@
 "Geerbt von „{}“" = "Diwarisi dari “{}”";
 "Geerbt: {}" = "Diwarisi: {}";
 "Gehe zu Zeile" = "Buka Baris";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Keadaan terbaru proyek akan diunduh. Paket tanpa sumber terverifikasi dapat membawa kodenya sendiri.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "Yang diterima {}, bukan {}. Tidak ada yang diinstal.";
 "Gelöscht und vorgemerkt" = "Dihapus dan di-stage";
 "Gelöscht, nicht vorgemerkt" = "Dihapus, belum di-stage";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Saat ini file tidak dapat diakses. Perubahan Anda belum disimpan dan tetap ada di editor.";
 "Gerade läuft nichts." = "Tidak ada yang berjalan.";
 "Gesendet. Nummer des Berichts: {}" = "Terkirim. Nomor laporan: {}";
 "Gesendeten Inhalt zeigen" = "Tampilkan Konten Terkirim";
-"Gespeicherte Regeln von Claude" = "Aturan tersimpan Claude";
+"Gespeicherte Regeln von Claude" = "Aturan Tersimpan Claude";
 "Gestoppt" = "Dihentikan";
 "Gestoppt in der Aktivität" = "Dihentikan di Aktivitas";
 "Gestoppt mit Esc" = "Dihentikan dengan Esc";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Berlaku hingga akhir sesi ini.";
 "Gilt für" = "Berlaku Untuk";
 "Gilt für {}" = "Berlaku untuk {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Berlaku dengan gaya “Asli”; tema membawa warna terminalnya sendiri.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Tampilkan/Sembunyikan Git";
 "Git fehlt" = "Git Tidak Ada";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git menolak repositori karena dimiliki pengguna lain (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Git lalu berjalan di server, dengan konfigurasi dan hook proyek di sana. Izinkan ini hanya untuk server dan folder yang Anda percayai; yang lain akan bertanya lagi.";
 "Git meldet einen Fehler" = "Git Melaporkan Kesalahan";
+"Git meldet: {}" = "Git melaporkan: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git baru dimulai setelah Anda memercayai folder ini.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git memulihkan keadaan sebelum penerapan; penyelesaian konflik Anda sejauh ini akan hilang. Stash tetap disimpan.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git memulihkan keadaan sebelumnya; penyelesaian konflik yang telah Anda buat akan hilang.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Pasangkan Ponsel";
 "Handy koppeln …" = "Pasangkan Ponsel…";
 "Header" = "Header";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Mempertegas teks dan ikon yang pucat hingga mudah dibaca.";
 "Hell" = "Terang";
 "Hell:" = "Terang:";
+"Helles Theme:" = "Tema terang:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Sesi agen di folder ini muncul di sini.";
+"Hier ist noch keine Erweiterung installiert." = "Belum ada ekstensi yang terinstal.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Tidak ada ekstensi di sini: file “extension.toml” tidak ada.";
 "Hilfe" = "Bantuan";
 "Hintergrund" = "Latar belakang";
 "Hintergrundprozesse dieser Sitzung" = "Proses Latar Belakang Sesi Ini";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Abaikan";
 "Ignorierte und versteckte Dateien zeigen" = "Tampilkan file yang diabaikan dan tersembunyi";
 "Ihre" = "Milik Mereka";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Tema, ikon, dan konten lainnya tidak akan tersedia lagi.";
 "Im Bereich {}: {}" = "Di Area {}: {}";
 "Im Browser öffnen" = "Buka di Browser";
 "Im Browser-Tab öffnen" = "Buka di Tab Browser";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Buka di Splat";
 "In Standardbrowser öffnen" = "Buka di Browser Default";
 "In UTF-8 umwandeln (bisher {})" = "Konversikan ke UTF-8 (saat ini {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "“Tambah kontras” aktif di pengaturan aksesibilitas macOS, sehingga semuanya tetap tidak transparan.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "“Kurangi transparansi” aktif di pengaturan aksesibilitas macOS, sehingga semuanya tetap tidak transparan.";
 "In den Papierkorb legen" = "Pindahkan ke Tong Sampah";
 "In der Software Factory zeigen" = "Tampilkan di Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Memasukkannya ke input tanpa menjalankannya";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Daftar Isi";
 "Inlay-Hinweise" = "Petunjuk Sisipan";
 "Inlay-Hinweise für {}" = "Petunjuk Sisipan untuk {}";
+"Installation abbrechen" = "Batalkan Instalasi";
 "Installation fehlgeschlagen: {}" = "Instalasi gagal: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Instal CLI Claude Code, misalnya dengan “curl -fsSL https://claude.ai/install.sh | bash”, lalu coba lagi.";
 "Installiere …" = "Menginstal…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Tidak ada kunci API untuk {}. Masukkan di Pengaturan bagian Dikte.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Tidak ada gambar yang ditempel: “{}” berjalan di komputer lain, yang tidak mengenali jalurnya.";
 "Kein Git-Repository" = "Tidak Ada Repositori Git";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Tidak ada konten ekstensi yang dapat dibaca: {}";
 "Kein Kürzel" = "Tanpa pintasan";
 "Kein Link kopiert" = "Tidak Ada Tautan yang Disalin";
 "Kein Modell" = "Tidak Ada Model";
@@ -1079,6 +1138,7 @@
 "Links" = "Kiri";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "Terminal tidak membuka tautan jenis “{}:”.";
 "Liste" = "Daftar";
+"Lizenz unbekannt" = "Lisensi tidak diketahui";
 "Lizenz: MIT oder Apache 2.0" = "Lisensi: MIT atau Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Cabut Pelonggaran Sandbox untuk Thread Ini";
 "Login-Shell" = "Shell login";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Hubungkan ke App iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dikte dengan fn selama Lowspeak tidak berjalan";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Dengannya, terminal dan agen tetap berjalan di komputer saat koneksi atau app berakhir, dan iPhone dapat menjangkaunya bahkan tanpa Mac. Program ditempatkan di folder pengguna Anda di sana (~/.local/state) dan mulai sendiri bila perlu.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Beralih antara terang dan gelap mengikuti macOS";
 "Mit nicht versionierten Dateien" = "Sertakan File yang Tidak Dilacak";
 "Mittel" = "Sedang";
 "Modell" = "Model";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Nama Langganan ChatGPT";
 "Name des Claude-Abos" = "Nama Langganan Claude";
 "Name:" = "Nama:";
+"Nativ" = "Asli";
 "Navigation" = "Navigasi";
 "Nein" = "Tidak";
 "Neu" = "Baru";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Proyek (.mcp.json)";
 "Projekt bearbeiten" = "Edit Proyek";
 "Projektplan" = "Rencana proyek";
+"Projektseite öffnen" = "Buka Halaman Proyek";
 "Prompts und Lesezeichen" = "Prompt dan Markah";
 "Protokoll" = "Protokol";
 "Prozesse" = "Proses";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Font:";
 "Schriftgröße:" = "Ukuran font:";
 "Schriftgrößen" = "Ukuran Font";
+"Schwache Farben des Themes anheben" = "Pertegas warna lemah pada tema";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Perubahannya akan hilang. Tindakan ini tidak dapat diurungkan.";
 "Seit dem letzten Commit gelöscht" = "Dihapus sejak commit terakhir";
 "Seit dem letzten Commit geändert" = "Diubah sejak commit terakhir";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Tampilkan/Sembunyikan Bar Samping";
 "Seitenleiste einblenden" = "Tampilkan Bar Samping";
 "Seitenleiste in neuen Fenstern zeigen" = "Tampilkan bar samping di jendela baru";
+"Seitenleisten und Leisten" = "Bar samping dan bar";
 "Selbst eingeben …" = "Masukkan Sendiri…";
 "Senden" = "Kirim";
 "Senden …" = "Kirim…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "ID sesi";
 "Skills" = "Skill";
 "Skills ein- und ausschalten" = "Aktifkan dan nonaktifkan skill";
+"Slash-Befehle" = "Perintah Slash";
+"Snippets" = "Cuplikan Kode";
 "Software Factory" = "Software Factory";
 "Spalten" = "kolom";
 "Spalten:" = "Kolom:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Spesifikasi Menunggu Persetujuan";
 "Sprache" = "Bahasa";
 "Sprache:" = "Bahasa:";
+"Sprachen" = "Bahasa";
 "Sprachserver" = "Server bahasa";
 "Stabil" = "Stabil";
 "Stand" = "Status";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Cari atau masukkan alamat";
 "Suchen …" = "Cari…";
 "Suchmaschine:" = "Mesin pencari:";
+"Symbole:" = "Ikon:";
 "Systemprompt" = "Prompt sistem";
 "Systemwerkzeuge" = "Alat sistem";
 "Systemwerkzeuge bei Bedarf" = "Alat sistem sesuai kebutuhan";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Bersihkan Terminal";
 "Terminal: {}" = "Terminal: {}";
+"Terminalfarben" = "Warna Terminal";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminal dan agen berjalan di komputer yang dijangkau ssh dengan cara ini; salinan di Mac ini membaca file. Git dan program proyek lainnya berjalan di sana setelah Anda mengizinkannya.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminal dan agen yang berjalan di server di sana akan berakhir. Datanya di komputer akan dihapus, termasuk pemasangan dengan iCloud.";
 "Test" = "Tes";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Teks dari halaman web";
 "Text von {}" = "Teks dari {}";
 "Textmarker" = "Sorot";
+"Theme" = "Tema";
+"Theme:" = "Tema:";
+"Themes" = "Tema";
+"Themes aus der Galerie" = "Tema dari Galeri";
 "Thread öffnen" = "Buka Thread";
 "Tiefgestellt" = "Subskrip";
 "Tipp" = "Tips";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Di Pengaturan bagian “Agen”, masukkan penyedia beserta kuncinya dan pilih model, atau siapkan Ollama atau LM Studio.";
 "Transkribiere …" = "Mentranskripsi…";
 "Transkription:" = "Transkripsi:";
+"Transparenz" = "Transparansi";
 "Trennen" = "Putuskan Sambungan";
 "Trennlinie" = "Garis Pembatas";
 "Trennlinie nach links" = "Geser Pemisah ke Kiri";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "Usang";
 "Verbieten" = "Larang";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Sambungkan server di browser, lalu klik “Sambungkan Ulang” di sini.";
 "Verbinde mit {} …" = "Menyambungkan ke {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Versi";
 "Version von der Platte laden" = "Muat Versi di Disk";
 "Version {}" = "Versi {}";
+"Version {} braucht eine neuere App" = "Versi {} memerlukan aplikasi yang lebih baru";
+"Version {} verfügbar" = "Versi {} tersedia";
 "Version {} · {}" = "Versi {} · {}";
 "Vertrauen" = "Percayai";
 "Vertrauen entziehen" = "Cabut Kepercayaan";
 "Vertrauen vom iPhone entziehen" = "Cabut Kepercayaan dari iPhone";
 "Vertraut" = "Tepercaya";
 "Verwaltet" = "Dikelola";
+"Verwenden" = "Gunakan";
 "Verwerfen" = "Buang";
 "Verwerfen fehlgeschlagen" = "Gagal membuang";
 "Verwerfen rückgängig" = "Urungkan Buang";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Ditolak oleh Anda.";
 "Von keinem Test ausgeführt" = "Tidak dijalankan oleh tes apa pun";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Tidak dijalankan oleh tes apa pun; file telah berubah sejak itu";
+"Von {}" = "Oleh {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Keluar dari {}? Sesi yang berjalan di semua tab akan berakhir.";
 "Vor dem Schließen laufender Programme fragen" = "Tanya sebelum menutup program yang sedang berjalan";
 "Voreinstellung" = "Default";
@@ -1728,7 +1808,7 @@
 "Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "Saat ini server tidak dapat mengatakan apa saja yang berjalan di dalamnya; mulai ulang akan menghentikannya.";
 "Was den Kontext füllt" = "Apa yang mengisi konteks";
 "Was der Thread „{}“ geändert hat" = "Apa yang diubah thread “{}”";
-"Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Apa yang kamu izinkan untuk Claude di sebuah proyek dengan “Selalu izinkan”. Agen ACP menyimpan aturannya sendiri, di tempat yang tidak bisa dilihat atau dihapus oleh aplikasi.";
+"Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "Apa yang Anda izinkan untuk Claude di sebuah proyek dengan “Selalu izinkan”. Agen ACP menyimpan aturannya sendiri, di tempat yang tidak bisa dilihat atau dihapus oleh aplikasi.";
 "Was gerade läuft: {}" = "Apa yang sedang berjalan: {}";
 "Was ist passiert, und was hättest du erwartet?" = "Apa yang terjadi, dan apa yang Anda harapkan?";
 "Was möchtest du wissen?" = "Apa yang ingin Anda ketahui?";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Elemen Lainnya";
 "Weitere Ordner" = "Folder lainnya";
 "Weitere anzeigen ({})" = "Tampilkan Lainnya ({})";
+"Weitere laden …" = "Dapatkan Lainnya…";
 "Weitere {} Zeilen zeigen" = "Tampilkan {} Baris Lagi";
 "Weitersuchen" = "Cari Berikutnya";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Tidak jelas penyedia mana yang harus dikeluarkan. Keluar dengan “opencode auth logout” di Terminal.";
@@ -1768,7 +1849,8 @@
 "Wird aktualisiert …" = "Memperbarui…";
 "Wird ausgeführt …" = "Menjalankan…";
 "Wird fortgesetzt …" = "Melanjutkan…";
-"Wird gesucht …" = "Mencari …";
+"Wird gesucht …" = "Mencari…";
+"Wird nicht verwendet: {}" = "Tidak digunakan: {}";
 "Wirkung" = "Efek";
 "Wo arbeitet der neue Arbeitsbereich?" = "Di mana ruang kerja baru bekerja?";
 "Wochenlimit" = "Batas mingguan";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Worktree";
 "Wort des Vorschlags übernehmen" = "Terima Kata dari Saran";
 "Wählbar in der config.toml" = "Dapat dipilih di config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Pilih folder ekstensi. Folder itu berisi file “extension.toml”.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Pilih folder di iCloud Drive yang dibagikan Mac Anda untuk sinkronisasi.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Di bidang tersebut, pilih data masuk dari aplikasi Kata Sandi; data itu diisikan ke formulir halaman dan tidak disimpan oleh aplikasi.";
 "Zeichensatz laut .editorconfig: {}" = "Charset menurut .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "semua proyek";
 "angehalten" = "dijeda";
 "angehalten bei {} %" = "dijeda pada {} %";
+"auch in {}" = "juga di {}";
 "auf der Platte" = "di disk";
 "automatisch" = "otomatis";
 "außerhalb" = "di luar";
 "bearbeitet" = "diedit";
 "beendet" = "berakhir";
+"beschädigt" = "rusak";
 "braucht Aufmerksamkeit" = "perlu perhatian";
 "claude hat ohne Antwort aufgehört." = "claude berhenti tanpa jawaban.";
 "claude im Terminal anmelden" = "Masuk dengan claude di Terminal";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn memerlukan izin Aksesibilitas; macOS memintanya setelah dikte pertama.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Tahan fn dan bicaralah; ketuk dua kali untuk mendikte tanpa tangan.";
 "fn-Taste:" = "Tombol fn:";
+"führt Code aus" = "menjalankan kode";
 "gelöscht" = "dihapus";
 "gerade eben" = "baru saja";
 "geschlossen" = "tertutup";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (tidak terinstal)  →";
 "{} % Kontext" = "{}% konteks";
 "{} % erledigt" = "{} % selesai";
+"{} % – Abbrechen" = "{}% – Batalkan";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (Dasar ↔ Milik Kita, Milik Mereka)";
 "{} (Platte ↔ Editor)" = "{} (Disk ↔ Editor)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{} file diubah.";
 "{} Dateien haben ungesicherte Änderungen." = "{} file memiliki perubahan yang belum disimpan.";
 "{} Dateien wiederhergestellt, {} entfernt." = "{} file dipulihkan, {} dihapus.";
+"{} Downloads" = "{} unduhan";
 "{} Installationen" = "{} instalasi";
 "{} Kommentare sind noch nicht gesendet." = "{} komentar belum dikirim.";
 "{} Konflikte sind noch offen." = "{} konflik masih terbuka.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} selesai.";
 "{} ist leer." = "{} kosong.";
 "{} ist mehrfach belegt: {}" = "{} ditetapkan lebih dari sekali: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{} tidak dapat dijangkau. Ini adalah daftar yang terakhir dimuat.";
 "{} ist nicht gestartet" = "{} belum dimulai";
 "{} ist nicht installiert" = "{} tidak terinstal";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} tidak dapat dibaca dan dibiarkan apa adanya agar tidak ada versi terpasang yang hilang.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} hanya dimulai di folder yang Anda percayai. Folder ini tidak dapat dipercayai secara keseluruhan karena berisi jauh lebih banyak daripada satu proyek; buka folder proyek itu sendiri.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} hanya dimulai di folder yang Anda percayai: agen menjalankan perintah dan membaca aturan proyek.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} hanya dimulai di ruang kerja tepercaya.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} masih menggunakannya, jadi ekstensi itu tetap ada di sana.";
 "{} von {}" = "{} dari {}";
 "{} von {} Tokens" = "{} dari {} token";
 "{} von {} Tokens · {}" = "{} dari {} token · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "“codex” ada di papan klip.";
 "„{}“" = "“{}”";
 "„{}“ auf dem Server löschen?" = "Hapus “{}” di server?";
+"„{}“ entfernen?" = "Hapus “{}”?";
 "„{}“ enthält noch Konfliktmarken." = "“{}” masih berisi penanda konflik.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "“{}” menjalankan perintah ini untuk menginstal. Izinkan?";
 "„{}“ geladen" = "“{}” diunduh";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "“{}” belum menghasilkan output.";
 "„{}“ hat ungesicherte Änderungen." = "“{}” memiliki perubahan yang belum disimpan.";
 "„{}“ in den Papierkorb legen?" = "Pindahkan “{}” ke Tong Sampah?";
+"„{}“ ist auf diesem Mac nicht installiert." = "“{}” tidak terinstal di Mac ini.";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” bukan nama branch yang valid.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” bukan variabel seperti NAME=nilai.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” bukan angka dari {} hingga {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "“{}” sementara itu telah diubah di tempat lain.";
 "„{}“ wurde nicht angelegt." = "“{}” tidak dibuat.";
 "„{}“ wurde nicht gelöscht." = "“{}” tidak dihapus.";
+"„{}“ wurde nicht installiert. {}" = "“{}” tidak diinstal. {}";
 "„{}“ wurde nicht umbenannt." = "“{}” tidak diubah namanya.";
 "„{}“ übernehmen?" = "Ambil “{}”?";
 "„{}“: alle Git-Konflikte entschieden" = "“{}”: semua konflik Git telah diputuskan";

@@ -17,6 +17,7 @@ mod git_passwords;
 mod host;
 mod hosted;
 mod kept;
+mod look;
 mod memory;
 mod menu;
 mod migrate;

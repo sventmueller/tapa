@@ -1,7 +1,7 @@
-- Med den aktuella iPhone-appen trycker du på enskilda tangenter i Tapas terminaler, klistrar in text och avbryter program med Ctrl-C. Bilden följer via iCloud med ungefär en sekunds fördröjning.
-- När du stänger en terminal på iPhone stängs den nu verkligen, och en återställd terminal öppnas där direkt.
-- En skadad inställningsfil återställer inte längre Tapa till standardvärdena, och Tapa skriver inte längre över egna inställningar och listor som det inte kan läsa.
-- Bilder som en agents verktyg returnerar, till exempel skärmbilder, visas under sitt kort och kan öppnas i stort format.
-- Att spara skriver inte längre över det som ett annat program, till exempel en agent, skrev i samma fil i samma ögonblick.
-- Hookar som anges i en Git-konfiguration körs inte längre i mappar som du inte litar på.
-- Kontrollerat med Claude Code 2.1.357, Codex 0.180.0 och OpenCode 2.6.7.
+- Teman från Zeds tilläggsgalleri färgar hela Tapa: fönster, sidofält, terminal, agenter och kod. Du installerar dem i inställningarna på den nya sidan ”Tillägg”. Ett tema kan gälla för både ljust och mörkt utseende, eller så växlar ett par med macOS.
+- Även filsymboler kan installeras från galleriet. Det som Dango redan har hämtat finns i Tapa utan en andra hämtning, och varje app behåller sitt eget val.
+- Sidofältet och innehållet kan låta skrivbordet skina igenom, vart och ett med ett eget reglage i steg om en procent.
+- Inställningarna är mer överskådliga: värden som sällan används finns nu bara i config.toml.
+- Nya AI-flikar startar med den modell, det tankedjup och de behörigheter som du valde senast.
+- Fäst rullning i redigeraren har en omkopplare, och terminalen tar hänsyn till vilken sidas Alternativ-tangent du har valt.
+- Kontrollerat med Claude Code 2.1.358, Codex 0.180.0 och OpenCode 2.6.7.

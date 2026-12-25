@@ -161,6 +161,21 @@ impl Amount for f64 {
     }
 }
 
+impl Amount for u8 {
+    fn to_f64(self) -> f64 {
+        f64::from(self)
+    }
+
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a value already brought into its range"
+    )]
+    fn from_f64(value: f64) -> u8 {
+        value as u8
+    }
+}
+
 impl Amount for u16 {
     fn to_f64(self) -> f64 {
         f64::from(self)
@@ -230,6 +245,18 @@ pub(crate) fn ranges(config: &mut Config, warnings: &mut Vec<Warning>) {
     );
     fit_key(&mut config.window.columns, key::WINDOW_COLUMNS, d.window.columns, w);
     fit_key(&mut config.window.rows, key::WINDOW_ROWS, d.window.rows, w);
+    fit_key(
+        &mut config.look.transparency,
+        key::LOOK_TRANSPARENCY,
+        d.look.transparency,
+        w,
+    );
+    fit_key(
+        &mut config.look.content_transparency,
+        key::LOOK_CONTENT_TRANSPARENCY,
+        d.look.content_transparency,
+        w,
+    );
     fit_key(
         &mut config.quick_terminal.size,
         key::QUICK_TERMINAL_SIZE,

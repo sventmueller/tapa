@@ -60,7 +60,7 @@ pub(crate) fn plain(text: &str) -> &str {
 pub(crate) fn note_field(mtm: MainThreadMarker, text: &str, width: f64) -> Retained<NSTextField> {
     let note = NSTextField::wrappingLabelWithString(&ns(text), mtm);
     note.setFont(Some(&ide_ui_common::style::small_system()));
-    note.setTextColor(Some(&NSColor::secondaryLabelColor()));
+    note.setTextColor(Some(&ide_ui_common::paint::text_muted()));
     note.setPreferredMaxLayoutWidth(width);
     note.setSelectable(false);
     note
@@ -139,7 +139,7 @@ fn boxed(mtm: MainThreadMarker, content: &NSView) -> Retained<NSBox> {
         mtm,
         content,
         &NSColor::clearColor(),
-        Some(&NSColor::quaternarySystemFillColor()),
+        Some(&ide_ui_common::paint::fill()),
         RADIUS,
         ide_ui_agent::insets(0.0, 0.0, 0.0, 0.0),
     );

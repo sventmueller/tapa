@@ -374,9 +374,9 @@ fn present(
             destination.clone().show();
         }
     });
-    let icon: palette::ResultIcon = Rc::new(move |tag| {
-        let (_, icon) = icons.get(tag)?;
-        ide_ui_icons::icon_image(icon, 1.0)
+    let icon: palette::ResultIcon = Rc::new(move |tag| match icons.get(tag)? {
+        (Destination::File(_, path), _) => ide_ui_icons::image(path),
+        (_, icon) => ide_ui_icons::icon_image(icon, 1.0),
     });
     palette::show_grouped(cancel, query, groups, loading, chosen, icon);
 }

@@ -45,6 +45,7 @@ use target::Target;
 pub enum Pane {
     Window,
     Appearance,
+    Extensions,
     Terminal,
     Editor,
     Agents,
@@ -55,9 +56,10 @@ pub enum Pane {
 
 impl Pane {
     /// All of them, in that order.
-    pub const ALL: [Pane; 8] = [
+    pub const ALL: [Pane; 9] = [
         Pane::Window,
         Pane::Appearance,
+        Pane::Extensions,
         Pane::Terminal,
         Pane::Editor,
         Pane::Agents,
@@ -71,6 +73,7 @@ impl Pane {
         match self {
             Pane::Window => "window",
             Pane::Appearance => "appearance",
+            Pane::Extensions => "extensions",
             Pane::Terminal => "terminal",
             Pane::Editor => "editor",
             Pane::Agents => "agents",
@@ -85,6 +88,7 @@ impl Pane {
             Pane::Window => t("Allgemein"),
             // „Darstellung“ alone is the View menu's name in every other language.
             Pane::Appearance => layout::plain(t("Darstellung:")),
+            Pane::Extensions => t("Erweiterungen"),
             Pane::Terminal => t("Terminal"),
             Pane::Editor => t("Editor"),
             Pane::Agents => t("Agenten"),
@@ -98,6 +102,7 @@ impl Pane {
         match self {
             Pane::Window => "gearshape",
             Pane::Appearance => "paintpalette",
+            Pane::Extensions => "puzzlepiece.extension",
             Pane::Terminal => "terminal",
             Pane::Editor => "doc.text",
             Pane::Agents => "sparkles",
@@ -129,6 +134,8 @@ pub(crate) struct Settings {
     notice: Retained<NSTextField>,
     shown: Cell<Option<Pane>>,
     sync: Retained<sync::SyncRow>,
+    look: Retained<ide_ui_extensions::LookSettings>,
+    _extensions: Retained<ide_ui_extensions::ExtensionsPage>,
     fields: Fields,
     notes: Rc<RefCell<Vec<String>>>,
     chosen: profiles::Chosen,
@@ -193,7 +200,6 @@ pub fn show_agents(mtm: MainThreadMarker) {
 }
 
 /// Opens the window on the pane `id`; `false` for one there is not.
-#[cfg(feature = "selftest")]
 pub fn show_pane(mtm: MainThreadMarker, id: &str) -> bool {
     let Some(pane) = Pane::ALL.iter().find(|pane| pane.id() == id) else {
         return false;
@@ -333,9 +339,12 @@ impl Settings {
         let (keys_view, chord_fields) = keys::pane(&fields, &notes);
         let rules = rules::Rules::new(mtm);
         let (window_view, sync) = panes::window(&fields);
+        let (look_view, look) = panes::appearance(&fields);
+        let extensions = ide_ui_extensions::ExtensionsPage::new(&host().extensions(), mtm);
         let views = vec![
             window_view,
-            panes::appearance(&fields),
+            look_view,
+            layout::page(mtm, &extensions.view(layout::WIDTH)),
             panes::terminal(&fields),
             editor::pane(&fields),
             agents::pane(&fields, &rules),
@@ -356,6 +365,8 @@ impl Settings {
             notice,
             shown: Cell::new(None),
             sync,
+            look,
+            _extensions: extensions,
             fields,
             notes,
             chosen,
@@ -391,6 +402,7 @@ impl Settings {
     fn refresh(&self, force: Option<isize>) {
         let config = host().config();
         self.fields.refresh(&config, force);
+        self.look.reload();
         self.sync.reload();
         let mut lines: Vec<String> = host()
             .warnings()

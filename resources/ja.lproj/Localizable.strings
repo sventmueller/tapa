@@ -66,7 +66,9 @@
 "Aktivität" = "アクティビティ";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "リクエストに応答するには、iPhoneのアプリをアップデートしてください。";
 "Aktualisieren" = "更新";
+"Aktualisiert wird nur, wenn du es auslöst." = "アップデートは指示したときにのみ行われます。";
 "Alle Fenster zusammenführen" = "すべてのウインドウを結合";
+"Alle Inhalte" = "すべてのコンテンツ";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "すべての競合が解決されました。“完了”をクリックするとスタッシュの適用が完了します。";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "すべての競合が解決しました。“続行”で操作を完了します。";
 "Alle Tabs einblenden" = "すべてのタブを表示";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "サーバで実行";
 "Auf dem Server ausführen …" = "サーバで実行…";
 "Auf dem Server ausführen?" = "サーバで実行しますか？";
+"Auf diesem Mac fehlt Git." = "このMacにはGitがありません。";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "このアドレスで応答するサーバがありません。開発サーバは実行中ですか?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "このページにはサインインフォームがないか、その間にページが切り替わりました。";
 "Auf {}" = "{}上";
@@ -166,9 +169,15 @@
 "Aufwand" = "思考の深さ";
 "Aufzählung" = "箇条書き";
 "Aus" = "オフ";
+"Aus Git-Adresse installieren" = "Gitアドレスからインストール";
+"Aus Git-Adresse installieren …" = "Gitアドレスからインストール…";
+"Aus Ordner installieren …" = "フォルダからインストール…";
 "Aus dem Archiv holen" = "アーカイブから戻す";
+"Aus der Galerie" = "ギャラリーから";
 "Aus der Warteschlange nehmen" = "キューから削除";
+"Aus {}" = "{}から";
 "Aus {} Unterhaltungen gelernt." = "{}件の会話から学習しました。";
+"Aus {}, Stand {}" = "{}から、リビジョン{}";
 "Ausblenden, wenn es den Fokus verliert" = "フォーカスを失ったら隠す";
 "Ausfüllen" = "入力";
 "Ausgabe ausklappen" = "出力を展開";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "オフのときは行に鉛筆が表示されず、名前は行のコンテキストメニューからのみ変更できます。";
 "Ausschneiden" = "カット";
 "Ausschnitt schließen" = "抜粋を閉じる";
+"Aussehen:" = "スタイル:";
 "Auswahl" = "フィルタ";
 "Auswahl anhängen" = "選択部分を添付";
 "Auswahl mit der Tastatur" = "キーボードで選択";
 "Auswahl sofort kopieren" = "選択範囲をすぐにコピー";
 "Auswahl: {}" = "選択部分: {}";
 "Auto" = "自動";
+"Automatisch" = "自動";
 "Automatische Prüfung" = "自動レビュー";
 "Automatisches Gedächtnis" = "自動メモリ";
+"Autor unbekannt" = "作者不明";
 "Basis" = "ベース";
 "Basis zeigen" = "ベースを表示";
 "Basis-Branch" = "ベースブランチ";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "レビュアーの所見";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "新しいタブで新しいセッションを開始します";
 "Bei GitHub anmelden" = "GitHubにサインイン";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "このテーマで適用されるのは最大{}%です。それ以上ではテキストが読みにくくなります。";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "開発サーバの場合は、アプリを終了するまで証明書を信頼できます。";
 "Bei {} angemeldet." = "{} にサインインしました。";
 "Beide" = "両方";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "準備完了 · {}";
 "Bericht senden?" = "レポートを送信しますか?";
 "Beschreibung" = "説明";
+"Beschädigt" = "破損";
 "Bild" = "画像";
 "Bild auswählen, das in das Dokument eingefügt wird." = "書類に挿入する画像を選択してください。";
 "Bild einfügen" = "画像を挿入";
@@ -242,6 +256,8 @@
 "Bild: {}" = "イメージ: {}";
 "Bilder aus dem Netz laden" = "Webからイメージを読み込む";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "バイナリファイル: 差分をテキストとして表示できません。";
+"Bis dahin gelten die eigenen Symbole." = "それまではアプリ独自のアイコンが使われます。";
+"Bis dahin gilt „Nativ“." = "それまでは“ネイティブ”が使われます。";
 "Bisher" = "現在のテキスト";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "行末のBlame";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "ブランチとワークツリー";
 "Branch wechseln oder anlegen" = "ブランチを切り替えるか作成";
 "Branch wird gewechselt …" = "ブランチを切り替え中…";
+"Braucht neuere App" = "新しいアプリが必要";
 "Breite: {}" = "幅: {}";
 "Browser" = "ブラウザ";
 "Browser: {}" = "ブラウザ: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "コードをこのメッセージの前の状態に戻す";
 "Code kopieren und öffnen" = "コードをコピーして開く";
 "Code zurückgespult" = "コードを巻き戻しました";
+"Code, Chat und Terminal" = "コード、チャット、ターミナル";
 "Codeblock" = "コードブロック";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codexにはサインインが必要です。ターミナルで“codex login”を使ってサインインしてください。";
 "Codex hat keine Ausgabestile mehr." = "Codexには出力スタイルがなくなりました。";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {}にはCopilotのサブスクリプションがありません";
 "Cursor" = "カーソル";
 "Dafür fehlt die Berechtigung." = "この操作を行うためのアクセス権がありません。";
+"Dafür gibt es keine Erweiterung." = "該当する拡張機能はありません。";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "実行し続けるには、そのコンピュータで“loginctl enable-linger”を一度実行してください。";
 "Daneben öffnen" = "横に開く";
 "Darstellung" = "表示";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "モデルが応答を拒否しました（{}）。";
 "Das Modell hat die Antwort verweigert." = "モデルが応答を拒否しました。";
 "Das Modell hat keine Nachricht geschrieben." = "モデルはメッセージを書きませんでした。";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "セキュリティ上の理由でパッケージが拒否されました: {}";
 "Das Programm hat sich beim Start beendet: {}" = "プログラムは起動中に終了しました: {}";
 "Das Programm hat sich ohne Meldung beendet." = "プログラムはメッセージなしで終了しました。";
 "Das Programm ist nicht installiert." = "プログラムがインストールされていません。";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{}の証明書が無効か信頼されていないため、ページを読み込めません。";
 "Das ist ein Ordner, keine Datei." = "これはファイルではなくフォルダです。";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "これはOpenAI（sk-…）またはGroq（gsk_…）のキーではありません。";
+"Das ist keine Git-Adresse, die sich laden lässt." = "これはダウンロードできるGitアドレスではありません。";
 "Das kann der Vim-Modus nicht" = "Vimモードではこの操作はできません";
 "Das kann diese App auf dem Mac nicht." = "Mac 上のこの App ではこの操作はできません。";
 "Das kann eine Weile dauern." = "しばらく時間がかかることがあります。";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "ファイル: {}";
 "Dateiliste:" = "ファイルリスト:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "この Mac が区別できないファイル名";
+"Dateisymbole" = "ファイルアイコン";
 "Debug-Adapter" = "デバッグアダプタ";
 "Debuggen" = "デバッグ";
+"Debugger" = "デバッガ";
 "Deine Nachricht: {}" = "自分のメッセージ: {}";
 "Deine Änderungen behalten" = "自分の変更を残す";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "フォルダはMacでまだ信頼されていません。";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "サーバはこのセッションを実行していません。";
 "Der Server hat zu lange nicht geantwortet." = "サーバの応答に時間がかかりすぎました。";
 "Der Server ist nicht erreichbar." = "サーバに接続できません。";
+"Der Server ist nicht erreichbar: {}" = "サーバに接続できません: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "サーバはこのコマンドを認識できません。サーバをアップデートしてください。";
 "Der Server spricht eine andere Protokollversion als diese App." = "サーバはこのアプリと異なるプロトコルバージョンを使用しています。";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Macで状態が変わりました。再読み込みしてください。";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{}の作業が{}に取り込まれます。スレッドがコミットしていないものは、アプリが先にそのブランチでコミットします。競合はその後、通常のマージと同様に解決します。";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "録音が最大時間に達しました。";
 "Die Ausgabe ließ sich nicht sichern: {}" = "出力を保存できませんでした：{}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "拡張機能の説明を読み込めません: {}";
 "Die Beschreibung ist leer." = "説明が空です。";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPTアプリまたは別のCodexクライアントがこのMacでRemote Controlをすでに使用しています";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPTアプリまたは別のCodexクライアントがこのMacでRemote Controlを使用しており、OpenAIはMac 1台につき1つの接続しか許可しません。ChatGPTアプリを終了するか、そちらでRemote Controlをオフにしてください。その後、Codexは自動的に接続します。";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "このファイルではプロファイルが[[profile]]テーブルとして記述されていません。テキストエディタで変更してください。";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "ファイルはより新しいバージョンのものなので、変更されません。";
 "Die Datei wurde inzwischen außerhalb geändert." = "ファイルはその間にほかの場所で変更されました。";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "インストール後にファイルが変更されました。拡張機能を削除して、もう一度インストールしてください。";
 "Die Eingabe des Modells war kein gültiges JSON." = "モデルの入力が有効なJSONではありませんでした。";
 "Die Einstellung ließ sich nicht sichern." = "設定を保存できませんでした。";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "設定ファイルが有効なTOMLではないため、変更されません：{}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "ファイルのエンコーディングが不明なため、保存されることはありません。";
 "Die Kopie von {} hält an" = "{} のコピーを一時停止しています";
 "Die Liste ist unvollständig oder veraltet. {}" = "リストが不完全か古くなっています。{}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "このリストは{}から取得したもので、人気上位{}件を表示しています。検索するとほかにも見つかります。";
+"Die Liste kommt von {}." = "このリストは{}から取得したものです。";
+"Die Liste wird geladen …" = "リストを読み込み中…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "応答の長さの上限により入力が切り捨てられたため、何も実行されませんでした。";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "メッセージをこのMacに保存できなかったため、送信されませんでした。空き容量を確認して、もう一度送信してください。";
 "Die Pipeline ist fehlgeschlagen." = "パイプラインが失敗しました。";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "このファイルは行が非常に長いため、構文の色分け、折りたたみ、言語サーバなしで読み出し専用として開いています。";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "このファイルは非常に大きいため、構文の色分け、折りたたみ、言語サーバなしで読み出し専用として開いています。";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "これらのファイルは大文字と小文字、または Unicode の形式だけが異なるため、コピーにありません：{}";
+"Diese Erweiterung braucht eine neuere Version der App." = "この拡張機能にはより新しいバージョンのアプリが必要です。";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "この拡張機能には、ここで使用できるものが含まれていません。";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "この拡張機能には、ここでは使用されないコンテンツのみが含まれています: {}。";
+"Diese Erweiterung ist nicht mehr installiert." = "この拡張機能はもうインストールされていません。";
 "Diese OpenCode-Version kann das nicht." = "このバージョンのOpenCodeではそれを実行できません。";
 "Diese Programme laufen noch und werden beendet: {}" = "次のプログラムは実行中で、終了されます：{}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "この提供元にはソースコードしか含まれていません。拡張機能はギャラリーからインストールしてください。";
 "Diese Regel lässt sich hier nicht ändern." = "このルールはここでは変更できません。";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "このセッションはまだバックグラウンドプロセスを開始していません";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "このセッションはまだサブエージェントを開始していません";
@@ -656,6 +690,7 @@
 "Diktat" = "音声入力";
 "Diktat beenden" = "音声入力を終了";
 "Diktat starten" = "音声入力を開始";
+"Dokumentation" = "ドキュメント";
 "Doppelklick zum Umbenennen" = "ダブルクリックして名前を変更";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "リモートで {} 個のファイルがなくなっています。確認するまでコピーからは削除されません。";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "サーバにはゴミ箱がないため、削除は取り消せません。";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "それ以降、{} 個のファイルを自分で変更しています。保持または上書きするには、Macで戻してください。";
 "Dunkel" = "ダーク";
 "Dunkel:" = "ダーク：";
+"Dunkles Theme:" = "ダークテーマ:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "“{}”に置き換えます。開いているファイルでは⌘Zで取り消せます。その他のファイルはすぐに保存されます。";
 "Durchgesehen" = "確認済み";
 "Durchgestrichen" = "取り消し線";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "カスタムエージェント";
 "Eigene Anweisungen" = "カスタム指示";
 "Eigene Farben" = "カスタムカラー";
+"Eigene Lizenz, siehe {}" = "独自ライセンス、{}を参照";
 "Eigene Nachrichten" = "自分のメッセージ";
 "Eigene Schrift" = "カスタムフォント";
 "Eigener Agent" = "内蔵エージェント";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "バージョンは、保存するたびと、ほかのプログラムがファイルを変更する前に作成されます。";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "会話に含まれない別枠の質問";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "別枠の質問: エージェントはここで応答し、質問も応答も会話には加わりません。";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "ほかのアプリが拡張機能を変更中です。少し待ってからもう一度試してください。";
 "Eine neuere Version ist da." = "新しいバージョンがあります。";
 "Einen Fehler oder eine Idee an Anthropic melden" = "不具合やアイデアをAnthropicに報告";
 "Einen Fehler oder eine Idee an OpenAI melden" = "不具合やアイデアをOpenAIに報告";
@@ -736,6 +774,7 @@
 "Einklappen" = "折りたたむ";
 "Einmal erlauben" = "1回だけ許可";
 "Einrückung für diese Datei ändern" = "このファイルのインデントを変更";
+"Einschalten" = "オンにする";
 "Einsetzen" = "ペースト";
 "Einstellungen" = "設定";
 "Einstellungen des Agenten" = "エージェントの設定";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "設定ファイル";
 "Einstellungsquellen" = "設定の取得元";
 "Ende" = "終了";
+"Entdecken" = "見つける";
 "Entfernen" = "削除";
 "Entfernen …" = "削除…";
 "Entfernter Arbeitsbereich" = "リモートワークスペース";
 "Entfernter Rechner …" = "リモートコンピュータ…";
+"Enthält: {}" = "内容: {}";
 "Entscheidung" = "判断";
 "Entschieden" = "決定済み";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "コミット{}から始まり、Gitはすぐにそのブランチに切り替えます。";
@@ -760,8 +801,10 @@
 "Erbt von:" = "継承元：";
 "Ereignis" = "イベント";
 "Erlauben" = "許可";
+"Erlaubnis widerrufen" = "許可を取り消す";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "変更と安全なコマンドを許可し、元に戻せない操作の前に確認します。";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "プロンプト間の移動、コマンドブロック、新規セッションのフォルダを有効にします。";
+"Erneut fragen" = "再度確認";
 "Erneut versuchen" = "やり直す";
 "Erreicht" = "達成";
 "Erscheinungsbild:" = "外観:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "置き換え後 – 許可する前に編集できます";
 "Erst wenn der Agent fertig ist." = "エージェントが完了してから行われます。";
 "Erst wenn {} fertig ist" = "{}が完了してから";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "https://github.com/name/project のようなアドレスを入力してください。";
+"Erweiterungen" = "拡張機能";
+"Erweiterungen suchen" = "拡張機能を検索";
 "Es gibt dort schon eine Datei dieses Namens." = "同じ名前のファイルがすでに存在します。";
 "Es gibt kein Profil „{}“." = "プロファイル「{}」はありません。";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "メッセージを書くための変更がありません。";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "「{}」から継承";
 "Geerbt: {}" = "継承：{}";
 "Gehe zu Zeile" = "行へ移動";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "プロジェクトの最新の状態がダウンロードされます。検証済みの提供元がないパッケージには、独自のコードが含まれている可能性があります。";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "受信したのは{}で、{}ではありません。何もインストールされませんでした。";
 "Gelöscht und vorgemerkt" = "削除、ステージ済み";
 "Gelöscht, nicht vorgemerkt" = "削除、未ステージ";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "現在、ファイルにアクセスできません。変更は保存されておらず、エディタに残っています。";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "このセッションの終了まで有効です。";
 "Gilt für" = "適用範囲";
 "Gilt für {}" = "{}に適用";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "スタイルが“ネイティブ”の場合に適用されます。テーマには独自のターミナルカラーがあります。";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Gitを表示/非表示";
 "Git fehlt" = "Gitがありません";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "リポジトリの所有者が別のユーザのため、Gitが拒否しています（safe.directory）。";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Gitはサーバ上で、そこにあるプロジェクトの設定とフックを使って実行されます。信頼できるサーバとフォルダの場合にのみ許可してください。ほかのサーバやフォルダでは改めて確認されます。";
 "Git meldet einen Fehler" = "Gitがエラーを報告しています";
+"Git meldet: {}" = "Gitからのメッセージ: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Gitはこのフォルダを信頼するまで起動しません。";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Gitは適用前の状態に戻します。これまでに行った競合の解決は失われます。スタッシュは保持されます。";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Gitは以前の状態を復元します。これまでに行った競合の解決は失われます。";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "電話をペアリング";
 "Handy koppeln …" = "電話をペアリング…";
 "Header" = "ヘッダ";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "薄いテキストとアイコンを、読みやすくなるまで強調します。";
 "Hell" = "ライト";
 "Hell:" = "ライト：";
+"Helles Theme:" = "ライトテーマ:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "このフォルダでのエージェントのセッションがここに表示されます。";
+"Hier ist noch keine Erweiterung installiert." = "まだ拡張機能はインストールされていません。";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "ここには拡張機能がありません: ファイル“extension.toml”がありません。";
 "Hilfe" = "ヘルプ";
 "Hintergrund" = "バックグラウンド";
 "Hintergrundprozesse dieser Sitzung" = "このセッションのバックグラウンドプロセス";
@@ -926,6 +980,7 @@
 "Ignorieren" = "無視";
 "Ignorierte und versteckte Dateien zeigen" = "無視されたファイルと非表示ファイルを表示";
 "Ihre" = "相手側";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "そのテーマ、アイコン、その他のコンテンツは使用できなくなります。";
 "Im Bereich {}: {}" = "ペイン{}内: {}";
 "Im Browser öffnen" = "ブラウザで開く";
 "Im Browser-Tab öffnen" = "ブラウザタブで開く";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Splatで開く";
 "In Standardbrowser öffnen" = "デフォルトのブラウザで開く";
 "In UTF-8 umwandeln (bisher {})" = "UTF-8に変換（現在: {}）";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "macOSのアクセシビリティ設定で“コントラストを上げる”がオンになっているため、すべて不透明のままになります。";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "macOSのアクセシビリティ設定で“透明度を下げる”がオンになっているため、すべて不透明のままになります。";
 "In den Papierkorb legen" = "ゴミ箱に入れる";
 "In der Software Factory zeigen" = "Software Factoryに表示";
 "In die Eingabe übernehmen, ohne es auszuführen" = "実行せずに入力欄に入れます";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "目次";
 "Inlay-Hinweise" = "インレイヒント";
 "Inlay-Hinweise für {}" = "{}のインレイヒント";
+"Installation abbrechen" = "インストールをキャンセル";
 "Installation fehlgeschlagen: {}" = "インストールに失敗しました: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Claude Code CLIをインストールしてから（例: “curl -fsSL https://claude.ai/install.sh | bash”）、もう一度試してください。";
 "Installiere …" = "インストール中…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{}のAPIキーがありません。設定の“音声入力”で入力してください。";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "イメージはペーストされませんでした：「{}」は別のコンピュータで実行されており、そのコンピュータはこのパスを認識できません。";
 "Kein Git-Repository" = "Gitリポジトリがありません";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "拡張機能の内容をどれも読み込めません: {}";
 "Kein Kürzel" = "ショートカットなし";
 "Kein Link kopiert" = "リンクはコピーされませんでした";
 "Kein Modell" = "モデルなし";
@@ -1079,6 +1138,7 @@
 "Links" = "左";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "ターミナルは「{}:」形式のリンクを開きません。";
 "Liste" = "リスト";
+"Lizenz unbekannt" = "ライセンス不明";
 "Lizenz: MIT oder Apache 2.0" = "ライセンス: MIT または Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "このスレッドのサンドボックスの緩和を取り消す";
 "Login-Shell" = "ログインシェル";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "iPhone アプリと接続";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Lowspeakが実行されていないときはfnで音声入力";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "サーバがあれば、接続やアプリが終了してもターミナルとエージェントはそのコンピュータ上で実行し続け、iPhoneはMacがなくてもサーバに接続できます。プログラムはそのコンピュータのホームフォルダ（~/.local/state）に置かれ、必要に応じて自動的に起動します。";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "macOSに合わせてライトとダークを切り替える";
 "Mit nicht versionierten Dateien" = "未追跡のファイルを含める";
 "Mittel" = "中";
 "Modell" = "モデル";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "ChatGPTのサブスクリプションの名前";
 "Name des Claude-Abos" = "Claudeのサブスクリプションの名前";
 "Name:" = "名前：";
+"Nativ" = "ネイティブ";
 "Navigation" = "ナビゲーション";
 "Nein" = "いいえ";
 "Neu" = "新";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "プロジェクト（.mcp.json）";
 "Projekt bearbeiten" = "プロジェクトを編集";
 "Projektplan" = "プロジェクト計画";
+"Projektseite öffnen" = "プロジェクトページを開く";
 "Prompts und Lesezeichen" = "プロンプトとブックマーク";
 "Protokoll" = "プロトコル";
 "Prozesse" = "プロセス";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "フォント：";
 "Schriftgröße:" = "フォントサイズ:";
 "Schriftgrößen" = "フォントサイズ";
+"Schwache Farben des Themes anheben" = "テーマの薄い色を強調";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "その変更は失われます。この操作は取り消せません。";
 "Seit dem letzten Commit gelöscht" = "最後のコミット以降に削除";
 "Seit dem letzten Commit geändert" = "最後のコミット以降に変更";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "サイドバーの表示/非表示";
 "Seitenleiste einblenden" = "サイドバーを表示";
 "Seitenleiste in neuen Fenstern zeigen" = "新規ウインドウでサイドバーを表示";
+"Seitenleisten und Leisten" = "サイドバーとその他のバー";
 "Selbst eingeben …" = "自分で入力…";
 "Senden" = "送信";
 "Senden …" = "送信…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "セッションID";
 "Skills" = "スキル";
 "Skills ein- und ausschalten" = "スキルのオン/オフ";
+"Slash-Befehle" = "スラッシュコマンド";
+"Snippets" = "スニペット";
 "Software Factory" = "Software Factory";
 "Spalten" = "列";
 "Spalten:" = "列：";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "承認待ちの仕様";
 "Sprache" = "言語";
 "Sprache:" = "言語:";
+"Sprachen" = "言語";
 "Sprachserver" = "言語サーバ";
 "Stabil" = "安定版";
 "Stand" = "状態";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "検索またはアドレスを入力";
 "Suchen …" = "検索…";
 "Suchmaschine:" = "検索エンジン:";
+"Symbole:" = "アイコン:";
 "Systemprompt" = "システムプロンプト";
 "Systemwerkzeuge" = "システムツール";
 "Systemwerkzeuge bei Bedarf" = "オンデマンドのシステムツール";
@@ -1551,6 +1620,7 @@
 "Terminal" = "ターミナル";
 "Terminal leeren" = "ターミナルを消去";
 "Terminal: {}" = "ターミナル：{}";
+"Terminalfarben" = "ターミナルカラー";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "ターミナルとエージェントは、ssh がこの設定で接続するコンピュータで動作します。ファイルはこの Mac 上のコピーが読み込みます。Git とプロジェクトのほかのプログラムは、許可するとそこで動作します。";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "そのサーバで実行中のターミナルとエージェントは終了します。コンピュータ上のサーバのデータは、iCloudとのペアリングも含めて削除されます。";
 "Test" = "テスト";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Webページからのテキスト";
 "Text von {}" = "{}からのテキスト";
 "Textmarker" = "ハイライト";
+"Theme" = "テーマ";
+"Theme:" = "テーマ:";
+"Themes" = "テーマ";
+"Themes aus der Galerie" = "ギャラリーのテーマ";
 "Thread öffnen" = "スレッドを開く";
 "Tiefgestellt" = "下付き";
 "Tipp" = "ヒント";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "“設定”の“エージェント”で、プロバイダとそのキーを入力してモデルを選択するか、OllamaまたはLM Studioを設定してください。";
 "Transkribiere …" = "文字起こし中…";
 "Transkription:" = "文字起こし:";
+"Transparenz" = "透明度";
 "Trennen" = "接続を解除";
 "Trennlinie" = "区切り線";
 "Trennlinie nach links" = "区切り線を左へ移動";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "ビジュアル";
 "VISUELL BLOCK" = "ビジュアル 矩形";
 "VISUELL ZEILE" = "ビジュアル 行";
+"Veraltet" = "古いバージョン";
 "Verbieten" = "拒否";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "ブラウザでサーバを接続してから、ここで“再接続”をクリックしてください。";
 "Verbinde mit {} …" = "{} に接続中…";
@@ -1651,12 +1727,15 @@
 "Version" = "バージョン";
 "Version von der Platte laden" = "ディスク上のバージョンを読み込む";
 "Version {}" = "バージョン{}";
+"Version {} braucht eine neuere App" = "バージョン{}にはより新しいアプリが必要です";
+"Version {} verfügbar" = "バージョン{}を入手できます";
 "Version {} · {}" = "バージョン{} · {}";
 "Vertrauen" = "信頼";
 "Vertrauen entziehen" = "信頼を取り消す";
 "Vertrauen vom iPhone entziehen" = "iPhoneからの信頼を取り消す";
 "Vertraut" = "信頼済み";
 "Verwaltet" = "管理対象";
+"Verwenden" = "使用";
 "Verwerfen" = "破棄";
 "Verwerfen fehlgeschlagen" = "破棄できませんでした";
 "Verwerfen rückgängig" = "破棄を取り消す";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "自分で拒否しました。";
 "Von keinem Test ausgeführt" = "どのテストでも実行されていません";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "どのテストでも実行されていません。その後ファイルが変更されています";
+"Von {}" = "作者: {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "{}からサインアウトしますか? すべてのタブで実行中のセッションが終了します。";
 "Vor dem Schließen laufender Programme fragen" = "実行中のプログラムを閉じる前に確認";
 "Voreinstellung" = "デフォルト";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "その他の要素";
 "Weitere Ordner" = "その他のフォルダ";
 "Weitere anzeigen ({})" = "さらに表示（{}）";
+"Weitere laden …" = "さらに入手…";
 "Weitere {} Zeilen zeigen" = "さらに{}行を表示";
 "Weitersuchen" = "次を検索";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "どのプロバイダからサインアウトするかが不明です。ターミナルで“opencode auth logout”を使ってサインアウトしてください。";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "実行中…";
 "Wird fortgesetzt …" = "続行中…";
 "Wird gesucht …" = "検索中 …";
+"Wird nicht verwendet: {}" = "使用されません: {}";
 "Wirkung" = "動作";
 "Wo arbeitet der neue Arbeitsbereich?" = "新しいワークスペースの作業場所は?";
 "Wochenlimit" = "週間上限";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "ワークツリー";
 "Wort des Vorschlags übernehmen" = "提案の単語を受け入れる";
 "Wählbar in der config.toml" = "config.tomlで選択可能";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "拡張機能のフォルダを選択してください。ファイル“extension.toml”が含まれているフォルダです。";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "お使いのMacが同期用に共有するiCloud Drive内のフォルダを選択してください。";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "フィールドで“パスワード”からサインイン情報を選択してください。アプリはその情報をページのフォームに入力し、保持しません。";
 "Zeichensatz laut .editorconfig: {}" = ".editorconfigによる文字セット: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "すべてのプロジェクト";
 "angehalten" = "一時停止中";
 "angehalten bei {} %" = "{} % で一時停止";
+"auch in {}" = "{}にもあります";
 "auf der Platte" = "ディスク上";
 "automatisch" = "自動";
 "außerhalb" = "外部";
 "bearbeitet" = "編集済み";
 "beendet" = "終了済み";
+"beschädigt" = "破損";
 "braucht Aufmerksamkeit" = "要確認";
 "claude hat ohne Antwort aufgehört." = "claudeは応答せずに停止しました。";
 "claude im Terminal anmelden" = "ターミナルでclaudeを使ってサインイン";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fnには“アクセシビリティ”の許可が必要です。macOSは最初の音声入力の後で許可を求めます。";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "fnを押したまま話します。2回押すとハンズフリーで音声入力します。";
 "fn-Taste:" = "fnキー:";
+"führt Code aus" = "コードを実行";
 "gelöscht" = "削除済み";
 "gerade eben" = "たった今";
 "geschlossen" = "閉じています";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (未インストール)  →";
 "{} % Kontext" = "コンテキスト{}%";
 "{} % erledigt" = "{} % 完了";
+"{} % – Abbrechen" = "{}% – キャンセル";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{}（ベース ↔ 自分側、相手側）";
 "{} (Platte ↔ Editor)" = "{}（ディスク ↔ エディタ）";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{}個のファイルを変更しました。";
 "{} Dateien haben ungesicherte Änderungen." = "{}個のファイルに保存されていない変更があります。";
 "{} Dateien wiederhergestellt, {} entfernt." = "{}個のファイルを復元し、{}個を削除しました。";
+"{} Downloads" = "ダウンロード{}回";
 "{} Installationen" = "{}件のインストール";
 "{} Kommentare sind noch nicht gesendet." = "未送信のコメントが{}件あります。";
 "{} Konflikte sind noch offen." = "{}件の競合が未解決です。";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{}が完了しました。";
 "{} ist leer." = "{}は空です。";
 "{} ist mehrfach belegt: {}" = "{}が複数に割り当てられています：{}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{}に接続できません。これは最後に読み込んだリストです。";
 "{} ist nicht gestartet" = "{}が起動していません";
 "{} ist nicht installiert" = "{}がインストールされていません";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{}を読み取れません。インストール済みのバージョンが失われないよう、そのままにしてあります。";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{}は信頼済みのフォルダでのみ起動します。このフォルダには1つのプロジェクトよりはるかに多くのものが含まれているため、全体としては信頼できません。プロジェクトフォルダ自体を開いてください。";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{}は信頼済みのフォルダでのみ起動します: エージェントはコマンドを実行し、プロジェクトのルールを読み込みます。";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} は信頼済みのワークスペースでのみ起動します。";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{}がまだ使用しているため、そちらには残ります。";
 "{} von {}" = "{}件目 / 全{}件";
 "{} von {} Tokens" = "{}/{}トークン";
 "{} von {} Tokens · {}" = "{}/{}トークン · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "“codex”をクリップボードにコピーしました。";
 "„{}“" = "“{}”";
 "„{}“ auf dem Server löschen?" = "サーバ上の“{}”を削除しますか?";
+"„{}“ entfernen?" = "“{}”を削除しますか?";
 "„{}“ enthält noch Konfliktmarken." = "“{}”にはまだ競合マーカーが含まれています。";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "“{}”はインストールのためにこのコマンドを実行します。許可しますか?";
 "„{}“ geladen" = "“{}”をダウンロードしました";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "“{}”の出力はまだありません。";
 "„{}“ hat ungesicherte Änderungen." = "“{}”には保存されていない変更があります。";
 "„{}“ in den Papierkorb legen?" = "“{}”をゴミ箱に入れますか?";
+"„{}“ ist auf diesem Mac nicht installiert." = "“{}”はこのMacにインストールされていません。";
 "„{}“ ist kein gültiger Branch-Name." = "“{}”は有効なブランチ名ではありません。";
 "„{}“ ist keine Variable wie NAME=Wert." = "「{}」はNAME=値のような変数ではありません。";
 "„{}“ ist keine Zahl von {} bis {}." = "「{}」は{}から{}までの数値ではありません。";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "“{}”はその間にほかの場所で変更されました。";
 "„{}“ wurde nicht angelegt." = "“{}”は作成されませんでした。";
 "„{}“ wurde nicht gelöscht." = "“{}”は削除されませんでした。";
+"„{}“ wurde nicht installiert. {}" = "“{}”はインストールされませんでした。{}";
 "„{}“ wurde nicht umbenannt." = "“{}”の名前は変更されませんでした。";
 "„{}“ übernehmen?" = "“{}”を取り込みますか?";
 "„{}“: alle Git-Konflikte entschieden" = "“{}”: すべてのGit競合を決定済み";

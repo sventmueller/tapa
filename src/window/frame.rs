@@ -4,6 +4,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use ide_core::guarded;
+use ide_ui_common::ground::{self, Part};
 use ide_ui_common::util::ns;
 use ide_ui_common::workspace_host::{TabId, WindowId, WorkspaceId};
 use ide_ui_workspaces::{Mark, Sidebar};
@@ -173,6 +174,8 @@ impl TabWindow {
         sidebar_item.setCanCollapse(true);
         let body = NSView::new(mtm);
         super::fill(&body, content);
+        ground::lay_above(&body, content, Part::Window);
+        ground::lay(&sidebar_view, Part::Sidebar);
         let content_controller = NSViewController::new(mtm);
         content_controller.setView(&body);
         let content_item = NSSplitViewItem::splitViewItemWithViewController(&content_controller);
@@ -432,6 +435,7 @@ fn make_ns_window(mtm: MainThreadMarker, window: WindowId, tab: TabId, frame: Op
     unsafe { this.setReleasedWhenClosed(false) };
     // Otherwise a table links the key view loop of each row it adds, which lays the row out at once.
     this.setAutorecalculatesKeyViewLoop(true);
+    ground::prepare(&this);
     Retained::into_super(this)
 }
 

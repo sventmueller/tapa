@@ -1,7 +1,7 @@
-- Với ứng dụng iPhone hiện tại, bạn có thể nhấn từng phím trong terminal của Tapa, dán văn bản và dừng chương trình bằng Ctrl-C. Hình ảnh đến qua iCloud với độ trễ khoảng một giây.
-- Đóng terminal trên iPhone giờ thực sự đóng nó, và terminal được khôi phục sẽ mở ngay tại đó.
-- Tệp cài đặt bị hỏng không còn đưa Tapa về giá trị mặc định, và Tapa không còn ghi đè các cài đặt và danh sách của chính mình mà nó không đọc được.
-- Hình ảnh do công cụ của tác nhân trả về, chẳng hạn ảnh chụp màn hình, hiển thị bên dưới thẻ của chúng và có thể mở lớn.
-- Việc lưu không còn ghi đè những gì chương trình khác, chẳng hạn một tác nhân, đã ghi vào cùng tệp tại cùng thời điểm.
-- Các hook được đặt trong cấu hình Git không còn chạy trong những thư mục mà bạn không tin cậy.
-- Đã kiểm tra với Claude Code 2.1.357, Codex 0.180.0 và OpenCode 2.6.7.
+- Các chủ đề từ thư viện tiện ích mở rộng của Zed tô màu cho toàn bộ Tapa: cửa sổ, thanh bên, terminal, tác nhân và mã. Bạn cài đặt chúng trên trang “Tiện ích mở rộng” mới trong phần cài đặt. Một chủ đề có thể dùng cho cả giao diện sáng và tối, hoặc một cặp chủ đề sẽ chuyển đổi theo macOS.
+- Biểu tượng tệp cũng có thể được cài đặt từ thư viện. Những gì Dango đã tải về có sẵn trong Tapa mà không cần tải lại, và mỗi ứng dụng giữ lựa chọn riêng của mình.
+- Thanh bên và nội dung có thể để màn hình nền hiện xuyên qua, mỗi phần có thanh trượt riêng với từng bước một phần trăm.
+- Phần cài đặt gọn gàng hơn: các giá trị ít dùng giờ chỉ còn nằm trong config.toml.
+- Các tab AI mới bắt đầu với mô hình, mức độ suy nghĩ và quyền mà bạn đã chọn lần gần nhất.
+- Tính năng cuộn cố định trong trình soạn thảo đã có công tắc, và terminal tuân theo phím Option ở bên mà bạn đã chọn.
+- Đã kiểm tra với Claude Code 2.1.358, Codex 0.180.0 và OpenCode 2.6.7.

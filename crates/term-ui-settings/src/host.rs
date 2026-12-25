@@ -8,6 +8,8 @@ use term_config::{Config, Warning};
 
 /// What the window needs of the app, on the main thread.
 pub trait Host: Sync {
+    /// What the app keeps of extensions.
+    fn extensions(&self) -> Rc<ide_ui_extensions::State>;
     /// The settings in force.
     fn config(&self) -> Rc<Config>;
     /// The settings file.

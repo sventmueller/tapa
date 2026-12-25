@@ -1,7 +1,7 @@
-- Dengan app iPhone semasa, anda boleh menekan kekunci satu demi satu dalam terminal Tapa, menampal teks dan menghentikan program dengan Ctrl-C. Paparan menyusul melalui iCloud dengan kelewatan kira-kira satu saat.
-- Menutup terminal pada iPhone kini benar-benar menutupnya, dan terminal yang dipulihkan terus dibuka di sana.
-- Fail seting yang rosak tidak lagi mengembalikan Tapa kepada nilai lalai, dan Tapa tidak lagi menulis ganti seting dan senarainya sendiri yang tidak dapat dibaca.
-- Gambar yang dikembalikan oleh alat ejen, seperti gambar skrin, dipaparkan di bawah kadnya dan boleh dibuka dalam saiz besar.
-- Menyimpan tidak lagi menulis ganti apa yang ditulis oleh program lain, misalnya ejen, ke dalam fail yang sama pada saat yang sama.
-- Hook yang ditetapkan dalam konfigurasi Git tidak lagi dijalankan dalam folder yang tidak anda percayai.
-- Diperiksa dengan Claude Code 2.1.357, Codex 0.180.0 dan OpenCode 2.6.7.
+- Tema daripada galeri sambungan Zed mewarnai seluruh Tapa: tetingkap, bar sisi, terminal, ejen dan kod. Anda memasangnya pada halaman “Sambungan” yang baharu dalam seting. Satu tema boleh digunakan untuk mod cerah dan gelap sekali gus, atau sepasang tema bertukar mengikut macOS.
+- Ikon fail juga boleh dipasang daripada galeri. Apa yang telah dimuat turun oleh Dango tersedia dalam Tapa tanpa muat turun kedua, dan setiap app mengekalkan pilihannya sendiri.
+- Bar sisi dan kandungan boleh dibuat lut sinar supaya desktop kelihatan di sebaliknya, masing-masing dengan gelangsar sendiri dalam langkah satu peratus.
+- Seting kini lebih kemas: nilai yang jarang digunakan kini hanya terdapat dalam config.toml.
+- Tab AI baharu bermula dengan model, kedalaman pemikiran dan keizinan yang terakhir anda pilih.
+- Sticky Scroll dalam editor kini mempunyai suis, dan terminal mematuhi kekunci Option sebelah mana yang anda pilih.
+- Diperiksa dengan Claude Code 2.1.358, Codex 0.180.0 dan OpenCode 2.6.7.

@@ -66,7 +66,9 @@
 "Aktivität" = "กิจกรรม";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "อัปเดตแอปบน iPhone เพื่อตอบคำขอ";
 "Aktualisieren" = "รีเฟรช";
+"Aktualisiert wird nur, wenn du es auslöst." = "จะอัปเดตเมื่อคุณสั่งเท่านั้น";
 "Alle Fenster zusammenführen" = "ผสานหน้าต่างทั้งหมด";
+"Alle Inhalte" = "เนื้อหาทั้งหมด";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "แก้ไขความขัดแย้งทั้งหมดแล้ว “เสร็จแล้ว” จะทำให้การนำ Stash ไปใช้เสร็จสิ้น";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "แก้ไขความขัดแย้งทั้งหมดแล้ว “ดำเนินการต่อ” จะทำให้การดำเนินการเสร็จสิ้น";
 "Alle Tabs einblenden" = "แสดงแถบทั้งหมด";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "เรียกใช้บนเซิร์ฟเวอร์";
 "Auf dem Server ausführen …" = "เรียกใช้บนเซิร์ฟเวอร์…";
 "Auf dem Server ausführen?" = "เรียกใช้บนเซิร์ฟเวอร์ไหม";
+"Auf diesem Mac fehlt Git." = "ไม่มี Git บน Mac เครื่องนี้";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "ไม่มีเซิร์ฟเวอร์ตอบที่ที่อยู่นี้ เซิร์ฟเวอร์ Dev กำลังทำงานอยู่หรือไม่";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "หน้านี้ไม่มีฟอร์มลงชื่อเข้า หรือหน้าได้เปลี่ยนไปแล้วในระหว่างนี้";
 "Auf {}" = "บน {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "ระดับการคิด";
 "Aufzählung" = "รายการแบบจุด";
 "Aus" = "ปิด";
+"Aus Git-Adresse installieren" = "ติดตั้งจากที่อยู่ Git";
+"Aus Git-Adresse installieren …" = "ติดตั้งจากที่อยู่ Git…";
+"Aus Ordner installieren …" = "ติดตั้งจากโฟลเดอร์…";
 "Aus dem Archiv holen" = "นำออกจากที่เก็บถาวร";
+"Aus der Galerie" = "จากแกลเลอรี";
 "Aus der Warteschlange nehmen" = "นำออกจากคิว";
+"Aus {}" = "จาก {}";
 "Aus {} Unterhaltungen gelernt." = "เรียนรู้จากบทสนทนา {} รายการ";
+"Aus {}, Stand {}" = "จาก {} รีวิชัน {}";
 "Ausblenden, wenn es den Fokus verliert" = "ซ่อนเมื่อเสียโฟกัส";
 "Ausfüllen" = "ป้อน";
 "Ausgabe ausklappen" = "ขยายเอาต์พุต";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "เมื่อปิด แถวจะไม่แสดงดินสอ และจะเปลี่ยนชื่อได้จากเมนูคำสั่งลัดของแถวเท่านั้น";
 "Ausschneiden" = "ตัด";
 "Ausschnitt schließen" = "ปิดข้อความที่ตัดตอนมา";
+"Aussehen:" = "สไตล์:";
 "Auswahl" = "ตัวกรอง";
 "Auswahl anhängen" = "แนบส่วนที่เลือก";
 "Auswahl mit der Tastatur" = "เลือกด้วยแป้นพิมพ์";
 "Auswahl sofort kopieren" = "คัดลอกส่วนที่เลือกทันที";
 "Auswahl: {}" = "ส่วนที่เลือก: {}";
 "Auto" = "อัตโนมัติ";
+"Automatisch" = "อัตโนมัติ";
 "Automatische Prüfung" = "ตรวจทานอัตโนมัติ";
 "Automatisches Gedächtnis" = "ความจำอัตโนมัติ";
+"Autor unbekannt" = "ไม่ทราบผู้เขียน";
 "Basis" = "ฐาน";
 "Basis zeigen" = "แสดงฐาน";
 "Basis-Branch" = "Branch หลัก";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "ข้อค้นพบของผู้ตรวจทาน";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "เริ่มเซสชันใหม่ในแถบใหม่";
 "Bei GitHub anmelden" = "ลงชื่อเข้า GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "เมื่อใช้ธีมนี้ จะมีผลสูงสุดเพียง {}% มิฉะนั้นข้อความจะอ่านยาก";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "สำหรับเซิร์ฟเวอร์ที่ใช้ในการพัฒนา คุณสามารถเชื่อถือใบรับรองได้จนกว่าจะออกจากแอป";
 "Bei {} angemeldet." = "ลงชื่อเข้าใช้ {} แล้ว";
 "Beide" = "ทั้งสองด้าน";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "พร้อม · {}";
 "Bericht senden?" = "ส่งรายงานหรือไม่";
 "Beschreibung" = "คำอธิบาย";
+"Beschädigt" = "เสียหาย";
 "Bild" = "ภาพ";
 "Bild auswählen, das in das Dokument eingefügt wird." = "เลือกภาพที่จะแทรกลงในเอกสาร";
 "Bild einfügen" = "แทรกภาพ";
@@ -242,6 +256,8 @@
 "Bild: {}" = "รูปภาพ: {}";
 "Bilder aus dem Netz laden" = "โหลดภาพจากเว็บ";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "ไฟล์ไบนารี: ไม่สามารถแสดงความแตกต่างเป็นข้อความได้";
+"Bis dahin gelten die eigenen Symbole." = "ระหว่างนี้จะใช้ไอคอนของแอปเอง";
+"Bis dahin gilt „Nativ“." = "ระหว่างนี้จะใช้สไตล์ “เนทีฟ”";
 "Bisher" = "ข้อความปัจจุบัน";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame ที่ท้ายบรรทัด";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "สาขาและเวิร์กทรี";
 "Branch wechseln oder anlegen" = "สลับหรือสร้าง Branch";
 "Branch wird gewechselt …" = "กำลังสลับ Branch…";
+"Braucht neuere App" = "ต้องใช้แอปรุ่นใหม่กว่า";
 "Breite: {}" = "ความกว้าง: {}";
 "Browser" = "เบราว์เซอร์";
 "Browser: {}" = "เบราว์เซอร์: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "คืนโค้ดเป็นสถานะก่อนข้อความนี้";
 "Code kopieren und öffnen" = "คัดลอกรหัสแล้วเปิด";
 "Code zurückgespult" = "กรอกโค้ดกลับแล้ว";
+"Code, Chat und Terminal" = "โค้ด แชท และเทอร์มินัล";
 "Codeblock" = "บล็อกโค้ด";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex ต้องลงชื่อเข้า ลงชื่อเข้าในเทอร์มินัลด้วย “codex login”";
 "Codex hat keine Ausgabestile mehr." = "Codex ไม่มีรูปแบบเอาต์พุตอีกต่อไป";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} ไม่มีการสมัคร Copilot";
 "Cursor" = "เคอร์เซอร์";
 "Dafür fehlt die Berechtigung." = "ไม่มีสิทธิ์สำหรับการดำเนินการนี้";
+"Dafür gibt es keine Erweiterung." = "ไม่มีส่วนขยายสำหรับสิ่งนี้";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "หากต้องการให้ทำงานต่อ ให้เรียกใช้ “loginctl enable-linger” บนเครื่องนั้นหนึ่งครั้ง";
 "Daneben öffnen" = "เปิดไว้ด้านข้าง";
 "Darstellung" = "มุมมอง";
@@ -338,10 +357,11 @@
 "Das Modell hat die Antwort verweigert ({})." = "โมเดลปฏิเสธที่จะตอบ ({})";
 "Das Modell hat die Antwort verweigert." = "โมเดลปฏิเสธที่จะตอบ";
 "Das Modell hat keine Nachricht geschrieben." = "โมเดลไม่ได้เขียนข้อความใดๆ";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "แพ็กเกจถูกปฏิเสธด้วยเหตุผลด้านความปลอดภัย: {}";
 "Das Programm hat sich beim Start beendet: {}" = "โปรแกรมสิ้นสุดการทำงานขณะเริ่มต้น: {}";
 "Das Programm hat sich ohne Meldung beendet." = "โปรแกรมสิ้นสุดการทำงานโดยไม่มีข้อความ";
 "Das Programm ist nicht installiert." = "ไม่ได้ติดตั้งโปรแกรม";
-"Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "แอปจะโหลดรีจิสทรีเมื่อคุณขอเท่านั้น และจะติดตั้งหลังจากคุณยืนยันแล้วเท่านั้น โดยตรวจสอบกับเช็กซัมของเวอร์ชัน";
+"Das Register lädt die App nur, wenn du es verlangst; installiert wird erst nach deiner Bestätigung, geprüft gegen die Prüfsumme der Version." = "แอปจะโหลดรีจิสทรีเมื่อคุณขอเท่านั้น และจะติดตั้งหลังจากคุณยืนยันแล้วเท่านั้น โดยตรวจสอบกับเช็คซัมของเวอร์ชั่น";
 "Das Register nennt keine Prüfsumme; der Download wird nicht geprüft." = "รีจิสทรีไม่ได้ระบุเช็คซัม การดาวน์โหลดจึงไม่ได้รับการตรวจสอบ";
 "Das Register wurde nicht geladen" = "ไม่ได้โหลดรีจิสทรี";
 "Das Repository hat kein Remote." = "Repository ไม่มี Remote";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "ใบรับรองของ {} ไม่ถูกต้องหรือไม่น่าเชื่อถือ หน้าเว็บจึงไม่โหลด";
 "Das ist ein Ordner, keine Datei." = "นี่คือโฟลเดอร์ ไม่ใช่ไฟล์";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "นี่ไม่ใช่คีย์ของ OpenAI (sk-…) หรือ Groq (gsk_…)";
+"Das ist keine Git-Adresse, die sich laden lässt." = "นี่ไม่ใช่ที่อยู่ Git ที่ดาวน์โหลดได้";
 "Das kann der Vim-Modus nicht" = "โหมด Vim ทำสิ่งนี้ไม่ได้";
 "Das kann diese App auf dem Mac nicht." = "แอปนี้บน Mac ทำสิ่งนี้ไม่ได้";
 "Das kann eine Weile dauern." = "อาจใช้เวลาสักครู่";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "ไฟล์: {}";
 "Dateiliste:" = "รายการไฟล์:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "ชื่อไฟล์ที่ Mac เครื่องนี้แยกไม่ออก";
+"Dateisymbole" = "ไอคอนไฟล์";
 "Debug-Adapter" = "อะแดปเตอร์ดีบัก";
 "Debuggen" = "ดีบัก";
+"Debugger" = "ดีบักเกอร์";
 "Deine Nachricht: {}" = "ข้อความของคุณ: {}";
 "Deine Änderungen behalten" = "เก็บการเปลี่ยนแปลงของคุณไว้";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "ยังไม่ได้เชื่อถือโฟลเดอร์บน Mac";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "เซิร์ฟเวอร์ไม่ได้เรียกใช้เซสชันนี้แล้ว";
 "Der Server hat zu lange nicht geantwortet." = "เซิร์ฟเวอร์ใช้เวลาตอบสนองนานเกินไป";
 "Der Server ist nicht erreichbar." = "ไม่สามารถเข้าถึงเซิร์ฟเวอร์ได้";
+"Der Server ist nicht erreichbar: {}" = "ไม่สามารถเข้าถึงเซิร์ฟเวอร์ได้: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "เซิร์ฟเวอร์ไม่รู้จักคำสั่งนี้ อัปเดตเซิร์ฟเวอร์";
 "Der Server spricht eine andere Protokollversion als diese App." = "เซิร์ฟเวอร์ใช้เวอร์ชันโปรโตคอลต่างจากแอปนี้";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "สถานะเปลี่ยนไปบน Mac โปรดโหลดใหม่";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "งานของ {} จะถูกนำเข้าสู่ {} สิ่งที่เธรดยังไม่ได้ Commit แอปจะ Commit บน Branch ของเธรดก่อน จากนั้นคุณจะแก้ไขความขัดแย้งเหมือนการผสานทั่วไป";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "การบันทึกเสียงถึงระยะเวลาสูงสุดแล้ว";
 "Die Ausgabe ließ sich nicht sichern: {}" = "ไม่สามารถบันทึกเอาต์พุตได้: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "ไม่สามารถอ่านคำอธิบายของส่วนขยายได้: {}";
 "Die Beschreibung ist leer." = "คำอธิบายว่างเปล่า";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "แอป ChatGPT หรือไคลเอนต์ Codex อื่นใช้ Remote Control บน Mac เครื่องนี้อยู่แล้ว";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "แอป ChatGPT หรือไคลเอนต์ Codex อื่นกำลังใช้ Remote Control บน Mac เครื่องนี้ และ OpenAI อนุญาตให้เชื่อมต่อได้เพียงหนึ่งรายการต่อ Mac หนึ่งเครื่อง ให้ออกจากแอป ChatGPT หรือปิด Remote Control ในแอปนั้น จากนั้น Codex จะเชื่อมต่อเอง";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "ไฟล์นี้ไม่ได้เขียนโปรไฟล์เป็นตาราง [[profile]] โปรดแก้ไขในโปรแกรมแก้ไขข้อความ";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "ไฟล์มาจากเวอร์ชั่นที่ใหม่กว่าและจะไม่ถูกเปลี่ยนแปลง";
 "Die Datei wurde inzwischen außerhalb geändert." = "ไฟล์ถูกเปลี่ยนแปลงจากที่อื่นในระหว่างนี้";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "ไฟล์ถูกเปลี่ยนแปลงหลังการติดตั้ง ให้เอาส่วนขยายออกแล้วติดตั้งใหม่";
 "Die Eingabe des Modells war kein gültiges JSON." = "อินพุตของโมเดลไม่ใช่ JSON ที่ถูกต้อง";
 "Die Einstellung ließ sich nicht sichern." = "ไม่สามารถบันทึกการตั้งค่าได้";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "ไฟล์การตั้งค่าไม่ใช่ TOML ที่ถูกต้อง และจะคงไว้ตามเดิม: {}";
@@ -575,11 +601,14 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "ไม่ทราบการเข้ารหัสของไฟล์ ไฟล์จะไม่ถูกบันทึก";
 "Die Kopie von {} hält an" = "สำเนาของ {} หยุดชั่วคราว";
 "Die Liste ist unvollständig oder veraltet. {}" = "รายการไม่สมบูรณ์หรือเก่าแล้ว {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "รายการนี้มาจาก {} และแสดง {} รายการที่ได้รับความนิยมสูงสุด การค้นหาจะพบรายการเพิ่มเติม";
+"Die Liste kommt von {}." = "รายการนี้มาจาก {}";
+"Die Liste wird geladen …" = "กำลังโหลดรายการ…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "ขีดจำกัดความยาวของคำตอบตัดอินพุตออก จึงไม่มีสิ่งใดทำงาน";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "ไม่สามารถบันทึกข้อความบน Mac เครื่องนี้ได้ ข้อความจึงไม่ได้ถูกส่ง ตรวจสอบพื้นที่ว่างแล้วส่งข้อความอีกครั้ง";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline ล้มเหลว";
 "Die Regel ist leer." = "กฎว่างเปล่า";
-"Die Regel ließ sich nicht entfernen." = "ไม่สามารถลบกฎได้";
+"Die Regel ließ sich nicht entfernen." = "ไม่สามารถเอากฎออกได้";
 "Die Secrets-Prüfung hat {} mögliche Secrets gefunden. Bitte auf dem Mac ansehen." = "การตรวจสอบข้อมูลลับพบข้อมูลลับที่อาจเป็นไปได้ {} รายการ โปรดดูบน Mac";
 "Die Secrets-Prüfung ist fehlgeschlagen: {}" = "การตรวจหาข้อมูลลับไม่สำเร็จ: {}";
 "Die Seite fragt:" = "หน้าเว็บถามว่า:";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "ไฟล์นี้มีบรรทัดที่ยาวมาก จึงเปิดแบบอ่านอย่างเดียว โดยไม่มีการเน้นไวยากรณ์ การยุบ และเซิร์ฟเวอร์ภาษา";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "ไฟล์นี้มีขนาดใหญ่มาก จึงเปิดแบบอ่านอย่างเดียว โดยไม่มีการเน้นไวยากรณ์ การยุบ และเซิร์ฟเวอร์ภาษา";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "ไฟล์เหล่านี้ต่างกันเพียงตัวพิมพ์ใหญ่เล็กหรือรูปแบบ Unicode จึงไม่มีในสำเนา: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "ส่วนขยายนี้ต้องใช้แอปเวอร์ชั่นใหม่กว่า";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "ส่วนขยายนี้ไม่มีสิ่งใดที่ใช้ที่นี่ได้";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "ส่วนขยายนี้มีเฉพาะเนื้อหาที่ไม่ได้ใช้ที่นี่: {}";
+"Diese Erweiterung ist nicht mehr installiert." = "ไม่ได้ติดตั้งส่วนขยายนี้แล้ว";
 "Diese OpenCode-Version kann das nicht." = "OpenCode เวอร์ชันนี้ทำสิ่งนั้นไม่ได้";
 "Diese Programme laufen noch und werden beendet: {}" = "โปรแกรมเหล่านี้ยังทำงานอยู่และจะถูกปิด: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "แหล่งนี้มีเฉพาะซอร์สโค้ด ให้ติดตั้งส่วนขยายจากแกลเลอรี";
 "Diese Regel lässt sich hier nicht ändern." = "เปลี่ยนกฎนี้ที่นี่ไม่ได้";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "เซสชันนี้ยังไม่ได้เริ่มกระบวนการเบื้องหลังใดๆ";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "เซสชันนี้ยังไม่ได้เริ่มเอเจนต์ย่อยใดๆ";
@@ -656,6 +690,7 @@
 "Diktat" = "การป้อนตามคำบอก";
 "Diktat beenden" = "หยุดการป้อนตามคำบอก";
 "Diktat starten" = "เริ่มการป้อนตามคำบอก";
+"Dokumentation" = "เอกสารประกอบ";
 "Doppelklick zum Umbenennen" = "คลิกสองครั้งเพื่อเปลี่ยนชื่อ";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "ที่นั่นขาด {} ไฟล์ สำเนาจะลบไฟล์เหล่านั้นเมื่อคุณยืนยันเท่านั้น";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "ที่นั่นไม่มีถังขยะ การลบจึงเลิกทำไม่ได้";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "ตั้งแต่นั้นคุณแก้ไขไฟล์ด้วยตัวเองแล้ว {} ไฟล์ กู้คืนบน Mac เพื่อเก็บไว้หรือเขียนทับ";
 "Dunkel" = "มืด";
 "Dunkel:" = "มืด:";
+"Dunkles Theme:" = "ธีมมืด:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "ด้วย “{}” ในไฟล์ที่เปิดอยู่ ⌘Z จะเลิกทำได้ ส่วนไฟล์อื่นจะถูกบันทึกทันที";
 "Durchgesehen" = "ดูแล้ว";
 "Durchgestrichen" = "ขีดทับ";
@@ -684,12 +720,13 @@
 "Eigene Agenten" = "เอเจนต์ที่กำหนดเอง";
 "Eigene Anweisungen" = "คำชี้แจงที่กำหนดเอง";
 "Eigene Farben" = "สีที่กำหนดเอง";
+"Eigene Lizenz, siehe {}" = "สัญญาอนุญาตเฉพาะ ดู {}";
 "Eigene Nachrichten" = "ข้อความของคุณ";
 "Eigene Schrift" = "แบบอักษรที่กำหนดเอง";
 "Eigener Agent" = "เอเจนต์ในตัว";
 "Eigenes Claude-Konto" = "บัญชี Claude ของฉัน";
 "Eigenes Codex-Konto" = "บัญชี Codex ของฉัน";
-"Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "เอเจนต์เริ่มจาก PATH ของเชลล์ล็อกอิน ไม่เคยเริ่มจากพื้นที่ทำงาน หรือมิฉะนั้นจากเวอร์ชันที่แอปติดตั้งตามคำขอของคุณ แต่ละตัวใช้การลงชื่อเข้าใช้ของตนเอง";
+"Ein Agent startet aus dem PATH der Login-Shell, nie aus dem Arbeitsbereich, sonst aus der Version, die die App auf deinen Wunsch installiert hat. Jeder nutzt seine eigene Anmeldung." = "เอเจนต์เริ่มจาก PATH ของเชลล์ล็อกอิน ไม่เคยเริ่มจากพื้นที่ทำงาน หรือมิฉะนั้นจากเวอร์ชั่นที่แอปติดตั้งตามคำขอของคุณ แต่ละตัวใช้การลงชื่อเข้าใช้ของตนเอง";
 "Ein Bild des Prompts kam nicht an." = "ภาพหนึ่งของพรอมต์ไม่มาถึง";
 "Ein Commit" = "Commit หนึ่งรายการ";
 "Ein Hook führt den Befehl mit den Rechten des Agenten aus." = "Hook จะเรียกใช้คำสั่งด้วยสิทธิ์ของเอเจนต์";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "เวอร์ชั่นจะถูกสร้างทุกครั้งที่บันทึกและก่อนที่โปรแกรมอื่นจะเปลี่ยนแปลงไฟล์";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "คำถามแทรกที่ไม่เข้าไปในบทสนทนา";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "คำถามแทรก: เอเจนต์จะตอบที่นี่ และทั้งคำถามและคำตอบจะไม่เข้าไปในบทสนทนา";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "แอปอื่นกำลังเปลี่ยนแปลงส่วนขยายอยู่ ลองอีกครั้งในอีกสักครู่";
 "Eine neuere Version ist da." = "มีเวอร์ชันที่ใหม่กว่า";
 "Einen Fehler oder eine Idee an Anthropic melden" = "รายงานข้อผิดพลาดหรือแนวคิดไปยัง Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "รายงานข้อผิดพลาดหรือแนวคิดไปยัง OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "ยุบ";
 "Einmal erlauben" = "อนุญาตครั้งเดียว";
 "Einrückung für diese Datei ändern" = "เปลี่ยนการเยื้องของไฟล์นี้";
+"Einschalten" = "เปิดใช้";
 "Einsetzen" = "วาง";
 "Einstellungen" = "การตั้งค่า";
 "Einstellungen des Agenten" = "การตั้งค่าเอเจนต์";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "ไฟล์การตั้งค่า";
 "Einstellungsquellen" = "แหล่งที่มาของการตั้งค่า";
 "Ende" = "สิ้นสุด";
+"Entdecken" = "สำรวจ";
 "Entfernen" = "เอาออก";
 "Entfernen …" = "เอาออก…";
 "Entfernter Arbeitsbereich" = "พื้นที่ทำงานระยะไกล";
 "Entfernter Rechner …" = "คอมพิวเตอร์ระยะไกล…";
+"Enthält: {}" = "ประกอบด้วย: {}";
 "Entscheidung" = "การตัดสินใจ";
 "Entschieden" = "ตัดสินใจแล้ว";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Branch จะเริ่มจาก Commit {} และ Git จะสลับไปยัง Branch นั้นทันที";
@@ -760,8 +801,10 @@
 "Erbt von:" = "สืบทอดจาก:";
 "Ereignis" = "เหตุการณ์";
 "Erlauben" = "อนุญาต";
+"Erlaubnis widerrufen" = "เพิกถอนการอนุญาต";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "อนุญาตการแก้ไขและคำสั่งที่ปลอดภัย และถามก่อนทำสิ่งที่ย้อนกลับไม่ได้";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "ช่วยให้กระโดดระหว่างพรอมต์ ใช้บล็อกคำสั่ง และกำหนดโฟลเดอร์ของเซสชันใหม่ได้";
+"Erneut fragen" = "ถามอีกครั้ง";
 "Erneut versuchen" = "ลองอีกครั้ง";
 "Erreicht" = "บรรลุแล้ว";
 "Erscheinungsbild:" = "ลักษณะ:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "แทนที่ด้วย – แก้ไขได้ก่อนอนุญาต";
 "Erst wenn der Agent fertig ist." = "เมื่อเอเจนต์เสร็จแล้วเท่านั้น";
 "Erst wenn {} fertig ist" = "เมื่อ {} เสร็จแล้วเท่านั้น";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "ต้องเป็นที่อยู่เช่น https://github.com/name/project";
+"Erweiterungen" = "ส่วนขยาย";
+"Erweiterungen suchen" = "ค้นหาส่วนขยาย";
 "Es gibt dort schon eine Datei dieses Namens." = "มีไฟล์ชื่อนี้อยู่ที่นั่นแล้ว";
 "Es gibt kein Profil „{}“." = "ไม่มีโปรไฟล์ “{}”";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "ไม่มีการเปลี่ยนแปลงที่จะนำมาเขียนข้อความได้";
@@ -842,13 +888,15 @@
 "Geerbt von „{}“" = "สืบทอดจาก “{}”";
 "Geerbt: {}" = "สืบทอด: {}";
 "Gehe zu Zeile" = "ไปที่บรรทัด";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "จะดาวน์โหลดสถานะล่าสุดของโปรเจ็กต์ แพ็กเกจที่ไม่มีแหล่งที่ผ่านการตรวจยืนยันอาจมีโค้ดของตัวเองมาด้วย";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "ได้รับ {} แทนที่จะเป็น {} ไม่มีการติดตั้งสิ่งใด";
 "Gelöscht und vorgemerkt" = "ลบและ Stage แล้ว";
 "Gelöscht, nicht vorgemerkt" = "ลบแล้ว ยังไม่ได้ Stage";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "ขณะนี้ไม่สามารถเข้าถึงไฟล์ได้ การเปลี่ยนแปลงของคุณยังไม่ได้บันทึกและยังคงอยู่ในตัวแก้ไข";
 "Gerade läuft nichts." = "ไม่มีสิ่งใดทำงานอยู่";
 "Gesendet. Nummer des Berichts: {}" = "ส่งแล้ว หมายเลขรายงาน: {}";
 "Gesendeten Inhalt zeigen" = "แสดงเนื้อหาที่ส่งไป";
-"Gespeicherte Regeln von Claude" = "กฎที่บันทึกไว้ของ Claude";
+"Gespeicherte Regeln von Claude" = "กฎที่จัดเก็บไว้ของ Claude";
 "Gestoppt" = "หยุดแล้ว";
 "Gestoppt in der Aktivität" = "หยุดในกิจกรรม";
 "Gestoppt mit Esc" = "หยุดด้วย Esc";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "มีผลจนกว่าเซสชันนี้จะสิ้นสุด";
 "Gilt für" = "มีผลกับ";
 "Gilt für {}" = "มีผลกับ {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "มีผลเมื่อใช้สไตล์ “เนทีฟ” ส่วนธีมจะมีสีเทอร์มินัลของตัวเอง";
 "Git" = "Git";
 "Git ein-/ausblenden" = "แสดง/ซ่อน Git";
 "Git fehlt" = "ไม่มี Git";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git ปฏิเสธ Repository นี้เนื่องจากผู้ใช้อื่นเป็นเจ้าของ (safe.directory)";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "จากนั้น Git จะทำงานบนเซิร์ฟเวอร์ ด้วยการกำหนดค่าและ Hook ของโปรเจกต์ที่อยู่ที่นั่น อนุญาตเฉพาะเซิร์ฟเวอร์และโฟลเดอร์ที่คุณเชื่อถือเท่านั้น เซิร์ฟเวอร์หรือโฟลเดอร์อื่นจะถามอีกครั้ง";
 "Git meldet einen Fehler" = "Git รายงานข้อผิดพลาด";
+"Git meldet: {}" = "Git รายงานว่า: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git จะเริ่มทำงานเมื่อคุณเชื่อถือโฟลเดอร์นี้";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git จะคืนสถานะก่อนการนำไปใช้ และการแก้ไขความขัดแย้งที่คุณทำไปแล้วจะสูญหาย Stash ยังคงอยู่";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git จะคืนสถานะก่อนหน้า และการแก้ไขความขัดแย้งที่คุณทำไปแล้วจะสูญหาย";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "จับคู่โทรศัพท์";
 "Handy koppeln …" = "จับคู่โทรศัพท์…";
 "Header" = "เฮดเดอร์";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "เพิ่มความเข้มให้ข้อความและไอคอนที่จางจนอ่านได้ง่าย";
 "Hell" = "สว่าง";
 "Hell:" = "สว่าง:";
+"Helles Theme:" = "ธีมสว่าง:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "เซสชันของเอเจนต์ในโฟลเดอร์นี้จะแสดงที่นี่";
+"Hier ist noch keine Erweiterung installiert." = "ยังไม่ได้ติดตั้งส่วนขยายใดๆ";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "ไม่มีส่วนขยายที่นี่: ไม่พบไฟล์ “extension.toml”";
 "Hilfe" = "วิธีใช้";
 "Hintergrund" = "เบื้องหลัง";
 "Hintergrundprozesse dieser Sitzung" = "กระบวนการเบื้องหลังของเซสชันนี้";
@@ -926,6 +980,7 @@
 "Ignorieren" = "ละเว้น";
 "Ignorierte und versteckte Dateien zeigen" = "แสดงไฟล์ที่ถูกละเว้นและไฟล์ที่ซ่อน";
 "Ihre" = "ฝั่งเขา";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "หลังจากนั้นจะใช้ธีม ไอคอน และเนื้อหาอื่นของส่วนขยายนี้ไม่ได้อีก";
 "Im Bereich {}: {}" = "ในบานหน้าต่าง {}: {}";
 "Im Browser öffnen" = "เปิดในเบราว์เซอร์";
 "Im Browser-Tab öffnen" = "เปิดในแถบเบราว์เซอร์";
@@ -950,17 +1005,20 @@
 "In Splat öffnen" = "เปิดใน Splat";
 "In Standardbrowser öffnen" = "เปิดในเบราว์เซอร์เริ่มต้น";
 "In UTF-8 umwandeln (bisher {})" = "แปลงเป็น UTF-8 (ปัจจุบัน {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "“เพิ่มความต่างระดับสี” เปิดอยู่ในการตั้งค่าการช่วยการเข้าถึงของ macOS ทุกอย่างจึงยังคงทึบแสง";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "“ลดความโปร่งใส” เปิดอยู่ในการตั้งค่าการช่วยการเข้าถึงของ macOS ทุกอย่างจึงยังคงทึบแสง";
 "In den Papierkorb legen" = "ย้ายไปที่ถังขยะ";
 "In der Software Factory zeigen" = "แสดงใน Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "ใส่ลงในช่องป้อนข้อมูลโดยไม่เรียกใช้";
 "In einem entfernten Arbeitsbereich schreibt das iPhone keine Dateien." = "iPhone ไม่เขียนไฟล์ในพื้นที่ทำงานระยะไกล";
-"In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "ในพื้นที่ทำงานที่ไม่น่าเชื่อถือ เอเจนต์จะไม่โหลดฮุก เซิร์ฟเวอร์ MCP หรือการตั้งค่าของโปรเจกต์";
+"In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "ในพื้นที่ทำงานที่ไม่น่าเชื่อถือ เอเจนต์จะไม่โหลดฮุก เซิร์ฟเวอร์ MCP หรือการตั้งค่าของโปรเจ็กต์";
 "In neuem Tab öffnen" = "เปิดในแถบใหม่";
 "Info" = "ข้อมูล";
 "Inhalt" = "เนื้อหา";
 "Inhaltsverzeichnis" = "ตารางสารบัญ";
 "Inlay-Hinweise" = "คำแนะนำแบบอินไลน์";
 "Inlay-Hinweise für {}" = "คำแนะนำแบบอินไลน์สำหรับ {}";
+"Installation abbrechen" = "ยกเลิกการติดตั้ง";
 "Installation fehlgeschlagen: {}" = "การติดตั้งล้มเหลว: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "ติดตั้ง Claude Code CLI เช่น ด้วย “curl -fsSL https://claude.ai/install.sh | bash” แล้วลองอีกครั้ง";
 "Installiere …" = "กำลังติดตั้ง…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "ไม่มีคีย์ API สำหรับ {} ป้อนคีย์ได้ในการตั้งค่า ส่วนการป้อนตามคำบอก";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "ไม่ได้วางภาพ: “{}” ทำงานอยู่บนคอมพิวเตอร์เครื่องอื่นซึ่งไม่รู้จักเส้นทางนี้";
 "Kein Git-Repository" = "ไม่มี Git Repository";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "ไม่สามารถอ่านเนื้อหาใดๆ ในส่วนขยายได้: {}";
 "Kein Kürzel" = "ไม่มีปุ่มลัด";
 "Kein Link kopiert" = "ไม่ได้คัดลอกลิงก์";
 "Kein Modell" = "ไม่มีโมเดล";
@@ -1079,6 +1138,7 @@
 "Links" = "ซ้าย";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "เทอร์มินัลไม่เปิดลิงก์ประเภท “{}:”";
 "Liste" = "รายการ";
+"Lizenz unbekannt" = "ไม่ทราบสัญญาอนุญาต";
 "Lizenz: MIT oder Apache 2.0" = "สัญญาอนุญาต: MIT หรือ Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "เพิกถอนข้อยกเว้นของแซนด์บ็อกซ์สำหรับเธรดนี้";
 "Login-Shell" = "เชลล์การเข้าสู่ระบบ";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "เชื่อมต่อกับแอป iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "ป้อนตามคำบอกด้วย fn ขณะที่ Lowspeak ไม่ได้ทำงาน";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "เมื่อมีเซิร์ฟเวอร์ เทอร์มินัลและเอเจนต์จะทำงานต่อบนคอมพิวเตอร์แม้การเชื่อมต่อหรือแอปสิ้นสุดลง และ iPhone จะเข้าถึงได้แม้ไม่มี Mac โปรแกรมจะอยู่ในโฟลเดอร์บ้านของคุณบนเครื่องนั้น (~/.local/state) และเริ่มทำงานเองเมื่อจำเป็น";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "สลับระหว่างสว่างและมืดตาม macOS";
 "Mit nicht versionierten Dateien" = "รวมไฟล์ที่ไม่ได้ติดตาม";
 "Mittel" = "ปานกลาง";
 "Modell" = "โมเดล";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "ชื่อการสมัครใช้บริการ ChatGPT";
 "Name des Claude-Abos" = "ชื่อการสมัครใช้บริการ Claude";
 "Name:" = "ชื่อ:";
+"Nativ" = "เนทีฟ";
 "Navigation" = "การนำทาง";
 "Nein" = "ไม่ใช่";
 "Neu" = "ใหม่";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "โปรเจ็กต์ (.mcp.json)";
 "Projekt bearbeiten" = "แก้ไขโปรเจกต์";
 "Projektplan" = "แผนโครงการ";
+"Projektseite öffnen" = "เปิดหน้าโปรเจ็กต์";
 "Prompts und Lesezeichen" = "พรอมต์และบุ๊กมาร์ก";
 "Protokoll" = "โปรโตคอล";
 "Prozesse" = "กระบวนการ";
@@ -1370,7 +1433,7 @@
 "Rechts" = "ขวา";
 "Rechts teilen" = "แบ่งไปทางขวา";
 "Regel" = "กฎ";
-"Regel entfernen" = "ลบกฎ";
+"Regel entfernen" = "เอากฎออก";
 "Regel gespeichert" = "จัดเก็บกฎแล้ว";
 "Regel hinzufügen" = "เพิ่มกฎ";
 "Regel „{}“ entfernen?" = "เอากฎ “{}” ออกหรือไม่";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "แบบอักษร:";
 "Schriftgröße:" = "ขนาดแบบอักษร:";
 "Schriftgrößen" = "ขนาดแบบอักษร";
+"Schwache Farben des Themes anheben" = "เพิ่มความเข้มให้สีจางของธีม";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "การเปลี่ยนแปลงใน Stash นี้จะสูญหาย และไม่สามารถเลิกทำได้";
 "Seit dem letzten Commit gelöscht" = "ลบตั้งแต่ Commit ล่าสุด";
 "Seit dem letzten Commit geändert" = "เปลี่ยนแปลงตั้งแต่ Commit ล่าสุด";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "แสดง/ซ่อนแถบด้านข้าง";
 "Seitenleiste einblenden" = "แสดงแถบด้านข้าง";
 "Seitenleiste in neuen Fenstern zeigen" = "แสดงแถบด้านข้างในหน้าต่างใหม่";
+"Seitenleisten und Leisten" = "แถบด้านข้างและแถบต่างๆ";
 "Selbst eingeben …" = "ป้อนเอง…";
 "Senden" = "ส่ง";
 "Senden …" = "ส่ง…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "ID เซสชัน";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "เปิดและปิด Skills";
+"Slash-Befehle" = "คำสั่ง Slash";
+"Snippets" = "ส่วนย่อยของโค้ด";
 "Software Factory" = "Software Factory";
 "Spalten" = "คอลัมน์";
 "Spalten:" = "คอลัมน์:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "ข้อกำหนดที่รออนุมัติ";
 "Sprache" = "ภาษา";
 "Sprache:" = "ภาษา:";
+"Sprachen" = "ภาษา";
 "Sprachserver" = "เซิร์ฟเวอร์ภาษา";
 "Stabil" = "เสถียร";
 "Stand" = "สถานะ";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "ค้นหาหรือป้อนที่อยู่";
 "Suchen …" = "ค้นหา…";
 "Suchmaschine:" = "เครื่องมือค้นหา:";
+"Symbole:" = "ไอคอน:";
 "Systemprompt" = "พรอมต์ระบบ";
 "Systemwerkzeuge" = "เครื่องมือระบบ";
 "Systemwerkzeuge bei Bedarf" = "เครื่องมือระบบที่โหลดเมื่อจำเป็น";
@@ -1551,6 +1620,7 @@
 "Terminal" = "เทอร์มินัล";
 "Terminal leeren" = "ล้างเทอร์มินัล";
 "Terminal: {}" = "เทอร์มินัล: {}";
+"Terminalfarben" = "สีของเทอร์มินัล";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "เทอร์มินัลและเอเจนต์ทำงานบนคอมพิวเตอร์ที่ ssh เข้าถึงด้วยข้อมูลนี้ สำเนาบน Mac เครื่องนี้อ่านไฟล์ Git และโปรแกรมอื่นของโปรเจกต์จะทำงานที่นั่นเมื่อคุณอนุญาต";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "เทอร์มินัลและเอเจนต์ที่ทำงานอยู่ในเซิร์ฟเวอร์บนเครื่องนั้นจะสิ้นสุด ข้อมูลของเซิร์ฟเวอร์บนคอมพิวเตอร์จะถูกลบ รวมถึงการจับคู่กับ iCloud";
 "Test" = "การทดสอบ";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "ข้อความจากหน้าเว็บ";
 "Text von {}" = "ข้อความจาก {}";
 "Textmarker" = "ไฮไลท์";
+"Theme" = "ธีม";
+"Theme:" = "ธีม:";
+"Themes" = "ธีม";
+"Themes aus der Galerie" = "ธีมจากแกลเลอรี";
 "Thread öffnen" = "เปิดเธรด";
 "Tiefgestellt" = "ตัวห้อย";
 "Tipp" = "เคล็ดลับ";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "ในการตั้งค่า ส่วน “เอเจนต์” ให้ป้อนผู้ให้บริการพร้อมคีย์และเลือกโมเดล หรือตั้งค่า Ollama หรือ LM Studio";
 "Transkribiere …" = "กำลังถอดเสียง…";
 "Transkription:" = "การถอดเสียง:";
+"Transparenz" = "ความโปร่งใส";
 "Trennen" = "ตัดการเชื่อมต่อ";
 "Trennlinie" = "เส้นคั่น";
 "Trennlinie nach links" = "ย้ายเส้นแบ่งไปทางซ้าย";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "ล้าสมัย";
 "Verbieten" = "ปฏิเสธ";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "เชื่อมต่อเซิร์ฟเวอร์ในเบราว์เซอร์ แล้วคลิก “เชื่อมต่อใหม่” ที่นี่";
 "Verbinde mit {} …" = "กำลังเชื่อมต่อกับ {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "เวอร์ชัน";
 "Version von der Platte laden" = "โหลดเวอร์ชั่นบนดิสก์";
 "Version {}" = "เวอร์ชั่น {}";
+"Version {} braucht eine neuere App" = "เวอร์ชั่น {} ต้องใช้แอปรุ่นใหม่กว่า";
+"Version {} verfügbar" = "มีเวอร์ชั่น {} ให้ใช้";
 "Version {} · {}" = "เวอร์ชั่น {} · {}";
 "Vertrauen" = "ไว้วางใจ";
 "Vertrauen entziehen" = "เพิกถอนความไว้วางใจ";
 "Vertrauen vom iPhone entziehen" = "เพิกถอนความไว้วางใจที่ให้จาก iPhone";
 "Vertraut" = "เชื่อถือแล้ว";
 "Verwaltet" = "มีการจัดการ";
+"Verwenden" = "ใช้";
 "Verwerfen" = "ละทิ้ง";
 "Verwerfen fehlgeschlagen" = "การละทิ้งล้มเหลว";
 "Verwerfen rückgängig" = "เลิกทำการละทิ้ง";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "คุณปฏิเสธ";
 "Von keinem Test ausgeführt" = "ไม่มีการทดสอบใดเรียกใช้";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "ไม่มีการทดสอบใดเรียกใช้ ไฟล์มีการเปลี่ยนแปลงหลังจากนั้น";
+"Von {}" = "โดย {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "ลงชื่อออกจาก {} หรือไม่ เซสชันที่ทำงานอยู่ในทุกแถบจะสิ้นสุดลง";
 "Vor dem Schließen laufender Programme fragen" = "ถามก่อนปิดโปรแกรมที่กำลังทำงานอยู่";
 "Voreinstellung" = "ค่าเริ่มต้น";
@@ -1728,7 +1808,7 @@
 "Was alles in ihm läuft, kann er gerade nicht sagen; ein Neustart beendet es." = "ขณะนี้เซิร์ฟเวอร์บอกไม่ได้ว่ามีอะไรทำงานอยู่บ้าง การเริ่มใหม่จะหยุดสิ่งเหล่านั้น";
 "Was den Kontext füllt" = "สิ่งที่อยู่ในบริบท";
 "Was der Thread „{}“ geändert hat" = "สิ่งที่เธรด “{}” เปลี่ยนแปลง";
-"Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "สิ่งที่คุณอนุญาตให้ Claude ในโปรเจกต์ด้วย “อนุญาตเสมอ” เอเจนต์ ACP เก็บกฎของตัวเองในที่ที่แอปมองไม่เห็นและลบไม่ได้";
+"Was du Claude mit „Immer erlauben“ für ein Projekt freigegeben hast. ACP-Agenten speichern ihre Regeln selbst, wo die App sie weder sieht noch löschen kann." = "สิ่งที่คุณอนุญาตให้ Claude ในโปรเจ็กต์ด้วย “อนุญาตเสมอ” เอเจนต์ ACP เก็บกฎของตัวเองในที่ที่แอปมองไม่เห็นและลบไม่ได้";
 "Was gerade läuft: {}" = "สิ่งที่กำลังทำงาน: {}";
 "Was ist passiert, und was hättest du erwartet?" = "เกิดอะไรขึ้น และคุณคาดหวังอะไร";
 "Was möchtest du wissen?" = "คุณต้องการทราบอะไร";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "องค์ประกอบเพิ่มเติม";
 "Weitere Ordner" = "โฟลเดอร์เพิ่มเติม";
 "Weitere anzeigen ({})" = "แสดงเพิ่มเติม ({})";
+"Weitere laden …" = "รับเพิ่มเติม…";
 "Weitere {} Zeilen zeigen" = "แสดงอีก {} บรรทัด";
 "Weitersuchen" = "ค้นหาถัดไป";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "ไม่ชัดเจนว่าจะลงชื่อออกจากผู้ให้บริการรายใด ลงชื่อออกด้วย “opencode auth logout” ในเทอร์มินัล";
@@ -1768,7 +1849,8 @@
 "Wird aktualisiert …" = "กำลังอัปเดต…";
 "Wird ausgeführt …" = "กำลังเรียกใช้…";
 "Wird fortgesetzt …" = "กำลังดำเนินการต่อ…";
-"Wird gesucht …" = "กำลังค้นหา …";
+"Wird gesucht …" = "กำลังค้นหา…";
+"Wird nicht verwendet: {}" = "ไม่ได้ใช้: {}";
 "Wirkung" = "ผล";
 "Wo arbeitet der neue Arbeitsbereich?" = "พื้นที่ทำงานใหม่ทำงานที่ไหน";
 "Wochenlimit" = "ขีดจำกัดรายสัปดาห์";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "เวิร์กทรี";
 "Wort des Vorschlags übernehmen" = "ยอมรับคำจากข้อเสนอ";
 "Wählbar in der config.toml" = "เลือกได้ใน config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "เลือกโฟลเดอร์ของส่วนขยาย ซึ่งมีไฟล์ “extension.toml”";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "เลือกโฟลเดอร์ใน iCloud Drive ที่ Mac ของคุณใช้ร่วมกันสำหรับการเชื่อมข้อมูล";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "เลือกข้อมูลการลงชื่อเข้าจากแอป “รหัสผ่าน” ในช่อง แอปจะป้อนข้อมูลลงในฟอร์มของหน้าเว็บและไม่เก็บไว้";
 "Zeichensatz laut .editorconfig: {}" = "ชุดอักขระตาม .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "ทุกโปรเจ็กต์";
 "angehalten" = "หยุดชั่วคราว";
 "angehalten bei {} %" = "หยุดชั่วคราวที่ {} %";
+"auch in {}" = "มีใน {} ด้วย";
 "auf der Platte" = "บนดิสก์";
 "automatisch" = "อัตโนมัติ";
 "außerhalb" = "ภายนอก";
 "bearbeitet" = "แก้ไขแล้ว";
 "beendet" = "สิ้นสุดแล้ว";
+"beschädigt" = "เสียหาย";
 "braucht Aufmerksamkeit" = "ต้องการความสนใจ";
 "claude hat ohne Antwort aufgehört." = "claude หยุดทำงานโดยไม่มีคำตอบ";
 "claude im Terminal anmelden" = "ลงชื่อเข้า claude ในเทอร์มินัล";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn ต้องได้รับอนุญาตการช่วยการเข้าถึง macOS จะขออนุญาตหลังการป้อนตามคำบอกครั้งแรก";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "กด fn ค้างไว้แล้วพูด กดสองครั้งเพื่อป้อนตามคำบอกแบบแฮนด์ฟรี";
 "fn-Taste:" = "ปุ่ม fn:";
+"führt Code aus" = "เรียกใช้โค้ด";
 "gelöscht" = "ถูกลบ";
 "gerade eben" = "เมื่อสักครู่";
 "geschlossen" = "ปิดอยู่";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (ไม่ได้ติดตั้ง)  →";
 "{} % Kontext" = "บริบท {}%";
 "{} % erledigt" = "เสร็จ {} %";
+"{} % – Abbrechen" = "{}% – ยกเลิก";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (ฐาน ↔ ฝั่งเรา, ฝั่งเขา)";
 "{} (Platte ↔ Editor)" = "{} (ดิสก์ ↔ ตัวแก้ไข)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "เปลี่ยนแปลงไฟล์ {} รายการ";
 "{} Dateien haben ungesicherte Änderungen." = "ไฟล์ {} รายการมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก";
 "{} Dateien wiederhergestellt, {} entfernt." = "กู้คืนไฟล์ {} รายการ เอาออก {} รายการ";
+"{} Downloads" = "ดาวน์โหลด {} ครั้ง";
 "{} Installationen" = "ติดตั้ง {} ครั้ง";
 "{} Kommentare sind noch nicht gesendet." = "มีความคิดเห็น {} รายการที่ยังไม่ได้ส่ง";
 "{} Konflikte sind noch offen." = "ยังมีความขัดแย้งที่ค้างอยู่ {} รายการ";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} เสร็จแล้ว";
 "{} ist leer." = "{} ว่างเปล่า";
 "{} ist mehrfach belegt: {}" = "{} ถูกกำหนดไว้มากกว่าหนึ่งครั้ง: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "ไม่สามารถเข้าถึง {} ได้ นี่คือรายการที่โหลดครั้งล่าสุด";
 "{} ist nicht gestartet" = "{} ยังไม่ได้เริ่มทำงาน";
 "{} ist nicht installiert" = "{} ยังไม่ได้ติดตั้ง";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "อ่าน {} ไม่ได้ จึงคงไว้ตามเดิมเพื่อไม่ให้เวอร์ชันที่ติดตั้งไว้สูญหาย";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} จะเริ่มทำงานเฉพาะในโฟลเดอร์ที่คุณเชื่อถือ ไม่สามารถเชื่อถือโฟลเดอร์นี้ทั้งโฟลเดอร์ได้ เนื่องจากโฟลเดอร์นี้มีเนื้อหามากกว่าหนึ่งโปรเจ็กต์อยู่มาก ให้เปิดโฟลเดอร์โปรเจ็กต์โดยตรง";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} จะเริ่มทำงานเฉพาะในโฟลเดอร์ที่คุณเชื่อถือ: เอเจนต์จะเรียกใช้คำสั่งและอ่านกฎของโปรเจ็กต์";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} จะเริ่มทำงานในพื้นที่ทำงานที่เชื่อถือได้เท่านั้น";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} ยังใช้อยู่ จึงยังคงอยู่ที่นั่น";
 "{} von {}" = "{} จาก {}";
 "{} von {} Tokens" = "{} จาก {} โทเค็น";
 "{} von {} Tokens · {}" = "{} จาก {} โทเค็น · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "“codex” อยู่ในคลิปบอร์ดแล้ว";
 "„{}“" = "“{}”";
 "„{}“ auf dem Server löschen?" = "ลบ “{}” บนเซิร์ฟเวอร์ใช่ไหม";
+"„{}“ entfernen?" = "เอา “{}” ออกหรือไม่";
 "„{}“ enthält noch Konfliktmarken." = "“{}” ยังมีเครื่องหมายความขัดแย้งอยู่";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "“{}” จะเรียกใช้คำสั่งนี้เพื่อติดตั้ง อนุญาตหรือไม่";
 "„{}“ geladen" = "ดาวน์โหลด “{}” แล้ว";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "“{}” ยังไม่มีเอาต์พุต";
 "„{}“ hat ungesicherte Änderungen." = "“{}” มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก";
 "„{}“ in den Papierkorb legen?" = "ย้าย “{}” ไปที่ถังขยะหรือไม่";
+"„{}“ ist auf diesem Mac nicht installiert." = "ไม่ได้ติดตั้ง “{}” บน Mac เครื่องนี้";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” ไม่ใช่ชื่อ Branch ที่ถูกต้อง";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” ไม่ใช่ตัวแปรในรูปแบบ NAME=ค่า";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” ไม่ใช่ตัวเลขตั้งแต่ {} ถึง {}";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "“{}” ถูกเปลี่ยนแปลงจากที่อื่นในระหว่างนี้";
 "„{}“ wurde nicht angelegt." = "ไม่ได้สร้าง “{}”";
 "„{}“ wurde nicht gelöscht." = "ไม่ได้ลบ “{}”";
+"„{}“ wurde nicht installiert. {}" = "ไม่ได้ติดตั้ง “{}” {}";
 "„{}“ wurde nicht umbenannt." = "ไม่ได้เปลี่ยนชื่อ “{}”";
 "„{}“ übernehmen?" = "นำ “{}” มาใช้หรือไม่";
 "„{}“: alle Git-Konflikte entschieden" = "“{}”: ตัดสินความขัดแย้ง Git ครบทั้งหมดแล้ว";

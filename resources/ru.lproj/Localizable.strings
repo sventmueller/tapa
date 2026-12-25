@@ -66,7 +66,9 @@
 "Aktivität" = "Активность";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Обновите приложение на iPhone, чтобы отвечать на запросы.";
 "Aktualisieren" = "Обновить";
+"Aktualisiert wird nur, wenn du es auslöst." = "Обновление выполняется только тогда, когда Вы его запускаете.";
 "Alle Fenster zusammenführen" = "Объединить все окна";
+"Alle Inhalte" = "Все содержимое";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Все конфликты разрешены. «Готово» завершит применение stash.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Все конфликты разрешены. Нажмите «Продолжить», чтобы завершить операцию.";
 "Alle Tabs einblenden" = "Показать все вкладки";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Выполнять на сервере";
 "Auf dem Server ausführen …" = "Выполнять на сервере…";
 "Auf dem Server ausführen?" = "Выполнять на сервере?";
+"Auf diesem Mac fehlt Git." = "На этом Mac отсутствует Git.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "По этому адресу сервер не отвечает. Dev-сервер запущен?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "На этой странице нет формы входа, или она тем временем изменилась.";
 "Auf {}" = "В ветке {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Глубина рассуждений";
 "Aufzählung" = "Маркированный список";
 "Aus" = "Выкл.";
+"Aus Git-Adresse installieren" = "Установка по адресу Git";
+"Aus Git-Adresse installieren …" = "Установить по адресу Git…";
+"Aus Ordner installieren …" = "Установить из папки…";
 "Aus dem Archiv holen" = "Извлечь из архива";
+"Aus der Galerie" = "Из галереи";
 "Aus der Warteschlange nehmen" = "Убрать из очереди";
+"Aus {}" = "Из: {}";
 "Aus {} Unterhaltungen gelernt." = "Выводы из диалогов: {}.";
+"Aus {}, Stand {}" = "Из: {}, состояние {}";
 "Ausblenden, wenn es den Fokus verliert" = "Скрывать при потере фокуса";
 "Ausfüllen" = "Заполнить";
 "Ausgabe ausklappen" = "Развернуть вывод";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Если выключено, в строке нет карандаша, а переименовать можно только через контекстное меню строки.";
 "Ausschneiden" = "Вырезать";
 "Ausschnitt schließen" = "Закрыть отрывок";
+"Aussehen:" = "Стиль:";
 "Auswahl" = "Фильтр";
 "Auswahl anhängen" = "Прикрепить выделенное";
 "Auswahl mit der Tastatur" = "Выделение с клавиатуры";
 "Auswahl sofort kopieren" = "Сразу копировать выделенное";
 "Auswahl: {}" = "Выделение: {}";
 "Auto" = "Авто";
+"Automatisch" = "Автоматически";
 "Automatische Prüfung" = "Автопроверка";
 "Automatisches Gedächtnis" = "Автоматическая память";
+"Autor unbekannt" = "Автор неизвестен";
 "Basis" = "База";
 "Basis zeigen" = "Показать базу";
 "Basis-Branch" = "Базовая ветка";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Замечание рецензента";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Начинает новый сеанс в новой вкладке";
 "Bei GitHub anmelden" = "Войти в GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "С этой темой действует не более {} %, иначе текст было бы трудно читать.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Для сервера разработки можно доверять сертификату до завершения работы приложения.";
 "Bei {} angemeldet." = "Выполнен вход в {}.";
 "Beide" = "Обе";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Готов · {}";
 "Bericht senden?" = "Отправить отчет?";
 "Beschreibung" = "Описание";
+"Beschädigt" = "Повреждено";
 "Bild" = "Изображение";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Выберите изображение для вставки в документ.";
 "Bild einfügen" = "Вставить изображение";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Изображение: {}";
 "Bilder aus dem Netz laden" = "Загрузить изображения из интернета";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Двоичный файл: различия нельзя показать как текст.";
+"Bis dahin gelten die eigenen Symbole." = "До тех пор используются собственные значки приложения.";
+"Bis dahin gilt „Nativ“." = "До тех пор используется «Системный».";
 "Bisher" = "Текущий текст";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame в конце строки";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Ветка и рабочие деревья";
 "Branch wechseln oder anlegen" = "Переключить или создать ветку";
 "Branch wird gewechselt …" = "Переключение ветки…";
+"Braucht neuere App" = "Нужно более новое приложение";
 "Breite: {}" = "Ширина: {}";
 "Browser" = "Браузер";
 "Browser: {}" = "Браузер: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Вернуть код к состоянию до этого сообщения";
 "Code kopieren und öffnen" = "Скопировать код и открыть";
 "Code zurückgespult" = "Код откачен";
+"Code, Chat und Terminal" = "Код, чат и терминал";
 "Codeblock" = "Блок кода";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex требует входа. Войдите в терминале командой «codex login».";
 "Codex hat keine Ausgabestile mehr." = "У Codex больше нет стилей вывода.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: у {} нет подписки на Copilot";
 "Cursor" = "Курсор";
 "Dafür fehlt die Berechtigung." = "Для этого нет разрешения.";
+"Dafür gibt es keine Erweiterung." = "Расширения для этого нет.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Чтобы он продолжал работать, выполните там один раз «loginctl enable-linger».";
 "Daneben öffnen" = "Открыть сбоку";
 "Darstellung" = "Вид";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "Модель отказалась отвечать ({}).";
 "Das Modell hat die Antwort verweigert." = "Модель отказалась отвечать.";
 "Das Modell hat keine Nachricht geschrieben." = "Модель не написала сообщение.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Пакет отклонен из соображений безопасности: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Программа завершилась при запуске: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Программа завершилась без сообщения.";
 "Das Programm ist nicht installiert." = "Программа не установлена.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Сертификат {} недействителен или не является доверенным, поэтому страница не загружается.";
 "Das ist ein Ordner, keine Datei." = "Это папка, а не файл.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Это не ключ OpenAI (sk-…) или Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Это не адрес Git, с которого можно выполнить загрузку.";
 "Das kann der Vim-Modus nicht" = "Режим Vim этого не умеет";
 "Das kann diese App auf dem Mac nicht." = "Это приложение на Mac так не умеет.";
 "Das kann eine Weile dauern." = "Это может занять некоторое время.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Файлы: {}";
 "Dateiliste:" = "Список файлов:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Имена файлов, которые этот Mac не различает";
+"Dateisymbole" = "Значки файлов";
 "Debug-Adapter" = "Адаптер отладки";
 "Debuggen" = "Отладка";
+"Debugger" = "Отладчики";
 "Deine Nachricht: {}" = "Ваше сообщение: {}";
 "Deine Änderungen behalten" = "Оставить Ваши изменения";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Этой папке на Mac еще не доверяют.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "Сервер больше не выполняет этот сеанс.";
 "Der Server hat zu lange nicht geantwortet." = "Сервер слишком долго не отвечал.";
 "Der Server ist nicht erreichbar." = "Сервер недоступен.";
+"Der Server ist nicht erreichbar: {}" = "Сервер недоступен: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Сервер не знает эту команду. Обновите сервер.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Сервер использует другую версию протокола, чем это приложение.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Состояние на Mac изменилось. Перезагрузите.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Работа из {} переносится в {}. То, что чат не закоммитил, приложение сначала закоммитит в его ветке. Конфликты Вы затем разрешаете, как при любом слиянии.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Запись достигла максимальной длительности.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Не удалось сохранить вывод: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "Не удалось прочитать описание расширения: {}";
 "Die Beschreibung ist leer." = "Описание пустое.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "приложение ChatGPT или другой клиент Codex уже использует Remote Control на этом Mac";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Приложение ChatGPT или другой клиент Codex использует Remote Control на этом Mac, а OpenAI разрешает только одно подключение на Mac. Завершите приложение ChatGPT или выключите в нем Remote Control; затем Codex подключится сам.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Профили в файле записаны не в виде таблиц [[profile]]; измените их в текстовом редакторе.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "Файл создан более новой версией и останется без изменений.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Тем временем файл был изменен извне.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "Файлы были изменены после установки. Удалите расширение и установите его заново.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Входные данные модели не являются допустимым JSON.";
 "Die Einstellung ließ sich nicht sichern." = "Не удалось сохранить настройку.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Файл настроек не является допустимым TOML и остается без изменений: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Кодировка файла неизвестна; он никогда не сохраняется.";
 "Die Kopie von {} hält an" = "Копия {} приостановлена";
 "Die Liste ist unvollständig oder veraltet. {}" = "Список неполон или устарел. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "Список получен с {} и показывает {} самых популярных. Поиск найдет и другие.";
+"Die Liste kommt von {}." = "Список получен с {}.";
+"Die Liste wird geladen …" = "Загрузка списка…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Ограничение длины ответа обрезало входные данные; ничего не выполнено.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Не удалось сохранить сообщение на этом Mac, поэтому оно не было отправлено. Проверьте свободное место и отправьте сообщение снова.";
 "Die Pipeline ist fehlgeschlagen." = "Конвейер завершился с ошибкой.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "В этом файле очень длинные строки, поэтому он открыт только для чтения, без подсветки синтаксиса, сворачивания и языкового сервера.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Этот файл очень большой, поэтому он открыт только для чтения, без подсветки синтаксиса, сворачивания и языкового сервера.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Эти файлы различаются только регистром букв или формой Unicode и поэтому отсутствуют в копии: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Этому расширению нужна более новая версия приложения.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "В этом расширении нет ничего, что можно здесь использовать.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "В этом расширении есть только содержимое, которое здесь не используется: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Это расширение больше не установлено.";
 "Diese OpenCode-Version kann das nicht." = "Эта версия OpenCode этого не умеет.";
 "Diese Programme laufen noch und werden beendet: {}" = "Эти программы ещё работают и будут завершены: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "В этом источнике есть только исходный код. Установите расширение из галереи.";
 "Diese Regel lässt sich hier nicht ändern." = "Это правило нельзя изменить здесь.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Этот сеанс ещё не запускал фоновых процессов";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Этот сеанс ещё не запускал субагентов";
@@ -656,6 +690,7 @@
 "Diktat" = "Диктовка";
 "Diktat beenden" = "Завершить диктовку";
 "Diktat starten" = "Начать диктовку";
+"Dokumentation" = "Документация";
 "Doppelklick zum Umbenennen" = "Дважды нажмите, чтобы переименовать";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Там нет {} файлов; копия удалит их, только когда Вы подтвердите.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Там нет Корзины; удаление нельзя отменить.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "С тех пор Вы сами изменили файлов: {}. Вернитесь на Mac, чтобы сохранить или перезаписать их.";
 "Dunkel" = "Темное";
 "Dunkel:" = "Темная:";
+"Dunkles Theme:" = "Темная тема:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "На «{}». В открытых файлах ⌘Z отменяет это; остальные сохраняются сразу.";
 "Durchgesehen" = "Просмотрено";
 "Durchgestrichen" = "Зачеркнутый";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Пользовательские агенты";
 "Eigene Anweisungen" = "Свои инструкции";
 "Eigene Farben" = "Свои цвета";
+"Eigene Lizenz, siehe {}" = "Собственная лицензия, см. {}";
 "Eigene Nachrichten" = "Ваши сообщения";
 "Eigene Schrift" = "Свой шрифт";
 "Eigener Agent" = "Собственный агент";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Версия создается при каждом сохранении и перед тем, как другая программа изменит файл.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Попутный вопрос, который не попадет в диалог";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Попутный вопрос: агент ответит здесь, и ни вопрос, ни ответ не попадут в диалог.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Расширения сейчас изменяет другое приложение. Повторите попытку через некоторое время.";
 "Eine neuere Version ist da." = "Доступна более новая версия.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Сообщить Anthropic об ошибке или идее";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Сообщить OpenAI об ошибке или идее";
@@ -736,6 +774,7 @@
 "Einklappen" = "Свернуть";
 "Einmal erlauben" = "Разрешить один раз";
 "Einrückung für diese Datei ändern" = "Изменить отступы для этого файла";
+"Einschalten" = "Включить";
 "Einsetzen" = "Вставить";
 "Einstellungen" = "Настройки";
 "Einstellungen des Agenten" = "Настройки агента";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Файлы настроек";
 "Einstellungsquellen" = "Источники настроек";
 "Ende" = "Конец";
+"Entdecken" = "Обзор";
 "Entfernen" = "Удалить";
 "Entfernen …" = "Удалить…";
 "Entfernter Arbeitsbereich" = "Удалённая рабочая область";
 "Entfernter Rechner …" = "Удалённый компьютер…";
+"Enthält: {}" = "Содержит: {}";
 "Entscheidung" = "Решение";
 "Entschieden" = "Решение принято";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Она начинается с коммита {}, и Git сразу переключится на нее.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Наследует от:";
 "Ereignis" = "Событие";
 "Erlauben" = "Разрешить";
+"Erlaubnis widerrufen" = "Отозвать разрешение";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Разрешает изменения и безопасные команды и спрашивает перед необратимыми действиями.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Включает переходы между приглашениями, блоки команд и папку новых сеансов.";
+"Erneut fragen" = "Спросить снова";
 "Erneut versuchen" = "Повторить попытку";
 "Erreicht" = "Достигнута";
 "Erscheinungsbild:" = "Оформление:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Заменяется на — можно изменить до разрешения";
 "Erst wenn der Agent fertig ist." = "Только когда агент закончит работу.";
 "Erst wenn {} fertig ist" = "Только когда {} закончит работу";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Ожидается адрес вида https://github.com/name/projekt.";
+"Erweiterungen" = "Расширения";
+"Erweiterungen suchen" = "Поиск расширений";
 "Es gibt dort schon eine Datei dieses Namens." = "Там уже есть файл с таким именем.";
 "Es gibt kein Profil „{}“." = "Профиля «{}» не существует.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Нет изменений, из которых можно составить сообщение.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Унаследовано от профиля «{}»";
 "Geerbt: {}" = "Унаследовано: {}";
 "Gehe zu Zeile" = "Перейти к строке";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Загружается последнее состояние проекта. Пакет без проверенного источника может содержать собственный код.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "Получено {} вместо {}. Ничего не установлено.";
 "Gelöscht und vorgemerkt" = "Удален и индексирован";
 "Gelöscht, nicht vorgemerkt" = "Удален, не индексирован";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Сейчас доступ к файлам невозможен. Ваши изменения не сохранены и остаются в редакторе.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Действует до конца этого сеанса.";
 "Gilt für" = "Область действия";
 "Gilt für {}" = "Область действия: {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Действует со стилем «Системный»; тема задает собственные цвета терминала.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Показать/скрыть Git";
 "Git fehlt" = "Git не найден";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git отказывается работать с репозиторием, так как его владелец — другой пользователь (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Тогда Git будет выполняться на сервере с конфигурацией и хуками проекта, которые там находятся. Разрешайте это только для сервера и папки, которым доверяете; любой другой спросит снова.";
 "Git meldet einen Fehler" = "Git сообщает об ошибке";
+"Git meldet: {}" = "Git сообщает: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git запускается, только если Вы доверяете этой папке.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git восстановит состояние до применения; уже разрешенные конфликты будут потеряны. Stash сохранится.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git восстановит прежнее состояние; уже выполненные Вами разрешения конфликтов будут потеряны.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Создать пару с телефоном";
 "Handy koppeln …" = "Создать пару с телефоном…";
 "Header" = "Заголовки";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Усиливает бледный текст и значки, чтобы они хорошо читались.";
 "Hell" = "Светлое";
 "Hell:" = "Светлая:";
+"Helles Theme:" = "Светлая тема:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Здесь появляются сеансы агентов в этой папке.";
+"Hier ist noch keine Erweiterung installiert." = "Пока не установлено ни одного расширения.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Здесь нет расширения: отсутствует файл «extension.toml».";
 "Hilfe" = "Справка";
 "Hintergrund" = "В фоне";
 "Hintergrundprozesse dieser Sitzung" = "Фоновые процессы этого сеанса";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Игнорировать";
 "Ignorierte und versteckte Dateien zeigen" = "Показывать игнорируемые и скрытые файлы";
 "Ihre" = "Их";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Его темы, значки и другое содержимое после этого будут недоступны.";
 "Im Bereich {}: {}" = "В области {}: {}";
 "Im Browser öffnen" = "Открыть в браузере";
 "Im Browser-Tab öffnen" = "Открыть во вкладке браузера";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Открыть в Splat";
 "In Standardbrowser öffnen" = "Открыть в браузере по умолчанию";
 "In UTF-8 umwandeln (bisher {})" = "Преобразовать в UTF-8 (сейчас {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "В настройках универсального доступа macOS включен параметр «Увеличить контрастность», поэтому все остается непрозрачным.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "В настройках универсального доступа macOS включен параметр «Понизить прозрачность», поэтому все остается непрозрачным.";
 "In den Papierkorb legen" = "Переместить в Корзину";
 "In der Software Factory zeigen" = "Показать в Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Вставляет команду в поле ввода, не выполняя ее";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Оглавление";
 "Inlay-Hinweise" = "Встроенные подсказки";
 "Inlay-Hinweise für {}" = "Встроенные подсказки для {}";
+"Installation abbrechen" = "Отменить установку";
 "Installation fehlgeschlagen: {}" = "Не удалось установить: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Установите Claude Code CLI, например командой «curl -fsSL https://claude.ai/install.sh | bash», и повторите попытку.";
 "Installiere …" = "Установка…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Не задан ключ API для {}. Введите его в настройках в разделе «Диктовка».";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Изображение не вставлено: «{}» работает на другом компьютере, которому этот путь неизвестен.";
 "Kein Git-Repository" = "Нет репозитория Git";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Не удалось прочитать ничего из содержимого расширения: {}";
 "Kein Kürzel" = "Нет сочетания клавиш";
 "Kein Link kopiert" = "Ссылка не скопирована";
 "Kein Modell" = "Нет модели";
@@ -1079,6 +1138,7 @@
 "Links" = "Слева";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "Терминал не открывает ссылки вида «{}:».";
 "Liste" = "Список";
+"Lizenz unbekannt" = "Лицензия неизвестна";
 "Lizenz: MIT oder Apache 2.0" = "Лицензия: MIT или Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Отозвать исключения песочницы для этого чата";
 "Login-Shell" = "Оболочка входа";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Подключить к приложению для iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Диктовать с помощью fn, когда Lowspeak не запущен";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "С ним терминалы и агенты продолжают работать на компьютере, когда соединение или приложение завершается, а iPhone подключается к нему даже без Mac. Программа помещается в папку пользователя на этом компьютере (~/.local/state) и при необходимости запускается сама.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Переключаться между светлым и темным оформлением вместе с macOS";
 "Mit nicht versionierten Dateien" = "Включить неотслеживаемые файлы";
 "Mittel" = "Средняя";
 "Modell" = "Модель";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Название подписки ChatGPT";
 "Name des Claude-Abos" = "Название подписки Claude";
 "Name:" = "Имя:";
+"Nativ" = "Системный";
 "Navigation" = "Навигация";
 "Nein" = "Нет";
 "Neu" = "Стало";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Проект (.mcp.json)";
 "Projekt bearbeiten" = "Правка проекта";
 "Projektplan" = "План проекта";
+"Projektseite öffnen" = "Открыть страницу проекта";
 "Prompts und Lesezeichen" = "Приглашения и закладки";
 "Protokoll" = "Протокол";
 "Prozesse" = "Процессы";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Шрифт:";
 "Schriftgröße:" = "Размер шрифта:";
 "Schriftgrößen" = "Размеры шрифта";
+"Schwache Farben des Themes anheben" = "Усиливать слабые цвета темы";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Изменения в этой записи stash будут потеряны. Это действие нельзя отменить.";
 "Seit dem letzten Commit gelöscht" = "Удалено после последнего коммита";
 "Seit dem letzten Commit geändert" = "Изменено после последнего коммита";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Показать/скрыть боковую панель";
 "Seitenleiste einblenden" = "Показать боковую панель";
 "Seitenleiste in neuen Fenstern zeigen" = "Показывать боковую панель в новых окнах";
+"Seitenleisten und Leisten" = "Боковые меню и панели";
 "Selbst eingeben …" = "Ввести вручную…";
 "Senden" = "Отправить";
 "Senden …" = "Отправить…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "ID сеанса";
 "Skills" = "Навыки";
 "Skills ein- und ausschalten" = "Включение и выключение навыков";
+"Slash-Befehle" = "Команды со слешем";
+"Snippets" = "Фрагменты кода";
 "Software Factory" = "Software Factory";
 "Spalten" = "столбцов";
 "Spalten:" = "Столбцы:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Спецификация на утверждение";
 "Sprache" = "Язык";
 "Sprache:" = "Язык:";
+"Sprachen" = "Языки";
 "Sprachserver" = "Языковой сервер";
 "Stabil" = "Стабильно";
 "Stand" = "Статус";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Поиск или ввод адреса";
 "Suchen …" = "Найти…";
 "Suchmaschine:" = "Поисковая система:";
+"Symbole:" = "Значки:";
 "Systemprompt" = "Системный промпт";
 "Systemwerkzeuge" = "Системные инструменты";
 "Systemwerkzeuge bei Bedarf" = "Системные инструменты по запросу";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Терминал";
 "Terminal leeren" = "Очистить терминал";
 "Terminal: {}" = "Терминал: {}";
+"Terminalfarben" = "Цвета терминала";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Терминалы и агенты работают на компьютере, к которому так подключается ssh; файлы читает копия на этом Mac. Git и другие программы проекта работают там, как только вы это разрешите.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Терминалы и агенты, работающие там на сервере, завершатся. Его данные на компьютере будут удалены, включая пару с iCloud.";
 "Test" = "Тест";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Текст с веб-страницы";
 "Text von {}" = "Текст с {}";
 "Textmarker" = "Выделить";
+"Theme" = "Тема";
+"Theme:" = "Тема:";
+"Themes" = "Темы";
+"Themes aus der Galerie" = "Темы из галереи";
 "Thread öffnen" = "Открыть чат";
 "Tiefgestellt" = "Подстрочный";
 "Tipp" = "Совет";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "В настройках в разделе «Агент» укажите провайдера с ключом и выберите модель или настройте Ollama либо LM Studio.";
 "Transkribiere …" = "Распознавание…";
 "Transkription:" = "Распознавание:";
+"Transparenz" = "Прозрачность";
 "Trennen" = "Отключиться";
 "Trennlinie" = "Горизонтальная линия";
 "Trennlinie nach links" = "Сдвинуть разделитель влево";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "Устарело";
 "Verbieten" = "Запретить";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Подключите сервер в браузере, затем нажмите здесь «Переподключить».";
 "Verbinde mit {} …" = "Подключение к {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Версия";
 "Version von der Platte laden" = "Загрузить версию с диска";
 "Version {}" = "Версия {}";
+"Version {} braucht eine neuere App" = "Версии {} нужно более новое приложение";
+"Version {} verfügbar" = "Доступна версия {}";
 "Version {} · {}" = "Версия {} · {}";
 "Vertrauen" = "Доверять";
 "Vertrauen entziehen" = "Отозвать доверие";
 "Vertrauen vom iPhone entziehen" = "Отозвать доверие, данное с iPhone";
 "Vertraut" = "Доверенный";
 "Verwaltet" = "Управляемый";
+"Verwenden" = "Использовать";
 "Verwerfen" = "Отбросить";
 "Verwerfen fehlgeschlagen" = "Не удалось отбросить";
 "Verwerfen rückgängig" = "Отменить отбрасывание";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Отклонено Вами.";
 "Von keinem Test ausgeführt" = "Не выполнено ни одним тестом";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Не выполнено ни одним тестом; файл с тех пор изменился";
+"Von {}" = "Автор: {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Выйти из {}? Работающие сеансы во всех вкладках завершатся.";
 "Vor dem Schließen laufender Programme fragen" = "Спрашивать перед закрытием запущенных программ";
 "Voreinstellung" = "По умолчанию";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Другие элементы";
 "Weitere Ordner" = "Другие папки";
 "Weitere anzeigen ({})" = "Показать ещё ({})";
+"Weitere laden …" = "Загрузить еще…";
 "Weitere {} Zeilen zeigen" = "Показать еще строки ({})";
 "Weitersuchen" = "Найти далее";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Неясно, из учетной записи какого провайдера выйти. Выйдите командой «opencode auth logout» в Терминале.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Выполняется…";
 "Wird fortgesetzt …" = "Продолжение…";
 "Wird gesucht …" = "Поиск …";
+"Wird nicht verwendet: {}" = "Не используется: {}";
 "Wirkung" = "Действие";
 "Wo arbeitet der neue Arbeitsbereich?" = "Где работает новая рабочая область?";
 "Wochenlimit" = "Недельный лимит";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Рабочие деревья";
 "Wort des Vorschlags übernehmen" = "Принять слово предложения";
 "Wählbar in der config.toml" = "Выбирается в config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Выберите папку расширения. В ней есть файл «extension.toml».";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Выберите папку в iCloud Drive, которую Ваши Mac используют для синхронизации.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Выберите в поле данные для входа из приложения «Пароли»; приложение вводит их в форму страницы и не хранит их.";
 "Zeichensatz laut .editorconfig: {}" = "Кодировка по .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "все проекты";
 "angehalten" = "приостановлено";
 "angehalten bei {} %" = "приостановлено на {} %";
+"auch in {}" = "также в {}";
 "auf der Platte" = "на диске";
 "automatisch" = "автоматически";
 "außerhalb" = "вне контекста";
 "bearbeitet" = "изменено";
 "beendet" = "завершено";
+"beschädigt" = "повреждено";
 "braucht Aufmerksamkeit" = "требует внимания";
 "claude hat ohne Antwort aufgehört." = "claude остановился без ответа.";
 "claude im Terminal anmelden" = "Войти через claude в терминале";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "Для fn нужно разрешение на универсальный доступ; macOS запросит его после первой диктовки.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Удерживайте fn и говорите; двойное нажатие — диктовка без рук.";
 "fn-Taste:" = "Клавиша fn:";
+"führt Code aus" = "выполняет код";
 "gelöscht" = "удален";
 "gerade eben" = "только что";
 "geschlossen" = "закрыто";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (не установлено)  →";
 "{} % Kontext" = "{} % контекста";
 "{} % erledigt" = "Готово {} %";
+"{} % – Abbrechen" = "{} % – Отменить";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (база ↔ наша, их)";
 "{} (Platte ↔ Editor)" = "{} (диск ↔ редактор)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "Изменено файлов: {}.";
 "{} Dateien haben ungesicherte Änderungen." = "Файлов с несохраненными изменениями: {}.";
 "{} Dateien wiederhergestellt, {} entfernt." = "Восстановлено файлов: {}, удалено: {}.";
+"{} Downloads" = "Загрузок: {}";
 "{} Installationen" = "Установок: {}";
 "{} Kommentare sind noch nicht gesendet." = "Неотправленных комментариев: {}.";
 "{} Konflikte sind noch offen." = "Неразрешенных конфликтов: {}.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{}: готово.";
 "{} ist leer." = "Файл {} пуст.";
 "{} ist mehrfach belegt: {}" = "{} назначено несколько раз: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{} недоступен. Это последний загруженный список.";
 "{} ist nicht gestartet" = "{} не запущен";
 "{} ist nicht installiert" = "{} не установлен";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Не удаётся прочитать {}; файл остаётся без изменений, чтобы не потерять ни одной установленной версии.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} запускается только в папках, которым Вы доверяете. Этой папке нельзя доверять целиком, так как она содержит гораздо больше, чем один проект; откройте саму папку проекта.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} запускается только в папках, которым Вы доверяете: агенты выполняют команды и читают правила проекта.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} запускается только в доверенной рабочей области.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} продолжает его использовать, поэтому там оно останется.";
 "{} von {}" = "{} из {}";
 "{} von {} Tokens" = "{} из {} токенов";
 "{} von {} Tokens · {}" = "{} из {} токенов · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "«codex» в буфере обмена.";
 "„{}“" = "«{}»";
 "„{}“ auf dem Server löschen?" = "Удалить «{}» на сервере?";
+"„{}“ entfernen?" = "Удалить «{}»?";
 "„{}“ enthält noch Konfliktmarken." = "«{}» все еще содержит маркеры конфликта.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "«{}» выполняет эту команду для установки. Разрешить?";
 "„{}“ geladen" = "Файл «{}» загружен";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "Вывода от «{}» пока нет.";
 "„{}“ hat ungesicherte Änderungen." = "В «{}» есть несохраненные изменения.";
 "„{}“ in den Papierkorb legen?" = "Переместить «{}» в Корзину?";
+"„{}“ ist auf diesem Mac nicht installiert." = "«{}» не установлено на этом Mac.";
 "„{}“ ist kein gültiger Branch-Name." = "«{}» — недопустимое имя ветки.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» — не переменная вида NAME=значение.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» — не число от {} до {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "Тем временем файл «{}» был изменен извне.";
 "„{}“ wurde nicht angelegt." = "Не удалось создать «{}».";
 "„{}“ wurde nicht gelöscht." = "Не удалось удалить «{}».";
+"„{}“ wurde nicht installiert. {}" = "«{}» не установлено. {}";
 "„{}“ wurde nicht umbenannt." = "Не удалось переименовать «{}».";
 "„{}“ übernehmen?" = "Перенести «{}»?";
 "„{}“: alle Git-Konflikte entschieden" = "«{}» — все конфликты Git решены";

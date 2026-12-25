@@ -181,11 +181,11 @@ fn attributed(text: &str, font: &objc2_app_kit::NSFont) -> Retained<NSAttributed
 }
 
 fn tab_icon(tab: &Tab, title: &str) -> Option<Retained<objc2_app_kit::NSImage>> {
-    use objc2_app_kit::{NSColor, NSImageSymbolConfiguration};
+    use objc2_app_kit::NSImageSymbolConfiguration;
     let kind = tab.as_hosted().map_or(TabKind::Terminal, |hosted| hosted.kind());
     // A file's tab is named after the file from its start, before its path is known.
     if kind == TabKind::File
-        && let Some(image) = ide_ui_icons::icon_image(&ide_ui_icons::icon_of(title), ui_size::scaled(1.0))
+        && let Some(image) = ide_ui_icons::image_scaled(std::path::Path::new(title), ui_size::scaled(1.0))
     {
         return Some(image);
     }
@@ -194,7 +194,7 @@ fn tab_icon(tab: &Tab, title: &str) -> Option<Retained<objc2_app_kit::NSImage>> 
     let color = match (tint, kind) {
         (Some(tint), _) => tint,
         (None, TabKind::Agent) => ide_ui_agent::AgentLook::colour(&ide_ui_agent::Agent::Claude),
-        (None, _) => NSColor::secondaryLabelColor(),
+        (None, _) => ide_ui_common::paint::text_muted(),
     };
     // SAFETY: AppKit sets its exported font weight constants when it loads and never changes them.
     let weight = unsafe { objc2_app_kit::NSFontWeightRegular };

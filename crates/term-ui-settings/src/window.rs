@@ -6,8 +6,8 @@ use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject};
 use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
-    NSAccessibility, NSColor, NSFont, NSFontAttributeName, NSImageScaling, NSImageView, NSLayoutAttribute,
-    NSScrollView, NSSplitViewController, NSSplitViewItem, NSStackView, NSStringDrawing, NSTabViewController,
+    NSAccessibility, NSFont, NSFontAttributeName, NSImageScaling, NSImageView, NSLayoutAttribute, NSScrollView,
+    NSSplitViewController, NSSplitViewItem, NSStackView, NSStringDrawing, NSTabViewController,
     NSTabViewControllerTabStyle, NSTabViewItem, NSTableCellView, NSTableColumn, NSTableView, NSTableViewStyle,
     NSTextField, NSUserInterfaceLayoutOrientation, NSView, NSViewController, NSViewControllerTransitionOptions,
     NSWindow, NSWindowStyleMask, NSWindowTitleVisibility,
@@ -18,6 +18,7 @@ use splat_i18n::t;
 use super::Pane;
 use super::layout::{self, MARGIN, WIDTH};
 use super::target::Target;
+use ide_ui_common::ground::{self, Part};
 use ide_ui_common::ui_size::{self, Aspect};
 use ide_ui_common::util::{Observation, activate, fixed_size, label, ns};
 
@@ -61,6 +62,7 @@ pub(super) fn build(mtm: MainThreadMarker, target: &Target, views: &[Retained<NS
     let split = NSSplitViewController::new(mtm);
     let side_controller = NSViewController::new(mtm);
     side_controller.setView(&holding(mtm, &list));
+    ground::lay(&side_controller.view(), Part::Sidebar);
     let side = NSSplitViewItem::sidebarWithViewController(&side_controller);
     side.setCanCollapse(false);
     ui_size::keep(&*side, Aspect::Length, |side| {
@@ -71,7 +73,8 @@ pub(super) fn build(mtm: MainThreadMarker, target: &Target, views: &[Retained<NS
     split.addSplitViewItem(&side);
     let pages = NSViewController::new(mtm);
     pages.addChildViewController(&tabs);
-    pages.setView(&with_notice(mtm, notice, &tabs.view()));
+    pages.setView(&holding(mtm, &with_notice(mtm, notice, &tabs.view())));
+    ground::lay(&pages.view(), Part::Window);
     let content = NSSplitViewItem::splitViewItemWithViewController(&pages);
     ui_size::keep(&*content, Aspect::Length, |content| {
         content.setMinimumThickness(ui_size::scaled(PAGE_WIDTH))
@@ -85,7 +88,7 @@ pub(super) fn build(mtm: MainThreadMarker, target: &Target, views: &[Retained<NS
             | NSWindowStyleMask::FullSizeContentView,
     );
     window.setTitleVisibility(NSWindowTitleVisibility::Hidden);
-    window.setTitlebarAppearsTransparent(true);
+    ground::prepare(&window);
     window.setContentSize(NSSize::new(natural_width(), HEIGHT));
     follow_width(&window);
     // SAFETY: The settings keep their own reference, so closing must not release the window under them.
@@ -148,14 +151,14 @@ fn with_notice(mtm: MainThreadMarker, notice: &NSView, pages: &NSView) -> Retain
 /// The orange line over the pages that names what the settings file gets wrong.
 pub(super) fn notice(mtm: MainThreadMarker) -> Retained<NSTextField> {
     let notice = NSTextField::wrappingLabelWithString(&ns(""), mtm);
-    notice.setTextColor(Some(&NSColor::systemOrangeColor()));
+    notice.setTextColor(Some(&ide_ui_common::paint::orange()));
     notice.setFont(Some(&NSFont::systemFontOfSize(NSFont::smallSystemFontSize())));
     notice.setPreferredMaxLayoutWidth(WIDTH);
     ide_ui_common::scale::follow(&notice);
     notice
 }
 
-fn holding(mtm: MainThreadMarker, list: &NSScrollView) -> Retained<NSView> {
+fn holding(mtm: MainThreadMarker, list: &NSView) -> Retained<NSView> {
     let view = NSView::new(mtm);
     view.addSubview(list);
     list.setTranslatesAutoresizingMaskIntoConstraints(false);

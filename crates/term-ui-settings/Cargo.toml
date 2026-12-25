@@ -18,6 +18,7 @@ ide-process.workspace = true
 ide-session.workspace = true
 ide-ui-agent.workspace = true
 ide-ui-common.workspace = true
+ide-ui-extensions.workspace = true
 ide-ui-dictation = { workspace = true, optional = true }
 ide-ui-terminal.workspace = true
 lowspeak = { workspace = true, optional = true }

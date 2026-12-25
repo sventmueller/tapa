@@ -8,7 +8,7 @@ use ide_ui_common::{
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
-    NSColor, NSFont, NSFontWeightSemibold, NSLayoutAttribute, NSLineBreakMode, NSStackView, NSTextField, NSToolbarItem,
+    NSFont, NSFontWeightSemibold, NSLayoutAttribute, NSLineBreakMode, NSStackView, NSTextField, NSToolbarItem,
     NSUserInterfaceLayoutOrientation, NSView, NSWindow,
 };
 use objc2_foundation::NSString;
@@ -37,7 +37,7 @@ pub(super) fn item(mtm: MainThreadMarker, identifier: &NSString) -> Retained<NST
     ui_size::keep(&*subtitle, ui_size::Aspect::Font, |subtitle| {
         subtitle.setFont(Some(&NSFont::systemFontOfSize(capped(NSFont::smallSystemFontSize()))));
     });
-    subtitle.setTextColor(Some(&NSColor::secondaryLabelColor()));
+    subtitle.setTextColor(Some(&ide_ui_common::paint::text_muted()));
     for field in [&title, &subtitle] {
         field.setLineBreakMode(NSLineBreakMode::ByTruncatingMiddle);
     }

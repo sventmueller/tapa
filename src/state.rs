@@ -31,6 +31,8 @@ pub(crate) struct App {
     pub(crate) warnings: RefCell<Vec<Warning>>,
     /// The settings in force are the user's rather than the defaults that stand in for a file never read so far.
     config_known: Cell<bool>,
+    /// The installed themes, which Dango's extensions share (E536 there).
+    pub(crate) extensions: Rc<ide_ui_extensions::State>,
     /// For suggestions (E8, F88).
     pub(crate) history: RefCell<ide_suggest::History>,
 }
@@ -63,7 +65,6 @@ pub(crate) fn start(mtm: MainThreadMarker) {
         ide_core::diag::report("settings", warning.text());
     }
     ide_ui_terminal::set_option_as_meta(config.terminal.option_as_meta);
-    apply_appearance(mtm, config.window.appearance);
     ide_ui_common::ui_size::set(config.window.interface_font_size);
     let themes = load_themes();
     if let Some(specs) = bundled_specs() {
@@ -85,31 +86,14 @@ pub(crate) fn start(mtm: MainThreadMarker) {
         watcher: RefCell::new(None),
         warnings: RefCell::new(warnings),
         config_known: Cell::new(config_known),
+        extensions: Rc::default(),
         history: RefCell::new(history),
     });
     APP.with(|cell| {
         let _ = cell.set(app);
     });
+    crate::look::start(mtm);
     watch();
-}
-
-/// The terminals take the theme of that appearance.
-fn apply_appearance(mtm: MainThreadMarker, appearance: term_config::Appearance) {
-    use objc2_app_kit::{NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua};
-    // SAFETY: AppKit sets its exported appearance names when it loads and never changes them.
-    let name = unsafe {
-        match appearance {
-            term_config::Appearance::System => None,
-            term_config::Appearance::Light => Some(NSAppearanceNameAqua),
-            term_config::Appearance::Dark => Some(NSAppearanceNameDarkAqua),
-        }
-    };
-    let app = objc2_app_kit::NSApplication::sharedApplication(mtm);
-    let wanted = name.and_then(NSAppearance::appearanceNamed);
-    let current = app.appearance().map(|own| own.name());
-    if current != wanted.as_ref().map(|own| own.name()) {
-        app.setAppearance(wanted.as_deref());
-    }
 }
 
 fn load_themes() -> Themes {
@@ -160,7 +144,6 @@ fn load(always: bool) {
         return;
     }
     ide_ui_terminal::set_option_as_meta(config.terminal.option_as_meta);
-    apply_appearance(app.mtm, config.window.appearance);
     ide_ui_common::ui_size::set(config.window.interface_font_size);
     let before = app.config();
     *app.bindings.borrow_mut() = config.bindings().0.into();
@@ -172,6 +155,9 @@ fn load(always: bool) {
         view.apply_config();
     }
     let config = app.config();
+    if config.look != before.look || config.window.appearance != before.window.appearance {
+        crate::look::again();
+    }
     for window in app.windows() {
         window.config_changed(&config);
     }

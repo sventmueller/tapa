@@ -66,7 +66,9 @@
 "Aktivität" = "Activitate";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Actualizați aplicația de pe iPhone pentru a răspunde la cereri.";
 "Aktualisieren" = "Reîmprospătați";
+"Aktualisiert wird nur, wenn du es auslöst." = "Extensiile se actualizează numai când cereți dvs.";
 "Alle Fenster zusammenführen" = "Comasați toate ferestrele";
+"Alle Inhalte" = "Tot conținutul";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Toate conflictele sunt rezolvate. Terminat finalizează aplicarea stashului.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Toate conflictele sunt rezolvate. „Continuați” încheie operațiunea.";
 "Alle Tabs einblenden" = "Afișați toate filele";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Rulați pe server";
 "Auf dem Server ausführen …" = "Rulați pe server…";
 "Auf dem Server ausführen?" = "Rulați pe server?";
+"Auf diesem Mac fehlt Git." = "Git lipsește de pe acest Mac.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "La această adresă nu răspunde niciun server. Rulează serverul de dezvoltare?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Această pagină nu are niciun formular de autentificare sau s-a schimbat între timp.";
 "Auf {}" = "Pe ramura {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Profunzimea gândirii";
 "Aufzählung" = "Listă cu marcatori";
 "Aus" = "Dezactivat";
+"Aus Git-Adresse installieren" = "Instalați de la o adresă Git";
+"Aus Git-Adresse installieren …" = "Instalați de la o adresă Git…";
+"Aus Ordner installieren …" = "Instalați dintr-un dosar…";
 "Aus dem Archiv holen" = "Scoateți din arhivă";
+"Aus der Galerie" = "Din galerie";
 "Aus der Warteschlange nehmen" = "Eliminați din coadă";
+"Aus {}" = "Din {}";
 "Aus {} Unterhaltungen gelernt." = "A învățat din conversații: {}.";
+"Aus {}, Stand {}" = "Din {}, revizia {}";
 "Ausblenden, wenn es den Fokus verliert" = "Ascundeți când pierde focalizarea";
 "Ausfüllen" = "Completați";
 "Ausgabe ausklappen" = "Extindeți ieșirea";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Când este dezactivat, rândul nu afișează creionul, iar redenumirea se face doar din meniul contextual al rândului.";
 "Ausschneiden" = "Tăiați";
 "Ausschnitt schließen" = "Închideți extrasul";
+"Aussehen:" = "Stil:";
 "Auswahl" = "Filtru";
 "Auswahl anhängen" = "Atașați selecția";
 "Auswahl mit der Tastatur" = "Selectare cu tastatura";
 "Auswahl sofort kopieren" = "Copiați imediat selecția";
 "Auswahl: {}" = "Selecție: {}";
 "Auto" = "Auto";
+"Automatisch" = "Automat";
 "Automatische Prüfung" = "Verificare automată";
 "Automatisches Gedächtnis" = "Memorie automată";
+"Autor unbekannt" = "Autor necunoscut";
 "Basis" = "Bază";
 "Basis zeigen" = "Afișați baza";
 "Basis-Branch" = "Ramură de bază";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Constatarea evaluatorului";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Începe o sesiune nouă într-o filă nouă";
 "Bei GitHub anmelden" = "Autentificare la GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Cu această temă se aplică cel mult {} %, altfel textul ar fi greu de citit.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Pentru un server de dezvoltare puteți avea încredere în certificat până la închiderea aplicației.";
 "Bei {} angemeldet." = "Conectat la {}.";
 "Beide" = "Ambele";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Pregătit · {}";
 "Bericht senden?" = "Trimiteți raportul?";
 "Beschreibung" = "Descriere";
+"Beschädigt" = "Deteriorată";
 "Bild" = "Imagine";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Alegeți o imagine de inserat în document.";
 "Bild einfügen" = "Inserare imagine";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Imagine: {}";
 "Bilder aus dem Netz laden" = "Încărcați imaginile de pe web";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Fișier binar: diferențele sale nu pot fi afișate ca text.";
+"Bis dahin gelten die eigenen Symbole." = "Până atunci sunt afișate pictogramele aplicației.";
+"Bis dahin gilt „Nativ“." = "Până atunci se folosește „Nativ”.";
 "Bisher" = "Textul actual";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame la sfârșitul liniei";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Ramură și worktree-uri";
 "Branch wechseln oder anlegen" = "Comutați la o ramură sau creați una";
 "Branch wird gewechselt …" = "Se comută ramura…";
+"Braucht neuere App" = "Necesită o aplicație mai nouă";
 "Breite: {}" = "Lățime: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Readuceți codul la starea dinaintea acestui mesaj";
 "Code kopieren und öffnen" = "Copiază codul și deschide";
 "Code zurückgespult" = "Cod derulat înapoi";
+"Code, Chat und Terminal" = "Cod, chat și terminal";
 "Codeblock" = "Bloc de cod";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex necesită autentificare. Autentificați-vă în terminal cu „codex login”.";
 "Codex hat keine Ausgabestile mehr." = "Codex nu mai are stiluri de ieșire.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} nu are abonament Copilot";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Lipsește permisiunea pentru aceasta.";
+"Dafür gibt es keine Erweiterung." = "Nu există nicio extensie pentru asta.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Pentru ca acesta să continue să ruleze, executați acolo o dată „loginctl enable-linger”.";
 "Daneben öffnen" = "Deschideți alături";
 "Darstellung" = "Afișare";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "Modelul a refuzat să răspundă ({}).";
 "Das Modell hat die Antwort verweigert." = "Modelul a refuzat să răspundă.";
 "Das Modell hat keine Nachricht geschrieben." = "Modelul nu a scris niciun mesaj.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Pachetul a fost refuzat din motive de securitate: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Programul s-a oprit la pornire: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Programul s-a oprit fără niciun mesaj.";
 "Das Programm ist nicht installiert." = "Programul nu este instalat.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Certificatul pentru {} nu este valid sau nu este de încredere, de aceea pagina nu se încarcă.";
 "Das ist ein Ordner, keine Datei." = "Acesta este un dosar, nu un fișier.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Aceasta nu este o cheie OpenAI (sk-…) sau Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Aceasta nu este o adresă Git care poate fi descărcată.";
 "Das kann der Vim-Modus nicht" = "Modul Vim nu poate face asta";
 "Das kann diese App auf dem Mac nicht." = "Această aplicație de pe Mac nu poate face asta.";
 "Das kann eine Weile dauern." = "Poate dura o vreme.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Fișiere: {}";
 "Dateiliste:" = "Lista de fișiere:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Nume de fișiere pe care acest Mac nu le deosebește";
+"Dateisymbole" = "Pictograme de fișiere";
 "Debug-Adapter" = "Adaptor de depanare";
 "Debuggen" = "Depanare";
+"Debugger" = "Depanatoare";
 "Deine Nachricht: {}" = "Mesajul dvs.: {}";
 "Deine Änderungen behalten" = "Păstrați modificările dvs.";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Dosarul nu este încă de încredere pe Mac.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "Serverul nu mai rulează această sesiune.";
 "Der Server hat zu lange nicht geantwortet." = "Serverul a întârziat prea mult să răspundă.";
 "Der Server ist nicht erreichbar." = "Serverul nu poate fi accesat.";
+"Der Server ist nicht erreichbar: {}" = "Serverul nu poate fi accesat: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Serverul nu cunoaște această comandă. Actualizați serverul.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Serverul folosește altă versiune de protocol decât această aplicație.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Starea s-a schimbat pe Mac. Reîncărcați.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Munca din {} este adusă în {}. Pentru ce conversația nu a inclus într-un commit, aplicația face mai întâi commit pe ramura ei. Conflictele le rezolvați apoi ca la orice comasare.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Înregistrarea a atins durata maximă.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Ieșirea nu a putut fi salvată: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "Descrierea extensiei nu poate fi citită: {}";
 "Die Beschreibung ist leer." = "Descrierea este goală.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "aplicația ChatGPT sau alt client Codex folosește deja Remote Control pe acest Mac";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Aplicația ChatGPT sau alt client Codex folosește Remote Control pe acest Mac, iar OpenAI permite o singură conexiune per Mac. Închideți aplicația ChatGPT sau dezactivați Remote Control în ea; apoi Codex se conectează singur.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Fișierul nu își scrie profilurile ca tabele [[profile]]; modificați-le într-un editor de text.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "Fișierul provine dintr-o versiune mai nouă și rămâne neschimbat.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Fișierul a fost modificat între timp în altă parte.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "Fișierele au fost modificate după instalare. Eliminați extensia și instalați-o din nou.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Datele de intrare ale modelului nu au fost JSON valid.";
 "Die Einstellung ließ sich nicht sichern." = "Configurarea nu a putut fi salvată.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Fișierul de configurări nu este TOML valid și rămâne neschimbat: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Codificarea fișierului este necunoscută; fișierul nu este salvat niciodată.";
 "Die Kopie von {} hält an" = "Copia lui {} este în pauză";
 "Die Liste ist unvollständig oder veraltet. {}" = "Lista este incompletă sau învechită. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "Lista provine de la {} și afișează cele mai populare {} extensii. Căutarea găsește mai multe.";
+"Die Liste kommt von {}." = "Lista provine de la {}.";
+"Die Liste wird geladen …" = "Se încarcă lista…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Limita de lungime a răspunsului a trunchiat datele de intrare; nu a rulat nimic.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Mesajul nu a putut fi salvat pe acest Mac, așa că nu a fost trimis. Verificați spațiul liber și trimiteți mesajul din nou.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline-ul a eșuat.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Acest fișier are rânduri foarte lungi, de aceea este deschis doar în citire, fără evidențierea sintaxei, restrângerea zonelor și server de limbaj.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Acest fișier este foarte mare, de aceea este deschis doar în citire, fără evidențierea sintaxei, restrângerea zonelor și server de limbaj.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Aceste fișiere diferă doar prin majuscule și minuscule sau prin forma Unicode și de aceea lipsesc din copie: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Această extensie necesită o versiune mai nouă a aplicației.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Această extensie nu conține nimic ce poate fi folosit aici.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Această extensie conține doar elemente care nu sunt folosite aici: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Această extensie nu mai este instalată.";
 "Diese OpenCode-Version kann das nicht." = "Această versiune de OpenCode nu poate face asta.";
 "Diese Programme laufen noch und werden beendet: {}" = "Aceste programe încă rulează și vor fi oprite: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Această sursă conține doar codul sursă. Instalați extensia din galerie.";
 "Diese Regel lässt sich hier nicht ändern." = "Această regulă nu poate fi modificată aici.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Această sesiune nu a pornit încă niciun proces în fundal";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Această sesiune nu a pornit încă niciun subagent";
@@ -656,6 +690,7 @@
 "Diktat" = "Dictare";
 "Diktat beenden" = "Încheiați dictarea";
 "Diktat starten" = "Porniți dictarea";
+"Dokumentation" = "Documentație";
 "Doppelklick zum Umbenennen" = "Faceți dublu clic pentru a redenumi";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Acolo lipsesc {} fișiere; copia le șterge doar după ce confirmați.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Acolo nu există Coș; ștergerea nu poate fi anulată.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "De atunci ați modificat singur {} fișiere. Restabiliți pe Mac pentru a le păstra sau a le suprascrie.";
 "Dunkel" = "Întunecat";
 "Dunkel:" = "Întunecat:";
+"Dunkles Theme:" = "Temă întunecată:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Cu „{}”. În fișierele deschise, ⌘Z anulează acțiunea; celelalte se salvează imediat.";
 "Durchgesehen" = "Parcurs";
 "Durchgestrichen" = "Tăiat cu o linie";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Agenți personalizați";
 "Eigene Anweisungen" = "Instrucțiuni proprii";
 "Eigene Farben" = "Culori proprii";
+"Eigene Lizenz, siehe {}" = "Licență proprie, consultați {}";
 "Eigene Nachrichten" = "Mesajele dvs.";
 "Eigene Schrift" = "Font propriu";
 "Eigener Agent" = "Agent propriu";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "O versiune se creează la fiecare salvare și înainte ca alt program să modifice fișierul.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "O întrebare separată, care nu intră în discuție";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "O întrebare separată: agentul răspunde aici, iar nici întrebarea, nici răspunsul nu intră în discuție.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "O altă aplicație modifică extensiile chiar acum. Încercați din nou într-un moment.";
 "Eine neuere Version ist da." = "Este disponibilă o versiune mai nouă.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Raportați o eroare sau o idee la Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Raportați o eroare sau o idee la OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "Restrângeți";
 "Einmal erlauben" = "Permiteți o dată";
 "Einrückung für diese Datei ändern" = "Schimbați indentarea acestui fișier";
+"Einschalten" = "Activați";
 "Einsetzen" = "Lipiți";
 "Einstellungen" = "Configurări";
 "Einstellungen des Agenten" = "Configurările agentului";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Fișiere de configurări";
 "Einstellungsquellen" = "Sursele configurărilor";
 "Ende" = "Sfârșit";
+"Entdecken" = "Descoperiți";
 "Entfernen" = "Eliminați";
 "Entfernen …" = "Eliminați…";
 "Entfernter Arbeitsbereich" = "Spațiu de lucru la distanță";
 "Entfernter Rechner …" = "Computer la distanță…";
+"Enthält: {}" = "Conține: {}";
 "Entscheidung" = "Decizie";
 "Entschieden" = "Decis";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Pornește de la commitul {}, iar Git trece imediat la ea.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Moștenește de la:";
 "Ereignis" = "Eveniment";
 "Erlauben" = "Permiteți";
+"Erlaubnis widerrufen" = "Retrageți permisiunea";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Permite modificări și comenzi sigure și întreabă înainte de orice acțiune ireversibilă.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Permite salturi între prompturi, blocuri de comenzi și dosarul sesiunilor noi.";
+"Erneut fragen" = "Întrebați din nou";
 "Erneut versuchen" = "Încercați din nou";
 "Erreicht" = "Atins";
 "Erscheinungsbild:" = "Aspect:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Înlocuit cu – se poate modifica înainte de a permite";
 "Erst wenn der Agent fertig ist." = "Doar după ce agentul termină.";
 "Erst wenn {} fertig ist" = "Doar după ce {} termină";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Este așteptată o adresă precum https://github.com/nume/proiect.";
+"Erweiterungen" = "Extensii";
+"Erweiterungen suchen" = "Căutați extensii";
 "Es gibt dort schon eine Datei dieses Namens." = "Acolo există deja un fișier cu acest nume.";
 "Es gibt kein Profil „{}“." = "Nu există profilul „{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Nu există modificări din care să se poată scrie un mesaj.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Moștenit de la profilul „{}”";
 "Geerbt: {}" = "Moștenit: {}";
 "Gehe zu Zeile" = "Mergeți la linia";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Se descarcă cea mai recentă stare a proiectului. Un pachet fără sursă verificată poate aduce cod propriu.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "S-a primit {} în loc de {}. Nu s-a instalat nimic.";
 "Gelöscht und vorgemerkt" = "Șters și pregătit pentru commit";
 "Gelöscht, nicht vorgemerkt" = "Șters, nepregătit pentru commit";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "În acest moment nu este posibil accesul la fișiere. Modificările dvs. nu sunt salvate și rămân în editor.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Se aplică până la sfârșitul acestei sesiuni.";
 "Gilt für" = "Se aplică pentru";
 "Gilt für {}" = "Se aplică pentru {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Se aplică la stilul „Nativ”; o temă vine cu propriile culori pentru terminal.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Afișați/ascundeți Git";
 "Git fehlt" = "Git lipsește";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git refuză depozitul deoarece aparține altui utilizator (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Git va rula atunci pe server, cu configurația și hookurile proiectului de acolo. Permiteți acest lucru doar pentru un server și un dosar în care aveți încredere; oricare altul va întreba din nou.";
 "Git meldet einen Fehler" = "Git raportează o eroare";
+"Git meldet: {}" = "Git raportează: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git pornește doar dacă aveți încredere în acest dosar.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git restabilește starea de dinainte de aplicare; rezolvările conflictelor făcute până acum se pierd. Stashul este păstrat.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git restabilește starea anterioară; rezolvările de conflicte făcute până acum se pierd.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Asociați telefonul";
 "Handy koppeln …" = "Asociați telefonul…";
 "Header" = "Antete";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Întărește textul și pictogramele estompate până când se citesc bine.";
 "Hell" = "Luminos";
 "Hell:" = "Luminos:";
+"Helles Theme:" = "Temă luminoasă:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Sesiunile agenților din acest dosar apar aici.";
+"Hier ist noch keine Erweiterung installiert." = "Nu este instalată încă nicio extensie.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Aici nu există nicio extensie: lipsește fișierul „extension.toml”.";
 "Hilfe" = "Ajutor";
 "Hintergrund" = "Fundal";
 "Hintergrundprozesse dieser Sitzung" = "Procesele în fundal ale acestei sesiuni";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Ignorați";
 "Ignorierte und versteckte Dateien zeigen" = "Afișați fișierele ignorate și ascunse";
 "Ihre" = "A lor";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Temele, pictogramele și celelalte conținuturi ale sale nu vor mai fi disponibile.";
 "Im Bereich {}: {}" = "În zona {}: {}";
 "Im Browser öffnen" = "Deschideți în browser";
 "Im Browser-Tab öffnen" = "Deschideți într-o filă de browser";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Deschideți în Splat";
 "In Standardbrowser öffnen" = "Deschideți în browserul implicit";
 "In UTF-8 umwandeln (bisher {})" = "Convertiți în UTF-8 (acum {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "„Sporire contrast” este activat în configurările de accesibilitate din macOS, așa că totul rămâne opac.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "„Reducere transparență” este activat în configurările de accesibilitate din macOS, așa că totul rămâne opac.";
 "In den Papierkorb legen" = "Mutați în Coș";
 "In der Software Factory zeigen" = "Afișați în Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Îl pune în câmpul de intrare fără să-l ruleze";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Tablă de materii";
 "Inlay-Hinweise" = "Sugestii inline";
 "Inlay-Hinweise für {}" = "Sugestii inline pentru {}";
+"Installation abbrechen" = "Anulați instalarea";
 "Installation fehlgeschlagen: {}" = "Instalarea a eșuat: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Instalați CLI-ul Claude Code, de exemplu cu „curl -fsSL https://claude.ai/install.sh | bash”, apoi încercați din nou.";
 "Installiere …" = "Se instalează…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Nicio cheie API pentru {}. Introduceți-o în Configurări, la Dictare.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Nicio imagine lipită: „{}” rulează pe alt computer, care nu cunoaște calea.";
 "Kein Git-Repository" = "Niciun depozit Git";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Niciun conținut al extensiei nu poate fi citit: {}";
 "Kein Kürzel" = "Nicio scurtătură";
 "Kein Link kopiert" = "Niciun link copiat";
 "Kein Modell" = "Niciun model";
@@ -1079,6 +1138,7 @@
 "Links" = "Stânga";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "Terminalul nu deschide linkuri de tipul „{}:”.";
 "Liste" = "Listă";
+"Lizenz unbekannt" = "Licență necunoscută";
 "Lizenz: MIT oder Apache 2.0" = "Licență: MIT sau Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Revocați excepțiile de la sandbox pentru această conversație";
 "Login-Shell" = "Shell de autentificare";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Conectați la aplicația pentru iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dictați cu fn cât timp Lowspeak nu rulează";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Cu el, terminalele și agenții continuă să ruleze pe computer când conexiunea sau aplicația se încheie, iar iPhone-ul ajunge la el chiar și fără Mac. Programul este pus în dosarul dvs. de utilizator de acolo (~/.local/state) și pornește singur când este nevoie.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Comutați între luminos și întunecat odată cu macOS";
 "Mit nicht versionierten Dateien" = "Includeți fișierele neversionate";
 "Mittel" = "Medie";
 "Modell" = "Model";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Numele abonamentului ChatGPT";
 "Name des Claude-Abos" = "Numele abonamentului Claude";
 "Name:" = "Nume:";
+"Nativ" = "Nativ";
 "Navigation" = "Navigare";
 "Nein" = "Nu";
 "Neu" = "Nou";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Proiect (.mcp.json)";
 "Projekt bearbeiten" = "Editare proiect";
 "Projektplan" = "Plan de proiect";
+"Projektseite öffnen" = "Deschideți pagina proiectului";
 "Prompts und Lesezeichen" = "Prompturi și marcaje";
 "Protokoll" = "Protocol";
 "Prozesse" = "Procese";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Font:";
 "Schriftgröße:" = "Mărime font:";
 "Schriftgrößen" = "Dimensiuni font";
+"Schwache Farben des Themes anheben" = "Întăriți culorile slabe ale temei";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Modificările din acest stash se vor pierde. Această acțiune nu poate fi anulată.";
 "Seit dem letzten Commit gelöscht" = "Șters de la ultimul commit";
 "Seit dem letzten Commit geändert" = "Modificat de la ultimul commit";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Afișați/ascundeți bara laterală";
 "Seitenleiste einblenden" = "Afișați bara laterală";
 "Seitenleiste in neuen Fenstern zeigen" = "Afișați bara laterală în ferestrele noi";
+"Seitenleisten und Leisten" = "Bare laterale și bare";
 "Selbst eingeben …" = "Introduceți manual…";
 "Senden" = "Trimiteți";
 "Senden …" = "Trimiteți…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "ID-ul sesiunii";
 "Skills" = "Skilluri";
 "Skills ein- und ausschalten" = "Activați și dezactivați skillurile";
+"Slash-Befehle" = "Comenzi slash";
+"Snippets" = "Fragmente de cod";
 "Software Factory" = "Software Factory";
 "Spalten" = "coloane";
 "Spalten:" = "Coloane:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Specificație de aprobat";
 "Sprache" = "Limbaj";
 "Sprache:" = "Limbă:";
+"Sprachen" = "Limbaje";
 "Sprachserver" = "Server de limbaj";
 "Stabil" = "Stabil";
 "Stand" = "Stare";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Căutați sau introduceți adresa";
 "Suchen …" = "Găsiți…";
 "Suchmaschine:" = "Motor de căutare:";
+"Symbole:" = "Pictograme:";
 "Systemprompt" = "Prompt de sistem";
 "Systemwerkzeuge" = "Instrumente de sistem";
 "Systemwerkzeuge bei Bedarf" = "Instrumente de sistem la cerere";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Goliți terminalul";
 "Terminal: {}" = "Terminal: {}";
+"Terminalfarben" = "Culori terminal";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminalele și agenții rulează pe computerul la care ajunge ssh astfel; fișierele sunt citite de o copie pe acest Mac. Git și celelalte programe ale proiectului rulează acolo imediat ce permiteți acest lucru.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminalele și agenții care rulează acolo în server se încheie. Datele sale de pe computer sunt șterse, inclusiv asocierea cu iCloud.";
 "Test" = "Test";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Text de pe o pagină web";
 "Text von {}" = "Text de pe {}";
 "Textmarker" = "Evidențiere";
+"Theme" = "Temă";
+"Theme:" = "Temă:";
+"Themes" = "Teme";
+"Themes aus der Galerie" = "Teme din galerie";
 "Thread öffnen" = "Deschideți conversația";
 "Tiefgestellt" = "Indice";
 "Tipp" = "Sfat";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "În Configurări, la „Agent”, introduceți un furnizor cu cheia sa și alegeți un model sau configurați Ollama ori LM Studio.";
 "Transkribiere …" = "Se transcrie…";
 "Transkription:" = "Transcriere:";
+"Transparenz" = "Transparență";
 "Trennen" = "Deconectați";
 "Trennlinie" = "Separator";
 "Trennlinie nach links" = "Mutați separatorul la stânga";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "Învechită";
 "Verbieten" = "Refuzați";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Conectați serverul în browser, apoi faceți clic aici pe „Reconectați”.";
 "Verbinde mit {} …" = "Se conectează la {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Versiune";
 "Version von der Platte laden" = "Încărcați versiunea de pe disc";
 "Version {}" = "Versiunea {}";
+"Version {} braucht eine neuere App" = "Versiunea {} necesită o aplicație mai nouă";
+"Version {} verfügbar" = "Versiunea {} disponibilă";
 "Version {} · {}" = "Versiunea {} · {}";
 "Vertrauen" = "Acordați încredere";
 "Vertrauen entziehen" = "Retrageți încrederea";
 "Vertrauen vom iPhone entziehen" = "Retrageți încrederea acordată de pe iPhone";
 "Vertraut" = "De încredere";
 "Verwaltet" = "Gestionat";
+"Verwenden" = "Folosiți";
 "Verwerfen" = "Renunțați";
 "Verwerfen fehlgeschlagen" = "Eliminarea a eșuat";
 "Verwerfen rückgängig" = "Infirmați eliminarea";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Refuzat de dvs.";
 "Von keinem Test ausgeführt" = "Nerulat de niciun test";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Nerulat de niciun test; fișierul s-a modificat între timp";
+"Von {}" = "De {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Vă deconectați de la {}? Sesiunile în curs din toate filele se încheie.";
 "Vor dem Schließen laufender Programme fragen" = "Întreabă înainte de a închide programele în execuție";
 "Voreinstellung" = "Implicit";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Mai multe elemente";
 "Weitere Ordner" = "Alte dosare";
 "Weitere anzeigen ({})" = "Afișați mai multe ({})";
+"Weitere laden …" = "Obțineți mai multe…";
 "Weitere {} Zeilen zeigen" = "Afișați încă {} linii";
 "Weitersuchen" = "Găsiți următor";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nu este clar de la ce furnizor trebuie să vă deconectați. Deconectați-vă cu „opencode auth logout” în Terminal.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Rulează…";
 "Wird fortgesetzt …" = "Se continuă…";
 "Wird gesucht …" = "Se caută …";
+"Wird nicht verwendet: {}" = "Nefolosit: {}";
 "Wirkung" = "Efect";
 "Wo arbeitet der neue Arbeitsbereich?" = "Unde lucrează noul spațiu de lucru?";
 "Wochenlimit" = "Limită săptămânală";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Worktree-uri";
 "Wort des Vorschlags übernehmen" = "Acceptă un cuvânt din propunere";
 "Wählbar in der config.toml" = "Se alege în config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Alegeți dosarul extensiei. Acesta conține fișierul „extension.toml”.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Alegeți un dosar din iCloud Drive pe care Mac-urile dvs. îl partajează pentru sincronizare.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Alegeți în câmp datele de autentificare din aplicația Parole; aplicația le completează în formularul paginii și nu le păstrează.";
 "Zeichensatz laut .editorconfig: {}" = "Set de caractere conform .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "toate proiectele";
 "angehalten" = "întrerupt";
 "angehalten bei {} %" = "întrerupt la {} %";
+"auch in {}" = "și în {}";
 "auf der Platte" = "pe disc";
 "automatisch" = "automat";
 "außerhalb" = "în afară";
 "bearbeitet" = "editat";
 "beendet" = "încheiat";
+"beschädigt" = "deteriorată";
 "braucht Aufmerksamkeit" = "necesită atenție";
 "claude hat ohne Antwort aufgehört." = "claude s-a oprit fără răspuns.";
 "claude im Terminal anmelden" = "Autentificați-vă cu claude în terminal";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn necesită permisiunea de accesibilitate; macOS o cere după prima dictare.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Țineți apăsat fn și vorbiți; o dublă apăsare dictează fără mâini.";
 "fn-Taste:" = "Tasta fn:";
+"führt Code aus" = "execută cod";
 "gelöscht" = "șters";
 "gerade eben" = "chiar acum";
 "geschlossen" = "închis";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (neinstalat)  →";
 "{} % Kontext" = "{} % din context";
 "{} % erledigt" = "{} % finalizat";
+"{} % – Abbrechen" = "{} % – Anulați";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (bază ↔ a noastră, a lor)";
 "{} (Platte ↔ Editor)" = "{} (disc ↔ editor)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "Fișiere modificate: {}.";
 "{} Dateien haben ungesicherte Änderungen." = "Fișiere cu modificări nesalvate: {}.";
 "{} Dateien wiederhergestellt, {} entfernt." = "Fișiere restabilite: {}, eliminate: {}.";
+"{} Downloads" = "Descărcări: {}";
 "{} Installationen" = "Instalări: {}";
 "{} Kommentare sind noch nicht gesendet." = "Comentarii netrimise: {}.";
 "{} Konflikte sind noch offen." = "Conflicte încă nerezolvate: {}.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} a terminat.";
 "{} ist leer." = "{} este gol.";
 "{} ist mehrfach belegt: {}" = "{} este atribuit de mai multe ori: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{} nu poate fi accesat. Aceasta este lista așa cum a fost încărcată ultima dată.";
 "{} ist nicht gestartet" = "{} nu a pornit";
 "{} ist nicht installiert" = "{} nu este instalat";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nu poate fi citit și rămâne neschimbat, ca să nu se piardă nicio versiune instalată.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} pornește doar în dosarele în care aveți încredere. Acestui dosar nu i se poate acorda încredere în ansamblu, deoarece conține mult mai mult decât un proiect; deschideți chiar dosarul proiectului.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} pornește doar în dosarele în care aveți încredere: agenții execută comenzi și citesc regulile proiectului.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} pornește doar într-un spațiu de lucru de încredere.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} o folosește în continuare, așa că acolo se păstrează.";
 "{} von {}" = "{} din {}";
 "{} von {} Tokens" = "tokenuri: {} din {}";
 "{} von {} Tokens · {}" = "Tokenuri: {} din {} · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "„codex” este în clipboard.";
 "„{}“" = "„{}”";
 "„{}“ auf dem Server löschen?" = "Ștergeți „{}” de pe server?";
+"„{}“ entfernen?" = "Eliminați „{}”?";
 "„{}“ enthält noch Konfliktmarken." = "„{}” conține încă marcaje de conflict.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "„{}” rulează această comandă pentru instalare. Permiteți?";
 "„{}“ geladen" = "„{}” descărcat";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "„{}” nu a afișat încă nimic.";
 "„{}“ hat ungesicherte Änderungen." = "„{}” are modificări nesalvate.";
 "„{}“ in den Papierkorb legen?" = "Mutați „{}” în Coș?";
+"„{}“ ist auf diesem Mac nicht installiert." = "„{}” nu este instalată pe acest Mac.";
 "„{}“ ist kein gültiger Branch-Name." = "„{}” nu este un nume de ramură valid.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}” nu este o variabilă precum NAME=valoare.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}” nu este un număr între {} și {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "„{}” a fost modificat între timp în altă parte.";
 "„{}“ wurde nicht angelegt." = "„{}” nu a fost creat.";
 "„{}“ wurde nicht gelöscht." = "„{}” nu a fost șters.";
+"„{}“ wurde nicht installiert. {}" = "„{}” nu a fost instalată. {}";
 "„{}“ wurde nicht umbenannt." = "„{}” nu a fost redenumit.";
 "„{}“ übernehmen?" = "Preluați „{}”?";
 "„{}“: alle Git-Konflikte entschieden" = "„{}” – toate conflictele Git decise";

@@ -86,6 +86,15 @@ keys! {
     WINDOW_INHERIT_DIRECTORY_SPLIT = ["window", "inherit_directory", "split"];
     WINDOW_COLUMNS = ["window", "columns"] in 20.0..=1000.0 whole;
     WINDOW_ROWS = ["window", "rows"] in 5.0..=500.0 whole;
+    LOOK_THEMED = ["look", "themed"];
+    LOOK_THEME = ["look", "theme"];
+    LOOK_FOLLOW_SYSTEM = ["look", "follow_system"];
+    LOOK_LIGHT = ["look", "light"];
+    LOOK_DARK = ["look", "dark"];
+    LOOK_RAISE_FAINT = ["look", "raise_faint"];
+    LOOK_ICONS = ["look", "icons"];
+    LOOK_TRANSPARENCY = ["look", "transparency"] in 0.0..=80.0 whole;
+    LOOK_CONTENT_TRANSPARENCY = ["look", "content_transparency"] in 0.0..=80.0 whole;
     QUICK_TERMINAL_POSITION = ["quick_terminal", "position"];
     QUICK_TERMINAL_SIZE = ["quick_terminal", "size"] in 0.1..=1.0;
     QUICK_TERMINAL_SPAN = ["quick_terminal", "span"] in 0.2..=1.0;

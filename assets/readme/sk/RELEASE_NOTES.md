@@ -1,7 +1,7 @@
-- S aktuálnou aplikáciou pre iPhone môžete v termináloch Tapa stláčať jednotlivé klávesy, vkladať text a prerušovať programy pomocou Ctrl-C. Obraz prichádza cez iCloud s oneskorením približne jednej sekundy.
-- Zatvorenie terminálu na iPhone ho teraz naozaj zatvorí a obnovený terminál sa tam otvorí okamžite.
-- Poškodený súbor nastavení už nevráti aplikáciu Tapa na predvolené hodnoty a Tapa už neprepisuje vlastné nastavenia a zoznamy, ktoré nedokáže prečítať.
-- Obrázky, ktoré vracajú nástroje agenta, napríklad snímky obrazovky, sa zobrazujú pod svojou kartou a otvárajú sa vo veľkom.
-- Ukladanie už neprepíše to, čo do rovnakého súboru v rovnakom okamihu zapísal iný program, napríklad agent.
-- Hooky nastavené v konfigurácii Gitu sa už nespúšťajú v priečinkoch, ktorým nedôverujete.
-- Overené s Claude Code 2.1.357, Codex 0.180.0 a OpenCode 2.6.7.
+- Motívy z galérie rozšírení editora Zed zafarbia celú aplikáciu Tapa: okno, bočný panel, terminál, agentov aj kód. Nainštalujete ich v nastaveniach na novej stránke „Rozšírenia“. Jeden motív môže platiť pre svetlý aj tmavý vzhľad, alebo sa dvojica motívov prepína spolu s macOS.
+- Z galérie možno nainštalovať aj ikony súborov. Čo už stiahla aplikácia Dango, je v aplikácii Tapa k dispozícii bez druhého sťahovania a každá aplikácia si zachováva vlastný výber.
+- Cez bočný panel a obsah môže presvitať plocha, pričom každý z nich má vlastný posuvník s krokom jedno percento.
+- Nastavenia sú prehľadnejšie: zriedka používané hodnoty sú teraz už len v súbore config.toml.
+- Nové AI taby sa začínajú s modelom, hĺbkou uvažovania a povoleniami, ktoré ste si vybrali naposledy.
+- Pevné posúvanie v editore má prepínač a terminál rešpektuje, ktorý kláves Option (ľavý alebo pravý) ste si zvolili.
+- Overené s Claude Code 2.1.358, Codex 0.180.0 a OpenCode 2.6.7.

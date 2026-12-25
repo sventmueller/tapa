@@ -30,6 +30,8 @@ ide-ui-agent = { path = "../dango/crates/ide-ui-agent" }
 ide-ui-browser = { path = "../dango/crates/ide-ui-browser" }
 ide-ui-remote = { path = "../dango/crates/ide-ui-remote" }
 ide-ui-common = { path = "../dango/crates/ide-ui-common" }
+ide-theme = { path = "../dango/crates/ide-theme" }
+ide-ui-extensions = { path = "../dango/crates/ide-ui-extensions" }
 ide-ui-icons = { path = "../dango/crates/ide-ui-icons" }
 ide-terminal-config = { path = "../dango/crates/ide-terminal-config" }
 term-config = { path = "crates/term-config" }
@@ -166,6 +168,7 @@ ide-terminal.workspace = true
 ide-suggest.workspace = true
 ide-ui-common.workspace = true
 ide-ui-terminal.workspace = true
+ide-ui-extensions.workspace = true
 ide-ui-icons.workspace = true
 term-ui-panes.workspace = true
 term-ui-settings.workspace = true

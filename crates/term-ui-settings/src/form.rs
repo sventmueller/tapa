@@ -228,7 +228,7 @@ const HINT_WIDTH: f64 = 340.0;
 
 pub(crate) fn secondary(mtm: MainThreadMarker, text: &str) -> Retained<NSTextField> {
     let hint = NSTextField::wrappingLabelWithString(&ns(text), mtm);
-    hint.setTextColor(Some(&objc2_app_kit::NSColor::secondaryLabelColor()));
+    hint.setTextColor(Some(&ide_ui_common::paint::text_muted()));
     hint.setFont(Some(&NSFont::systemFontOfSize(NSFont::smallSystemFontSize())));
     hint.setPreferredMaxLayoutWidth(HINT_WIDTH);
     hint.setSelectable(false);

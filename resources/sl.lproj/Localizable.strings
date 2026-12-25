@@ -66,7 +66,9 @@
 "Aktivität" = "Aktivnost";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Posodobite aplikacijo v iPhonu, da boste lahko odgovarjali na zahteve.";
 "Aktualisieren" = "Osveži";
+"Aktualisiert wird nur, wenn du es auslöst." = "Posodobi se le, ko to sprožite.";
 "Alle Fenster zusammenführen" = "Združi vsa okna";
+"Alle Inhalte" = "Vsa vsebina";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Vsi konflikti so razrešeni. »Končano« zaključi uporabo stasha.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Vsi konflikti so razrešeni. »Nadaljuj« zaključi postopek.";
 "Alle Tabs einblenden" = "Prikaži vse zavihke";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Zaženi na strežniku";
 "Auf dem Server ausführen …" = "Zaženi na strežniku …";
 "Auf dem Server ausführen?" = "Zaženem na strežniku?";
+"Auf diesem Mac fehlt Git." = "V tem Macu manjka Git.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "Na tem naslovu se ne odziva noben strežnik. Ali razvojni strežnik teče?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Na tej strani ni obrazca za vpis ali pa se je medtem spremenila.";
 "Auf {}" = "Na veji {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Globina razmisleka";
 "Aufzählung" = "Seznam s pikami";
 "Aus" = "Izklopljeno";
+"Aus Git-Adresse installieren" = "Namestitev z naslova Git";
+"Aus Git-Adresse installieren …" = "Namesti z naslova Git …";
+"Aus Ordner installieren …" = "Namesti iz mape …";
 "Aus dem Archiv holen" = "Vrni iz arhiva";
+"Aus der Galerie" = "Iz galerije";
 "Aus der Warteschlange nehmen" = "Odstrani iz čakalne vrste";
+"Aus {}" = "Iz: {}";
 "Aus {} Unterhaltungen gelernt." = "Naučeno iz pogovorov: {}.";
+"Aus {}, Stand {}" = "Iz: {}, stanje {}";
 "Ausblenden, wenn es den Fokus verliert" = "Skrij, ko izgubi fokus";
 "Ausfüllen" = "Izpolni";
 "Ausgabe ausklappen" = "Razširi izhod";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Ko je izklopljeno, vrstica ne prikaže svinčnika, preimenovati pa je mogoče le v kontekstnem meniju vrstice.";
 "Ausschneiden" = "Izreži";
 "Ausschnitt schließen" = "Zapri izsek";
+"Aussehen:" = "Slog:";
 "Auswahl" = "Filter";
 "Auswahl anhängen" = "Priloži izbor";
 "Auswahl mit der Tastatur" = "Izbiranje s tipkovnico";
 "Auswahl sofort kopieren" = "Izbor takoj kopiraj";
 "Auswahl: {}" = "Izbor: {}";
 "Auto" = "Samodejno";
+"Automatisch" = "Samodejno";
 "Automatische Prüfung" = "Samodejni pregled";
 "Automatisches Gedächtnis" = "Samodejni spomin";
+"Autor unbekannt" = "Neznan avtor";
 "Basis" = "Osnova";
 "Basis zeigen" = "Prikaži osnovo";
 "Basis-Branch" = "Osnovna veja";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Ugotovitev pregledovalca";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Začne novo sejo v novem zavihku";
 "Bei GitHub anmelden" = "Vpiši se v GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Pri tej temi učinkuje največ {} %, sicer bi bilo besedilo slabo berljivo.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Pri razvojnem strežniku lahko potrdilu zaupate, dokler ne zaprete aplikacije.";
 "Bei {} angemeldet." = "Prijavljeni v {}.";
 "Beide" = "Obe";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Pripravljeno · {}";
 "Bericht senden?" = "Želite poslati poročilo?";
 "Beschreibung" = "Opis";
+"Beschädigt" = "Poškodovano";
 "Bild" = "Slika";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Izberite sliko, ki bo vstavljena v dokument.";
 "Bild einfügen" = "Vstavi sliko";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Slika: {}";
 "Bilder aus dem Netz laden" = "Naloži slike s spleta";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Binarna datoteka: razlik ni mogoče prikazati kot besedilo.";
+"Bis dahin gelten die eigenen Symbole." = "Do takrat se uporabljajo lastne ikone aplikacije.";
+"Bis dahin gilt „Nativ“." = "Do takrat se uporablja »Izvorni«.";
 "Bisher" = "Trenutno besedilo";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame na koncu vrstice";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Veja in delovna drevesa";
 "Branch wechseln oder anlegen" = "Preklopi ali ustvari vejo";
 "Branch wird gewechselt …" = "Preklapljanje veje …";
+"Braucht neuere App" = "Potrebuje novejšo aplikacijo";
 "Breite: {}" = "Širina: {}";
 "Browser" = "Brskalnik";
 "Browser: {}" = "Brskalnik: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Povrni kodo na stanje pred tem sporočilom";
 "Code kopieren und öffnen" = "Kopiraj kodo in odpri";
 "Code zurückgespult" = "Koda previta nazaj";
+"Code, Chat und Terminal" = "Koda, klepet in terminal";
 "Codeblock" = "Blok kode";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex potrebuje vpis. Vpišite se v terminalu z ukazom »codex login«.";
 "Codex hat keine Ausgabestile mehr." = "Codex nima več slogov izhoda.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} nima naročnine na Copilot";
 "Cursor" = "Kazalka";
 "Dafür fehlt die Berechtigung." = "Za to manjka dovoljenje.";
+"Dafür gibt es keine Erweiterung." = "Za to ni razširitve.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Da bo deloval naprej, tam enkrat zaženite »loginctl enable-linger«.";
 "Daneben öffnen" = "Odpri ob strani";
 "Darstellung" = "Pogled";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "Model je zavrnil odgovor ({}).";
 "Das Modell hat die Antwort verweigert." = "Model je zavrnil odgovor.";
 "Das Modell hat keine Nachricht geschrieben." = "Model ni napisal sporočila.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Paket je bil iz varnostnih razlogov zavrnjen: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Program se je končal med zagonom: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Program se je končal brez sporočila.";
 "Das Programm ist nicht installiert." = "Program ni nameščen.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Potrdilo za {} je neveljavno ali ni zaupanja vredno, zato se stran ne naloži.";
 "Das ist ein Ordner, keine Datei." = "To je mapa, ne datoteka.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "To ni ključ OpenAI (sk-…) ali Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "To ni naslov Git, s katerega bi bilo mogoče prenašati.";
 "Das kann der Vim-Modus nicht" = "Način Vim tega ne zmore";
 "Das kann diese App auf dem Mac nicht." = "Ta aplikacija na Macu tega ne zmore.";
 "Das kann eine Weile dauern." = "To lahko traja nekaj časa.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Datoteke: {}";
 "Dateiliste:" = "Seznam datotek:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Imena datotek, ki jih ta Mac ne razlikuje";
+"Dateisymbole" = "Ikone datotek";
 "Debug-Adapter" = "Adapter za razhroščevanje";
 "Debuggen" = "Odpravljanje napak";
+"Debugger" = "Razhroščevalniki";
 "Deine Nachricht: {}" = "Vaše sporočilo: {}";
 "Deine Änderungen behalten" = "Obdrži svoje spremembe";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Mapi na Macu še ni zaupano.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "Strežnik te seje ne izvaja več.";
 "Der Server hat zu lange nicht geantwortet." = "Strežnik se predolgo ni odzval.";
 "Der Server ist nicht erreichbar." = "Strežnik ni dosegljiv.";
+"Der Server ist nicht erreichbar: {}" = "Strežnik ni dosegljiv: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Strežnik ne pozna tega ukaza. Posodobite strežnik.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Strežnik uporablja drugo različico protokola kot ta aplikacija.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Stanje se je na Macu spremenilo. Ponovno naložite.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Delo z veje {} pride na vejo {}. Za vse, za kar nit ni naredila commita, aplikacija prej naredi commit na njeni veji. Konflikte nato razrešite kot pri vsaki združitvi.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Posnetek je dosegel največjo dolžino.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Izhoda ni bilo mogoče shraniti: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "Opisa razširitve ni mogoče prebrati: {}";
 "Die Beschreibung ist leer." = "Opis je prazen.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "aplikacija ChatGPT ali drug odjemalec Codexa na tem Macu že uporablja Remote Control";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Aplikacija ChatGPT ali drug odjemalec Codexa na tem Macu uporablja Remote Control, OpenAI pa dovoli le eno povezavo na Mac. Zaprite aplikacijo ChatGPT ali v njej izklopite Remote Control; Codex se nato poveže sam.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Datoteka ne zapisuje profilov kot tabel [[profile]]; spremenite jih v urejevalniku besedila.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "Datoteka izvira iz novejše različice in ostane nespremenjena.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Datoteka je bila medtem spremenjena drugje.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "Datoteke so bile po namestitvi spremenjene. Odstranite razširitev in jo namestite znova.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Vhodni podatki modela niso bili veljaven JSON.";
 "Die Einstellung ließ sich nicht sichern." = "Nastavitve ni bilo mogoče shraniti.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Datoteka z nastavitvami ni veljaven TOML in ostane nespremenjena: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Kodiranje datoteke ni znano; datoteka se nikoli ne shrani.";
 "Die Kopie von {} hält an" = "Kopija {} je zaustavljena";
 "Die Liste ist unvollständig oder veraltet. {}" = "Seznam je nepopoln ali zastarel. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "Seznam prihaja s strani {} in prikazuje {} najbolj priljubljenih. Z iskanjem najdete še več.";
+"Die Liste kommt von {}." = "Seznam prihaja s strani {}.";
+"Die Liste wird geladen …" = "Nalaganje seznama …";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Omejitev dolžine odgovora je odrezala vhodne podatke; nič se ni izvedlo.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Sporočila ni bilo mogoče shraniti v tem Macu, zato ni bilo poslano. Preverite prosti prostor in sporočilo pošljite znova.";
 "Die Pipeline ist fehlgeschlagen." = "Cevovod ni uspel.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Ta datoteka ima zelo dolge vrstice, zato je odprta samo za branje, brez označevanja sintakse, strnjevanja in jezikovnega strežnika.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Ta datoteka je zelo velika, zato je odprta samo za branje, brez označevanja sintakse, strnjevanja in jezikovnega strežnika.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Te datoteke se razlikujejo le po velikih in malih črkah ali po obliki Unicode, zato v kopiji manjkajo: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Ta razširitev potrebuje novejšo različico aplikacije.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Ta razširitev ne vsebuje ničesar, kar bi bilo tu uporabno.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Ta razširitev vsebuje le vsebino, ki se tu ne uporablja: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Ta razširitev ni več nameščena.";
 "Diese OpenCode-Version kann das nicht." = "Ta različica OpenCode tega ne zmore.";
 "Diese Programme laufen noch und werden beendet: {}" = "Ti programi še tečejo in bodo končani: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Ta vir vsebuje samo izvorno kodo. Namestite razširitev iz galerije.";
 "Diese Regel lässt sich hier nicht ändern." = "Tega pravila tukaj ni mogoče spremeniti.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Ta seja še ni zagnala nobenega procesa v ozadju";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Ta seja še ni zagnala nobenega podagenta";
@@ -656,6 +690,7 @@
 "Diktat" = "Narekovanje";
 "Diktat beenden" = "Končaj narekovanje";
 "Diktat starten" = "Začni narekovanje";
+"Dokumentation" = "Dokumentacija";
 "Doppelklick zum Umbenennen" = "Dvokliknite za preimenovanje";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Tam manjka {} datotek; kopija jih izbriše šele, ko to potrdite.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Tam ni Koša; brisanja ni mogoče razveljaviti.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "Od takrat ste sami spremenili datoteke ({}). Povrnite na Macu, da jih obdržite ali prepišete.";
 "Dunkel" = "Temen";
 "Dunkel:" = "Temno:";
+"Dunkles Theme:" = "Temna tema:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Z »{}«. V odprtih datotekah ⌘Z to razveljavi, ostale se takoj shranijo.";
 "Durchgesehen" = "Pregledano";
 "Durchgestrichen" = "Prečrtano";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Agenti po meri";
 "Eigene Anweisungen" = "Lastna navodila";
 "Eigene Farben" = "Lastne barve";
+"Eigene Lizenz, siehe {}" = "Lastna licenca, glejte {}";
 "Eigene Nachrichten" = "Vaša sporočila";
 "Eigene Schrift" = "Lastna pisava";
 "Eigener Agent" = "Lastni agent";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Različica nastane ob vsakem shranjevanju in preden drug program spremeni datoteko.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Vprašanje ob strani, ki ne pride v pogovor";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Vprašanje ob strani: agent odgovori tukaj, niti vprašanje niti odgovor pa ne prideta v pogovor.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Razširitve trenutno spreminja druga aplikacija. Čez trenutek poskusite znova.";
 "Eine neuere Version ist da." = "Na voljo je novejša različica.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Sporoči napako ali idejo podjetju Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Sporoči napako ali idejo podjetju OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "Strni";
 "Einmal erlauben" = "Dovoli enkrat";
 "Einrückung für diese Datei ändern" = "Spremeni zamik za to datoteko";
+"Einschalten" = "Vklopi";
 "Einsetzen" = "Prilepi";
 "Einstellungen" = "Nastavitve";
 "Einstellungen des Agenten" = "Nastavitve agenta";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Datoteke z nastavitvami";
 "Einstellungsquellen" = "Viri nastavitev";
 "Ende" = "Konec";
+"Entdecken" = "Odkrivaj";
 "Entfernen" = "Odstrani";
 "Entfernen …" = "Odstrani …";
 "Entfernter Arbeitsbereich" = "Oddaljeni delovni prostor";
 "Entfernter Rechner …" = "Oddaljeni računalnik…";
+"Enthält: {}" = "Vsebuje: {}";
 "Entscheidung" = "Odločitev";
 "Entschieden" = "Odločeno";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Začne se pri commitu {}, Git pa takoj preklopi nanjo.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Deduje od:";
 "Ereignis" = "Dogodek";
 "Erlauben" = "Dovoli";
+"Erlaubnis widerrufen" = "Prekliči dovoljenje";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Dovoli spremembe in varne ukaze ter vpraša pred nepovratnimi dejanji.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Omogoča skoke med pozivi, bloke ukazov in mapo novih sej.";
+"Erneut fragen" = "Vprašaj znova";
 "Erneut versuchen" = "Poskusi znova";
 "Erreicht" = "Doseženo";
 "Erscheinungsbild:" = "Videz:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Zamenjano z – mogoče spremeniti, preden dovolite";
 "Erst wenn der Agent fertig ist." = "Šele ko agent konča.";
 "Erst wenn {} fertig ist" = "Šele ko {} konča";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Pričakuje se naslov, kot je https://github.com/name/projekt.";
+"Erweiterungen" = "Razširitve";
+"Erweiterungen suchen" = "Išči razširitve";
 "Es gibt dort schon eine Datei dieses Namens." = "Datoteka s tem imenom tam že obstaja.";
 "Es gibt kein Profil „{}“." = "Profil „{}“ ne obstaja.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Ni sprememb, o katerih bi lahko nastalo sporočilo.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Podedovano od profila „{}“";
 "Geerbt: {}" = "Podedovano: {}";
 "Gehe zu Zeile" = "Pojdi v vrstico";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Prenese se najnovejše stanje projekta. Paket brez preverjenega vira lahko vsebuje lastno kodo.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "Dostavljeno je bilo {} namesto {}. Nič ni bilo nameščeno.";
 "Gelöscht und vorgemerkt" = "Izbrisano in pripravljeno za commit";
 "Gelöscht, nicht vorgemerkt" = "Izbrisano, ni pripravljeno za commit";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Trenutno dostop do datotek ni mogoč. Vaše spremembe niso shranjene in ostanejo v urejevalniku.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Velja do konca te seje.";
 "Gilt für" = "Velja za";
 "Gilt für {}" = "Velja za: {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Velja s slogom »Izvorni«; tema ima lastne barve terminala.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Pokaži/skrij Git";
 "Git fehlt" = "Git manjka";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git zavrača repozitorij, ker je last drugega uporabnika (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Git se nato izvaja na strežniku, s konfiguracijo in hooki projekta tam. To dovolite le za strežnik in mapo, ki jima zaupate; vsak drug bo vprašal znova.";
 "Git meldet einen Fehler" = "Git sporoča napako";
+"Git meldet: {}" = "Git sporoča: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git se zažene šele, ko zaupate tej mapi.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git obnovi stanje pred uporabo; vaše dosedanje razrešitve konfliktov bodo izgubljene. Stash ostane.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git obnovi prejšnje stanje; vaše dosedanje razrešitve konfliktov bodo izgubljene.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Seznani telefon";
 "Handy koppeln …" = "Seznani telefon …";
 "Header" = "Glave";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Okrepi bledo besedilo in ikone, da so dobro berljivi.";
 "Hell" = "Svetel";
 "Hell:" = "Svetlo:";
+"Helles Theme:" = "Svetla tema:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Tukaj so prikazane seje agentov v tej mapi.";
+"Hier ist noch keine Erweiterung installiert." = "Nameščena še ni nobena razširitev.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Tu ni razširitve: datoteka »extension.toml« manjka.";
 "Hilfe" = "Pomoč";
 "Hintergrund" = "Ozadje";
 "Hintergrundprozesse dieser Sitzung" = "Procesi v ozadju te seje";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Prezri";
 "Ignorierte und versteckte Dateien zeigen" = "Pokaži prezrte in skrite datoteke";
 "Ihre" = "Njihova";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Njene teme, ikone in druga vsebina potem ne bodo več na voljo.";
 "Im Bereich {}: {}" = "V območju {}: {}";
 "Im Browser öffnen" = "Odpri v brskalniku";
 "Im Browser-Tab öffnen" = "Odpri v zavihku brskalnika";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Odpri v aplikaciji Splat";
 "In Standardbrowser öffnen" = "Odpri v privzetem brskalniku";
 "In UTF-8 umwandeln (bisher {})" = "Pretvori v UTF-8 (zdaj {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "V nastavitvah Dostopnost v sistemu macOS je vklopljena možnost »Povečaj kontrast«, zato ostane vse neprosojno.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "V nastavitvah Dostopnost v sistemu macOS je vklopljena možnost »Zmanjšaj prosojnost«, zato ostane vse neprosojno.";
 "In den Papierkorb legen" = "Premakni v Koš";
 "In der Software Factory zeigen" = "Prikaži v Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Ukaz vstavi v vnos, ne da bi ga izvedel";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Kazalo vsebine";
 "Inlay-Hinweise" = "Vdelani namigi";
 "Inlay-Hinweise für {}" = "Vdelani namigi za {}";
+"Installation abbrechen" = "Prekliči namestitev";
 "Installation fehlgeschlagen: {}" = "Namestitev ni uspela: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Namestite CLI za Claude Code, npr. z ukazom »curl -fsSL https://claude.ai/install.sh | bash«, in poskusite znova.";
 "Installiere …" = "Nameščanje …";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Ni ključa API za {}. Vnesite ga v nastavitvah pod Narekovanje.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Slika ni prilepljena: „{}“ teče na drugem računalniku, ki poti ne pozna.";
 "Kein Git-Repository" = "Ni repozitorija Git";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Nobene vsebine razširitve ni mogoče prebrati: {}";
 "Kein Kürzel" = "Brez bližnjice";
 "Kein Link kopiert" = "Nobena povezava ni bila kopirana";
 "Kein Modell" = "Ni modela";
@@ -1079,6 +1138,7 @@
 "Links" = "Levo";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "Terminal ne odpira povezav vrste „{}:“.";
 "Liste" = "Seznam";
+"Lizenz unbekannt" = "Neznana licenca";
 "Lizenz: MIT oder Apache 2.0" = "Licenca: MIT ali Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Prekliči izjeme peskovnika za to nit";
 "Login-Shell" = "Prijavna lupina";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Poveži z aplikacijo za iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Narekuj s tipko fn, ko Lowspeak ne teče";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Z njim terminali in agenti na računalniku delujejo naprej, ko se povezava ali aplikacija konča, iPhone pa ga doseže tudi brez Maca. Program se shrani v vašo domačo mapo tam (~/.local/state) in se po potrebi zažene sam.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Preklapljaj med svetlim in temnim videzom skupaj z macOS";
 "Mit nicht versionierten Dateien" = "Z nesledenimi datotekami";
 "Mittel" = "Srednja";
 "Modell" = "Model";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Ime naročnine ChatGPT";
 "Name des Claude-Abos" = "Ime naročnine Claude";
 "Name:" = "Ime:";
+"Nativ" = "Izvorni";
 "Navigation" = "Navigacija";
 "Nein" = "Ne";
 "Neu" = "Novo";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Projekt (.mcp.json)";
 "Projekt bearbeiten" = "Urejanje projekta";
 "Projektplan" = "Načrt projekta";
+"Projektseite öffnen" = "Odpri stran projekta";
 "Prompts und Lesezeichen" = "Pozivi in zaznamki";
 "Protokoll" = "Protokol";
 "Prozesse" = "Procesi";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Pisava:";
 "Schriftgröße:" = "Velikost pisave:";
 "Schriftgrößen" = "Velikosti pisave";
+"Schwache Farben des Themes anheben" = "Okrepi šibke barve teme";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Njegove spremembe bodo izgubljene. Tega ni mogoče razveljaviti.";
 "Seit dem letzten Commit gelöscht" = "Izbrisano od zadnjega commita";
 "Seit dem letzten Commit geändert" = "Spremenjeno od zadnjega commita";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Pokaži/skrij stransko vrstico";
 "Seitenleiste einblenden" = "Pokaži stransko vrstico";
 "Seitenleiste in neuen Fenstern zeigen" = "Pokaži stransko vrstico v novih oknih";
+"Seitenleisten und Leisten" = "Stranske vrstice in druge vrstice";
 "Selbst eingeben …" = "Vnesi ročno …";
 "Senden" = "Pošlji";
 "Senden …" = "Pošlji …";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "ID seje";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Vklop in izklop skills";
+"Slash-Befehle" = "Ukazi s poševnico";
+"Snippets" = "Izrezki kode";
 "Software Factory" = "Software Factory";
 "Spalten" = "stolpcev";
 "Spalten:" = "Stolpci:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Specifikacija v odobritev";
 "Sprache" = "Jezik";
 "Sprache:" = "Jezik:";
+"Sprachen" = "Jeziki";
 "Sprachserver" = "Jezikovni strežnik";
 "Stabil" = "Stabilno";
 "Stand" = "Stanje";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Iščite ali vnesite naslov";
 "Suchen …" = "Najdi…";
 "Suchmaschine:" = "Iskalnik:";
+"Symbole:" = "Ikone:";
 "Systemprompt" = "Sistemski poziv";
 "Systemwerkzeuge" = "Sistemska orodja";
 "Systemwerkzeuge bei Bedarf" = "Sistemska orodja po potrebi";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Počisti terminal";
 "Terminal: {}" = "Terminal: {}";
+"Terminalfarben" = "Barve terminala";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminali in agenti tečejo na računalniku, do katerega ssh tako dostopa; datoteke bere kopija na tem Macu. Git in drugi programi projekta tečejo tam, ko to dovolite.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminali in agenti, ki tam delujejo v strežniku, se končajo. Njegovi podatki na računalniku se izbrišejo, tudi seznanitev z iCloud.";
 "Test" = "Test";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Besedilo s spletne strani";
 "Text von {}" = "Besedilo s strani {}";
 "Textmarker" = "Označi";
+"Theme" = "Tema";
+"Theme:" = "Tema:";
+"Themes" = "Teme";
+"Themes aus der Galerie" = "Teme iz galerije";
 "Thread öffnen" = "Odpri nit";
 "Tiefgestellt" = "Podpisano";
 "Tipp" = "Nasvet";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "V nastavitvah pod »Agent« vnesite ponudnika s ključem in izberite model ali nastavite Ollama oziroma LM Studio.";
 "Transkribiere …" = "Prepisovanje …";
 "Transkription:" = "Prepis:";
+"Transparenz" = "Prosojnost";
 "Trennen" = "Prekini povezavo";
 "Trennlinie" = "Ločilo";
 "Trennlinie nach links" = "Premakni ločilo levo";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "Zastarelo";
 "Verbieten" = "Zavrni";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Povežite strežnik v brskalniku in nato tukaj kliknite »Znova poveži«.";
 "Verbinde mit {} …" = "Povezovanje z {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Različica";
 "Version von der Platte laden" = "Naloži različico z diska";
 "Version {}" = "Različica {}";
+"Version {} braucht eine neuere App" = "Različica {} potrebuje novejšo aplikacijo";
+"Version {} verfügbar" = "Na voljo je različica {}";
 "Version {} · {}" = "Različica {} · {}";
 "Vertrauen" = "Zaupaj";
 "Vertrauen entziehen" = "Prekliči zaupanje";
 "Vertrauen vom iPhone entziehen" = "Prekliči zaupanje, dano z iPhona";
 "Vertraut" = "Zaupanja vredno";
 "Verwaltet" = "Upravljano";
+"Verwenden" = "Uporabi";
 "Verwerfen" = "Zavrzi";
 "Verwerfen fehlgeschlagen" = "Zavrženje ni uspelo";
 "Verwerfen rückgängig" = "Razveljavi zavrženje";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Zavrnili ste.";
 "Von keinem Test ausgeführt" = "Ni ga izvedel noben test";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Ni ga izvedel noben test; datoteka se je medtem spremenila";
+"Von {}" = "Avtor: {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Želite se izpisati iz {}? Seje, ki tečejo v vseh zavihkih, se končajo.";
 "Vor dem Schließen laufender Programme fragen" = "Pred zapiranjem programov, ki se izvajajo, vprašaj";
 "Voreinstellung" = "Privzeto";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Več elementov";
 "Weitere Ordner" = "Dodatne mape";
 "Weitere anzeigen ({})" = "Prikaži več ({})";
+"Weitere laden …" = "Prenesi več …";
 "Weitere {} Zeilen zeigen" = "Prikaži dodatne vrstice ({})";
 "Weitersuchen" = "Najdi naslednje";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Ni jasno, pri katerem ponudniku se je treba izpisati. Izpišite se z ukazom »opencode auth logout« v Terminalu.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Izvajanje …";
 "Wird fortgesetzt …" = "Nadaljevanje …";
 "Wird gesucht …" = "Iskanje …";
+"Wird nicht verwendet: {}" = "Ne uporablja se: {}";
 "Wirkung" = "Učinek";
 "Wo arbeitet der neue Arbeitsbereich?" = "Kje deluje novi delovni prostor?";
 "Wochenlimit" = "Tedenska omejitev";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Delovna drevesa";
 "Wort des Vorschlags übernehmen" = "Sprejmi besedo predloga";
 "Wählbar in der config.toml" = "Izbira v config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Izberite mapo razširitve. Vsebuje datoteko »extension.toml«.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Izberite mapo v storitvi iCloud Drive, ki jo vaši računalniki Mac delijo za sinhronizacijo.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "V polju izberite podatke za vpis iz aplikacije Gesla; aplikacija jih vnese v obrazec strani in jih ne hrani.";
 "Zeichensatz laut .editorconfig: {}" = "Nabor znakov po .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "vsi projekti";
 "angehalten" = "zaustavljeno";
 "angehalten bei {} %" = "zaustavljeno pri {} %";
+"auch in {}" = "tudi v aplikaciji {}";
 "auf der Platte" = "na disku";
 "automatisch" = "samodejno";
 "außerhalb" = "zunaj";
 "bearbeitet" = "urejeno";
 "beendet" = "končano";
+"beschädigt" = "poškodovano";
 "braucht Aufmerksamkeit" = "potrebuje pozornost";
 "claude hat ohne Antwort aufgehört." = "claude se je ustavil brez odgovora.";
 "claude im Terminal anmelden" = "Vpiši se z ukazom claude v terminalu";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "Tipka fn potrebuje dovoljenje za dostopnost; macOS zanj vpraša po prvem narekovanju.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Držite fn in govorite; dvojni pritisk omogoči prostoročno narekovanje.";
 "fn-Taste:" = "Tipka fn:";
+"führt Code aus" = "izvaja kodo";
 "gelöscht" = "izbrisano";
 "gerade eben" = "pravkar";
 "geschlossen" = "zaprto";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (ni nameščeno)  →";
 "{} % Kontext" = "Kontekst: {} %";
 "{} % erledigt" = "{} % končano";
+"{} % – Abbrechen" = "{} % – Prekliči";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (osnova ↔ naša, njihova)";
 "{} (Platte ↔ Editor)" = "{} (disk ↔ urejevalnik)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "Spremenjene datoteke: {}.";
 "{} Dateien haben ungesicherte Änderungen." = "Datoteke z neshranjenimi spremembami: {}.";
 "{} Dateien wiederhergestellt, {} entfernt." = "Obnovljene datoteke: {}, odstranjene: {}.";
+"{} Downloads" = "Prenosi: {}";
 "{} Installationen" = "Namestitev: {}";
 "{} Kommentare sind noch nicht gesendet." = "Neposlani komentarji: {}.";
 "{} Konflikte sind noch offen." = "Še odprti konflikti: {}.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "Agent {} je končal.";
 "{} ist leer." = "Datoteka {} je prazna.";
 "{} ist mehrfach belegt: {}" = "{} je dodeljeno večkrat: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{} ni dosegljiv. To je nazadnje naloženi seznam.";
 "{} ist nicht gestartet" = "Agent {} se ni zagnal";
 "{} ist nicht installiert" = "Agent {} ni nameščen";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} ni mogoče prebrati in ostane nespremenjeno, da se nobena nameščena različica ne izgubi.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} se zažene samo v mapah, ki jim zaupate. Tej mapi ni mogoče zaupati kot celoti, ker vsebuje veliko več kot en projekt; odprite neposredno mapo projekta.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} se zažene samo v mapah, ki jim zaupate: agenti izvajajo ukaze in berejo pravila projekta.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} se zažene samo v zaupanja vrednem delovnem prostoru.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} jo še uporablja, zato tam ostane.";
 "{} von {}" = "{} od {}";
 "{} von {} Tokens" = "{} od {} žetonov";
 "{} von {} Tokens · {}" = "{} od {} žetonov · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "»codex« je v odložišču.";
 "„{}“" = "»{}«";
 "„{}“ auf dem Server löschen?" = "Izbrišem »{}« na strežniku?";
+"„{}“ entfernen?" = "Želite odstraniti »{}«?";
 "„{}“ enthält noch Konfliktmarken." = "»{}« še vsebuje oznake konfliktov.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "»{}« za namestitev zažene ta ukaz. Želite dovoliti?";
 "„{}“ geladen" = "Preneseno: »{}«";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "Iz »{}« še ni izpisa.";
 "„{}“ hat ungesicherte Änderungen." = "»{}« ima neshranjene spremembe.";
 "„{}“ in den Papierkorb legen?" = "Želite premakniti »{}« v Koš?";
+"„{}“ ist auf diesem Mac nicht installiert." = "»{}« ni nameščeno v tem Macu.";
 "„{}“ ist kein gültiger Branch-Name." = "»{}« ni veljavno ime veje.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}“ ni spremenljivka, kot je NAME=vrednost.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}“ ni število od {} do {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "Datoteka »{}« je bila medtem spremenjena drugje.";
 "„{}“ wurde nicht angelegt." = "Ustvarjanje »{}« ni uspelo.";
 "„{}“ wurde nicht gelöscht." = "Brisanje »{}« ni uspelo.";
+"„{}“ wurde nicht installiert. {}" = "»{}« ni bilo nameščeno. {}";
 "„{}“ wurde nicht umbenannt." = "Preimenovanje »{}« ni uspelo.";
 "„{}“ übernehmen?" = "Želite prevzeti »{}«?";
 "„{}“: alle Git-Konflikte entschieden" = "»{}«: vsi konflikti Git odločeni";

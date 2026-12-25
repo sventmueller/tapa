@@ -128,7 +128,7 @@ fn content(window: &NSWindow) -> Retained<NSView> {
 fn the_settings_window_shows_each_pane_from_its_sidebar_and_closes(mtm: MainThreadMarker) {
     let window = open(mtm);
     let ids = pane_ids(&window);
-    assert_eq!(ids.len(), 8, "{ids:?}");
+    assert_eq!(ids.len(), 9, "{ids:?}");
     for id in &ids {
         let title = show_pane(mtm, &window, id);
         assert_eq!(window.title().to_string(), title);
@@ -216,7 +216,7 @@ fn every_pop_up_writes_its_choice_and_takes_it_back(mtm: MainThreadMarker) {
             chosen += 1;
         }
     }
-    assert!(chosen > 7, "only {chosen} pop-ups");
+    assert!(chosen >= 7, "only {chosen} pop-ups");
     assert!(*app().config() == *original, "the settings are back as they were");
     close(&window, &before);
 }

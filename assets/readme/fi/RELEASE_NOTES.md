@@ -1,7 +1,7 @@
-- Nykyisellä iPhone-apilla voit painaa Tapan päätteissä yksittäisiä näppäimiä, sijoittaa tekstiä ja keskeyttää ohjelmia Ctrl-C:llä. Kuva seuraa iCloudin kautta noin sekunnin viiveellä.
-- Päätteen sulkeminen iPhonessa sulkee sen nyt oikeasti, ja palautettu pääte avautuu siellä heti.
-- Vioittunut asetustiedosto ei enää palauta Tapaa oletusarvoihin, eikä Tapa enää korvaa omia asetuksiaan ja luetteloitaan, joita se ei pysty lukemaan.
-- Agentin työkalujen palauttamat kuvat, kuten näyttökuvat, näkyvät korttinsa alla ja avautuvat suurina.
-- Tallentaminen ei enää korvaa sitä, mitä toinen ohjelma, kuten agentti, kirjoitti samaan tiedostoon samalla hetkellä.
-- Git-määrityksissä asetettuja hookeja ei enää ajeta kansioissa, joihin et luota.
-- Tarkistettu Claude Code 2.1.357:n, Codex 0.180.0:n ja OpenCode 2.6.7:n kanssa.
+- Zedin laajennusgallerian teemat värittävät koko Tapan: ikkunan, sivupalkin, päätteen, agentit ja koodin. Asennat ne asetusten uudella Laajennukset-sivulla. Yksi teema voi olla käytössä sekä vaaleassa että tummassa ulkoasussa, tai teemapari vaihtuu macOS:n mukana.
+- Myös tiedostokuvakkeita voi asentaa galleriasta. Dangon jo lataamat sisällöt ovat Tapan käytössä ilman toista latausta, ja kumpikin appi säilyttää oman valintansa.
+- Sivupalkki ja sisältö voivat antaa työpöydän kuultaa läpi, ja kummallakin on oma liukusäädin, joka liikkuu yhden prosentin askelin.
+- Asetukset ovat selkeämmät: harvoin käytetyt arvot ovat nyt vain config.toml-tiedostossa.
+- Uudet tekoälyvälilehdet alkavat mallilla, ajattelun syvyydellä ja luvilla, jotka valitsit viimeksi.
+- Editorin kiinnitetyllä vierityksellä on kytkin, ja pääte ottaa huomioon, kumman puolen Optio-näppäimen olet valinnut.
+- Tarkistettu Claude Code 2.1.358:n, Codex 0.180.0:n ja OpenCode 2.6.7:n kanssa.

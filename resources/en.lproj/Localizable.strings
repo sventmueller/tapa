@@ -66,7 +66,9 @@
 "Aktivität" = "Activity";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Update the iPhone app to answer requests.";
 "Aktualisieren" = "Refresh";
+"Aktualisiert wird nur, wenn du es auslöst." = "Extensions are only updated when you ask for it.";
 "Alle Fenster zusammenführen" = "Merge All Windows";
+"Alle Inhalte" = "All Content";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "All conflicts resolved. Done finishes applying the stash.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "All conflicts resolved. Continue finishes the operation.";
 "Alle Tabs einblenden" = "Show All Tabs";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Run on the Server";
 "Auf dem Server ausführen …" = "Run on the Server…";
 "Auf dem Server ausführen?" = "Run on the server?";
+"Auf diesem Mac fehlt Git." = "Git is missing on this Mac.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "No server answers at this address. Is the dev server running?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "This page has no sign-in form, or it changed in the meantime.";
 "Auf {}" = "On {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Effort";
 "Aufzählung" = "Bulleted List";
 "Aus" = "Off";
+"Aus Git-Adresse installieren" = "Install from Git Address";
+"Aus Git-Adresse installieren …" = "Install from Git Address…";
+"Aus Ordner installieren …" = "Install from Folder…";
 "Aus dem Archiv holen" = "Unarchive";
+"Aus der Galerie" = "From the gallery";
 "Aus der Warteschlange nehmen" = "Remove from Queue";
+"Aus {}" = "From {}";
 "Aus {} Unterhaltungen gelernt." = "Learned from {} conversations.";
+"Aus {}, Stand {}" = "From {}, revision {}";
 "Ausblenden, wenn es den Fokus verliert" = "Hide when it loses focus";
 "Ausfüllen" = "Fill In";
 "Ausgabe ausklappen" = "Expand Output";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "When off, rows show no pencil and a workspace is renamed only from its row’s context menu.";
 "Ausschneiden" = "Cut";
 "Ausschnitt schließen" = "Close Excerpt";
+"Aussehen:" = "Look:";
 "Auswahl" = "Matcher";
 "Auswahl anhängen" = "Attach Selection";
 "Auswahl mit der Tastatur" = "Select with the Keyboard";
 "Auswahl sofort kopieren" = "Copy selection immediately";
 "Auswahl: {}" = "Selection: {}";
 "Auto" = "Auto";
+"Automatisch" = "Automatic";
 "Automatische Prüfung" = "Auto Review";
 "Automatisches Gedächtnis" = "Automatic memory";
+"Autor unbekannt" = "Author unknown";
 "Basis" = "Base";
 "Basis zeigen" = "Show Base";
 "Basis-Branch" = "Base Branch";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Reviewer finding";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Starts a new session in a new tab";
 "Bei GitHub anmelden" = "Sign In to GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "With this theme at most {} % take effect, otherwise text would be hard to read.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "For a development server you can trust the certificate until the app quits.";
 "Bei {} angemeldet." = "Signed in to {}.";
 "Beide" = "Both";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Ready · {}";
 "Bericht senden?" = "Send the report?";
 "Beschreibung" = "Description";
+"Beschädigt" = "Damaged";
 "Bild" = "Image";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Choose an image to insert into the document.";
 "Bild einfügen" = "Insert Image";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Image: {}";
 "Bilder aus dem Netz laden" = "Load Pictures from the Web";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Binary file: its differences cannot be shown as text.";
+"Bis dahin gelten die eigenen Symbole." = "Until then the app’s own icons are shown.";
+"Bis dahin gilt „Nativ“." = "Until then “Native” is used.";
 "Bisher" = "Current text";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame at End of Line";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Branch and Worktrees";
 "Branch wechseln oder anlegen" = "Switch or create a branch";
 "Branch wird gewechselt …" = "Switching branch…";
+"Braucht neuere App" = "Needs Newer App";
 "Breite: {}" = "Width: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Restore Code to Before This Message";
 "Code kopieren und öffnen" = "Copy Code and Open";
 "Code zurückgespult" = "Code Rewound";
+"Code, Chat und Terminal" = "Code, chat and terminal";
 "Codeblock" = "Code Block";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex needs a sign-in. Sign in in the terminal with “codex login”.";
 "Codex hat keine Ausgabestile mehr." = "Codex no longer has output styles.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} has no Copilot subscription";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Permission is missing for this.";
+"Dafür gibt es keine Erweiterung." = "There is no extension for that.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "To keep it running, run “loginctl enable-linger” there once.";
 "Daneben öffnen" = "Open to the Side";
 "Darstellung" = "View";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "The model declined to answer ({}).";
 "Das Modell hat die Antwort verweigert." = "The model declined to answer.";
 "Das Modell hat keine Nachricht geschrieben." = "The model wrote no message.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "The package was refused for security reasons: {}";
 "Das Programm hat sich beim Start beendet: {}" = "The program exited while starting: {}";
 "Das Programm hat sich ohne Meldung beendet." = "The program exited without a message.";
 "Das Programm ist nicht installiert." = "The program is not installed.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "The certificate of {} is invalid or not trusted, so the page doesn’t load.";
 "Das ist ein Ordner, keine Datei." = "This is a folder, not a file.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "That is not a key from OpenAI (sk-…) or Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "This is not a Git address that can be downloaded.";
 "Das kann der Vim-Modus nicht" = "Vim mode can’t do that";
 "Das kann diese App auf dem Mac nicht." = "This app on the Mac can’t do that.";
 "Das kann eine Weile dauern." = "This may take a while.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Files: {}";
 "Dateiliste:" = "File list:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "File names this Mac cannot tell apart";
+"Dateisymbole" = "File Icons";
 "Debug-Adapter" = "Debug adapter";
 "Debuggen" = "Debug";
+"Debugger" = "Debuggers";
 "Deine Nachricht: {}" = "Your message: {}";
 "Deine Änderungen behalten" = "Keep Your Changes";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "The folder is not trusted on the Mac yet.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "The server no longer runs this session.";
 "Der Server hat zu lange nicht geantwortet." = "The server took too long to respond.";
 "Der Server ist nicht erreichbar." = "The server cannot be reached.";
+"Der Server ist nicht erreichbar: {}" = "The server cannot be reached: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "The server does not know this command. Update the server.";
 "Der Server spricht eine andere Protokollversion als diese App." = "The server speaks a different protocol version than this app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "The state changed on the Mac. Please reload.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "The work of {} comes into {}. What the thread did not commit, the app commits on its branch first. You resolve conflicts afterwards as with any merge.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "The recording reached its maximum length.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "The output could not be saved: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "The extension’s description cannot be read: {}";
 "Die Beschreibung ist leer." = "The description is empty.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "the ChatGPT app or another Codex client already uses Remote Control on this Mac";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "The ChatGPT app or another Codex client is using Remote Control on this Mac, and OpenAI allows only one connection per Mac. Quit the ChatGPT app or turn off Remote Control there; Codex then connects by itself.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "The file does not write its profiles as [[profile]] tables; please change them in a text editor.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "The file comes from a newer version and stays unchanged.";
 "Die Datei wurde inzwischen außerhalb geändert." = "The file was changed elsewhere in the meantime.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "The files were changed after installation. Remove the extension and install it again.";
 "Die Eingabe des Modells war kein gültiges JSON." = "The model's input was not valid JSON.";
 "Die Einstellung ließ sich nicht sichern." = "The setting could not be saved.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "The settings file is not valid TOML and is left as it is: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "The file's encoding is unknown; it is never saved.";
 "Die Kopie von {} hält an" = "The copy of {} is paused";
 "Die Liste ist unvollständig oder veraltet. {}" = "The list is incomplete or out of date. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "The list comes from {} and shows the {} most popular. Search finds more.";
+"Die Liste kommt von {}." = "The list comes from {}.";
+"Die Liste wird geladen …" = "Loading the list…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "The answer's length limit cut the input off; nothing ran.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "The message could not be saved on this Mac, so it was not sent. Check the free space and send it again.";
 "Die Pipeline ist fehlgeschlagen." = "The pipeline failed.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "This file has very long lines, so it is open read-only, without syntax highlighting, folding or language server.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "This file is very large, so it is open read-only, without syntax highlighting, folding or language server.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "These files differ only in upper and lower case or in their Unicode form and are therefore missing from the copy: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "This extension needs a newer version of the app.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "This extension contains nothing that can be used here.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "This extension only contains things that are not used here: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "This extension is no longer installed.";
 "Diese OpenCode-Version kann das nicht." = "This version of OpenCode can't do that.";
 "Diese Programme laufen noch und werden beendet: {}" = "These programs are still running and will be ended: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "This source contains only the source code. Install the extension from the gallery.";
 "Diese Regel lässt sich hier nicht ändern." = "This rule can’t be changed here.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "This session has not started any background processes yet";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "This session has not started any subagents yet";
@@ -656,6 +690,7 @@
 "Diktat" = "Dictation";
 "Diktat beenden" = "Stop Dictation";
 "Diktat starten" = "Start Dictation";
+"Dokumentation" = "Documentation";
 "Doppelklick zum Umbenennen" = "Double-click to rename";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "{} files are gone there; the copy deletes them only once you confirm.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "There is no Trash there; deleting cannot be undone.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "You changed {} files yourself since then. Restore on the Mac to keep or overwrite them.";
 "Dunkel" = "Dark";
 "Dunkel:" = "Dark:";
+"Dunkles Theme:" = "Dark theme:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "With “{}”. In open files ⌘Z takes that back; the others are saved right away.";
 "Durchgesehen" = "Viewed";
 "Durchgestrichen" = "Strikethrough";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Custom agents";
 "Eigene Anweisungen" = "Custom Instructions";
 "Eigene Farben" = "Own colors";
+"Eigene Lizenz, siehe {}" = "Own license, see {}";
 "Eigene Nachrichten" = "Your messages";
 "Eigene Schrift" = "Own font";
 "Eigener Agent" = "Own Agent";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "A version is kept on every save and before another program changes the file.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "A question on the side that stays out of the conversation";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "A question on the side: the agent answers here, and neither the question nor the answer joins the conversation.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Another app is changing the extensions right now. Try again in a moment.";
 "Eine neuere Version ist da." = "A newer version is available.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Report a bug or an idea to Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Report a bug or an idea to OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "Collapse";
 "Einmal erlauben" = "Allow Once";
 "Einrückung für diese Datei ändern" = "Change the indentation of this file";
+"Einschalten" = "Turn On";
 "Einsetzen" = "Paste";
 "Einstellungen" = "Settings";
 "Einstellungen des Agenten" = "Agent Settings";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Settings files";
 "Einstellungsquellen" = "Settings sources";
 "Ende" = "End";
+"Entdecken" = "Discover";
 "Entfernen" = "Remove";
 "Entfernen …" = "Remove…";
 "Entfernter Arbeitsbereich" = "Remote Workspace";
 "Entfernter Rechner …" = "Remote Computer…";
+"Enthält: {}" = "Contains: {}";
 "Entscheidung" = "Decision";
 "Entschieden" = "Decided";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "It starts at commit {}, and Git switches to it right away.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Inherits from:";
 "Ereignis" = "Event";
 "Erlauben" = "Allow";
+"Erlaubnis widerrufen" = "Withdraw Permission";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Allows changes and safe commands and asks before anything irreversible.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Enables prompt jumps, command blocks and the folder of new sessions.";
+"Erneut fragen" = "Ask Again";
 "Erneut versuchen" = "Try Again";
 "Erreicht" = "Reached";
 "Erscheinungsbild:" = "Appearance:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Replaced with – editable before you allow it";
 "Erst wenn der Agent fertig ist." = "Only once the agent is done.";
 "Erst wenn {} fertig ist" = "Only once {} is done";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Expected is an address such as https://github.com/name/project.";
+"Erweiterungen" = "Extensions";
+"Erweiterungen suchen" = "Search extensions";
 "Es gibt dort schon eine Datei dieses Namens." = "A file with this name already exists there.";
 "Es gibt kein Profil „{}“." = "There is no profile “{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "There are no changes to write a message about.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Inherited from “{}”";
 "Geerbt: {}" = "Inherited: {}";
 "Gehe zu Zeile" = "Go to Line";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "The latest state of the project is downloaded. A package without a verified source can bring code of its own.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "Received {} instead of {}. Nothing was installed.";
 "Gelöscht und vorgemerkt" = "Deleted and staged";
 "Gelöscht, nicht vorgemerkt" = "Deleted, unstaged";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "No file access is possible right now. Your changes are not saved and stay in the editor.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Applies until the end of this session.";
 "Gilt für" = "Applies To";
 "Gilt für {}" = "Applies to {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Applies with the look “Native”; a theme brings its own terminal colors.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Show/Hide Git";
 "Git fehlt" = "Git Is Missing";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git refuses the repository because another user owns it (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Git then runs on the server, with the project’s configuration and hooks there. Allow this only for a server and folder you trust; another one asks again.";
 "Git meldet einen Fehler" = "Git Reports an Error";
+"Git meldet: {}" = "Git reports: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git starts only once you trust this folder.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git restores the state from before applying; your conflict resolutions so far are lost. The stash is kept.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git restores the state from before; the conflict resolutions you made so far are lost.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Pair Phone";
 "Handy koppeln …" = "Pair Phone…";
 "Header" = "Headers";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Strengthens pale text and icons until they are easy to read.";
 "Hell" = "Light";
 "Hell:" = "Light:";
+"Helles Theme:" = "Light theme:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Agent sessions in this folder appear here.";
+"Hier ist noch keine Erweiterung installiert." = "No extension is installed yet.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "There is no extension here: the file “extension.toml” is missing.";
 "Hilfe" = "Help";
 "Hintergrund" = "Background";
 "Hintergrundprozesse dieser Sitzung" = "Background Processes of This Session";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Ignore";
 "Ignorierte und versteckte Dateien zeigen" = "Show ignored and hidden files";
 "Ihre" = "Theirs";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Its themes, icons and other content will no longer be available.";
 "Im Bereich {}: {}" = "In Pane {}: {}";
 "Im Browser öffnen" = "Open in Browser";
 "Im Browser-Tab öffnen" = "Open in Browser Tab";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Open in Splat";
 "In Standardbrowser öffnen" = "Open in Default Browser";
 "In UTF-8 umwandeln (bisher {})" = "Convert to UTF-8 (now {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "“Increase contrast” is on in the accessibility settings of macOS, so everything stays opaque.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "“Reduce transparency” is on in the accessibility settings of macOS, so everything stays opaque.";
 "In den Papierkorb legen" = "Move to Trash";
 "In der Software Factory zeigen" = "Show in Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Puts it into the input without running it";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Table of Contents";
 "Inlay-Hinweise" = "Inlay Hints";
 "Inlay-Hinweise für {}" = "Inlay Hints for {}";
+"Installation abbrechen" = "Cancel Installation";
 "Installation fehlgeschlagen: {}" = "Installation failed: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Install the Claude Code CLI, for example with “curl -fsSL https://claude.ai/install.sh | bash”, then try again.";
 "Installiere …" = "Installing …";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "No API key for {}. Enter one in Settings under Dictation.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "No image pasted: “{}” runs on another computer, which does not know the path.";
 "Kein Git-Repository" = "No Git Repository";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Nothing in the extension can be read: {}";
 "Kein Kürzel" = "No shortcut";
 "Kein Link kopiert" = "No Link Copied";
 "Kein Modell" = "No Model";
@@ -1079,6 +1138,7 @@
 "Links" = "Left";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "The terminal does not open links of the kind “{}:”.";
 "Liste" = "List";
+"Lizenz unbekannt" = "License unknown";
 "Lizenz: MIT oder Apache 2.0" = "License: MIT or Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Revoke Sandbox Exceptions for This Thread";
 "Login-Shell" = "Login shell";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Connect to the iPhone App";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dictate with fn while Lowspeak is not running";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "With it, terminals and agents keep running on the machine when the connection or the app ends, and the iPhone reaches it even without a Mac. The program goes into your home folder there (~/.local/state) and starts by itself when needed.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Switch between light and dark with macOS";
 "Mit nicht versionierten Dateien" = "Include Untracked Files";
 "Mittel" = "Medium";
 "Modell" = "Model";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Name of the ChatGPT Subscription";
 "Name des Claude-Abos" = "Name of the Claude Subscription";
 "Name:" = "Name:";
+"Nativ" = "Native";
 "Navigation" = "Navigation";
 "Nein" = "No";
 "Neu" = "New";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Project (.mcp.json)";
 "Projekt bearbeiten" = "Edit Project";
 "Projektplan" = "Project plan";
+"Projektseite öffnen" = "Open Project Page";
 "Prompts und Lesezeichen" = "Prompts and Bookmarks";
 "Protokoll" = "Protocol";
 "Prozesse" = "Processes";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Font:";
 "Schriftgröße:" = "Font size:";
 "Schriftgrößen" = "Font Sizes";
+"Schwache Farben des Themes anheben" = "Strengthen weak colors of the theme";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Its changes will be lost. This can’t be undone.";
 "Seit dem letzten Commit gelöscht" = "Deleted since the last commit";
 "Seit dem letzten Commit geändert" = "Changed since the last commit";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Show/Hide Sidebar";
 "Seitenleiste einblenden" = "Show Sidebar";
 "Seitenleiste in neuen Fenstern zeigen" = "Show sidebar in new windows";
+"Seitenleisten und Leisten" = "Sidebars and bars";
 "Selbst eingeben …" = "Enter It Myself…";
 "Senden" = "Send";
 "Senden …" = "Send …";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "Session ID";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Turn skills on and off";
+"Slash-Befehle" = "Slash Commands";
+"Snippets" = "Snippets";
 "Software Factory" = "Software Factory";
 "Spalten" = "columns";
 "Spalten:" = "Columns:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Specification for Approval";
 "Sprache" = "Language";
 "Sprache:" = "Language:";
+"Sprachen" = "Languages";
 "Sprachserver" = "Language server";
 "Stabil" = "Stable";
 "Stand" = "State";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Search or enter address";
 "Suchen …" = "Find…";
 "Suchmaschine:" = "Search engine:";
+"Symbole:" = "Icons:";
 "Systemprompt" = "System prompt";
 "Systemwerkzeuge" = "System tools";
 "Systemwerkzeuge bei Bedarf" = "System tools on demand";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Clear Terminal";
 "Terminal: {}" = "Terminal: {}";
+"Terminalfarben" = "Terminal Colors";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminals and agents run on the computer ssh reaches this way; a copy on this Mac reads the files. Git and the project’s other programs run there once you allow it.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminals and agents running in the server there end. Its data on the machine is deleted, including the pairing with iCloud.";
 "Test" = "Test";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Text from a web page";
 "Text von {}" = "Text from {}";
 "Textmarker" = "Highlight";
+"Theme" = "Theme";
+"Theme:" = "Theme:";
+"Themes" = "Themes";
+"Themes aus der Galerie" = "Themes from the Gallery";
 "Thread öffnen" = "Open Thread";
 "Tiefgestellt" = "Subscript";
 "Tipp" = "Tip";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "In Settings under “Agent”, enter a provider with its key and choose a model, or set up Ollama or LM Studio.";
 "Transkribiere …" = "Transcribing…";
 "Transkription:" = "Transcription:";
+"Transparenz" = "Transparency";
 "Trennen" = "Disconnect";
 "Trennlinie" = "Horizontal Rule";
 "Trennlinie nach links" = "Move Divider Left";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "Out of date";
 "Verbieten" = "Deny";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Connect the server in the browser, then click “Reconnect” here.";
 "Verbinde mit {} …" = "Connecting to {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Version";
 "Version von der Platte laden" = "Load Version on Disk";
 "Version {}" = "Version {}";
+"Version {} braucht eine neuere App" = "Version {} needs a newer app";
+"Version {} verfügbar" = "Version {} available";
 "Version {} · {}" = "Version {} · {}";
 "Vertrauen" = "Trust";
 "Vertrauen entziehen" = "Revoke Trust";
 "Vertrauen vom iPhone entziehen" = "Revoke Trust Given from iPhone";
 "Vertraut" = "Trusted";
 "Verwaltet" = "Managed";
+"Verwenden" = "Use";
 "Verwerfen" = "Discard";
 "Verwerfen fehlgeschlagen" = "Discarding failed";
 "Verwerfen rückgängig" = "Undo Discard";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Declined by you.";
 "Von keinem Test ausgeführt" = "Not run by any test";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Not run by any test; the file has changed since";
+"Von {}" = "By {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Sign out of {}? Running sessions in all tabs end.";
 "Vor dem Schließen laufender Programme fragen" = "Ask before closing running programs";
 "Voreinstellung" = "Default";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "More Elements";
 "Weitere Ordner" = "Further folders";
 "Weitere anzeigen ({})" = "Show More ({})";
+"Weitere laden …" = "Get More…";
 "Weitere {} Zeilen zeigen" = "Show {} More Lines";
 "Weitersuchen" = "Find Next";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "It's unclear which provider to sign out of. Sign out with “opencode auth logout” in Terminal.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Running …";
 "Wird fortgesetzt …" = "Continuing…";
 "Wird gesucht …" = "Looking …";
+"Wird nicht verwendet: {}" = "Not used: {}";
 "Wirkung" = "Effect";
 "Wo arbeitet der neue Arbeitsbereich?" = "Where does the new workspace work?";
 "Wochenlimit" = "Weekly limit";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Worktrees";
 "Wort des Vorschlags übernehmen" = "Accept Word of Suggestion";
 "Wählbar in der config.toml" = "Chosen in config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Choose the extension’s folder. It contains the file “extension.toml”.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Choose a folder in iCloud Drive that your Macs share for the sync.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Choose a sign-in from Passwords in the field; the app fills it into the page’s form and doesn’t keep it.";
 "Zeichensatz laut .editorconfig: {}" = "Charset per .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "all projects";
 "angehalten" = "paused";
 "angehalten bei {} %" = "paused at {} %";
+"auch in {}" = "also in {}";
 "auf der Platte" = "on disk";
 "automatisch" = "automatic";
 "außerhalb" = "outside";
 "bearbeitet" = "edited";
 "beendet" = "ended";
+"beschädigt" = "damaged";
 "braucht Aufmerksamkeit" = "needs attention";
 "claude hat ohne Antwort aufgehört." = "claude stopped without an answer.";
 "claude im Terminal anmelden" = "Sign In with claude in Terminal";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn needs the Accessibility permission; macOS asks for it after the first dictation.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Hold fn and speak; a double tap dictates hands-free.";
 "fn-Taste:" = "fn key:";
+"führt Code aus" = "runs code";
 "gelöscht" = "deleted";
 "gerade eben" = "just now";
 "geschlossen" = "closed";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (not installed)  →";
 "{} % Kontext" = "{} % context";
 "{} % erledigt" = "{} % done";
+"{} % – Abbrechen" = "{} % – Cancel";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (Base ↔ Ours, Theirs)";
 "{} (Platte ↔ Editor)" = "{} (Disk ↔ Editor)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{} files changed.";
 "{} Dateien haben ungesicherte Änderungen." = "{} files have unsaved changes.";
 "{} Dateien wiederhergestellt, {} entfernt." = "{} files restored, {} removed.";
+"{} Downloads" = "{} downloads";
 "{} Installationen" = "{} installs";
 "{} Kommentare sind noch nicht gesendet." = "{} comments have not been sent yet.";
 "{} Konflikte sind noch offen." = "{} conflicts are still open.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} is done.";
 "{} ist leer." = "{} is empty.";
 "{} ist mehrfach belegt: {}" = "{} is bound more than once: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{} cannot be reached. This is the list as last loaded.";
 "{} ist nicht gestartet" = "{} has not started";
 "{} ist nicht installiert" = "{} is not installed";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} cannot be read and stays as it is, so that no installed version is lost.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} only starts in folders you trust. This folder can’t be trusted as a whole because it holds far more than a project; open the project folder itself.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} only starts in folders you trust: agents run commands and read the project's rules.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} only starts in a trusted workspace.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} still uses it, so it stays there.";
 "{} von {}" = "{} of {}";
 "{} von {} Tokens" = "{} of {} tokens";
 "{} von {} Tokens · {}" = "{} of {} tokens · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "“codex” is on the clipboard.";
 "„{}“" = "“{}”";
 "„{}“ auf dem Server löschen?" = "Delete “{}” on the server?";
+"„{}“ entfernen?" = "Remove “{}”?";
 "„{}“ enthält noch Konfliktmarken." = "“{}” still contains conflict markers.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "“{}” runs this command to install. Allow it?";
 "„{}“ geladen" = "“{}” downloaded";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "“{}” has printed nothing yet.";
 "„{}“ hat ungesicherte Änderungen." = "“{}” has unsaved changes.";
 "„{}“ in den Papierkorb legen?" = "Move “{}” to the Trash?";
+"„{}“ ist auf diesem Mac nicht installiert." = "“{}” is not installed on this Mac.";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” is not a valid branch name.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” is no variable like NAME=value.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” is no number from {} to {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "“{}” has since been changed elsewhere.";
 "„{}“ wurde nicht angelegt." = "“{}” was not created.";
 "„{}“ wurde nicht gelöscht." = "“{}” was not deleted.";
+"„{}“ wurde nicht installiert. {}" = "“{}” was not installed. {}";
 "„{}“ wurde nicht umbenannt." = "“{}” was not renamed.";
 "„{}“ übernehmen?" = "Take over “{}”?";
 "„{}“: alle Git-Konflikte entschieden" = "“{}”: all Git conflicts decided";

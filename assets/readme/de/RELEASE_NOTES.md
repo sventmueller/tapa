@@ -1,7 +1,7 @@
-- Mit der aktuellen iPhone-App drückst du in Tapas Terminals einzelne Tasten, fügst Text ein und brichst Programme mit Ctrl-C ab. Das Bild folgt über iCloud mit rund einer Sekunde Verzögerung.
-- Ein Terminal auf dem iPhone zu schließen, schließt es jetzt wirklich, und ein wiederhergestelltes Terminal öffnet sich dort sofort.
-- Eine beschädigte Einstellungsdatei setzt Tapa nicht mehr auf die Vorgaben zurück, und eigene Einstellungen und Listen, die Tapa nicht lesen kann, überschreibt es nicht mehr.
-- Bilder, die Werkzeuge eines Agenten zurückgeben, etwa Bildschirmfotos, erscheinen unter ihrer Karte und lassen sich groß öffnen.
-- Sichern überschreibt nicht mehr, was ein anderes Programm, etwa ein Agent, im selben Moment in dieselbe Datei geschrieben hat.
-- In einer Git-Konfiguration festgelegte Hooks laufen in Ordnern, denen du nicht vertraust, nicht mehr.
-- Geprüft mit Claude Code 2.1.357, Codex 0.180.0 und OpenCode 2.6.7.
+- Themes aus der Erweiterungsgalerie von Zed färben ganz Tapa: Fenster, Seitenleiste, Terminal, Agenten und Code. Du installierst sie in den Einstellungen auf der neuen Seite „Erweiterungen“. Ein Theme kann für Hell und Dunkel zugleich gelten, oder ein Paar wechselt mit macOS.
+- Auch Dateisymbole lassen sich aus der Galerie installieren. Was Dango schon geladen hat, steht in Tapa ohne zweiten Download bereit, und jede App behält ihre eigene Auswahl.
+- Seitenleiste und Inhalt können den Schreibtisch durchscheinen lassen, jeweils mit eigenem Regler in Schritten von einem Prozent.
+- Die Einstellungen sind aufgeräumter: Selten genutzte Werte stehen jetzt nur noch in der config.toml.
+- Neue KI-Tabs beginnen mit dem Modell, dem Aufwand und den Freigaben, die du zuletzt gewählt hast.
+- Sticky Scroll im Editor hat einen Schalter, und das Terminal beachtet, welche Seite der Wahltaste du gewählt hast.
+- Geprüft mit Claude Code 2.1.358, Codex 0.180.0 und OpenCode 2.6.7.

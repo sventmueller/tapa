@@ -511,7 +511,7 @@ pub(crate) fn show_field(ns_window: &NSWindow, look: Option<FieldLook>) {
         let image = if on {
             // A tinted image is drawn as it is, so it needs the size the toolbar gives its symbols.
             ide_ui_common::util::symbol_at(FIELD_SYMBOL, FieldLook::name(), ON_POINTS)
-                .map(|symbol| ide_ui_common::util::tinted(&symbol, &objc2_app_kit::NSColor::controlAccentColor()))
+                .map(|symbol| ide_ui_common::util::tinted(&symbol, &ide_ui_common::paint::accent()))
         } else {
             ide_ui_common::util::symbol(FIELD_SYMBOL, FieldLook::name())
         };

@@ -7,7 +7,7 @@ use ide_core::guarded;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, NSObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
-use objc2_app_kit::{NSAccessibility, NSButton, NSColor, NSControlSize, NSOpenPanel, NSSwitch, NSTextField};
+use objc2_app_kit::{NSAccessibility, NSButton, NSControlSize, NSOpenPanel, NSSwitch, NSTextField};
 use objc2_foundation::NSObjectProtocol;
 use splat_i18n::t;
 
@@ -87,9 +87,9 @@ impl SyncRow {
         let (text, warn) = term_config_sync::note(&term_config_sync::status(), available);
         note.setStringValue(&ns(&text));
         let color = if warn {
-            NSColor::systemRedColor()
+            ide_ui_common::paint::red()
         } else {
-            NSColor::secondaryLabelColor()
+            ide_ui_common::paint::text_muted()
         };
         note.setTextColor(Some(&color));
         layout::show(&note, !text.is_empty());

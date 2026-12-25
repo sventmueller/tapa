@@ -66,7 +66,9 @@
 "Aktivität" = "活動";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "請更新 iPhone 上的 App 以回覆請求。";
 "Aktualisieren" = "重新整理";
+"Aktualisiert wird nur, wenn du es auslöst." = "只有在你執行時才會更新。";
 "Alle Fenster zusammenführen" = "合併所有視窗";
+"Alle Inhalte" = "所有內容";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "已解決所有衝突。按「完成」即可完成套用儲藏。";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "已解決所有衝突。按「繼續」即可完成此操作。";
 "Alle Tabs einblenden" = "顯示所有標籤頁";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "在伺服器上執行";
 "Auf dem Server ausführen …" = "在伺服器上執行…";
 "Auf dem Server ausführen?" = "在伺服器上執行？";
+"Auf diesem Mac fehlt Git." = "這台 Mac 上沒有 Git。";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "此網址沒有伺服器回應。開發伺服器是否正在執行？";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "此網頁上沒有登入表單，或網頁在此期間已變更。";
 "Auf {}" = "在 {} 上";
@@ -166,9 +169,15 @@
 "Aufwand" = "思考深度";
 "Aufzählung" = "項目符號列表";
 "Aus" = "關閉";
+"Aus Git-Adresse installieren" = "從 Git 位址安裝";
+"Aus Git-Adresse installieren …" = "從 Git 位址安裝…";
+"Aus Ordner installieren …" = "從檔案夾安裝…";
 "Aus dem Archiv holen" = "取消封存";
+"Aus der Galerie" = "來自擴充功能庫";
 "Aus der Warteschlange nehmen" = "從佇列中移除";
+"Aus {}" = "來自 {}";
 "Aus {} Unterhaltungen gelernt." = "已從 {} 次對話中學習。";
+"Aus {}, Stand {}" = "來自 {}，修訂版本 {}";
 "Ausblenden, wenn es den Fokus verliert" = "失去焦點時隱藏";
 "Ausfüllen" = "填入";
 "Ausgabe ausklappen" = "展開輸出";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "關閉後，列中不顯示鉛筆，只能透過該列的快速鍵選單重新命名。";
 "Ausschneiden" = "剪下";
 "Ausschnitt schließen" = "關閉摘錄";
+"Aussehen:" = "樣式：";
 "Auswahl" = "比對器";
 "Auswahl anhängen" = "附加所選範圍";
 "Auswahl mit der Tastatur" = "使用鍵盤選取";
 "Auswahl sofort kopieren" = "立即拷貝所選內容";
 "Auswahl: {}" = "所選範圍：{}";
 "Auto" = "自動";
+"Automatisch" = "自動";
 "Automatische Prüfung" = "自動審查";
 "Automatisches Gedächtnis" = "自動記憶";
+"Autor unbekannt" = "作者不明";
 "Basis" = "基準";
 "Basis zeigen" = "顯示基準";
 "Basis-Branch" = "基準分支";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "審查者的發現";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "在新標籤頁中開始新的工作階段";
 "Bei GitHub anmelden" = "登入 GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "使用此佈景主題時最多 {}% 生效，否則文字會難以閱讀。";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "若是開發伺服器，你可以信任此憑證，直到結束 App 為止。";
 "Bei {} angemeldet." = "已登入 {}。";
 "Beide" = "兩側";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "就緒 · {}";
 "Bericht senden?" = "要傳送報告嗎？";
 "Beschreibung" = "描述";
+"Beschädigt" = "已損毀";
 "Bild" = "影像";
 "Bild auswählen, das in das Dokument eingefügt wird." = "選擇要插入文件的影像。";
 "Bild einfügen" = "插入影像";
@@ -242,6 +256,8 @@
 "Bild: {}" = "圖片：{}";
 "Bilder aus dem Netz laden" = "從網路載入影像";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "二進位檔案：無法以文字顯示其差異。";
+"Bis dahin gelten die eigenen Symbole." = "在此之前使用 App 本身的圖像。";
+"Bis dahin gilt „Nativ“." = "在此之前使用「原生」。";
 "Bisher" = "目前文字";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "在行尾顯示 Blame";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "分支和工作樹";
 "Branch wechseln oder anlegen" = "切換或建立分支";
 "Branch wird gewechselt …" = "正在切換分支…";
+"Braucht neuere App" = "需要較新版本的 App";
 "Breite: {}" = "寬度：{}";
 "Browser" = "瀏覽器";
 "Browser: {}" = "瀏覽器：{}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "將程式碼回溯到此訊息之前";
 "Code kopieren und öffnen" = "拷貝代碼並打開";
 "Code zurückgespult" = "已回溯程式碼";
+"Code, Chat und Terminal" = "程式碼、聊天和終端機";
 "Codeblock" = "程式碼區塊";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex 需要登入。請在終端機中使用「codex login」登入。";
 "Codex hat keine Ausgabestile mehr." = "Codex 不再有輸出樣式。";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot：{} 沒有 Copilot 訂閱";
 "Cursor" = "游標";
 "Dafür fehlt die Berechtigung." = "缺少執行此操作的權限。";
+"Dafür gibt es keine Erweiterung." = "沒有相應的擴充功能。";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "若要讓它繼續執行，請在那裡執行一次「loginctl enable-linger」。";
 "Daneben öffnen" = "在旁邊打開";
 "Darstellung" = "顯示方式";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "模型拒絕回答（{}）。";
 "Das Modell hat die Antwort verweigert." = "模型拒絕回答。";
 "Das Modell hat keine Nachricht geschrieben." = "模型沒有寫出任何訊息。";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "基於安全理由，套件已遭拒絕：{}";
 "Das Programm hat sich beim Start beendet: {}" = "程式在啟動時結束：{}";
 "Das Programm hat sich ohne Meldung beendet." = "程式已結束，沒有留下訊息。";
 "Das Programm ist nicht installiert." = "此程式未安裝。";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} 的憑證無效或不受信任，因此無法載入頁面。";
 "Das ist ein Ordner, keine Datei." = "這是檔案夾，而不是檔案。";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "這不是 OpenAI（sk-…）或 Groq（gsk_…）的金鑰。";
+"Das ist keine Git-Adresse, die sich laden lässt." = "這不是可下載的 Git 位址。";
 "Das kann der Vim-Modus nicht" = "Vim 模式無法執行此操作";
 "Das kann diese App auf dem Mac nicht." = "Mac 上的這個 App 無法執行此操作。";
 "Das kann eine Weile dauern." = "這可能需要一些時間。";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "檔案：{}";
 "Dateiliste:" = "檔案列表：";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "這台 Mac 無法區分的檔案名稱";
+"Dateisymbole" = "檔案圖像";
 "Debug-Adapter" = "除錯轉接器";
 "Debuggen" = "除錯";
+"Debugger" = "除錯工具";
 "Deine Nachricht: {}" = "你的訊息：{}";
 "Deine Änderungen behalten" = "保留你的變更";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "該檔案夾在 Mac 上尚未被信任。";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "伺服器已不再執行此工作階段。";
 "Der Server hat zu lange nicht geantwortet." = "伺服器回應時間過長。";
 "Der Server ist nicht erreichbar." = "無法連接伺服器。";
+"Der Server ist nicht erreichbar: {}" = "無法連接伺服器：{}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "伺服器無法識別此指令。請更新伺服器。";
 "Der Server spricht eine andere Protokollversion als diese App." = "伺服器使用的通訊協定版本與此 App 不同。";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Mac 上的狀態已變更。請重新載入。";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{} 的工作會併入 {}。對話尚未提交的內容，App 會先在其分支上提交。之後你可以像處理任何合併一樣解決衝突。";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "錄音已達最長時間。";
 "Die Ausgabe ließ sich nicht sichern: {}" = "無法儲存輸出：{}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "無法讀取擴充功能的說明：{}";
 "Die Beschreibung ist leer." = "描述是空的。";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT App 或另一個 Codex 用戶端已在此 Mac 上使用 Remote Control";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT App 或另一個 Codex 用戶端正在此 Mac 上使用 Remote Control，而 OpenAI 每台 Mac 只允許一個連線。請結束 ChatGPT App 或在其中關閉 Remote Control；之後 Codex 會自動連線。";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "此檔案未以 [[profile]] 表格寫入描述檔；請在文字編輯器中更改。";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "此檔案來自較新的版本，會保持不變。";
 "Die Datei wurde inzwischen außerhalb geändert." = "此檔案在此期間已在別處被修改。";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "檔案在安裝後已遭更改。請移除此擴充功能並重新安裝。";
 "Die Eingabe des Modells war kein gültiges JSON." = "模型的輸入不是有效的 JSON。";
 "Die Einstellung ließ sich nicht sichern." = "無法儲存此設定。";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "設定檔不是有效的 TOML，將維持不變：{}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "此檔案的編碼不明，永遠不會儲存。";
 "Die Kopie von {} hält an" = "{} 的副本已暫停";
 "Die Liste ist unvollständig oder veraltet. {}" = "列表不完整或已過時。{}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "此列表來自 {}，顯示最熱門的 {} 個。搜尋可找到更多。";
+"Die Liste kommt von {}." = "此列表來自 {}。";
+"Die Liste wird geladen …" = "正在載入列表…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "回答的長度上限截斷了輸入；沒有執行任何內容。";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "無法在此 Mac 上儲存訊息，因此訊息未傳送。請檢查可用空間，然後重新傳送。";
 "Die Pipeline ist fehlgeschlagen." = "管線失敗。";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "此檔案的行非常長，因此以唯讀方式開啟，不提供語法突顯、收合和語言伺服器。";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "此檔案非常大，因此以唯讀方式開啟，不提供語法突顯、收合和語言伺服器。";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "這些檔案僅在大小寫或 Unicode 形式上不同，因此不在副本中：{}";
+"Diese Erweiterung braucht eine neuere Version der App." = "此擴充功能需要較新版本的 App。";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "此擴充功能不含任何可在此使用的內容。";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "此擴充功能只包含在此不會使用的內容：{}。";
+"Diese Erweiterung ist nicht mehr installiert." = "此擴充功能已不再安裝。";
 "Diese OpenCode-Version kann das nicht." = "此版本的 OpenCode 無法執行此操作。";
 "Diese Programme laufen noch und werden beendet: {}" = "以下程式仍在執行，將被結束：{}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "此來源只包含原始碼。請從擴充功能庫安裝此擴充功能。";
 "Diese Regel lässt sich hier nicht ändern." = "無法在這裡更改此規則。";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "此工作階段尚未啟動任何背景程序";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "此工作階段尚未啟動任何子代理程式";
@@ -656,6 +690,7 @@
 "Diktat" = "聽寫";
 "Diktat beenden" = "停止聽寫";
 "Diktat starten" = "開始聽寫";
+"Dokumentation" = "文件";
 "Doppelklick zum Umbenennen" = "按兩下以重新命名";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "遠端缺少 {} 個檔案；只有在你確認後副本才會刪除它們。";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "那裡沒有垃圾桶；刪除無法還原。";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "自那時起你已自行變更了 {} 個檔案。請在 Mac 上回復，以保留或覆蓋它們。";
 "Dunkel" = "深色";
 "Dunkel:" = "深色：";
+"Dunkles Theme:" = "深色佈景主題：";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "取代為「{}」。在已打開的檔案中可用 ⌘Z 還原，其他檔案會立即儲存。";
 "Durchgesehen" = "已檢視";
 "Durchgestrichen" = "刪除線";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "自訂代理程式";
 "Eigene Anweisungen" = "自訂指示";
 "Eigene Farben" = "自訂顏色";
+"Eigene Lizenz, siehe {}" = "自訂授權條款，請參閱 {}";
 "Eigene Nachrichten" = "你的訊息";
 "Eigene Schrift" = "自訂字體";
 "Eigener Agent" = "內建代理程式";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "每次儲存時以及其他程式變更檔案之前都會建立一個版本。";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "不會進入對話內容的順便提問";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "順便提問：代理程式會在這裡回答，問題和回答都不會進入對話內容。";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "另一個 App 正在更改擴充功能。請稍後再試。";
 "Eine neuere Version ist da." = "有較新的版本可用。";
 "Einen Fehler oder eine Idee an Anthropic melden" = "向 Anthropic 回報錯誤或想法";
 "Einen Fehler oder eine Idee an OpenAI melden" = "向 OpenAI 回報錯誤或想法";
@@ -736,6 +774,7 @@
 "Einklappen" = "收合";
 "Einmal erlauben" = "允許一次";
 "Einrückung für diese Datei ändern" = "更改此檔案的縮排";
+"Einschalten" = "開啟";
 "Einsetzen" = "貼上";
 "Einstellungen" = "設定";
 "Einstellungen des Agenten" = "代理程式設定";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "設定檔案";
 "Einstellungsquellen" = "設定來源";
 "Ende" = "結束";
+"Entdecken" = "探索";
 "Entfernen" = "移除";
 "Entfernen …" = "移除…";
 "Entfernter Arbeitsbereich" = "遠端工作區";
 "Entfernter Rechner …" = "遠端電腦…";
+"Enthält: {}" = "包含：{}";
 "Entscheidung" = "判斷";
 "Entschieden" = "已決定";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "新分支會從提交 {} 開始，Git 會立即切換到該分支。";
@@ -760,8 +801,10 @@
 "Erbt von:" = "繼承自：";
 "Ereignis" = "事件";
 "Erlauben" = "允許";
+"Erlaubnis widerrufen" = "撤銷許可";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "允許更改和安全的指令，在無法復原的動作前詢問。";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "啟用提示符號跳轉、指令區塊和新工作階段的檔案夾。";
+"Erneut fragen" = "再次詢問";
 "Erneut versuchen" = "再試一次";
 "Erreicht" = "已達成";
 "Erscheinungsbild:" = "外觀：";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "取代為（允許前可編輯）";
 "Erst wenn der Agent fertig ist." = "要等到代理程式完成後。";
 "Erst wenn {} fertig ist" = "要等到 {} 完成後才能使用";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "應為類似 https://github.com/name/project 的位址。";
+"Erweiterungen" = "擴充功能";
+"Erweiterungen suchen" = "搜尋擴充功能";
 "Es gibt dort schon eine Datei dieses Namens." = "該位置已有同名的檔案。";
 "Es gibt kein Profil „{}“." = "沒有描述檔「{}」。";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "沒有可用來撰寫訊息的變更。";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "繼承自「{}」";
 "Geerbt: {}" = "繼承：{}";
 "Gehe zu Zeile" = "前往行";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "將下載專案的最新狀態。沒有經過驗證來源的套件可能帶有自己的程式碼。";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "收到的是 {}，而不是 {}。未安裝任何內容。";
 "Gelöscht und vorgemerkt" = "已刪除並暫存";
 "Gelöscht, nicht vorgemerkt" = "已刪除，未暫存";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "目前無法存取檔案。你的變更尚未儲存，仍保留在編輯器中。";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "在此工作階段結束前有效。";
 "Gilt für" = "適用於";
 "Gilt für {}" = "適用於 {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "在「原生」樣式下生效；佈景主題自帶終端機顏色。";
 "Git" = "Git";
 "Git ein-/ausblenden" = "顯示/隱藏 Git";
 "Git fehlt" = "缺少 Git";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git 拒絕此儲存庫，因為它屬於另一位使用者（safe.directory）。";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "之後 Git 會在伺服器上執行，使用那裡的專案設定和掛鉤。僅對你信任的伺服器和檔案夾允許此操作；其他伺服器或檔案夾會再次詢問。";
 "Git meldet einen Fehler" = "Git 回報錯誤";
+"Git meldet: {}" = "Git 回報：{}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "你信任此檔案夾後，Git 才會啟動。";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git 會還原到套用之前的狀態；你目前為止所做的衝突解決都會遺失。儲藏會保留。";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git 會還原到先前的狀態；你目前為止所做的衝突解決都會遺失。";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "配對手機";
 "Handy koppeln …" = "配對手機…";
 "Header" = "標頭";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "加強淺淡的文字和圖像，使其容易閱讀。";
 "Hell" = "淺色";
 "Hell:" = "淺色：";
+"Helles Theme:" = "淺色佈景主題：";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "此檔案夾中代理程式的工作階段會顯示在這裡。";
+"Hier ist noch keine Erweiterung installiert." = "尚未安裝任何擴充功能。";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "這裡沒有擴充功能：缺少檔案「extension.toml」。";
 "Hilfe" = "輔助說明";
 "Hintergrund" = "背景";
 "Hintergrundprozesse dieser Sitzung" = "此工作階段的背景程序";
@@ -926,6 +980,7 @@
 "Ignorieren" = "忽略";
 "Ignorierte und versteckte Dateien zeigen" = "顯示被忽略和隱藏的檔案";
 "Ihre" = "對方";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "之後其佈景主題、圖像和其他內容將無法再使用。";
 "Im Bereich {}: {}" = "在窗格 {} 中：{}";
 "Im Browser öffnen" = "在瀏覽器中打開";
 "Im Browser-Tab öffnen" = "在瀏覽器標籤頁中打開";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "在 Splat 中打開";
 "In Standardbrowser öffnen" = "在預設瀏覽器中打開";
 "In UTF-8 umwandeln (bisher {})" = "轉換為 UTF-8（目前為 {}）";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "macOS 輔助使用設定中的「增加對比」已開啟，因此所有內容保持不透明。";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "macOS 輔助使用設定中的「減少透明度」已開啟，因此所有內容保持不透明。";
 "In den Papierkorb legen" = "丟到垃圾桶";
 "In der Software Factory zeigen" = "在 Software Factory 中顯示";
 "In die Eingabe übernehmen, ohne es auszuführen" = "放入輸入欄位但不執行";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "目錄";
 "Inlay-Hinweise" = "內嵌提示";
 "Inlay-Hinweise für {}" = "{} 的內嵌提示";
+"Installation abbrechen" = "取消安裝";
 "Installation fehlgeschlagen: {}" = "安裝失敗：{}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "請安裝 Claude Code CLI，例如使用「curl -fsSL https://claude.ai/install.sh | bash」，然後再試一次。";
 "Installiere …" = "正在安裝…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "沒有 {} 的 API 金鑰。請在設定的「聽寫」中輸入。";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "未貼上影像：「{}」在另一部電腦上執行，該電腦無法辨識此路徑。";
 "Kein Git-Repository" = "沒有 Git 儲存庫";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "無法讀取擴充功能中的任何內容：{}";
 "Kein Kürzel" = "無快速鍵";
 "Kein Link kopiert" = "未拷貝連結";
 "Kein Modell" = "沒有模型";
@@ -1079,6 +1138,7 @@
 "Links" = "左側";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "終端機不會開啟「{}:」類型的連結。";
 "Liste" = "列表";
+"Lizenz unbekannt" = "授權條款不明";
 "Lizenz: MIT oder Apache 2.0" = "授權條款：MIT 或 Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "撤銷此對話的沙盒例外";
 "Login-Shell" = "登入 Shell";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "連接 iPhone App";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Lowspeak 未執行時，使用 fn 聽寫";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "有了它，即使連線或 App 結束，終端機和代理程式也會在那台電腦上繼續執行，而且 iPhone 不需要 Mac 也能連到它。程式會放在那台電腦上你的個人專屬檔案夾中（~/.local/state），並在需要時自動啟動。";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "跟隨 macOS 在淺色和深色之間切換";
 "Mit nicht versionierten Dateien" = "包含未追蹤的檔案";
 "Mittel" = "中";
 "Modell" = "模型";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "ChatGPT 訂閱名稱";
 "Name des Claude-Abos" = "Claude 訂閱名稱";
 "Name:" = "名稱：";
+"Nativ" = "原生";
 "Navigation" = "導覽";
 "Nein" = "否";
 "Neu" = "新";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "專案（.mcp.json）";
 "Projekt bearbeiten" = "編輯專案";
 "Projektplan" = "專案計畫";
+"Projektseite öffnen" = "打開專案網頁";
 "Prompts und Lesezeichen" = "提示符號與書籤";
 "Protokoll" = "通訊協定";
 "Prozesse" = "程序";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "字體：";
 "Schriftgröße:" = "字體大小：";
 "Schriftgrößen" = "字體大小";
+"Schwache Farben des Themes anheben" = "加強佈景主題中的淡色";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "其變更將會遺失。此操作無法還原。";
 "Seit dem letzten Commit gelöscht" = "自上次提交以來已刪除";
 "Seit dem letzten Commit geändert" = "自上次提交以來已修改";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "顯示／隱藏側邊欄";
 "Seitenleiste einblenden" = "顯示側邊欄";
 "Seitenleiste in neuen Fenstern zeigen" = "在新視窗中顯示側邊欄";
+"Seitenleisten und Leisten" = "側邊欄和各類列";
 "Selbst eingeben …" = "自行輸入…";
 "Senden" = "傳送";
 "Senden …" = "傳送…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "工作階段 ID";
 "Skills" = "技能";
 "Skills ein- und ausschalten" = "開啟或關閉技能";
+"Slash-Befehle" = "斜線指令";
+"Snippets" = "程式碼片段";
 "Software Factory" = "Software Factory";
 "Spalten" = "欄";
 "Spalten:" = "欄數：";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "待核准的規格";
 "Sprache" = "語言";
 "Sprache:" = "語言：";
+"Sprachen" = "語言";
 "Sprachserver" = "語言伺服器";
 "Stabil" = "穩定";
 "Stand" = "狀態";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "搜尋或輸入網址";
 "Suchen …" = "尋找…";
 "Suchmaschine:" = "搜尋引擎：";
+"Symbole:" = "圖像：";
 "Systemprompt" = "系統提示詞";
 "Systemwerkzeuge" = "系統工具";
 "Systemwerkzeuge bei Bedarf" = "按需載入的系統工具";
@@ -1551,6 +1620,7 @@
 "Terminal" = "終端機";
 "Terminal leeren" = "清除終端機";
 "Terminal: {}" = "終端機：{}";
+"Terminalfarben" = "終端機顏色";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "終端機和代理程式在 ssh 以此方式連線的電腦上執行;檔案由這台 Mac 上的副本讀取。Git 和專案的其他程式在你允許後於該處執行。";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "在那裡的伺服器中執行的終端機和代理程式會結束。它在那台電腦上的資料會被刪除，包括與 iCloud 的配對。";
 "Test" = "測試";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "來自網頁的文字";
 "Text von {}" = "來自 {} 的文字";
 "Textmarker" = "醒目標示";
+"Theme" = "佈景主題";
+"Theme:" = "佈景主題：";
+"Themes" = "佈景主題";
+"Themes aus der Galerie" = "擴充功能庫中的佈景主題";
 "Thread öffnen" = "打開對話";
 "Tiefgestellt" = "下標";
 "Tipp" = "提示";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "請在「設定」的「代理程式」中輸入供應商及其金鑰並選擇模型，或設定 Ollama 或 LM Studio。";
 "Transkribiere …" = "正在轉錄…";
 "Transkription:" = "轉錄：";
+"Transparenz" = "透明度";
 "Trennen" = "中斷連線";
 "Trennlinie" = "分隔線";
 "Trennlinie nach links" = "將分隔線向左移";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "選取";
 "VISUELL BLOCK" = "選取 區塊";
 "VISUELL ZEILE" = "選取 行";
+"Veraltet" = "已過時";
 "Verbieten" = "拒絕";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "請在瀏覽器中連接伺服器，然後在此按一下「重新連線」。";
 "Verbinde mit {} …" = "正在連線到 {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "版本";
 "Version von der Platte laden" = "載入磁碟上的版本";
 "Version {}" = "版本 {}";
+"Version {} braucht eine neuere App" = "版本 {} 需要較新版本的 App";
+"Version {} verfügbar" = "版本 {} 可供使用";
 "Version {} · {}" = "版本 {} · {}";
 "Vertrauen" = "信任";
 "Vertrauen entziehen" = "撤銷信任";
 "Vertrauen vom iPhone entziehen" = "撤銷來自 iPhone 的信任";
 "Vertraut" = "受信任";
 "Verwaltet" = "受管理";
+"Verwenden" = "使用";
 "Verwerfen" = "捨棄";
 "Verwerfen fehlgeschlagen" = "捨棄失敗";
 "Verwerfen rückgängig" = "還原捨棄";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "已被你拒絕。";
 "Von keinem Test ausgeführt" = "未被任何測試執行";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "未被任何測試執行；此後檔案已變更";
+"Von {}" = "作者：{}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "要從 {} 登出嗎？所有標籤頁中正在執行的工作階段都會結束。";
 "Vor dem Schließen laufender Programme fragen" = "關閉執行中的程式前先詢問";
 "Voreinstellung" = "預設";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "更多項目";
 "Weitere Ordner" = "其他檔案夾";
 "Weitere anzeigen ({})" = "顯示更多（{}）";
+"Weitere laden …" = "取得更多…";
 "Weitere {} Zeilen zeigen" = "再顯示 {} 行";
 "Weitersuchen" = "尋找下一個";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "不清楚要登出哪個供應商。請在「終端機」中使用「opencode auth logout」登出。";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "正在執行…";
 "Wird fortgesetzt …" = "正在繼續…";
 "Wird gesucht …" = "正在尋找 …";
+"Wird nicht verwendet: {}" = "未使用：{}";
 "Wirkung" = "作用";
 "Wo arbeitet der neue Arbeitsbereich?" = "新工作區在哪裡工作?";
 "Wochenlimit" = "每週限額";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "工作樹";
 "Wort des Vorschlags übernehmen" = "接受建議中的單字";
 "Wählbar in der config.toml" = "可在 config.toml 中選擇";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "選擇擴充功能的檔案夾。其中包含檔案「extension.toml」。";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "選擇一個 iCloud 雲碟中的檔案夾，供你的各部 Mac 共享以進行同步。";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "在欄位中從「密碼」App 選擇登入資訊；App 會將其填入網頁的表單，且不會保留。";
 "Zeichensatz laut .editorconfig: {}" = "依 .editorconfig 的字元集：{}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "所有專案";
 "angehalten" = "已暫停";
 "angehalten bei {} %" = "已在 {} % 暫停";
+"auch in {}" = "{} 中也有";
 "auf der Platte" = "磁碟上";
 "automatisch" = "自動";
 "außerhalb" = "上下文外";
 "bearbeitet" = "已編輯";
 "beendet" = "已結束";
+"beschädigt" = "已損毀";
 "braucht Aufmerksamkeit" = "需要注意";
 "claude hat ohne Antwort aufgehört." = "claude 未回應就停止了。";
 "claude im Terminal anmelden" = "在終端機中使用 claude 登入";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn 需要輔助使用權限；macOS 會在第一次聽寫後要求此權限。";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "按住 fn 並說話；快速按兩下可免持聽寫。";
 "fn-Taste:" = "fn 鍵：";
+"führt Code aus" = "會執行程式碼";
 "gelöscht" = "已刪除";
 "gerade eben" = "剛剛";
 "geschlossen" = "已關閉";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (未安裝)  →";
 "{} % Kontext" = "上下文 {}%";
 "{} % erledigt" = "已完成 {} %";
+"{} % – Abbrechen" = "{}% – 取消";
 "{} (+{})" = "{}（+{}）";
 "{} (Basis ↔ Unsere, Ihre)" = "{}（基準 ↔ 我方、對方）";
 "{} (Platte ↔ Editor)" = "{}（磁碟 ↔ 編輯器）";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "已修改 {} 個檔案。";
 "{} Dateien haben ungesicherte Änderungen." = "{} 個檔案有未儲存的變更。";
 "{} Dateien wiederhergestellt, {} entfernt." = "已復原 {} 個檔案，移除 {} 個。";
+"{} Downloads" = "{} 次下載";
 "{} Installationen" = "{} 次安裝";
 "{} Kommentare sind noch nicht gesendet." = "有 {} 則註解尚未傳送。";
 "{} Konflikte sind noch offen." = "仍有 {} 個衝突未解決。";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} 已完成。";
 "{} ist leer." = "{} 是空的。";
 "{} ist mehrfach belegt: {}" = "{}已被重複指定：{}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "無法連接 {}。這是上次載入的列表。";
 "{} ist nicht gestartet" = "{} 尚未啟動";
 "{} ist nicht installiert" = "{} 未安裝";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "無法讀取 {}，它會保持原樣，以免遺失任何已安裝的版本。";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} 只會在你信任的檔案夾中啟動。此檔案夾包含的內容遠不止一個專案，因此無法整體信任；請直接打開專案檔案夾。";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} 只會在你信任的檔案夾中啟動：代理程式會執行指令並讀取專案的規則。";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} 僅在受信任的工作區中啟動。";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} 仍在使用它，因此在那裡會保留。";
 "{} von {}" = "第 {} 個，共 {} 個";
 "{} von {} Tokens" = "{}/{} Token";
 "{} von {} Tokens · {}" = "{}/{} Token · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "「codex」已在剪貼板中。";
 "„{}“" = "「{}」";
 "„{}“ auf dem Server löschen?" = "要刪除伺服器上的「{}」嗎？";
+"„{}“ entfernen?" = "要移除「{}」嗎？";
 "„{}“ enthält noch Konfliktmarken." = "「{}」仍包含衝突標記。";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "「{}」會執行此指令進行安裝。要允許嗎？";
 "„{}“ geladen" = "已下載「{}」";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "「{}」尚未輸出任何內容。";
 "„{}“ hat ungesicherte Änderungen." = "「{}」有未儲存的變更。";
 "„{}“ in den Papierkorb legen?" = "要將「{}」丟到垃圾桶嗎？";
+"„{}“ ist auf diesem Mac nicht installiert." = "這台 Mac 上未安裝「{}」。";
 "„{}“ ist kein gültiger Branch-Name." = "「{}」不是有效的分支名稱。";
 "„{}“ ist keine Variable wie NAME=Wert." = "「{}」不是像 NAME=值 這樣的變數。";
 "„{}“ ist keine Zahl von {} bis {}." = "「{}」不是介於 {} 到 {} 之間的數字。";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "「{}」在此期間已在別處被修改。";
 "„{}“ wurde nicht angelegt." = "未建立「{}」。";
 "„{}“ wurde nicht gelöscht." = "未刪除「{}」。";
+"„{}“ wurde nicht installiert. {}" = "未安裝「{}」。{}";
 "„{}“ wurde nicht umbenannt." = "未重新命名「{}」。";
 "„{}“ übernehmen?" = "要整合「{}」嗎？";
 "„{}“: alle Git-Konflikte entschieden" = "「{}」：所有 Git 衝突皆已決定";

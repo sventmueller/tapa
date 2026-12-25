@@ -17,6 +17,10 @@ use crate::state::{app, try_app};
 struct AppHost;
 
 impl term_ui_settings::Host for AppHost {
+    fn extensions(&self) -> Rc<ide_ui_extensions::State> {
+        Rc::clone(&app().extensions)
+    }
+
     fn config(&self) -> Rc<Config> {
         app().config()
     }

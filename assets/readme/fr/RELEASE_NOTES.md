@@ -1,7 +1,7 @@
-- Avec l’app iPhone actuelle, vous appuyez sur des touches isolées dans les terminaux de Tapa, collez du texte et arrêtez des programmes avec Ctrl-C. L’affichage suit par iCloud avec environ une seconde de décalage.
-- Fermer un terminal sur l’iPhone le ferme désormais vraiment, et un terminal restauré s’y ouvre aussitôt.
-- Un fichier de réglages endommagé ne ramène plus Tapa aux valeurs par défaut, et Tapa n’écrase plus ses propres réglages et listes qu’il ne peut pas lire.
-- Les images renvoyées par les outils d’un agent, comme des captures d’écran, apparaissent sous leur carte et s’ouvrent en grand.
-- L’enregistrement n’écrase plus ce qu’un autre programme, par exemple un agent, a écrit au même moment dans le même fichier.
-- Les hooks définis dans une configuration Git ne s’exécutent plus dans les dossiers auxquels vous ne faites pas confiance.
-- Vérifié avec Claude Code 2.1.357, Codex 0.180.0 et OpenCode 2.6.7.
+- Les thèmes de la galerie d’extensions de Zed colorent tout Tapa : fenêtre, barre latérale, terminal, agents et code. Vous les installez sur la nouvelle page « Extensions » des réglages. Un même thème peut servir en clair et en sombre, ou une paire alterne avec macOS.
+- Les icônes de fichiers s’installent aussi depuis la galerie. Ce que Dango a déjà téléchargé est disponible dans Tapa sans second téléchargement, et chaque app garde son propre choix.
+- La barre latérale et le contenu peuvent laisser transparaître le bureau, chacun avec son propre curseur par pas d’un pour cent.
+- Les réglages sont mieux rangés : les valeurs rarement utilisées ne se trouvent plus que dans config.toml.
+- Les nouveaux onglets IA démarrent avec le modèle, le niveau de réflexion et les autorisations que vous avez choisis en dernier.
+- Le défilement épinglé de l’éditeur a un interrupteur, et le terminal respecte le côté de la touche Option que vous avez choisi.
+- Vérifié avec Claude Code 2.1.358, Codex 0.180.0 et OpenCode 2.6.7.

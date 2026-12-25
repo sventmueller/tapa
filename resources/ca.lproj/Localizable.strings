@@ -66,7 +66,9 @@
 "Aktivität" = "Activitat";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Actualitza l’app de l’iPhone per respondre sol·licituds.";
 "Aktualisieren" = "Actualitza";
+"Aktualisiert wird nur, wenn du es auslöst." = "Les extensions només s’actualitzen quan tu ho demanes.";
 "Alle Fenster zusammenführen" = "Fusiona totes les finestres";
+"Alle Inhalte" = "Tot el contingut";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "S’han resolt tots els conflictes. “Fet” acaba d’aplicar l’stash.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "S’han resolt tots els conflictes. “Continua” acaba l’operació.";
 "Alle Tabs einblenden" = "Mostra totes les pestanyes";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Executa al servidor";
 "Auf dem Server ausführen …" = "Executa al servidor…";
 "Auf dem Server ausführen?" = "Executar al servidor?";
+"Auf diesem Mac fehlt Git." = "Falta Git en aquest Mac.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "No respon cap servidor en aquesta adreça. El servidor de desenvolupament està en marxa?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "En aquesta pàgina no hi ha cap formulari d’inici de sessió, o bé ha canviat mentrestant.";
 "Auf {}" = "A la branca {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Raonament";
 "Aufzählung" = "Llista amb vinyetes";
 "Aus" = "Desactivat";
+"Aus Git-Adresse installieren" = "Instal·la des d’una adreça Git";
+"Aus Git-Adresse installieren …" = "Instal·la des d’una adreça Git…";
+"Aus Ordner installieren …" = "Instal·la des d’una carpeta…";
 "Aus dem Archiv holen" = "Desarxiva";
+"Aus der Galerie" = "De la galeria";
 "Aus der Warteschlange nehmen" = "Elimina de la cua";
+"Aus {}" = "De {}";
 "Aus {} Unterhaltungen gelernt." = "Ha après de {} converses.";
+"Aus {}, Stand {}" = "De {}, revisió {}";
 "Ausblenden, wenn es den Fokus verliert" = "Amaga quan perd el focus";
 "Ausfüllen" = "Emplena";
 "Ausgabe ausklappen" = "Desplegar la sortida";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Si està desactivat, la fila no mostra el llapis i el nom només es canvia des del menú contextual de la fila.";
 "Ausschneiden" = "Retallar";
 "Ausschnitt schließen" = "Tanca l’extracte";
+"Aussehen:" = "Estil:";
 "Auswahl" = "Patró";
 "Auswahl anhängen" = "Adjunta la selecció";
 "Auswahl mit der Tastatur" = "Seleccionar amb el teclat";
 "Auswahl sofort kopieren" = "Copiar la selecció immediatament";
 "Auswahl: {}" = "Selecció: {}";
 "Auto" = "Automàtic";
+"Automatisch" = "Automàtica";
 "Automatische Prüfung" = "Revisió automàtica";
 "Automatisches Gedächtnis" = "Memòria automàtica";
+"Autor unbekannt" = "Autor desconegut";
 "Basis" = "Base";
 "Basis zeigen" = "Mostra la base";
 "Basis-Branch" = "Branca base";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Troballa del revisor";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Inicia una sessió nova en una pestanya nova";
 "Bei GitHub anmelden" = "Inicia la sessió a GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Amb aquest tema s’aplica com a màxim un {} %; si no, el text es llegiria malament.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Si és un servidor de desenvolupament, pots confiar en el certificat fins que surtis de l’app.";
 "Bei {} angemeldet." = "S’ha iniciat la sessió a {}.";
 "Beide" = "Totes dues";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "A punt · {}";
 "Bericht senden?" = "Vols enviar l’informe?";
 "Beschreibung" = "Descripció";
+"Beschädigt" = "Malmesa";
 "Bild" = "Imatge";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Tria una imatge per inserir-la al document.";
 "Bild einfügen" = "Insereix una imatge";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Imatge: {}";
 "Bilder aus dem Netz laden" = "Carrega les imatges del web";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Fitxer binari: les diferències no es poden mostrar com a text.";
+"Bis dahin gelten die eigenen Symbole." = "Fins llavors es mostren les icones de l’app.";
+"Bis dahin gilt „Nativ“." = "Fins llavors s’utilitza “Natiu”.";
 "Bisher" = "Text actual";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame al final de la línia";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Branca i worktrees";
 "Branch wechseln oder anlegen" = "Canvia de branca o crea’n una";
 "Branch wird gewechselt …" = "Canviant de branca…";
+"Braucht neuere App" = "Cal una app més nova";
 "Breite: {}" = "Amplada: {}";
 "Browser" = "Navegador";
 "Browser: {}" = "Navegador: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Restaura el codi d’abans d’aquest missatge";
 "Code kopieren und öffnen" = "Copia el codi i obre";
 "Code zurückgespult" = "S’ha retrocedit el codi";
+"Code, Chat und Terminal" = "Codi, xat i terminal";
 "Codeblock" = "Bloc de codi";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex necessita un inici de sessió. Inicia la sessió al terminal amb “codex login”.";
 "Codex hat keine Ausgabestile mehr." = "Codex ja no té estils de sortida.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} no té subscripció a Copilot";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Falta el permís necessari.";
+"Dafür gibt es keine Erweiterung." = "No hi ha cap extensió per a això.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Perquè continuï funcionant, executa-hi una vegada “loginctl enable-linger”.";
 "Daneben öffnen" = "Obre al costat";
 "Darstellung" = "Visualització";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "El model s’ha negat a respondre ({}).";
 "Das Modell hat die Antwort verweigert." = "El model s’ha negat a respondre.";
 "Das Modell hat keine Nachricht geschrieben." = "El model no ha escrit cap missatge.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "El paquet s’ha rebutjat per motius de seguretat: {}";
 "Das Programm hat sich beim Start beendet: {}" = "El programa s’ha aturat en iniciar-se: {}";
 "Das Programm hat sich ohne Meldung beendet." = "El programa s’ha aturat sense cap missatge.";
 "Das Programm ist nicht installiert." = "El programa no està instal·lat.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "El certificat del servidor {} no és vàlid o no és de confiança; per això la pàgina no es carrega.";
 "Das ist ein Ordner, keine Datei." = "Això és una carpeta, no un fitxer.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Això no és una clau d’OpenAI (sk-…) ni de Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Aquesta no és una adreça Git que es pugui baixar.";
 "Das kann der Vim-Modus nicht" = "El mode Vim no pot fer això";
 "Das kann diese App auf dem Mac nicht." = "Aquesta app del Mac no ho pot fer.";
 "Das kann eine Weile dauern." = "Això pot trigar una estona.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Fitxers: {}";
 "Dateiliste:" = "Llista de fitxers:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Noms de fitxer que aquest Mac no distingeix";
+"Dateisymbole" = "Icones de fitxer";
 "Debug-Adapter" = "Adaptador de depuració";
 "Debuggen" = "Depura";
+"Debugger" = "Depuradors";
 "Deine Nachricht: {}" = "El teu missatge: {}";
 "Deine Änderungen behalten" = "Conserva els teus canvis";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Encara no confies en la carpeta al Mac.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "El servidor ja no executa aquesta sessió.";
 "Der Server hat zu lange nicht geantwortet." = "El servidor ha trigat massa a respondre.";
 "Der Server ist nicht erreichbar." = "No es pot accedir al servidor.";
+"Der Server ist nicht erreichbar: {}" = "No es pot accedir al servidor: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "El servidor no coneix aquesta ordre. Actualitza el servidor.";
 "Der Server spricht eine andere Protokollversion als diese App." = "El servidor utilitza una versió del protocol diferent de la d’aquesta app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "L’estat ha canviat al Mac. Torna a carregar.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "La feina de la branca {} s’incorpora a {}. Abans, l’app fa commit a la branca del fil de tot el que el fil no hi hagi inclòs en cap commit. Després, resols els conflictes com en qualsevol fusió.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "La gravació ha arribat a la durada màxima.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "No s’ha pogut desar la sortida: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "No es pot llegir la descripció de l’extensió: {}";
 "Die Beschreibung ist leer." = "La descripció és buida.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "l’app ChatGPT o un altre client de Codex ja fa servir Remote Control en aquest Mac";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "L’app ChatGPT o un altre client de Codex fa servir Remote Control en aquest Mac, i OpenAI només permet una connexió per Mac. Surt de l’app ChatGPT o desactiva-hi Remote Control; després Codex es connecta tot sol.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "El fitxer no escriu els perfils com a taules [[profile]]; modifica’ls en un editor de text.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "El fitxer és d’una versió més nova i no es modificarà.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Mentrestant, el fitxer s’ha modificat en un altre lloc.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "Els fitxers s’han modificat després de la instal·lació. Elimina l’extensió i torna‑la a instal·lar.";
 "Die Eingabe des Modells war kein gültiges JSON." = "L’entrada del model no era un JSON vàlid.";
 "Die Einstellung ließ sich nicht sichern." = "No s’ha pogut desar la configuració.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "El fitxer de configuració no és un TOML vàlid i es deixa tal com és: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "La codificació del fitxer és desconeguda; no es desa mai.";
 "Die Kopie von {} hält an" = "La còpia de {} està en pausa";
 "Die Liste ist unvollständig oder veraltet. {}" = "La llista és incompleta o està desactualitzada. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "La llista prové de {} i mostra les {} extensions més populars. La cerca en troba més.";
+"Die Liste kommt von {}." = "La llista prové de {}.";
+"Die Liste wird geladen …" = "S’està carregant la llista…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "El límit de longitud de la resposta ha tallat l’entrada; no s’ha executat res.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "No s’ha pogut desar el missatge en aquest Mac; per això no s’ha enviat. Comprova l’espai lliure i torna a enviar el missatge.";
 "Die Pipeline ist fehlgeschlagen." = "El pipeline ha fallat.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Aquest fitxer té línies molt llargues i per això s’ha obert només de lectura, sense ressaltat de sintaxi, plegat ni servidor de llenguatge.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Aquest fitxer és molt gran i per això s’ha obert només de lectura, sense ressaltat de sintaxi, plegat ni servidor de llenguatge.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Aquests fitxers només es diferencien en majúscules i minúscules o en la forma Unicode i per això falten a la còpia: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Aquesta extensió necessita una versió més nova de l’app.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Aquesta extensió no conté res que es pugui utilitzar aquí.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Aquesta extensió només conté elements que aquí no s’utilitzen: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Aquesta extensió ja no està instal·lada.";
 "Diese OpenCode-Version kann das nicht." = "Aquesta versió d’OpenCode no pot fer això.";
 "Diese Programme laufen noch und werden beendet: {}" = "Aquests programes encara s’estan executant i es tancaran: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Aquesta font només conté el codi font. Instal·la l’extensió des de la galeria.";
 "Diese Regel lässt sich hier nicht ändern." = "Aquesta regla no es pot canviar aquí.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Aquesta sessió encara no ha iniciat cap procés en segon pla";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Aquesta sessió encara no ha iniciat cap subagent";
@@ -656,6 +690,7 @@
 "Diktat" = "Dictat";
 "Diktat beenden" = "Atura el dictat";
 "Diktat starten" = "Inicia el dictat";
+"Dokumentation" = "Documentació";
 "Doppelklick zum Umbenennen" = "Fes doble clic per canviar el nom";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Allà falten {} fitxers; la còpia només els elimina quan ho confirmis.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Allà no hi ha paperera; l’eliminació no es pot desfer.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "Des d’aleshores has canviat {} fitxers tu mateix. Restaura al Mac per conservar-los o sobreescriure’ls.";
 "Dunkel" = "Fosc";
 "Dunkel:" = "Fosc:";
+"Dunkles Theme:" = "Tema fosc:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Per “{}”. Als fitxers oberts, ⌘Z ho desfà; els altres es desen de seguida.";
 "Durchgesehen" = "Vist";
 "Durchgestrichen" = "Ratllat";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Agents personalitzats";
 "Eigene Anweisungen" = "Instruccions pròpies";
 "Eigene Farben" = "Colors propis";
+"Eigene Lizenz, siehe {}" = "Llicència pròpia, consulta {}";
 "Eigene Nachrichten" = "Els teus missatges";
 "Eigene Schrift" = "Tipus de lletra propi";
 "Eigener Agent" = "Agent propi";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Es desa una versió cada vegada que deses i abans que un altre programa canviï el fitxer.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Una pregunta al marge que no entra a la conversa";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Una pregunta al marge: l’agent respon aquí, i ni la pregunta ni la resposta entren a la conversa.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Una altra app està modificant les extensions ara mateix. Torna‑ho a provar d’aquí a un moment.";
 "Eine neuere Version ist da." = "Hi ha una versió més nova.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Informa Anthropic d’un error o d’una idea";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Informa OpenAI d’un error o d’una idea";
@@ -736,6 +774,7 @@
 "Einklappen" = "Contreu";
 "Einmal erlauben" = "Permet una vegada";
 "Einrückung für diese Datei ändern" = "Canvia el sagnat d’aquest fitxer";
+"Einschalten" = "Activa";
 "Einsetzen" = "Enganxar";
 "Einstellungen" = "Configuració";
 "Einstellungen des Agenten" = "Configuració de l’agent";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Fitxers de configuració";
 "Einstellungsquellen" = "Orígens de la configuració";
 "Ende" = "Fi";
+"Entdecken" = "Descobreix";
 "Entfernen" = "Elimina";
 "Entfernen …" = "Elimina…";
 "Entfernter Arbeitsbereich" = "Espai de treball remot";
 "Entfernter Rechner …" = "Ordinador remot…";
+"Enthält: {}" = "Conté: {}";
 "Entscheidung" = "Decisió";
 "Entschieden" = "Decidit";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Comença al commit {}, i Git hi canvia immediatament.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Hereta de:";
 "Ereignis" = "Esdeveniment";
 "Erlauben" = "Permet";
+"Erlaubnis widerrufen" = "Revoca el permís";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Permet canvis i ordres segures, i pregunta abans de res irreversible.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Permet saltar entre prompts, els blocs d’ordres i la carpeta de les sessions noves.";
+"Erneut fragen" = "Torna‑ho a preguntar";
 "Erneut versuchen" = "Torna‑ho a provar";
 "Erreicht" = "Assolit";
 "Erscheinungsbild:" = "Aparença:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Es substitueix per – editable abans de permetre‑ho";
 "Erst wenn der Agent fertig ist." = "Només quan l’agent hagi acabat.";
 "Erst wenn {} fertig ist" = "Només quan {} hagi acabat";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "S’espera una adreça com https://github.com/nom/projecte.";
+"Erweiterungen" = "Extensions";
+"Erweiterungen suchen" = "Cerca extensions";
 "Es gibt dort schon eine Datei dieses Namens." = "Ja hi ha un fitxer amb aquest nom en aquesta ubicació.";
 "Es gibt kein Profil „{}“." = "No hi ha cap perfil «{}».";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "No hi ha canvis sobre els quals escriure un missatge.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Heretat de «{}»";
 "Geerbt: {}" = "Heretat: {}";
 "Gehe zu Zeile" = "Ves a la línia";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Es baixa l’estat més recent del projecte. Un paquet sense font verificada pot incloure codi propi.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "S’ha rebut {} en lloc de {}. No s’ha instal·lat res.";
 "Gelöscht und vorgemerkt" = "Eliminat i preparat";
 "Gelöscht, nicht vorgemerkt" = "Eliminat, no preparat";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Ara mateix no es pot accedir als fitxers. Els teus canvis no s’han desat i es queden a l’editor.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "S’aplica fins al final d’aquesta sessió.";
 "Gilt für" = "S’aplica a";
 "Gilt für {}" = "S’aplica a {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "S’aplica amb l’estil “Natiu”; un tema porta els seus propis colors de terminal.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Mostra/amaga Git";
 "Git fehlt" = "Falta Git";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git rebutja el repositori perquè pertany a un altre usuari (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Aleshores Git s’executa al servidor, amb la configuració i els hooks del projecte d’allà. Permet-ho només per a un servidor i una carpeta en què confiïs; qualsevol altre ho tornarà a preguntar.";
 "Git meldet einen Fehler" = "Git informa d’un error";
+"Git meldet: {}" = "Git informa: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git només s’inicia quan confies en aquesta carpeta.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git restaura l’estat d’abans d’aplicar; es perden els conflictes que hagis resolt fins ara. L’stash es conserva.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git restaura l’estat anterior; es perdran els conflictes que hagis resolt fins ara.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Vincula el telèfon";
 "Handy koppeln …" = "Vincula el telèfon…";
 "Header" = "Capçaleres";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Reforça el text i les icones pàl·lids fins que es llegeixin bé.";
 "Hell" = "Clar";
 "Hell:" = "Clar:";
+"Helles Theme:" = "Tema clar:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Aquí apareixen les sessions dels agents en aquesta carpeta.";
+"Hier ist noch keine Erweiterung installiert." = "Encara no hi ha cap extensió instal·lada.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Aquí no hi ha cap extensió: falta el fitxer “extension.toml”.";
 "Hilfe" = "Ajuda";
 "Hintergrund" = "Segon pla";
 "Hintergrundprozesse dieser Sitzung" = "Processos en segon pla d’aquesta sessió";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Ignora";
 "Ignorierte und versteckte Dateien zeigen" = "Mostra els fitxers ignorats i ocults";
 "Ihre" = "La seva";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Els seus temes, icones i altres continguts deixaran d’estar disponibles.";
 "Im Bereich {}: {}" = "A l’àrea {}: {}";
 "Im Browser öffnen" = "Obre al navegador";
 "Im Browser-Tab öffnen" = "Obre a la pestanya del navegador";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Obre a Splat";
 "In Standardbrowser öffnen" = "Obre al navegador per omissió";
 "In UTF-8 umwandeln (bisher {})" = "Converteix a UTF-8 (ara {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "“Augmenta el contrast” està activat a la configuració d’Accessibilitat del macOS, així que tot es manté opac.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "“Redueix la transparència” està activat a la configuració d’Accessibilitat del macOS, així que tot es manté opac.";
 "In den Papierkorb legen" = "Trasllada a la paperera";
 "In der Software Factory zeigen" = "Mostra a la Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Ho posa a l’entrada sense executar-ho";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Taula de contingut";
 "Inlay-Hinweise" = "Indicacions inline";
 "Inlay-Hinweise für {}" = "Indicacions inline per a {}";
+"Installation abbrechen" = "Cancel·la la instal·lació";
 "Installation fehlgeschlagen: {}" = "La instal·lació ha fallat: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Instal·la la CLI de Claude Code, per exemple amb “curl -fsSL https://claude.ai/install.sh | bash”, i torna‑ho a provar.";
 "Installiere …" = "Instal·lant…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "No hi ha cap clau d’API per a {}. Introdueix‑la a la configuració, a Dictat.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "No s’ha enganxat cap imatge: «{}» s’executa en un altre ordinador, que no coneix el camí.";
 "Kein Git-Repository" = "Cap repositori de Git";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "No es pot llegir cap contingut de l’extensió: {}";
 "Kein Kürzel" = "Cap drecera";
 "Kein Link kopiert" = "No s’ha copiat cap enllaç";
 "Kein Modell" = "Cap model";
@@ -1079,6 +1138,7 @@
 "Links" = "Esquerra";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "El terminal no obre enllaços del tipus «{}:».";
 "Liste" = "Llista";
+"Lizenz unbekannt" = "Llicència desconeguda";
 "Lizenz: MIT oder Apache 2.0" = "Llicència: MIT o Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Revoca les excepcions del sandbox per a aquest fil";
 "Login-Shell" = "Shell d’inici de sessió";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Connecta amb l'app de l'iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dicta amb fn mentre Lowspeak no estigui obert";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Amb ell, els terminals i els agents continuen executant-se a l’ordinador quan s’acaba la connexió o l’app, i l’iPhone hi arriba fins i tot sense Mac. El programa es desa a la teva carpeta d’inici d’allà (~/.local/state) i s’inicia sol quan cal.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Canvia entre clar i fosc amb el macOS";
 "Mit nicht versionierten Dateien" = "Inclou els fitxers sense seguiment";
 "Mittel" = "Mitjà";
 "Modell" = "Model";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Nom de la subscripció a ChatGPT";
 "Name des Claude-Abos" = "Nom de la subscripció a Claude";
 "Name:" = "Nom:";
+"Nativ" = "Natiu";
 "Navigation" = "Navegació";
 "Nein" = "No";
 "Neu" = "Nou";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Projecte (.mcp.json)";
 "Projekt bearbeiten" = "Editar el projecte";
 "Projektplan" = "Pla del projecte";
+"Projektseite öffnen" = "Obre la pàgina del projecte";
 "Prompts und Lesezeichen" = "Prompts i marcadors";
 "Protokoll" = "Protocol";
 "Prozesse" = "Processos";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Tipus de lletra:";
 "Schriftgröße:" = "Mida de la lletra:";
 "Schriftgrößen" = "Mides de la lletra";
+"Schwache Farben des Themes anheben" = "Reforça els colors febles del tema";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Es perdran els seus canvis. Aquesta acció no es pot desfer.";
 "Seit dem letzten Commit gelöscht" = "Eliminat des de l’últim commit";
 "Seit dem letzten Commit geändert" = "Modificat des de l’últim commit";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Mostrar/ocultar la barra lateral";
 "Seitenleiste einblenden" = "Mostrar la barra lateral";
 "Seitenleiste in neuen Fenstern zeigen" = "Mostrar la barra lateral a les finestres noves";
+"Seitenleisten und Leisten" = "Barres laterals i barres";
 "Selbst eingeben …" = "Introdueix‑la tu…";
 "Senden" = "Envia";
 "Senden …" = "Envia…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "ID de la sessió";
 "Skills" = "Habilitats";
 "Skills ein- und ausschalten" = "Activa o desactiva les habilitats";
+"Slash-Befehle" = "Ordres de barra inclinada";
+"Snippets" = "Fragments de codi";
 "Software Factory" = "Software Factory";
 "Spalten" = "columnes";
 "Spalten:" = "Columnes:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Especificació per aprovar";
 "Sprache" = "Llenguatge";
 "Sprache:" = "Idioma:";
+"Sprachen" = "Llenguatges";
 "Sprachserver" = "Servidor de llenguatge";
 "Stabil" = "Estable";
 "Stand" = "Estat";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Cerca o introdueix una adreça";
 "Suchen …" = "Buscar…";
 "Suchmaschine:" = "Motor de cerca:";
+"Symbole:" = "Icones:";
 "Systemprompt" = "Prompt del sistema";
 "Systemwerkzeuge" = "Eines del sistema";
 "Systemwerkzeuge bei Bedarf" = "Eines del sistema sota demanda";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Esborrar el terminal";
 "Terminal: {}" = "Terminal: {}";
+"Terminalfarben" = "Colors del terminal";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Els terminals i els agents s’executen a l’ordinador que ssh hi arriba així; una còpia en aquest Mac llegeix els fitxers. El Git i els altres programes del projecte s’hi executen quan ho permetis.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Els terminals i agents que s’executen allà al servidor acaben. Les seves dades a l’ordinador s’eliminen, inclosa la vinculació amb iCloud.";
 "Test" = "Prova";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Text d’una pàgina web";
 "Text von {}" = "Text procedent de {}";
 "Textmarker" = "Ressaltat";
+"Theme" = "Tema";
+"Theme:" = "Tema:";
+"Themes" = "Temes";
+"Themes aus der Galerie" = "Temes de la galeria";
 "Thread öffnen" = "Obre el fil";
 "Tiefgestellt" = "Subíndex";
 "Tipp" = "Consell";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "A la configuració, a “Agent”, introdueix un proveïdor amb la seva clau i tria un model, o configura Ollama o LM Studio.";
 "Transkribiere …" = "Transcrivint…";
 "Transkription:" = "Transcripció:";
+"Transparenz" = "Transparència";
 "Trennen" = "Desconnecta";
 "Trennlinie" = "Separador";
 "Trennlinie nach links" = "Moure el separador a l’esquerra";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOC";
 "VISUELL ZEILE" = "VISUAL LÍNIA";
+"Veraltet" = "Desactualitzada";
 "Verbieten" = "Denega";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Connecta el servidor al navegador i després fes clic aquí a “Torna a connectar”.";
 "Verbinde mit {} …" = "S’està connectant a {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Versió";
 "Version von der Platte laden" = "Carrega la versió del disc";
 "Version {}" = "Versió {}";
+"Version {} braucht eine neuere App" = "La versió {} necessita una app més nova";
+"Version {} verfügbar" = "Versió {} disponible";
 "Version {} · {}" = "Versió {} · {}";
 "Vertrauen" = "Confia";
 "Vertrauen entziehen" = "Retira la confiança";
 "Vertrauen vom iPhone entziehen" = "Retira la confiança donada des de l’iPhone";
 "Vertraut" = "De confiança";
 "Verwaltet" = "Gestionat";
+"Verwenden" = "Utilitza";
 "Verwerfen" = "Descarta";
 "Verwerfen fehlgeschlagen" = "No s’ha pogut descartar";
 "Verwerfen rückgängig" = "Desfés el descart";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "L’has rebutjat tu.";
 "Von keinem Test ausgeführt" = "No l’ha executat cap prova";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "No l’ha executat cap prova; el fitxer ha canviat des de llavors";
+"Von {}" = "Per {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Vols tancar la sessió de {}? Les sessions en curs de totes les pestanyes s’acabaran.";
 "Vor dem Schließen laufender Programme fragen" = "Preguntar abans de tancar programes en execució";
 "Voreinstellung" = "Per omissió";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Més elements";
 "Weitere Ordner" = "Altres carpetes";
 "Weitere anzeigen ({})" = "Mostra’n més ({})";
+"Weitere laden …" = "Obtén‑ne més…";
 "Weitere {} Zeilen zeigen" = "Mostra {} línies més";
 "Weitersuchen" = "Buscar el següent";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "No queda clar de quin proveïdor s’ha de tancar la sessió. Tanca la sessió amb “opencode auth logout” al Terminal.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Executant…";
 "Wird fortgesetzt …" = "Continuant…";
 "Wird gesucht …" = "Cercant …";
+"Wird nicht verwendet: {}" = "No s’utilitza: {}";
 "Wirkung" = "Efecte";
 "Wo arbeitet der neue Arbeitsbereich?" = "On treballa l’espai de treball nou?";
 "Wochenlimit" = "Límit setmanal";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Worktrees";
 "Wort des Vorschlags übernehmen" = "Accepta una paraula del suggeriment";
 "Wählbar in der config.toml" = "Seleccionable a config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Tria la carpeta de l’extensió. Conté el fitxer “extension.toml”.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Tria una carpeta de l’iCloud Drive que els teus Mac comparteixin per a la sincronització.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Tria al camp un inici de sessió de Contrasenyes; l’app l’emplena al formulari de la pàgina i no el conserva.";
 "Zeichensatz laut .editorconfig: {}" = "Joc de caràcters segons .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "tots els projectes";
 "angehalten" = "en pausa";
 "angehalten bei {} %" = "en pausa al {} %";
+"auch in {}" = "també a {}";
 "auf der Platte" = "al disc";
 "automatisch" = "automàtic";
 "außerhalb" = "fora del context";
 "bearbeitet" = "editat";
 "beendet" = "acabada";
+"beschädigt" = "malmesa";
 "braucht Aufmerksamkeit" = "necessita atenció";
 "claude hat ohne Antwort aufgehört." = "claude s’ha aturat sense respondre.";
 "claude im Terminal anmelden" = "Inicia la sessió amb claude al terminal";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn necessita el permís d’accessibilitat; el macOS el demana després del primer dictat.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Mantén premuda la tecla fn i parla; si la toques dues vegades, dictes sense mans.";
 "fn-Taste:" = "Tecla fn:";
+"führt Code aus" = "executa codi";
 "gelöscht" = "eliminat";
 "gerade eben" = "ara mateix";
 "geschlossen" = "tancat";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (no instal·lat)  →";
 "{} % Kontext" = "{} % del context";
 "{} % erledigt" = "{} % fet";
+"{} % – Abbrechen" = "{} % – Cancel·la";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (base ↔ nostra, seva)";
 "{} (Platte ↔ Editor)" = "{} (disc ↔ editor)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{} fitxers modificats.";
 "{} Dateien haben ungesicherte Änderungen." = "{} fitxers tenen canvis no desats.";
 "{} Dateien wiederhergestellt, {} entfernt." = "{} fitxers restaurats, {} eliminats.";
+"{} Downloads" = "{} baixades";
 "{} Installationen" = "{} instal·lacions";
 "{} Kommentare sind noch nicht gesendet." = "Hi ha {} comentaris que encara no s’han enviat.";
 "{} Konflikte sind noch offen." = "Encara hi ha {} conflictes oberts.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} ha acabat.";
 "{} ist leer." = "{} és buit.";
 "{} ist mehrfach belegt: {}" = "{} està assignat més d’una vegada: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "No es pot accedir a {}. Aquesta és la llista tal com es va carregar per darrer cop.";
 "{} ist nicht gestartet" = "{} no s’ha iniciat";
 "{} ist nicht installiert" = "{} no està instal·lat";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} no es pot llegir i es queda com està perquè no es perdi cap versió instal·lada.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} només s’inicia en carpetes de confiança. No es pot confiar en aquesta carpeta en conjunt perquè conté molt més que un projecte; obre la carpeta del projecte mateixa.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} només s’inicia en carpetes de confiança: els agents executen ordres i llegeixen les regles del projecte.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} només s’inicia en un espai de treball de confiança.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} encara l’utilitza, així que allà es conserva.";
 "{} von {}" = "{} de {}";
 "{} von {} Tokens" = "{} de {} tokens";
 "{} von {} Tokens · {}" = "{} de {} tokens · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "“codex” és al porta-retalls.";
 "„{}“" = "“{}”";
 "„{}“ auf dem Server löschen?" = "Vols eliminar “{}” al servidor?";
+"„{}“ entfernen?" = "Vols eliminar “{}”?";
 "„{}“ enthält noch Konfliktmarken." = "“{}” encara conté marques de conflicte.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "“{}” executa aquesta ordre per instal·lar. Vols permetre‑ho?";
 "„{}“ geladen" = "“{}” descarregat";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "“{}” encara no ha generat cap sortida.";
 "„{}“ hat ungesicherte Änderungen." = "“{}” té canvis no desats.";
 "„{}“ in den Papierkorb legen?" = "Vols traslladar “{}” a la paperera?";
+"„{}“ ist auf diesem Mac nicht installiert." = "“{}” no està instal·lat en aquest Mac.";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” no és un nom de branca vàlid.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» no és una variable com NAME=valor.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» no és un nombre de {} a {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "Mentrestant, “{}” s’ha modificat en un altre lloc.";
 "„{}“ wurde nicht angelegt." = "No s’ha creat “{}”.";
 "„{}“ wurde nicht gelöscht." = "No s’ha eliminat “{}”.";
+"„{}“ wurde nicht installiert. {}" = "“{}” no s’ha instal·lat. {}";
 "„{}“ wurde nicht umbenannt." = "No s’ha canviat el nom de “{}”.";
 "„{}“ übernehmen?" = "Vols incorporar “{}”?";
 "„{}“: alle Git-Konflikte entschieden" = "“{}”: tots els conflictes de Git decidits";

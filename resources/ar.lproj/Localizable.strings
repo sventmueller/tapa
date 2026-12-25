@@ -66,7 +66,9 @@
 "Aktivität" = "النشاط";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "حدّث التطبيق على iPhone للرد على الطلبات.";
 "Aktualisieren" = "تحديث";
+"Aktualisiert wird nur, wenn du es auslöst." = "لا تُحدَّث الملحقات إلا عندما تطلب ذلك.";
 "Alle Fenster zusammenführen" = "دمج كافة النوافذ";
+"Alle Inhalte" = "كل المحتويات";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "تم حل جميع التعارضات. يُكمل “تم” تطبيق Stash.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "تم حل جميع التعارضات. يؤدي “متابعة” إلى إنهاء العملية.";
 "Alle Tabs einblenden" = "إظهار كل علامات التبويب";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "التشغيل على الخادم";
 "Auf dem Server ausführen …" = "التشغيل على الخادم…";
 "Auf dem Server ausführen?" = "التشغيل على الخادم؟";
+"Auf diesem Mac fehlt Git." = "‏Git غير موجود على جهاز Mac هذا.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "لا يستجيب أي خادم على هذا العنوان. هل خادم التطوير قيد التشغيل؟";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "لا يوجد في هذه الصفحة نموذج لتسجيل الدخول، أو أنها تغيّرت في هذه الأثناء.";
 "Auf {}" = "في الفرع {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "عمق التفكير";
 "Aufzählung" = "قائمة تعداد نقطي";
 "Aus" = "متوقف";
+"Aus Git-Adresse installieren" = "التثبيت من عنوان Git";
+"Aus Git-Adresse installieren …" = "التثبيت من عنوان Git…";
+"Aus Ordner installieren …" = "التثبيت من مجلد…";
 "Aus dem Archiv holen" = "إلغاء الأرشفة";
+"Aus der Galerie" = "من المعرض";
 "Aus der Warteschlange nehmen" = "إزالة من قائمة الانتظار";
+"Aus {}" = "من {}";
 "Aus {} Unterhaltungen gelernt." = "تم التعلّم من {} محادثة.";
+"Aus {}, Stand {}" = "من {}، المراجعة {}";
 "Ausblenden, wenn es den Fokus verliert" = "إخفاء عند فقدان التركيز";
 "Ausfüllen" = "تعبئة";
 "Ausgabe ausklappen" = "توسيع المخرجات";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "عند إيقافه لا يظهر القلم في الصف، ولا تتم إعادة التسمية إلا من قائمة الاختصارات للصف.";
 "Ausschneiden" = "قص";
 "Ausschnitt schließen" = "إغلاق المقتطف";
+"Aussehen:" = "النمط:";
 "Auswahl" = "المطابِق";
 "Auswahl anhängen" = "إرفاق التحديد";
 "Auswahl mit der Tastatur" = "التحديد بلوحة المفاتيح";
 "Auswahl sofort kopieren" = "نسخ التحديد فورًا";
 "Auswahl: {}" = "التحديد: {}";
 "Auto" = "تلقائي";
+"Automatisch" = "تلقائي";
 "Automatische Prüfung" = "مراجعة تلقائية";
 "Automatisches Gedächtnis" = "الذاكرة التلقائية";
+"Autor unbekannt" = "المؤلف غير معروف";
 "Basis" = "الأساس";
 "Basis zeigen" = "إظهار الأساس";
 "Basis-Branch" = "الفرع الأساسي";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "ملاحظة المراجِع";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "يبدأ جلسة جديدة في علامة تبويب جديدة";
 "Bei GitHub anmelden" = "تسجيل الدخول إلى GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "مع هذه السمة، لا يسري أكثر من {}%، وإلا تعذّرت قراءة النص بسهولة.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "بالنسبة لخادم تطوير، يمكنك الوثوق بالشهادة حتى إنهاء التطبيق.";
 "Bei {} angemeldet." = "تم تسجيل الدخول إلى {}.";
 "Beide" = "كلاهما";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "جاهز · {}";
 "Bericht senden?" = "هل تريد إرسال التقرير؟";
 "Beschreibung" = "الوصف";
+"Beschädigt" = "تالف";
 "Bild" = "صورة";
 "Bild auswählen, das in das Dokument eingefügt wird." = "اختر صورة لإدراجها في المستند.";
 "Bild einfügen" = "إدراج صورة";
@@ -242,6 +256,8 @@
 "Bild: {}" = "صورة: {}";
 "Bilder aus dem Netz laden" = "تحميل الصور من الويب";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "ملف ثنائي: لا يمكن إظهار فروقاته كنص.";
+"Bis dahin gelten die eigenen Symbole." = "حتى ذلك الحين تُعرض أيقونات التطبيق نفسه.";
+"Bis dahin gilt „Nativ“." = "حتى ذلك الحين يُستخدم النمط “أصلي”.";
 "Bisher" = "النص الحالي";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame في نهاية السطر";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "الفرع وأشجار العمل";
 "Branch wechseln oder anlegen" = "تبديل فرع أو إنشاؤه";
 "Branch wird gewechselt …" = "جارٍ تبديل الفرع…";
+"Braucht neuere App" = "يتطلب تطبيقًا أحدث";
 "Breite: {}" = "العرض: {}";
 "Browser" = "المتصفح";
 "Browser: {}" = "المتصفح: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "إعادة الرمز البرمجي إلى حالته قبل هذه الرسالة";
 "Code kopieren und öffnen" = "نسخ الرمز وفتح";
 "Code zurückgespult" = "تم إرجاع الرمز البرمجي";
+"Code, Chat und Terminal" = "الشيفرة والدردشة والطرفية";
 "Codeblock" = "كتلة رمز برمجي";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "يحتاج Codex إلى تسجيل الدخول. سجّل الدخول في الطرفية باستخدام “codex login”.";
 "Codex hat keine Ausgabestile mehr." = "‏Codex لم يعد يملك أنماط إخراج.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: لا يملك {} اشتراكًا في Copilot";
 "Cursor" = "المؤشر";
 "Dafür fehlt die Berechtigung." = "ليس لديك إذن لذلك.";
+"Dafür gibt es keine Erweiterung." = "لا يوجد ملحق لذلك.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "لكي يستمر في العمل، نفّذ هناك مرة واحدة “loginctl enable-linger”.";
 "Daneben öffnen" = "فتح بجانبه";
 "Darstellung" = "عرض";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "رفض النموذج الإجابة ({}).";
 "Das Modell hat die Antwort verweigert." = "رفض النموذج الإجابة.";
 "Das Modell hat keine Nachricht geschrieben." = "لم يكتب النموذج أي رسالة.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "تم رفض الحزمة لأسباب أمنية: {}";
 "Das Programm hat sich beim Start beendet: {}" = "انتهى البرنامج أثناء بدء التشغيل: {}";
 "Das Programm hat sich ohne Meldung beendet." = "انتهى البرنامج دون رسالة.";
 "Das Programm ist nicht installiert." = "البرنامج غير مثبّت.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "شهادة {} غير صالحة أو غير موثوقة، لذا لا يتم تحميل الصفحة.";
 "Das ist ein Ordner, keine Datei." = "هذا مجلد وليس ملفًا.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "هذا ليس مفتاحًا من OpenAI (sk-…) أو Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "هذا ليس عنوان Git يمكن التنزيل منه.";
 "Das kann der Vim-Modus nicht" = "لا يستطيع وضع Vim فعل ذلك";
 "Das kann diese App auf dem Mac nicht." = "لا يستطيع هذا التطبيق على الـ Mac القيام بذلك.";
 "Das kann eine Weile dauern." = "قد يستغرق هذا بعض الوقت.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "الملفات: {}";
 "Dateiliste:" = "قائمة الملفات:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "أسماء ملفات لا يميّز بينها هذا الـMac";
+"Dateisymbole" = "أيقونات الملفات";
 "Debug-Adapter" = "محوّل التصحيح";
 "Debuggen" = "تصحيح";
+"Debugger" = "أدوات التصحيح";
 "Deine Nachricht: {}" = "رسالتك: {}";
 "Deine Änderungen behalten" = "الاحتفاظ بتغييراتك";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "لم تمنح ثقتك للمجلد على Mac بعد.";
@@ -444,7 +467,7 @@
 "Der Datenträger ist voll." = "وحدة التخزين ممتلئة.";
 "Der Download ist fehlgeschlagen: {}" = "فشل التنزيل: {}";
 "Der Download stimmt nicht mit seiner Prüfsumme überein und wurde verworfen" = "لا يطابق التنزيل مجموعه الاختباري، وتم تجاهله";
-"Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "لا يشغّل المحرر أي منسّق ولا خادم لغة؛ النسخ الاحتياطية للنصوص غير المحفوظة مشفّرة.";
+"Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "لا يشغّل المحرر أي أداة تنسيق ولا خادم لغة؛ النسخ الاحتياطية للنصوص غير المحفوظة مشفّرة.";
 "Der Eingabe fehlt das Feld „{}“." = "الحقل “{}” مفقود في المدخلات.";
 "Der Hook braucht einen Befehl." = "يحتاج الخطاف إلى أمر.";
 "Der Hook „{}“ hat abgelehnt." = "رفض الخطاف “{}”.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "لم يعد الخادم يشغّل هذه الجلسة.";
 "Der Server hat zu lange nicht geantwortet." = "استغرق الخادم وقتًا طويلًا للاستجابة.";
 "Der Server ist nicht erreichbar." = "يتعذّر الوصول إلى الخادم.";
+"Der Server ist nicht erreichbar: {}" = "يتعذّر الوصول إلى الخادم: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "لا يعرف الخادم هذا الأمر. حدّث الخادم.";
 "Der Server spricht eine andere Protokollversion als diese App." = "يستخدم الخادم إصدارًا مختلفًا من البروتوكول عن هذا التطبيق.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "تغيّرت الحالة على Mac. أعد التحميل.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "ينتقل عمل {} إلى {}. ما لم تُنشئ له السلسلة Commit، يُنشئ له التطبيق Commit على فرعها أولًا. بعد ذلك تحل التعارضات كما في أي دمج.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "بلغ التسجيل مدته القصوى.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "تعذر حفظ المخرجات: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "تتعذّر قراءة وصف الملحق: {}";
 "Die Beschreibung ist leer." = "الوصف فارغ.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "تطبيق ChatGPT أو عميل Codex آخر يستخدم Remote Control على جهاز Mac هذا بالفعل";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "يستخدم تطبيق ChatGPT أو عميل Codex آخر Remote Control على جهاز Mac هذا، ولا تسمح OpenAI إلا باتصال واحد لكل جهاز Mac. أنهِ تطبيق ChatGPT أو أوقف Remote Control فيه، وبعدها يتصل Codex من تلقاء نفسه.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "لا يكتب الملف ملفاته الشخصية كجداول [[profile]]؛ يُرجى تغييرها في محرر نصوص.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "الملف من إصدار أحدث وسيبقى دون تغيير.";
 "Die Datei wurde inzwischen außerhalb geändert." = "تم تغيير الملف في مكان آخر منذ ذلك الحين.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "تغيّرت الملفات بعد التثبيت. أزل الملحق وثبّته من جديد.";
 "Die Eingabe des Modells war kein gültiges JSON." = "مدخلات النموذج ليست JSON صالحًا.";
 "Die Einstellung ließ sich nicht sichern." = "تعذّر حفظ الإعداد.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "ملف الإعدادات ليس TOML صالحًا ويبقى كما هو: {}";
@@ -575,11 +601,14 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "ترميز الملف غير معروف؛ لن يتم حفظه أبدًا.";
 "Die Kopie von {} hält an" = "نسخة {} متوقفة مؤقتًا";
 "Die Liste ist unvollständig oder veraltet. {}" = "القائمة غير مكتملة أو قديمة. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "تأتي القائمة من {} وتعرض أول {} حسب الشعبية. يعثر البحث على المزيد.";
+"Die Liste kommt von {}." = "تأتي القائمة من {}.";
+"Die Liste wird geladen …" = "جارٍ تحميل القائمة…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "قطع الحد الأقصى لطول الرد المدخلات؛ لم يتم تنفيذ شيء.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "تعذّر حفظ الرسالة على جهاز Mac هذا، لذلك لم تُرسَل. تحقق من المساحة المتوفرة وأرسلها مرة أخرى.";
 "Die Pipeline ist fehlgeschlagen." = "فشل Pipeline.";
 "Die Regel ist leer." = "القاعدة فارغة.";
-"Die Regel ließ sich nicht entfernen." = "تعذّرت إزالة القاعدة.";
+"Die Regel ließ sich nicht entfernen." = "تعذّر حذف القاعدة.";
 "Die Secrets-Prüfung hat {} mögliche Secrets gefunden. Bitte auf dem Mac ansehen." = "عثر فحص البيانات السرية على {} بيانات سرية محتملة. اطّلع عليها على Mac.";
 "Die Secrets-Prüfung ist fehlgeschlagen: {}" = "فشل فحص البيانات السرية: {}";
 "Die Seite fragt:" = "تسأل الصفحة:";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "يحتوي هذا الملف على أسطر طويلة جدًا، لذا فُتح للقراءة فقط، بدون تمييز الصيغة والطي وخادم اللغة.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "هذا الملف كبير جدًا، لذا فُتح للقراءة فقط، بدون تمييز الصيغة والطي وخادم اللغة.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "تختلف هذه الملفات فقط في حالة الأحرف أو في صيغة Unicode، ولذلك تنقص في النسخة: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "يتطلب هذا الملحق إصدارًا أحدث من التطبيق.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "لا يحتوي هذا الملحق على أي شيء يمكن استخدامه هنا.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "لا يحتوي هذا الملحق إلا على محتويات لا تُستخدم هنا: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "لم يعد هذا الملحق مثبّتًا.";
 "Diese OpenCode-Version kann das nicht." = "لا يستطيع هذا الإصدار من OpenCode فعل ذلك.";
 "Diese Programme laufen noch und werden beendet: {}" = "هذه البرامج لا تزال قيد التشغيل وسيتم إنهاؤها: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "لا يحتوي هذا المصدر إلا على الشيفرة المصدرية. ثبّت الملحق من المعرض.";
 "Diese Regel lässt sich hier nicht ändern." = "لا يمكن تغيير هذه القاعدة هنا.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "لم تبدأ هذه الجلسة أي عمليات في الخلفية بعد";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "لم تبدأ هذه الجلسة أي وكلاء فرعيين بعد";
@@ -656,6 +690,7 @@
 "Diktat" = "الإملاء";
 "Diktat beenden" = "إيقاف الإملاء";
 "Diktat starten" = "بدء الإملاء";
+"Dokumentation" = "الوثائق";
 "Doppelklick zum Umbenennen" = "انقر مرتين لإعادة التسمية";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "ينقص هناك {} ملف؛ لا تحذفها النسخة إلا بعد أن تؤكد ذلك.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "لا توجد سلة مهملات هناك؛ ولا يمكن التراجع عن الحذف.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "غيّرت {} ملفات بنفسك منذ ذلك الحين. استعد الحالة على Mac لإبقائها أو الكتابة فوقها.";
 "Dunkel" = "داكن";
 "Dunkel:" = "داكن:";
+"Dunkles Theme:" = "السمة الداكنة:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "بـ “{}”. في الملفات المفتوحة يتراجع ⌘Z عن ذلك، أما الملفات الأخرى فتُحفظ فورًا.";
 "Durchgesehen" = "تمت المعاينة";
 "Durchgestrichen" = "يتوسطه خط";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "الوكلاء المخصصون";
 "Eigene Anweisungen" = "تعليمات مخصّصة";
 "Eigene Farben" = "ألوان مخصصة";
+"Eigene Lizenz, siehe {}" = "ترخيص خاص، انظر {}";
 "Eigene Nachrichten" = "رسائلك";
 "Eigene Schrift" = "خط مخصص";
 "Eigener Agent" = "الوكيل المدمج";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "تُحفظ نسخة عند كل حفظ وقبل أن يغيّر برنامج آخر الملف.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "سؤال جانبي لا يدخل في المحادثة";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "سؤال جانبي: يجيب الوكيل هنا، ولا يدخل السؤال ولا الرد في المحادثة.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "يقوم تطبيق آخر بتغيير الملحقات الآن. حاول مرة أخرى بعد قليل.";
 "Eine neuere Version ist da." = "يتوفر إصدار أحدث.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "الإبلاغ عن خطأ أو فكرة إلى Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "الإبلاغ عن خطأ أو فكرة إلى OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "طي";
 "Einmal erlauben" = "السماح مرة واحدة";
 "Einrückung für diese Datei ändern" = "تغيير المسافة البادئة لهذا الملف";
+"Einschalten" = "تشغيل";
 "Einsetzen" = "لصق";
 "Einstellungen" = "الإعدادات";
 "Einstellungen des Agenten" = "إعدادات الوكيل";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "ملفات الإعدادات";
 "Einstellungsquellen" = "مصادر الإعدادات";
 "Ende" = "النهاية";
+"Entdecken" = "استكشاف";
 "Entfernen" = "إزالة";
 "Entfernen …" = "إزالة…";
 "Entfernter Arbeitsbereich" = "مساحة عمل بعيدة";
 "Entfernter Rechner …" = "كمبيوتر بعيد…";
+"Enthält: {}" = "يحتوي على: {}";
 "Entscheidung" = "قرار";
 "Entschieden" = "تم اتخاذ القرار";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "يبدأ من Commit {}، وسينتقل إليه Git فورًا.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "يرث من:";
 "Ereignis" = "الحدث";
 "Erlauben" = "سماح";
+"Erlaubnis widerrufen" = "سحب الإذن";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "يسمح بالتغييرات والأوامر الآمنة ويسأل قبل أي إجراء لا رجعة فيه.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "تتيح التنقل بين الموجّهات وكتل الأوامر ومجلد الجلسات الجديدة.";
+"Erneut fragen" = "السؤال مرة أخرى";
 "Erneut versuchen" = "إعادة المحاولة";
 "Erreicht" = "تم بلوغه";
 "Erscheinungsbild:" = "المظهر:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "النص البديل – يمكن تعديله قبل السماح";
 "Erst wenn der Agent fertig ist." = "فقط بعد انتهاء الوكيل.";
 "Erst wenn {} fertig ist" = "فقط بعد انتهاء {}";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "المتوقع عنوان مثل https://github.com/name/project.";
+"Erweiterungen" = "الملحقات";
+"Erweiterungen suchen" = "البحث في الملحقات";
 "Es gibt dort schon eine Datei dieses Namens." = "يوجد ملف بهذا الاسم هناك بالفعل.";
 "Es gibt kein Profil „{}“." = "لا يوجد ملف شخصي «{}».";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "لا توجد تغييرات يمكن كتابة رسالة عنها.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "موروث من «{}»";
 "Geerbt: {}" = "موروث: {}";
 "Gehe zu Zeile" = "الانتقال إلى سطر";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "يتم تنزيل أحدث حالة للمشروع. قد تحمل الحزمة التي ليس لها مصدر موثَّق شيفرة خاصة بها.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "تم استلام {} بدلًا من {}. لم يتم تثبيت أي شيء.";
 "Gelöscht und vorgemerkt" = "محذوف ومجهز";
 "Gelöscht, nicht vorgemerkt" = "محذوف، غير مجهز";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "لا يمكن الوصول إلى الملفات الآن. لم يتم حفظ تغييراتك وستبقى في المحرر.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "يسري حتى نهاية هذه الجلسة.";
 "Gilt für" = "ينطبق على";
 "Gilt für {}" = "ينطبق على {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "يسري مع النمط “أصلي”؛ أما السمة فتأتي بألوان الطرفية الخاصة بها.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "إظهار/إخفاء Git";
 "Git fehlt" = "لم يتم العثور على Git";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "يرفض Git المستودع لأنه مملوك لمستخدم آخر (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "سيعمل Git عندها على الخادم بإعدادات المشروع وخطافاته هناك. اسمح بذلك فقط لخادم ومجلد تثق بهما؛ وأي خادم أو مجلد آخر سيسأل مرة أخرى.";
 "Git meldet einen Fehler" = "أبلغ Git عن خطأ";
+"Git meldet: {}" = "يفيد Git: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "لا يبدأ Git إلا بعد أن تثق بهذا المجلد.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "يستعيد Git الحالة التي كانت قبل التطبيق، وتُفقد حلول التعارضات التي أجريتها حتى الآن. سيبقى Stash محفوظًا.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "يستعيد Git الحالة السابقة؛ وستُفقد حلول التعارضات التي أجريتها حتى الآن.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "إقران الهاتف";
 "Handy koppeln …" = "إقران الهاتف…";
 "Header" = "الترويسات";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "يقوّي النص والأيقونات الباهتة حتى تسهل قراءتها.";
 "Hell" = "فاتح";
 "Hell:" = "فاتح:";
+"Helles Theme:" = "السمة الفاتحة:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "تظهر هنا جلسات الوكلاء في هذا المجلد.";
+"Hier ist noch keine Erweiterung installiert." = "لا يوجد أي ملحق مثبّت بعد.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "لا يوجد ملحق هنا: الملف “extension.toml” مفقود.";
 "Hilfe" = "مساعدة";
 "Hintergrund" = "في الخلفية";
 "Hintergrundprozesse dieser Sitzung" = "العمليات في الخلفية لهذه الجلسة";
@@ -926,6 +980,7 @@
 "Ignorieren" = "تجاهل";
 "Ignorierte und versteckte Dateien zeigen" = "إظهار الملفات المتجاهلة والمخفية";
 "Ihre" = "نسختهم";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "لن تعود سماته وأيقوناته ومحتوياته الأخرى متاحة بعد ذلك.";
 "Im Bereich {}: {}" = "في الجزء {}: {}";
 "Im Browser öffnen" = "فتح في المتصفح";
 "Im Browser-Tab öffnen" = "فتح في علامة تبويب المتصفح";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "فتح في Splat";
 "In Standardbrowser öffnen" = "فتح في المتصفح الافتراضي";
 "In UTF-8 umwandeln (bisher {})" = "تحويل إلى UTF-8 (الحالي {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "خيار “زيادة التباين” مفعّل في إعدادات تسهيلات الاستخدام في macOS، لذلك يبقى كل شيء معتمًا.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "خيار “تقليل الشفافية” مفعّل في إعدادات تسهيلات الاستخدام في macOS، لذلك يبقى كل شيء معتمًا.";
 "In den Papierkorb legen" = "نقل إلى سلة المهملات";
 "In der Software Factory zeigen" = "إظهار في Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "يضعه في الإدخال دون تشغيله";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "جدول المحتويات";
 "Inlay-Hinweise" = "تلميحات مضمّنة";
 "Inlay-Hinweise für {}" = "تلميحات مضمّنة لـ {}";
+"Installation abbrechen" = "إلغاء التثبيت";
 "Installation fehlgeschlagen: {}" = "فشل التثبيت: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "ثبّت Claude Code CLI، مثلًا باستخدام “curl -fsSL https://claude.ai/install.sh | bash”، ثم حاول مرة أخرى.";
 "Installiere …" = "جارٍ التثبيت…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "لا يوجد مفتاح API لـ {}. أدخله في الإعدادات ضمن الإملاء.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "لم تُلصق أي صورة: «{}» يعمل على كمبيوتر آخر لا يعرف المسار.";
 "Kein Git-Repository" = "لا يوجد مستودع Git";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "تتعذّر قراءة أي من محتويات الملحق: {}";
 "Kein Kürzel" = "بلا اختصار";
 "Kein Link kopiert" = "لم يُنسخ أي رابط";
 "Kein Modell" = "لا يوجد نموذج";
@@ -1079,6 +1138,7 @@
 "Links" = "يسار";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "لا تفتح الطرفية روابط من نوع «{}:».";
 "Liste" = "قائمة";
+"Lizenz unbekannt" = "الترخيص غير معروف";
 "Lizenz: MIT oder Apache 2.0" = "الترخيص: MIT أو Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "إلغاء استثناءات البيئة المعزولة لهذه السلسلة";
 "Login-Shell" = "صدفة تسجيل الدخول";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "الاتصال بتطبيق iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "الإملاء باستخدام fn ما دام Lowspeak لا يعمل";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "بفضله تواصل الوحدات الطرفية والوكلاء العمل على الكمبيوتر عند انتهاء الاتصال أو التطبيق، ويصل إليه iPhone حتى من دون Mac. يوضع البرنامج في مجلد المستخدم الرئيسي الخاص بك هناك (~/.local/state) ويبدأ تلقائيًا عند الحاجة.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "التبديل بين الفاتح والداكن مع macOS";
 "Mit nicht versionierten Dateien" = "تضمين الملفات غير المتتبَّعة";
 "Mittel" = "متوسط";
 "Modell" = "النموذج";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "اسم اشتراك ChatGPT";
 "Name des Claude-Abos" = "اسم اشتراك Claude";
 "Name:" = "الاسم:";
+"Nativ" = "أصلي";
 "Navigation" = "التنقل";
 "Nein" = "لا";
 "Neu" = "جديد";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "المشروع (‎.mcp.json)";
 "Projekt bearbeiten" = "تحرير المشروع";
 "Projektplan" = "خطة المشروع";
+"Projektseite öffnen" = "فتح صفحة المشروع";
 "Prompts und Lesezeichen" = "الموجّهات والإشارات المرجعية";
 "Protokoll" = "البروتوكول";
 "Prozesse" = "العمليات";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "الخط:";
 "Schriftgröße:" = "حجم الخط:";
 "Schriftgrößen" = "أحجام الخط";
+"Schwache Farben des Themes anheben" = "تقوية الألوان الضعيفة في السمة";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "ستُفقد تغييراته. لا يمكن التراجع عن هذا الإجراء.";
 "Seit dem letzten Commit gelöscht" = "محذوف منذ آخر Commit";
 "Seit dem letzten Commit geändert" = "تم تغييره منذ آخر Commit";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "إظهار/إخفاء الشريط الجانبي";
 "Seitenleiste einblenden" = "إظهار الشريط الجانبي";
 "Seitenleiste in neuen Fenstern zeigen" = "إظهار الشريط الجانبي في النوافذ الجديدة";
+"Seitenleisten und Leisten" = "الأشرطة الجانبية والأشرطة";
 "Selbst eingeben …" = "إدخاله بنفسي…";
 "Senden" = "إرسال";
 "Senden …" = "إرسال…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "معرّف الجلسة";
 "Skills" = "المهارات";
 "Skills ein- und ausschalten" = "تشغيل المهارات وإيقافها";
+"Slash-Befehle" = "أوامر Slash";
+"Snippets" = "المقتطفات";
 "Software Factory" = "Software Factory";
 "Spalten" = "عمود";
 "Spalten:" = "الأعمدة:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "مواصفة بانتظار الاعتماد";
 "Sprache" = "اللغة";
 "Sprache:" = "اللغة:";
+"Sprachen" = "اللغات";
 "Sprachserver" = "خادم اللغة";
 "Stabil" = "مستقر";
 "Stand" = "الحالة";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "ابحث أو أدخل عنوانًا";
 "Suchen …" = "بحث…";
 "Suchmaschine:" = "محرك البحث:";
+"Symbole:" = "الأيقونات:";
 "Systemprompt" = "موجّه النظام";
 "Systemwerkzeuge" = "أدوات النظام";
 "Systemwerkzeuge bei Bedarf" = "أدوات النظام عند الحاجة";
@@ -1551,6 +1620,7 @@
 "Terminal" = "الطرفية";
 "Terminal leeren" = "مسح الطرفية";
 "Terminal: {}" = "الطرفية: {}";
+"Terminalfarben" = "ألوان الطرفية";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "تعمل الطرفيات والوكلاء على الكمبيوتر الذي يصل إليه ssh بهذه البيانات؛ تقرأ نسخة على هذا الـMac الملفات. يعمل Git وبرامج المشروع الأخرى هناك بمجرد أن تسمح بذلك.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "تنتهي الوحدات الطرفية والوكلاء التي تعمل هناك في الخادم. وتُحذف بياناته على الكمبيوتر، بما فيها الإقران مع iCloud.";
 "Test" = "اختبار";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "نص من صفحة ويب";
 "Text von {}" = "نص من {}";
 "Textmarker" = "تمييز";
+"Theme" = "السمة";
+"Theme:" = "السمة:";
+"Themes" = "السمات";
+"Themes aus der Galerie" = "سمات من المعرض";
 "Thread öffnen" = "فتح السلسلة";
 "Tiefgestellt" = "خط منخفض";
 "Tipp" = "نصيحة";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "في الإعدادات ضمن “الوكيل”، أدخل مزوّدًا مع مفتاحه واختر نموذجًا، أو قم بإعداد Ollama أو LM Studio.";
 "Transkribiere …" = "جارٍ التفريغ النصي…";
 "Transkription:" = "التفريغ النصي:";
+"Transparenz" = "الشفافية";
 "Trennen" = "قطع الاتصال";
 "Trennlinie" = "خط فاصل";
 "Trennlinie nach links" = "تحريك الفاصل لليسار";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "قديم";
 "Verbieten" = "رفض";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "اربط الخادم في المتصفح، ثم انقر هنا على “إعادة الاتصال”.";
 "Verbinde mit {} …" = "جارٍ الاتصال بـ {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "الإصدار";
 "Version von der Platte laden" = "تحميل النسخة الموجودة على القرص";
 "Version {}" = "الإصدار {}";
+"Version {} braucht eine neuere App" = "الإصدار {} يتطلب تطبيقًا أحدث";
+"Version {} verfügbar" = "الإصدار {} متاح";
 "Version {} · {}" = "الإصدار {} · {}";
 "Vertrauen" = "الوثوق";
 "Vertrauen entziehen" = "إلغاء الثقة";
 "Vertrauen vom iPhone entziehen" = "إلغاء الثقة الممنوحة من iPhone";
 "Vertraut" = "موثوق";
 "Verwaltet" = "مُدار";
+"Verwenden" = "استخدام";
 "Verwerfen" = "تجاهل";
 "Verwerfen fehlgeschlagen" = "فشل التجاهل";
 "Verwerfen rückgängig" = "التراجع عن التجاهل";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "رفضته أنت.";
 "Von keinem Test ausgeführt" = "لم يشغّله أي اختبار";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "لم يشغّله أي اختبار؛ وقد تغيّر الملف منذ ذلك الحين";
+"Von {}" = "بواسطة {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "هل تريد تسجيل الخروج من {}؟ ستنتهي الجلسات الجارية في كل علامات التبويب.";
 "Vor dem Schließen laufender Programme fragen" = "السؤال قبل إغلاق البرامج قيد التشغيل";
 "Voreinstellung" = "افتراضي";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "مزيد من العناصر";
 "Weitere Ordner" = "مجلدات إضافية";
 "Weitere anzeigen ({})" = "عرض المزيد ({})";
+"Weitere laden …" = "تنزيل المزيد…";
 "Weitere {} Zeilen zeigen" = "إظهار أسطر إضافية ({})";
 "Weitersuchen" = "بحث عن التالي";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "ليس واضحًا من أي مزوّد يجب تسجيل الخروج. سجّل الخروج باستخدام “opencode auth logout” في الوحدة الطرفية.";
@@ -1768,7 +1849,8 @@
 "Wird aktualisiert …" = "جارٍ التحديث…";
 "Wird ausgeführt …" = "جارٍ التشغيل…";
 "Wird fortgesetzt …" = "جارٍ المتابعة…";
-"Wird gesucht …" = "جارٍ البحث …";
+"Wird gesucht …" = "يجري البحث…";
+"Wird nicht verwendet: {}" = "غير مستخدم: {}";
 "Wirkung" = "التأثير";
 "Wo arbeitet der neue Arbeitsbereich?" = "أين تعمل مساحة العمل الجديدة؟";
 "Wochenlimit" = "الحد الأسبوعي";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "أشجار العمل";
 "Wort des Vorschlags übernehmen" = "قبول كلمة من الاقتراح";
 "Wählbar in der config.toml" = "قابل للاختيار في config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "اختر مجلد الملحق. يحتوي على الملف “extension.toml”.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "اختر مجلدًا في iCloud Drive تشاركه أجهزة Mac لديك للمزامنة.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "اختر في الحقل بيانات تسجيل دخول من تطبيق كلمات السر؛ يعبّئها التطبيق في نموذج الصفحة ولا يحتفظ بها.";
 "Zeichensatz laut .editorconfig: {}" = "مجموعة الأحرف حسب ‎.editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "كل المشاريع";
 "angehalten" = "متوقف مؤقتًا";
 "angehalten bei {} %" = "متوقف مؤقتًا عند {} %";
+"auch in {}" = "أيضًا في {}";
 "auf der Platte" = "على القرص";
 "automatisch" = "تلقائي";
 "außerhalb" = "خارج السياق";
 "bearbeitet" = "معدّل";
 "beendet" = "انتهت";
+"beschädigt" = "تالف";
 "braucht Aufmerksamkeit" = "تحتاج إلى انتباه";
 "claude hat ohne Antwort aufgehört." = "توقف claude دون رد.";
 "claude im Terminal anmelden" = "تسجيل الدخول عبر claude في الطرفية";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "يحتاج fn إلى إذن تسهيلات الاستخدام؛ وسيطلبه macOS بعد أول إملاء.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "اضغط مع الاستمرار على fn وتحدّث؛ والنقر مرتين يتيح الإملاء دون استخدام اليدين.";
 "fn-Taste:" = "مفتاح fn:";
+"führt Code aus" = "يشغّل شيفرة";
 "gelöscht" = "محذوف";
 "gerade eben" = "الآن";
 "geschlossen" = "مغلق";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (غير مثبّت)  →";
 "{} % Kontext" = "{} % من السياق";
 "{} % erledigt" = "اكتمل {} %";
+"{} % – Abbrechen" = "‏{}% – إلغاء";
 "{} (+{})" = "‏{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "‏{} (الأساس ↔ نسختنا، نسختهم)";
 "{} (Platte ↔ Editor)" = "‏{} (القرص ↔ المحرر)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "تم تغيير {} من الملفات.";
 "{} Dateien haben ungesicherte Änderungen." = "عدد الملفات التي بها تغييرات غير محفوظة: {}.";
 "{} Dateien wiederhergestellt, {} entfernt." = "تمت استعادة {} من الملفات، وإزالة {}.";
+"{} Downloads" = "‏{} من التنزيلات";
 "{} Installationen" = "مرات التثبيت: {}";
 "{} Kommentare sind noch nicht gesendet." = "تعليقات لم تُرسَل بعد (العدد: {}).";
 "{} Konflikte sind noch offen." = "تعارضات لا تزال دون حل: {}.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "انتهى {}.";
 "{} ist leer." = "الملف {} فارغ.";
 "{} ist mehrfach belegt: {}" = "{} مُعيَّن أكثر من مرة: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "يتعذّر الوصول إلى {}. هذه هي القائمة كما تم تحميلها آخر مرة.";
 "{} ist nicht gestartet" = "لم يبدأ {}";
 "{} ist nicht installiert" = "‏{} غير مثبّت";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "لا يمكن قراءة {} ويبقى كما هو حتى لا تضيع أي نسخة مثبتة.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "لا يبدأ {} إلا في المجلدات التي تثق بها. لا يمكن الوثوق بهذا المجلد ككل لأنه يحتوي على أكثر بكثير من مشروع واحد؛ افتح مجلد المشروع نفسه.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "لا يبدأ {} إلا في المجلدات التي تثق بها: ينفّذ الوكلاء الأوامر ويقرؤون قواعد المشروع.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "لا يبدأ {} إلا في مساحة عمل موثوقة.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "لا يزال {} يستخدمه، لذلك يبقى هناك.";
 "{} von {}" = "{} من {}";
 "{} von {} Tokens" = "{} من {} رمز مميز";
 "{} von {} Tokens · {}" = "{} من {} رمز مميز · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "الأمر “codex” في الحافظة.";
 "„{}“" = "“{}”";
 "„{}“ auf dem Server löschen?" = "هل تريد حذف “{}” على الخادم؟";
+"„{}“ entfernen?" = "هل تريد إزالة “{}”؟";
 "„{}“ enthält noch Konfliktmarken." = "لا يزال “{}” يحتوي على علامات تعارض.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "ينفّذ “{}” هذا الأمر للتثبيت. هل تريد السماح به؟";
 "„{}“ geladen" = "تم تنزيل “{}”";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "لم يُخرج “{}” أي شيء بعد.";
 "„{}“ hat ungesicherte Änderungen." = "يحتوي “{}” على تغييرات غير محفوظة.";
 "„{}“ in den Papierkorb legen?" = "هل تريد نقل “{}” إلى سلة المهملات؟";
+"„{}“ ist auf diesem Mac nicht installiert." = "‏“{}” غير مثبّت على جهاز Mac هذا.";
 "„{}“ ist kein gültiger Branch-Name." = "ليس “{}” اسم فرع صالحًا.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» ليس متغيرًا مثل NAME=قيمة.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» ليس رقمًا من {} إلى {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "تم تغيير “{}” في مكان آخر منذ ذلك الحين.";
 "„{}“ wurde nicht angelegt." = "لم يتم إنشاء “{}”.";
 "„{}“ wurde nicht gelöscht." = "لم يتم حذف “{}”.";
+"„{}“ wurde nicht installiert. {}" = "لم يتم تثبيت “{}”. {}";
 "„{}“ wurde nicht umbenannt." = "لم تتم إعادة تسمية “{}”.";
 "„{}“ übernehmen?" = "هل تريد ضم “{}”؟";
 "„{}“: alle Git-Konflikte entschieden" = "‏“{}”: حُسمت كل تعارضات Git";

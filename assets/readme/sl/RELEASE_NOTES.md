@@ -1,7 +1,7 @@
-- S trenutno aplikacijo za iPhone lahko v terminalih Tapa pritiskate posamezne tipke, prilepite besedilo in programe prekinete s Ctrl-C. Slika prihaja prek iClouda s približno sekundo zamika.
-- Zapiranje terminala na iPhonu ga zdaj zares zapre, obnovljeni terminal pa se tam odpre takoj.
-- Poškodovana datoteka z nastavitvami aplikacije Tapa ne ponastavi več na privzete vrednosti, Tapa pa ne prepiše več lastnih nastavitev in seznamov, ki jih ne more prebrati.
-- Slike, ki jih vrnejo orodja agenta, na primer posnetki zaslona, se prikažejo pod svojo kartico in se odprejo v veliki velikosti.
-- Shranjevanje ne prepiše več tega, kar je drug program, na primer agent, v istem trenutku zapisal v isto datoteko.
-- Hooki, nastavljeni v konfiguraciji Git, se v mapah, ki jim ne zaupate, ne izvajajo več.
-- Preverjeno s Claude Code 2.1.357, Codex 0.180.0 in OpenCode 2.6.7.
+- Teme iz galerije razširitev urejevalnika Zed obarvajo celotno aplikacijo Tapa: okno, stransko vrstico, terminal, agente in kodo. Namestite jih v nastavitvah na novi strani »Razširitve«. Ena tema lahko velja za svetel in temen videz hkrati, lahko pa se par tem preklaplja skupaj z macOS.
+- Iz galerije je mogoče namestiti tudi ikone datotek. Kar je Dango že prenesel, je v aplikaciji Tapa na voljo brez ponovnega prenosa, vsaka aplikacija pa ohrani svojo izbiro.
+- Skozi stransko vrstico in vsebino lahko preseva namizje, vsaka od njiju pa ima svoj drsnik s korakom enega odstotka.
+- Nastavitve so preglednejše: redko uporabljene vrednosti so zdaj samo še v datoteki config.toml.
+- Novi zavihki AI se začnejo z modelom, globino razmisleka in dovoljenji, ki ste jih nazadnje izbrali.
+- Pripeto drsenje v urejevalniku ima stikalo, terminal pa upošteva, katero tipko Option (levo ali desno) ste izbrali.
+- Preverjeno s Claude Code 2.1.358, Codex 0.180.0 in OpenCode 2.6.7.

@@ -66,7 +66,9 @@
 "Aktivität" = "Aktivitet";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Oppdater appen på iPhone for å svare på forespørsler.";
 "Aktualisieren" = "Oppdater";
+"Aktualisiert wird nur, wenn du es auslöst." = "Utvidelser oppdateres bare når du selv ber om det.";
 "Alle Fenster zusammenführen" = "Slå sammen alle vinduer";
+"Alle Inhalte" = "Alt innhold";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Alle konflikter er løst. Ferdig fullfører bruken av stashen.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Alle konflikter er løst. Fortsett fullfører operasjonen.";
 "Alle Tabs einblenden" = "Vis alle faner";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Kjør på tjeneren";
 "Auf dem Server ausführen …" = "Kjør på tjeneren…";
 "Auf dem Server ausführen?" = "Kjøre på tjeneren?";
+"Auf diesem Mac fehlt Git." = "Git mangler på denne Macen.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "Ingen tjener svarer på denne adressen. Kjører utviklingstjeneren?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Denne siden har ikke noe påloggingsskjema, eller den har endret seg i mellomtiden.";
 "Auf {}" = "På {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Tenkedybde";
 "Aufzählung" = "Punktliste";
 "Aus" = "Av";
+"Aus Git-Adresse installieren" = "Installer fra Git-adresse";
+"Aus Git-Adresse installieren …" = "Installer fra Git-adresse…";
+"Aus Ordner installieren …" = "Installer fra mappe…";
 "Aus dem Archiv holen" = "Hent fra arkivet";
+"Aus der Galerie" = "Fra galleriet";
 "Aus der Warteschlange nehmen" = "Fjern fra køen";
+"Aus {}" = "Fra {}";
 "Aus {} Unterhaltungen gelernt." = "Lært av {} samtaler.";
+"Aus {}, Stand {}" = "Fra {}, revisjon {}";
 "Ausblenden, wenn es den Fokus verliert" = "Skjul når det mister fokus";
 "Ausfüllen" = "Fyll ut";
 "Ausgabe ausklappen" = "Utvid utdata";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Når dette er av, viser raden ingen blyant, og du kan bare gi nytt navn fra radens kontekstmeny.";
 "Ausschneiden" = "Klipp ut";
 "Ausschnitt schließen" = "Lukk utdrag";
+"Aussehen:" = "Stil:";
 "Auswahl" = "Filter";
 "Auswahl anhängen" = "Legg ved markering";
 "Auswahl mit der Tastatur" = "Marker med tastaturet";
 "Auswahl sofort kopieren" = "Kopier markering med en gang";
 "Auswahl: {}" = "Markering: {}";
 "Auto" = "Auto";
+"Automatisch" = "Automatisk";
 "Automatische Prüfung" = "Automatisk gjennomgang";
 "Automatisches Gedächtnis" = "Automatisk minne";
+"Autor unbekannt" = "Ukjent opphavsperson";
 "Basis" = "Base";
 "Basis zeigen" = "Vis base";
 "Basis-Branch" = "Basisbranch";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Kontrollørens funn";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Starter en ny økt i en ny fane";
 "Bei GitHub anmelden" = "Logg på GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Med dette temaet virker høyst {} %, ellers blir teksten vanskelig å lese.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "For en utviklingstjener kan du stole på sertifikatet til appen avsluttes.";
 "Bei {} angemeldet." = "Logget på {}.";
 "Beide" = "Begge";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Klar · {}";
 "Bericht senden?" = "Vil du sende rapporten?";
 "Beschreibung" = "Beskrivelse";
+"Beschädigt" = "Skadet";
 "Bild" = "Bilde";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Velg et bilde som skal settes inn i dokumentet.";
 "Bild einfügen" = "Sett inn bilde";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Bilde: {}";
 "Bilder aus dem Netz laden" = "Last inn bilder fra nettet";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Binærfil: Forskjellene kan ikke vises som tekst.";
+"Bis dahin gelten die eigenen Symbole." = "Inntil da brukes appens egne symboler.";
+"Bis dahin gilt „Nativ“." = "Inntil da brukes «Systemeget».";
 "Bisher" = "Nåværende tekst";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame på slutten av linjen";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Gren og arbeidstrær";
 "Branch wechseln oder anlegen" = "Bytt eller opprett branch";
 "Branch wird gewechselt …" = "Bytter branch…";
+"Braucht neuere App" = "Krever nyere app";
 "Breite: {}" = "Bredde: {}";
 "Browser" = "Nettleser";
 "Browser: {}" = "Nettleser: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Tilbakestill koden til før denne meldingen";
 "Code kopieren und öffnen" = "Kopier kode og åpne";
 "Code zurückgespult" = "Koden er spolt tilbake";
+"Code, Chat und Terminal" = "Kode, chat og terminal";
 "Codeblock" = "Kodeblokk";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex trenger en pålogging. Logg på i terminalen med «codex login».";
 "Codex hat keine Ausgabestile mehr." = "Codex har ikke utdatastiler lenger.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} har ikke Copilot-abonnement";
 "Cursor" = "Markør";
 "Dafür fehlt die Berechtigung." = "Tillatelse mangler for dette.";
+"Dafür gibt es keine Erweiterung." = "Det finnes ingen utvidelse for det.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Kjør «loginctl enable-linger» der én gang for at den skal fortsette å kjøre.";
 "Daneben öffnen" = "Åpne ved siden av";
 "Darstellung" = "Vis";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "Modellen nektet å svare ({}).";
 "Das Modell hat die Antwort verweigert." = "Modellen nektet å svare.";
 "Das Modell hat keine Nachricht geschrieben." = "Modellen skrev ingen melding.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Pakken ble avvist av sikkerhetsgrunner: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Programmet ble avsluttet under oppstart: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Programmet ble avsluttet uten melding.";
 "Das Programm ist nicht installiert." = "Programmet er ikke installert.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Sertifikatet til {} er ugyldig eller ikke klarert, så siden lastes ikke inn.";
 "Das ist ein Ordner, keine Datei." = "Dette er en mappe, ikke en fil.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Dette er ikke en nøkkel fra OpenAI (sk-…) eller Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Dette er ikke en Git-adresse som kan lastes ned.";
 "Das kann der Vim-Modus nicht" = "Vim-modus kan ikke gjøre det";
 "Das kann diese App auf dem Mac nicht." = "Denne appen på Macen kan ikke gjøre det.";
 "Das kann eine Weile dauern." = "Dette kan ta en stund.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Filer: {}";
 "Dateiliste:" = "Filliste:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Filnavn som denne Macen ikke skiller fra hverandre";
+"Dateisymbole" = "Filsymboler";
 "Debug-Adapter" = "Feilsøkingsadapter";
 "Debuggen" = "Feilsøk";
+"Debugger" = "Feilsøkere";
 "Deine Nachricht: {}" = "Din melding: {}";
 "Deine Änderungen behalten" = "Behold endringene dine";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Mappen er ikke betrodd på Macen ennå.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "Tjeneren kjører ikke lenger denne økten.";
 "Der Server hat zu lange nicht geantwortet." = "Tjeneren brukte for lang tid på å svare.";
 "Der Server ist nicht erreichbar." = "Tjeneren kan ikke nås.";
+"Der Server ist nicht erreichbar: {}" = "Kan ikke nå tjeneren: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Tjeneren kjenner ikke denne kommandoen. Oppdater tjeneren.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Serveren bruker en annen protokollversjon enn denne appen.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Tilstanden har endret seg på Macen. Last inn på nytt.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Arbeidet fra {} kommer inn i {}. Det tråden ikke har committet, committer appen først på branchen dens. Konflikter løser du etterpå som ved enhver sammenslåing.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Opptaket har nådd maksimal lengde.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Utdataene kunne ikke lagres: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "Kan ikke lese beskrivelsen av utvidelsen: {}";
 "Die Beschreibung ist leer." = "Beskrivelsen er tom.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT-appen eller en annen Codex-klient bruker allerede Remote Control på denne Macen";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT-appen eller en annen Codex-klient bruker Remote Control på denne Macen, og OpenAI tillater bare én tilkobling per Mac. Avslutt ChatGPT-appen eller slå av Remote Control der; deretter kobler Codex til av seg selv.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Filen skriver ikke profilene sine som [[profile]]-tabeller; endre dem i et tekstredigeringsprogram.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "Filen kommer fra en nyere versjon og forblir uendret.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Filen har i mellomtiden blitt endret et annet sted.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "Filene er endret etter installeringen. Fjern utvidelsen og installer den på nytt.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Modellens inndata var ikke gyldig JSON.";
 "Die Einstellung ließ sich nicht sichern." = "Innstillingen kunne ikke lagres.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Innstillingsfilen er ikke gyldig TOML og forblir som den er: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Filens tegnkoding er ukjent; den lagres aldri.";
 "Die Kopie von {} hält an" = "Kopien av {} har stanset";
 "Die Liste ist unvollständig oder veraltet. {}" = "Listen er ufullstendig eller utdatert. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "Listen kommer fra {} og viser de {} mest populære. Søk for å finne flere.";
+"Die Liste kommt von {}." = "Listen kommer fra {}.";
+"Die Liste wird geladen …" = "Laster inn listen…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Lengdegrensen for svaret kuttet inndataen; ingenting kjørte.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Meldingen kunne ikke lagres på denne Macen, så den ble ikke sendt. Kontroller den ledige plassen, og send meldingen på nytt.";
 "Die Pipeline ist fehlgeschlagen." = "Pipelinen mislyktes.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Denne filen har svært lange linjer og er derfor åpnet skrivebeskyttet, uten syntaksutheving, skjuling av blokker og språktjener.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Denne filen er svært stor og er derfor åpnet skrivebeskyttet, uten syntaksutheving, skjuling av blokker og språktjener.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Disse filene skiller seg bare i store og små bokstaver eller i Unicode-formen og mangler derfor i kopien: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Denne utvidelsen krever en nyere versjon av appen.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Denne utvidelsen inneholder ingenting som kan brukes her.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Denne utvidelsen inneholder bare innhold som ikke brukes her: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Denne utvidelsen er ikke lenger installert.";
 "Diese OpenCode-Version kann das nicht." = "Denne versjonen av OpenCode kan ikke gjøre det.";
 "Diese Programme laufen noch und werden beendet: {}" = "Disse programmene kjører fortsatt og blir avsluttet: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Denne kilden inneholder bare kildekoden. Installer utvidelsen fra galleriet.";
 "Diese Regel lässt sich hier nicht ändern." = "Denne regelen kan ikke endres her.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Denne økten har ikke startet noen bakgrunnsprosesser ennå";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Denne økten har ikke startet noen underagenter ennå";
@@ -656,6 +690,7 @@
 "Diktat" = "Diktering";
 "Diktat beenden" = "Stopp diktering";
 "Diktat starten" = "Start diktering";
+"Dokumentation" = "Dokumentasjon";
 "Doppelklick zum Umbenennen" = "Dobbeltklikk for å gi nytt navn";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Der mangler {} filer; kopien sletter dem først når du bekrefter det.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Det finnes ingen papirkurv der; slettingen kan ikke angres.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "Du har selv endret {} filer siden da. Tilbakestill på Macen for å beholde eller overskrive dem.";
 "Dunkel" = "Mørkt";
 "Dunkel:" = "Mørk:";
+"Dunkles Theme:" = "Mørkt tema:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Med «{}». I åpne filer angrer ⌘Z dette; de andre lagres med en gang.";
 "Durchgesehen" = "Gjennomgått";
 "Durchgestrichen" = "Gjennomstreket";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Egne agenter";
 "Eigene Anweisungen" = "Egne instruksjoner";
 "Eigene Farben" = "Egne farger";
+"Eigene Lizenz, siehe {}" = "Egen lisens, se {}";
 "Eigene Nachrichten" = "Dine meldinger";
 "Eigene Schrift" = "Egen skrift";
 "Eigener Agent" = "Innebygd agent";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "En versjon lagres hver gang du lagrer, og før et annet program endrer filen.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Et sidespørsmål som holdes utenfor samtalen";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Et sidespørsmål: Agenten svarer her, og verken spørsmålet eller svaret kommer inn i samtalen.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "En annen app endrer utvidelsene akkurat nå. Prøv igjen om litt.";
 "Eine neuere Version ist da." = "En nyere versjon er tilgjengelig.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Rapporter en feil eller en idé til Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Rapporter en feil eller en idé til OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "Skjul";
 "Einmal erlauben" = "Tillat én gang";
 "Einrückung für diese Datei ändern" = "Endre innrykket i denne filen";
+"Einschalten" = "Slå på";
 "Einsetzen" = "Lim inn";
 "Einstellungen" = "Innstillinger";
 "Einstellungen des Agenten" = "Agentinnstillinger";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Innstillingsfiler";
 "Einstellungsquellen" = "Innstillingskilder";
 "Ende" = "Slutt";
+"Entdecken" = "Oppdag";
 "Entfernen" = "Fjern";
 "Entfernen …" = "Fjern…";
 "Entfernter Arbeitsbereich" = "Eksternt arbeidsområde";
 "Entfernter Rechner …" = "Ekstern datamaskin…";
+"Enthält: {}" = "Inneholder: {}";
 "Entscheidung" = "Beslutning";
 "Entschieden" = "Avgjort";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Den starter ved commit {}, og Git bytter til den med en gang.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Arver fra:";
 "Ereignis" = "Hendelse";
 "Erlauben" = "Tillat";
+"Erlaubnis widerrufen" = "Trekk tilbake tillatelsen";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Tillater endringer og trygge kommandoer og spør før noe som ikke kan angres.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Gir hopp mellom ledetekster, kommandoblokker og mappen for nye økter.";
+"Erneut fragen" = "Spør igjen";
 "Erneut versuchen" = "Prøv igjen";
 "Erreicht" = "Nådd";
 "Erscheinungsbild:" = "Utseende:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Erstattet med – kan endres før du tillater det";
 "Erst wenn der Agent fertig ist." = "Først når agenten er ferdig.";
 "Erst wenn {} fertig ist" = "Først når {} er ferdig";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Det forventes en adresse som https://github.com/name/prosjekt.";
+"Erweiterungen" = "Utvidelser";
+"Erweiterungen suchen" = "Søk etter utvidelser";
 "Es gibt dort schon eine Datei dieses Namens." = "Det finnes allerede en fil med dette navnet der.";
 "Es gibt kein Profil „{}“." = "Det finnes ingen profil «{}».";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Det finnes ingen endringer å skrive en melding om.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Arvet fra «{}»";
 "Geerbt: {}" = "Arvet: {}";
 "Gehe zu Zeile" = "Gå til linje";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Den nyeste versjonen av prosjektet lastes ned. En pakke uten verifisert kilde kan inneholde egen kode.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "Mottok {} i stedet for {}. Ingenting ble installert.";
 "Gelöscht und vorgemerkt" = "Slettet og staget";
 "Gelöscht, nicht vorgemerkt" = "Slettet, ikke staget";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Filtilgang er ikke mulig akkurat nå. Endringene dine er ikke lagret og blir værende i editoren.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Gjelder til slutten av denne økten.";
 "Gilt für" = "Gjelder";
 "Gilt für {}" = "Gjelder {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Gjelder med stilen «Systemeget»; et tema har sine egne terminalfarger.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Vis/skjul Git";
 "Git fehlt" = "Git mangler";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git avviser repositoryet fordi det eies av en annen bruker (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Git kjører da på tjeneren, med prosjektets konfigurasjon og hooks der. Tillat dette bare for en tjener og mappe du stoler på; en annen spør på nytt.";
 "Git meldet einen Fehler" = "Git melder en feil";
+"Git meldet: {}" = "Git melder: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git starter først når du stoler på denne mappen.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git gjenoppretter tilstanden fra før bruken; konfliktløsningene dine så langt går tapt. Stashen beholdes.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git gjenoppretter tilstanden fra før; konfliktløsningene du har gjort så langt, går tapt.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Par telefon";
 "Handy koppeln …" = "Par telefon…";
 "Header" = "Headere";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Forsterker blek tekst og bleke symboler til de er lette å lese.";
 "Hell" = "Lyst";
 "Hell:" = "Lys:";
+"Helles Theme:" = "Lyst tema:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Agentenes økter i denne mappen vises her.";
+"Hier ist noch keine Erweiterung installiert." = "Ingen utvidelse er installert ennå.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Det er ingen utvidelse her: filen «extension.toml» mangler.";
 "Hilfe" = "Hjelp";
 "Hintergrund" = "Bakgrunn";
 "Hintergrundprozesse dieser Sitzung" = "Bakgrunnsprosesser i denne økten";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Ignorer";
 "Ignorierte und versteckte Dateien zeigen" = "Vis ignorerte og skjulte filer";
 "Ihre" = "Deres";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Temaene, symbolene og det øvrige innholdet i den blir deretter ikke lenger tilgjengelige.";
 "Im Bereich {}: {}" = "I rute {}: {}";
 "Im Browser öffnen" = "Åpne i nettleser";
 "Im Browser-Tab öffnen" = "Åpne i nettleserfane";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Åpne i Splat";
 "In Standardbrowser öffnen" = "Åpne i standard nettleser";
 "In UTF-8 umwandeln (bisher {})" = "Konverter til UTF-8 (nå {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "«Øk kontrast» er slått på i tilgjengelighetsinnstillingene i macOS, så alt forblir dekkende.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "«Reduser gjennomsiktighet» er slått på i tilgjengelighetsinnstillingene i macOS, så alt forblir dekkende.";
 "In den Papierkorb legen" = "Flytt til papirkurv";
 "In der Software Factory zeigen" = "Vis i Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Setter det inn i inndata uten å kjøre det";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Innholdsfortegnelse";
 "Inlay-Hinweise" = "Innebygde tips";
 "Inlay-Hinweise für {}" = "Innebygde tips for {}";
+"Installation abbrechen" = "Avbryt installeringen";
 "Installation fehlgeschlagen: {}" = "Installering mislyktes: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Installer Claude Code-CLI-en, for eksempel med «curl -fsSL https://claude.ai/install.sh | bash», og prøv deretter igjen.";
 "Installiere …" = "Installerer…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Ingen API-nøkkel for {}. Legg den inn under Diktering i Innstillinger.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Ikke noe bilde limt inn: «{}» kjører på en annen datamaskin, som ikke kjenner banen.";
 "Kein Git-Repository" = "Ingen Git-repository";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Ingenting i utvidelsen kan leses: {}";
 "Kein Kürzel" = "Ingen hurtigtast";
 "Kein Link kopiert" = "Ingen lenke kopiert";
 "Kein Modell" = "Ingen modell";
@@ -1079,6 +1138,7 @@
 "Links" = "Venstre";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "Terminalen åpner ikke lenker av typen «{}:».";
 "Liste" = "Liste";
+"Lizenz unbekannt" = "Ukjent lisens";
 "Lizenz: MIT oder Apache 2.0" = "Lisens: MIT eller Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Trekk tilbake sandkasseunntak for denne tråden";
 "Login-Shell" = "Påloggingsskall";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Koble til iPhone-appen";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dikter med fn når Lowspeak ikke kjører";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Med den fortsetter terminaler og agenter å kjøre på datamaskinen når tilkoblingen eller appen avsluttes, og iPhone når den også uten Mac. Programmet legges i hjemmemappen din der (~/.local/state) og starter av seg selv ved behov.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Bytt mellom lys og mørk sammen med macOS";
 "Mit nicht versionierten Dateien" = "Ta med filer som ikke er sporet";
 "Mittel" = "Middels";
 "Modell" = "Modell";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Navn på ChatGPT-abonnementet";
 "Name des Claude-Abos" = "Navn på Claude-abonnementet";
 "Name:" = "Navn:";
+"Nativ" = "Systemeget";
 "Navigation" = "Navigering";
 "Nein" = "Nei";
 "Neu" = "Ny";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Prosjekt (.mcp.json)";
 "Projekt bearbeiten" = "Rediger prosjekt";
 "Projektplan" = "Prosjektplan";
+"Projektseite öffnen" = "Åpne prosjektsiden";
 "Prompts und Lesezeichen" = "Ledetekster og bokmerker";
 "Protokoll" = "Protokoll";
 "Prozesse" = "Prosesser";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Skrift:";
 "Schriftgröße:" = "Skriftstørrelse:";
 "Schriftgrößen" = "Skriftstørrelser";
+"Schwache Farben des Themes anheben" = "Forsterk svake farger i temaet";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Endringene i stashen går tapt. Dette kan ikke angres.";
 "Seit dem letzten Commit gelöscht" = "Slettet siden siste commit";
 "Seit dem letzten Commit geändert" = "Endret siden siste commit";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Vis/skjul sidepanel";
 "Seitenleiste einblenden" = "Vis sidepanel";
 "Seitenleiste in neuen Fenstern zeigen" = "Vis sidepanel i nye vinduer";
+"Seitenleisten und Leisten" = "Sidepaneler og linjer";
 "Selbst eingeben …" = "Skriv inn selv…";
 "Senden" = "Send";
 "Senden …" = "Send…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "Økt-ID";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Slå skills av og på";
+"Slash-Befehle" = "Skråstrekkommandoer";
+"Snippets" = "Kodesnutter";
 "Software Factory" = "Software Factory";
 "Spalten" = "kolonner";
 "Spalten:" = "Kolonner:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Spesifikasjon til godkjenning";
 "Sprache" = "Språk";
 "Sprache:" = "Språk:";
+"Sprachen" = "Språk";
 "Sprachserver" = "Språktjener";
 "Stabil" = "Stabil";
 "Stand" = "Status";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Søk eller skriv inn adresse";
 "Suchen …" = "Finn…";
 "Suchmaschine:" = "Søkemotor:";
+"Symbole:" = "Symboler:";
 "Systemprompt" = "Systemprompt";
 "Systemwerkzeuge" = "Systemverktøy";
 "Systemwerkzeuge bei Bedarf" = "Systemverktøy ved behov";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Tøm terminal";
 "Terminal: {}" = "Terminal: {}";
+"Terminalfarben" = "Terminalfarger";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminaler og agenter kjører på datamaskinen ssh når på denne måten; en kopi på denne Macen leser filene. Git og prosjektets andre programmer kjører der så snart du tillater det.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminaler og agenter som kjører i tjeneren der, avsluttes. Dataene dens på datamaskinen slettes, også paringen med iCloud.";
 "Test" = "Test";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Tekst fra en nettside";
 "Text von {}" = "Tekst fra {}";
 "Textmarker" = "Uthev";
+"Theme" = "Tema";
+"Theme:" = "Tema:";
+"Themes" = "Temaer";
+"Themes aus der Galerie" = "Temaer fra galleriet";
 "Thread öffnen" = "Åpne tråd";
 "Tiefgestellt" = "Senket tekst";
 "Tipp" = "Tips";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Legg inn en leverandør med nøkkel under «Agent» i Innstillinger, og velg en modell, eller sett opp Ollama eller LM Studio.";
 "Transkribiere …" = "Transkriberer…";
 "Transkription:" = "Transkripsjon:";
+"Transparenz" = "Gjennomsiktighet";
 "Trennen" = "Koble fra";
 "Trennlinie" = "Skillestrek";
 "Trennlinie nach links" = "Flytt skillelinje til venstre";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUELL";
 "VISUELL BLOCK" = "VISUELL BLOKK";
 "VISUELL ZEILE" = "VISUELL LINJE";
+"Veraltet" = "Utdatert";
 "Verbieten" = "Nekt";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Koble til tjeneren i nettleseren, og klikk deretter på «Koble til på nytt» her.";
 "Verbinde mit {} …" = "Kobler til {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Versjon";
 "Version von der Platte laden" = "Last inn versjonen på disken";
 "Version {}" = "Versjon {}";
+"Version {} braucht eine neuere App" = "Versjon {} krever en nyere app";
+"Version {} verfügbar" = "Versjon {} er tilgjengelig";
 "Version {} · {}" = "Versjon {} · {}";
 "Vertrauen" = "Stol på";
 "Vertrauen entziehen" = "Trekk tilbake tillit";
 "Vertrauen vom iPhone entziehen" = "Trekk tilbake tillit gitt fra iPhone";
 "Vertraut" = "Klarert";
 "Verwaltet" = "Administrert";
+"Verwenden" = "Bruk";
 "Verwerfen" = "Forkast";
 "Verwerfen fehlgeschlagen" = "Forkasting mislyktes";
 "Verwerfen rückgängig" = "Angre forkasting";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Avslått av deg.";
 "Von keinem Test ausgeführt" = "Ikke kjørt av noen test";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Ikke kjørt av noen test; filen er endret siden";
+"Von {}" = "Av {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Vil du logge av {}? Kjørende økter i alle faner avsluttes.";
 "Vor dem Schließen laufender Programme fragen" = "Spør før kjørende programmer lukkes";
 "Voreinstellung" = "Standard";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Flere elementer";
 "Weitere Ordner" = "Andre mapper";
 "Weitere anzeigen ({})" = "Vis flere ({})";
+"Weitere laden …" = "Hent flere…";
 "Weitere {} Zeilen zeigen" = "Vis {} linjer til";
 "Weitersuchen" = "Finn neste";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Det er uklart hvilken leverandør du skal logges av. Logg av med «opencode auth logout» i Terminal.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Kjører…";
 "Wird fortgesetzt …" = "Fortsetter…";
 "Wird gesucht …" = "Søker …";
+"Wird nicht verwendet: {}" = "Brukes ikke: {}";
 "Wirkung" = "Virkning";
 "Wo arbeitet der neue Arbeitsbereich?" = "Hvor jobber det nye arbeidsområdet?";
 "Wochenlimit" = "Ukesgrense";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Arbeidstrær";
 "Wort des Vorschlags übernehmen" = "Godta ord fra forslag";
 "Wählbar in der config.toml" = "Kan velges i config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Velg mappen til utvidelsen. Den inneholder filen «extension.toml».";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Velg en mappe i iCloud Drive som Mac-maskinene dine deler for synkroniseringen.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Velg en pålogging fra Passord-appen i feltet; appen fyller den inn i sidens skjema og beholder den ikke.";
 "Zeichensatz laut .editorconfig: {}" = "Tegnsett ifølge .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "alle prosjekter";
 "angehalten" = "satt på pause";
 "angehalten bei {} %" = "satt på pause ved {} %";
+"auch in {}" = "også i {}";
 "auf der Platte" = "på disken";
 "automatisch" = "automatisk";
 "außerhalb" = "utenfor";
 "bearbeitet" = "redigert";
 "beendet" = "avsluttet";
+"beschädigt" = "skadet";
 "braucht Aufmerksamkeit" = "trenger oppmerksomhet";
 "claude hat ohne Antwort aufgehört." = "claude stoppet uten svar.";
 "claude im Terminal anmelden" = "Logg på med claude i Terminal";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "Fn trenger tillatelse for Tilgjengelighet; macOS ber om den etter den første dikteringen.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Hold inne fn og snakk; trykk to ganger for å diktere håndfritt.";
 "fn-Taste:" = "Fn-tast:";
+"führt Code aus" = "kjører kode";
 "gelöscht" = "slettet";
 "gerade eben" = "akkurat nå";
 "geschlossen" = "lukket";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (ikke installert)  →";
 "{} % Kontext" = "{} % kontekst";
 "{} % erledigt" = "{} % ferdig";
+"{} % – Abbrechen" = "{} % – Avbryt";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (base ↔ vår, deres)";
 "{} (Platte ↔ Editor)" = "{} (disk ↔ editor)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{} filer endret.";
 "{} Dateien haben ungesicherte Änderungen." = "{} filer har ulagrede endringer.";
 "{} Dateien wiederhergestellt, {} entfernt." = "{} filer gjenopprettet, {} fjernet.";
+"{} Downloads" = "{} nedlastinger";
 "{} Installationen" = "{} installasjoner";
 "{} Kommentare sind noch nicht gesendet." = "{} kommentarer er ikke sendt ennå.";
 "{} Konflikte sind noch offen." = "{} konflikter er fortsatt åpne.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} er ferdig.";
 "{} ist leer." = "{} er tom.";
 "{} ist mehrfach belegt: {}" = "{} er tilordnet mer enn én gang: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "Kan ikke nå {}. Dette er listen slik den sist ble lastet inn.";
 "{} ist nicht gestartet" = "{} har ikke startet";
 "{} ist nicht installiert" = "{} er ikke installert";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} kan ikke leses og forblir uendret, slik at ingen installert versjon går tapt.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} starter bare i mapper du stoler på. Denne mappen kan ikke klareres som en helhet, fordi den inneholder mye mer enn ett prosjekt; åpne selve prosjektmappen.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} starter bare i mapper du stoler på: Agenter kjører kommandoer og leser prosjektets regler.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} starter bare i et klarert arbeidsområde.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} bruker den fortsatt, så der blir den værende.";
 "{} von {}" = "{} av {}";
 "{} von {} Tokens" = "{} av {} tokener";
 "{} von {} Tokens · {}" = "{} av {} tokener · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "«codex» ligger på utklippstavlen.";
 "„{}“" = "«{}»";
 "„{}“ auf dem Server löschen?" = "Slette «{}» på serveren?";
+"„{}“ entfernen?" = "Vil du fjerne «{}»?";
 "„{}“ enthält noch Konfliktmarken." = "«{}» inneholder fortsatt konfliktmarkører.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "«{}» kjører denne kommandoen for å installere. Vil du tillate det?";
 "„{}“ geladen" = "«{}» lastet ned";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "«{}» har ikke skrevet ut noe ennå.";
 "„{}“ hat ungesicherte Änderungen." = "«{}» har ulagrede endringer.";
 "„{}“ in den Papierkorb legen?" = "Vil du flytte «{}» til papirkurven?";
+"„{}“ ist auf diesem Mac nicht installiert." = "«{}» er ikke installert på denne Macen.";
 "„{}“ ist kein gültiger Branch-Name." = "«{}» er ikke et gyldig branchnavn.";
 "„{}“ ist keine Variable wie NAME=Wert." = "«{}» er ingen variabel som NAME=verdi.";
 "„{}“ ist keine Zahl von {} bis {}." = "«{}» er ikke et tall fra {} til {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "«{}» har i mellomtiden blitt endret et annet sted.";
 "„{}“ wurde nicht angelegt." = "«{}» ble ikke opprettet.";
 "„{}“ wurde nicht gelöscht." = "«{}» ble ikke slettet.";
+"„{}“ wurde nicht installiert. {}" = "«{}» ble ikke installert. {}";
 "„{}“ wurde nicht umbenannt." = "«{}» fikk ikke nytt navn.";
 "„{}“ übernehmen?" = "Vil du overta «{}»?";
 "„{}“: alle Git-Konflikte entschieden" = "«{}»: alle Git-konflikter avgjort";

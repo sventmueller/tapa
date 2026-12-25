@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 
+use ide_ui_common::ground;
 use ide_ui_common::workspace_host::{AgentStatus, TabId, TabKind};
 use ide_ui_workspaces::{Entry, Kind, Status};
 use objc2::rc::Retained;
@@ -25,7 +26,7 @@ impl Hosted {
     ) -> Hosted {
         Hosted {
             card: Card::new(kind, key, title, folder),
-            view,
+            view: on_ground(&view),
             tint: RefCell::new(None),
             four: RefCell::new(None),
         }
@@ -51,6 +52,15 @@ impl Hosted {
     pub(crate) fn close(&self) {
         self.view.removeFromSuperview();
     }
+}
+
+/// `view` before the ground its window may let the desktop show through.
+fn on_ground(view: &NSView) -> Retained<NSView> {
+    let holder = NSView::new(objc2::MainThreadOnly::mtm(view));
+    holder.addSubview(view);
+    ide_ui_common::util::pin_edges(view, &holder);
+    ground::lay(&holder, ground::Part::Documents);
+    holder
 }
 
 impl std::ops::Deref for Hosted {

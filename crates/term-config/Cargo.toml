@@ -14,6 +14,7 @@ workspace = true
 ide-browser.workspace = true
 ide-core.workspace = true
 ide-terminal-config.workspace = true
+ide-theme.workspace = true
 serde.workspace = true
 toml.workspace = true
 toml_edit.workspace = true

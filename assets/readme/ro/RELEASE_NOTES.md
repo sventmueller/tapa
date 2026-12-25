@@ -1,7 +1,7 @@
-- Cu aplicația actuală pentru iPhone poți apăsa taste individuale în terminalele Tapa, poți lipi text și poți opri programe cu Ctrl-C. Imaginea sosește prin iCloud cu o întârziere de aproximativ o secundă.
-- Închiderea unui terminal pe iPhone îl închide acum cu adevărat, iar un terminal restaurat se deschide acolo imediat.
-- Un fișier de configurări deteriorat nu mai readuce Tapa la valorile implicite, iar Tapa nu mai suprascrie propriile configurări și liste pe care nu le poate citi.
-- Imaginile returnate de instrumentele unui agent, cum ar fi capturile de ecran, apar sub cardul lor și se deschid la dimensiune mare.
-- Salvarea nu mai suprascrie ceea ce un alt program, de exemplu un agent, a scris în același fișier în același moment.
-- Hookurile stabilite într-o configurație Git nu mai rulează în dosarele în care nu ai încredere.
-- Verificat cu Claude Code 2.1.357, Codex 0.180.0 și OpenCode 2.6.7.
+- Temele din galeria de extensii a editorului Zed colorează întreaga aplicație Tapa: fereastra, bara laterală, terminalul, agenții și codul. Le instalezi din configurări, pe noua pagină „Extensii”. O singură temă poate fi folosită atât pentru aspectul luminos, cât și pentru cel întunecat, sau o pereche de teme se schimbă odată cu macOS.
+- Și pictogramele de fișiere pot fi instalate din galerie. Ce a descărcat deja Dango este disponibil în Tapa fără o a doua descărcare, iar fiecare aplicație își păstrează propria alegere.
+- Bara laterală și conținutul pot lăsa desktopul să se vadă prin ele, fiecare cu propriul glisor, în pași de un procent.
+- Configurările sunt mai ordonate: valorile folosite rar se află acum doar în config.toml.
+- Filele AI noi pornesc cu modelul, profunzimea gândirii și permisiunile pe care le-ai ales ultima dată.
+- Derularea fixată din editor are un comutator, iar terminalul ține cont de tasta Opțiune pe care ai ales-o (cea din stânga sau cea din dreapta).
+- Verificat cu Claude Code 2.1.358, Codex 0.180.0 și OpenCode 2.6.7.

@@ -1,7 +1,7 @@
-- Güncel iPhone uygulamasıyla Tapa’nın terminallerinde tek tek tuşlara basabilir, metin yapıştırabilir ve programları Ctrl-C ile durdurabilirsiniz. Görüntü iCloud üzerinden yaklaşık bir saniye gecikmeyle gelir.
-- iPhone’da bir terminali kapatmak artık onu gerçekten kapatıyor ve geri yüklenen bir terminal orada hemen açılıyor.
-- Hasarlı bir ayar dosyası artık Tapa’yı varsayılanlara döndürmüyor ve Tapa, okuyamadığı kendi ayarlarının ve listelerinin üzerine artık yazmıyor.
-- Bir ajanın araçlarının döndürdüğü resimler, örneğin ekran görüntüleri, kartlarının altında görünüyor ve büyük olarak açılıyor.
-- Kaydetme, başka bir programın, örneğin bir ajanın, aynı anda aynı dosyaya yazdıklarının üzerine artık yazmıyor.
-- Git yapılandırmasında ayarlanan hook’lar, güvenmediğiniz klasörlerde artık çalışmıyor.
-- Claude Code 2.1.357, Codex 0.180.0 ve OpenCode 2.6.7 ile denetlendi.
+- Zed’in uzantı galerisindeki temalar Tapa’nın tamamını renklendiriyor: pencere, kenar çubuğu, terminal, ajanlar ve kod. Temaları ayarlardaki yeni “Uzantılar” sayfasından yüklersiniz. Tek bir tema hem açık hem koyu görünüm için geçerli olabilir ya da bir tema çifti macOS ile birlikte değişir.
+- Dosya simgeleri de galeriden yüklenebiliyor. Dango’nun daha önce indirdikleri, ikinci bir indirme olmadan Tapa’da hazır bulunuyor ve her uygulama kendi seçimini koruyor.
+- Kenar çubuğu ve içerik, arkadaki masaüstünü gösterebiliyor; her birinin yüzde birlik adımlarla ayarlanan kendi sürgüsü var.
+- Ayarlar daha düzenli: nadiren kullanılan değerler artık yalnızca config.toml dosyasında yer alıyor.
+- Yeni AI sekmeleri, en son seçtiğiniz model, düşünme derinliği ve izinlerle başlıyor.
+- Düzenleyicideki yapışkan kaydırmanın artık bir anahtarı var ve terminal, hangi taraftaki Option tuşunu seçtiğinizi dikkate alıyor.
+- Claude Code 2.1.358, Codex 0.180.0 ve OpenCode 2.6.7 ile denetlendi.

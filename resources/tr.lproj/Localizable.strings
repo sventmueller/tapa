@@ -66,7 +66,9 @@
 "Aktivität" = "Etkinlik";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "İsteklere yanıt vermek için iPhone’daki uygulamayı güncelleyin.";
 "Aktualisieren" = "Yenile";
+"Aktualisiert wird nur, wenn du es auslöst." = "Uzantılar yalnızca siz istediğinizde güncellenir.";
 "Alle Fenster zusammenführen" = "Tüm Pencereleri Birleştir";
+"Alle Inhalte" = "Tüm İçerikler";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Tüm çakışmalar çözüldü. “Bitti” stash’i uygulamayı tamamlar.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Tüm çakışmalar çözüldü. “Devam Et” işlemi tamamlar.";
 "Alle Tabs einblenden" = "Tüm Sekmeleri Göster";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Sunucuda Çalıştır";
 "Auf dem Server ausführen …" = "Sunucuda Çalıştır…";
 "Auf dem Server ausführen?" = "Sunucuda çalıştırılsın mı?";
+"Auf diesem Mac fehlt Git." = "Bu Mac’te Git eksik.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "Bu adreste yanıt veren bir sunucu yok. Geliştirme sunucusu çalışıyor mu?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Bu sayfada giriş formu yok veya sayfa bu arada değişti.";
 "Auf {}" = "Dal: {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Düşünme Derinliği";
 "Aufzählung" = "Madde İşaretli Liste";
 "Aus" = "Kapalı";
+"Aus Git-Adresse installieren" = "Git Adresinden Yükle";
+"Aus Git-Adresse installieren …" = "Git Adresinden Yükle…";
+"Aus Ordner installieren …" = "Klasörden Yükle…";
 "Aus dem Archiv holen" = "Arşivden Çıkar";
+"Aus der Galerie" = "Galeriden";
 "Aus der Warteschlange nehmen" = "Sıradan Çıkar";
+"Aus {}" = "Kaynak: {}";
 "Aus {} Unterhaltungen gelernt." = "{} konuşmadan öğrenildi.";
+"Aus {}, Stand {}" = "Kaynak: {}, revizyon: {}";
 "Ausblenden, wenn es den Fokus verliert" = "Odağı kaybedince gizle";
 "Ausfüllen" = "Doldur";
 "Ausgabe ausklappen" = "Çıktıyı Genişlet";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Kapalıyken satırda kalem görünmez ve ad yalnızca satırın bağlam menüsünden değiştirilir.";
 "Ausschneiden" = "Kes";
 "Ausschnitt schließen" = "Alıntıyı Kapat";
+"Aussehen:" = "Stil:";
 "Auswahl" = "Filtre";
 "Auswahl anhängen" = "Seçimi Ekle";
 "Auswahl mit der Tastatur" = "Klavyeyle Seç";
 "Auswahl sofort kopieren" = "Seçimi hemen kopyala";
 "Auswahl: {}" = "Seçim: {}";
 "Auto" = "Otomatik";
+"Automatisch" = "Otomatik";
 "Automatische Prüfung" = "Otomatik İnceleme";
 "Automatisches Gedächtnis" = "Otomatik Bellek";
+"Autor unbekannt" = "Yazarı bilinmiyor";
 "Basis" = "Temel";
 "Basis zeigen" = "Temeli Göster";
 "Basis-Branch" = "Temel Dal";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "İnceleyicinin bulgusu";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Yeni bir sekmede yeni bir oturum başlatır";
 "Bei GitHub anmelden" = "GitHub’a Giriş Yap";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Bu temada en fazla %{} etkili olur, aksi halde metin zor okunur.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Bir geliştirme sunucusu için sertifikaya uygulamadan çıkana kadar güvenebilirsiniz.";
 "Bei {} angemeldet." = "{} oturumu açıldı.";
 "Beide" = "Her ikisi";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Hazır · {}";
 "Bericht senden?" = "Rapor gönderilsin mi?";
 "Beschreibung" = "Açıklama";
+"Beschädigt" = "Hasarlı";
 "Bild" = "Görüntü";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Belgeye eklenecek görüntüyü seçin.";
 "Bild einfügen" = "Görüntü Ekle";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Görüntü: {}";
 "Bilder aus dem Netz laden" = "Web’deki Görüntüleri Yükle";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "İkili dosya: Farkları metin olarak gösterilemez.";
+"Bis dahin gelten die eigenen Symbole." = "O zamana kadar uygulamanın kendi simgeleri gösterilir.";
+"Bis dahin gilt „Nativ“." = "O zamana kadar “Doğal” kullanılır.";
 "Bisher" = "Mevcut metin";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Satır Sonunda Blame";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Dal ve Çalışma Ağaçları";
 "Branch wechseln oder anlegen" = "Dal değiştir veya oluştur";
 "Branch wird gewechselt …" = "Dal değiştiriliyor…";
+"Braucht neuere App" = "Daha Yeni Uygulama Gerekli";
 "Breite: {}" = "Genişlik: {}";
 "Browser" = "Tarayıcı";
 "Browser: {}" = "Tarayıcı: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Kodu Bu İletiden Önceki Haline Getir";
 "Code kopieren und öffnen" = "Kodu Kopyala ve Aç";
 "Code zurückgespult" = "Kod Geri Sarıldı";
+"Code, Chat und Terminal" = "Kod, sohbet ve terminal";
 "Codeblock" = "Kod Bloku";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex’in giriş yapması gerekiyor. Terminalde “codex login” ile giriş yapın.";
 "Codex hat keine Ausgabestile mehr." = "Codex’in artık çıktı stilleri yok.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} kullanıcısının Copilot aboneliği yok";
 "Cursor" = "İmleç";
 "Dafür fehlt die Berechtigung." = "Bunun için izin yok.";
+"Dafür gibt es keine Erweiterung." = "Bunun için bir uzantı yok.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Çalışmaya devam etmesi için orada bir kez “loginctl enable-linger” komutunu çalıştırın.";
 "Daneben öffnen" = "Yanda Aç";
 "Darstellung" = "Görüntü";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "Model yanıt vermeyi reddetti ({}).";
 "Das Modell hat die Antwort verweigert." = "Model yanıt vermeyi reddetti.";
 "Das Modell hat keine Nachricht geschrieben." = "Model bir ileti yazmadı.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Paket güvenlik nedeniyle reddedildi: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Program başlatılırken sonlandı: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Program ileti vermeden sonlandı.";
 "Das Programm ist nicht installiert." = "Program yüklü değil.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} sertifikası geçersiz veya güvenilir değil, bu yüzden sayfa yüklenmiyor.";
 "Das ist ein Ordner, keine Datei." = "Bu bir dosya değil, klasör.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Bu bir OpenAI (sk-…) veya Groq (gsk_…) anahtarı değil.";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Bu, indirilebilecek bir Git adresi değil.";
 "Das kann der Vim-Modus nicht" = "Vim Modu bunu yapamaz";
 "Das kann diese App auf dem Mac nicht." = "Mac’teki bu uygulama bunu yapamaz.";
 "Das kann eine Weile dauern." = "Bu biraz zaman alabilir.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Dosyalar: {}";
 "Dateiliste:" = "Dosya listesi:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Bu Mac’in ayırt edemediği dosya adları";
+"Dateisymbole" = "Dosya Simgeleri";
 "Debug-Adapter" = "Hata ayıklama bağdaştırıcısı";
 "Debuggen" = "Hata Ayıkla";
+"Debugger" = "Hata Ayıklayıcılar";
 "Deine Nachricht: {}" = "İletiniz: {}";
 "Deine Änderungen behalten" = "Değişikliklerinizi Koru";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Klasöre Mac’te henüz güvenilmiyor.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "Sunucu artık bu oturumu çalıştırmıyor.";
 "Der Server hat zu lange nicht geantwortet." = "Sunucunun yanıt vermesi çok uzun sürdü.";
 "Der Server ist nicht erreichbar." = "Sunucuya ulaşılamıyor.";
+"Der Server ist nicht erreichbar: {}" = "Sunucuya ulaşılamıyor: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Sunucu bu komutu tanımıyor. Sunucuyu güncelleyin.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Sunucu bu uygulamadan farklı bir protokol sürümü kullanıyor.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Durum Mac’te değişti. Lütfen yeniden yükleyin.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{} üzerindeki çalışma {} dalına aktarılır. Sohbetin commit etmediği değişiklikleri uygulama önce onun dalında commit eder. Çakışmaları ardından her birleştirmede olduğu gibi çözersiniz.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Kayıt en uzun süresine ulaştı.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Çıktı kaydedilemedi: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "Uzantının açıklaması okunamıyor: {}";
 "Die Beschreibung ist leer." = "Açıklama boş.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT uygulaması veya başka bir Codex istemcisi bu Mac’te Remote Control’ü zaten kullanıyor";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT uygulaması veya başka bir Codex istemcisi bu Mac’te Remote Control’ü kullanıyor ve OpenAI her Mac için yalnızca bir bağlantıya izin veriyor. ChatGPT uygulamasından çıkın veya orada Remote Control’ü kapatın; ardından Codex kendiliğinden bağlanır.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Dosya, profillerini [[profile]] tabloları olarak yazmıyor; lütfen bir metin düzenleyicide değiştirin.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "Dosya daha yeni bir sürümden geliyor ve değiştirilmeden kalır.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Dosya bu arada başka bir yerde değiştirildi.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "Dosyalar yüklemeden sonra değiştirilmiş. Uzantıyı kaldırıp yeniden yükleyin.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Modelin girdisi geçerli bir JSON değildi.";
 "Die Einstellung ließ sich nicht sichern." = "Ayar kaydedilemedi.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Ayarlar dosyası geçerli bir TOML değil ve olduğu gibi bırakılıyor: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Dosyanın kodlaması bilinmiyor; asla kaydedilmez.";
 "Die Kopie von {} hält an" = "{} kopyası duraklatıldı";
 "Die Liste ist unvollständig oder veraltet. {}" = "Liste eksik veya eski. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "Liste {} sitesinden gelir ve en popüler {} tanesini gösterir. Arama daha fazlasını bulur.";
+"Die Liste kommt von {}." = "Liste {} sitesinden gelir.";
+"Die Liste wird geladen …" = "Liste yükleniyor…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Yanıtın uzunluk sınırı girdiyi kesti; hiçbir şey çalışmadı.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Mesaj bu Mac’e kaydedilemedi, bu nedenle gönderilmedi. Boş alanı denetleyin ve mesajı yeniden gönderin.";
 "Die Pipeline ist fehlgeschlagen." = "İşlem hattı başarısız oldu.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Bu dosyada çok uzun satırlar olduğu için sözdizimi vurgulama, katlama ve dil sunucusu olmadan salt okunur olarak açıldı.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Bu dosya çok büyük olduğu için sözdizimi vurgulama, katlama ve dil sunucusu olmadan salt okunur olarak açıldı.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Bu dosyalar yalnızca büyük/küçük harf veya Unicode biçimi bakımından farklıdır ve bu yüzden kopyada yoktur: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Bu uzantı, uygulamanın daha yeni bir sürümünü gerektiriyor.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Bu uzantı burada kullanılabilecek hiçbir şey içermiyor.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Bu uzantı yalnızca burada kullanılmayan içerikler barındırıyor: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Bu uzantı artık yüklü değil.";
 "Diese OpenCode-Version kann das nicht." = "OpenCode’un bu sürümü bunu yapamaz.";
 "Diese Programme laufen noch und werden beendet: {}" = "Bu programlar hâlâ çalışıyor ve sonlandırılacak: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Bu kaynak yalnızca kaynak kodu içeriyor. Uzantıyı galeriden yükleyin.";
 "Diese Regel lässt sich hier nicht ändern." = "Bu kural burada değiştirilemez.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Bu oturum henüz arka plan işlemi başlatmadı";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Bu oturum henüz alt ajan başlatmadı";
@@ -656,6 +690,7 @@
 "Diktat" = "Dikte";
 "Diktat beenden" = "Dikteyi Durdur";
 "Diktat starten" = "Dikteyi Başlat";
+"Dokumentation" = "Belgeler";
 "Doppelklick zum Umbenennen" = "Adını değiştirmek için çift tıklayın";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Orada {} dosya eksik; kopya onları ancak siz onayladığınızda siler.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Orada Çöp Sepeti yok; silme işlemi geri alınamaz.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "O zamandan beri {} dosyayı kendiniz değiştirdiniz. Bunları korumak veya üzerine yazmak için Mac’te geri dönün.";
 "Dunkel" = "Koyu";
 "Dunkel:" = "Koyu:";
+"Dunkles Theme:" = "Koyu tema:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "“{}” ile. Açık dosyalarda ⌘Z bunu geri alır; diğerleri hemen kaydedilir.";
 "Durchgesehen" = "Görüldü";
 "Durchgestrichen" = "Üstü Çizgili";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Özel ajanlar";
 "Eigene Anweisungen" = "Özel Talimatlar";
 "Eigene Farben" = "Özel renkler";
+"Eigene Lizenz, siehe {}" = "Özel lisans, bkz. {}";
 "Eigene Nachrichten" = "İletileriniz";
 "Eigene Schrift" = "Özel yazı tipi";
 "Eigener Agent" = "Yerleşik Ajan";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Her kaydetmede ve başka bir program dosyayı değiştirmeden önce bir sürüm oluşturulur.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Konuşmaya girmeyen bir yan soru";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Yan soru: Ajan burada yanıtlar ve ne soru ne de yanıt konuşmaya girer.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Şu anda başka bir uygulama uzantıları değiştiriyor. Birazdan yeniden deneyin.";
 "Eine neuere Version ist da." = "Daha yeni bir sürüm var.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Anthropic’e bir hata veya fikir bildirin";
 "Einen Fehler oder eine Idee an OpenAI melden" = "OpenAI’ye bir hata veya fikir bildirin";
@@ -736,6 +774,7 @@
 "Einklappen" = "Daralt";
 "Einmal erlauben" = "Bir Kez İzin Ver";
 "Einrückung für diese Datei ändern" = "Bu dosyanın girintisini değiştir";
+"Einschalten" = "Etkinleştir";
 "Einsetzen" = "Yapıştır";
 "Einstellungen" = "Ayarlar";
 "Einstellungen des Agenten" = "Ajan Ayarları";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Ayar Dosyaları";
 "Einstellungsquellen" = "Ayar kaynakları";
 "Ende" = "Bitiş";
+"Entdecken" = "Keşfet";
 "Entfernen" = "Sil";
 "Entfernen …" = "Sil…";
 "Entfernter Arbeitsbereich" = "Uzak Çalışma Alanı";
 "Entfernter Rechner …" = "Uzak Bilgisayar…";
+"Enthält: {}" = "İçindekiler: {}";
 "Entscheidung" = "Karar";
 "Entschieden" = "Karar verildi";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "{} commit’inden başlar ve Git hemen ona geçer.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Devraldığı profil:";
 "Ereignis" = "Olay";
 "Erlauben" = "İzin Ver";
+"Erlaubnis widerrufen" = "İzni Geri Al";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Değişikliklere ve güvenli komutlara izin verir, geri alınamaz işlemlerden önce sorar.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "İstemler arası atlamayı, komut bloklarını ve yeni oturumların klasörünü sağlar.";
+"Erneut fragen" = "Yeniden Sor";
 "Erneut versuchen" = "Yeniden Dene";
 "Erreicht" = "Ulaşıldı";
 "Erscheinungsbild:" = "Görünüm:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Yerine gelecek metin – izin vermeden önce düzenlenebilir";
 "Erst wenn der Agent fertig ist." = "Ancak ajan bitirince.";
 "Erst wenn {} fertig ist" = "Ancak {} bitirince";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "https://github.com/name/project gibi bir adres bekleniyor.";
+"Erweiterungen" = "Uzantılar";
+"Erweiterungen suchen" = "Uzantı ara";
 "Es gibt dort schon eine Datei dieses Namens." = "Orada bu adda bir dosya zaten var.";
 "Es gibt kein Profil „{}“." = "“{}” adlı bir profil yok.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "İleti yazılabilecek bir değişiklik yok.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "“{}” profilinden devralındı";
 "Geerbt: {}" = "Devralındı: {}";
 "Gehe zu Zeile" = "Satıra Git";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Projenin en son durumu indirilir. Doğrulanmış kaynağı olmayan bir paket kendi kodunu getirebilir.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "{} alındı, oysa {} bekleniyordu. Hiçbir şey yüklenmedi.";
 "Gelöscht und vorgemerkt" = "Silindi ve hazırlandı";
 "Gelöscht, nicht vorgemerkt" = "Silindi, hazırlanmadı";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Şu anda dosyalara erişilemiyor. Değişiklikleriniz kaydedilmedi ve düzenleyicide kalıyor.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Bu oturumun sonuna kadar geçerlidir.";
 "Gilt für" = "Kapsam";
 "Gilt für {}" = "Kapsam: {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "“Doğal” stilinde geçerlidir; temalar kendi terminal renklerini getirir.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Git’i Göster/Gizle";
 "Git fehlt" = "Git Eksik";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git, depo başka bir kullanıcıya ait olduğu için onu reddediyor (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Git bu durumda sunucuda, oradaki projenin yapılandırması ve hook’larıyla çalışır. Buna yalnızca güvendiğiniz bir sunucu ve klasör için izin verin; başka biri yeniden sorar.";
 "Git meldet einen Fehler" = "Git Bir Hata Bildiriyor";
+"Git meldet: {}" = "Git bildiriyor: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git ancak bu klasöre güvendiğinizde başlar.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git, uygulamadan önceki durumu geri yükler; şimdiye kadarki çakışma çözümleriniz kaybolur. Stash korunur.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git önceki durumu geri yükler; şimdiye kadarki çakışma çözümleriniz kaybolur.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Telefonu Eşle";
 "Handy koppeln …" = "Telefonu Eşle…";
 "Header" = "Üstbilgiler";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Soluk metin ve simgeleri kolayca okunana kadar belirginleştirir.";
 "Hell" = "Açık";
 "Hell:" = "Açık:";
+"Helles Theme:" = "Açık tema:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Bu klasördeki ajan oturumları burada görünür.";
+"Hier ist noch keine Erweiterung installiert." = "Henüz hiçbir uzantı yüklenmedi.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Burada bir uzantı yok: “extension.toml” dosyası eksik.";
 "Hilfe" = "Yardım";
 "Hintergrund" = "Arka planda";
 "Hintergrundprozesse dieser Sitzung" = "Bu Oturumdaki Arka Plan İşlemleri";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Yok Say";
 "Ignorierte und versteckte Dateien zeigen" = "Yok sayılan ve gizli dosyaları göster";
 "Ihre" = "Onlarınki";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Temaları, simgeleri ve diğer içerikleri artık kullanılamayacak.";
 "Im Bereich {}: {}" = "{}. Bölmede: {}";
 "Im Browser öffnen" = "Tarayıcıda Aç";
 "Im Browser-Tab öffnen" = "Tarayıcı Sekmesinde Aç";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Splat’te Aç";
 "In Standardbrowser öffnen" = "Saptanmış Tarayıcıda Aç";
 "In UTF-8 umwandeln (bisher {})" = "UTF-8’e Dönüştür (şu anki: {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "macOS erişilebilirlik ayarlarında “Kontrastı artır” açık, bu yüzden her şey opak kalıyor.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "macOS erişilebilirlik ayarlarında “Saydamlığı azalt” açık, bu yüzden her şey opak kalıyor.";
 "In den Papierkorb legen" = "Çöp Sepeti’ne Taşı";
 "In der Software Factory zeigen" = "Software Factory’de Göster";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Çalıştırmadan girişe ekler";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "İçindekiler";
 "Inlay-Hinweise" = "Satır İçi İpuçları";
 "Inlay-Hinweise für {}" = "{} için Satır İçi İpuçları";
+"Installation abbrechen" = "Yüklemeyi İptal Et";
 "Installation fehlgeschlagen: {}" = "Yükleme başarısız oldu: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Claude Code CLI’ı yükleyin, örneğin “curl -fsSL https://claude.ai/install.sh | bash” ile; ardından yeniden deneyin.";
 "Installiere …" = "Yükleniyor…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{} için API anahtarı yok. Ayarlar’da “Dikte” altında girin.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Görüntü yapıştırılmadı: “{}” başka bir bilgisayarda çalışıyor ve o bilgisayar bu yolu bilmiyor.";
 "Kein Git-Repository" = "Git Deposu Yok";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Uzantıdaki hiçbir içerik okunamıyor: {}";
 "Kein Kürzel" = "Kısayol yok";
 "Kein Link kopiert" = "Bağlantı Kopyalanmadı";
 "Kein Modell" = "Model Yok";
@@ -1079,6 +1138,7 @@
 "Links" = "Sol";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "Terminal “{}:” türündeki bağlantıları açmaz.";
 "Liste" = "Liste";
+"Lizenz unbekannt" = "Lisans bilinmiyor";
 "Lizenz: MIT oder Apache 2.0" = "Lisans: MIT veya Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Bu Sohbet İçin Korumalı Alan İstisnalarını Geri Al";
 "Login-Shell" = "Giriş kabuğu";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "iPhone Uygulamasına Bağlan";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Lowspeak çalışmıyorken fn ile dikte et";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Bu sayede bağlantı veya uygulama sona erdiğinde terminaller ve ajanlar bilgisayarda çalışmaya devam eder ve iPhone, Mac olmadan da ona ulaşır. Program oradaki kullanıcı klasörünüze (~/.local/state) yerleştirilir ve gerektiğinde kendiliğinden başlar.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "macOS ile birlikte açık ve koyu arasında geçiş yap";
 "Mit nicht versionierten Dateien" = "İzlenmeyen Dosyalarla Birlikte";
 "Mittel" = "Orta";
 "Modell" = "Model";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "ChatGPT Aboneliğinin Adı";
 "Name des Claude-Abos" = "Claude Aboneliğinin Adı";
 "Name:" = "Ad:";
+"Nativ" = "Doğal";
 "Navigation" = "Gezinme";
 "Nein" = "Hayır";
 "Neu" = "Yeni";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Proje (.mcp.json)";
 "Projekt bearbeiten" = "Projeyi Düzenle";
 "Projektplan" = "Proje planı";
+"Projektseite öffnen" = "Proje Sayfasını Aç";
 "Prompts und Lesezeichen" = "İstemler ve Yer İşaretleri";
 "Protokoll" = "Protokol";
 "Prozesse" = "İşlemler";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Yazı tipi:";
 "Schriftgröße:" = "Yazı boyutu:";
 "Schriftgrößen" = "Font Boyutları";
+"Schwache Farben des Themes anheben" = "Temanın zayıf renklerini güçlendir";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Değişiklikleri kaybolacak. Bu işlem geri alınamaz.";
 "Seit dem letzten Commit gelöscht" = "Son commit’ten beri silindi";
 "Seit dem letzten Commit geändert" = "Son commit’ten beri değiştirildi";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Kenar Çubuğunu Göster/Gizle";
 "Seitenleiste einblenden" = "Kenar Çubuğunu Göster";
 "Seitenleiste in neuen Fenstern zeigen" = "Yeni pencerelerde kenar çubuğunu göster";
+"Seitenleisten und Leisten" = "Kenar çubukları ve çubuklar";
 "Selbst eingeben …" = "Kendim Gireceğim…";
 "Senden" = "Gönder";
 "Senden …" = "Gönder…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "Oturum kimliği";
 "Skills" = "Beceriler";
 "Skills ein- und ausschalten" = "Becerileri açma ve kapatma";
+"Slash-Befehle" = "Eğik Çizgi Komutları";
+"Snippets" = "Kod Parçacıkları";
 "Software Factory" = "Software Factory";
 "Spalten" = "sütun";
 "Spalten:" = "Sütunlar:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Onaylanacak Belirtim";
 "Sprache" = "Dil";
 "Sprache:" = "Dil:";
+"Sprachen" = "Diller";
 "Sprachserver" = "Dil sunucusu";
 "Stabil" = "Kararlı";
 "Stand" = "Durum";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Arayın veya adres girin";
 "Suchen …" = "Bul…";
 "Suchmaschine:" = "Arama motoru:";
+"Symbole:" = "Simgeler:";
 "Systemprompt" = "Sistem istemi";
 "Systemwerkzeuge" = "Sistem araçları";
 "Systemwerkzeuge bei Bedarf" = "İsteğe bağlı sistem araçları";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Terminali Temizle";
 "Terminal: {}" = "Terminal: {}";
+"Terminalfarben" = "Terminal Renkleri";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminaller ve aracılar ssh’nin bu şekilde ulaştığı bilgisayarda çalışır; dosyaları bu Mac’teki bir kopya okur. Git ve projenin diğer programları, izin verdiğinizde orada çalışır.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Oradaki sunucuda çalışan terminaller ve ajanlar sona erer. Sunucunun bilgisayardaki verileri, iCloud ile eşleme dahil silinir.";
 "Test" = "Test";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Bir web sayfasından metin";
 "Text von {}" = "{} sitesinden metin";
 "Textmarker" = "Vurgula";
+"Theme" = "Tema";
+"Theme:" = "Tema:";
+"Themes" = "Temalar";
+"Themes aus der Galerie" = "Galeriden Temalar";
 "Thread öffnen" = "Sohbeti Aç";
 "Tiefgestellt" = "İndis";
 "Tipp" = "İpucu";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Ayarlar’da “Ajan” altında anahtarıyla birlikte bir sağlayıcı girin ve bir model seçin ya da Ollama veya LM Studio’yu ayarlayın.";
 "Transkribiere …" = "Metne dönüştürülüyor…";
 "Transkription:" = "Metne dönüştürme:";
+"Transparenz" = "Saydamlık";
 "Trennen" = "Bağlantıyı Kes";
 "Trennlinie" = "Bölücü Çizgi";
 "Trennlinie nach links" = "Ayırıcıyı Sola Taşı";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "GÖRSEL";
 "VISUELL BLOCK" = "GÖRSEL BLOK";
 "VISUELL ZEILE" = "GÖRSEL SATIR";
+"Veraltet" = "Güncel değil";
 "Verbieten" = "Reddet";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Sunucuyu tarayıcıda bağlayın, sonra burada “Yeniden Bağlan” düğmesini tıklayın.";
 "Verbinde mit {} …" = "{} sunucusuna bağlanılıyor…";
@@ -1651,12 +1727,15 @@
 "Version" = "Sürüm";
 "Version von der Platte laden" = "Diskteki Sürümü Yükle";
 "Version {}" = "Sürüm {}";
+"Version {} braucht eine neuere App" = "{} sürümü daha yeni bir uygulama gerektiriyor";
+"Version {} verfügbar" = "{} sürümü mevcut";
 "Version {} · {}" = "Sürüm {} · {}";
 "Vertrauen" = "Güven";
 "Vertrauen entziehen" = "Güveni Geri Al";
 "Vertrauen vom iPhone entziehen" = "iPhone’dan Verilen Güveni Geri Al";
 "Vertraut" = "Güvenilir";
 "Verwaltet" = "Yönetilen";
+"Verwenden" = "Kullan";
 "Verwerfen" = "At";
 "Verwerfen fehlgeschlagen" = "Atma başarısız oldu";
 "Verwerfen rückgängig" = "Atmayı Geri Al";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Sizin tarafınızdan reddedildi.";
 "Von keinem Test ausgeführt" = "Hiçbir test tarafından çalıştırılmadı";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Hiçbir test tarafından çalıştırılmadı; dosya o zamandan beri değişti";
+"Von {}" = "Yazan: {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Çıkış yapılsın mı: {}? Tüm sekmelerdeki çalışan oturumlar sona erer.";
 "Vor dem Schließen laufender Programme fragen" = "Çalışan programları kapatmadan önce sor";
 "Voreinstellung" = "Saptanmış";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Diğer Öğeler";
 "Weitere Ordner" = "Diğer Klasörler";
 "Weitere anzeigen ({})" = "Daha Fazla Göster ({})";
+"Weitere laden …" = "Daha Fazlasını İndir…";
 "Weitere {} Zeilen zeigen" = "{} Satır Daha Göster";
 "Weitersuchen" = "Sonrakini Bul";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Hangi sağlayıcıdan çıkış yapılacağı belli değil. Terminal’de “opencode auth logout” ile çıkış yapın.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Çalışıyor…";
 "Wird fortgesetzt …" = "Devam ediliyor…";
 "Wird gesucht …" = "Aranıyor …";
+"Wird nicht verwendet: {}" = "Kullanılmıyor: {}";
 "Wirkung" = "Etki";
 "Wo arbeitet der neue Arbeitsbereich?" = "Yeni çalışma alanı nerede çalışacak?";
 "Wochenlimit" = "Haftalık sınır";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Çalışma Ağaçları";
 "Wort des Vorschlags übernehmen" = "Önerinin Bir Sözcüğünü Kabul Et";
 "Wählbar in der config.toml" = "config.toml dosyasında seçilebilir";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Uzantının klasörünü seçin. İçinde “extension.toml” dosyası bulunur.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "iCloud Drive’da Mac’lerinizin eşzamanlama için paylaştığı bir klasör seçin.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Alanda Parolalar uygulamasından giriş bilgilerini seçin; bilgiler sayfanın formuna doldurulur ve uygulama bunları saklamaz.";
 "Zeichensatz laut .editorconfig: {}" = ".editorconfig’e göre karakter kümesi: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "tüm projeler";
 "angehalten" = "duraklatıldı";
 "angehalten bei {} %" = "%{} noktasında duraklatıldı";
+"auch in {}" = "{} içinde de";
 "auf der Platte" = "diskte";
 "automatisch" = "otomatik";
 "außerhalb" = "dışarıda";
 "bearbeitet" = "düzenlendi";
 "beendet" = "sona erdi";
+"beschädigt" = "hasarlı";
 "braucht Aufmerksamkeit" = "ilgi bekliyor";
 "claude hat ohne Antwort aufgehört." = "claude yanıt vermeden durdu.";
 "claude im Terminal anmelden" = "Terminalde claude ile Giriş Yap";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn için Erişilebilirlik izni gerekir; macOS bunu ilk dikteden sonra sorar.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "fn tuşunu basılı tutun ve konuşun; iki kez basınca eller serbest dikte edilir.";
 "fn-Taste:" = "fn tuşu:";
+"führt Code aus" = "kod çalıştırır";
 "gelöscht" = "silindi";
 "gerade eben" = "az önce";
 "geschlossen" = "kapalı";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (yüklü değil)  →";
 "{} % Kontext" = "%{} bağlam";
 "{} % erledigt" = "%{} tamamlandı";
+"{} % – Abbrechen" = "%{} – Vazgeç";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (Temel ↔ Bizimki, Onlarınki)";
 "{} (Platte ↔ Editor)" = "{} (Disk ↔ Düzenleyici)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{} dosya değiştirildi.";
 "{} Dateien haben ungesicherte Änderungen." = "{} dosyada kaydedilmemiş değişiklik var.";
 "{} Dateien wiederhergestellt, {} entfernt." = "{} dosya geri yüklendi, {} dosya kaldırıldı.";
+"{} Downloads" = "{} indirme";
 "{} Installationen" = "{} yükleme";
 "{} Kommentare sind noch nicht gesendet." = "{} yorum henüz gönderilmedi.";
 "{} Konflikte sind noch offen." = "{} çakışma hâlâ açık.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} bitirdi.";
 "{} ist leer." = "{} boş.";
 "{} ist mehrfach belegt: {}" = "{} birden çok kez atanmış: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{} adresine ulaşılamıyor. Bu, en son yüklenen listedir.";
 "{} ist nicht gestartet" = "{} başlatılmadı";
 "{} ist nicht installiert" = "{} yüklü değil";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} okunamıyor ve yüklü hiçbir sürüm kaybolmasın diye olduğu gibi bırakılıyor.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} yalnızca güvendiğiniz klasörlerde başlar. Bu klasör bir projeden çok daha fazlasını içerdiği için ona bir bütün olarak güvenilemez; proje klasörünün kendisini açın.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} yalnızca güvendiğiniz klasörlerde başlar: Ajanlar komut çalıştırır ve projenin kurallarını okur.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} yalnızca güvenilen bir çalışma alanında başlar.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} onu hâlâ kullanıyor, bu yüzden orada kalır.";
 "{} von {}" = "{} / {}";
 "{} von {} Tokens" = "{} / {} token";
 "{} von {} Tokens · {}" = "{} / {} token · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "“codex” panoda.";
 "„{}“" = "“{}”";
 "„{}“ auf dem Server löschen?" = "“{}” sunucuda silinsin mi?";
+"„{}“ entfernen?" = "“{}” kaldırılsın mı?";
 "„{}“ enthält noch Konfliktmarken." = "“{}” hâlâ çakışma işaretleri içeriyor.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "“{}” yükleme için bu komutu çalıştırır. İzin verilsin mi?";
 "„{}“ geladen" = "“{}” indirildi";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "“{}” henüz çıktı vermedi.";
 "„{}“ hat ungesicherte Änderungen." = "“{}” belgesinde kaydedilmemiş değişiklikler var.";
 "„{}“ in den Papierkorb legen?" = "“{}” Çöp Sepeti’ne taşınsın mı?";
+"„{}“ ist auf diesem Mac nicht installiert." = "“{}” bu Mac’te yüklü değil.";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” geçerli bir dal adı değil.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}”, NAME=değer biçiminde bir değişken değil.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}”, {} ile {} arasında bir sayı değil.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "“{}” bu arada başka bir yerde değiştirildi.";
 "„{}“ wurde nicht angelegt." = "“{}” oluşturulmadı.";
 "„{}“ wurde nicht gelöscht." = "“{}” silinmedi.";
+"„{}“ wurde nicht installiert. {}" = "“{}” yüklenmedi. {}";
 "„{}“ wurde nicht umbenannt." = "“{}” öğesinin adı değiştirilmedi.";
 "„{}“ übernehmen?" = "“{}” aktarılsın mı?";
 "„{}“: alle Git-Konflikte entschieden" = "“{}”: tüm Git çakışmaları karara bağlandı";

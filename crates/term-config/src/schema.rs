@@ -13,6 +13,7 @@ use crate::dictation::Dictation;
 use crate::editor::{Editor, Files};
 use crate::iphone::Iphone;
 use crate::keys::Binding;
+use crate::look::Look;
 use crate::quick::QuickTerminal;
 use crate::restore::Restore;
 
@@ -29,6 +30,8 @@ pub struct Config {
     pub terminal_settings: ide_terminal_config::Config,
     /// Windows, tabs and panes.
     pub window: Window,
+    /// Theme, file icons and transparency.
+    pub look: Look,
     /// The drop-down terminal of the global hotkey (F45).
     pub quick_terminal: QuickTerminal,
     /// What comes back after quitting (F71).
@@ -56,6 +59,7 @@ impl Default for Config {
             version: VERSION,
             terminal_settings: ide_terminal_config::Config::default(),
             window: Window::default(),
+            look: Look::default(),
             quick_terminal: QuickTerminal::default(),
             restore: Restore::default(),
             agent: Agent::default(),
@@ -182,6 +186,7 @@ pub(crate) fn read(mut table: toml::Table, warnings: &mut Vec<Warning>) -> Confi
     let theme = section(take("theme"), "theme", own.theme, warnings);
     let cursor = section(take("cursor"), "cursor", own.cursor, warnings);
     let window = section(take("window"), "window", defaults.window, warnings);
+    let look = section(take("look"), "look", defaults.look, warnings);
     let terminal = section(take("terminal"), "terminal", own.terminal, warnings);
     let input = section(take("input"), "input", own.input, warnings);
     let quick_terminal = section(
@@ -227,6 +232,7 @@ pub(crate) fn read(mut table: toml::Table, warnings: &mut Vec<Warning>) -> Confi
             profiles,
         },
         window,
+        look,
         quick_terminal,
         restore,
         agent,

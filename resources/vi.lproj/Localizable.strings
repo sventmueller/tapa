@@ -66,7 +66,9 @@
 "Aktivität" = "Hoạt động";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Cập nhật ứng dụng trên iPhone để trả lời yêu cầu.";
 "Aktualisieren" = "Làm mới";
+"Aktualisiert wird nur, wenn du es auslöst." = "Chỉ cập nhật khi bạn yêu cầu.";
 "Alle Fenster zusammenführen" = "Nhập Tất cả Cửa sổ";
+"Alle Inhalte" = "Mọi nội dung";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Đã giải quyết tất cả xung đột. Chọn Xong để hoàn tất việc áp dụng stash.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Đã giải quyết tất cả xung đột. Chọn Tiếp tục để hoàn tất thao tác.";
 "Alle Tabs einblenden" = "Hiển thị Tất cả Tab";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Chạy trên máy chủ";
 "Auf dem Server ausführen …" = "Chạy trên máy chủ…";
 "Auf dem Server ausführen?" = "Chạy trên máy chủ?";
+"Auf diesem Mac fehlt Git." = "Máy Mac này không có Git.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "Không có máy chủ nào phản hồi tại địa chỉ này. Máy chủ dev có đang chạy không?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Trang này không có biểu mẫu đăng nhập hoặc trang đã thay đổi trong lúc đó.";
 "Auf {}" = "Trên {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Mức độ suy nghĩ";
 "Aufzählung" = "Danh sách dấu đầu dòng";
 "Aus" = "Tắt";
+"Aus Git-Adresse installieren" = "Cài đặt từ địa chỉ Git";
+"Aus Git-Adresse installieren …" = "Cài đặt từ địa chỉ Git…";
+"Aus Ordner installieren …" = "Cài đặt từ thư mục…";
 "Aus dem Archiv holen" = "Bỏ lưu trữ";
+"Aus der Galerie" = "Từ thư viện";
 "Aus der Warteschlange nehmen" = "Xóa khỏi hàng đợi";
+"Aus {}" = "Từ {}";
 "Aus {} Unterhaltungen gelernt." = "Đã học từ {} cuộc hội thoại.";
+"Aus {}, Stand {}" = "Từ {}, bản sửa đổi {}";
 "Ausblenden, wenn es den Fokus verliert" = "Ẩn khi mất tiêu điểm";
 "Ausfüllen" = "Điền";
 "Ausgabe ausklappen" = "Mở rộng đầu ra";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Khi tắt, hàng không hiển thị bút chì và chỉ đổi tên được từ menu ngữ cảnh của hàng.";
 "Ausschneiden" = "Cắt";
 "Ausschnitt schließen" = "Đóng đoạn trích";
+"Aussehen:" = "Kiểu:";
 "Auswahl" = "Bộ lọc";
 "Auswahl anhängen" = "Đính kèm lựa chọn";
 "Auswahl mit der Tastatur" = "Chọn bằng bàn phím";
 "Auswahl sofort kopieren" = "Sao chép ngay vùng chọn";
 "Auswahl: {}" = "Lựa chọn: {}";
 "Auto" = "Tự động";
+"Automatisch" = "Tự động";
 "Automatische Prüfung" = "Tự động xem xét";
 "Automatisches Gedächtnis" = "Bộ nhớ tự động";
+"Autor unbekannt" = "Không rõ tác giả";
 "Basis" = "Cơ sở";
 "Basis zeigen" = "Hiển thị cơ sở";
 "Basis-Branch" = "Nhánh cơ sở";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Phát hiện của người xem xét";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Bắt đầu phiên mới trong tab mới";
 "Bei GitHub anmelden" = "Đăng nhập GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Với chủ đề này, tối đa {}% có tác dụng, nếu không văn bản sẽ khó đọc.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Với máy chủ phát triển, bạn có thể tin cậy chứng chỉ cho đến khi thoát ứng dụng.";
 "Bei {} angemeldet." = "Đã đăng nhập vào {}.";
 "Beide" = "Cả hai";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Sẵn sàng · {}";
 "Bericht senden?" = "Gửi báo cáo?";
 "Beschreibung" = "Mô tả";
+"Beschädigt" = "Bị hỏng";
 "Bild" = "Hình ảnh";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Chọn hình ảnh để chèn vào tài liệu.";
 "Bild einfügen" = "Chèn hình ảnh";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Hình ảnh: {}";
 "Bilder aus dem Netz laden" = "Tải hình ảnh từ web";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Tệp nhị phân: không thể hiển thị khác biệt của tệp dưới dạng văn bản.";
+"Bis dahin gelten die eigenen Symbole." = "Cho đến lúc đó, ứng dụng dùng các biểu tượng riêng của mình.";
+"Bis dahin gilt „Nativ“." = "Cho đến lúc đó, ứng dụng dùng kiểu “Nguyên bản”.";
 "Bisher" = "Văn bản hiện tại";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame ở cuối dòng";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Nhánh và worktree";
 "Branch wechseln oder anlegen" = "Chuyển hoặc tạo nhánh";
 "Branch wird gewechselt …" = "Đang chuyển nhánh…";
+"Braucht neuere App" = "Cần ứng dụng mới hơn";
 "Breite: {}" = "Độ rộng: {}";
 "Browser" = "Trình duyệt";
 "Browser: {}" = "Trình duyệt: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Khôi phục mã về trước tin nhắn này";
 "Code kopieren und öffnen" = "Sao chép mã và mở";
 "Code zurückgespult" = "Đã tua lại mã";
+"Code, Chat und Terminal" = "Mã, chat và terminal";
 "Codeblock" = "Khối mã";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex cần đăng nhập. Hãy đăng nhập trong terminal bằng “codex login”.";
 "Codex hat keine Ausgabestile mehr." = "Codex không còn kiểu đầu ra nữa.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} không có gói Copilot";
 "Cursor" = "Con trỏ";
 "Dafür fehlt die Berechtigung." = "Không có quyền để thực hiện việc này.";
+"Dafür gibt es keine Erweiterung." = "Không có tiện ích mở rộng nào cho mục này.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Để máy chủ tiếp tục chạy, hãy chạy “loginctl enable-linger” một lần trên máy đó.";
 "Daneben öffnen" = "Mở ở Bên cạnh";
 "Darstellung" = "Xem";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "Mô hình đã từ chối trả lời ({}).";
 "Das Modell hat die Antwort verweigert." = "Mô hình đã từ chối trả lời.";
 "Das Modell hat keine Nachricht geschrieben." = "Mô hình không viết thông điệp nào.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Gói bị từ chối vì lý do bảo mật: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Chương trình đã thoát khi khởi động: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Chương trình đã thoát mà không có thông báo.";
 "Das Programm ist nicht installiert." = "Chương trình chưa được cài đặt.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Chứng chỉ của {} không hợp lệ hoặc không đáng tin cậy, vì vậy trang không tải được.";
 "Das ist ein Ordner, keine Datei." = "Đây là thư mục, không phải tệp.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Đây không phải là khóa của OpenAI (sk-…) hoặc Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Đây không phải địa chỉ Git có thể tải về.";
 "Das kann der Vim-Modus nicht" = "Chế độ Vim không thể làm điều này";
 "Das kann diese App auf dem Mac nicht." = "Ứng dụng này trên Mac không thể làm điều đó.";
 "Das kann eine Weile dauern." = "Việc này có thể mất một lúc.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Tệp: {}";
 "Dateiliste:" = "Danh sách tệp:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Tên tệp mà máy Mac này không phân biệt";
+"Dateisymbole" = "Biểu tượng tệp";
 "Debug-Adapter" = "Bộ chuyển đổi gỡ lỗi";
 "Debuggen" = "Gỡ lỗi";
+"Debugger" = "Trình gỡ lỗi";
 "Deine Nachricht: {}" = "Tin nhắn của bạn: {}";
 "Deine Änderungen behalten" = "Giữ thay đổi của bạn";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Thư mục chưa được tin cậy trên Mac.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "Máy chủ không còn chạy phiên này.";
 "Der Server hat zu lange nicht geantwortet." = "Máy chủ mất quá nhiều thời gian để phản hồi.";
 "Der Server ist nicht erreichbar." = "Không thể kết nối với máy chủ.";
+"Der Server ist nicht erreichbar: {}" = "Không thể kết nối với máy chủ: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Máy chủ không nhận ra lệnh này. Hãy cập nhật máy chủ.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Máy chủ dùng phiên bản giao thức khác với ứng dụng này.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Trạng thái đã thay đổi trên Mac. Hãy tải lại.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Công việc của {} được đưa vào {}. Những gì luồng chưa commit, ứng dụng sẽ commit trước trên nhánh của luồng. Sau đó bạn giải quyết xung đột như với mọi lần hợp nhất.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Bản ghi âm đã đạt thời lượng tối đa.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Không thể lưu đầu ra: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "Không thể đọc mô tả của tiện ích mở rộng: {}";
 "Die Beschreibung ist leer." = "Mô tả đang trống.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ứng dụng ChatGPT hoặc một máy khách Codex khác đã dùng Remote Control trên máy Mac này";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "Ứng dụng ChatGPT hoặc một máy khách Codex khác đang dùng Remote Control trên máy Mac này, và OpenAI chỉ cho phép một kết nối cho mỗi máy Mac. Hãy thoát ứng dụng ChatGPT hoặc tắt Remote Control trong đó; sau đó Codex sẽ tự kết nối.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Tệp không ghi các hồ sơ dưới dạng bảng [[profile]]; vui lòng thay đổi trong trình sửa văn bản.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "Tệp đến từ một phiên bản mới hơn và được giữ nguyên.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Trong lúc đó, tệp đã được thay đổi ở nơi khác.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "Các tệp đã bị thay đổi sau khi cài đặt. Hãy gỡ tiện ích mở rộng và cài đặt lại.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Đầu vào của mô hình không phải là JSON hợp lệ.";
 "Die Einstellung ließ sich nicht sichern." = "Không thể lưu cài đặt.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Tệp cài đặt không phải là TOML hợp lệ và được giữ nguyên: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Không rõ mã hóa của tệp; tệp không bao giờ được lưu.";
 "Die Kopie von {} hält an" = "Bản sao của {} đang tạm dừng";
 "Die Liste ist unvollständig oder veraltet. {}" = "Danh sách chưa đầy đủ hoặc đã cũ. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "Danh sách này lấy từ {} và hiển thị {} mục phổ biến nhất. Tìm kiếm sẽ thấy thêm.";
+"Die Liste kommt von {}." = "Danh sách này lấy từ {}.";
+"Die Liste wird geladen …" = "Đang tải danh sách…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Giới hạn độ dài của câu trả lời đã cắt mất đầu vào; không có gì được chạy.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Không thể lưu tin nhắn trên máy Mac này nên tin nhắn chưa được gửi. Hãy kiểm tra dung lượng trống rồi gửi lại tin nhắn.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline đã thất bại.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tệp này có các dòng rất dài nên được mở ở chế độ chỉ đọc, không có tô sáng cú pháp, gấp mã và máy chủ ngôn ngữ.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tệp này rất lớn nên được mở ở chế độ chỉ đọc, không có tô sáng cú pháp, gấp mã và máy chủ ngôn ngữ.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Các tệp này chỉ khác nhau ở chữ hoa chữ thường hoặc dạng Unicode nên không có trong bản sao: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Tiện ích mở rộng này cần phiên bản ứng dụng mới hơn.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Tiện ích mở rộng này không chứa gì dùng được ở đây.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Tiện ích mở rộng này chỉ chứa nội dung không được dùng ở đây: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Tiện ích mở rộng này không còn được cài đặt.";
 "Diese OpenCode-Version kann das nicht." = "Phiên bản OpenCode này không làm được điều đó.";
 "Diese Programme laufen noch und werden beendet: {}" = "Các chương trình này vẫn đang chạy và sẽ bị dừng: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Nguồn này chỉ chứa mã nguồn. Hãy cài đặt tiện ích mở rộng từ thư viện.";
 "Diese Regel lässt sich hier nicht ändern." = "Không thể thay đổi quy tắc này ở đây.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Phiên này chưa khởi động tiến trình nền nào";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Phiên này chưa khởi động tác nhân phụ nào";
@@ -656,6 +690,7 @@
 "Diktat" = "Đọc chính tả";
 "Diktat beenden" = "Dừng đọc chính tả";
 "Diktat starten" = "Bắt đầu đọc chính tả";
+"Dokumentation" = "Tài liệu";
 "Doppelklick zum Umbenennen" = "Bấm đúp để đổi tên";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Ở đó thiếu {} tệp; bản sao chỉ xóa chúng khi bạn xác nhận.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Ở đó không có Thùng rác; không thể hoàn tác việc xóa.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "Từ đó bạn đã tự sửa {} tệp. Hãy khôi phục trên Mac để giữ lại hoặc ghi đè chúng.";
 "Dunkel" = "Tối";
 "Dunkel:" = "Tối:";
+"Dunkles Theme:" = "Chủ đề tối:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Bằng “{}”. Trong các tệp đang mở, ⌘Z sẽ hoàn tác; các tệp khác được lưu ngay.";
 "Durchgesehen" = "Đã xem";
 "Durchgestrichen" = "Gạch xuyên";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Tác nhân tùy chỉnh";
 "Eigene Anweisungen" = "Hướng dẫn tùy chỉnh";
 "Eigene Farben" = "Màu tùy chỉnh";
+"Eigene Lizenz, siehe {}" = "Giấy phép riêng, xem {}";
 "Eigene Nachrichten" = "Tin nhắn của bạn";
 "Eigene Schrift" = "Phông chữ tùy chỉnh";
 "Eigener Agent" = "Tác nhân tích hợp";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Một phiên bản được tạo mỗi lần lưu và trước khi chương trình khác thay đổi tệp.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Câu hỏi bên lề không đi vào cuộc hội thoại";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Câu hỏi bên lề: tác nhân trả lời ở đây, và cả câu hỏi lẫn câu trả lời đều không đi vào cuộc hội thoại.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Một ứng dụng khác đang thay đổi các tiện ích mở rộng. Hãy thử lại sau giây lát.";
 "Eine neuere Version ist da." = "Đã có phiên bản mới hơn.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Báo lỗi hoặc ý tưởng cho Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Báo lỗi hoặc ý tưởng cho OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "Thu lại";
 "Einmal erlauben" = "Cho phép một lần";
 "Einrückung für diese Datei ändern" = "Thay đổi thụt lề của tệp này";
+"Einschalten" = "Bật";
 "Einsetzen" = "Dán";
 "Einstellungen" = "Cài đặt";
 "Einstellungen des Agenten" = "Cài đặt tác nhân";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Tệp cài đặt";
 "Einstellungsquellen" = "Nguồn cài đặt";
 "Ende" = "Kết thúc";
+"Entdecken" = "Khám phá";
 "Entfernen" = "Xóa";
 "Entfernen …" = "Xóa…";
 "Entfernter Arbeitsbereich" = "Không gian làm việc từ xa";
 "Entfernter Rechner …" = "Máy tính từ xa…";
+"Enthält: {}" = "Bao gồm: {}";
 "Entscheidung" = "Quyết định";
 "Entschieden" = "Đã quyết định";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Nhánh bắt đầu từ commit {}, và Git sẽ chuyển sang nhánh đó ngay.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Kế thừa từ:";
 "Ereignis" = "Sự kiện";
 "Erlauben" = "Cho phép";
+"Erlaubnis widerrufen" = "Thu hồi quyền";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Cho phép thay đổi và lệnh an toàn, hỏi trước mọi thao tác không thể hoàn tác.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Cho phép nhảy giữa dấu nhắc, khối lệnh và thư mục của phiên mới.";
+"Erneut fragen" = "Hỏi lại";
 "Erneut versuchen" = "Thử lại";
 "Erreicht" = "Đã đạt";
 "Erscheinungsbild:" = "Giao diện:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Thay bằng – có thể sửa trước khi cho phép";
 "Erst wenn der Agent fertig ist." = "Chỉ khi tác nhân xong.";
 "Erst wenn {} fertig ist" = "Chỉ khi {} xong";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Cần một địa chỉ như https://github.com/name/project.";
+"Erweiterungen" = "Tiện ích mở rộng";
+"Erweiterungen suchen" = "Tìm tiện ích mở rộng";
 "Es gibt dort schon eine Datei dieses Namens." = "Đã có một tệp cùng tên ở đó.";
 "Es gibt kein Profil „{}“." = "Không có hồ sơ “{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Không có thay đổi nào để viết thông điệp.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Kế thừa từ “{}”";
 "Geerbt: {}" = "Kế thừa: {}";
 "Gehe zu Zeile" = "Đi tới dòng";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Trạng thái mới nhất của dự án sẽ được tải về. Gói không có nguồn đã xác minh có thể mang theo mã riêng.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "Đã nhận {} thay vì {}. Chưa có gì được cài đặt.";
 "Gelöscht und vorgemerkt" = "Đã xóa và đã stage";
 "Gelöscht, nicht vorgemerkt" = "Đã xóa, chưa stage";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Hiện không thể truy cập tệp. Các thay đổi của bạn chưa được lưu và vẫn nằm trong trình soạn thảo.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Áp dụng đến hết phiên này.";
 "Gilt für" = "Áp dụng cho";
 "Gilt für {}" = "Áp dụng cho {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Áp dụng với kiểu “Nguyên bản”; chủ đề đi kèm màu terminal riêng.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Hiện/ẩn Git";
 "Git fehlt" = "Thiếu Git";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git từ chối kho lưu trữ vì kho thuộc về một người dùng khác (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Khi đó Git chạy trên máy chủ, với cấu hình và hook của dự án ở đó. Chỉ cho phép điều này với máy chủ và thư mục bạn tin cậy; máy chủ hoặc thư mục khác sẽ hỏi lại.";
 "Git meldet einen Fehler" = "Git báo lỗi";
+"Git meldet: {}" = "Git báo cáo: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git chỉ khởi động khi bạn tin cậy thư mục này.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git khôi phục trạng thái trước khi áp dụng; các xung đột bạn đã giải quyết cho đến giờ sẽ bị mất. Stash được giữ lại.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git khôi phục trạng thái trước đó; các xung đột bạn đã giải quyết cho đến giờ sẽ bị mất.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Ghép đôi điện thoại";
 "Handy koppeln …" = "Ghép đôi điện thoại…";
 "Header" = "Header";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Làm đậm văn bản và biểu tượng nhạt cho đến khi dễ đọc.";
 "Hell" = "Sáng";
 "Hell:" = "Sáng:";
+"Helles Theme:" = "Chủ đề sáng:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Các phiên của tác nhân trong thư mục này hiển thị tại đây.";
+"Hier ist noch keine Erweiterung installiert." = "Chưa có tiện ích mở rộng nào được cài đặt.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Ở đây không có tiện ích mở rộng nào: thiếu tệp “extension.toml”.";
 "Hilfe" = "Trợ giúp";
 "Hintergrund" = "Nền";
 "Hintergrundprozesse dieser Sitzung" = "Tiến trình nền của phiên này";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Bỏ qua";
 "Ignorierte und versteckte Dateien zeigen" = "Hiện tệp bị bỏ qua và tệp ẩn";
 "Ihre" = "Của họ";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Sau đó, các chủ đề, biểu tượng và nội dung khác của nó sẽ không còn dùng được.";
 "Im Bereich {}: {}" = "Trong Ngăn {}: {}";
 "Im Browser öffnen" = "Mở trong trình duyệt";
 "Im Browser-Tab öffnen" = "Mở trong tab trình duyệt";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Mở trong Splat";
 "In Standardbrowser öffnen" = "Mở trong trình duyệt mặc định";
 "In UTF-8 umwandeln (bisher {})" = "Chuyển sang UTF-8 (hiện là {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "“Tăng độ tương phản” đang bật trong cài đặt Trợ năng của macOS, nên mọi thứ vẫn không trong suốt.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "“Giảm độ trong suốt” đang bật trong cài đặt Trợ năng của macOS, nên mọi thứ vẫn không trong suốt.";
 "In den Papierkorb legen" = "Chuyển vào Thùng rác";
 "In der Software Factory zeigen" = "Hiển thị trong Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Đưa vào ô nhập mà không chạy";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Mục lục";
 "Inlay-Hinweise" = "Gợi ý nội tuyến";
 "Inlay-Hinweise für {}" = "Gợi ý nội tuyến cho {}";
+"Installation abbrechen" = "Hủy cài đặt";
 "Installation fehlgeschlagen: {}" = "Cài đặt không thành công: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Hãy cài đặt Claude Code CLI, ví dụ bằng “curl -fsSL https://claude.ai/install.sh | bash”, rồi thử lại.";
 "Installiere …" = "Đang cài đặt…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Không có khóa API cho {}. Hãy nhập khóa trong Cài đặt, mục Đọc chính tả.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Chưa dán hình ảnh: “{}” đang chạy trên một máy tính khác, máy đó không biết đường dẫn này.";
 "Kein Git-Repository" = "Không có kho lưu trữ Git";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Không thể đọc nội dung nào trong tiện ích mở rộng: {}";
 "Kein Kürzel" = "Không có phím tắt";
 "Kein Link kopiert" = "Chưa sao chép liên kết";
 "Kein Modell" = "Không có mô hình";
@@ -1079,6 +1138,7 @@
 "Links" = "Trái";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "Terminal không mở liên kết loại “{}:”.";
 "Liste" = "Danh sách";
+"Lizenz unbekannt" = "Không rõ giấy phép";
 "Lizenz: MIT oder Apache 2.0" = "Giấy phép: MIT hoặc Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Thu hồi ngoại lệ sandbox cho luồng này";
 "Login-Shell" = "Shell đăng nhập";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Kết nối với ứng dụng iPhone";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Đọc chính tả bằng fn khi Lowspeak không chạy";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Với máy chủ này, các terminal và tác nhân tiếp tục chạy trên máy tính khi kết nối hoặc ứng dụng kết thúc, và iPhone vẫn kết nối được với nó ngay cả khi không có máy Mac. Chương trình được đặt trong thư mục người dùng của bạn trên máy đó (~/.local/state) và tự khởi động khi cần.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Chuyển giữa sáng và tối theo macOS";
 "Mit nicht versionierten Dateien" = "Bao gồm tệp chưa theo dõi";
 "Mittel" = "Trung bình";
 "Modell" = "Mô hình";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Tên gói đăng ký ChatGPT";
 "Name des Claude-Abos" = "Tên gói đăng ký Claude";
 "Name:" = "Tên:";
+"Nativ" = "Nguyên bản";
 "Navigation" = "Điều hướng";
 "Nein" = "Không";
 "Neu" = "Mới";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Dự án (.mcp.json)";
 "Projekt bearbeiten" = "Sửa dự án";
 "Projektplan" = "Kế hoạch dự án";
+"Projektseite öffnen" = "Mở trang dự án";
 "Prompts und Lesezeichen" = "Dấu nhắc và dấu trang";
 "Protokoll" = "Giao thức";
 "Prozesse" = "Tiến trình";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Phông chữ:";
 "Schriftgröße:" = "Cỡ phông:";
 "Schriftgrößen" = "Cỡ chữ";
+"Schwache Farben des Themes anheben" = "Làm đậm màu nhạt của chủ đề";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Các thay đổi của stash này sẽ bị mất. Không thể hoàn tác thao tác này.";
 "Seit dem letzten Commit gelöscht" = "Đã xóa kể từ commit gần nhất";
 "Seit dem letzten Commit geändert" = "Đã thay đổi kể từ commit gần nhất";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Hiện/ẩn thanh bên";
 "Seitenleiste einblenden" = "Hiện thanh bên";
 "Seitenleiste in neuen Fenstern zeigen" = "Hiện thanh bên trong cửa sổ mới";
+"Seitenleisten und Leisten" = "Thanh bên và các thanh";
 "Selbst eingeben …" = "Tự nhập…";
 "Senden" = "Gửi";
 "Senden …" = "Gửi…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "ID phiên";
 "Skills" = "Skill";
 "Skills ein- und ausschalten" = "Bật và tắt skill";
+"Slash-Befehle" = "Lệnh gạch chéo";
+"Snippets" = "Đoạn mã";
 "Software Factory" = "Software Factory";
 "Spalten" = "cột";
 "Spalten:" = "Cột:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Đặc tả chờ phê duyệt";
 "Sprache" = "Ngôn ngữ";
 "Sprache:" = "Ngôn ngữ:";
+"Sprachen" = "Ngôn ngữ";
 "Sprachserver" = "Máy chủ ngôn ngữ";
 "Stabil" = "Ổn định";
 "Stand" = "Trạng thái";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Tìm kiếm hoặc nhập địa chỉ";
 "Suchen …" = "Tìm…";
 "Suchmaschine:" = "Công cụ tìm kiếm:";
+"Symbole:" = "Biểu tượng:";
 "Systemprompt" = "Lời nhắc hệ thống";
 "Systemwerkzeuge" = "Công cụ hệ thống";
 "Systemwerkzeuge bei Bedarf" = "Công cụ hệ thống khi cần";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Xóa sạch terminal";
 "Terminal: {}" = "Terminal: {}";
+"Terminalfarben" = "Màu terminal";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminal và tác tử chạy trên máy tính mà ssh kết nối theo cách này; một bản sao trên máy Mac này đọc các tệp. Git và các chương trình khác của dự án chạy ở đó khi bạn cho phép.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Các terminal và tác nhân đang chạy trong máy chủ ở đó sẽ kết thúc. Dữ liệu của nó trên máy tính sẽ bị xóa, kể cả ghép đôi với iCloud.";
 "Test" = "Kiểm thử";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Văn bản từ một trang web";
 "Text von {}" = "Văn bản từ {}";
 "Textmarker" = "Tô sáng";
+"Theme" = "Chủ đề";
+"Theme:" = "Chủ đề:";
+"Themes" = "Chủ đề";
+"Themes aus der Galerie" = "Chủ đề từ thư viện";
 "Thread öffnen" = "Mở luồng";
 "Tiefgestellt" = "Chỉ số dưới";
 "Tipp" = "Mẹo";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Trong Cài đặt, mục “Tác nhân”, hãy nhập một nhà cung cấp kèm khóa và chọn mô hình, hoặc thiết lập Ollama hay LM Studio.";
 "Transkribiere …" = "Đang chép lại…";
 "Transkription:" = "Chép lại:";
+"Transparenz" = "Độ trong suốt";
 "Trennen" = "Ngắt kết nối";
 "Trennlinie" = "Đường phân cách";
 "Trennlinie nach links" = "Di chuyển đường phân cách sang trái";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "KHỐI VISUAL";
 "VISUELL ZEILE" = "DÒNG VISUAL";
+"Veraltet" = "Đã lỗi thời";
 "Verbieten" = "Từ chối";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Kết nối máy chủ trong trình duyệt, sau đó bấm “Kết nối lại” tại đây.";
 "Verbinde mit {} …" = "Đang kết nối tới {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Phiên bản";
 "Version von der Platte laden" = "Tải phiên bản trên ổ đĩa";
 "Version {}" = "Phiên bản {}";
+"Version {} braucht eine neuere App" = "Phiên bản {} cần ứng dụng mới hơn";
+"Version {} verfügbar" = "Đã có phiên bản {}";
 "Version {} · {}" = "Phiên bản {} · {}";
 "Vertrauen" = "Tin cậy";
 "Vertrauen entziehen" = "Thu hồi tin cậy";
 "Vertrauen vom iPhone entziehen" = "Thu hồi tin cậy đã cấp từ iPhone";
 "Vertraut" = "Đã tin cậy";
 "Verwaltet" = "Được quản lý";
+"Verwenden" = "Dùng";
 "Verwerfen" = "Loại bỏ";
 "Verwerfen fehlgeschlagen" = "Loại bỏ thất bại";
 "Verwerfen rückgängig" = "Hoàn tác loại bỏ";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Bạn đã từ chối.";
 "Von keinem Test ausgeführt" = "Không được kiểm thử nào chạy";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Không được kiểm thử nào chạy; tệp đã thay đổi từ đó";
+"Von {}" = "Tác giả: {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Đăng xuất khỏi {}? Các phiên đang chạy trong mọi tab sẽ kết thúc.";
 "Vor dem Schließen laufender Programme fragen" = "Hỏi trước khi đóng các chương trình đang chạy";
 "Voreinstellung" = "Mặc định";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Thành phần khác";
 "Weitere Ordner" = "Thư mục khác";
 "Weitere anzeigen ({})" = "Hiển thị thêm ({})";
+"Weitere laden …" = "Lấy thêm…";
 "Weitere {} Zeilen zeigen" = "Hiển thị thêm {} dòng";
 "Weitersuchen" = "Tìm tiếp";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Không rõ cần đăng xuất khỏi nhà cung cấp nào. Hãy đăng xuất bằng “opencode auth logout” trong Terminal.";
@@ -1768,7 +1849,8 @@
 "Wird aktualisiert …" = "Đang cập nhật…";
 "Wird ausgeführt …" = "Đang chạy…";
 "Wird fortgesetzt …" = "Đang tiếp tục…";
-"Wird gesucht …" = "Đang tìm …";
+"Wird gesucht …" = "Đang tìm kiếm…";
+"Wird nicht verwendet: {}" = "Không được dùng: {}";
 "Wirkung" = "Tác dụng";
 "Wo arbeitet der neue Arbeitsbereich?" = "Không gian làm việc mới làm việc ở đâu?";
 "Wochenlimit" = "Giới hạn tuần";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Worktree";
 "Wort des Vorschlags übernehmen" = "Chấp nhận một từ của đề xuất";
 "Wählbar in der config.toml" = "Có thể chọn trong config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Chọn thư mục của tiện ích mở rộng. Thư mục này chứa tệp “extension.toml”.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Chọn một thư mục trong iCloud Drive mà các máy Mac của bạn chia sẻ để đồng bộ hóa.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Chọn thông tin đăng nhập từ ứng dụng Mật khẩu trong trường; ứng dụng điền thông tin đó vào biểu mẫu của trang và không giữ lại.";
 "Zeichensatz laut .editorconfig: {}" = "Bộ ký tự theo .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "tất cả dự án";
 "angehalten" = "tạm dừng";
 "angehalten bei {} %" = "tạm dừng tại {} %";
+"auch in {}" = "cũng có trong {}";
 "auf der Platte" = "trên ổ đĩa";
 "automatisch" = "tự động";
 "außerhalb" = "bên ngoài";
 "bearbeitet" = "đã sửa";
 "beendet" = "đã kết thúc";
+"beschädigt" = "bị hỏng";
 "braucht Aufmerksamkeit" = "cần chú ý";
 "claude hat ohne Antwort aufgehört." = "claude đã dừng mà không trả lời.";
 "claude im Terminal anmelden" = "Đăng nhập claude trong terminal";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn cần quyền Trợ năng; macOS sẽ hỏi quyền này sau lần đọc chính tả đầu tiên.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Giữ fn và nói; nhấn nhanh hai lần để đọc chính tả rảnh tay.";
 "fn-Taste:" = "Phím fn:";
+"führt Code aus" = "chạy mã";
 "gelöscht" = "đã xóa";
 "gerade eben" = "vừa xong";
 "geschlossen" = "đang đóng";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (chưa cài đặt)  →";
 "{} % Kontext" = "{}% ngữ cảnh";
 "{} % erledigt" = "Đã xong {} %";
+"{} % – Abbrechen" = "{}% – Hủy";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (cơ sở ↔ của ta, của họ)";
 "{} (Platte ↔ Editor)" = "{} (Ổ đĩa ↔ Trình soạn thảo)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "Đã thay đổi {} tệp.";
 "{} Dateien haben ungesicherte Änderungen." = "{} tệp có thay đổi chưa lưu.";
 "{} Dateien wiederhergestellt, {} entfernt." = "Đã khôi phục {} tệp, đã xóa {}.";
+"{} Downloads" = "{} lượt tải về";
 "{} Installationen" = "{} lượt cài đặt";
 "{} Kommentare sind noch nicht gesendet." = "Còn {} nhận xét chưa gửi.";
 "{} Konflikte sind noch offen." = "Còn {} xung đột chưa giải quyết.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} đã xong.";
 "{} ist leer." = "{} trống.";
 "{} ist mehrfach belegt: {}" = "{} được gán nhiều lần: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "Không thể kết nối với {}. Đây là danh sách được tải lần gần nhất.";
 "{} ist nicht gestartet" = "{} chưa khởi động";
 "{} ist nicht installiert" = "{} chưa được cài đặt";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Không thể đọc {} nên tệp được giữ nguyên để không phiên bản đã cài nào bị mất.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} chỉ khởi động trong thư mục bạn tin cậy. Không thể tin cậy toàn bộ thư mục này vì nó chứa nhiều thứ hơn hẳn một dự án; hãy mở chính thư mục dự án.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} chỉ khởi động trong thư mục bạn tin cậy: tác nhân chạy lệnh và đọc các quy tắc của dự án.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} chỉ khởi động trong không gian làm việc đáng tin cậy.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} vẫn đang dùng nó nên nó được giữ lại ở đó.";
 "{} von {}" = "{} trên {}";
 "{} von {} Tokens" = "{} / {} token";
 "{} von {} Tokens · {}" = "{} / {} token · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "“codex” đã ở trong bảng nhớ tạm.";
 "„{}“" = "“{}”";
 "„{}“ auf dem Server löschen?" = "Xóa “{}” trên máy chủ?";
+"„{}“ entfernen?" = "Xóa “{}”?";
 "„{}“ enthält noch Konfliktmarken." = "“{}” vẫn còn dấu xung đột.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "“{}” chạy lệnh này để cài đặt. Cho phép?";
 "„{}“ geladen" = "Đã tải về “{}”";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "“{}” chưa xuất ra gì.";
 "„{}“ hat ungesicherte Änderungen." = "“{}” có thay đổi chưa lưu.";
 "„{}“ in den Papierkorb legen?" = "Chuyển “{}” vào Thùng rác?";
+"„{}“ ist auf diesem Mac nicht installiert." = "“{}” chưa được cài đặt trên máy Mac này.";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” không phải là tên nhánh hợp lệ.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” không phải là biến như NAME=giá trị.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” không phải là số từ {} đến {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "Trong lúc đó, “{}” đã được thay đổi ở nơi khác.";
 "„{}“ wurde nicht angelegt." = "Không thể tạo “{}”.";
 "„{}“ wurde nicht gelöscht." = "Không thể xóa “{}”.";
+"„{}“ wurde nicht installiert. {}" = "“{}” chưa được cài đặt. {}";
 "„{}“ wurde nicht umbenannt." = "Không thể đổi tên “{}”.";
 "„{}“ übernehmen?" = "Tiếp nhận “{}”?";
 "„{}“: alle Git-Konflikte entschieden" = "“{}”: đã quyết định mọi xung đột Git";

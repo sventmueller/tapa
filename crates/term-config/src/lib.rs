@@ -17,6 +17,7 @@ pub mod key;
 pub use key::Key;
 mod iphone;
 mod keys;
+mod look;
 mod migrate;
 #[cfg(test)]
 mod profile_tests;
@@ -38,6 +39,7 @@ pub use ide_terminal_config::{
 };
 pub use iphone::Iphone;
 pub use keys::{Action, Binding, conflicts, default_bindings};
+pub use look::Look;
 pub use quick::{QuickPosition, QuickTerminal};
 pub use restore::{MAX_RESTORED_LINES, Restore};
 pub use schema::{Appearance, Config, Inherit, VERSION, Window};

@@ -66,7 +66,9 @@
 "Aktivität" = "Toiminta";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Päivitä iPhonen appi vastataksesi pyyntöihin.";
 "Aktualisieren" = "Päivitä";
+"Aktualisiert wird nur, wenn du es auslöst." = "Laajennukset päivitetään vain, kun itse käynnistät päivityksen.";
 "Alle Fenster zusammenführen" = "Yhdistä kaikki ikkunat";
+"Alle Inhalte" = "Kaikki sisältö";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Kaikki ristiriidat on ratkaistu. ”Valmis” viimeistelee stashin käyttämisen.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Kaikki ristiriidat on ratkaistu. ”Jatka” viimeistelee toiminnon.";
 "Alle Tabs einblenden" = "Näytä kaikki välilehdet";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Suorita palvelimella";
 "Auf dem Server ausführen …" = "Suorita palvelimella…";
 "Auf dem Server ausführen?" = "Suoritetaanko palvelimella?";
+"Auf diesem Mac fehlt Git." = "Git puuttuu tältä Macilta.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "Tästä osoitteesta ei vastaa mikään palvelin. Onko kehityspalvelin käynnissä?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Tällä sivulla ei ole kirjautumislomaketta, tai sivu on vaihtunut sillä välin.";
 "Auf {}" = "Haara: {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Ajattelun syvyys";
 "Aufzählung" = "Luettelomerkitty luettelo";
 "Aus" = "Pois";
+"Aus Git-Adresse installieren" = "Asenna Git-osoitteesta";
+"Aus Git-Adresse installieren …" = "Asenna Git-osoitteesta…";
+"Aus Ordner installieren …" = "Asenna kansiosta…";
 "Aus dem Archiv holen" = "Palauta arkistosta";
+"Aus der Galerie" = "Galleriasta";
 "Aus der Warteschlange nehmen" = "Poista jonosta";
+"Aus {}" = "Lähde: {}";
 "Aus {} Unterhaltungen gelernt." = "Oppinut {} keskustelusta.";
+"Aus {}, Stand {}" = "Lähde: {}, revisio {}";
 "Ausblenden, wenn es den Fokus verliert" = "Piilota, kun kohdistus katoaa";
 "Ausfüllen" = "Täytä";
 "Ausgabe ausklappen" = "Laajenna tuloste";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Kun tämä on pois päältä, rivillä ei näy kynää ja uudelleennimeäminen onnistuu vain rivin pikavalikosta.";
 "Ausschneiden" = "Leikkaa";
 "Ausschnitt schließen" = "Sulje ote";
+"Aussehen:" = "Tyyli:";
 "Auswahl" = "Kuvio";
 "Auswahl anhängen" = "Liitä valinta";
 "Auswahl mit der Tastatur" = "Valitse näppäimistöllä";
 "Auswahl sofort kopieren" = "Kopioi valinta heti";
 "Auswahl: {}" = "Valinta: {}";
 "Auto" = "Automaattinen";
+"Automatisch" = "Automaattinen";
 "Automatische Prüfung" = "Automaattinen tarkistus";
 "Automatisches Gedächtnis" = "Automaattinen muisti";
+"Autor unbekannt" = "Tekijä tuntematon";
 "Basis" = "Pohja";
 "Basis zeigen" = "Näytä pohja";
 "Basis-Branch" = "Perushaara";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Katselmoijan havainto";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Aloittaa uuden istunnon uudessa välilehdessä";
 "Bei GitHub anmelden" = "Kirjaudu GitHubiin";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Tällä teemalla vaikuttaa enintään {} %, muuten tekstiä olisi vaikea lukea.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Kehityspalvelimen kohdalla voit luottaa varmenteeseen, kunnes appi suljetaan.";
 "Bei {} angemeldet." = "Kirjauduttu palveluun {}.";
 "Beide" = "Molemmat";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Valmis · {}";
 "Bericht senden?" = "Lähetetäänkö raportti?";
 "Beschreibung" = "Kuvaus";
+"Beschädigt" = "Vioittunut";
 "Bild" = "Kuva";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Valitse dokumenttiin lisättävä kuva.";
 "Bild einfügen" = "Lisää kuva";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Kuva: {}";
 "Bilder aus dem Netz laden" = "Lataa kuvat verkosta";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Binääritiedosto: sen eroja ei voi näyttää tekstinä.";
+"Bis dahin gelten die eigenen Symbole." = "Siihen asti käytetään apin omia kuvakkeita.";
+"Bis dahin gilt „Nativ“." = "Siihen asti käytetään tyyliä ”Natiivi”.";
 "Bisher" = "Nykyinen teksti";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame rivin lopussa";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Haara ja työpuut";
 "Branch wechseln oder anlegen" = "Vaihda tai luo haara";
 "Branch wird gewechselt …" = "Vaihdetaan haaraa…";
+"Braucht neuere App" = "Vaatii uudemman apin";
 "Breite: {}" = "Leveys: {}";
 "Browser" = "Selain";
 "Browser: {}" = "Selain: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Palauta koodi tätä viestiä edeltävään tilaan";
 "Code kopieren und öffnen" = "Kopioi koodi ja avaa";
 "Code zurückgespult" = "Koodi kelattu taaksepäin";
+"Code, Chat und Terminal" = "Koodi, keskustelu ja pääte";
 "Codeblock" = "Koodilohko";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex vaatii kirjautumisen. Kirjaudu päätteessä komennolla ”codex login”.";
 "Codex hat keine Ausgabestile mehr." = "Codexilla ei ole enää tulostustyylejä.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: käyttäjällä {} ei ole Copilot-tilausta";
 "Cursor" = "Kohdistin";
 "Dafür fehlt die Berechtigung." = "Tähän puuttuu käyttöoikeus.";
+"Dafür gibt es keine Erweiterung." = "Tähän ei ole laajennusta.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Jotta se jatkaa toimintaansa, suorita siellä kerran ”loginctl enable-linger”.";
 "Daneben öffnen" = "Avaa viereen";
 "Darstellung" = "Näytä";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "Malli kieltäytyi vastaamasta ({}).";
 "Das Modell hat die Antwort verweigert." = "Malli kieltäytyi vastaamasta.";
 "Das Modell hat keine Nachricht geschrieben." = "Malli ei kirjoittanut viestiä.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Paketti hylättiin turvallisuussyistä: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Ohjelma päättyi käynnistyessään: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Ohjelma päättyi ilman viestiä.";
 "Das Programm ist nicht installiert." = "Ohjelmaa ei ole asennettu.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Palvelimen {} varmenne on virheellinen tai siihen ei luoteta, joten sivua ei ladata.";
 "Das ist ein Ordner, keine Datei." = "Tämä on kansio, ei tiedosto.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Tämä ei ole OpenAI:n (sk-…) tai Groqin (gsk_…) avain.";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Tämä ei ole Git-osoite, jonka voi ladata.";
 "Das kann der Vim-Modus nicht" = "Vim-tila ei pysty siihen";
 "Das kann diese App auf dem Mac nicht." = "Tämä Macin app ei pysty tähän.";
 "Das kann eine Weile dauern." = "Tämä voi kestää hetken.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Tiedostot: {}";
 "Dateiliste:" = "Tiedostoluettelo:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Tiedostonimiä, joita tämä Mac ei erota toisistaan";
+"Dateisymbole" = "Tiedostokuvakkeet";
 "Debug-Adapter" = "Virheenjäljityssovitin";
 "Debuggen" = "Virheenjäljitys";
+"Debugger" = "Virheenjäljittimet";
 "Deine Nachricht: {}" = "Viestisi: {}";
 "Deine Änderungen behalten" = "Säilytä omat muutoksesi";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "Et ole vielä luottanut kansioon Macissa.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "Palvelin ei enää suorita tätä istuntoa.";
 "Der Server hat zu lange nicht geantwortet." = "Palvelimen vastaaminen kesti liian kauan.";
 "Der Server ist nicht erreichbar." = "Palvelinta ei tavoiteta.";
+"Der Server ist nicht erreichbar: {}" = "Palvelimeen ei saada yhteyttä: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "Palvelin ei tunne tätä komentoa. Päivitä palvelin.";
 "Der Server spricht eine andere Protokollversion als diese App." = "Palvelin käyttää eri protokollaversiota kuin tämä app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Tila on muuttunut Macissa. Lataa uudelleen.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Haaran {} työ yhdistetään haaraan {}. Mitä ketju ei ole commitoinut, appi commitoi ensin sen haaraan. Ristiriidat ratkaiset sen jälkeen kuten minkä tahansa yhdistämisen yhteydessä.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "Äänitys saavutti enimmäiskestonsa.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "Tulostetta ei voitu tallentaa: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "Laajennuksen kuvausta ei voi lukea: {}";
 "Die Beschreibung ist leer." = "Kuvaus on tyhjä.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT-sovellus tai jokin muu Codex-asiakas käyttää jo Remote Controlia tässä Macissa";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT-sovellus tai jokin muu Codex-asiakas käyttää Remote Controlia tässä Macissa, ja OpenAI sallii vain yhden yhteyden Macia kohden. Lopeta ChatGPT-sovellus tai laita Remote Control siinä pois päältä; sen jälkeen Codex muodostaa yhteyden itse.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Tiedosto ei kirjoita profiilejaan [[profile]]-taulukoina; muuta niitä tekstieditorissa.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "Tiedosto on peräisin uudemmasta versiosta, eikä sitä muuteta.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Tiedostoa on sillä välin muutettu muualla.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "Tiedostoja on muutettu asennuksen jälkeen. Poista laajennus ja asenna se uudelleen.";
 "Die Eingabe des Modells war kein gültiges JSON." = "Mallin syöte ei ollut kelvollista JSONia.";
 "Die Einstellung ließ sich nicht sichern." = "Asetusta ei voitu tallentaa.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Asetustiedosto ei ole kelvollista TOML:ää, eikä sitä muuteta: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "Tiedoston merkistökoodaus on tuntematon; sitä ei koskaan tallenneta.";
 "Die Kopie von {} hält an" = "Kohteen {} kopio on keskeytetty";
 "Die Liste ist unvollständig oder veraltet. {}" = "Luettelo on puutteellinen tai vanhentunut. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "Luettelo tulee palvelusta {} ja näyttää {} suosituinta. Haulla löydät lisää.";
+"Die Liste kommt von {}." = "Luettelo tulee palvelusta {}.";
+"Die Liste wird geladen …" = "Ladataan luetteloa…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "Vastauksen pituusraja katkaisi syötteen; mitään ei suoritettu.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Viestiä ei voitu tallentaa tässä Macissa, joten sitä ei lähetetty. Tarkista vapaa tila ja lähetä viesti uudelleen.";
 "Die Pipeline ist fehlgeschlagen." = "Pipeline epäonnistui.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tässä tiedostossa on hyvin pitkiä rivejä, joten se on avattu vain luettavaksi ilman syntaksikorostusta, kutistamista ja kielipalvelinta.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Tämä tiedosto on hyvin suuri, joten se on avattu vain luettavaksi ilman syntaksikorostusta, kutistamista ja kielipalvelinta.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Nämä tiedostot eroavat vain isoissa ja pienissä kirjaimissa tai Unicode-muodossa, ja siksi ne puuttuvat kopiosta: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Tämä laajennus vaatii apin uudemman version.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Tässä laajennuksessa ei ole mitään, mitä voisi käyttää täällä.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Tässä laajennuksessa on vain sisältöä, jota ei käytetä täällä: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Tätä laajennusta ei ole enää asennettu.";
 "Diese OpenCode-Version kann das nicht." = "Tämä OpenCode-versio ei pysty siihen.";
 "Diese Programme laufen noch und werden beendet: {}" = "Nämä ohjelmat ovat yhä käynnissä ja ne lopetetaan: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Tässä lähteessä on vain lähdekoodi. Asenna laajennus galleriasta.";
 "Diese Regel lässt sich hier nicht ändern." = "Tätä sääntöä ei voi muuttaa tässä.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Tämä istunto ei ole vielä käynnistänyt taustaprosesseja";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Tämä istunto ei ole vielä käynnistänyt aliagentteja";
@@ -656,6 +690,7 @@
 "Diktat" = "Sanelu";
 "Diktat beenden" = "Lopeta sanelu";
 "Diktat starten" = "Aloita sanelu";
+"Dokumentation" = "Dokumentaatio";
 "Doppelklick zum Umbenennen" = "Kaksoisosoita nimetäksesi uudelleen";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Sieltä puuttuu {} tiedostoa; kopio poistaa ne vasta, kun vahvistat sen.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Siellä ei ole roskakoria; poistoa ei voi kumota.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "Olet muuttanut sen jälkeen itse {} tiedostoa. Palauta Macissa säilyttääksesi tai korvataksesi ne.";
 "Dunkel" = "Tumma";
 "Dunkel:" = "Tumma:";
+"Dunkles Theme:" = "Tumma teema:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Tekstillä ”{}”. Avoimissa tiedostoissa ⌘Z peruu sen, muut tallennetaan heti.";
 "Durchgesehen" = "Katsottu";
 "Durchgestrichen" = "Yliviivaa";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Mukautetut agentit";
 "Eigene Anweisungen" = "Omat ohjeet";
 "Eigene Farben" = "Omat värit";
+"Eigene Lizenz, siehe {}" = "Oma lisenssi, katso {}";
 "Eigene Nachrichten" = "Omat viestit";
 "Eigene Schrift" = "Oma fontti";
 "Eigener Agent" = "Oma agentti";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Versio syntyy jokaisella tallennuksella ja ennen kuin toinen ohjelma muuttaa tiedostoa.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Sivukysymys, joka ei päädy keskusteluun";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Sivukysymys: agentti vastaa tässä, eikä kysymys tai vastaus päädy keskusteluun.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Toinen appi muuttaa juuri nyt laajennuksia. Yritä hetken kuluttua uudelleen.";
 "Eine neuere Version ist da." = "Uudempi versio on saatavilla.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Ilmoita Anthropicille virheestä tai ideasta";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Ilmoita OpenAI:lle virheestä tai ideasta";
@@ -736,6 +774,7 @@
 "Einklappen" = "Kutista";
 "Einmal erlauben" = "Salli kerran";
 "Einrückung für diese Datei ändern" = "Muuta tämän tiedoston sisennystä";
+"Einschalten" = "Ota käyttöön";
 "Einsetzen" = "Sijoita";
 "Einstellungen" = "Asetukset";
 "Einstellungen des Agenten" = "Agentin asetukset";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Asetustiedostot";
 "Einstellungsquellen" = "Asetusten lähteet";
 "Ende" = "Loppu";
+"Entdecken" = "Löydä";
 "Entfernen" = "Poista";
 "Entfernen …" = "Poista…";
 "Entfernter Arbeitsbereich" = "Etätyötila";
 "Entfernter Rechner …" = "Etätietokone…";
+"Enthält: {}" = "Sisältää: {}";
 "Entscheidung" = "Päätös";
 "Entschieden" = "Päätetty";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Se alkaa commitista {}, ja Git vaihtaa siihen heti.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Perii profiilista:";
 "Ereignis" = "Tapahtuma";
 "Erlauben" = "Salli";
+"Erlaubnis widerrufen" = "Peru lupa";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Sallii muutokset ja turvalliset komennot ja kysyy ennen peruuttamattomia toimia.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Mahdollistaa kehotehypyt, komentolohkot ja uusien istuntojen kansion.";
+"Erneut fragen" = "Kysy uudelleen";
 "Erneut versuchen" = "Yritä uudelleen";
 "Erreicht" = "Saavutettu";
 "Erscheinungsbild:" = "Ulkoasu:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Korvataan tällä – muokattavissa ennen sallimista";
 "Erst wenn der Agent fertig ist." = "Vasta kun agentti on valmis.";
 "Erst wenn {} fertig ist" = "Vasta kun {} on valmis";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Odotettu osoite on muotoa https://github.com/name/projekti.";
+"Erweiterungen" = "Laajennukset";
+"Erweiterungen suchen" = "Etsi laajennuksia";
 "Es gibt dort schon eine Datei dieses Namens." = "Siellä on jo samanniminen tiedosto.";
 "Es gibt kein Profil „{}“." = "Profiilia ”{}” ei ole.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Ei muutoksia, joista viestin voisi kirjoittaa.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Peritty profiilista ”{}”";
 "Geerbt: {}" = "Peritty: {}";
 "Gehe zu Zeile" = "Siirry riville";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "Projektin uusin tila ladataan. Paketti, jonka lähdettä ei ole varmennettu, voi sisältää omaa koodia.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "Saatiin {}, vaikka odotettiin: {}. Mitään ei asennettu.";
 "Gelöscht und vorgemerkt" = "Poistettu ja valmisteltu";
 "Gelöscht, nicht vorgemerkt" = "Poistettu, valmistelematon";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Tiedostoja ei voi käyttää juuri nyt. Muutoksiasi ei ole tallennettu, ja ne pysyvät editorissa.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Voimassa tämän istunnon loppuun asti.";
 "Gilt für" = "Koskee";
 "Gilt für {}" = "Koskee: {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Koskee tyyliä ”Natiivi”; teemalla on omat päätevärinsä.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Näytä/piilota Git";
 "Git fehlt" = "Git puuttuu";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git hylkää repositorion, koska sen omistaa toinen käyttäjä (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Git suoritetaan silloin palvelimella projektin siellä olevilla asetuksilla ja hookeilla. Salli tämä vain palvelimelle ja kansiolle, joihin luotat; muut kysyvät uudelleen.";
 "Git meldet einen Fehler" = "Git ilmoittaa virheestä";
+"Git meldet: {}" = "Git ilmoittaa: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git käynnistyy vasta, kun luotat tähän kansioon.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git palauttaa käyttöä edeltäneen tilan; tähänastiset ristiriitojen ratkaisusi menetetään. Stash säilytetään.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git palauttaa aiemman tilan; tähänastiset ristiriitojen ratkaisusi menetetään.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Muodosta pari puhelimeen";
 "Handy koppeln …" = "Muodosta pari puhelimeen…";
 "Header" = "Otsakkeet";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Vahvistaa haaleaa tekstiä ja kuvakkeita, kunnes ne ovat helppolukuisia.";
 "Hell" = "Vaalea";
 "Hell:" = "Vaalea:";
+"Helles Theme:" = "Vaalea teema:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Tämän kansion agenttien istunnot näkyvät tässä.";
+"Hier ist noch keine Erweiterung installiert." = "Yhtään laajennusta ei ole vielä asennettu.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Tässä ei ole laajennusta: tiedosto ”extension.toml” puuttuu.";
 "Hilfe" = "Ohjeet";
 "Hintergrund" = "Taustalla";
 "Hintergrundprozesse dieser Sitzung" = "Tämän istunnon taustaprosessit";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Ohita";
 "Ignorierte und versteckte Dateien zeigen" = "Näytä ohitetut ja piilotetut tiedostot";
 "Ihre" = "Heidän";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "Sen teemat, kuvakkeet ja muu sisältö eivät ole sen jälkeen enää käytettävissä.";
 "Im Bereich {}: {}" = "Ruudussa {}: {}";
 "Im Browser öffnen" = "Avaa selaimessa";
 "Im Browser-Tab öffnen" = "Avaa selainvälilehdessä";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Avaa Splatissa";
 "In Standardbrowser öffnen" = "Avaa oletusselaimessa";
 "In UTF-8 umwandeln (bisher {})" = "Muunna UTF-8:ksi (nyt {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "”Lisää kontrastia” on päällä macOS:n käyttöapuasetuksissa, joten kaikki pysyy peittävänä.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "”Vähennä läpinäkyvyyttä” on päällä macOS:n käyttöapuasetuksissa, joten kaikki pysyy peittävänä.";
 "In den Papierkorb legen" = "Siirrä roskakoriin";
 "In der Software Factory zeigen" = "Näytä Software Factoryssa";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Lisää sen syötteeseen suorittamatta sitä";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Sisällysluettelo";
 "Inlay-Hinweise" = "Upotetut vihjeet";
 "Inlay-Hinweise für {}" = "Upotetut vihjeet kielelle {}";
+"Installation abbrechen" = "Keskeytä asennus";
 "Installation fehlgeschlagen: {}" = "Asennus epäonnistui: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Asenna Claude Code CLI esimerkiksi komennolla ”curl -fsSL https://claude.ai/install.sh | bash” ja yritä sitten uudelleen.";
 "Installiere …" = "Asennetaan…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Palvelulle {} ei ole API-avainta. Syötä se asetusten kohdassa Sanelu.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Kuvaa ei sijoitettu: ”{}” toimii toisella tietokoneella, joka ei tunne polkua.";
 "Kein Git-Repository" = "Ei Git-repositoriota";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Laajennuksesta ei voi lukea mitään: {}";
 "Kein Kürzel" = "Ei näppäinyhdistelmää";
 "Kein Link kopiert" = "Linkkiä ei kopioitu";
 "Kein Modell" = "Ei mallia";
@@ -1079,6 +1138,7 @@
 "Links" = "Vasemmalla";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "Pääte ei avaa tyypin ”{}:” linkkejä.";
 "Liste" = "Luettelo";
+"Lizenz unbekannt" = "Lisenssi tuntematon";
 "Lizenz: MIT oder Apache 2.0" = "Lisenssi: MIT tai Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Peru tämän ketjun hiekkalaatikkopoikkeukset";
 "Login-Shell" = "Kirjautumiskomentotulkki";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Yhdistä iPhone-appiin";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Sanele fn-näppäimellä, kun Lowspeak ei ole käynnissä";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Sen ansiosta päätteet ja agentit jatkavat toimintaansa tietokoneella, kun yhteys tai appi päättyy, ja iPhone tavoittaa sen myös ilman Macia. Ohjelma tallennetaan siellä kotikansioosi (~/.local/state) ja käynnistyy tarvittaessa itsestään.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Vaihda vaalean ja tumman välillä macOS:n mukana";
 "Mit nicht versionierten Dateien" = "Sisällytä seuraamattomat tiedostot";
 "Mittel" = "Keskitaso";
 "Modell" = "Malli";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "ChatGPT-tilauksen nimi";
 "Name des Claude-Abos" = "Claude-tilauksen nimi";
 "Name:" = "Nimi:";
+"Nativ" = "Natiivi";
 "Navigation" = "Navigointi";
 "Nein" = "Ei";
 "Neu" = "Uusi";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Projekti (.mcp.json)";
 "Projekt bearbeiten" = "Muokkaa projektia";
 "Projektplan" = "Projektisuunnitelma";
+"Projektseite öffnen" = "Avaa projektin sivu";
 "Prompts und Lesezeichen" = "Kehotteet ja kirjanmerkit";
 "Protokoll" = "Protokolla";
 "Prozesse" = "Prosessit";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Fontti:";
 "Schriftgröße:" = "Fonttikoko:";
 "Schriftgrößen" = "Fonttikoot";
+"Schwache Farben des Themes anheben" = "Vahvista teeman heikkoja värejä";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "Sen muutokset menetetään. Tätä ei voi kumota.";
 "Seit dem letzten Commit gelöscht" = "Poistettu viimeisimmän commitin jälkeen";
 "Seit dem letzten Commit geändert" = "Muutettu viimeisimmän commitin jälkeen";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Näytä/kätke sivupalkki";
 "Seitenleiste einblenden" = "Näytä sivupalkki";
 "Seitenleiste in neuen Fenstern zeigen" = "Näytä sivupalkki uusissa ikkunoissa";
+"Seitenleisten und Leisten" = "Sivupalkit ja muut palkit";
 "Selbst eingeben …" = "Syötä itse…";
 "Senden" = "Lähetä";
 "Senden …" = "Lähetä…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "Istunnon tunnus";
 "Skills" = "Taidot";
 "Skills ein- und ausschalten" = "Kytke taitoja päälle ja pois";
+"Slash-Befehle" = "Vinoviivakomennot";
+"Snippets" = "Koodinpätkät";
 "Software Factory" = "Software Factory";
 "Spalten" = "saraketta";
 "Spalten:" = "Sarakkeet:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Määrittely hyväksyttäväksi";
 "Sprache" = "Kieli";
 "Sprache:" = "Kieli:";
+"Sprachen" = "Kielet";
 "Sprachserver" = "Kielipalvelin";
 "Stabil" = "Vakaa";
 "Stand" = "Tila";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Hae tai kirjoita osoite";
 "Suchen …" = "Etsi…";
 "Suchmaschine:" = "Hakukone:";
+"Symbole:" = "Kuvakkeet:";
 "Systemprompt" = "Järjestelmäkehote";
 "Systemwerkzeuge" = "Järjestelmätyökalut";
 "Systemwerkzeuge bei Bedarf" = "Järjestelmätyökalut tarvittaessa";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Pääte";
 "Terminal leeren" = "Tyhjennä pääte";
 "Terminal: {}" = "Pääte: {}";
+"Terminalfarben" = "Päätteen värit";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Päätteet ja agentit toimivat tietokoneessa, johon ssh näin yhdistää; tämän Macin kopio lukee tiedostot. Git ja projektin muut ohjelmat toimivat siellä, kun sallit sen.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Siellä palvelimessa toimivat päätteet ja agentit päättyvät. Sen tiedot tietokoneella poistetaan, myös pari iCloudin kanssa.";
 "Test" = "Testi";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Teksti verkkosivulta";
 "Text von {}" = "Teksti lähteestä {}";
 "Textmarker" = "Korosta";
+"Theme" = "Teema";
+"Theme:" = "Teema:";
+"Themes" = "Teemat";
+"Themes aus der Galerie" = "Teemat galleriasta";
 "Thread öffnen" = "Avaa ketju";
 "Tiefgestellt" = "Alaindeksoi";
 "Tipp" = "Vihje";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Lisää asetusten kohdassa ”Agentti” palveluntarjoaja avaimineen ja valitse malli, tai ota käyttöön Ollama tai LM Studio.";
 "Transkribiere …" = "Litteroidaan…";
 "Transkription:" = "Litterointi:";
+"Transparenz" = "Läpinäkyvyys";
 "Trennen" = "Katkaise yhteys";
 "Trennlinie" = "Erotin";
 "Trennlinie nach links" = "Siirrä jakajaa vasemmalle";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VALINTA";
 "VISUELL BLOCK" = "VALINTALOHKO";
 "VISUELL ZEILE" = "VALINTARIVI";
+"Veraltet" = "Vanhentunut";
 "Verbieten" = "Hylkää";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Yhdistä palvelin selaimessa ja klikkaa sitten täällä ”Yhdistä uudelleen”.";
 "Verbinde mit {} …" = "Yhdistetään kohteeseen {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Versio";
 "Version von der Platte laden" = "Lataa levyllä oleva versio";
 "Version {}" = "Versio {}";
+"Version {} braucht eine neuere App" = "Versio {} vaatii uudemman apin";
+"Version {} verfügbar" = "Versio {} saatavilla";
 "Version {} · {}" = "Versio {} · {}";
 "Vertrauen" = "Luota";
 "Vertrauen entziehen" = "Peru luottamus";
 "Vertrauen vom iPhone entziehen" = "Peru iPhonesta annettu luottamus";
 "Vertraut" = "Luotettu";
 "Verwaltet" = "Hallittu";
+"Verwenden" = "Käytä";
 "Verwerfen" = "Hylkää";
 "Verwerfen fehlgeschlagen" = "Hylkääminen epäonnistui";
 "Verwerfen rückgängig" = "Peru hylkäys";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Hylkäsit tämän.";
 "Von keinem Test ausgeführt" = "Yksikään testi ei suorittanut";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Yksikään testi ei suorittanut; tiedosto on muuttunut sen jälkeen";
+"Von {}" = "Tekijä: {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Kirjaudutaanko ulos palvelusta {}? Käynnissä olevat istunnot kaikissa välilehdissä päättyvät.";
 "Vor dem Schließen laufender Programme fragen" = "Kysy ennen käynnissä olevien ohjelmien sulkemista";
 "Voreinstellung" = "Oletus";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Muut elementit";
 "Weitere Ordner" = "Muut kansiot";
 "Weitere anzeigen ({})" = "Näytä lisää ({})";
+"Weitere laden …" = "Hae lisää…";
 "Weitere {} Zeilen zeigen" = "Näytä {} riviä lisää";
 "Weitersuchen" = "Etsi seuraava";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "On epäselvää, mistä palveluntarjoajasta kirjaudutaan ulos. Kirjaudu ulos komennolla ”opencode auth logout” Päätteessä.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Suoritetaan…";
 "Wird fortgesetzt …" = "Jatketaan…";
 "Wird gesucht …" = "Etsitään …";
+"Wird nicht verwendet: {}" = "Ei käytetä: {}";
 "Wirkung" = "Vaikutus";
 "Wo arbeitet der neue Arbeitsbereich?" = "Missä uusi työtila toimii?";
 "Wochenlimit" = "Viikkoraja";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Työpuut";
 "Wort des Vorschlags übernehmen" = "Hyväksy ehdotuksen sana";
 "Wählbar in der config.toml" = "Valittavissa config.toml-tiedostossa";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Valitse laajennuksen kansio. Siinä on tiedosto ”extension.toml”.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Valitse iCloud Driven kansio, jonka Macisi jakavat synkronointia varten.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Valitse kentässä kirjautumistiedot Salasanat-apista; appi täyttää ne sivun lomakkeeseen eikä säilytä niitä.";
 "Zeichensatz laut .editorconfig: {}" = "Merkistö .editorconfigin mukaan: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "kaikki projektit";
 "angehalten" = "keskeytetty";
 "angehalten bei {} %" = "keskeytetty kohdassa {} %";
+"auch in {}" = "myös: {}";
 "auf der Platte" = "levyllä";
 "automatisch" = "automaattisesti";
 "außerhalb" = "ulkopuolella";
 "bearbeitet" = "muokattu";
 "beendet" = "päättynyt";
+"beschädigt" = "vioittunut";
 "braucht Aufmerksamkeit" = "vaatii huomiota";
 "claude hat ohne Antwort aufgehört." = "claude lopetti vastaamatta.";
 "claude im Terminal anmelden" = "Kirjaudu päätteessä komennolla claude";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn tarvitsee Käyttöapu-luvan; macOS pyytää sitä ensimmäisen sanelun jälkeen.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Pidä fn painettuna ja puhu; kaksoisnapautus sanelee kädet vapaina.";
 "fn-Taste:" = "fn-näppäin:";
+"führt Code aus" = "suorittaa koodia";
 "gelöscht" = "poistettu";
 "gerade eben" = "juuri nyt";
 "geschlossen" = "kiinni";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (ei asennettu)  →";
 "{} % Kontext" = "{} % kontekstista";
 "{} % erledigt" = "{} % valmis";
+"{} % – Abbrechen" = "{} % – Kumoa";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (pohja ↔ meidän, heidän)";
 "{} (Platte ↔ Editor)" = "{} (levy ↔ editori)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{} tiedostoa muutettu.";
 "{} Dateien haben ungesicherte Änderungen." = "{} tiedostossa on tallentamattomia muutoksia.";
 "{} Dateien wiederhergestellt, {} entfernt." = "{} tiedostoa palautettu, {} poistettu.";
+"{} Downloads" = "{} latausta";
 "{} Installationen" = "{} asennusta";
 "{} Kommentare sind noch nicht gesendet." = "{} kommenttia on vielä lähettämättä.";
 "{} Konflikte sind noch offen." = "{} ristiriitaa on vielä ratkaisematta.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} on valmis.";
 "{} ist leer." = "{} on tyhjä.";
 "{} ist mehrfach belegt: {}" = "{} on varattu useammin kuin kerran: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "Palveluun {} ei saada yhteyttä. Tämä on viimeksi ladattu luettelo.";
 "{} ist nicht gestartet" = "{} ei ole käynnistynyt";
 "{} ist nicht installiert" = "{} ei ole asennettuna";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "Tiedostoa {} ei voi lukea, ja se jätetään ennalleen, jotta mikään asennettu versio ei katoa.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} käynnistyy vain kansioissa, joihin luotat. Tähän kansioon ei voi luottaa kokonaisuutena, koska se sisältää paljon muutakin kuin yhden projektin; avaa itse projektikansio.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} käynnistyy vain kansioissa, joihin luotat: agentit suorittavat komentoja ja lukevat projektin sääntöjä.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} käynnistyy vain luotetussa työtilassa.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} käyttää sitä yhä, joten siellä se säilyy.";
 "{} von {}" = "{}/{}";
 "{} von {} Tokens" = "{}/{} tokenia";
 "{} von {} Tokens · {}" = "{}/{} tokenia · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "”codex” on leikepöydällä.";
 "„{}“" = "”{}”";
 "„{}“ auf dem Server löschen?" = "Poistetaanko ”{}” palvelimelta?";
+"„{}“ entfernen?" = "Poistetaanko ”{}”?";
 "„{}“ enthält noch Konfliktmarken." = "”{}” sisältää yhä ristiriitamerkkejä.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "”{}” suorittaa asennusta varten tämän komennon. Sallitaanko?";
 "„{}“ geladen" = "”{}” ladattu";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "”{}” ei ole vielä tulostanut mitään.";
 "„{}“ hat ungesicherte Änderungen." = "Dokumentissa ”{}” on tallentamattomia muutoksia.";
 "„{}“ in den Papierkorb legen?" = "Siirretäänkö ”{}” roskakoriin?";
+"„{}“ ist auf diesem Mac nicht installiert." = "”{}” ei ole asennettu tälle Macille.";
 "„{}“ ist kein gültiger Branch-Name." = "”{}” ei ole kelvollinen haaran nimi.";
 "„{}“ ist keine Variable wie NAME=Wert." = "”{}” ei ole muuttuja kuten NAME=arvo.";
 "„{}“ ist keine Zahl von {} bis {}." = "”{}” ei ole luku väliltä {}–{}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "”{}” on sillä välin muutettu muualla.";
 "„{}“ wurde nicht angelegt." = "Kohdetta ”{}” ei luotu.";
 "„{}“ wurde nicht gelöscht." = "Kohdetta ”{}” ei poistettu.";
+"„{}“ wurde nicht installiert. {}" = "”{}” jäi asentamatta. {}";
 "„{}“ wurde nicht umbenannt." = "Kohdetta ”{}” ei nimetty uudelleen.";
 "„{}“ übernehmen?" = "Otetaanko ”{}” käyttöön?";
 "„{}“: alle Git-Konflikte entschieden" = "”{}”: kaikki Git-ristiriidat ratkaistu";

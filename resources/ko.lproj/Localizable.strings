@@ -66,7 +66,9 @@
 "Aktivität" = "활동";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "요청에 답하려면 iPhone의 앱을 업데이트하세요.";
 "Aktualisieren" = "새로 고침";
+"Aktualisiert wird nur, wenn du es auslöst." = "업데이트는 직접 실행할 때만 진행됩니다.";
 "Alle Fenster zusammenführen" = "모든 윈도우 통합";
+"Alle Inhalte" = "모든 콘텐츠";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "모든 충돌이 해결되었습니다. ‘완료’를 누르면 스태시 적용이 끝납니다.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "모든 충돌이 해결되었습니다. ‘계속’을 누르면 작업이 완료됩니다.";
 "Alle Tabs einblenden" = "모든 탭 보기";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "서버에서 실행";
 "Auf dem Server ausführen …" = "서버에서 실행…";
 "Auf dem Server ausführen?" = "서버에서 실행하겠습니까?";
+"Auf diesem Mac fehlt Git." = "이 Mac에는 Git이 없습니다.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "이 주소에서 응답하는 서버가 없습니다. 개발 서버가 실행 중입니까?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "이 페이지에 로그인 양식이 없거나 그 사이에 페이지가 바뀌었습니다.";
 "Auf {}" = "{} 브랜치에서";
@@ -166,9 +169,15 @@
 "Aufwand" = "사고 깊이";
 "Aufzählung" = "구분점 목록";
 "Aus" = "끔";
+"Aus Git-Adresse installieren" = "Git 주소에서 설치";
+"Aus Git-Adresse installieren …" = "Git 주소에서 설치…";
+"Aus Ordner installieren …" = "폴더에서 설치…";
 "Aus dem Archiv holen" = "아카이브에서 꺼내기";
+"Aus der Galerie" = "갤러리에서";
 "Aus der Warteschlange nehmen" = "대기열에서 제거";
+"Aus {}" = "{}에서";
 "Aus {} Unterhaltungen gelernt." = "대화 {}개에서 학습했습니다.";
+"Aus {}, Stand {}" = "{}에서, 리비전 {}";
 "Ausblenden, wenn es den Fokus verliert" = "포커스를 잃으면 숨기기";
 "Ausfüllen" = "채우기";
 "Ausgabe ausklappen" = "출력 펼치기";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "끄면 행에 연필이 표시되지 않고, 행의 컨텍스트 메뉴에서만 이름을 변경할 수 있습니다.";
 "Ausschneiden" = "오려두기";
 "Ausschnitt schließen" = "발췌 닫기";
+"Aussehen:" = "스타일:";
 "Auswahl" = "필터";
 "Auswahl anhängen" = "선택 영역 첨부";
 "Auswahl mit der Tastatur" = "키보드로 선택";
 "Auswahl sofort kopieren" = "선택 영역 즉시 복사";
 "Auswahl: {}" = "선택 영역: {}";
 "Auto" = "자동";
+"Automatisch" = "자동";
 "Automatische Prüfung" = "자동 검토";
 "Automatisches Gedächtnis" = "자동 메모리";
+"Autor unbekannt" = "작성자 알 수 없음";
 "Basis" = "기준";
 "Basis zeigen" = "기준 보기";
 "Basis-Branch" = "기본 브랜치";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "검토자의 발견 사항";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "새로운 탭에서 새로운 세션을 시작합니다";
 "Bei GitHub anmelden" = "GitHub에 로그인";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "이 테마에서는 최대 {}%까지만 적용됩니다. 그 이상이면 텍스트를 읽기 어려워집니다.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "개발 서버의 경우 앱을 종료할 때까지 인증서를 신뢰할 수 있습니다.";
 "Bei {} angemeldet." = "{}에 로그인했습니다.";
 "Beide" = "양쪽";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "준비됨 · {}";
 "Bericht senden?" = "보고서를 보내겠습니까?";
 "Beschreibung" = "설명";
+"Beschädigt" = "손상됨";
 "Bild" = "이미지";
 "Bild auswählen, das in das Dokument eingefügt wird." = "문서에 삽입할 이미지를 선택하십시오.";
 "Bild einfügen" = "이미지 삽입";
@@ -242,6 +256,8 @@
 "Bild: {}" = "이미지: {}";
 "Bilder aus dem Netz laden" = "웹에서 이미지 불러오기";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "바이너리 파일: 차이점을 텍스트로 표시할 수 없습니다.";
+"Bis dahin gelten die eigenen Symbole." = "그때까지는 앱 자체 아이콘이 표시됩니다.";
+"Bis dahin gilt „Nativ“." = "그때까지는 ‘네이티브’가 적용됩니다.";
 "Bisher" = "현재 텍스트";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "줄 끝 Blame";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "브랜치 및 작업 트리";
 "Branch wechseln oder anlegen" = "브랜치 전환 또는 생성";
 "Branch wird gewechselt …" = "브랜치 전환 중…";
+"Braucht neuere App" = "새 버전의 앱 필요";
 "Breite: {}" = "너비: {}";
 "Browser" = "브라우저";
 "Browser: {}" = "브라우저: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "코드를 이 메시지 이전 상태로";
 "Code kopieren und öffnen" = "코드 복사 후 열기";
 "Code zurückgespult" = "코드 되감김";
+"Code, Chat und Terminal" = "코드, 채팅, 터미널";
 "Codeblock" = "코드 블록";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex에 로그인이 필요합니다. 터미널에서 ‘codex login’으로 로그인하십시오.";
 "Codex hat keine Ausgabestile mehr." = "Codex에는 더 이상 출력 스타일이 없습니다.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {}에게 Copilot 구독이 없음";
 "Cursor" = "커서";
 "Dafür fehlt die Berechtigung." = "이 작업을 수행할 권한이 없습니다.";
+"Dafür gibt es keine Erweiterung." = "해당하는 확장 프로그램이 없습니다.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "계속 실행되게 하려면 해당 컴퓨터에서 ‘loginctl enable-linger’를 한 번 실행하십시오.";
 "Daneben öffnen" = "옆에 열기";
 "Darstellung" = "보기";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "모델이 응답을 거부했습니다({}).";
 "Das Modell hat die Antwort verweigert." = "모델이 응답을 거부했습니다.";
 "Das Modell hat keine Nachricht geschrieben." = "모델이 메시지를 작성하지 않았습니다.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "보안상의 이유로 패키지가 거부되었습니다: {}";
 "Das Programm hat sich beim Start beendet: {}" = "프로그램이 시작 중에 종료되었습니다: {}";
 "Das Programm hat sich ohne Meldung beendet." = "프로그램이 메시지 없이 종료되었습니다.";
 "Das Programm ist nicht installiert." = "프로그램이 설치되어 있지 않습니다.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{}의 인증서가 유효하지 않거나 신뢰할 수 없으므로 페이지를 불러오지 않습니다.";
 "Das ist ein Ordner, keine Datei." = "파일이 아니라 폴더입니다.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "OpenAI(sk-…) 또는 Groq(gsk_…)의 키가 아닙니다.";
+"Das ist keine Git-Adresse, die sich laden lässt." = "다운로드할 수 있는 Git 주소가 아닙니다.";
 "Das kann der Vim-Modus nicht" = "Vim 모드에서는 이 작업을 할 수 없습니다";
 "Das kann diese App auf dem Mac nicht." = "Mac의 이 앱은 이 작업을 할 수 없습니다.";
 "Das kann eine Weile dauern." = "시간이 걸릴 수 있습니다.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "파일: {}";
 "Dateiliste:" = "파일 목록:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "이 Mac이 구별하지 못하는 파일 이름";
+"Dateisymbole" = "파일 아이콘";
 "Debug-Adapter" = "디버그 어댑터";
 "Debuggen" = "디버그";
+"Debugger" = "디버거";
 "Deine Nachricht: {}" = "내 메시지: {}";
 "Deine Änderungen behalten" = "내 변경 사항 유지";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "폴더를 Mac에서 아직 신뢰하지 않습니다.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "서버가 더 이상 이 세션을 실행하지 않습니다.";
 "Der Server hat zu lange nicht geantwortet." = "서버의 응답 시간이 너무 오래 걸렸습니다.";
 "Der Server ist nicht erreichbar." = "서버에 연결할 수 없습니다.";
+"Der Server ist nicht erreichbar: {}" = "서버에 연결할 수 없습니다: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "서버가 이 명령을 알지 못합니다. 서버를 업데이트하십시오.";
 "Der Server spricht eine andere Protokollversion als diese App." = "서버가 이 앱과 다른 프로토콜 버전을 사용합니다.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Mac에서 상태가 변경되었습니다. 다시 불러오십시오.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{}의 작업이 {}(으)로 들어옵니다. 스레드가 커밋하지 않은 것은 앱이 먼저 해당 브랜치에 커밋합니다. 충돌은 그 후 다른 병합과 마찬가지로 해결합니다.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "녹음이 최대 길이에 도달했습니다.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "출력을 저장할 수 없습니다: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "확장 프로그램의 설명을 읽을 수 없습니다: {}";
 "Die Beschreibung ist leer." = "설명이 비어 있습니다.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT 앱 또는 다른 Codex 클라이언트가 이 Mac에서 이미 Remote Control을 사용 중입니다";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT 앱 또는 다른 Codex 클라이언트가 이 Mac에서 Remote Control을 사용 중이며, OpenAI는 Mac당 하나의 연결만 허용합니다. ChatGPT 앱을 종료하거나 그 앱에서 Remote Control을 끄세요. 그러면 Codex가 자동으로 연결됩니다.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "이 파일은 프로파일을 [[profile]] 테이블로 작성하지 않습니다. 텍스트 편집기에서 변경하십시오.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "파일이 더 최신 버전에서 만들어져 변경되지 않습니다.";
 "Die Datei wurde inzwischen außerhalb geändert." = "그사이 다른 곳에서 파일이 변경되었습니다.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "설치 후에 파일이 변경되었습니다. 확장 프로그램을 제거하고 다시 설치하십시오.";
 "Die Eingabe des Modells war kein gültiges JSON." = "모델의 입력이 유효한 JSON이 아니었습니다.";
 "Die Einstellung ließ sich nicht sichern." = "설정을 저장할 수 없습니다.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "설정 파일이 유효한 TOML이 아니므로 그대로 유지됩니다: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "파일의 인코딩을 알 수 없어 저장되지 않습니다.";
 "Die Kopie von {} hält an" = "{}의 사본이 일시 정지되었습니다";
 "Die Liste ist unvollständig oder veraltet. {}" = "목록이 불완전하거나 오래되었습니다. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "이 목록은 {}에서 가져왔으며 가장 인기 있는 {}개를 보여 줍니다. 검색하면 더 찾을 수 있습니다.";
+"Die Liste kommt von {}." = "이 목록은 {}에서 가져왔습니다.";
+"Die Liste wird geladen …" = "목록 불러오는 중…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "응답의 길이 제한으로 입력이 잘려 아무것도 실행되지 않았습니다.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "메시지를 이 Mac에 저장할 수 없어 보내지 않았습니다. 여유 공간을 확인하고 다시 보내십시오.";
 "Die Pipeline ist fehlgeschlagen." = "파이프라인이 실패했습니다.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "이 파일은 줄이 매우 길어서 구문 강조, 접기, 언어 서버 없이 읽기 전용으로 열렸습니다.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "이 파일은 매우 커서 구문 강조, 접기, 언어 서버 없이 읽기 전용으로 열렸습니다.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "다음 파일은 대소문자나 Unicode 형식만 달라서 사본에 없습니다: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "이 확장 프로그램에는 새 버전의 앱이 필요합니다.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "이 확장 프로그램에는 여기에서 사용할 수 있는 항목이 없습니다.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "이 확장 프로그램에는 여기에서 사용되지 않는 콘텐츠만 있습니다: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "이 확장 프로그램은 더 이상 설치되어 있지 않습니다.";
 "Diese OpenCode-Version kann das nicht." = "이 버전의 OpenCode는 이 작업을 할 수 없습니다.";
 "Diese Programme laufen noch und werden beendet: {}" = "다음 프로그램이 아직 실행 중이며 종료됩니다: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "이 소스에는 소스 코드만 있습니다. 갤러리에서 확장 프로그램을 설치하십시오.";
 "Diese Regel lässt sich hier nicht ändern." = "이 규칙은 여기에서 변경할 수 없습니다.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "이 세션은 아직 백그라운드 프로세스를 시작하지 않았습니다";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "이 세션은 아직 하위 에이전트를 시작하지 않았습니다";
@@ -656,6 +690,7 @@
 "Diktat" = "받아쓰기";
 "Diktat beenden" = "받아쓰기 종료";
 "Diktat starten" = "받아쓰기 시작";
+"Dokumentation" = "문서";
 "Doppelklick zum Umbenennen" = "이중 클릭하여 이름 변경";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "원격에서 파일 {}개가 없어졌습니다. 확인해야 사본에서 삭제됩니다.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "그곳에는 휴지통이 없으므로 삭제를 취소할 수 없습니다.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "그 이후 파일 {}개를 직접 변경했습니다. 유지하거나 덮어쓰려면 Mac에서 복원하십시오.";
 "Dunkel" = "다크";
 "Dunkel:" = "다크:";
+"Dunkles Theme:" = "다크 테마:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "‘{}’(으)로 대치합니다. 열린 파일에서는 ⌘Z로 실행 취소할 수 있으며, 나머지 파일은 즉시 저장됩니다.";
 "Durchgesehen" = "확인함";
 "Durchgestrichen" = "취소선";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "사용자 에이전트";
 "Eigene Anweisungen" = "사용자 지정 지침";
 "Eigene Farben" = "사용자 설정 색상";
+"Eigene Lizenz, siehe {}" = "자체 라이선스, {} 참조";
 "Eigene Nachrichten" = "내 메시지";
 "Eigene Schrift" = "사용자 설정 서체";
 "Eigener Agent" = "내장 에이전트";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "저장할 때마다, 그리고 다른 프로그램이 파일을 변경하기 전에 버전이 만들어집니다.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "대화에 포함되지 않는 별도 질문";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "별도 질문: 에이전트가 여기에서 응답하며, 질문과 응답 모두 대화에 포함되지 않습니다.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "다른 앱이 지금 확장 프로그램을 변경하고 있습니다. 잠시 후 다시 시도하십시오.";
 "Eine neuere Version ist da." = "새로운 버전이 있습니다.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Anthropic에 오류나 아이디어 보고";
 "Einen Fehler oder eine Idee an OpenAI melden" = "OpenAI에 오류나 아이디어 보고";
@@ -736,6 +774,7 @@
 "Einklappen" = "접기";
 "Einmal erlauben" = "한 번 허용";
 "Einrückung für diese Datei ändern" = "이 파일의 들여쓰기 변경";
+"Einschalten" = "켜기";
 "Einsetzen" = "붙여넣기";
 "Einstellungen" = "설정";
 "Einstellungen des Agenten" = "에이전트 설정";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "설정 파일";
 "Einstellungsquellen" = "설정 출처";
 "Ende" = "종료";
+"Entdecken" = "둘러보기";
 "Entfernen" = "제거";
 "Entfernen …" = "제거…";
 "Entfernter Arbeitsbereich" = "원격 작업 공간";
 "Entfernter Rechner …" = "원격 컴퓨터…";
+"Enthält: {}" = "포함: {}";
 "Entscheidung" = "결정";
 "Entschieden" = "결정됨";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "커밋 {}에서 시작하며 Git이 바로 전환합니다.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "상속 원본:";
 "Ereignis" = "이벤트";
 "Erlauben" = "허용";
+"Erlaubnis widerrufen" = "권한 철회";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "변경과 안전한 명령을 허용하고 되돌릴 수 없는 작업 전에 묻습니다.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "프롬프트 이동, 명령 블록 및 새 세션의 폴더를 사용할 수 있습니다.";
+"Erneut fragen" = "다시 묻기";
 "Erneut versuchen" = "다시 시도";
 "Erreicht" = "달성됨";
 "Erscheinungsbild:" = "화면 모드:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "다음으로 대체 – 허용하기 전에 편집 가능";
 "Erst wenn der Agent fertig ist." = "에이전트가 완료된 후에만 진행됩니다.";
 "Erst wenn {} fertig ist" = "{}이(가) 완료된 후에만";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "https://github.com/name/project 같은 주소를 입력해야 합니다.";
+"Erweiterungen" = "확장 프로그램";
+"Erweiterungen suchen" = "확장 프로그램 검색";
 "Es gibt dort schon eine Datei dieses Namens." = "해당 위치에 같은 이름의 파일이 이미 있습니다.";
 "Es gibt kein Profil „{}“." = "“{}” 프로파일이 없습니다.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "메시지를 작성할 변경 사항이 없습니다.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "“{}”에서 상속됨";
 "Geerbt: {}" = "상속됨: {}";
 "Gehe zu Zeile" = "행으로 이동";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "프로젝트의 최신 상태를 다운로드합니다. 검증된 소스가 없는 패키지에는 자체 코드가 포함될 수 있습니다.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "받은 항목은 {}이며 {}이(가) 아닙니다. 아무것도 설치되지 않았습니다.";
 "Gelöscht und vorgemerkt" = "삭제됨, 스테이징됨";
 "Gelöscht, nicht vorgemerkt" = "삭제됨, 스테이징되지 않음";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "현재 파일에 접근할 수 없습니다. 변경 사항은 저장되지 않았으며 편집기에 남아 있습니다.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "이 세션이 끝날 때까지 적용됩니다.";
 "Gilt für" = "적용 대상";
 "Gilt für {}" = "{}에 적용";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "스타일이 ‘네이티브’일 때 적용됩니다. 테마에는 자체 터미널 색상이 있습니다.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Git 보기/가리기";
 "Git fehlt" = "Git 없음";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "저장소의 소유자가 다른 사용자이므로 Git이 거부합니다(safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "그러면 Git이 서버에서 그곳에 있는 프로젝트의 설정과 훅으로 실행됩니다. 신뢰하는 서버와 폴더에만 허용하십시오. 다른 서버나 폴더에서는 다시 묻습니다.";
 "Git meldet einen Fehler" = "Git이 오류를 보고함";
+"Git meldet: {}" = "Git 보고: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "이 폴더를 신뢰해야 Git이 시작됩니다.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git이 적용 전 상태로 복원합니다. 지금까지 해결한 충돌은 사라집니다. 스태시는 유지됩니다.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git이 이전 상태를 복원합니다. 지금까지 해결한 충돌은 사라집니다.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "휴대폰 페어링";
 "Handy koppeln …" = "휴대폰 페어링…";
 "Header" = "헤더";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "흐린 텍스트와 아이콘을 읽기 쉬워질 때까지 강조합니다.";
 "Hell" = "라이트";
 "Hell:" = "라이트:";
+"Helles Theme:" = "라이트 테마:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "이 폴더의 에이전트 세션이 여기에 표시됩니다.";
+"Hier ist noch keine Erweiterung installiert." = "아직 설치된 확장 프로그램이 없습니다.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "여기에는 확장 프로그램이 없습니다. ‘extension.toml’ 파일이 없습니다.";
 "Hilfe" = "도움말";
 "Hintergrund" = "백그라운드";
 "Hintergrundprozesse dieser Sitzung" = "이 세션의 백그라운드 프로세스";
@@ -926,6 +980,7 @@
 "Ignorieren" = "무시";
 "Ignorierte und versteckte Dateien zeigen" = "무시된 파일과 숨겨진 파일 보기";
 "Ihre" = "상대 쪽";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "해당 테마, 아이콘 및 기타 콘텐츠를 더 이상 사용할 수 없게 됩니다.";
 "Im Bereich {}: {}" = "분할 창 {}: {}";
 "Im Browser öffnen" = "브라우저에서 열기";
 "Im Browser-Tab öffnen" = "브라우저 탭에서 열기";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Splat에서 열기";
 "In Standardbrowser öffnen" = "기본 브라우저에서 열기";
 "In UTF-8 umwandeln (bisher {})" = "UTF-8로 변환(현재 {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "macOS의 손쉬운 사용 설정에서 ‘대비 증가’가 켜져 있으므로 모두 불투명하게 유지됩니다.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "macOS의 손쉬운 사용 설정에서 ‘투명도 줄이기’가 켜져 있으므로 모두 불투명하게 유지됩니다.";
 "In den Papierkorb legen" = "휴지통으로 이동";
 "In der Software Factory zeigen" = "Software Factory에서 보기";
 "In die Eingabe übernehmen, ohne es auszuführen" = "실행하지 않고 입력란에 넣습니다";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "목차";
 "Inlay-Hinweise" = "인레이 힌트";
 "Inlay-Hinweise für {}" = "{} 인레이 힌트";
+"Installation abbrechen" = "설치 취소";
 "Installation fehlgeschlagen: {}" = "설치 실패: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "예를 들어 ‘curl -fsSL https://claude.ai/install.sh | bash’로 Claude Code CLI를 설치한 다음 다시 시도하십시오.";
 "Installiere …" = "설치 중…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{}의 API 키가 없습니다. 설정의 받아쓰기에서 입력하십시오.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "이미지를 붙여넣지 않음: “{}”이(가) 다른 컴퓨터에서 실행 중이며, 해당 컴퓨터는 이 경로를 알 수 없습니다.";
 "Kein Git-Repository" = "Git 저장소 없음";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "확장 프로그램의 어떤 항목도 읽을 수 없습니다: {}";
 "Kein Kürzel" = "단축키 없음";
 "Kein Link kopiert" = "복사된 링크 없음";
 "Kein Modell" = "모델 없음";
@@ -1079,6 +1138,7 @@
 "Links" = "왼쪽";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "터미널은 “{}:” 형식의 링크를 열지 않습니다.";
 "Liste" = "목록";
+"Lizenz unbekannt" = "라이선스 알 수 없음";
 "Lizenz: MIT oder Apache 2.0" = "라이선스: MIT 또는 Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "이 스레드의 샌드박스 예외 철회";
 "Login-Shell" = "로그인 셸";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "iPhone 앱과 연결";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Lowspeak가 실행 중이 아닐 때 fn으로 받아쓰기";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "서버가 있으면 연결이나 앱이 종료되어도 터미널과 에이전트가 해당 컴퓨터에서 계속 실행되며, iPhone은 Mac 없이도 서버에 연결할 수 있습니다. 프로그램은 해당 컴퓨터의 홈 폴더(~/.local/state)에 설치되며 필요할 때 자동으로 시작됩니다.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "macOS에 맞춰 라이트와 다크 전환";
 "Mit nicht versionierten Dateien" = "추적되지 않는 파일 포함";
 "Mittel" = "보통";
 "Modell" = "모델";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "ChatGPT 구독 이름";
 "Name des Claude-Abos" = "Claude 구독 이름";
 "Name:" = "이름:";
+"Nativ" = "네이티브";
 "Navigation" = "탐색";
 "Nein" = "아니요";
 "Neu" = "새로운";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "프로젝트(.mcp.json)";
 "Projekt bearbeiten" = "프로젝트 편집";
 "Projektplan" = "프로젝트 계획";
+"Projektseite öffnen" = "프로젝트 페이지 열기";
 "Prompts und Lesezeichen" = "프롬프트 및 책갈피";
 "Protokoll" = "프로토콜";
 "Prozesse" = "프로세스";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "서체:";
 "Schriftgröße:" = "서체 크기:";
 "Schriftgrößen" = "서체 크기";
+"Schwache Farben des Themes anheben" = "테마의 흐린 색상 강조";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "해당 변경 사항을 잃게 됩니다. 이 작업은 실행 취소할 수 없습니다.";
 "Seit dem letzten Commit gelöscht" = "마지막 커밋 이후 삭제됨";
 "Seit dem letzten Commit geändert" = "마지막 커밋 이후 변경됨";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "사이드바 보기/가리기";
 "Seitenleiste einblenden" = "사이드바 보기";
 "Seitenleiste in neuen Fenstern zeigen" = "새로운 윈도우에서 사이드바 보기";
+"Seitenleisten und Leisten" = "사이드바 및 기타 막대";
 "Selbst eingeben …" = "직접 입력…";
 "Senden" = "보내기";
 "Senden …" = "보내기…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "세션 ID";
 "Skills" = "스킬";
 "Skills ein- und ausschalten" = "스킬 켜기 및 끄기";
+"Slash-Befehle" = "슬래시 명령";
+"Snippets" = "코드 조각";
 "Software Factory" = "Software Factory";
 "Spalten" = "열";
 "Spalten:" = "열:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "승인 대기 중인 사양";
 "Sprache" = "언어";
 "Sprache:" = "언어:";
+"Sprachen" = "언어";
 "Sprachserver" = "언어 서버";
 "Stabil" = "안정적";
 "Stand" = "상태";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "검색 또는 주소 입력";
 "Suchen …" = "찾기…";
 "Suchmaschine:" = "검색 엔진:";
+"Symbole:" = "아이콘:";
 "Systemprompt" = "시스템 프롬프트";
 "Systemwerkzeuge" = "시스템 도구";
 "Systemwerkzeuge bei Bedarf" = "필요 시 시스템 도구";
@@ -1551,6 +1620,7 @@
 "Terminal" = "터미널";
 "Terminal leeren" = "터미널 지우기";
 "Terminal: {}" = "터미널: {}";
+"Terminalfarben" = "터미널 색상";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "터미널과 에이전트는 ssh가 이렇게 연결하는 컴퓨터에서 실행됩니다. 파일은 이 Mac의 사본이 읽습니다. Git과 프로젝트의 다른 프로그램은 허용하면 그곳에서 실행됩니다.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "해당 서버에서 실행 중인 터미널과 에이전트가 종료됩니다. 컴퓨터에 있는 서버의 데이터는 iCloud와의 페어링을 포함하여 삭제됩니다.";
 "Test" = "테스트";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "웹 페이지의 텍스트";
 "Text von {}" = "{}의 텍스트";
 "Textmarker" = "하이라이트";
+"Theme" = "테마";
+"Theme:" = "테마:";
+"Themes" = "테마";
+"Themes aus der Galerie" = "갤러리의 테마";
 "Thread öffnen" = "스레드 열기";
 "Tiefgestellt" = "아래 첨자";
 "Tipp" = "팁";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "설정의 ‘에이전트’에서 제공자와 키를 입력하고 모델을 선택하거나 Ollama 또는 LM Studio를 설정하십시오.";
 "Transkribiere …" = "텍스트로 변환 중…";
 "Transkription:" = "텍스트 변환:";
+"Transparenz" = "투명도";
 "Trennen" = "연결 해제";
 "Trennlinie" = "구분선";
 "Trennlinie nach links" = "구분선을 왼쪽으로 이동";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "오래됨";
 "Verbieten" = "거부";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "브라우저에서 서버를 연결한 다음 여기에서 ‘다시 연결’을 클릭하십시오.";
 "Verbinde mit {} …" = "{}에 연결 중…";
@@ -1651,12 +1727,15 @@
 "Version" = "버전";
 "Version von der Platte laden" = "디스크에 있는 버전 불러오기";
 "Version {}" = "버전 {}";
+"Version {} braucht eine neuere App" = "버전 {}에는 새 버전의 앱이 필요합니다";
+"Version {} verfügbar" = "버전 {} 사용 가능";
 "Version {} · {}" = "버전 {} · {}";
 "Vertrauen" = "신뢰";
 "Vertrauen entziehen" = "신뢰 해제";
 "Vertrauen vom iPhone entziehen" = "iPhone에서 부여한 신뢰 해제";
 "Vertraut" = "신뢰함";
 "Verwaltet" = "관리됨";
+"Verwenden" = "사용";
 "Verwerfen" = "폐기";
 "Verwerfen fehlgeschlagen" = "폐기 실패";
 "Verwerfen rückgängig" = "폐기 취소";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "사용자가 거부했습니다.";
 "Von keinem Test ausgeführt" = "어떤 테스트도 실행하지 않음";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "어떤 테스트도 실행하지 않음. 이후 파일이 변경됨";
+"Von {}" = "제작: {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "{}에서 로그아웃하겠습니까? 모든 탭에서 실행 중인 세션이 종료됩니다.";
 "Vor dem Schließen laufender Programme fragen" = "실행 중인 프로그램을 닫기 전에 확인";
 "Voreinstellung" = "기본값";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "기타 요소";
 "Weitere Ordner" = "추가 폴더";
 "Weitere anzeigen ({})" = "더 보기({})";
+"Weitere laden …" = "더 받기…";
 "Weitere {} Zeilen zeigen" = "{}줄 더 보기";
 "Weitersuchen" = "다음 찾기";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "어느 제공자에서 로그아웃해야 할지 불분명합니다. 터미널에서 ‘opencode auth logout’으로 로그아웃하십시오.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "실행 중…";
 "Wird fortgesetzt …" = "계속하는 중…";
 "Wird gesucht …" = "찾는 중 …";
+"Wird nicht verwendet: {}" = "사용되지 않음: {}";
 "Wirkung" = "동작";
 "Wo arbeitet der neue Arbeitsbereich?" = "새로운 작업 공간은 어디에서 작업합니까?";
 "Wochenlimit" = "주간 한도";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "작업 트리";
 "Wort des Vorschlags übernehmen" = "제안의 단어 수락";
 "Wählbar in der config.toml" = "config.toml에서 선택 가능";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "확장 프로그램의 폴더를 선택하십시오. ‘extension.toml’ 파일이 들어 있는 폴더입니다.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Mac들이 동기화를 위해 공유하는 iCloud Drive 폴더를 선택하십시오.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "필드에서 ‘암호’ 앱의 로그인 정보를 선택하십시오. 앱은 이 정보를 페이지의 양식에 채우며 보관하지 않습니다.";
 "Zeichensatz laut .editorconfig: {}" = ".editorconfig에 따른 문자 집합: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "모든 프로젝트";
 "angehalten" = "일시 정지됨";
 "angehalten bei {} %" = "{} %에서 일시 정지됨";
+"auch in {}" = "{}에도 있음";
 "auf der Platte" = "디스크에 있음";
 "automatisch" = "자동";
 "außerhalb" = "외부";
 "bearbeitet" = "편집됨";
 "beendet" = "종료됨";
+"beschädigt" = "손상됨";
 "braucht Aufmerksamkeit" = "확인 필요";
 "claude hat ohne Antwort aufgehört." = "claude가 응답 없이 중지되었습니다.";
 "claude im Terminal anmelden" = "터미널에서 claude로 로그인";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn에는 손쉬운 사용 권한이 필요합니다. macOS가 첫 번째 받아쓰기 후에 요청합니다.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "fn을 누른 채 말하십시오. 두 번 탭하면 핸즈프리로 받아쓰기합니다.";
 "fn-Taste:" = "fn 키:";
+"führt Code aus" = "코드 실행";
 "gelöscht" = "삭제됨";
 "gerade eben" = "방금";
 "geschlossen" = "닫힘";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (설치되지 않음)  →";
 "{} % Kontext" = "컨텍스트 {}%";
 "{} % erledigt" = "{} % 완료";
+"{} % – Abbrechen" = "{}% – 취소";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{}(기준 ↔ 우리 쪽, 상대 쪽)";
 "{} (Platte ↔ Editor)" = "{}(디스크 ↔ 편집기)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "파일 {}개가 변경되었습니다.";
 "{} Dateien haben ungesicherte Änderungen." = "파일 {}개에 저장되지 않은 변경 사항이 있습니다.";
 "{} Dateien wiederhergestellt, {} entfernt." = "파일 {}개가 복원되고 {}개가 제거되었습니다.";
+"{} Downloads" = "다운로드 {}회";
 "{} Installationen" = "설치 {}회";
 "{} Kommentare sind noch nicht gesendet." = "보내지 않은 댓글이 {}개 있습니다.";
 "{} Konflikte sind noch offen." = "충돌 {}개가 아직 해결되지 않았습니다.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{}이(가) 완료되었습니다.";
 "{} ist leer." = "{}이(가) 비어 있습니다.";
 "{} ist mehrfach belegt: {}" = "{}이(가) 여러 번 지정됨: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{}에 연결할 수 없습니다. 마지막으로 불러온 목록입니다.";
 "{} ist nicht gestartet" = "{}이(가) 시작되지 않았습니다";
 "{} ist nicht installiert" = "{}이(가) 설치되지 않았습니다";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{}을(를) 읽을 수 없어 그대로 둡니다. 설치된 버전이 사라지지 않게 하기 위해서입니다.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{}은(는) 신뢰하는 폴더에서만 시작됩니다. 이 폴더는 프로젝트 하나보다 훨씬 많은 것을 포함하므로 전체를 신뢰할 수 없습니다. 프로젝트 폴더 자체를 여십시오.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{}은(는) 신뢰하는 폴더에서만 시작됩니다. 에이전트는 명령을 실행하고 프로젝트의 규칙을 읽습니다.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{}은(는) 신뢰할 수 있는 작업 공간에서만 시작됩니다.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{}에서 계속 사용 중이므로 그곳에는 남아 있습니다.";
 "{} von {}" = "{}/{}";
 "{} von {} Tokens" = "{}/{} 토큰";
 "{} von {} Tokens · {}" = "{}/{} 토큰 · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "‘codex’가 클립보드에 있습니다.";
 "„{}“" = "‘{}’";
 "„{}“ auf dem Server löschen?" = "서버에서 ‘{}’을(를) 삭제하겠습니까?";
+"„{}“ entfernen?" = "‘{}’을(를) 제거하겠습니까?";
 "„{}“ enthält noch Konfliktmarken." = "‘{}’에 아직 충돌 표시가 있습니다.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "‘{}’이(가) 설치를 위해 이 명령을 실행합니다. 허용하겠습니까?";
 "„{}“ geladen" = "‘{}’ 다운로드됨";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "‘{}’에서 아직 출력된 내용이 없습니다.";
 "„{}“ hat ungesicherte Änderungen." = "‘{}’에 저장되지 않은 변경 사항이 있습니다.";
 "„{}“ in den Papierkorb legen?" = "‘{}’을(를) 휴지통으로 이동하겠습니까?";
+"„{}“ ist auf diesem Mac nicht installiert." = "‘{}’은(는) 이 Mac에 설치되어 있지 않습니다.";
 "„{}“ ist kein gültiger Branch-Name." = "‘{}’은(는) 유효한 브랜치 이름이 아닙니다.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}”은(는) NAME=값과 같은 변수가 아닙니다.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}”은(는) {}에서 {} 사이의 숫자가 아닙니다.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "‘{}’이(가) 그사이 다른 곳에서 변경되었습니다.";
 "„{}“ wurde nicht angelegt." = "‘{}’이(가) 생성되지 않았습니다.";
 "„{}“ wurde nicht gelöscht." = "‘{}’이(가) 삭제되지 않았습니다.";
+"„{}“ wurde nicht installiert. {}" = "‘{}’이(가) 설치되지 않았습니다. {}";
 "„{}“ wurde nicht umbenannt." = "‘{}’의 이름이 변경되지 않았습니다.";
 "„{}“ übernehmen?" = "‘{}’을(를) 가져오겠습니까?";
 "„{}“: alle Git-Konflikte entschieden" = "‘{}’: 모든 Git 충돌 결정됨";

@@ -3,6 +3,7 @@
 use std::path::{Path, PathBuf};
 
 use ide_terminal::Program;
+use ide_ui_common::ground;
 use ide_ui_common::workspace_host::WindowId;
 use ide_ui_terminal::TerminalView;
 use objc2::MainThreadMarker;
@@ -60,6 +61,7 @@ pub(crate) fn make(
     program: Option<Program>,
 ) -> (Retained<TerminalView>, Retained<NSView>) {
     let (view, root) = TerminalView::new(mtm, window, folder.clone());
+    ground::lay(&root, ground::Part::Documents);
     let config = app().config();
     let remote = crate::remote::terminal_program_for(&folder);
     if remote.is_some() {

@@ -7,15 +7,17 @@ use ide_ui_common::{
     style::space,
     util::{label, ns, set_action},
 };
+use ide_ui_extensions::LookSettings;
 use objc2::rc::Retained;
 use objc2::sel;
-use objc2_app_kit::{NSButton, NSStackView, NSView};
+use objc2_app_kit::{NSButton, NSStackView, NSTextField, NSView};
 use objc2_foundation::NSArray;
 use splat_i18n::{t, tf};
 use term_config::key::{self, Key, Range};
 use term_config::{Config, CursorStyle, OptionAsMeta, QuickPosition, number};
 
 use super::form::{Fields, Form, Items, Read, Shown, Write};
+use super::layout;
 
 /// A checkbox row: its label, the checkbox's title, how to read it and where it is written.
 type CheckRow = (&'static str, &'static str, fn(&Config) -> bool, Key);
@@ -106,18 +108,6 @@ pub(super) fn popup_row(fields: &Fields, form: &mut Form, title: &str, items: It
 
 pub(super) fn window(fields: &Fields) -> (Retained<NSView>, Retained<super::sync::SyncRow>) {
     let mut form = Form::new(fields.mtm());
-    popup_row(
-        fields,
-        &mut form,
-        t("Erscheinungsbild:"),
-        fixed(vec![
-            (t("Wie das System"), "system"),
-            (t("Hell"), "light"),
-            (t("Dunkel"), "dark"),
-        ]),
-        word(|c| c.window.appearance.id().to_string(), key::WINDOW_APPEARANCE),
-    );
-    form.gap();
     font_sizes(fields, &mut form);
     form.gap();
     check_row(
@@ -307,13 +297,36 @@ fn quick_and_restore(fields: &Fields, form: &mut Form) {
     );
 }
 
-/// The face, the colours and the cursor of the terminals.
-pub(super) fn appearance(fields: &Fields) -> Retained<NSView> {
+/// The page of the look, whose first sections are the ones both apps share.
+pub(super) fn appearance(fields: &Fields) -> (Retained<NSView>, Retained<LookSettings>) {
     let mut form = Form::new(fields.mtm());
+    let (look, sections) = LookSettings::new(&crate::host::host().extensions(), fields.mtm(), layout::show);
+    for section in &sections {
+        shared_section(&mut form, section);
+    }
     font_rows(fields, &mut form);
     theme_rows(fields, &mut form);
     cursor_rows(fields, &mut form);
-    Retained::into_super(form.build())
+    let view = Retained::into_super(form.build());
+    look.reload();
+    (view, look)
+}
+
+fn shared_section(form: &mut Form, section: &ide_ui_extensions::Section) {
+    form.heading(section.title);
+    for row in &section.rows {
+        if row.title.is_empty() {
+            if let Some(note) = row.control.downcast_ref::<NSTextField>() {
+                note.setPreferredMaxLayoutWidth(layout::TEXT);
+            }
+            form.under(&row.control);
+        } else {
+            form.row(row.title, &row.control);
+        }
+        if let Some(detail) = row.detail {
+            form.hint(detail);
+        }
+    }
 }
 
 fn font_rows(fields: &Fields, form: &mut Form) {
@@ -367,7 +380,7 @@ pub(super) fn themes(dark: bool) -> Items {
 }
 
 fn theme_rows(fields: &Fields, form: &mut Form) {
-    form.heading(t("Farben"));
+    form.heading(t("Terminalfarben"));
     popup_row(
         fields,
         form,
@@ -382,6 +395,9 @@ fn theme_rows(fields: &Fields, form: &mut Form) {
         themes(true),
         word(|c| c.theme.dark.clone(), key::THEME_DARK),
     );
+    form.hint(t(
+        "Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit.",
+    ));
     text_row(
         fields,
         form,

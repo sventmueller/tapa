@@ -66,7 +66,9 @@
 "Aktivität" = "Activiteit";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Werk de app op de iPhone bij om verzoeken te beantwoorden.";
 "Aktualisieren" = "Ververs";
+"Aktualisiert wird nur, wenn du es auslöst." = "Extensies worden alleen bijgewerkt wanneer jij daarom vraagt.";
 "Alle Fenster zusammenführen" = "Voeg alle vensters samen";
+"Alle Inhalte" = "Alle inhoud";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Alle conflicten opgelost. Klaar rondt het toepassen af.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Alle conflicten opgelost. Ga door rondt de bewerking af.";
 "Alle Tabs einblenden" = "Toon alle tabbladen";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Voer uit op server";
 "Auf dem Server ausführen …" = "Voer uit op server…";
 "Auf dem Server ausführen?" = "Uitvoeren op de server?";
+"Auf diesem Mac fehlt Git." = "Git ontbreekt op deze Mac.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "Op dit adres antwoordt geen server. Draait de ontwikkelserver?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Deze pagina heeft geen inlogformulier, of de pagina is inmiddels veranderd.";
 "Auf {}" = "Op {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Denkdiepte";
 "Aufzählung" = "Opsommingstekenslijst";
 "Aus" = "Uit";
+"Aus Git-Adresse installieren" = "Installeer via Git-adres";
+"Aus Git-Adresse installieren …" = "Installeer via Git-adres…";
+"Aus Ordner installieren …" = "Installeer vanuit map…";
 "Aus dem Archiv holen" = "Haal uit archief";
+"Aus der Galerie" = "Uit de galerie";
 "Aus der Warteschlange nehmen" = "Haal uit wachtrij";
+"Aus {}" = "Uit {}";
 "Aus {} Unterhaltungen gelernt." = "Geleerd van {} gesprekken.";
+"Aus {}, Stand {}" = "Uit {}, revisie {}";
 "Ausblenden, wenn es den Fokus verliert" = "Verbergen bij verlies van focus";
 "Ausfüllen" = "Vul in";
 "Ausgabe ausklappen" = "Klap uitvoer uit";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Indien uit, toont de rij geen potlood en kan de naam alleen via het contextuele menu van de rij worden gewijzigd.";
 "Ausschneiden" = "Knip";
 "Ausschnitt schließen" = "Sluit fragment";
+"Aussehen:" = "Stijl:";
 "Auswahl" = "Filter";
 "Auswahl anhängen" = "Voeg selectie toe";
 "Auswahl mit der Tastatur" = "Selecteer met het toetsenbord";
 "Auswahl sofort kopieren" = "Kopieer selectie direct";
 "Auswahl: {}" = "Selectie: {}";
 "Auto" = "Automatisch";
+"Automatisch" = "Automatisch";
 "Automatische Prüfung" = "Automatische controle";
 "Automatisches Gedächtnis" = "Automatisch geheugen";
+"Autor unbekannt" = "Auteur onbekend";
 "Basis" = "Basis";
 "Basis zeigen" = "Toon basis";
 "Basis-Branch" = "Basisbranch";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Bevinding van de reviewer";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Start een nieuwe sessie in een nieuw tabblad";
 "Bei GitHub anmelden" = "Log in bij GitHub";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Bij dit thema werkt hoogstens {}%, anders is de tekst slecht leesbaar.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Bij een ontwikkelserver kun je het certificaat vertrouwen tot de app stopt.";
 "Bei {} angemeldet." = "Ingelogd bij {}.";
 "Beide" = "Beide";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Gereed · {}";
 "Bericht senden?" = "Rapport versturen?";
 "Beschreibung" = "Beschrijving";
+"Beschädigt" = "Beschadigd";
 "Bild" = "Afbeelding";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Kies een afbeelding om in het document in te voegen.";
 "Bild einfügen" = "Afbeelding invoegen";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Afbeelding: {}";
 "Bilder aus dem Netz laden" = "Laad afbeeldingen van het web";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Binair bestand: de verschillen kunnen niet als tekst worden getoond.";
+"Bis dahin gelten die eigenen Symbole." = "Tot die tijd worden de eigen symbolen van de app gebruikt.";
+"Bis dahin gilt „Nativ“." = "Tot die tijd geldt 'Systeemeigen'.";
 "Bisher" = "Huidige tekst";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame aan regeleinde";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Branch en worktrees";
 "Branch wechseln oder anlegen" = "Wissel of maak een branch";
 "Branch wird gewechselt …" = "Branch wisselen…";
+"Braucht neuere App" = "Vereist nieuwere app";
 "Breite: {}" = "Breedte: {}";
 "Browser" = "Browser";
 "Browser: {}" = "Browser: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Zet code terug naar vóór dit bericht";
 "Code kopieren und öffnen" = "Kopieer code en open";
 "Code zurückgespult" = "Code teruggespoeld";
+"Code, Chat und Terminal" = "Code, chat en terminal";
 "Codeblock" = "Codeblok";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex vereist een inlog. Log in de terminal in met 'codex login'.";
 "Codex hat keine Ausgabestile mehr." = "Codex heeft geen uitvoerstijlen meer.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} heeft geen Copilot-abonnement";
 "Cursor" = "Cursor";
 "Dafür fehlt die Berechtigung." = "Hiervoor ontbreekt de toestemming.";
+"Dafür gibt es keine Erweiterung." = "Hiervoor is geen extensie.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Voer daar eenmaal 'loginctl enable-linger' uit om hem actief te houden.";
 "Daneben öffnen" = "Open ernaast";
 "Darstellung" = "Weergave";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "Het model weigerde te antwoorden ({}).";
 "Das Modell hat die Antwort verweigert." = "Het model weigerde te antwoorden.";
 "Das Modell hat keine Nachricht geschrieben." = "Het model heeft geen bericht geschreven.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "Het pakket is om veiligheidsredenen geweigerd: {}";
 "Das Programm hat sich beim Start beendet: {}" = "Het programma is gestopt tijdens het starten: {}";
 "Das Programm hat sich ohne Meldung beendet." = "Het programma is gestopt zonder melding.";
 "Das Programm ist nicht installiert." = "Het programma is niet geïnstalleerd.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "Het certificaat van {} is ongeldig of niet vertrouwd, daarom laadt de pagina niet.";
 "Das ist ein Ordner, keine Datei." = "Dit is een map, geen bestand.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Dit is geen sleutel van OpenAI (sk-…) of Groq (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Dit is geen Git-adres dat kan worden gedownload.";
 "Das kann der Vim-Modus nicht" = "Dat kan de Vim-modus niet";
 "Das kann diese App auf dem Mac nicht." = "Deze app op de Mac kan dat niet.";
 "Das kann eine Weile dauern." = "Dit kan even duren.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Bestanden: {}";
 "Dateiliste:" = "Bestandslijst:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Bestandsnamen die deze Mac niet uit elkaar houdt";
+"Dateisymbole" = "Bestandssymbolen";
 "Debug-Adapter" = "Debugadapter";
 "Debuggen" = "Debug";
+"Debugger" = "Debuggers";
 "Deine Nachricht: {}" = "Je bericht: {}";
 "Deine Änderungen behalten" = "Behoud je wijzigingen";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "De map wordt op de Mac nog niet vertrouwd.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "De server voert deze sessie niet meer uit.";
 "Der Server hat zu lange nicht geantwortet." = "De server deed er te lang over om te antwoorden.";
 "Der Server ist nicht erreichbar." = "De server is niet bereikbaar.";
+"Der Server ist nicht erreichbar: {}" = "De server is niet bereikbaar: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "De server kent deze opdracht niet. Werk de server bij.";
 "Der Server spricht eine andere Protokollversion als diese App." = "De server gebruikt een andere protocolversie dan deze app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "De toestand is op de Mac gewijzigd. Laad opnieuw.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "Het werk van {} komt in {}. Wat de thread niet heeft gecommit, commit de app eerst op zijn branch. Conflicten los je daarna op zoals bij elke samenvoeging.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "De opname heeft de maximale duur bereikt.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "De uitvoer kon niet worden bewaard: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "De beschrijving van de extensie kan niet worden gelezen: {}";
 "Die Beschreibung ist leer." = "De beschrijving is leeg.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "de ChatGPT-app of een andere Codex-client gebruikt Remote Control al op deze Mac";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "De ChatGPT-app of een andere Codex-client gebruikt Remote Control op deze Mac, en OpenAI staat maar één verbinding per Mac toe. Stop de ChatGPT-app of zet Remote Control daar uit; Codex maakt daarna vanzelf verbinding.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "Het bestand schrijft zijn profielen niet als [[profile]]-tabellen; wijzig ze in een teksteditor.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "Het bestand komt van een nieuwere versie en blijft ongewijzigd.";
 "Die Datei wurde inzwischen außerhalb geändert." = "Het bestand is intussen elders gewijzigd.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "De bestanden zijn na de installatie gewijzigd. Verwijder de extensie en installeer deze opnieuw.";
 "Die Eingabe des Modells war kein gültiges JSON." = "De invoer van het model was geen geldige JSON.";
 "Die Einstellung ließ sich nicht sichern." = "De instelling kon niet worden bewaard.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "Het instellingenbestand is geen geldige TOML en blijft zoals het is: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "De codering van het bestand is onbekend; het wordt nooit bewaard.";
 "Die Kopie von {} hält an" = "De kopie van {} is gepauzeerd";
 "Die Liste ist unvollständig oder veraltet. {}" = "De lijst is onvolledig of verouderd. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "De lijst komt van {} en toont de {} populairste. Met zoeken vind je er meer.";
+"Die Liste kommt von {}." = "De lijst komt van {}.";
+"Die Liste wird geladen …" = "Lijst laden…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "De maximale lengte van het antwoord heeft de invoer afgekapt; er is niets uitgevoerd.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Het bericht kon niet op deze Mac worden bewaard, dus het is niet verstuurd. Controleer de vrije ruimte en verstuur het bericht opnieuw.";
 "Die Pipeline ist fehlgeschlagen." = "De pipeline is mislukt.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Dit bestand heeft erg lange regels en is daarom alleen-lezen geopend, zonder syntaxiskleuring, inklappen en taalserver.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Dit bestand is erg groot en is daarom alleen-lezen geopend, zonder syntaxiskleuring, inklappen en taalserver.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Deze bestanden verschillen alleen in hoofdletters en kleine letters of in de Unicode-vorm en ontbreken daarom in de kopie: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Deze extensie vereist een nieuwere versie van de app.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Deze extensie bevat niets wat hier kan worden gebruikt.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Deze extensie bevat alleen inhoud die hier niet wordt gebruikt: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Deze extensie is niet meer geïnstalleerd.";
 "Diese OpenCode-Version kann das nicht." = "Deze versie van OpenCode kan dat niet.";
 "Diese Programme laufen noch und werden beendet: {}" = "Deze programma’s draaien nog en worden beëindigd: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Deze bron bevat alleen de broncode. Installeer de extensie uit de galerie.";
 "Diese Regel lässt sich hier nicht ändern." = "Deze regel kan hier niet worden gewijzigd.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Deze sessie heeft nog geen achtergrondprocessen gestart";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Deze sessie heeft nog geen subagents gestart";
@@ -656,6 +690,7 @@
 "Diktat" = "Dicteerfunctie";
 "Diktat beenden" = "Stop dicteren";
 "Diktat starten" = "Start dicteren";
+"Dokumentation" = "Documentatie";
 "Doppelklick zum Umbenennen" = "Dubbelklik om de naam te wijzigen";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Daar ontbreken {} bestanden; de kopie verwijdert ze pas als je het bevestigt.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Daar is geen prullenmand; het verwijderen kan niet ongedaan worden gemaakt.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "Je hebt sindsdien {} bestanden zelf gewijzigd. Zet terug op de Mac om ze te behouden of te overschrijven.";
 "Dunkel" = "Donker";
 "Dunkel:" = "Donker:";
+"Dunkles Theme:" = "Donker thema:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Door '{}'. In geopende bestanden draait ⌘Z dat terug; de andere worden meteen bewaard.";
 "Durchgesehen" = "Bekeken";
 "Durchgestrichen" = "Doorgehaald";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Eigen agents";
 "Eigene Anweisungen" = "Eigen instructies";
 "Eigene Farben" = "Eigen kleuren";
+"Eigene Lizenz, siehe {}" = "Eigen licentie, zie {}";
 "Eigene Nachrichten" = "Je berichten";
 "Eigene Schrift" = "Eigen lettertype";
 "Eigener Agent" = "Ingebouwde agent";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Bij elke keer bewaren en voordat een ander programma het bestand wijzigt, ontstaat een versie.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Een tussenvraag die buiten het gesprek blijft";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Een tussenvraag: de agent antwoordt hier, en vraag noch antwoord komt in het gesprek.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Een andere app wijzigt op dit moment de extensies. Probeer het zo meteen opnieuw.";
 "Eine neuere Version ist da." = "Er is een nieuwere versie.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Meld een fout of idee aan Anthropic";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Meld een fout of idee aan OpenAI";
@@ -736,6 +774,7 @@
 "Einklappen" = "Klap in";
 "Einmal erlauben" = "Sta eenmalig toe";
 "Einrückung für diese Datei ändern" = "Wijzig de inspringing van dit bestand";
+"Einschalten" = "Schakel in";
 "Einsetzen" = "Plak";
 "Einstellungen" = "Instellingen";
 "Einstellungen des Agenten" = "Agentinstellingen";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Instellingsbestanden";
 "Einstellungsquellen" = "Bronnen van instellingen";
 "Ende" = "Einde";
+"Entdecken" = "Ontdek";
 "Entfernen" = "Verwijder";
 "Entfernen …" = "Verwijder…";
 "Entfernter Arbeitsbereich" = "Externe werkruimte";
 "Entfernter Rechner …" = "Externe computer…";
+"Enthält: {}" = "Bevat: {}";
 "Entscheidung" = "Beslissing";
 "Entschieden" = "Besloten";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "Hij begint bij commit {}, en Git wisselt er meteen naartoe.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Erft van:";
 "Ereignis" = "Gebeurtenis";
 "Erlauben" = "Sta toe";
+"Erlaubnis widerrufen" = "Trek toestemming in";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Staat wijzigingen en veilige opdrachten toe en vraagt vóór iets onomkeerbaars.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Maakt promptsprongen, opdrachtblokken en de map van nieuwe sessies mogelijk.";
+"Erneut fragen" = "Vraag opnieuw";
 "Erneut versuchen" = "Probeer opnieuw";
 "Erreicht" = "Bereikt";
 "Erscheinungsbild:" = "Weergave:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Vervangen door – te wijzigen voordat je het toestaat";
 "Erst wenn der Agent fertig ist." = "Pas als de agent klaar is.";
 "Erst wenn {} fertig ist" = "Pas als {} klaar is";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Verwacht wordt een adres zoals https://github.com/name/project.";
+"Erweiterungen" = "Extensies";
+"Erweiterungen suchen" = "Zoek extensies";
 "Es gibt dort schon eine Datei dieses Namens." = "Er staat daar al een bestand met deze naam.";
 "Es gibt kein Profil „{}“." = "Er is geen profiel “{}”.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Er zijn geen wijzigingen om een bericht over te schrijven.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Geërfd van “{}”";
 "Geerbt: {}" = "Geërfd: {}";
 "Gehe zu Zeile" = "Ga naar regel";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "De nieuwste stand van het project wordt gedownload. Een pakket zonder geverifieerde bron kan eigen code bevatten.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "{} ontvangen in plaats van {}. Er is niets geïnstalleerd.";
 "Gelöscht und vorgemerkt" = "Verwijderd en gestaged";
 "Gelöscht, nicht vorgemerkt" = "Verwijderd, niet gestaged";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Op dit moment is geen toegang tot bestanden mogelijk. Je wijzigingen zijn niet bewaard en blijven in de editor.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "Geldt tot het einde van deze sessie.";
 "Gilt für" = "Geldt voor";
 "Gilt für {}" = "Geldt voor {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "Geldt bij de stijl 'Systeemeigen'; een thema heeft eigen terminalkleuren.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Toon/verberg Git";
 "Git fehlt" = "Git ontbreekt";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git weigert de repository omdat die van een andere gebruiker is (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "Git draait dan op de server, met de configuratie en hooks van het project daar. Sta dit alleen toe voor een server en map die je vertrouwt; een andere vraagt het opnieuw.";
 "Git meldet einen Fehler" = "Git meldt een fout";
+"Git meldet: {}" = "Git meldt: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git start pas als je deze map vertrouwt.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git herstelt de toestand van vóór het toepassen; je conflictoplossingen tot nu toe gaan verloren. De stash blijft bewaard.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git herstelt de toestand van daarvoor; je conflictoplossingen tot nu toe gaan verloren.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Koppel telefoon";
 "Handy koppeln …" = "Koppel telefoon…";
 "Header" = "Headers";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Versterkt bleke tekst en symbolen totdat ze goed leesbaar zijn.";
 "Hell" = "Licht";
 "Hell:" = "Licht:";
+"Helles Theme:" = "Licht thema:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Sessies van agents in deze map verschijnen hier.";
+"Hier ist noch keine Erweiterung installiert." = "Er is nog geen extensie geïnstalleerd.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Hier staat geen extensie: het bestand 'extension.toml' ontbreekt.";
 "Hilfe" = "Help";
 "Hintergrund" = "Achtergrond";
 "Hintergrundprozesse dieser Sitzung" = "Achtergrondprocessen van deze sessie";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Negeer";
 "Ignorierte und versteckte Dateien zeigen" = "Toon genegeerde en verborgen bestanden";
 "Ihre" = "Hunne";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "De bijbehorende thema's, symbolen en andere inhoud zijn daarna niet meer beschikbaar.";
 "Im Bereich {}: {}" = "In deelvenster {}: {}";
 "Im Browser öffnen" = "Open in browser";
 "Im Browser-Tab öffnen" = "Open in browsertabblad";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Open in Splat";
 "In Standardbrowser öffnen" = "Open in standaardbrowser";
 "In UTF-8 umwandeln (bisher {})" = "Zet om naar UTF-8 (nu {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "'Verhoog contrast' staat aan bij de toegankelijkheidsinstellingen van macOS, dus alles blijft dekkend.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "'Verminder doorzichtigheid' staat aan bij de toegankelijkheidsinstellingen van macOS, dus alles blijft dekkend.";
 "In den Papierkorb legen" = "Verplaats naar prullenmand";
 "In der Software Factory zeigen" = "Toon in Software Factory";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Zet het in de invoer zonder het uit te voeren";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Inhoudsopgave";
 "Inlay-Hinweise" = "Inlay-hints";
 "Inlay-Hinweise für {}" = "Inlay-hints voor {}";
+"Installation abbrechen" = "Annuleer installatie";
 "Installation fehlgeschlagen: {}" = "Installatie mislukt: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Installeer de Claude Code-CLI, bijvoorbeeld met 'curl -fsSL https://claude.ai/install.sh | bash', en probeer het opnieuw.";
 "Installiere …" = "Installeren…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Geen API-sleutel voor {}. Voer er een in bij Instellingen onder Dicteerfunctie.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Geen afbeelding geplakt: “{}” draait op een andere computer, die het pad niet kent.";
 "Kein Git-Repository" = "Geen Git-repository";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "Niets in de extensie kan worden gelezen: {}";
 "Kein Kürzel" = "Geen toetscombinatie";
 "Kein Link kopiert" = "Geen link gekopieerd";
 "Kein Modell" = "Geen model";
@@ -1079,6 +1138,7 @@
 "Links" = "Links";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "De terminal opent geen links van het type “{}:”.";
 "Liste" = "Lijst";
+"Lizenz unbekannt" = "Licentie onbekend";
 "Lizenz: MIT oder Apache 2.0" = "Licentie: MIT of Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "Trek sandbox-uitzonderingen voor deze thread in";
 "Login-Shell" = "Login-shell";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Verbinden met de iPhone-app";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Dicteer met fn zolang Lowspeak niet draait";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Hiermee blijven terminals en agents op de computer draaien als de verbinding of de app stopt, en bereikt de iPhone hem ook zonder Mac. Het programma komt daar in je thuismap (~/.local/state) en start vanzelf wanneer nodig.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Wissel met macOS tussen licht en donker";
 "Mit nicht versionierten Dateien" = "Inclusief niet-gevolgde bestanden";
 "Mittel" = "Gemiddeld";
 "Modell" = "Model";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "Naam van het ChatGPT-abonnement";
 "Name des Claude-Abos" = "Naam van het Claude-abonnement";
 "Name:" = "Naam:";
+"Nativ" = "Systeemeigen";
 "Navigation" = "Navigatie";
 "Nein" = "Nee";
 "Neu" = "Nieuw";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Project (.mcp.json)";
 "Projekt bearbeiten" = "Project bewerken";
 "Projektplan" = "Projectplan";
+"Projektseite öffnen" = "Open projectpagina";
 "Prompts und Lesezeichen" = "Prompts en bladwijzers";
 "Protokoll" = "Protocol";
 "Prozesse" = "Processen";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Lettertype:";
 "Schriftgröße:" = "Lettergrootte:";
 "Schriftgrößen" = "Lettergroottes";
+"Schwache Farben des Themes anheben" = "Versterk zwakke kleuren van het thema";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "De wijzigingen in deze stash gaan verloren. Dit kan niet ongedaan worden gemaakt.";
 "Seit dem letzten Commit gelöscht" = "Verwijderd sinds de laatste commit";
 "Seit dem letzten Commit geändert" = "Gewijzigd sinds de laatste commit";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Toon/verberg navigatiekolom";
 "Seitenleiste einblenden" = "Toon navigatiekolom";
 "Seitenleiste in neuen Fenstern zeigen" = "Toon navigatiekolom in nieuwe vensters";
+"Seitenleisten und Leisten" = "Navigatiekolommen en balken";
 "Selbst eingeben …" = "Zelf invoeren…";
 "Senden" = "Verstuur";
 "Senden …" = "Verstuur…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "Sessie-ID";
 "Skills" = "Skills";
 "Skills ein- und ausschalten" = "Schakel skills in en uit";
+"Slash-Befehle" = "Slash-commando's";
+"Snippets" = "Codefragmenten";
 "Software Factory" = "Software Factory";
 "Spalten" = "kolommen";
 "Spalten:" = "Kolommen:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Specificatie ter goedkeuring";
 "Sprache" = "Taal";
 "Sprache:" = "Taal:";
+"Sprachen" = "Talen";
 "Sprachserver" = "Taalserver";
 "Stabil" = "Stabiel";
 "Stand" = "Status";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Zoek of voer adres in";
 "Suchen …" = "Zoek…";
 "Suchmaschine:" = "Zoekmachine:";
+"Symbole:" = "Symbolen:";
 "Systemprompt" = "Systeemprompt";
 "Systemwerkzeuge" = "Systeemtools";
 "Systemwerkzeuge bei Bedarf" = "Systeemtools op aanvraag";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminal";
 "Terminal leeren" = "Wis terminal";
 "Terminal: {}" = "Terminal: {}";
+"Terminalfarben" = "Terminalkleuren";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "Terminals en agenten draaien op de computer die ssh zo bereikt; een kopie op deze Mac leest de bestanden. Git en de andere programma’s van het project draaien daar zodra je het toestaat.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Terminals en agents die daar in de server draaien, stoppen. De gegevens ervan op de computer worden verwijderd, ook de koppeling met iCloud.";
 "Test" = "Test";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Tekst van een webpagina";
 "Text von {}" = "Tekst van {}";
 "Textmarker" = "Markering";
+"Theme" = "Thema";
+"Theme:" = "Thema:";
+"Themes" = "Thema's";
+"Themes aus der Galerie" = "Thema's uit de galerie";
 "Thread öffnen" = "Open thread";
 "Tiefgestellt" = "Subscript";
 "Tipp" = "Tip";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "Voer in Instellingen onder 'Agent' een aanbieder met zijn sleutel in en kies een model, of stel Ollama of LM Studio in.";
 "Transkribiere …" = "Transcriberen…";
 "Transkription:" = "Transcriptie:";
+"Transparenz" = "Doorzichtigheid";
 "Trennen" = "Verbreek verbinding";
 "Trennlinie" = "Scheidingslijn";
 "Trennlinie nach links" = "Verplaats scheidingslijn naar links";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUEEL";
 "VISUELL BLOCK" = "VISUEEL BLOK";
 "VISUELL ZEILE" = "VISUELE REGEL";
+"Veraltet" = "Verouderd";
 "Verbieten" = "Verbied";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Verbind de server in de browser en klik daarna hier op 'Maak opnieuw verbinding'.";
 "Verbinde mit {} …" = "Verbinden met {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Versie";
 "Version von der Platte laden" = "Laad versie op schijf";
 "Version {}" = "Versie {}";
+"Version {} braucht eine neuere App" = "Versie {} vereist een nieuwere app";
+"Version {} verfügbar" = "Versie {} beschikbaar";
 "Version {} · {}" = "Versie {} · {}";
 "Vertrauen" = "Vertrouw";
 "Vertrauen entziehen" = "Vertrouwen intrekken";
 "Vertrauen vom iPhone entziehen" = "Trek vertrouwen vanaf iPhone in";
 "Vertraut" = "Vertrouwd";
 "Verwaltet" = "Beheerd";
+"Verwenden" = "Gebruik";
 "Verwerfen" = "Gooi weg";
 "Verwerfen fehlgeschlagen" = "Weggooien mislukt";
 "Verwerfen rückgängig" = "Maak weggooien ongedaan";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Door jou geweigerd.";
 "Von keinem Test ausgeführt" = "Door geen enkele test uitgevoerd";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Door geen enkele test uitgevoerd; het bestand is sindsdien gewijzigd";
+"Von {}" = "Van {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Uitloggen bij {}? Actieve sessies in alle tabbladen worden beëindigd.";
 "Vor dem Schließen laufender Programme fragen" = "Vraag voor het sluiten van actieve programma’s";
 "Voreinstellung" = "Standaard";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "Meer onderdelen";
 "Weitere Ordner" = "Andere mappen";
 "Weitere anzeigen ({})" = "Toon meer ({})";
+"Weitere laden …" = "Download meer…";
 "Weitere {} Zeilen zeigen" = "Toon nog {} regels";
 "Weitersuchen" = "Zoek volgende";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Het is niet duidelijk bij welke aanbieder je moet uitloggen. Log uit met 'opencode auth logout' in Terminal.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Wordt uitgevoerd…";
 "Wird fortgesetzt …" = "Doorgaan…";
 "Wird gesucht …" = "Zoeken …";
+"Wird nicht verwendet: {}" = "Niet gebruikt: {}";
 "Wirkung" = "Effect";
 "Wo arbeitet der neue Arbeitsbereich?" = "Waar werkt de nieuwe werkruimte?";
 "Wochenlimit" = "Weeklimiet";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Worktrees";
 "Wort des Vorschlags übernehmen" = "Neem woord van voorstel over";
 "Wählbar in der config.toml" = "Te kiezen in config.toml";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Kies de map van de extensie. Deze bevat het bestand 'extension.toml'.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Kies een map in iCloud Drive die je Macs delen voor de synchronisatie.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Kies in het veld inloggegevens uit Wachtwoorden; de app vult ze in het formulier van de pagina in en bewaart ze niet.";
 "Zeichensatz laut .editorconfig: {}" = "Tekenset volgens .editorconfig: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "alle projecten";
 "angehalten" = "gepauzeerd";
 "angehalten bei {} %" = "gepauzeerd bij {} %";
+"auch in {}" = "ook in {}";
 "auf der Platte" = "op schijf";
 "automatisch" = "automatisch";
 "außerhalb" = "buiten";
 "bearbeitet" = "bewerkt";
 "beendet" = "beëindigd";
+"beschädigt" = "beschadigd";
 "braucht Aufmerksamkeit" = "vraagt aandacht";
 "claude hat ohne Antwort aufgehört." = "claude is gestopt zonder antwoord.";
 "claude im Terminal anmelden" = "Log in met claude in Terminal";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "Fn heeft de toestemming voor Toegankelijkheid nodig; macOS vraagt erom na het eerste dictaat.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Houd fn ingedrukt en spreek; twee keer tikken dicteert handsfree.";
 "fn-Taste:" = "Fn-toets:";
+"führt Code aus" = "voert code uit";
 "gelöscht" = "verwijderd";
 "gerade eben" = "zojuist";
 "geschlossen" = "gesloten";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (niet geïnstalleerd)  →";
 "{} % Kontext" = "{}% context";
 "{} % erledigt" = "{} % klaar";
+"{} % – Abbrechen" = "{}% – Annuleer";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (basis ↔ onze, hunne)";
 "{} (Platte ↔ Editor)" = "{} (schijf ↔ editor)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{} bestanden gewijzigd.";
 "{} Dateien haben ungesicherte Änderungen." = "{} bestanden hebben niet-bewaarde wijzigingen.";
 "{} Dateien wiederhergestellt, {} entfernt." = "{} bestanden hersteld, {} verwijderd.";
+"{} Downloads" = "{} downloads";
 "{} Installationen" = "{} installaties";
 "{} Kommentare sind noch nicht gesendet." = "{} opmerkingen zijn nog niet verstuurd.";
 "{} Konflikte sind noch offen." = "{} conflicten zijn nog open.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} is klaar.";
 "{} ist leer." = "{} is leeg.";
 "{} ist mehrfach belegt: {}" = "{} is meer dan eens toegewezen: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{} is niet bereikbaar. Dit is de laatst geladen lijst.";
 "{} ist nicht gestartet" = "{} is niet gestart";
 "{} ist nicht installiert" = "{} is niet geïnstalleerd";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} is onleesbaar en blijft ongewijzigd, zodat er geen geïnstalleerde versie verloren gaat.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} start alleen in mappen die je vertrouwt. Deze map kan niet als geheel worden vertrouwd, omdat hij veel meer dan een project bevat; open de projectmap zelf.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} start alleen in mappen die je vertrouwt: agents voeren commando's uit en lezen de regels van het project.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} start alleen in een vertrouwde werkruimte.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} gebruikt de extensie nog, dus daar blijft deze behouden.";
 "{} von {}" = "{} van {}";
 "{} von {} Tokens" = "{} van {} tokens";
 "{} von {} Tokens · {}" = "{} van {} tokens · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "'codex' staat op het klembord.";
 "„{}“" = "'{}'";
 "„{}“ auf dem Server löschen?" = "'{}' op de server verwijderen?";
+"„{}“ entfernen?" = "'{}' verwijderen?";
 "„{}“ enthält noch Konfliktmarken." = "'{}' bevat nog conflictmarkeringen.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "'{}' voert dit commando uit om te installeren. Toestaan?";
 "„{}“ geladen" = "'{}' gedownload";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "'{}' heeft nog geen uitvoer gegeven.";
 "„{}“ hat ungesicherte Änderungen." = "'{}' heeft niet-bewaarde wijzigingen.";
 "„{}“ in den Papierkorb legen?" = "'{}' naar de prullenmand verplaatsen?";
+"„{}“ ist auf diesem Mac nicht installiert." = "'{}' is niet op deze Mac geïnstalleerd.";
 "„{}“ ist kein gültiger Branch-Name." = "'{}' is geen geldige branchnaam.";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” is geen variabele zoals NAME=waarde.";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” is geen getal van {} tot {}.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "'{}' is intussen elders gewijzigd.";
 "„{}“ wurde nicht angelegt." = "'{}' is niet aangemaakt.";
 "„{}“ wurde nicht gelöscht." = "'{}' is niet verwijderd.";
+"„{}“ wurde nicht installiert. {}" = "'{}' is niet geïnstalleerd. {}";
 "„{}“ wurde nicht umbenannt." = "De naam van '{}' is niet gewijzigd.";
 "„{}“ übernehmen?" = "'{}' overnemen?";
 "„{}“: alle Git-Konflikte entschieden" = "'{}': alle Git-conflicten beslist";

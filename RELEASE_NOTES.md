@@ -1,7 +1,7 @@
-- With the current iPhone app you press single keys in Tapa’s terminals, paste text and stop programs with Ctrl-C. The picture follows over iCloud with a delay of about a second.
-- Closing a terminal on the iPhone now really closes it, and a restored terminal opens there at once.
-- A damaged settings file no longer resets Tapa to its defaults, and Tapa no longer overwrites settings and lists of its own that it cannot read.
-- Pictures that an agent’s tools return, such as screenshots, appear below their card and open large.
-- Saving no longer overwrites what another program, such as an agent, wrote to the same file at the same moment.
-- Hooks set in a Git configuration no longer run in folders you do not trust.
-- Checked against Claude Code 2.1.357, Codex 0.180.0 and OpenCode 2.6.7.
+- Themes from Zed's extension gallery colour all of Tapa: window, sidebar, terminal, agents and code. You install them on the new Extensions page of the settings. One theme can stand for both light and dark, or a pair changes with macOS.
+- File icons can be installed from the gallery too. What Dango already downloaded is there for Tapa without a second download, and each app keeps its own choice.
+- The sidebar and the content can let the desktop shine through, each with its own slider in steps of one percent.
+- The settings are tidier: rarely used values now stay in config.toml only.
+- New AI tabs start with the model, effort and approvals you chose last.
+- Sticky scroll in the editor has a switch, and the terminal honours which side's Option key you chose.
+- Checked against Claude Code 2.1.358, Codex 0.180.0 and OpenCode 2.6.7.

@@ -66,7 +66,9 @@
 "Aktivität" = "ऐक्टिविटी";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "अनुरोधों का जवाब देने के लिए iPhone पर ऐप अपडेट करें।";
 "Aktualisieren" = "रिफ़्रेश करें";
+"Aktualisiert wird nur, wenn du es auslöst." = "अपडेट तभी होता है, जब आप ख़ुद उसे चलाते हैं।";
 "Alle Fenster zusammenführen" = "सभी विंडो मिलाएँ";
+"Alle Inhalte" = "सारी सामग्री";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "सभी कॉन्फ़्लिक्ट हल हो गए। “पूरा हुआ” स्टैश को लागू करना पूरा करता है।";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "सभी कॉन्फ़्लिक्ट हल हो गए। “जारी रखें” से ऑपरेशन पूरा होगा।";
 "Alle Tabs einblenden" = "सभी टैब दिखाएँ";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "सर्वर पर चलाएँ";
 "Auf dem Server ausführen …" = "सर्वर पर चलाएँ…";
 "Auf dem Server ausführen?" = "सर्वर पर चलाएँ?";
+"Auf diesem Mac fehlt Git." = "इस Mac पर Git नहीं है।";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "इस पते पर कोई सर्वर जवाब नहीं दे रहा। क्या डेव सर्वर चल रहा है?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "इस पेज पर कोई साइन इन फ़ॉर्म नहीं है, या पेज इस बीच बदल गया है।";
 "Auf {}" = "{} पर";
@@ -166,9 +169,15 @@
 "Aufwand" = "सोच का स्तर";
 "Aufzählung" = "बुलेट सूची";
 "Aus" = "बंद";
+"Aus Git-Adresse installieren" = "Git पते से इंस्टॉल करें";
+"Aus Git-Adresse installieren …" = "Git पते से इंस्टॉल करें…";
+"Aus Ordner installieren …" = "फ़ोल्डर से इंस्टॉल करें…";
 "Aus dem Archiv holen" = "आर्काइव से निकालें";
+"Aus der Galerie" = "गैलरी से";
 "Aus der Warteschlange nehmen" = "कतार से हटाएँ";
+"Aus {}" = "{} से";
 "Aus {} Unterhaltungen gelernt." = "{} बातचीत से सीखा।";
+"Aus {}, Stand {}" = "{} से, रिविज़न {}";
 "Ausblenden, wenn es den Fokus verliert" = "फ़ोकस खोने पर छिपाएँ";
 "Ausfüllen" = "भरें";
 "Ausgabe ausklappen" = "आउटपुट विस्तृत करें";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "बंद होने पर पंक्ति में पेंसिल नहीं दिखती, और नाम केवल पंक्ति के संदर्भ मेनू से बदला जा सकता है।";
 "Ausschneiden" = "काटें";
 "Ausschnitt schließen" = "अंश बंद करें";
+"Aussehen:" = "शैली :";
 "Auswahl" = "पैटर्न";
 "Auswahl anhängen" = "चयन अटैच करें";
 "Auswahl mit der Tastatur" = "कीबोर्ड से चुनें";
 "Auswahl sofort kopieren" = "चयन तुरंत कॉपी करें";
 "Auswahl: {}" = "चयन : {}";
 "Auto" = "ऑटो";
+"Automatisch" = "स्वचालित";
 "Automatische Prüfung" = "स्वचालित समीक्षा";
 "Automatisches Gedächtnis" = "स्वचालित मेमोरी";
+"Autor unbekannt" = "लेखक अज्ञात";
 "Basis" = "बेस";
 "Basis zeigen" = "बेस दिखाएँ";
 "Basis-Branch" = "बेस ब्रांच";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "समीक्षक का निष्कर्ष";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "नए टैब में नया सेशन शुरू करता है";
 "Bei GitHub anmelden" = "GitHub में साइन इन करें";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "इस थीम में ज़्यादा से ज़्यादा {}% लागू होता है, वरना टेक्स्ट पढ़ना मुश्किल होता।";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "डेवलपमेंट सर्वर के प्रमाणपत्र पर आप ऐप बंद होने तक भरोसा कर सकते हैं।";
 "Bei {} angemeldet." = "{} में साइन इन हो गया।";
 "Beide" = "दोनों";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "तैयार · {}";
 "Bericht senden?" = "रिपोर्ट भेजें?";
 "Beschreibung" = "विवरण";
+"Beschädigt" = "क्षतिग्रस्त";
 "Bild" = "इमेज";
 "Bild auswählen, das in das Dokument eingefügt wird." = "दस्तावेज़ में डालने के लिए इमेज चुनें।";
 "Bild einfügen" = "इमेज डालें";
@@ -242,6 +256,8 @@
 "Bild: {}" = "इमेज : {}";
 "Bilder aus dem Netz laden" = "वेब से चित्र लोड करें";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "बाइनरी फ़ाइल : इसके अंतर टेक्स्ट के रूप में नहीं दिखाए जा सकते।";
+"Bis dahin gelten die eigenen Symbole." = "तब तक ऐप के अपने आइकन दिखाए जाते हैं।";
+"Bis dahin gilt „Nativ“." = "तब तक “नेटिव” इस्तेमाल होता है।";
 "Bisher" = "मौजूदा पाठ";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "पंक्ति के अंत में Blame";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "ब्रांच और वर्कट्री";
 "Branch wechseln oder anlegen" = "ब्रांच बदलें या बनाएँ";
 "Branch wird gewechselt …" = "ब्रांच बदली जा रही है…";
+"Braucht neuere App" = "नया ऐप संस्करण चाहिए";
 "Breite: {}" = "चौड़ाई : {}";
 "Browser" = "ब्राउज़र";
 "Browser: {}" = "ब्राउज़र : {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "कोड को इस संदेश से पहले की स्थिति पर लाएँ";
 "Code kopieren und öffnen" = "कोड कॉपी करें और खोलें";
 "Code zurückgespult" = "कोड रिवाइंड किया गया";
+"Code, Chat und Terminal" = "कोड, चैट और टर्मिनल";
 "Codeblock" = "कोड ब्लॉक";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "Codex को साइन इन चाहिए। टर्मिनल में “codex login” से साइन इन करें।";
 "Codex hat keine Ausgabestile mehr." = "Codex में अब आउटपुट शैलियाँ नहीं हैं।";
@@ -320,10 +338,11 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot : {} के पास Copilot सदस्यता नहीं है";
 "Cursor" = "कर्सर";
 "Dafür fehlt die Berechtigung." = "इसके लिए अनुमति नहीं है।";
+"Dafür gibt es keine Erweiterung." = "इसके लिए कोई एक्सटेंशन नहीं है।";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "इसे चलता रखने के लिए वहाँ एक बार “loginctl enable-linger” चलाएँ।";
 "Daneben öffnen" = "बगल में खोलें";
 "Darstellung" = "देखें";
-"Darstellung:" = "प्रदर्शन:";
+"Darstellung:" = "प्रदर्शन :";
 "Darunter öffnen" = "नीचे खोलें";
 "Das Bild ließ sich nicht einfügen: {}" = "छवि पेस्ट नहीं की जा सकी: {}";
 "Das Bild lässt sich nicht anzeigen." = "छवि नहीं दिखाई जा सकती।";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "मॉडल ने जवाब देने से मना कर दिया ({})।";
 "Das Modell hat die Antwort verweigert." = "मॉडल ने जवाब देने से मना कर दिया।";
 "Das Modell hat keine Nachricht geschrieben." = "मॉडल ने कोई संदेश नहीं लिखा।";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "सुरक्षा कारणों से पैकेज अस्वीकार कर दिया गया : {}";
 "Das Programm hat sich beim Start beendet: {}" = "प्रोग्राम शुरू होते समय बंद हो गया: {}";
 "Das Programm hat sich ohne Meldung beendet." = "प्रोग्राम बिना किसी संदेश के बंद हो गया।";
 "Das Programm ist nicht installiert." = "प्रोग्राम इंस्टॉल नहीं है।";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "{} का प्रमाणपत्र अमान्य है या भरोसेमंद नहीं है, इसलिए पेज लोड नहीं हो रहा।";
 "Das ist ein Ordner, keine Datei." = "यह एक फ़ोल्डर है, फ़ाइल नहीं।";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "यह OpenAI (sk-…) या Groq (gsk_…) की कुंजी नहीं है।";
+"Das ist keine Git-Adresse, die sich laden lässt." = "यह ऐसा Git पता नहीं है जिससे डाउनलोड किया जा सके।";
 "Das kann der Vim-Modus nicht" = "Vim मोड यह नहीं कर सकता";
 "Das kann diese App auf dem Mac nicht." = "Mac पर यह ऐप ऐसा नहीं कर सकता।";
 "Das kann eine Weile dauern." = "इसमें कुछ समय लग सकता है।";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "फ़ाइलें: {}";
 "Dateiliste:" = "फ़ाइल सूची:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "फ़ाइल नाम जिन्हें यह Mac अलग नहीं पहचानता";
+"Dateisymbole" = "फ़ाइल आइकन";
 "Debug-Adapter" = "डीबग एडैप्टर";
 "Debuggen" = "डीबग करें";
+"Debugger" = "डीबगर";
 "Deine Nachricht: {}" = "आपका संदेश : {}";
 "Deine Änderungen behalten" = "अपने बदलाव रखें";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "फ़ोल्डर पर Mac पर अभी भरोसा नहीं किया गया है।";
@@ -444,7 +467,7 @@
 "Der Datenträger ist voll." = "वॉल्यूम भरा हुआ है।";
 "Der Download ist fehlgeschlagen: {}" = "डाउनलोड विफल रहा : {}";
 "Der Download stimmt nicht mit seiner Prüfsumme überein und wurde verworfen" = "डाउनलोड अपने चेकसम से मेल नहीं खाता, इसलिए उसे हटा दिया गया";
-"Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "एडिटर कोई फ़ॉर्मेटर या लैंग्वेज सर्वर शुरू नहीं करता; बिना सहेजे टेक्स्ट की बैकअप कॉपियाँ एन्क्रिप्ट की जाती हैं।";
+"Der Editor startet keine Formatierer und keinen Sprachserver; Sicherungskopien ungesicherter Texte sind verschlüsselt." = "एडिटर कोई फ़ॉर्मैटर या लैंग्वेज सर्वर शुरू नहीं करता; बिना सहेजे टेक्स्ट की बैकअप कॉपियाँ एन्क्रिप्ट की जाती हैं।";
 "Der Eingabe fehlt das Feld „{}“." = "इनपुट में “{}” फ़ील्ड नहीं है।";
 "Der Hook braucht einen Befehl." = "हुक को एक कमांड चाहिए।";
 "Der Hook „{}“ hat abgelehnt." = "“{}” हुक ने अस्वीकार कर दिया।";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "सर्वर अब यह सेशन नहीं चला रहा।";
 "Der Server hat zu lange nicht geantwortet." = "सर्वर ने जवाब देने में बहुत देर लगाई।";
 "Der Server ist nicht erreichbar." = "सर्वर तक नहीं पहुँचा जा सका।";
+"Der Server ist nicht erreichbar: {}" = "सर्वर तक पहुँचा नहीं जा सकता : {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "सर्वर इस कमांड को नहीं जानता। सर्वर अपडेट करें।";
 "Der Server spricht eine andere Protokollversion als diese App." = "सर्वर इस ऐप से अलग प्रोटोकॉल संस्करण का उपयोग करता है।";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Mac पर स्थिति बदल गई है। कृपया फिर से लोड करें।";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "{} का काम {} में आएगा। थ्रेड ने जो कमिट नहीं किया, उसे ऐप पहले उसकी ब्रांच पर कमिट करता है। इसके बाद आप कॉन्फ़्लिक्ट किसी भी मर्ज की तरह हल करते हैं।";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "रिकॉर्डिंग अपनी अधिकतम अवधि तक पहुँच गई।";
 "Die Ausgabe ließ sich nicht sichern: {}" = "आउटपुट सहेजा नहीं जा सका: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "एक्सटेंशन का विवरण पढ़ा नहीं जा सकता : {}";
 "Die Beschreibung ist leer." = "विवरण खाली है।";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "ChatGPT ऐप या कोई दूसरा Codex क्लाइंट इस Mac पर पहले से Remote Control इस्तेमाल कर रहा है";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "ChatGPT ऐप या कोई दूसरा Codex क्लाइंट इस Mac पर Remote Control इस्तेमाल कर रहा है, और OpenAI हर Mac के लिए सिर्फ़ एक कनेक्शन की अनुमति देता है। ChatGPT ऐप बंद करें या उसमें Remote Control बंद करें; इसके बाद Codex अपने आप कनेक्ट हो जाएगा।";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "फ़ाइल अपनी प्रोफ़ाइलें [[profile]] तालिकाओं के रूप में नहीं लिखती; कृपया उन्हें टेक्स्ट एडिटर में बदलें।";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "यह फ़ाइल किसी नए संस्करण की है और अपरिवर्तित रहेगी।";
 "Die Datei wurde inzwischen außerhalb geändert." = "इस बीच फ़ाइल को एडिटर के बाहर बदला गया है।";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "इंस्टॉल करने के बाद फ़ाइलें बदल दी गईं। एक्सटेंशन को हटाएँ और दोबारा इंस्टॉल करें।";
 "Die Eingabe des Modells war kein gültiges JSON." = "मॉडल का इनपुट मान्य JSON नहीं था।";
 "Die Einstellung ließ sich nicht sichern." = "सेटिंग सहेजी नहीं जा सकी।";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "सेटिंग्ज़ फ़ाइल मान्य TOML नहीं है और जैसी है वैसी ही रहेगी: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "फ़ाइल की एन्कोडिंग अज्ञात है; उसे कभी सहेजा नहीं जाता।";
 "Die Kopie von {} hält an" = "{} की कॉपी रुकी हुई है";
 "Die Liste ist unvollständig oder veraltet. {}" = "सूची अधूरी या पुरानी है। {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "सूची {} से आती है और सबसे लोकप्रिय {} दिखाती है। खोज से और मिलते हैं।";
+"Die Liste kommt von {}." = "सूची {} से आती है।";
+"Die Liste wird geladen …" = "सूची लोड हो रही है…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "जवाब की लंबाई की सीमा के कारण इनपुट कट गया; कुछ नहीं चला।";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "संदेश इस Mac पर सहेजा नहीं जा सका, इसलिए वह नहीं भेजा गया। ख़ाली जगह जाँचें और संदेश फिर से भेजें।";
 "Die Pipeline ist fehlgeschlagen." = "पाइपलाइन विफल हो गई।";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "इस फ़ाइल में बहुत लंबी पंक्तियाँ हैं, इसलिए यह केवल पढ़ने के लिए खुली है, सिंटैक्स हाइलाइटिंग, फ़ोल्डिंग और लैंग्वेज सर्वर के बिना।";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "यह फ़ाइल बहुत बड़ी है, इसलिए यह केवल पढ़ने के लिए खुली है, सिंटैक्स हाइलाइटिंग, फ़ोल्डिंग और लैंग्वेज सर्वर के बिना।";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "ये फ़ाइलें केवल बड़े-छोटे अक्षरों या Unicode रूप में अलग हैं, इसलिए कॉपी में नहीं हैं: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "इस एक्सटेंशन को ऐप का नया संस्करण चाहिए।";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "इस एक्सटेंशन में ऐसा कुछ नहीं है जिसे यहाँ इस्तेमाल किया जा सके।";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "इस एक्सटेंशन में केवल वह सामग्री है जो यहाँ इस्तेमाल नहीं होती : {}।";
+"Diese Erweiterung ist nicht mehr installiert." = "यह एक्सटेंशन अब इंस्टॉल नहीं है।";
 "Diese OpenCode-Version kann das nicht." = "OpenCode का यह संस्करण ऐसा नहीं कर सकता।";
 "Diese Programme laufen noch und werden beendet: {}" = "ये प्रोग्राम अभी चल रहे हैं और बंद हो जाएँगे: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "इस स्रोत में केवल सोर्स कोड है। एक्सटेंशन गैलरी से इंस्टॉल करें।";
 "Diese Regel lässt sich hier nicht ändern." = "यह नियम यहाँ बदला नहीं जा सकता।";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "इस सेशन ने अभी तक कोई बैकग्राउंड प्रोसेस शुरू नहीं की है";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "इस सेशन ने अभी तक कोई सब-एजेंट शुरू नहीं किया है";
@@ -656,6 +690,7 @@
 "Diktat" = "डिक्टेशन";
 "Diktat beenden" = "डिक्टेशन बंद करें";
 "Diktat starten" = "डिक्टेशन शुरू करें";
+"Dokumentation" = "दस्तावेज़ीकरण";
 "Doppelklick zum Umbenennen" = "नाम बदलने के लिए डबल-क्लिक करें";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "वहाँ {} फ़ाइलें नहीं हैं; कॉपी उन्हें तभी डिलीट करती है जब आप पुष्टि करें।";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "वहाँ कोई ट्रैश नहीं है; डिलीट करना वापस नहीं लिया जा सकता।";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "इसके बाद आपने {} फ़ाइलें खुद बदली हैं। उन्हें रखने या ओवरराइट करने के लिए Mac पर लौटें।";
 "Dunkel" = "गहरा";
 "Dunkel:" = "डार्क:";
+"Dunkles Theme:" = "गहरी थीम :";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "“{}” से। खुली फ़ाइलों में ⌘Z इसे पहले जैसा कर देता है, बाकी फ़ाइलें तुरंत सहेज दी जाती हैं।";
 "Durchgesehen" = "देख लिया";
 "Durchgestrichen" = "स्ट्राइकथ्रू";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "कस्टम एजेंट";
 "Eigene Anweisungen" = "अपने निर्देश";
 "Eigene Farben" = "अपने रंग";
+"Eigene Lizenz, siehe {}" = "अपना लाइसेंस, {} देखें";
 "Eigene Nachrichten" = "आपके संदेश";
 "Eigene Schrift" = "अपना फ़ॉन्ट";
 "Eigener Agent" = "बिल्ट-इन एजेंट";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "हर बार सहेजने पर और किसी दूसरे प्रोग्राम द्वारा फ़ाइल बदलने से पहले एक संस्करण बनता है।";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "अलग से एक सवाल, जो बातचीत में नहीं जाता";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "अलग से एक सवाल : एजेंट यहाँ जवाब देता है, और न सवाल न जवाब बातचीत में जाता है।";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "कोई दूसरा ऐप अभी एक्सटेंशन बदल रहा है। थोड़ी देर में दोबारा कोशिश करें।";
 "Eine neuere Version ist da." = "नया संस्करण उपलब्ध है।";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Anthropic को कोई बग या आइडिया रिपोर्ट करें";
 "Einen Fehler oder eine Idee an OpenAI melden" = "OpenAI को कोई बग या आइडिया रिपोर्ट करें";
@@ -736,6 +774,7 @@
 "Einklappen" = "समेटें";
 "Einmal erlauben" = "एक बार अनुमति दें";
 "Einrückung für diese Datei ändern" = "इस फ़ाइल का इंडेंटेशन बदलें";
+"Einschalten" = "चालू करें";
 "Einsetzen" = "पेस्ट करें";
 "Einstellungen" = "सेटिंग्ज़";
 "Einstellungen des Agenten" = "एजेंट की सेटिंग्ज़";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "सेटिंग्ज़ फ़ाइलें";
 "Einstellungsquellen" = "सेटिंग्ज़ के स्रोत";
 "Ende" = "समाप्त";
+"Entdecken" = "एक्सप्लोर करें";
 "Entfernen" = "हटाएँ";
 "Entfernen …" = "हटाएँ…";
 "Entfernter Arbeitsbereich" = "रिमोट वर्कस्पेस";
 "Entfernter Rechner …" = "रिमोट कंप्यूटर…";
+"Enthält: {}" = "इसमें शामिल है : {}";
 "Entscheidung" = "निर्णय";
 "Entschieden" = "निर्णय हो गया";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "यह कमिट {} से शुरू होती है, और Git तुरंत इस पर स्विच कर देता है।";
@@ -760,8 +801,10 @@
 "Erbt von:" = "इससे इनहेरिट करता है:";
 "Ereignis" = "इवेंट";
 "Erlauben" = "अनुमति दें";
+"Erlaubnis widerrufen" = "अनुमति वापस लें";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "बदलाव और सुरक्षित कमांड की अनुमति देता है और किसी भी अपरिवर्तनीय काम से पहले पूछता है।";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "प्रॉम्प्ट जंप, कमांड ब्लॉक और नए सत्रों का फ़ोल्डर संभव बनाता है।";
+"Erneut fragen" = "फिर से पूछें";
 "Erneut versuchen" = "फिर से कोशिश करें";
 "Erreicht" = "हासिल";
 "Erscheinungsbild:" = "रूप:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "इससे बदला जाएगा – अनुमति देने से पहले संपादित किया जा सकता है";
 "Erst wenn der Agent fertig ist." = "एजेंट का काम पूरा होने के बाद ही।";
 "Erst wenn {} fertig ist" = "{} पूरा होने के बाद ही";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "https://github.com/name/project जैसा पता अपेक्षित है।";
+"Erweiterungen" = "एक्सटेंशन";
+"Erweiterungen suchen" = "एक्सटेंशन खोजें";
 "Es gibt dort schon eine Datei dieses Namens." = "वहाँ इस नाम की फ़ाइल पहले से मौजूद है।";
 "Es gibt kein Profil „{}“." = "कोई प्रोफ़ाइल “{}” नहीं है।";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "ऐसे कोई बदलाव नहीं हैं, जिन पर संदेश लिखा जा सके।";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "“{}” से इनहेरिट किया गया";
 "Geerbt: {}" = "इनहेरिट किया गया: {}";
 "Gehe zu Zeile" = "पंक्ति पर जाएँ";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "प्रोजेक्ट की सबसे नई स्थिति डाउनलोड की जाती है। बिना सत्यापित स्रोत वाला पैकेज अपना कोड साथ ला सकता है।";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "{} मिला, जबकि {} अपेक्षित था। कुछ भी इंस्टॉल नहीं हुआ।";
 "Gelöscht und vorgemerkt" = "डिलीट और स्टेज किया गया";
 "Gelöscht, nicht vorgemerkt" = "डिलीट किया गया, स्टेज नहीं किया गया";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "अभी फ़ाइलों तक पहुँच संभव नहीं है। आपके बदलाव सहेजे नहीं गए हैं और एडिटर में बने रहेंगे।";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "इस सेशन के अंत तक लागू।";
 "Gilt für" = "लागू";
 "Gilt für {}" = "लागू : {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "“नेटिव” शैली के साथ लागू होता है; थीम अपने टर्मिनल रंग साथ लाती है।";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Git दिखाएँ/छिपाएँ";
 "Git fehlt" = "Git नहीं मिला";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "Git इस रिपॉज़िटरी को अस्वीकार करता है, क्योंकि यह किसी अन्य उपयोगकर्ता की है (safe.directory)।";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "तब Git सर्वर पर, वहाँ के प्रोजेक्ट के कॉन्फ़िगरेशन और हुक के साथ चलेगा। इसकी अनुमति केवल उसी सर्वर और फ़ोल्डर के लिए दें जिन पर आप भरोसा करते हैं; कोई दूसरा फिर से पूछेगा।";
 "Git meldet einen Fehler" = "Git ने त्रुटि बताई";
+"Git meldet: {}" = "Git बताता है : {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "Git तभी शुरू होगा, जब आप इस फ़ोल्डर पर भरोसा करेंगे।";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "Git लागू करने से पहले की स्थिति वापस लाता है; अब तक किए गए आपके कॉन्फ़्लिक्ट समाधान खो जाएँगे। स्टैश बना रहता है।";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "Git पहले वाली स्थिति वापस ले आएगा; अब तक हल किए गए आपके कॉन्फ़्लिक्ट खो जाएँगे।";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "फ़ोन पेयर करें";
 "Handy koppeln …" = "फ़ोन पेयर करें…";
 "Header" = "हेडर";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "धुंधले टेक्स्ट और आइकन को तब तक उभारता है, जब तक वे आसानी से पढ़े न जा सकें।";
 "Hell" = "हल्का";
 "Hell:" = "लाइट:";
+"Helles Theme:" = "हल्की थीम :";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "इस फ़ोल्डर में एजेंटों के सेशन यहाँ दिखते हैं।";
+"Hier ist noch keine Erweiterung installiert." = "अभी कोई एक्सटेंशन इंस्टॉल नहीं है।";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "यहाँ कोई एक्सटेंशन नहीं है : “extension.toml” फ़ाइल नहीं मिली।";
 "Hilfe" = "सहायता";
 "Hintergrund" = "बैकग्राउंड";
 "Hintergrundprozesse dieser Sitzung" = "इस सेशन की बैकग्राउंड प्रोसेस";
@@ -926,6 +980,7 @@
 "Ignorieren" = "अनदेखा करें";
 "Ignorierte und versteckte Dateien zeigen" = "अनदेखी और छिपी फ़ाइलें दिखाएँ";
 "Ihre" = "उनका";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "इसकी थीम, आइकन और दूसरी सामग्री इसके बाद उपलब्ध नहीं रहेगी।";
 "Im Bereich {}: {}" = "फलक {} में : {}";
 "Im Browser öffnen" = "ब्राउज़र में खोलें";
 "Im Browser-Tab öffnen" = "ब्राउज़र टैब में खोलें";
@@ -950,17 +1005,20 @@
 "In Splat öffnen" = "Splat में खोलें";
 "In Standardbrowser öffnen" = "डिफ़ॉल्ट ब्राउज़र में खोलें";
 "In UTF-8 umwandeln (bisher {})" = "UTF-8 में बदलें (अभी {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "macOS की ऐक्सेसिबिलिटी सेटिंग्ज़ में “कॉन्ट्रास्ट बढ़ाएँ” चालू है, इसलिए सब कुछ अपारदर्शी रहता है।";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "macOS की ऐक्सेसिबिलिटी सेटिंग्ज़ में “पारदर्शिता घटाएँ” चालू है, इसलिए सब कुछ अपारदर्शी रहता है।";
 "In den Papierkorb legen" = "ट्रैश में ले जाएँ";
 "In der Software Factory zeigen" = "Software Factory में दिखाएँ";
 "In die Eingabe übernehmen, ohne es auszuführen" = "इसे चलाए बिना इनपुट में डालता है";
 "In einem entfernten Arbeitsbereich schreibt das iPhone keine Dateien." = "iPhone दूरस्थ कार्यक्षेत्र में कोई फ़ाइल नहीं लिखता।";
-"In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "अविश्वसनीय वर्कस्पेस में एजेंट प्रोजेक्ट के हुक, MCP सर्वर या सेटिंग्ज़ लोड नहीं करते।";
+"In einem nicht vertrauten Arbeitsbereich laden Agenten weder Hooks noch MCP-Server noch Einstellungen des Projekts." = "जिस वर्कस्पेस पर आपने भरोसा नहीं किया है, उसमें एजेंट प्रोजेक्ट के हुक, MCP सर्वर या सेटिंग्ज़ लोड नहीं करते।";
 "In neuem Tab öffnen" = "नए टैब में खोलें";
 "Info" = "जानकारी";
 "Inhalt" = "कॉन्टेंट";
 "Inhaltsverzeichnis" = "विषय-सूची";
 "Inlay-Hinweise" = "इनलाइन संकेत";
 "Inlay-Hinweise für {}" = "{} के लिए इनलाइन संकेत";
+"Installation abbrechen" = "इंस्टॉल रद्द करें";
 "Installation fehlgeschlagen: {}" = "इंस्टॉलेशन विफल : {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Claude Code CLI इंस्टॉल करें, जैसे “curl -fsSL https://claude.ai/install.sh | bash” से, फिर दोबारा कोशिश करें।";
 "Installiere …" = "इंस्टॉल हो रहा है…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "{} के लिए कोई API कुंजी नहीं है। इसे सेटिंग्ज़ में डिक्टेशन के अंतर्गत दर्ज करें।";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "कोई छवि पेस्ट नहीं की गई: “{}” किसी दूसरे कंप्यूटर पर चल रहा है, जो इस पथ को नहीं जानता।";
 "Kein Git-Repository" = "कोई Git रिपॉज़िटरी नहीं";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "एक्सटेंशन की कोई भी सामग्री पढ़ी नहीं जा सकती : {}";
 "Kein Kürzel" = "कोई शॉर्टकट नहीं";
 "Kein Link kopiert" = "कोई लिंक कॉपी नहीं हुआ";
 "Kein Modell" = "कोई मॉडल नहीं";
@@ -1079,6 +1138,7 @@
 "Links" = "बाएँ";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "टर्मिनल “{}:” प्रकार के लिंक नहीं खोलता।";
 "Liste" = "सूची";
+"Lizenz unbekannt" = "लाइसेंस अज्ञात";
 "Lizenz: MIT oder Apache 2.0" = "लाइसेंस: MIT या Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "इस थ्रेड के लिए सैंडबॉक्स की छूट वापस लें";
 "Login-Shell" = "लॉगिन शेल";
@@ -1141,13 +1201,14 @@
 "Mit der iPhone-App verbinden" = "iPhone ऐप से जोड़ें";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "जब तक Lowspeak नहीं चल रहा, fn से डिक्टेट करें";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "इसके साथ कनेक्शन या ऐप ख़त्म होने पर भी टर्मिनल और एजेंट कंप्यूटर पर चलते रहते हैं, और iPhone बिना Mac के भी इस तक पहुँच जाता है। प्रोग्राम वहाँ आपके होम फ़ोल्डर (~/.local/state) में रखा जाता है और ज़रूरत पड़ने पर अपने आप शुरू हो जाता है।";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "macOS के साथ हल्के और गहरे के बीच बदलें";
 "Mit nicht versionierten Dateien" = "अनट्रैक्ड फ़ाइलें शामिल करें";
 "Mittel" = "मध्यम";
 "Modell" = "मॉडल";
 "Modell des Agenten" = "एजेंट का मॉडल";
 "Modell oder Adresse gibt es beim Anbieter nicht" = "प्रदाता के पास ऐसा कोई मॉडल या पता नहीं है";
 "Modell und Denktiefe" = "मॉडल और सोच का स्तर";
-"Modell:" = "मॉडल:";
+"Modell:" = "मॉडल :";
 "Modus" = "मोड";
 "Möglicherweise ein Secret gefunden" = "शायद एक सीक्रेट मिला";
 "Möglicherweise {} Secrets gefunden" = "शायद {} सीक्रेट मिले";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "ChatGPT सब्सक्रिप्शन का नाम";
 "Name des Claude-Abos" = "Claude सब्सक्रिप्शन का नाम";
 "Name:" = "नाम:";
+"Nativ" = "नेटिव";
 "Navigation" = "नेविगेशन";
 "Nein" = "नहीं";
 "Neu" = "नया";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "प्रोजेक्ट (.mcp.json)";
 "Projekt bearbeiten" = "प्रोजेक्ट संपादित करें";
 "Projektplan" = "प्रोजेक्ट योजना";
+"Projektseite öffnen" = "प्रोजेक्ट पेज खोलें";
 "Prompts und Lesezeichen" = "प्रॉम्प्ट और बुकमार्क";
 "Protokoll" = "प्रोटोकॉल";
 "Prozesse" = "प्रक्रियाएँ";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "फ़ॉन्ट:";
 "Schriftgröße:" = "फ़ॉन्ट आकार:";
 "Schriftgrößen" = "फ़ॉन्ट आकार";
+"Schwache Farben des Themes anheben" = "थीम के फीके रंग उभारें";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "इसके बदलाव खो जाएँगे। इसे पहले जैसा नहीं किया जा सकता।";
 "Seit dem letzten Commit gelöscht" = "पिछले कमिट के बाद डिलीट किया गया";
 "Seit dem letzten Commit geändert" = "पिछले कमिट के बाद बदला गया";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "साइडबार दिखाएँ/छिपाएँ";
 "Seitenleiste einblenden" = "साइडबार दिखाएँ";
 "Seitenleiste in neuen Fenstern zeigen" = "नई विंडो में साइडबार दिखाएँ";
+"Seitenleisten und Leisten" = "साइडबार और बार";
 "Selbst eingeben …" = "खुद दर्ज करें…";
 "Senden" = "भेजें";
 "Senden …" = "भेजें…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "सेशन ID";
 "Skills" = "स्किल";
 "Skills ein- und ausschalten" = "स्किल चालू और बंद करें";
+"Slash-Befehle" = "स्लैश कमांड";
+"Snippets" = "स्निपेट";
 "Software Factory" = "Software Factory";
 "Spalten" = "कॉलम";
 "Spalten:" = "कॉलम :";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "मंज़ूरी के लिए स्पेसिफ़िकेशन";
 "Sprache" = "भाषा";
 "Sprache:" = "भाषा :";
+"Sprachen" = "भाषाएँ";
 "Sprachserver" = "लैंग्वेज सर्वर";
 "Stabil" = "स्थिर";
 "Stand" = "स्थिति";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "खोजें या पता दर्ज करें";
 "Suchen …" = "ढूँढें…";
 "Suchmaschine:" = "सर्च इंजन :";
+"Symbole:" = "आइकन :";
 "Systemprompt" = "सिस्टम प्रॉम्प्ट";
 "Systemwerkzeuge" = "सिस्टम टूल";
 "Systemwerkzeuge bei Bedarf" = "सिस्टम टूल (ज़रूरत पर)";
@@ -1551,6 +1620,7 @@
 "Terminal" = "टर्मिनल";
 "Terminal leeren" = "टर्मिनल साफ़ करें";
 "Terminal: {}" = "टर्मिनल: {}";
+"Terminalfarben" = "टर्मिनल रंग";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "टर्मिनल और एजेंट उस कंप्यूटर पर चलते हैं जिस तक ssh इस तरह पहुँचता है; फ़ाइलें इस Mac पर एक कॉपी पढ़ती है। Git और प्रोजेक्ट के दूसरे प्रोग्राम वहाँ तभी चलते हैं जब आप इसकी अनुमति देते हैं।";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "वहाँ सर्वर में चल रहे टर्मिनल और एजेंट ख़त्म हो जाते हैं। कंप्यूटर पर इसका डेटा डिलीट हो जाता है, iCloud के साथ पेयरिंग भी।";
 "Test" = "टेस्ट";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "वेब पेज से टेक्स्ट";
 "Text von {}" = "{} से टेक्स्ट";
 "Textmarker" = "हाइलाइट";
+"Theme" = "थीम";
+"Theme:" = "थीम :";
+"Themes" = "थीम";
+"Themes aus der Galerie" = "गैलरी की थीम";
 "Thread öffnen" = "थ्रेड खोलें";
 "Tiefgestellt" = "सबस्क्रिप्ट";
 "Tipp" = "सुझाव";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "सेटिंग्ज़ में “एजेंट” के अंतर्गत कुंजी के साथ कोई प्रदाता दर्ज करें और मॉडल चुनें, या Ollama या LM Studio सेट अप करें।";
 "Transkribiere …" = "ट्रांसक्राइब हो रहा है…";
 "Transkription:" = "ट्रांसक्रिप्शन :";
+"Transparenz" = "पारदर्शिता";
 "Trennen" = "डिस्कनेक्ट करें";
 "Trennlinie" = "क्षैतिज रेखा";
 "Trennlinie nach links" = "विभाजक बाईं ओर ले जाएँ";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VISUAL";
 "VISUELL BLOCK" = "VISUAL BLOCK";
 "VISUELL ZEILE" = "VISUAL LINE";
+"Veraltet" = "पुराना";
 "Verbieten" = "अस्वीकार करें";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "ब्राउज़र में सर्वर कनेक्ट करें, फिर यहाँ “फिर से कनेक्ट करें” पर क्लिक करें।";
 "Verbinde mit {} …" = "{} से कनेक्ट हो रहा है…";
@@ -1651,12 +1727,15 @@
 "Version" = "संस्करण";
 "Version von der Platte laden" = "डिस्क से संस्करण लोड करें";
 "Version {}" = "संस्करण {}";
+"Version {} braucht eine neuere App" = "संस्करण {} के लिए ऐप का नया संस्करण चाहिए";
+"Version {} verfügbar" = "संस्करण {} उपलब्ध";
 "Version {} · {}" = "संस्करण {} · {}";
 "Vertrauen" = "भरोसा करें";
 "Vertrauen entziehen" = "भरोसा वापस लें";
 "Vertrauen vom iPhone entziehen" = "iPhone से दिया गया भरोसा वापस लें";
 "Vertraut" = "भरोसेमंद";
 "Verwaltet" = "प्रबंधित";
+"Verwenden" = "इस्तेमाल करें";
 "Verwerfen" = "त्यागें";
 "Verwerfen fehlgeschlagen" = "त्यागना विफल रहा";
 "Verwerfen rückgängig" = "त्यागे गए बदलाव वापस लाएँ";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "आपने अस्वीकार किया।";
 "Von keinem Test ausgeführt" = "किसी टेस्ट ने नहीं चलाया";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "किसी टेस्ट ने नहीं चलाया; तब से फ़ाइल बदल गई है";
+"Von {}" = "लेखक : {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "{} से साइन आउट करें? सभी टैब में चल रहे सेशन समाप्त हो जाएँगे।";
 "Vor dem Schließen laufender Programme fragen" = "चल रहे प्रोग्राम बंद करने से पहले पूछें";
 "Voreinstellung" = "डिफ़ॉल्ट";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "अधिक एलिमेंट";
 "Weitere Ordner" = "अन्य फ़ोल्डर";
 "Weitere anzeigen ({})" = "और दिखाएँ ({})";
+"Weitere laden …" = "और पाएँ…";
 "Weitere {} Zeilen zeigen" = "{} और पंक्तियाँ दिखाएँ";
 "Weitersuchen" = "अगला ढूँढें";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "यह साफ़ नहीं है कि किस प्रदाता से साइन आउट करना है। टर्मिनल में “opencode auth logout” से साइन आउट करें।";
@@ -1768,7 +1849,8 @@
 "Wird aktualisiert …" = "अपडेट हो रहा है…";
 "Wird ausgeführt …" = "चल रहा है…";
 "Wird fortgesetzt …" = "जारी रखा जा रहा है…";
-"Wird gesucht …" = "खोज रहा है …";
+"Wird gesucht …" = "खोज जारी है…";
+"Wird nicht verwendet: {}" = "इस्तेमाल नहीं होता : {}";
 "Wirkung" = "प्रभाव";
 "Wo arbeitet der neue Arbeitsbereich?" = "नया वर्कस्पेस कहाँ काम करेगा?";
 "Wochenlimit" = "साप्ताहिक सीमा";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "वर्कट्री";
 "Wort des Vorschlags übernehmen" = "सुझाव का शब्द स्वीकार करें";
 "Wählbar in der config.toml" = "config.toml में चुना जा सकता है";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "एक्सटेंशन का फ़ोल्डर चुनें। उसमें “extension.toml” फ़ाइल होती है।";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "iCloud Drive में एक फ़ोल्डर चुनें, जिसे आपके Mac सिंक के लिए शेयर करते हैं।";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "फ़ील्ड में “पासवर्ड” से कोई साइन इन चुनें; ऐप उसे पेज के फ़ॉर्म में भरता है और अपने पास नहीं रखता।";
 "Zeichensatz laut .editorconfig: {}" = ".editorconfig के अनुसार कैरेक्टर सेट : {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "सभी प्रोजेक्ट";
 "angehalten" = "रुका हुआ";
 "angehalten bei {} %" = "{} % पर रुका हुआ";
+"auch in {}" = "{} में भी";
 "auf der Platte" = "डिस्क पर";
 "automatisch" = "स्वचालित";
 "außerhalb" = "बाहर";
 "bearbeitet" = "संपादित";
 "beendet" = "समाप्त";
+"beschädigt" = "क्षतिग्रस्त";
 "braucht Aufmerksamkeit" = "ध्यान देने की ज़रूरत है";
 "claude hat ohne Antwort aufgehört." = "claude बिना जवाब दिए रुक गया।";
 "claude im Terminal anmelden" = "टर्मिनल में claude से साइन इन करें";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "fn के लिए ऐक्सेसिबिलिटी की अनुमति चाहिए; पहले डिक्टेशन के बाद macOS इसके लिए पूछेगा।";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "fn दबाकर रखें और बोलें; दो बार टैप करने पर हैंड्स-फ़्री डिक्टेशन होता है।";
 "fn-Taste:" = "fn कुंजी :";
+"führt Code aus" = "कोड चलाता है";
 "gelöscht" = "डिलीट किया गया";
 "gerade eben" = "अभी-अभी";
 "geschlossen" = "बंद";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (इंस्टॉल नहीं है)  →";
 "{} % Kontext" = "{}% कॉन्टेक्स्ट";
 "{} % erledigt" = "{} % पूरा";
+"{} % – Abbrechen" = "{}% – रद्द करें";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (बेस ↔ हमारा, उनका)";
 "{} (Platte ↔ Editor)" = "{} (डिस्क ↔ एडिटर)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{} फ़ाइलें बदली गईं।";
 "{} Dateien haben ungesicherte Änderungen." = "{} फ़ाइलों में बिना सहेजे गए बदलाव हैं।";
 "{} Dateien wiederhergestellt, {} entfernt." = "{} फ़ाइलें पुनर्स्थापित की गईं, {} हटाई गईं।";
+"{} Downloads" = "{} डाउनलोड";
 "{} Installationen" = "{} इंस्टॉल";
 "{} Kommentare sind noch nicht gesendet." = "{} टिप्पणियाँ अभी भेजी नहीं गई हैं।";
 "{} Konflikte sind noch offen." = "{} कॉन्फ़्लिक्ट अभी बाकी हैं।";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "{} का काम पूरा हो गया।";
 "{} ist leer." = "{} खाली है।";
 "{} ist mehrfach belegt: {}" = "{} एक से अधिक बार असाइन है: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "{} तक पहुँचा नहीं जा सकता। यह पिछली बार लोड की गई सूची है।";
 "{} ist nicht gestartet" = "{} शुरू नहीं हुआ";
 "{} ist nicht installiert" = "{} इंस्टॉल नहीं है";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} पढ़ी नहीं जा सकती और जैसी है वैसी ही रहती है, ताकि कोई इंस्टॉल किया गया संस्करण न खोए।";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "{} केवल उन फ़ोल्डरों में शुरू होता है जिन पर आप भरोसा करते हैं। इस फ़ोल्डर पर पूरी तरह भरोसा नहीं किया जा सकता, क्योंकि इसमें एक प्रोजेक्ट से कहीं अधिक है; प्रोजेक्ट फ़ोल्डर को ही खोलें।";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "{} केवल उन फ़ोल्डरों में शुरू होता है जिन पर आप भरोसा करते हैं, क्योंकि एजेंट कमांड चलाते हैं और प्रोजेक्ट के नियम पढ़ते हैं।";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "{} केवल भरोसेमंद वर्कस्पेस में शुरू होता है।";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "{} इसे अब भी इस्तेमाल करता है, इसलिए यह वहाँ बना रहता है।";
 "{} von {}" = "{} / {}";
 "{} von {} Tokens" = "{} / {} टोकन";
 "{} von {} Tokens · {}" = "{} / {} टोकन · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "“codex” क्लिपबोर्ड पर है।";
 "„{}“" = "“{}”";
 "„{}“ auf dem Server löschen?" = "सर्वर पर “{}” डिलीट करें?";
+"„{}“ entfernen?" = "“{}” हटाएँ?";
 "„{}“ enthält noch Konfliktmarken." = "“{}” में अब भी कॉन्फ़्लिक्ट मार्कर हैं।";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "“{}” इंस्टॉल करने के लिए यह कमांड चलाता है। अनुमति दें?";
 "„{}“ geladen" = "“{}” डाउनलोड हुआ";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "“{}” ने अभी तक कोई आउटपुट नहीं दिया।";
 "„{}“ hat ungesicherte Änderungen." = "“{}” में बिना सहेजे गए बदलाव हैं।";
 "„{}“ in den Papierkorb legen?" = "“{}” को ट्रैश में ले जाएँ?";
+"„{}“ ist auf diesem Mac nicht installiert." = "“{}” इस Mac पर इंस्टॉल नहीं है।";
 "„{}“ ist kein gültiger Branch-Name." = "“{}” मान्य ब्रांच नाम नहीं है।";
 "„{}“ ist keine Variable wie NAME=Wert." = "“{}” NAME=मान जैसा कोई वेरिएबल नहीं है।";
 "„{}“ ist keine Zahl von {} bis {}." = "“{}” {} से {} तक की कोई संख्या नहीं है।";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "इस बीच “{}” को एडिटर के बाहर बदला गया है।";
 "„{}“ wurde nicht angelegt." = "“{}” नहीं बनाया जा सका।";
 "„{}“ wurde nicht gelöscht." = "“{}” डिलीट नहीं हुआ।";
+"„{}“ wurde nicht installiert. {}" = "“{}” इंस्टॉल नहीं हुआ। {}";
 "„{}“ wurde nicht umbenannt." = "“{}” का नाम नहीं बदला जा सका।";
 "„{}“ übernehmen?" = "“{}” शामिल करें?";
 "„{}“: alle Git-Konflikte entschieden" = "“{}” : सभी Git कॉन्फ़्लिक्ट तय हो गए";

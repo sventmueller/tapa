@@ -6,12 +6,14 @@ use term_config::{Document, DocumentError};
 use toml_edit::{ArrayOfTables, DocumentMut, InlineTable, Item, Key, Table, Value};
 
 /// Settings that stay on each Mac, with everything below them: the iPhone link, the size of new windows, which fits
-/// this Mac's screen, and the microphone, which is this Mac's device.
+/// this Mac's screen, the transparency, which its wallpaper decides, and the microphone, which is this Mac's device.
 const PER_MAC: &[&[&str]] = &[
     &["version"],
     &["iphone"],
     &["window", "columns"],
     &["window", "rows"],
+    &["look", "transparency"],
+    &["look", "content_transparency"],
     &["dictation", "microphone"],
     &["dictation", "microphone_name"],
 ];
@@ -290,6 +292,8 @@ mod tests {
             "iphone.enabled",
             "window.columns",
             "window.rows",
+            "look.transparency",
+            "look.content_transparency",
             "dictation.microphone",
             "dictation.microphone_name",
             "not a key",

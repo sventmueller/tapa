@@ -66,7 +66,9 @@
 "Aktivität" = "Tevékenység";
 "Aktualisiere die App auf dem iPhone, um Anfragen zu beantworten." = "Frissítsd az appot az iPhone-on, hogy válaszolhass a kérésekre.";
 "Aktualisieren" = "Frissítés";
+"Aktualisiert wird nur, wenn du es auslöst." = "A bővítmények csak akkor frissülnek, ha Ön kéri.";
 "Alle Fenster zusammenführen" = "Összes ablak egyesítése";
+"Alle Inhalte" = "Minden tartalom";
 "Alle Konflikte gelöst. Fertig schließt das Anwenden ab." = "Minden ütközés feloldva. A „Kész” befejezi a stash alkalmazását.";
 "Alle Konflikte gelöst. Fortsetzen schließt den Vorgang ab." = "Minden ütközés feloldva. A Folytatás befejezi a műveletet.";
 "Alle Tabs einblenden" = "Összes lap megjelenítése";
@@ -153,6 +155,7 @@
 "Auf dem Server ausführen" = "Futtatás a szerveren";
 "Auf dem Server ausführen …" = "Futtatás a szerveren…";
 "Auf dem Server ausführen?" = "Futtatás a szerveren?";
+"Auf diesem Mac fehlt Git." = "A Git hiányzik erről a Macről.";
 "Auf dieser Adresse antwortet kein Server. Läuft der Dev-Server?" = "Ezen a címen nem válaszol szerver. Fut a fejlesztői szerver?";
 "Auf dieser Seite gibt es kein Anmeldeformular, oder sie hat inzwischen gewechselt." = "Ezen az oldalon nincs bejelentkezési űrlap, vagy időközben megváltozott.";
 "Auf {}" = "Ág: {}";
@@ -166,9 +169,15 @@
 "Aufwand" = "Gondolkodási mélység";
 "Aufzählung" = "Felsorolásjeles lista";
 "Aus" = "Ki";
+"Aus Git-Adresse installieren" = "Telepítés Git-címről";
+"Aus Git-Adresse installieren …" = "Telepítés Git-címről…";
+"Aus Ordner installieren …" = "Telepítés mappából…";
 "Aus dem Archiv holen" = "Visszahozás az archívumból";
+"Aus der Galerie" = "A galériából";
 "Aus der Warteschlange nehmen" = "Eltávolítás a sorból";
+"Aus {}" = "Forrás: {}";
 "Aus {} Unterhaltungen gelernt." = "{} beszélgetésből tanult.";
+"Aus {}, Stand {}" = "Forrás: {}, revízió: {}";
 "Ausblenden, wenn es den Fokus verliert" = "Elrejtés, ha elveszti a fókuszt";
 "Ausfüllen" = "Kitöltés";
 "Ausgabe ausklappen" = "Kimenet kibontása";
@@ -185,14 +194,17 @@
 "Ausgeschaltet zeigt die Zeile keinen Stift, und umbenannt wird nur über das Kontextmenü der Zeile." = "Kikapcsolva a sor nem mutat ceruzát, és átnevezni csak a sor helyi menüjéből lehet.";
 "Ausschneiden" = "Kivágás";
 "Ausschnitt schließen" = "Részlet bezárása";
+"Aussehen:" = "Stílus:";
 "Auswahl" = "Szűrő";
 "Auswahl anhängen" = "Kijelölés csatolása";
 "Auswahl mit der Tastatur" = "Kijelölés billentyűzettel";
 "Auswahl sofort kopieren" = "Kijelölés azonnali másolása";
 "Auswahl: {}" = "Kijelölés: {}";
 "Auto" = "Automatikus";
+"Automatisch" = "Automatikus";
 "Automatische Prüfung" = "Automatikus ellenőrzés";
 "Automatisches Gedächtnis" = "Automatikus memória";
+"Autor unbekannt" = "Ismeretlen szerző";
 "Basis" = "Alap";
 "Basis zeigen" = "Alap megjelenítése";
 "Basis-Branch" = "Alapág";
@@ -214,6 +226,7 @@
 "Befund des Prüfers" = "Az ellenőr megállapítása";
 "Beginnt eine neue Sitzung in einem neuen Tab" = "Új munkamenetet indít egy új lapon";
 "Bei GitHub anmelden" = "Bejelentkezés a GitHubra";
+"Bei diesem Theme wirken höchstens {} %, sonst wäre der Text schlecht lesbar." = "Ennél a témánál legfeljebb {}% érvényesül, különben a szöveg nehezen lenne olvasható.";
 "Bei einem Entwicklungsserver kannst du dem Zertifikat bis zum Beenden der App vertrauen." = "Fejlesztői szerver esetén megbízhat a tanúsítványban, amíg ki nem lép az appból.";
 "Bei {} angemeldet." = "Bejelentkezve: {}.";
 "Beide" = "Mindkettő";
@@ -235,6 +248,7 @@
 "Bereit · {}" = "Kész · {}";
 "Bericht senden?" = "Elküldi a jelentést?";
 "Beschreibung" = "Leírás";
+"Beschädigt" = "Sérült";
 "Bild" = "Kép";
 "Bild auswählen, das in das Dokument eingefügt wird." = "Válassza ki a dokumentumba beszúrandó képet.";
 "Bild einfügen" = "Kép beszúrása";
@@ -242,6 +256,8 @@
 "Bild: {}" = "Kép: {}";
 "Bilder aus dem Netz laden" = "Képek betöltése a webről";
 "Binärdatei: Ihre Unterschiede lassen sich nicht als Text zeigen." = "Bináris fájl: a különbségei nem jeleníthetők meg szövegként.";
+"Bis dahin gelten die eigenen Symbole." = "Addig az app saját ikonjai láthatók.";
+"Bis dahin gilt „Nativ“." = "Addig a „Natív” érvényes.";
 "Bisher" = "Jelenlegi szöveg";
 "Blame" = "Blame";
 "Blame am Zeilenende" = "Blame a sor végén";
@@ -256,6 +272,7 @@
 "Branch und Worktrees" = "Ág és munkafák";
 "Branch wechseln oder anlegen" = "Ág váltása vagy létrehozása";
 "Branch wird gewechselt …" = "Ág váltása…";
+"Braucht neuere App" = "Újabb app szükséges";
 "Breite: {}" = "Szélesség: {}";
 "Browser" = "Böngésző";
 "Browser: {}" = "Böngésző: {}";
@@ -284,6 +301,7 @@
 "Code auf den Stand vor dieser Nachricht" = "Kód visszaállítása az üzenet előtti állapotra";
 "Code kopieren und öffnen" = "Kód másolása és megnyitás";
 "Code zurückgespult" = "Kód visszatekerve";
+"Code, Chat und Terminal" = "Kód, csevegés és terminál";
 "Codeblock" = "Kódblokk";
 "Codex braucht eine Anmeldung. Melde dich im Terminal mit „codex login“ an." = "A Codexnek bejelentkezés kell. Jelentkezzen be a terminálban a „codex login” paranccsal.";
 "Codex hat keine Ausgabestile mehr." = "A Codexnek már nincsenek kimeneti stílusai.";
@@ -320,6 +338,7 @@
 "Copilot: {} hat kein Copilot-Abo" = "Copilot: {} nem rendelkezik Copilot-előfizetéssel";
 "Cursor" = "Kurzor";
 "Dafür fehlt die Berechtigung." = "Ehhez nincs jogosultság.";
+"Dafür gibt es keine Erweiterung." = "Ehhez nincs bővítmény.";
 "Damit er weiterläuft, führe dort einmal „loginctl enable-linger“ aus." = "Hogy tovább fusson, futtassa ott egyszer a „loginctl enable-linger” parancsot.";
 "Daneben öffnen" = "Megnyitás mellette";
 "Darstellung" = "Nézet";
@@ -338,6 +357,7 @@
 "Das Modell hat die Antwort verweigert ({})." = "A modell megtagadta a választ ({}).";
 "Das Modell hat die Antwort verweigert." = "A modell megtagadta a választ.";
 "Das Modell hat keine Nachricht geschrieben." = "A modell nem írt üzenetet.";
+"Das Paket wurde aus Sicherheitsgründen abgelehnt: {}" = "A csomagot biztonsági okból elutasítottuk: {}";
 "Das Programm hat sich beim Start beendet: {}" = "A program indítás közben leállt: {}";
 "Das Programm hat sich ohne Meldung beendet." = "A program üzenet nélkül leállt.";
 "Das Programm ist nicht installiert." = "A program nincs telepítve.";
@@ -355,6 +375,7 @@
 "Das Zertifikat von {} ist ungültig oder nicht vertrauenswürdig, deshalb lädt die Seite nicht." = "A(z) {} tanúsítványa érvénytelen vagy nem megbízható, ezért az oldal nem töltődik be.";
 "Das ist ein Ordner, keine Datei." = "Ez egy mappa, nem fájl.";
 "Das ist kein Schlüssel von OpenAI (sk-…) oder Groq (gsk_…)." = "Ez nem OpenAI-kulcs (sk-…) és nem Groq-kulcs (gsk_…).";
+"Das ist keine Git-Adresse, die sich laden lässt." = "Ez nem letölthető Git-cím.";
 "Das kann der Vim-Modus nicht" = "A Vim mód erre nem képes";
 "Das kann diese App auf dem Mac nicht." = "Ez a Macen futó app erre nem képes.";
 "Das kann eine Weile dauern." = "Ez eltarthat egy ideig.";
@@ -376,8 +397,10 @@
 "Dateien: {}" = "Fájlok: {}";
 "Dateiliste:" = "Fájllista:";
 "Dateinamen, die dieser Mac nicht unterscheidet" = "Fájlnevek, amelyeket ez a Mac nem különböztet meg";
+"Dateisymbole" = "Fájlikonok";
 "Debug-Adapter" = "Hibakereső adapter";
 "Debuggen" = "Hibakeresés";
+"Debugger" = "Hibakeresők";
 "Deine Nachricht: {}" = "Az Ön üzenete: {}";
 "Deine Änderungen behalten" = "Saját módosítások megtartása";
 "Dem Ordner ist auf dem Mac noch nicht vertraut." = "A mappában még nem bíznak meg a Mac gépen.";
@@ -481,6 +504,7 @@
 "Der Server führt diese Sitzung nicht mehr." = "A szerver már nem futtatja ezt a munkamenetet.";
 "Der Server hat zu lange nicht geantwortet." = "A szerver túl sokáig nem válaszolt.";
 "Der Server ist nicht erreichbar." = "A szerver nem érhető el.";
+"Der Server ist nicht erreichbar: {}" = "A szerver nem érhető el: {}";
 "Der Server kennt diesen Befehl nicht. Aktualisiere den Server." = "A szerver nem ismeri ezt a parancsot. Frissítse a szervert.";
 "Der Server spricht eine andere Protokollversion als diese App." = "A szerver más protokollverziót használ, mint ez az app.";
 "Der Stand hat sich auf dem Mac geändert. Bitte neu laden." = "Az állapot megváltozott a Mac gépen. Kérjük, töltse újra.";
@@ -523,6 +547,7 @@
 "Die Arbeit von {} kommt nach {}. Was der Thread nicht committet hat, committet die App vorher auf seinem Branch. Konflikte löst du danach wie bei jedem Merge." = "A(z) {} munkája ide kerül: {}. Amit a szál nem commitolt, azt az app előbb commitolja az ágán. Az ütközéseket utána úgy oldja fel, mint bármely összefésülésnél.";
 "Die Aufnahme hat ihre Höchstdauer erreicht." = "A felvétel elérte a maximális hosszát.";
 "Die Ausgabe ließ sich nicht sichern: {}" = "A kimenet nem menthető: {}";
+"Die Beschreibung der Erweiterung ist nicht lesbar: {}" = "A bővítmény leírása nem olvasható: {}";
 "Die Beschreibung ist leer." = "A leírás üres.";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac schon" = "a ChatGPT alkalmazás vagy egy másik Codex-kliens már használja a Remote Controlt ezen a Macen";
 "Die ChatGPT-App oder ein anderer Codex-Client nutzt Remote Control auf diesem Mac, und OpenAI lässt je Mac nur eine Verbindung zu. Beende die ChatGPT-App oder schalte Remote Control dort aus; Codex verbindet sich danach von selbst." = "A ChatGPT alkalmazás vagy egy másik Codex-kliens használja a Remote Controlt ezen a Macen, és az OpenAI Macenként csak egy kapcsolatot enged. Lépjen ki a ChatGPT alkalmazásból, vagy kapcsolja ki benne a Remote Controlt; a Codex ezután magától csatlakozik.";
@@ -562,6 +587,7 @@
 "Die Datei schreibt ihre Profile nicht als [[profile]]-Tabellen; bitte im Texteditor ändern." = "A fájl nem [[profile]] táblákként írja a profiljait; módosítsa őket szövegszerkesztőben.";
 "Die Datei stammt von einer neueren Version und bleibt unverändert." = "A fájl egy újabb verzióból származik, és változatlan marad.";
 "Die Datei wurde inzwischen außerhalb geändert." = "A fájl időközben máshol módosult.";
+"Die Dateien wurden nach dem Installieren verändert. Entferne die Erweiterung und installiere sie neu." = "A fájlok a telepítés után megváltoztak. Távolítsa el a bővítményt, és telepítse újra.";
 "Die Eingabe des Modells war kein gültiges JSON." = "A modell bemenete nem érvényes JSON volt.";
 "Die Einstellung ließ sich nicht sichern." = "A beállítás nem menthető.";
 "Die Einstellungsdatei ist kein gültiges TOML und bleibt, wie sie ist: {}" = "A beállításfájl nem érvényes TOML, és változatlan marad: {}";
@@ -575,6 +601,9 @@
 "Die Kodierung der Datei ist unbekannt; sie wird nie gesichert." = "A fájl kódolása ismeretlen, ezért sosem lesz mentve.";
 "Die Kopie von {} hält an" = "{} másolata szünetel";
 "Die Liste ist unvollständig oder veraltet. {}" = "A lista hiányos vagy elavult. {}";
+"Die Liste kommt von {} und zeigt die {} beliebtesten. Die Suche findet weitere." = "A lista innen származik: {}. A(z) {} legnépszerűbbet mutatja. Kereséssel továbbiak is találhatók.";
+"Die Liste kommt von {}." = "A lista innen származik: {}.";
+"Die Liste wird geladen …" = "Lista betöltése…";
 "Die Längengrenze der Antwort hat die Eingabe abgeschnitten; nichts lief." = "A válasz hosszkorlátja levágta a bemenetet; semmi sem futott le.";
 "Die Nachricht ließ sich auf diesem Mac nicht sichern, deshalb ging sie nicht hinaus. Prüfe den freien Speicherplatz und sende sie noch einmal." = "Az üzenetet nem sikerült menteni ezen a Macen, ezért nem lett elküldve. Ellenőrizze a szabad helyet, és küldje el újra az üzenetet.";
 "Die Pipeline ist fehlgeschlagen." = "A pipeline sikertelen volt.";
@@ -628,8 +657,13 @@
 "Diese Datei hat sehr lange Zeilen und ist deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Ebben a fájlban nagyon hosszú sorok vannak, ezért csak olvashatóként nyílt meg, szintaxiskiemelés, összecsukás és nyelvi szerver nélkül.";
 "Diese Datei ist sehr groß und deshalb schreibgeschützt geöffnet, ohne Syntaxhervorhebung, Einklappen und Sprachserver." = "Ez a fájl nagyon nagy, ezért csak olvashatóként nyílt meg, szintaxiskiemelés, összecsukás és nyelvi szerver nélkül.";
 "Diese Dateien unterscheiden sich nur in Groß- und Kleinschreibung oder in der Unicode-Form und fehlen deshalb in der Kopie: {}" = "Ezek a fájlok csak kis- és nagybetűkben vagy Unicode-formában különböznek, ezért hiányoznak a másolatból: {}";
+"Diese Erweiterung braucht eine neuere Version der App." = "Ehhez a bővítményhez az app újabb verziója szükséges.";
+"Diese Erweiterung enthält nichts, was sich hier verwenden lässt." = "Ez a bővítmény semmit sem tartalmaz, ami itt használható lenne.";
+"Diese Erweiterung enthält nur Inhalte, die hier nicht verwendet werden: {}." = "Ez a bővítmény csak olyan tartalmat tartalmaz, amelyet itt nem használunk: {}.";
+"Diese Erweiterung ist nicht mehr installiert." = "Ez a bővítmény már nincs telepítve.";
 "Diese OpenCode-Version kann das nicht." = "Az OpenCode ezen verziója erre nem képes.";
 "Diese Programme laufen noch und werden beendet: {}" = "Ezek a programok még futnak, és leállnak: {}";
+"Diese Quelle enthält nur den Quelltext. Installiere die Erweiterung aus der Galerie." = "Ez a forrás csak a forráskódot tartalmazza. Telepítse a bővítményt a galériából.";
 "Diese Regel lässt sich hier nicht ändern." = "Ez a szabály itt nem módosítható.";
 "Diese Sitzung hat noch keine Hintergrundprozesse gestartet" = "Ez a munkamenet még nem indított háttérfolyamatot";
 "Diese Sitzung hat noch keine Subagenten gestartet" = "Ez a munkamenet még nem indított alügynököt";
@@ -656,6 +690,7 @@
 "Diktat" = "Diktálás";
 "Diktat beenden" = "Diktálás befejezése";
 "Diktat starten" = "Diktálás indítása";
+"Dokumentation" = "Dokumentáció";
 "Doppelklick zum Umbenennen" = "Átnevezés dupla kattintással";
 "Dort fehlen {} Dateien; die Kopie löscht sie erst, wenn du es bestätigst." = "Ott {} fájl hiányzik; a másolat csak akkor törli őket, ha megerősíti.";
 "Dort gibt es keinen Papierkorb; das Löschen lässt sich nicht widerrufen." = "Ott nincs kuka; a törlés nem vonható vissza.";
@@ -666,6 +701,7 @@
 "Du hast seitdem {} Dateien selbst geändert. Setze auf dem Mac zurück, um sie zu behalten oder zu überschreiben." = "Azóta {} fájlt módosított saját maga. Állítsa vissza a Mac gépen, hogy megtartsa vagy felülírja őket.";
 "Dunkel" = "Sötét";
 "Dunkel:" = "Sötét:";
+"Dunkles Theme:" = "Sötét téma:";
 "Durch „{}“. In geöffneten Dateien nimmt ⌘Z das zurück, die übrigen werden gleich gesichert." = "Erre: „{}”. A megnyitott fájlokban a ⌘Z visszavonja, a többi azonnal mentésre kerül.";
 "Durchgesehen" = "Átnézve";
 "Durchgestrichen" = "Áthúzás";
@@ -684,6 +720,7 @@
 "Eigene Agenten" = "Saját ügynökök";
 "Eigene Anweisungen" = "Saját utasítások";
 "Eigene Farben" = "Saját színek";
+"Eigene Lizenz, siehe {}" = "Saját licenc, lásd: {}";
 "Eigene Nachrichten" = "Saját üzenetek";
 "Eigene Schrift" = "Saját betűtípus";
 "Eigener Agent" = "Beépített ügynök";
@@ -715,6 +752,7 @@
 "Eine Fassung entsteht bei jedem Sichern und bevor ein anderes Programm die Datei ändert." = "Változat minden mentéskor keletkezik, és mielőtt egy másik program módosítja a fájlt.";
 "Eine Frage nebenbei, die nicht in die Unterhaltung kommt" = "Közbevetett kérdés, amely kimarad a beszélgetésből";
 "Eine Frage nebenbei: Der Agent antwortet hier, und weder Frage noch Antwort kommen in die Unterhaltung." = "Közbevetett kérdés: az ügynök itt válaszol, és sem a kérdés, sem a válasz nem kerül be a beszélgetésbe.";
+"Eine andere App ändert gerade die Erweiterungen. Versuch es gleich noch einmal." = "Egy másik app éppen módosítja a bővítményeket. Próbálja újra egy kicsit később.";
 "Eine neuere Version ist da." = "Újabb verzió érhető el.";
 "Einen Fehler oder eine Idee an Anthropic melden" = "Hiba vagy ötlet jelentése az Anthropicnak";
 "Einen Fehler oder eine Idee an OpenAI melden" = "Hiba vagy ötlet jelentése az OpenAI-nak";
@@ -736,6 +774,7 @@
 "Einklappen" = "Összecsukás";
 "Einmal erlauben" = "Engedélyezés egyszer";
 "Einrückung für diese Datei ändern" = "A fájl behúzásának módosítása";
+"Einschalten" = "Bekapcsolás";
 "Einsetzen" = "Beillesztés";
 "Einstellungen" = "Beállítások";
 "Einstellungen des Agenten" = "Ügynök beállításai";
@@ -748,10 +787,12 @@
 "Einstellungsdateien" = "Beállításfájlok";
 "Einstellungsquellen" = "Beállítások forrásai";
 "Ende" = "Vége";
+"Entdecken" = "Felfedezés";
 "Entfernen" = "Eltávolítás";
 "Entfernen …" = "Eltávolítás…";
 "Entfernter Arbeitsbereich" = "Távoli munkaterület";
 "Entfernter Rechner …" = "Távoli számítógép…";
+"Enthält: {}" = "Tartalma: {}";
 "Entscheidung" = "Döntés";
 "Entschieden" = "Eldöntve";
 "Er beginnt bei Commit {}, und Git wechselt gleich zu ihm." = "A(z) {} commitból indul, és a Git azonnal átvált rá.";
@@ -760,8 +801,10 @@
 "Erbt von:" = "Örököl innen:";
 "Ereignis" = "Esemény";
 "Erlauben" = "Engedélyezés";
+"Erlaubnis widerrufen" = "Engedély visszavonása";
 "Erlaubt Änderungen und sichere Befehle und fragt vor Unumkehrbarem." = "Engedélyezi a módosításokat és a biztonságos parancsokat, és visszafordíthatatlan lépések előtt rákérdez.";
 "Ermöglicht Prompt-Sprünge, Befehlsblöcke und den Ordner neuer Sitzungen." = "Lehetővé teszi a promptok közti ugrást, a parancsblokkokat és az új munkamenetek mappáját.";
+"Erneut fragen" = "Újbóli kérdezés";
 "Erneut versuchen" = "Újra";
 "Erreicht" = "Elérve";
 "Erscheinungsbild:" = "Megjelenés:";
@@ -769,6 +812,9 @@
 "Ersetzt durch – vor dem Erlauben änderbar" = "Csere erre – engedélyezés előtt módosítható";
 "Erst wenn der Agent fertig ist." = "Csak ha az ügynök elkészült.";
 "Erst wenn {} fertig ist" = "Csak ha a(z) {} elkészült";
+"Erwartet wird eine Adresse wie https://github.com/name/projekt." = "Egy ilyen cím szükséges: https://github.com/name/projekt.";
+"Erweiterungen" = "Bővítmények";
+"Erweiterungen suchen" = "Bővítmények keresése";
 "Es gibt dort schon eine Datei dieses Namens." = "Már létezik ott ilyen nevű fájl.";
 "Es gibt kein Profil „{}“." = "Nincs „{}” nevű profil.";
 "Es gibt keine Änderungen, aus denen eine Nachricht entstehen könnte." = "Nincsenek módosítások, amelyekről üzenetet lehetne írni.";
@@ -842,6 +888,8 @@
 "Geerbt von „{}“" = "Örökölve a(z) „{}” profilból";
 "Geerbt: {}" = "Örökölt: {}";
 "Gehe zu Zeile" = "Ugrás sorra";
+"Geladen wird der neueste Stand des Projekts. Ein Paket ohne geprüfte Quelle kann eigenen Code mitbringen." = "A projekt legújabb állapota töltődik le. Ellenőrzött forrás nélküli csomag saját kódot is tartalmazhat.";
+"Geliefert wurde {} statt {}. Es wurde nichts installiert." = "Ez érkezett: {}, pedig ezt vártuk: {}. Semmi sem lett telepítve.";
 "Gelöscht und vorgemerkt" = "Törölve és előkészítve";
 "Gelöscht, nicht vorgemerkt" = "Törölve, nincs előkészítve";
 "Gerade ist kein Dateizugriff möglich. Deine Änderungen sind nicht gesichert und bleiben im Editor." = "Jelenleg nem lehet hozzáférni a fájlokhoz. A módosításai nincsenek mentve, és a szerkesztőben maradnak.";
@@ -865,6 +913,7 @@
 "Gilt bis zum Ende dieser Sitzung." = "A munkamenet végéig érvényes.";
 "Gilt für" = "Vonatkozik";
 "Gilt für {}" = "Erre vonatkozik: {}";
+"Gilt mit dem Aussehen „Nativ“; ein Theme bringt seine eigenen Terminalfarben mit." = "A „Natív” stílusnál érvényes; a témák saját terminálszíneket hoznak magukkal.";
 "Git" = "Git";
 "Git ein-/ausblenden" = "Git megjelenítése/elrejtése";
 "Git fehlt" = "Hiányzik a Git";
@@ -878,6 +927,7 @@
 "Git lehnt das Repository ab, weil es einem anderen Benutzer gehört (safe.directory)." = "A Git elutasítja a tárolót, mert egy másik felhasználó a tulajdonosa (safe.directory).";
 "Git läuft dann auf dem Server, mit der Konfiguration und den Hooks des Projekts dort. Erlaube das nur für einen Server und Ordner, denen du vertraust; ein anderer fragt erneut." = "A Git ekkor a szerveren fut, a projekt ottani konfigurációjával és hookjaival. Csak olyan szerver és mappa esetén engedélyezze, amelyben megbízik; bármely más újra rákérdez.";
 "Git meldet einen Fehler" = "A Git hibát jelez";
+"Git meldet: {}" = "A Git ezt jelzi: {}";
 "Git startet erst, wenn du diesem Ordner vertraust." = "A Git csak akkor indul el, ha megbízik ebben a mappában.";
 "Git stellt den Stand von vor dem Anwenden wieder her; deine bisherigen Konfliktlösungen gehen verloren. Der Stash bleibt erhalten." = "A Git visszaállítja az alkalmazás előtti állapotot; az eddigi ütközésfeloldásai elvesznek. A stash megmarad.";
 "Git stellt den Stand von vorher wieder her; deine bisherigen Konfliktlösungen gehen verloren." = "A Git visszaállítja a korábbi állapotot; az eddigi ütközésfeloldások elvesznek.";
@@ -897,9 +947,13 @@
 "Handy koppeln" = "Telefon párosítása";
 "Handy koppeln …" = "Telefon párosítása…";
 "Header" = "Fejlécek";
+"Hebt blassen Text und Symbole so weit an, bis sie sich gut lesen lassen." = "Felerősíti a halvány szöveget és ikonokat, amíg jól olvashatók nem lesznek.";
 "Hell" = "Világos";
 "Hell:" = "Világos:";
+"Helles Theme:" = "Világos téma:";
 "Hier erscheinen die Sitzungen der Agenten in diesem Ordner." = "Itt jelennek meg az ügynökök munkamenetei ebben a mappában.";
+"Hier ist noch keine Erweiterung installiert." = "Még nincs bővítmény telepítve.";
+"Hier liegt keine Erweiterung: Die Datei „extension.toml“ fehlt." = "Itt nincs bővítmény: az „extension.toml” fájl hiányzik.";
 "Hilfe" = "Súgó";
 "Hintergrund" = "Háttér";
 "Hintergrundprozesse dieser Sitzung" = "A munkamenet háttérfolyamatai";
@@ -926,6 +980,7 @@
 "Ignorieren" = "Mellőzés";
 "Ignorierte und versteckte Dateien zeigen" = "Mellőzött és rejtett fájlok megjelenítése";
 "Ihre" = "Övék";
+"Ihre Themes, Symbole und anderen Inhalte stehen danach nicht mehr zur Verfügung." = "A témái, ikonjai és egyéb tartalmai ezután nem lesznek elérhetők.";
 "Im Bereich {}: {}" = "{}. ablaktáblában: {}";
 "Im Browser öffnen" = "Megnyitás böngészőben";
 "Im Browser-Tab öffnen" = "Megnyitás böngészőlapon";
@@ -950,6 +1005,8 @@
 "In Splat öffnen" = "Megnyitás a Splatben";
 "In Standardbrowser öffnen" = "Megnyitás az alapértelmezett böngészőben";
 "In UTF-8 umwandeln (bisher {})" = "Átalakítás UTF-8-ra (jelenleg {})";
+"In den Bedienungshilfen von macOS ist „Kontrast erhöhen“ an, deshalb bleibt alles deckend." = "A macOS kisegítő lehetőségeinek beállításaiban be van kapcsolva a „Kontraszt növelése”, ezért minden átlátszatlan marad.";
+"In den Bedienungshilfen von macOS ist „Transparenz reduzieren“ an, deshalb bleibt alles deckend." = "A macOS kisegítő lehetőségeinek beállításaiban be van kapcsolva az „Átlátszóság csökkentése”, ezért minden átlátszatlan marad.";
 "In den Papierkorb legen" = "Áthelyezés a kukába";
 "In der Software Factory zeigen" = "Megjelenítés a Software Factoryban";
 "In die Eingabe übernehmen, ohne es auszuführen" = "Beírja a bevitelbe, futtatás nélkül";
@@ -961,6 +1018,7 @@
 "Inhaltsverzeichnis" = "Tartalomjegyzék";
 "Inlay-Hinweise" = "Beágyazott tippek";
 "Inlay-Hinweise für {}" = "Beágyazott tippek: {}";
+"Installation abbrechen" = "Telepítés megszakítása";
 "Installation fehlgeschlagen: {}" = "A telepítés nem sikerült: {}";
 "Installiere die Claude-Code-CLI, etwa mit „curl -fsSL https://claude.ai/install.sh | bash“, und versuche es dann erneut." = "Telepítse a Claude Code CLI-t, például ezzel: „curl -fsSL https://claude.ai/install.sh | bash”, majd próbálja újra.";
 "Installiere …" = "Telepítés…";
@@ -981,6 +1039,7 @@
 "Kein API-Schlüssel für {}. Trage ihn in den Einstellungen unter Diktat ein." = "Nincs API-kulcs ehhez: {}. Adja meg a Beállítások Diktálás részében.";
 "Kein Bild eingefügt: „{}“ läuft auf einem anderen Rechner, der den Pfad nicht kennt." = "Nincs beillesztett kép: „{}” egy másik számítógépen fut, amely nem ismeri az útvonalat.";
 "Kein Git-Repository" = "Nincs Git-tároló";
+"Kein Inhalt der Erweiterung ist lesbar: {}" = "A bővítmény tartalmából semmi sem olvasható: {}";
 "Kein Kürzel" = "Nincs billentyűparancs";
 "Kein Link kopiert" = "Nincs másolt hivatkozás";
 "Kein Modell" = "Nincs modell";
@@ -1079,6 +1138,7 @@
 "Links" = "Balra";
 "Links der Art „{}:“ öffnet das Terminal nicht." = "A terminál nem nyit meg „{}:” típusú hivatkozásokat.";
 "Liste" = "Lista";
+"Lizenz unbekannt" = "Ismeretlen licenc";
 "Lizenz: MIT oder Apache 2.0" = "Licenc: MIT vagy Apache 2.0";
 "Lockerungen der Sandbox für diesen Thread widerrufen" = "A homokozó lazításainak visszavonása ennél a szálnál";
 "Login-Shell" = "Bejelentkezési shell";
@@ -1141,6 +1201,7 @@
 "Mit der iPhone-App verbinden" = "Kapcsolódás az iPhone-apphoz";
 "Mit fn diktieren, solange Lowspeak nicht läuft" = "Diktálás az fn billentyűvel, amíg a Lowspeak nem fut";
 "Mit ihm laufen Terminals und Agenten auf dem Rechner weiter, wenn die Verbindung oder die App endet, und das iPhone erreicht ihn auch ohne Mac. Das Programm kommt in deinen Benutzerordner dort (~/.local/state) und startet bei Bedarf von selbst." = "Vele a terminálok és az ügynökök tovább futnak a gépen, ha a kapcsolat vagy az app véget ér, és az iPhone Mac nélkül is eléri. A program az ottani saját mappájába kerül (~/.local/state), és szükség esetén magától elindul.";
+"Mit macOS zwischen Hell und Dunkel wechseln" = "Váltás a világos és a sötét között a macOS-szel együtt";
 "Mit nicht versionierten Dateien" = "Nem követett fájlokkal együtt";
 "Mittel" = "Közepes";
 "Modell" = "Modell";
@@ -1165,6 +1226,7 @@
 "Name des ChatGPT-Abos" = "A ChatGPT-előfizetés neve";
 "Name des Claude-Abos" = "A Claude-előfizetés neve";
 "Name:" = "Név:";
+"Nativ" = "Natív";
 "Navigation" = "Navigáció";
 "Nein" = "Nem";
 "Neu" = "Új";
@@ -1346,6 +1408,7 @@
 "Projekt (.mcp.json)" = "Projekt (.mcp.json)";
 "Projekt bearbeiten" = "Projekt szerkesztése";
 "Projektplan" = "Projektterv";
+"Projektseite öffnen" = "Projektoldal megnyitása";
 "Prompts und Lesezeichen" = "Promptok és könyvjelzők";
 "Protokoll" = "Protokoll";
 "Prozesse" = "Folyamatok";
@@ -1424,6 +1487,7 @@
 "Schrift:" = "Betűtípus:";
 "Schriftgröße:" = "Betűméret:";
 "Schriftgrößen" = "Betűméretek";
+"Schwache Farben des Themes anheben" = "A téma halvány színeinek felerősítése";
 "Seine Änderungen gehen verloren. Das lässt sich nicht widerrufen." = "A módosításai elvesznek. Ez nem vonható vissza.";
 "Seit dem letzten Commit gelöscht" = "Az utolsó commit óta törölve";
 "Seit dem letzten Commit geändert" = "Az utolsó commit óta módosítva";
@@ -1437,6 +1501,7 @@
 "Seitenleiste ein-/ausblenden" = "Oldalsáv megjelenítése/elrejtése";
 "Seitenleiste einblenden" = "Oldalsáv megjelenítése";
 "Seitenleiste in neuen Fenstern zeigen" = "Oldalsáv megjelenítése új ablakokban";
+"Seitenleisten und Leisten" = "Oldalsávok és sávok";
 "Selbst eingeben …" = "Megadom magam…";
 "Senden" = "Küldés";
 "Senden …" = "Küldés…";
@@ -1481,6 +1546,8 @@
 "Sitzungs-ID" = "Munkamenet-azonosító";
 "Skills" = "Skillek";
 "Skills ein- und ausschalten" = "Skillek be- és kikapcsolása";
+"Slash-Befehle" = "Perjeles parancsok";
+"Snippets" = "Kódrészletek";
 "Software Factory" = "Software Factory";
 "Spalten" = "oszlop";
 "Spalten:" = "Oszlopok:";
@@ -1489,6 +1556,7 @@
 "Spezifikation zur Freigabe" = "Jóváhagyásra váró specifikáció";
 "Sprache" = "Nyelv";
 "Sprache:" = "Nyelv:";
+"Sprachen" = "Nyelvek";
 "Sprachserver" = "Nyelvi szerver";
 "Stabil" = "Stabil";
 "Stand" = "Állapot";
@@ -1529,6 +1597,7 @@
 "Suchen oder Adresse eingeben" = "Keresés vagy cím megadása";
 "Suchen …" = "Keresés…";
 "Suchmaschine:" = "Keresőmotor:";
+"Symbole:" = "Ikonok:";
 "Systemprompt" = "Rendszerprompt";
 "Systemwerkzeuge" = "Rendszereszközök";
 "Systemwerkzeuge bei Bedarf" = "Rendszereszközök igény szerint";
@@ -1551,6 +1620,7 @@
 "Terminal" = "Terminál";
 "Terminal leeren" = "Terminál kiürítése";
 "Terminal: {}" = "Terminál: {}";
+"Terminalfarben" = "Terminálszínek";
 "Terminals und Agenten laufen auf dem Rechner, den ssh so erreicht; die Dateien liest eine Kopie auf diesem Mac. Git und andere Programme des Projekts laufen dort, sobald du es erlaubst." = "A terminálok és az ügynökök azon a számítógépen futnak, amelyet az ssh így ér el; a fájlokat egy másolat olvassa ezen a Macen. A Git és a projekt többi programja ott fut, amint engedélyezi.";
 "Terminals und Agenten, die dort im Server laufen, enden. Seine Daten auf dem Rechner werden gelöscht, auch die Kopplung mit iCloud." = "Az ott a szerverben futó terminálok és ügynökök leállnak. Az adatai törlődnek a gépről, az iCloud-párosítással együtt.";
 "Test" = "Teszt";
@@ -1562,6 +1632,10 @@
 "Text von einer Webseite" = "Szöveg egy weboldalról";
 "Text von {}" = "Szöveg innen: {}";
 "Textmarker" = "Kiemelés";
+"Theme" = "Téma";
+"Theme:" = "Téma:";
+"Themes" = "Témák";
+"Themes aus der Galerie" = "Témák a galériából";
 "Thread öffnen" = "Szál megnyitása";
 "Tiefgestellt" = "Alsó index";
 "Tipp" = "Tipp";
@@ -1574,6 +1648,7 @@
 "Trag in den Einstellungen unter „Agent“ einen Anbieter mit Schlüssel ein und wähl ein Modell, oder richte Ollama oder LM Studio ein." = "A Beállítások „Ügynök” részében adjon meg egy szolgáltatót a kulcsával, és válasszon modellt, vagy állítsa be az Ollamát vagy az LM Studiót.";
 "Transkribiere …" = "Átírás…";
 "Transkription:" = "Átírás:";
+"Transparenz" = "Átlátszóság";
 "Trennen" = "Kapcsolat bontása";
 "Trennlinie" = "Elválasztóvonal";
 "Trennlinie nach links" = "Elválasztó balra";
@@ -1621,6 +1696,7 @@
 "VISUELL" = "VIZUÁLIS";
 "VISUELL BLOCK" = "VIZUÁLIS BLOKK";
 "VISUELL ZEILE" = "VIZUÁLIS SOR";
+"Veraltet" = "Elavult";
 "Verbieten" = "Tiltás";
 "Verbinde den Server im Browser und klicke danach hier auf „Neu verbinden“." = "Csatlakoztassa a szervert a böngészőben, majd kattintson itt az „Újracsatlakozás” gombra.";
 "Verbinde mit {} …" = "Kapcsolódás: {}…";
@@ -1651,12 +1727,15 @@
 "Version" = "Verzió";
 "Version von der Platte laden" = "A lemezen lévő változat betöltése";
 "Version {}" = "{} verzió";
+"Version {} braucht eine neuere App" = "A(z) {} verzióhoz újabb app szükséges";
+"Version {} verfügbar" = "A(z) {} verzió elérhető";
 "Version {} · {}" = "{} verzió · {}";
 "Vertrauen" = "Megbízom";
 "Vertrauen entziehen" = "Bizalom visszavonása";
 "Vertrauen vom iPhone entziehen" = "Az iPhone-ról adott bizalom visszavonása";
 "Vertraut" = "Megbízható";
 "Verwaltet" = "Felügyelt";
+"Verwenden" = "Használat";
 "Verwerfen" = "Elvetés";
 "Verwerfen fehlgeschlagen" = "Az elvetés sikertelen";
 "Verwerfen rückgängig" = "Elvetés visszavonása";
@@ -1684,6 +1763,7 @@
 "Von dir abgelehnt." = "Ön elutasította.";
 "Von keinem Test ausgeführt" = "Egyetlen teszt sem futtatta";
 "Von keinem Test ausgeführt; die Datei hat sich seither geändert" = "Egyetlen teszt sem futtatta; a fájl azóta megváltozott";
+"Von {}" = "Szerző: {}";
 "Von {} abmelden? Laufende Sitzungen in allen Tabs enden." = "Kijelentkezik innen: {}? A futó munkamenetek minden lapon véget érnek.";
 "Vor dem Schließen laufender Programme fragen" = "Kérdezzen a futó programok bezárása előtt";
 "Voreinstellung" = "Alapértelmezett";
@@ -1743,6 +1823,7 @@
 "Weitere Elemente" = "További elemek";
 "Weitere Ordner" = "További mappák";
 "Weitere anzeigen ({})" = "Továbbiak megjelenítése ({})";
+"Weitere laden …" = "Továbbiak letöltése…";
 "Weitere {} Zeilen zeigen" = "További {} sor megjelenítése";
 "Weitersuchen" = "Következő keresése";
 "Welcher Anbieter abgemeldet werden soll, ist unklar. Melde dich mit „opencode auth logout“ im Terminal ab." = "Nem egyértelmű, melyik szolgáltatótól kell kijelentkezni. Jelentkezzen ki az „opencode auth logout” paranccsal a Terminal alkalmazásban.";
@@ -1769,6 +1850,7 @@
 "Wird ausgeführt …" = "Futtatás…";
 "Wird fortgesetzt …" = "Folytatás…";
 "Wird gesucht …" = "Keresés …";
+"Wird nicht verwendet: {}" = "Nem használt: {}";
 "Wirkung" = "Hatás";
 "Wo arbeitet der neue Arbeitsbereich?" = "Hol dolgozik az új munkaterület?";
 "Wochenlimit" = "Heti korlát";
@@ -1783,6 +1865,7 @@
 "Worktrees" = "Munkafák";
 "Wort des Vorschlags übernehmen" = "Javaslat egy szavának elfogadása";
 "Wählbar in der config.toml" = "A config.toml fájlban választható";
+"Wähle den Ordner der Erweiterung. Er enthält die Datei „extension.toml“." = "Válassza ki a bővítmény mappáját. Ez tartalmazza az „extension.toml” fájlt.";
 "Wähle einen Ordner in iCloud Drive, den deine Macs für den Abgleich teilen." = "Válasszon ki egy iCloud Drive-mappát, amelyet a Mac gépei a szinkronizáláshoz megosztanak.";
 "Wähle im Feld eine Anmeldung aus Passwörter; die App trägt sie in das Formular der Seite ein und behält sie nicht." = "Válasszon ki a mezőben egy bejelentkezést a Jelszavak appból; az app beírja az oldal űrlapjába, és nem tárolja.";
 "Zeichensatz laut .editorconfig: {}" = "Karakterkészlet az .editorconfig szerint: {}";
@@ -1842,11 +1925,13 @@
 "alle Projekte" = "minden projekt";
 "angehalten" = "szüneteltetve";
 "angehalten bei {} %" = "szüneteltetve {} %-nál";
+"auch in {}" = "itt is: {}";
 "auf der Platte" = "a lemezen";
 "automatisch" = "automatikus";
 "außerhalb" = "kívül";
 "bearbeitet" = "szerkesztve";
 "beendet" = "befejeződött";
+"beschädigt" = "sérült";
 "braucht Aufmerksamkeit" = "figyelmet igényel";
 "claude hat ohne Antwort aufgehört." = "A claude válasz nélkül leállt.";
 "claude im Terminal anmelden" = "Bejelentkezés a claude-dal a terminálban";
@@ -1865,6 +1950,7 @@
 "fn braucht die Freigabe für Bedienungshilfen; macOS fragt danach nach dem ersten Diktat." = "Az fn billentyűhöz a Kisegítő lehetőségek engedélye kell; a macOS az első diktálás után kéri.";
 "fn halten und sprechen, zweimal tippen diktiert freihändig." = "Tartsa lenyomva az fn billentyűt, és beszéljen; dupla koppintással kéz nélkül diktál.";
 "fn-Taste:" = "fn billentyű:";
+"führt Code aus" = "kódot futtat";
 "gelöscht" = "törölve";
 "gerade eben" = "épp most";
 "geschlossen" = "zárva";
@@ -1925,6 +2011,7 @@
 "{}  (nicht installiert)  →" = "{}  (nincs telepítve)  →";
 "{} % Kontext" = "{}% kontextus";
 "{} % erledigt" = "{} % kész";
+"{} % – Abbrechen" = "{}% – Mégsem";
 "{} (+{})" = "{} (+{})";
 "{} (Basis ↔ Unsere, Ihre)" = "{} (alap ↔ mienk, övék)";
 "{} (Platte ↔ Editor)" = "{} (lemez ↔ szerkesztő)";
@@ -1941,6 +2028,7 @@
 "{} Dateien geändert." = "{} fájl módosítva.";
 "{} Dateien haben ungesicherte Änderungen." = "{} fájlban vannak mentetlen módosítások.";
 "{} Dateien wiederhergestellt, {} entfernt." = "{} fájl visszaállítva, {} eltávolítva.";
+"{} Downloads" = "{} letöltés";
 "{} Installationen" = "{} telepítés";
 "{} Kommentare sind noch nicht gesendet." = "{} megjegyzés még nincs elküldve.";
 "{} Konflikte sind noch offen." = "{} ütközés még feloldatlan.";
@@ -1997,6 +2085,7 @@
 "{} ist fertig." = "A(z) {} elkészült.";
 "{} ist leer." = "A(z) {} üres.";
 "{} ist mehrfach belegt: {}" = "{} többször is hozzá van rendelve: {}";
+"{} ist nicht erreichbar. Das ist die zuletzt geladene Liste." = "A(z) {} nem érhető el. Ez a legutóbb betöltött lista.";
 "{} ist nicht gestartet" = "A(z) {} nem indult el";
 "{} ist nicht installiert" = "A(z) {} nincs telepítve";
 "{} ist unlesbar und bleibt unverändert, damit keine installierte Version verloren geht." = "{} nem olvasható, ezért változatlan marad, hogy egyetlen telepített verzió se vesszen el.";
@@ -2020,6 +2109,7 @@
 "{} startet nur in Ordnern, denen du vertraust. Diesem Ordner lässt sich nicht als Ganzes vertrauen, weil er weit mehr als ein Projekt enthält; öffne den Projektordner selbst." = "A(z) {} csak megbízható mappákban indul el. Ebben a mappában nem lehet egészében megbízni, mert sokkal többet tartalmaz egy projektnél; nyissa meg magát a projektmappát.";
 "{} startet nur in Ordnern, denen du vertraust: Agenten führen Befehle aus und lesen die Regeln des Projekts." = "A(z) {} csak megbízható mappákban indul el: az ügynökök parancsokat futtatnak, és olvassák a projekt szabályait.";
 "{} startet nur in einem vertrauten Arbeitsbereich." = "A(z) {} csak megbízható munkaterületen indul el.";
+"{} verwendet sie weiter, dort bleibt sie erhalten." = "A(z) {} továbbra is használja, ezért ott megmarad.";
 "{} von {}" = "{} / {}";
 "{} von {} Tokens" = "{} / {} token";
 "{} von {} Tokens · {}" = "{} / {} token · {}";
@@ -2106,6 +2196,7 @@
 "„codex“ liegt in der Zwischenablage." = "A „codex” a vágólapon van.";
 "„{}“" = "„{}”";
 "„{}“ auf dem Server löschen?" = "Törli a(z) „{}” elemet a szerveren?";
+"„{}“ entfernen?" = "Eltávolítja a(z) „{}” eszközt?";
 "„{}“ enthält noch Konfliktmarken." = "A(z) „{}” még ütközésjelölőket tartalmaz.";
 "„{}“ führt zum Installieren diesen Befehl aus. Zulassen?" = "A(z) „{}” a telepítéshez ezt a parancsot futtatja. Engedélyezi?";
 "„{}“ geladen" = "„{}” letöltve";
@@ -2115,6 +2206,7 @@
 "„{}“ hat noch nichts ausgegeben." = "A(z) „{}” még nem írt ki semmit.";
 "„{}“ hat ungesicherte Änderungen." = "A(z) „{}” mentetlen módosításokat tartalmaz.";
 "„{}“ in den Papierkorb legen?" = "Áthelyezi a(z) „{}” elemet a kukába?";
+"„{}“ ist auf diesem Mac nicht installiert." = "A(z) „{}” nincs telepítve ezen a Macen.";
 "„{}“ ist kein gültiger Branch-Name." = "A(z) „{}” nem érvényes ágnév.";
 "„{}“ ist keine Variable wie NAME=Wert." = "„{}” nem olyan változó, mint a NAME=érték.";
 "„{}“ ist keine Zahl von {} bis {}." = "„{}” nem {} és {} közötti szám.";
@@ -2137,6 +2229,7 @@
 "„{}“ wurde inzwischen außerhalb geändert." = "A(z) „{}” időközben máshol módosult.";
 "„{}“ wurde nicht angelegt." = "A(z) „{}” nem lett létrehozva.";
 "„{}“ wurde nicht gelöscht." = "A(z) „{}” nem lett törölve.";
+"„{}“ wurde nicht installiert. {}" = "A(z) „{}” nem lett telepítve. {}";
 "„{}“ wurde nicht umbenannt." = "A(z) „{}” nem lett átnevezve.";
 "„{}“ übernehmen?" = "Átveszi ezt: „{}”?";
 "„{}“: alle Git-Konflikte entschieden" = "„{}”: minden Git-ütközés eldöntve";

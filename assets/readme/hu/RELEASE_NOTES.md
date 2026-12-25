@@ -1,7 +1,7 @@
-- A jelenlegi iPhone-appal egyes billentyűket nyomhat le a Tapa termináljaiban, szöveget illeszthet be, és Ctrl-C-vel leállíthatja a programokat. A kép az iCloudon keresztül körülbelül egy másodperces késéssel érkezik.
-- Egy terminál bezárása az iPhone-on most már valóban bezárja azt, a visszaállított terminál pedig azonnal megnyílik ott.
-- Egy sérült beállításfájl többé nem állítja vissza a Tapát az alapértékekre, és a Tapa többé nem írja felül azokat a saját beállításait és listáit, amelyeket nem tud beolvasni.
-- Az ágens eszközei által visszaadott képek, például képernyőfotók, a kártyájuk alatt jelennek meg, és nagy méretben nyithatók meg.
-- A mentés többé nem írja felül azt, amit egy másik program, például egy ágens, ugyanabban a pillanatban írt ugyanabba a fájlba.
-- A Git-konfigurációban megadott hookok többé nem futnak le azokban a mappákban, amelyekben nem bízik meg.
-- Ellenőrizve a Claude Code 2.1.357, a Codex 0.180.0 és az OpenCode 2.6.7 verzióval.
+- A Zed bővítménygalériájából származó témák az egész Tapát átszínezik: az ablakot, az oldalsávot, a terminált, az ügynököket és a kódot. A beállítások új „Bővítmények” oldalán telepítheti őket. Egyetlen téma is szolgálhat világos és sötét módban egyaránt, vagy egy témapár vált a macOS-szel együtt.
+- A galériából már fájlikonok is telepíthetők. Amit a Dango már letöltött, az a Tapában második letöltés nélkül is elérhető, és mindkét app megőrzi a saját választását.
+- Az oldalsávon és a tartalmon áttűnhet az íróasztal, mindkettőnél saját csúszkával, egyszázalékos lépésekben.
+- A beállítások áttekinthetőbbek: a ritkán használt értékek mostantól csak a config.toml fájlban találhatók.
+- Az új AI-lapok a legutóbb választott modellel, gondolkodási mélységgel és engedélyekkel indulnak.
+- A szerkesztő rögzített görgetése kapcsolóval be- és kikapcsolható, a terminál pedig figyelembe veszi, hogy melyik oldali Option billentyűt választotta.
+- Ellenőrizve a Claude Code 2.1.358, a Codex 0.180.0 és az OpenCode 2.6.7 verzióval.

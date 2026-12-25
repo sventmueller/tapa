@@ -1,7 +1,7 @@
-- Con la app actual para iPhone puedes pulsar teclas sueltas en los terminales de Tapa, pegar texto y detener programas con Ctrl-C. La imagen llega por iCloud con alrededor de un segundo de retraso.
-- Cerrar un terminal en el iPhone ahora lo cierra de verdad, y un terminal restaurado se abre allí al instante.
-- Un archivo de ajustes dañado ya no devuelve Tapa a los valores por omisión, y Tapa ya no sobrescribe sus propios ajustes y listas cuando no puede leerlos.
-- Las imágenes que devuelven las herramientas de un agente, como capturas de pantalla, aparecen debajo de su tarjeta y se abren en grande.
-- Guardar ya no sobrescribe lo que otro programa, por ejemplo un agente, escribió en el mismo archivo en el mismo momento.
-- Los hooks definidos en una configuración de Git ya no se ejecutan en carpetas en las que no confías.
-- Comprobado con Claude Code 2.1.357, Codex 0.180.0 y OpenCode 2.6.7.
+- Los temas de la galería de extensiones de Zed dan color a todo Tapa: ventana, barra lateral, terminal, agentes y código. Los instalas en la nueva página «Extensiones» de los ajustes. Un mismo tema puede servir para el modo claro y el oscuro, o bien un par alterna con macOS.
+- Los iconos de archivo también se pueden instalar desde la galería. Lo que Dango ya ha descargado está disponible en Tapa sin una segunda descarga, y cada app conserva su propia selección.
+- La barra lateral y el contenido pueden dejar ver el escritorio por detrás, cada uno con su propio regulador en pasos del uno por ciento.
+- Los ajustes están más ordenados: los valores que se usan poco ahora solo están en config.toml.
+- Las nuevas pestañas de IA empiezan con el modelo, el razonamiento y los permisos que elegiste la última vez.
+- El desplazamiento fijo del editor tiene un interruptor, y el terminal respeta qué lado de la tecla Opción has elegido.
+- Comprobado con Claude Code 2.1.358, Codex 0.180.0 y OpenCode 2.6.7.
